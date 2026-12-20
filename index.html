@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peta belajar AIF-C01</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="description" content="Peta belajar interaktif untuk ujian AWS Certified AI Practitioner (AIF-C01) dalam bahasa Indonesia: ringkasan 5 domain, mind map lengkap, generator latihan soal dwibahasa, dan kamus layanan AWS.">
 <meta name="claude:search" content="Peta belajar untuk ujian AWS Certified AI Practitioner (AIF-C01) dalam bahasa Indonesia. Dilengkapi diagram alur 5 domain, penjelasan per topik, kata kunci bahasa Inggris, kamus layanan AWS yang bisa dicari, mind map interaktif lengkap, dan generator latihan soal dwibahasa (EN/ID) dengan pembahasan tiap opsi. Cocok sebagai study guide dan cheat sheet sertifikasi.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>(function(){try{var t=localStorage.getItem('aif_c01_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('aif_c01_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('splash-open');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -20,7 +21,7 @@
 --err:light-dark(#c61d14,#ff6b61);--err-bg:light-dark(#fdeceb,#341919);
 --warn-bg:light-dark(#f8f2dc,#2d2612)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html.mm-open{overflow:hidden}
+html.mm-open,html.splash-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -267,10 +268,171 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
   .mm-node,.mm-leaf{max-width:100%}
   .mm-node{width:auto}
 }
+
+/* Splash Screen & Auth Card */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes aifSplashIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.splash{position:fixed;inset:0;z-index:1000;background:#0b0c0d;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(232,37,26,.16),transparent 70%);color:#eef1f3;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:1;transition:opacity .3s ease}
+.splash[hidden]{display:none}
+.splash.is-leaving{opacity:0;pointer-events:none}
+.splash-inner{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;animation:aifSplashIn .42s cubic-bezier(.22,1,.36,1) both}
+.splash-brand{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.splash-logo{width:min(264px,76vw);height:auto;display:block}
+.splash-tagline{margin:0;color:#c7d0d7;font-size:15px;line-height:1.45;max-width:34ch}
+.splash-status{margin:6px 0 0;color:#b9c3cc;font-size:14px;font-weight:600}
+.splash-greet{text-align:center;background:#15181c;border:1px solid #2f363c;border-radius:14px;padding:20px 24px;width:100%;animation:aifSplashIn .3s ease both}
+.splash-greet[hidden]{display:none}
+.splash-greet-name{margin:0 0 6px;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,5vw,30px);font-weight:700;color:#fff;overflow-wrap:anywhere}
+.splash-greet-sub{margin:0;color:#b9c3cc;font-size:14px}
+
+.auth-card{width:100%;background:#15181c;border:1px solid #2f363c;border-radius:14px;padding:18px;color:#eef1f3;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.auth-card[hidden]{display:none}
+.auth-notice{background:#2a2210;border:1px solid #6b531c;border-left:4px solid #f59e0b;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.45;color:#fde68a}
+.auth-notice[hidden]{display:none}
+.auth-notice b{display:block;color:#fff;margin-bottom:2px}
+.auth-notice code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px;color:#fff}
+.auth-server-err{background:#341919;border:1px solid #ff5c50;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:14px;color:#ffd2ce;line-height:1.4}
+.auth-server-err[hidden]{display:none}
+
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0b0c0d;border:1px solid #2a3036;border-radius:10px;padding:4px;margin-bottom:16px}
+.auth-tab{min-height:44px;border:0;border-radius:8px;background:transparent;color:#b9c3cc;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease}
+.auth-tab:hover{color:#fff}
+.auth-tab.is-active{background:#1f2428;color:#fff;box-shadow:inset 0 -2px 0 #e8251a}
+.auth-tab:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
+
+.auth-form{display:grid;gap:12px}
+.auth-field{display:grid;gap:5px}
+.auth-field label{font-size:13px;font-weight:600;color:#d6dde3}
+.auth-input{width:100%;min-height:44px;padding:10px 12px;border-radius:9px;border:1px solid #3a424a;background:#0f1215;color:#fff;font:16px/1.3 Inter,system-ui,sans-serif}
+.auth-input::placeholder{color:#7c8792}
+.auth-input:focus-visible{outline:2px solid #ff5c50;outline-offset:1px;border-color:#ff5c50}
+.auth-input[aria-invalid=true]{border-color:#ff5c50}
+.auth-input:disabled{opacity:.55;cursor:not-allowed}
+.auth-pw-row{display:flex;gap:8px;align-items:stretch}
+.auth-pw-row .auth-input{flex:1 1 auto;min-width:0}
+.auth-pw-toggle{flex:none;min-height:44px;padding:0 12px;border-radius:9px;border:1px solid #3a424a;background:#1b1f23;color:#d6dde3;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.auth-pw-toggle:hover:not(:disabled){border-color:#ff5c50;color:#fff}
+.auth-pw-toggle:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
+.auth-pw-toggle:disabled{opacity:.5;cursor:not-allowed}
+.auth-hint{font-size:12px;color:#9aa5b0;margin:0}
+.auth-err{font-size:13px;color:#ff8075;margin:0;line-height:1.35}
+.auth-err[hidden]{display:none}
+
+.auth-submit{width:100%;min-height:46px;margin-top:4px;padding:10px 16px;border-radius:10px;border:1px solid #ff5c50;background:#d81f14;color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.auth-submit:hover:not(:disabled){background:#b9180f;border-color:#ff7b70}
+.auth-submit:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
+.auth-submit:disabled{opacity:.5;cursor:not-allowed}
+
+.auth-guest-wrap{margin-top:14px;padding-top:14px;border-top:1px solid #2a3036}
+.auth-guest-wrap[hidden]{display:none}
+.auth-guest-btn{width:100%;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid #4a535b;background:#1b1f23;color:#eef1f3;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.auth-guest-btn:hover{border-color:#ff5c50;color:#fff}
+.auth-guest-btn.primary{background:#d81f14;border-color:#ff5c50;color:#fff}
+.auth-guest-btn.primary:hover{background:#b9180f;border-color:#ff7b70}
+.auth-guest-btn:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
+
+/* Sticky nav account menu */
+.nav-acct{position:relative;display:inline-flex;align-items:center}
+.nav-acct-btn{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.nav-acct-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:200px;max-width:min(260px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.28);padding:6px;z-index:20}
+.nav-acct-menu[hidden]{display:none}
+.nav-acct-email{font-size:12px;color:var(--mute);padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px;overflow-wrap:anywhere}
+.nav-acct-item{width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center}
+.nav-acct-item:hover{background:var(--soft);color:var(--red)}
+.nav-acct-item:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+@media(max-width:900px){.nav-acct-menu{right:auto;left:0}}
+@media(max-width:400px){.auth-card{padding:14px}.auth-pw-toggle{padding:0 10px;font-size:12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+
+<div id="aif-splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" tabindex="-1">
+  <div class="splash-inner">
+    <div class="splash-brand">
+      <h2 class="sr-only" id="splash-title">Peta belajar AIF-C01</h2>
+      <img class="splash-logo" src="assets/logo.svg" alt="AIF-C01 AI Practitioner" width="280" height="68">
+      <p class="splash-tagline">Peta belajar interaktif untuk ujian AWS Certified AI Practitioner</p>
+    </div>
+
+    <p class="splash-status" id="auth-splash-status" role="status" aria-live="polite" hidden></p>
+
+    <div class="splash-greet" id="auth-greeting" role="status" aria-live="polite" hidden>
+      <p class="splash-greet-name" id="auth-greeting-name"></p>
+      <p class="splash-greet-sub">Membuka materi belajar…</p>
+    </div>
+
+    <div class="auth-card" id="auth-card" hidden>
+      <div class="auth-notice" id="auth-disabled-notice" role="status" hidden>
+        <b>Login belum diaktifkan</b>
+        URL backend belum diatur di <code>config.js</code>. Kamu tetap bisa langsung belajar dalam mode tamu.
+      </div>
+
+      <div class="auth-server-err" id="auth-server-err" role="alert" hidden></div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Pilih masuk atau daftar">
+        <button type="button" class="auth-tab is-active" id="auth-tab-login" role="tab" aria-selected="true" aria-controls="auth-panel-login" tabindex="0">Masuk</button>
+        <button type="button" class="auth-tab" id="auth-tab-register" role="tab" aria-selected="false" aria-controls="auth-panel-register" tabindex="-1">Daftar</button>
+      </div>
+
+      <div id="auth-panel-login" role="tabpanel" aria-labelledby="auth-tab-login">
+        <form class="auth-form" id="auth-login-form" novalidate>
+          <div class="auth-field">
+            <label for="auth-login-email">Email</label>
+            <input class="auth-input" id="auth-login-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nama@email.com" aria-describedby="auth-login-email-err" required>
+            <p class="auth-err" id="auth-login-email-err" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="auth-login-password">Password</label>
+            <div class="auth-pw-row">
+              <input class="auth-input" id="auth-login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Minimal 8 karakter" aria-describedby="auth-login-password-err" required>
+              <button type="button" class="auth-pw-toggle" id="auth-login-pw-toggle" data-pw-toggle="auth-login-password" aria-pressed="false" aria-label="Tampilkan password">Tampilkan</button>
+            </div>
+            <p class="auth-err" id="auth-login-password-err" role="alert" hidden></p>
+          </div>
+          <button type="submit" class="auth-submit" id="auth-login-submit">Masuk</button>
+        </form>
+      </div>
+
+      <div id="auth-panel-register" role="tabpanel" aria-labelledby="auth-tab-register" hidden>
+        <form class="auth-form" id="auth-reg-form" novalidate>
+          <div class="auth-field">
+            <label for="auth-reg-name">Nama</label>
+            <input class="auth-input" id="auth-reg-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="60" placeholder="Nama lengkap atau panggilan" aria-describedby="auth-reg-name-err" required>
+            <p class="auth-err" id="auth-reg-name-err" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="auth-reg-email">Email</label>
+            <input class="auth-input" id="auth-reg-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nama@email.com" aria-describedby="auth-reg-email-err" required>
+            <p class="auth-err" id="auth-reg-email-err" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="auth-reg-password">Password</label>
+            <div class="auth-pw-row">
+              <input class="auth-input" id="auth-reg-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Min. 8 karakter, huruf &amp; angka" aria-describedby="auth-reg-password-hint auth-reg-password-err" required>
+              <button type="button" class="auth-pw-toggle" id="auth-reg-pw-toggle" data-pw-toggle="auth-reg-password" aria-pressed="false" aria-label="Tampilkan password">Tampilkan</button>
+            </div>
+            <p class="auth-hint" id="auth-reg-password-hint">Minimal 8 karakter dengan kombinasi huruf dan angka.</p>
+            <p class="auth-err" id="auth-reg-password-err" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="auth-reg-password2">Ulangi password</label>
+            <div class="auth-pw-row">
+              <input class="auth-input" id="auth-reg-password2" name="password2" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Ketik ulang password" aria-describedby="auth-reg-password2-err" required>
+              <button type="button" class="auth-pw-toggle" id="auth-reg-pw2-toggle" data-pw-toggle="auth-reg-password2" aria-pressed="false" aria-label="Tampilkan ulangi password">Tampilkan</button>
+            </div>
+            <p class="auth-err" id="auth-reg-password2-err" role="alert" hidden></p>
+          </div>
+          <button type="submit" class="auth-submit" id="auth-reg-submit">Daftar</button>
+        </form>
+      </div>
+
+      <div class="auth-guest-wrap" id="auth-guest-wrap">
+        <button type="button" class="auth-guest-btn" id="auth-guest-btn">Lanjut tanpa login</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <header class="band hero">
   <div class="wrap">
@@ -292,6 +454,13 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
     <div class="nav-tools">
       <button type="button" class="nav-btn" id="nav-mindmap">Mind map</button>
       <button type="button" class="nav-btn" id="theme-toggle" aria-live="polite">Tema: Sistem</button>
+      <div class="nav-acct" id="nav-acct">
+        <button type="button" class="nav-btn nav-acct-btn" id="auth-nav-btn">Masuk</button>
+        <div class="nav-acct-menu" id="auth-nav-menu" role="menu" hidden>
+          <div class="nav-acct-email" id="auth-nav-email"></div>
+          <button type="button" class="nav-acct-item" id="auth-logout-btn" role="menuitem">Keluar</button>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -680,6 +849,8 @@ q.addEventListener('input',()=>{
   </div>
 </dialog>
 
+<script src="config.js"></script>
+<script src="auth.js"></script>
 <script src="questions.js"></script>
 <script src="mindmap.js"></script>
 <script src="app.js"></script>

@@ -18,3 +18,9 @@ Materi belajar independen, bukan situs resmi AWS.
 ```
 node tools/check-questions.js
 ```
+
+## Login (opsional)
+
+Situs ini memiliki splash screen dan sistem login email/password opsional yang ditenagai oleh Google Apps Script + Google Sheet pribadi (gratis, tanpa server berbayar). Secara default `API_URL` di `config.js` dibiarkan kosong sehingga pengunjung langsung bisa masuk dalam mode tamu.
+
+Untuk mengaktifkan login dan pendaftaran akun, ikuti panduan langkah demi langkah di [backend/SETUP.md](backend/SETUP.md).

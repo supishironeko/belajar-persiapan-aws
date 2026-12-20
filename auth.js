@@ -1,0 +1,903 @@
+/* Autentikasi & Splash Screen AIF-C01 (plain static JS, tanpa build step) */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'aif_c01_auth';
+  var REQUEST_TIMEOUT_MS = 15000;
+  var GREET_DELAY_MS = 1000;
+  var FADE_DURATION_MS = 320;
+  var SILENT_RETRY_MS = 30000;
+
+  var cfg = window.AIF_CONFIG && typeof window.AIF_CONFIG === 'object' ? window.AIF_CONFIG : {};
+  var API_URL = typeof cfg.API_URL === 'string' ? cfg.API_URL.trim() : '';
+  var ALLOW_GUEST = cfg.ALLOW_GUEST !== false;
+  var SESSION_DAYS = (typeof cfg.SESSION_DAYS === 'number' && cfg.SESSION_DAYS >= 1 && cfg.SESSION_DAYS <= 30)
+    ? Math.floor(cfg.SESSION_DAYS)
+    : 7;
+
+  var isApiEnabled = API_URL.length > 0;
+  var canUseGuest = !isApiEnabled || ALLOW_GUEST;
+
+  var currentSession = null; // { token, name, email, expiresAt } | null
+  var listeners = [];
+  var splashOpen = false;
+  var isSubmitting = false;
+  var isGreeting = false;
+  var lastFocusedBeforeSplash = null;
+  var silentRetryTimer = null;
+  var pendingSilentRetry = false;
+
+  /* =========================================================
+     STORAGE HELPERS (try/catch safe)
+     ========================================================= */
+
+  function loadStoredSession() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return null;
+      if (typeof data.token !== 'string' || !data.token) return null;
+      if (typeof data.name !== 'string' || typeof data.email !== 'string') return null;
+      if (typeof data.expiresAt !== 'string' || !data.expiresAt) return null;
+      return {
+        token: data.token,
+        name: data.name,
+        email: data.email,
+        expiresAt: data.expiresAt
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveStoredSession(sess) {
+    if (!sess) {
+      clearStoredSession();
+      return;
+    }
+    var minimal = {
+      token: String(sess.token),
+      name: String(sess.name),
+      email: String(sess.email),
+      expiresAt: String(sess.expiresAt)
+    };
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(minimal));
+    } catch (e) {
+      /* abaikan error kuota/privasi localStorage */
+    }
+  }
+
+  function clearStoredSession() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      /* abaikan error localStorage */
+    }
+  }
+
+  function isSessionExpiredLocally(sess) {
+    if (!sess || !sess.expiresAt) return true;
+    var ms = new Date(sess.expiresAt).getTime();
+    return isNaN(ms) || ms <= Date.now();
+  }
+
+  function getPublicUser() {
+    if (!currentSession) return null;
+    return {
+      name: currentSession.name,
+      email: currentSession.email,
+      expiresAt: currentSession.expiresAt
+    };
+  }
+
+  function notifyChange() {
+    var user = getPublicUser();
+    for (var i = 0; i < listeners.length; i++) {
+      try {
+        listeners[i](user);
+      } catch (e) {
+        /* abaikan error dari listener luar */
+      }
+    }
+  }
+
+  function setSession(sess) {
+    currentSession = sess ? {
+      token: String(sess.token),
+      name: String(sess.name),
+      email: String(sess.email),
+      expiresAt: String(sess.expiresAt)
+    } : null;
+
+    if (currentSession) {
+      saveStoredSession(currentSession);
+    } else {
+      clearStoredSession();
+    }
+    updateNavUI();
+    notifyChange();
+  }
+
+  /* =========================================================
+     API CLIENT (text/plain POST + 15s AbortController)
+     ========================================================= */
+
+  function apiRequest(action, payload, explicitToken) {
+    if (!isApiEnabled) {
+      return Promise.resolve({
+        ok: false,
+        error: 'Login belum diaktifkan.'
+      });
+    }
+
+    var body = {};
+    if (payload && typeof payload === 'object') {
+      var keys = Object.keys(payload);
+      for (var i = 0; i < keys.length; i++) {
+        body[keys[i]] = payload[keys[i]];
+      }
+    }
+    body.action = action;
+
+    var tok = explicitToken !== undefined
+      ? explicitToken
+      : (currentSession && currentSession.token ? currentSession.token : undefined);
+    if (tok && body.token === undefined) {
+      body.token = tok;
+    }
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timerId = null;
+    if (controller) {
+      timerId = window.setTimeout(function () {
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+    }
+
+    var fetchOpts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    };
+    if (controller) {
+      fetchOpts.signal = controller.signal;
+    }
+
+    return fetch(API_URL, fetchOpts)
+      .then(function (resp) {
+        if (timerId) window.clearTimeout(timerId);
+        if (!resp.ok) {
+          return {
+            ok: false,
+            networkError: true,
+            error: 'Server tidak merespons dengan baik (kode ' + resp.status + ').'
+          };
+        }
+        return resp.text().then(function (txt) {
+          try {
+            var json = JSON.parse(txt);
+            if (!json || typeof json !== 'object') {
+              return { ok: false, networkError: true, error: 'Respons server tidak valid.' };
+            }
+            return json;
+          } catch (e) {
+            return { ok: false, networkError: true, error: 'Respons server bukan JSON yang valid.' };
+          }
+        });
+      })
+      .catch(function (err) {
+        if (timerId) window.clearTimeout(timerId);
+        var isAbort = err && err.name === 'AbortError';
+        return {
+          ok: false,
+          networkError: true,
+          error: isAbort
+            ? 'Permintaan melebihi batas waktu (15 detik). Periksa koneksi internetmu.'
+            : 'Gagal terhubung ke server. Periksa koneksi internetmu.'
+        };
+      });
+  }
+
+  /* =========================================================
+     PUBLIC API: window.AIFAuth
+     ========================================================= */
+
+  window.AIFAuth = {
+    getUser: function () {
+      return getPublicUser();
+    },
+    isLoggedIn: function () {
+      return Boolean(currentSession && currentSession.token);
+    },
+    onChange: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      listeners.push(fn);
+      return function unsubscribe() {
+        var idx = listeners.indexOf(fn);
+        if (idx !== -1) listeners.splice(idx, 1);
+      };
+    },
+    call: function (action, payload) {
+      return apiRequest(String(action || ''), payload || {});
+    }
+  };
+
+  /* =========================================================
+     DOM REFERENCES
+     ========================================================= */
+
+  var splashEl = document.getElementById('aif-splash');
+  var statusEl = document.getElementById('auth-splash-status');
+  var greetEl = document.getElementById('auth-greeting');
+  var greetNameEl = document.getElementById('auth-greeting-name');
+  var cardEl = document.getElementById('auth-card');
+  var disabledNoticeEl = document.getElementById('auth-disabled-notice');
+  var serverErrEl = document.getElementById('auth-server-err');
+
+  var tabLogin = document.getElementById('auth-tab-login');
+  var tabReg = document.getElementById('auth-tab-register');
+  var panelLogin = document.getElementById('auth-panel-login');
+  var panelReg = document.getElementById('auth-panel-register');
+
+  var loginForm = document.getElementById('auth-login-form');
+  var loginEmail = document.getElementById('auth-login-email');
+  var loginPw = document.getElementById('auth-login-password');
+  var loginSubmit = document.getElementById('auth-login-submit');
+
+  var regForm = document.getElementById('auth-reg-form');
+  var regName = document.getElementById('auth-reg-name');
+  var regEmail = document.getElementById('auth-reg-email');
+  var regPw = document.getElementById('auth-reg-password');
+  var regPw2 = document.getElementById('auth-reg-password2');
+  var regSubmit = document.getElementById('auth-reg-submit');
+
+  var guestWrap = document.getElementById('auth-guest-wrap');
+  var guestBtn = document.getElementById('auth-guest-btn');
+
+  var navAcct = document.getElementById('nav-acct');
+  var navBtn = document.getElementById('auth-nav-btn');
+  var navMenu = document.getElementById('auth-nav-menu');
+  var navMenuEmail = document.getElementById('auth-nav-email');
+  var logoutBtn = document.getElementById('auth-logout-btn');
+
+  if (!splashEl) return;
+
+  /* =========================================================
+     BACKGROUND INERT + FOCUS TRAP
+     ========================================================= */
+
+  function getPageRegions() {
+    var nodes = [];
+    var children = document.body.children;
+    for (var i = 0; i < children.length; i++) {
+      var el = children[i];
+      if (el === splashEl || el.tagName === 'SCRIPT' || el.tagName === 'DIALOG') continue;
+      nodes.push(el);
+    }
+    return nodes;
+  }
+
+  function setBackgroundInert(inertState) {
+    var regions = getPageRegions();
+    for (var i = 0; i < regions.length; i++) {
+      if (inertState) {
+        regions[i].setAttribute('inert', '');
+        regions[i].setAttribute('aria-hidden', 'true');
+      } else {
+        regions[i].removeAttribute('inert');
+        regions[i].removeAttribute('aria-hidden');
+      }
+    }
+  }
+
+  function getFocusableInSplash() {
+    var selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    var all = splashEl.querySelectorAll(selector);
+    var visible = [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.hidden) continue;
+      if (el.closest('[hidden]')) continue;
+      var style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      visible.push(el);
+    }
+    return visible;
+  }
+
+  function focusFirstInSplash() {
+    var items = getFocusableInSplash();
+    if (items.length > 0) {
+      items[0].focus();
+    } else {
+      splashEl.focus();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!splashOpen) return;
+
+    if (e.key === 'Escape') {
+      if (canUseGuest && !isSubmitting && !isGreeting) {
+        e.preventDefault();
+        dismissSplash();
+      } else {
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      var focusable = getFocusableInSplash();
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      var active = document.activeElement;
+
+      if (e.shiftKey) {
+        if (active === first || !splashEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (active === last || !splashEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+
+  /* =========================================================
+     SPLASH STATE TRANSITIONS
+     ========================================================= */
+
+  function openSplash(mode) {
+    lastFocusedBeforeSplash = document.activeElement;
+    splashOpen = true;
+    isGreeting = false;
+    splashEl.classList.remove('is-leaving');
+    splashEl.hidden = false;
+    document.documentElement.classList.add('splash-open');
+    setBackgroundInert(true);
+
+    if (mode === 'checking') {
+      if (statusEl) {
+        statusEl.textContent = 'Memeriksa sesi…';
+        statusEl.hidden = false;
+      }
+      if (greetEl) greetEl.hidden = true;
+      if (cardEl) cardEl.hidden = true;
+    } else if (mode === 'auth') {
+      showAuthCardOnSplash();
+    }
+  }
+
+  function showAuthCardOnSplash() {
+    isGreeting = false;
+    if (statusEl) statusEl.hidden = true;
+    if (greetEl) greetEl.hidden = true;
+    if (cardEl) cardEl.hidden = false;
+    clearServerError();
+    clearAllFieldErrors();
+
+    if (!isApiEnabled) {
+      if (disabledNoticeEl) disabledNoticeEl.hidden = false;
+      setFormDisabledState(true);
+      if (guestWrap) guestWrap.hidden = false;
+      if (guestBtn) guestBtn.classList.add('primary');
+    } else {
+      if (disabledNoticeEl) disabledNoticeEl.hidden = true;
+      setFormDisabledState(false);
+      if (guestWrap) guestWrap.hidden = !ALLOW_GUEST;
+      if (guestBtn) guestBtn.classList.remove('primary');
+    }
+
+    window.setTimeout(function () {
+      if (!splashOpen) return;
+      if (!isApiEnabled && guestBtn) {
+        guestBtn.focus();
+      } else if (tabLogin && tabLogin.getAttribute('aria-selected') === 'true' && loginEmail && !loginEmail.disabled) {
+        loginEmail.focus();
+      } else {
+        focusFirstInSplash();
+      }
+    }, 30);
+  }
+
+  function greetAndEnter(name) {
+    isGreeting = true;
+    if (statusEl) statusEl.hidden = true;
+    if (cardEl) cardEl.hidden = true;
+    if (greetNameEl) greetNameEl.textContent = 'Halo, ' + name;
+    if (greetEl) greetEl.hidden = false;
+
+    window.setTimeout(function () {
+      dismissSplash();
+    }, GREET_DELAY_MS);
+  }
+
+  function dismissSplash() {
+    if (!splashOpen) return;
+    splashOpen = false;
+    isGreeting = false;
+    splashEl.classList.add('is-leaving');
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var delay = prefersReduced ? 10 : FADE_DURATION_MS;
+
+    window.setTimeout(function () {
+      splashEl.hidden = true;
+      splashEl.classList.remove('is-leaving');
+      document.documentElement.classList.remove('splash-open');
+      setBackgroundInert(false);
+
+      if (lastFocusedBeforeSplash && document.body.contains(lastFocusedBeforeSplash) && lastFocusedBeforeSplash !== document.body) {
+        try {
+          lastFocusedBeforeSplash.focus();
+        } catch (e) {
+          /* abaikan */
+        }
+      }
+      lastFocusedBeforeSplash = null;
+    }, delay);
+  }
+
+  function setFormDisabledState(disabled) {
+    var controls = cardEl ? cardEl.querySelectorAll('form input, form button') : [];
+    for (var i = 0; i < controls.length; i++) {
+      controls[i].disabled = disabled;
+    }
+  }
+
+  /* =========================================================
+     TABS ("Masuk" / "Daftar")
+     ========================================================= */
+
+  function selectTab(which) {
+    var isLogin = which === 'login';
+    if (tabLogin) {
+      tabLogin.setAttribute('aria-selected', String(isLogin));
+      tabLogin.tabIndex = isLogin ? 0 : -1;
+      tabLogin.classList.toggle('is-active', isLogin);
+    }
+    if (tabReg) {
+      tabReg.setAttribute('aria-selected', String(!isLogin));
+      tabReg.tabIndex = isLogin ? -1 : 0;
+      tabReg.classList.toggle('is-active', !isLogin);
+    }
+    if (panelLogin) panelLogin.hidden = !isLogin;
+    if (panelReg) panelReg.hidden = isLogin;
+
+    clearServerError();
+    clearAllFieldErrors();
+  }
+
+  if (tabLogin) {
+    tabLogin.addEventListener('click', function () {
+      selectTab('login');
+      if (loginEmail && !loginEmail.disabled) loginEmail.focus();
+    });
+    tabLogin.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab('register');
+        if (tabReg) tabReg.focus();
+      }
+    });
+  }
+
+  if (tabReg) {
+    tabReg.addEventListener('click', function () {
+      selectTab('register');
+      if (regName && !regName.disabled) regName.focus();
+    });
+    tabReg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab('login');
+        if (tabLogin) tabLogin.focus();
+      }
+    });
+  }
+
+  /* =========================================================
+     PASSWORD VISIBILITY TOGGLES
+     ========================================================= */
+
+  var pwToggles = splashEl.querySelectorAll('[data-pw-toggle]');
+  for (var t = 0; t < pwToggles.length; t++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-pw-toggle');
+        var input = targetId ? document.getElementById(targetId) : null;
+        if (!input) return;
+        var isShown = input.type === 'text';
+        input.type = isShown ? 'password' : 'text';
+        btn.setAttribute('aria-pressed', String(!isShown));
+        btn.textContent = isShown ? 'Tampilkan' : 'Sembunyikan';
+        btn.setAttribute('aria-label', (isShown ? 'Tampilkan' : 'Sembunyikan') + ' password');
+      });
+    })(pwToggles[t]);
+  }
+
+  /* =========================================================
+     VALIDATION & ERROR HELPERS
+     ========================================================= */
+
+  function isValidEmail(val) {
+    if (!val || val.length > 254) return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+  }
+
+  function isStrongPassword(val) {
+    if (typeof val !== 'string' || val.length < 8 || val.length > 128) return false;
+    return /[A-Za-z]/.test(val) && /[0-9]/.test(val);
+  }
+
+  function setFieldError(inputEl, message) {
+    if (!inputEl) return;
+    var errEl = document.getElementById(inputEl.id + '-err');
+    if (message) {
+      inputEl.setAttribute('aria-invalid', 'true');
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.hidden = false;
+      }
+    } else {
+      inputEl.removeAttribute('aria-invalid');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+  }
+
+  function clearAllFieldErrors() {
+    var fields = [loginEmail, loginPw, regName, regEmail, regPw, regPw2];
+    for (var i = 0; i < fields.length; i++) {
+      setFieldError(fields[i], '');
+    }
+  }
+
+  function showServerError(msg) {
+    if (!serverErrEl) return;
+    serverErrEl.textContent = msg || 'Terjadi kesalahan. Silakan coba lagi.';
+    serverErrEl.hidden = false;
+  }
+
+  function clearServerError() {
+    if (!serverErrEl) return;
+    serverErrEl.textContent = '';
+    serverErrEl.hidden = true;
+  }
+
+  function setButtonLoading(btn, loading, idleText) {
+    if (!btn) return;
+    btn.disabled = loading;
+    btn.setAttribute('aria-busy', String(loading));
+    btn.textContent = loading ? 'Memproses…' : idleText;
+  }
+
+  // Hapus pesan error saat pengguna mengetik ulang
+  [loginEmail, loginPw, regName, regEmail, regPw, regPw2].forEach(function (inp) {
+    if (!inp) return;
+    inp.addEventListener('input', function () {
+      setFieldError(inp, '');
+      clearServerError();
+    });
+  });
+
+  /* =========================================================
+     FORM SUBMISSIONS
+     ========================================================= */
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isSubmitting || !isApiEnabled) return;
+
+      clearServerError();
+      clearAllFieldErrors();
+
+      var emailVal = loginEmail ? loginEmail.value.trim().toLowerCase() : '';
+      var pwVal = loginPw ? loginPw.value : '';
+      var firstInvalid = null;
+
+      if (!isValidEmail(emailVal)) {
+        setFieldError(loginEmail, 'Masukkan alamat email yang valid.');
+        firstInvalid = firstInvalid || loginEmail;
+      }
+      if (!pwVal || pwVal.length < 8 || pwVal.length > 128) {
+        setFieldError(loginPw, 'Password minimal 8 karakter.');
+        firstInvalid = firstInvalid || loginPw;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      setButtonLoading(loginSubmit, true, 'Masuk');
+
+      apiRequest('login', {
+        email: emailVal,
+        password: pwVal,
+        sessionDays: SESSION_DAYS
+      }, '').then(function (res) {
+        isSubmitting = false;
+        setButtonLoading(loginSubmit, false, 'Masuk');
+
+        if (res && res.ok && res.token && res.user) {
+          if (loginPw) loginPw.value = '';
+          setSession({
+            token: res.token,
+            name: res.user.name,
+            email: res.user.email,
+            expiresAt: res.expiresAt
+          });
+          greetAndEnter(res.user.name);
+        } else {
+          showServerError((res && res.error) || 'Email atau password salah');
+        }
+      });
+    });
+  }
+
+  if (regForm) {
+    regForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isSubmitting || !isApiEnabled) return;
+
+      clearServerError();
+      clearAllFieldErrors();
+
+      var nameVal = regName ? regName.value.trim() : '';
+      var emailVal = regEmail ? regEmail.value.trim().toLowerCase() : '';
+      var pwVal = regPw ? regPw.value : '';
+      var pw2Val = regPw2 ? regPw2.value : '';
+      var firstInvalid = null;
+
+      if (nameVal.length < 2 || nameVal.length > 60) {
+        setFieldError(regName, 'Nama harus antara 2 sampai 60 karakter.');
+        firstInvalid = firstInvalid || regName;
+      }
+      if (!isValidEmail(emailVal)) {
+        setFieldError(regEmail, 'Masukkan alamat email yang valid.');
+        firstInvalid = firstInvalid || regEmail;
+      }
+      if (!isStrongPassword(pwVal)) {
+        setFieldError(regPw, 'Password minimal 8 karakter, berisi minimal 1 huruf dan 1 angka.');
+        firstInvalid = firstInvalid || regPw;
+      }
+      if (pw2Val !== pwVal) {
+        setFieldError(regPw2, 'Ulangi password harus sama persis dengan password.');
+        firstInvalid = firstInvalid || regPw2;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      setButtonLoading(regSubmit, true, 'Daftar');
+
+      apiRequest('register', {
+        name: nameVal,
+        email: emailVal,
+        password: pwVal,
+        sessionDays: SESSION_DAYS
+      }, '').then(function (res) {
+        isSubmitting = false;
+        setButtonLoading(regSubmit, false, 'Daftar');
+
+        if (res && res.ok && res.token && res.user) {
+          if (regPw) regPw.value = '';
+          if (regPw2) regPw2.value = '';
+          setSession({
+            token: res.token,
+            name: res.user.name,
+            email: res.user.email,
+            expiresAt: res.expiresAt
+          });
+          greetAndEnter(res.user.name);
+        } else {
+          showServerError((res && res.error) || 'Pendaftaran gagal. Silakan coba lagi.');
+        }
+      });
+    });
+  }
+
+  if (guestBtn) {
+    guestBtn.addEventListener('click', function () {
+      if (!canUseGuest || isSubmitting) return;
+      dismissSplash();
+    });
+  }
+
+  /* =========================================================
+     STICKY NAV ACCOUNT BUTTON & MENU
+     ========================================================= */
+
+  function closeNavMenu() {
+    if (!navMenu || !navBtn) return;
+    navMenu.hidden = true;
+    navBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function openNavMenu() {
+    if (!navMenu || !navBtn) return;
+    navMenu.hidden = false;
+    navBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function updateNavUI() {
+    if (!navBtn) return;
+    closeNavMenu();
+    if (currentSession && currentSession.name) {
+      navBtn.textContent = currentSession.name + ' ▾';
+      navBtn.setAttribute('aria-haspopup', 'menu');
+      navBtn.setAttribute('aria-expanded', 'false');
+      navBtn.setAttribute('aria-label', 'Menu akun ' + currentSession.name);
+      if (navMenuEmail) navMenuEmail.textContent = currentSession.email;
+    } else {
+      navBtn.textContent = 'Masuk';
+      navBtn.removeAttribute('aria-haspopup');
+      navBtn.removeAttribute('aria-expanded');
+      navBtn.setAttribute('aria-label', 'Masuk atau daftar akun');
+      if (navMenuEmail) navMenuEmail.textContent = '';
+    }
+  }
+
+  if (navBtn) {
+    navBtn.addEventListener('click', function () {
+      if (currentSession) {
+        if (navMenu && navMenu.hidden) {
+          openNavMenu();
+        } else {
+          closeNavMenu();
+        }
+      } else {
+        selectTab('login');
+        openSplash('auth');
+      }
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      var tokenToRevoke = currentSession ? currentSession.token : '';
+      closeNavMenu();
+      setSession(null);
+
+      if (tokenToRevoke && isApiEnabled) {
+        apiRequest('logout', { token: tokenToRevoke }, tokenToRevoke);
+      }
+
+      if (isApiEnabled && !ALLOW_GUEST) {
+        selectTab('login');
+        openSplash('auth');
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!navMenu || navMenu.hidden || !navAcct) return;
+    if (!navAcct.contains(e.target)) {
+      closeNavMenu();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navMenu && !navMenu.hidden) {
+      closeNavMenu();
+      if (navBtn) navBtn.focus();
+    }
+  });
+
+  /* =========================================================
+     SILENT SESSION RETRY (when offline at initial load)
+     ========================================================= */
+
+  function scheduleSilentRetry() {
+    if (pendingSilentRetry || !currentSession || !isApiEnabled) return;
+    pendingSilentRetry = true;
+
+    function runRetry() {
+      if (!pendingSilentRetry || !currentSession || !isApiEnabled) return;
+      if (silentRetryTimer) {
+        window.clearTimeout(silentRetryTimer);
+        silentRetryTimer = null;
+      }
+      apiRequest('session', {}, currentSession.token).then(function (res) {
+        if (!currentSession) {
+          pendingSilentRetry = false;
+          return;
+        }
+        if (res && res.ok && res.user) {
+          pendingSilentRetry = false;
+          setSession({
+            token: currentSession.token,
+            name: res.user.name,
+            email: res.user.email,
+            expiresAt: res.expiresAt || currentSession.expiresAt
+          });
+        } else if (res && !res.networkError) {
+          // Server secara tegas menyatakan sesi tidak valid/kedaluwarsa
+          pendingSilentRetry = false;
+          setSession(null);
+          if (isApiEnabled && !ALLOW_GUEST && !splashOpen) {
+            selectTab('login');
+            openSplash('auth');
+          }
+        } else {
+          // Masih gagal jaringan: coba lagi nanti tanpa memblokir pengguna
+          silentRetryTimer = window.setTimeout(runRetry, SILENT_RETRY_MS * 2);
+        }
+      });
+    }
+
+    silentRetryTimer = window.setTimeout(runRetry, SILENT_RETRY_MS);
+    window.addEventListener('online', function onOnline() {
+      window.removeEventListener('online', onOnline);
+      runRetry();
+    });
+  }
+
+  /* =========================================================
+     INITIAL BOOT SEQUENCE
+     ========================================================= */
+
+  (function boot() {
+    selectTab('login');
+    var stored = loadStoredSession();
+
+    if (!isApiEnabled) {
+      // API belum dikonfigurasi: tampilkan splash dengan pemberitahuan dan mode tamu
+      currentSession = null;
+      updateNavUI();
+      openSplash('auth');
+      return;
+    }
+
+    if (stored && !isSessionExpiredLocally(stored)) {
+      // Ada token tersimpan: validasi ke backend
+      currentSession = stored;
+      updateNavUI();
+      openSplash('checking');
+
+      apiRequest('session', {}, stored.token).then(function (res) {
+        if (res && res.ok && res.user) {
+          setSession({
+            token: stored.token,
+            name: res.user.name,
+            email: res.user.email,
+            expiresAt: res.expiresAt || stored.expiresAt
+          });
+          greetAndEnter(res.user.name);
+        } else if (res && res.networkError) {
+          // Gagal jaringan: tetap izinkan masuk dengan nama cache dan cek ulang diam-diam nanti
+          notifyChange();
+          greetAndEnter(stored.name);
+          scheduleSilentRetry();
+        } else {
+          // Server menolak token (tidak valid / kedaluwarsa / dicabut)
+          setSession(null);
+          showAuthCardOnSplash();
+        }
+      });
+    } else {
+      if (stored) clearStoredSession();
+      currentSession = null;
+      updateNavUI();
+      openSplash('auth');
+    }
+  })();
+})();
