@@ -1,0 +1,99 @@
+/* Track Registry — single source of truth for all AWS certification tracks.
+   To add a new exam track later:
+   1. Add its data files in tracks/ (guide+dict, questions, mindmap) and logo in assets/.
+   2. Append one entry to TRACKS below.
+   No edits to index.html, auth.js, or app.js are required. */
+(function () {
+  'use strict';
+
+  var LEVEL_ORDER = ['Foundational', 'Associate', 'Professional', 'Specialty'];
+
+  var TRACKS = [
+    {
+      key: 'aif',
+      code: 'AIF-C01',
+      name: 'AWS Certified AI Practitioner',
+      shortName: 'AI Practitioner',
+      level: 'Foundational',
+      logo: 'assets/logo-aif.svg',
+      desc: 'Peta 5 domain AI/ML & GenAI, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.',
+      scoresKey: 'aif_c01_scores',
+      langKey: 'aif_c01_lang',
+      searchPlaceholder: 'contoh: speech, bias, vector',
+      inline: true,
+      scripts: [],
+      globals: {
+        data: 'TRACK_AIF',
+        questions: 'QUESTIONS',
+        mindmap: 'MINDMAP'
+      }
+    },
+    {
+      key: 'clf',
+      code: 'CLF-C02',
+      name: 'AWS Certified Cloud Practitioner',
+      shortName: 'Cloud Practitioner',
+      level: 'Foundational',
+      logo: 'assets/logo-clf.svg',
+      desc: 'Peta 4 domain fondasi AWS Cloud, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.',
+      scoresKey: 'clf_c02_scores',
+      langKey: 'clf_c02_lang',
+      searchPlaceholder: 'contoh: S3, DDoS, billing',
+      inline: false,
+      scripts: [
+        'tracks/clf-c02.js',
+        'tracks/clf-c02-questions.js',
+        'tracks/clf-c02-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_CLF',
+        questions: 'CLF_QUESTIONS',
+        mindmap: 'CLF_MINDMAP'
+      }
+    }
+  ];
+
+  var byKey = Object.create(null);
+  for (var i = 0; i < TRACKS.length; i++) {
+    byKey[TRACKS[i].key] = TRACKS[i];
+  }
+
+  window.TRACK_REGISTRY = {
+    defaultKey: 'aif',
+    levels: LEVEL_ORDER,
+    tracks: TRACKS,
+    byKey: byKey,
+    has: function (key) {
+      return Boolean(key && Object.prototype.hasOwnProperty.call(byKey, key));
+    },
+    get: function (key) {
+      return this.has(key) ? byKey[key] : null;
+    },
+    getAll: function () {
+      return TRACKS.slice();
+    },
+    getGroupedByLevel: function () {
+      var groupsMap = Object.create(null);
+      var order = LEVEL_ORDER.slice();
+
+      for (var j = 0; j < TRACKS.length; j++) {
+        var t = TRACKS[j];
+        var lvl = t.level || 'Lainnya';
+        if (!groupsMap[lvl]) {
+          groupsMap[lvl] = [];
+          if (order.indexOf(lvl) === -1) order.push(lvl);
+        }
+        groupsMap[lvl].push(t);
+      }
+
+      var result = [];
+      for (var k = 0; k < order.length; k++) {
+        var name = order[k];
+        if (groupsMap[name] && groupsMap[name].length) {
+          result.push({ level: name, tracks: groupsMap[name] });
+        }
+      }
+      return result;
+    }
+  };
+})();
