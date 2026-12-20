@@ -378,6 +378,137 @@ window.TRACK_DEA = {
           s: ['AWS Glue', 'AWS Glue DataBrew', 'Amazon EMR', 'Amazon Redshift', 'Amazon EventBridge', 'Amazon SNS']
         }
       ]
+    },
+    {
+      id: 'dea-d4',
+      n: 4,
+      name: 'Data Security and Governance',
+      idn: 'Keamanan & Tata Kelola Data',
+      weight: '18%',
+      one: 'Kunci autentikasi & otorisasi (IAM, Secrets Manager, S3 Access Points, Lake Formation, Redshift RBAC), enkripsi/masking, audit CloudTrail Lake, serta PII & kedaulatan data.',
+      to: 'Temuan audit, PII, dan aturan tata kelola dari sini kembali memicu perbaikan masking, enkripsi, dan jalur ingest di Domain 1.',
+      intro: 'Domain keempat (18%) menjaga agar data lake, warehouse, dan pipeline patuh regulasi dan bebas kebocoran: mulai dari autentikasi jaringan/IAM/Secrets Manager, otorisasi granular Lake Formation (LF-Tags) & Redshift RBAC, enkripsi KMS lintas akun & masking PII, log audit CloudTrail Lake, sampai data sovereignty dan SageMaker Catalog.',
+      from: '<b>Domain 3:</b> seluruh log operasional, hasil profil DataBrew, dan aset analitik Athena/Quick/Redshift harus dikunci izin, enkripsi, dan jejak auditnya di sini.',
+      next: '<b>↺ Kembali ke Domain 1:</b> saat Macie menemukan PII baru atau AWS Config/CloudTrail Lake mendeteksi celah kepatuhan, aturan masking, enkripsi KMS, dan kebijakan ingest langsung diperketat dari awal pipeline.',
+      flows: [
+        {
+          t: 'Lapisan keamanan data end-to-end di AWS',
+          s: [
+            ['Jaringan & Auth', 'VPC Security Groups · PrivateLink · S3 Access Points · IAM Roles · Secrets Manager'],
+            ['Otorisasi Data', 'Lake Formation (DB/tabel/kolom/baris/sel + LF-Tags) · Redshift RBAC · ABAC'],
+            ['Enkripsi & Masking', 'AWS KMS (cross-account Key Policy + IAM) · TLS · Redshift Dynamic Masking · Glue PII'],
+            ['Audit & Privasi', 'CloudTrail Lake · CloudWatch Logs · AWS Config · Amazon Macie · SCP Region Guardrail']
+          ],
+          lp: '<b>Jebakan klasik KMS cross-account:</b> akses enkripsi lintas akun <b>WAJIB</b> diizinkan di <b>KMS Key Policy</b> akun pemilik kunci DAN <b>IAM Policy</b> akun pemanggil.'
+        },
+        {
+          t: 'Tata kelola data modern: Producer → Catalog → Consumer',
+          s: [
+            ['Producer Domain', 'Simpan data terenkripsi di S3 / Redshift · deteksi PII (Macie / Glue)'],
+            ['SageMaker Unified Studio', 'Atur Domain, Domain Units & Projects · terbitkan aset ke SageMaker Catalog'],
+            ['Governance Layer', 'Lake Formation LF-Tags · Redshift Data Sharing (tanpa salin data)'],
+            ['Consumer & Audit', 'Akses least-privilege via Athena/Quick/Redshift · diaudit CloudTrail Lake & Config']
+          ],
+          lp: '<b>Cegah replikasi ke Region terlarang:</b> pasang <b>AWS Organizations SCP</b> dengan kondisi <code>aws:RequestedRegion</code> dan kunci aturan replikasi S3.'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Menerapkan mekanisme autentikasi',
+          d: 'VPC Security Groups, IAM roles/groups, rotasi kredensial Secrets Manager, S3 Access Points & PrivateLink, managed vs unmanaged, serta SageMaker Unified Studio.',
+          p: [
+            '<b>Keamanan Jaringan, IAM Roles &amp; Endpoints</b>: perbarui <b>VPC Security Groups</b> agar hanya sumber terpercaya yang bisa mengakses Redshift/RDS/EMR/MSK (untuk <b>AWS Glue</b> di VPC, sertakan <i>self-referencing rule</i> agar worker saling berkomunikasi). Gunakan <b>IAM Roles</b> (kredensial sementara, bukan access key permanen) untuk Lambda, API Gateway, AWS CLI, dan CloudFormation. Kelola akses banyak tim ke satu bucket S3 data lake memakai <b>Amazon S3 Access Points</b> (masing-masing dengan policy &amp; pembatasan VPC sendiri) dan alirkan trafik layanan AWS secara privat via <b>AWS PrivateLink / VPC Endpoints</b> lengkap dengan <i>VPC Endpoint Policies</i>.',
+            '<b>Manajemen &amp; Rotasi Kredensial</b>: simpan dan aktifkan <b>rotasi password otomatis</b> untuk database (RDS, Aurora, Redshift) menggunakan <b>AWS Secrets Manager</b> sehingga tidak ada kredensial statis tertulis di kode ETL.',
+            '<b>Managed vs Unmanaged Services</b>: pahami batas <i>Shared Responsibility</i> — pada <b>managed services</b> (AWS Glue, Redshift Serverless, RDS, MSK Serverless, Athena), AWS mengurus patching OS, HA, dan infrastruktur dasar sehingga tim fokus ke data; pada <b>unmanaged / self-managed</b> (mis. menjalankan Spark/Kafka/PostgreSQL sendiri di EC2), pelanggan menanggung penuh patching OS, keamanan host, backup, dan scaling.',
+            '<b>Organisasi Akses di SageMaker Unified Studio</b>: gunakan struktur hierarki <b>Domain</b> (lingkungan utama organisasi), <b>Domain Units</b> (pengelompokan sub-organisasi/departemen dengan kebijakan tata kelola sendiri), dan <b>Projects</b> (ruang kolaborasi tim berisi anggota, peran, blueprint alat, dan aset data) di <b>Amazon SageMaker Unified Studio</b>.'
+          ],
+          k: [
+            ['rotate RDS / Redshift database passwords automatically', '→ AWS Secrets Manager'],
+            ['separate per-team access policies on one shared S3 data lake bucket', '→ Amazon S3 Access Points'],
+            ['restrict VPC traffic only to approved buckets/services privately', '→ AWS PrivateLink / VPC Endpoint Policy'],
+            ['Glue job in VPC fails to communicate between workers', '→ tambah self-referencing rule di VPC Security Group'],
+            ['organize teams, governance boundaries, and workspaces in Unified Studio', '→ Domain, Domain Units, dan Projects (SageMaker Unified Studio)']
+          ],
+          s: ['AWS IAM', 'Amazon VPC', 'AWS Secrets Manager', 'Amazon S3', 'AWS PrivateLink', 'AWS Lambda', 'Amazon API Gateway', 'Amazon SageMaker Unified Studio']
+        },
+        {
+          c: '4.2',
+          t: 'Menerapkan mekanisme otorisasi',
+          d: 'Custom IAM policies (least privilege), Secrets Manager vs Parameter Store, Redshift GRANT/RBAC, AWS Lake Formation (LF-Tags, kolom/baris/sel), serta RBAC/TBAC/ABAC.',
+          p: [
+            '<b>Custom IAM Policies &amp; Secrets Storage</b>: saat AWS managed policy terlalu luas, buat <b>custom IAM policy</b> sesuai <b>principle of least privilege</b> (batasi action, ARN resource spesifik, dan condition keys; ingat Explicit Deny selalu menang). Bedakan penyimpanan rahasia: pilih <b>AWS Secrets Manager</b> jika butuh <b>rotasi kredensial otomatis bawaan</b> (terintegrasi RDS/Redshift/Glue) vs <b>AWS Systems Manager Parameter Store</b> (<code>SecureString</code> dengan KMS) untuk parameter konfigurasi atau secret berbiaya rendah tanpa kebutuhan rotasi bawaan.',
+            '<b>Otorisasi Database (Amazon Redshift)</b>: berikan hak akses di dalam Redshift memakai perintah <code>GRANT</code> / <code>REVOKE</code> ke <b>users, groups, dan roles</b>. Gunakan <b>Redshift Role-Based Access Control (RBAC)</b> untuk menyederhanakan pemberian izin ke peran bisnis (mis. <i>analyst_role</i>, <i>finance_role</i>) lintas banyak tabel dan skema.',
+            '<b>AWS Lake Formation (Izin Granular &amp; LF-Tags)</b>: kelola izin data lake terpusat untuk <b>Amazon Athena, Redshift Spectrum, Amazon EMR, AWS Glue, dan Amazon S3</b> dari satu tempat — mendukung izin hingga level <b>database, tabel, kolom, baris (row-level), dan sel (cell-level)</b> serta <b>cross-account sharing</b>. Saat jumlah tabel dan tim membengkak, beralih dari izin per-tabel ke <b>LF-Tags (Tag-Based Access Control / TBAC)</b> agar izin otomatis mengikuti tag (mis. <code>confidentiality=public</code>).',
+            '<b>Memilih Model Otorisasi (RBAC vs TBAC vs ABAC)</b>: <b>RBAC</b> (<i>Role-Based</i>) cocok bila izin dipetakan langsung ke peran/grup pekerjaan tetap; <b>TBAC</b> (<i>Tag-Based</i>, mis. Lake Formation LF-Tags) ideal untuk tata kelola ribuan tabel data lake berbasis klasifikasi; <b>ABAC</b> (<i>Attribute-Based</i> di IAM memakai <code>aws:PrincipalTag</code> dan <code>aws:ResourceTag</code>) ideal untuk lingkungan cepat tumbuh agar policy tidak perlu diedit tiap ada proyek baru.'
+          ],
+          k: [
+            ['column-level, row-level, and cell-level permissions across Athena/EMR/Spectrum', '→ AWS Lake Formation'],
+            ['scale Lake Formation permissions across thousands of tables & teams', '→ Lake Formation LF-Tags (TBAC)'],
+            ['scale IAM permissions dynamically using user/resource tags', '→ ABAC (aws:PrincipalTag / aws:ResourceTag)'],
+            ['manage table/schema privileges cleanly for Redshift teams', '→ Redshift GRANT to Roles (RBAC)'],
+            ['store DB secrets with auto-rotation vs low-cost config strings', '→ Secrets Manager vs SSM Parameter Store (SecureString)']
+          ],
+          s: ['AWS Lake Formation', 'AWS IAM', 'AWS Secrets Manager', 'AWS Systems Manager', 'Amazon Redshift', 'Amazon Athena', 'Amazon EMR', 'Amazon S3']
+        },
+        {
+          c: '4.3',
+          t: 'Memastikan enkripsi dan masking data',
+          d: 'Data masking & anonimisasi (Redshift dynamic masking, Glue PII), enkripsi at rest AWS KMS, enkripsi lintas akun, serta enkripsi in transit & sebelum transit.',
+          p: [
+            '<b>Data Masking &amp; Anonimisasi</b>: lindungi kolom sensitif (NIK, email, kartu kredit) agar patuh regulasi tanpa menggandakan tabel. Di data warehouse, gunakan <b>Amazon Redshift Dynamic Data Masking</b> (menyamarkan/hash/null nilai kolom secara dinamis saat query berdasarkan peran pengguna). Di pipeline ETL, gunakan transformasi <b>AWS Glue PII Detection</b> (mendeteksi lalu me-redact/hash/mengganti kolom PII di Glue Studio/Spark) atau <b>AWS Glue DataBrew PII masking recipes</b> (substitusi, hashing deterministik, kriptografi, atau penghapusan).',
+            '<b>Enkripsi At Rest (AWS KMS)</b>: enkripsi seluruh penyimpanan data memakai <b>AWS KMS</b> — S3 (SSE-KMS dengan audit CloudTrail &amp; S3 Bucket Keys untuk hemat biaya panggilan KMS), Redshift, RDS/Aurora, DynamoDB, Kinesis, MSK, EBS/EFS, serta <b>AWS Glue Security Configurations</b> (mengenkripsi output S3, bookmark, dan log CloudWatch Glue).',
+            '<b>Enkripsi Lintas Akun (Cross-Account KMS)</b>: saat Akun B harus membaca/menulis data terenkripsi SSE-KMS milik Akun A, kamu <b>WAJIB</b> memberikan izin di <b>dua tempat</b>: (1) <b>KMS Key Policy</b> di Akun A (mengizinkan principal/akun B memakai <code>kms:Decrypt</code>/<code>kms:GenerateDataKey</code>) DAN (2) <b>IAM Policy</b> di Akun B (serta S3 Bucket Policy bila membaca S3 lintas akun).',
+            '<b>Enkripsi In Transit &amp; Before Transit</b>: wajibkan TLS/HTTPS di seluruh koneksi (S3 bucket policy <code>Deny</code> jika <code>aws:SecureTransport: false</code>, parameter <code>require_ssl</code> di Redshift/RDS, TLS di MSK/Kinesis). Jika regulasi menuntut data terenkripsi <b>sebelum meninggalkan aplikasi/on-premises</b> (<i>before transit</i>), terapkan <b>Client-Side Encryption</b> (mis. AWS Encryption SDK / S3 Client-Side Encryption) sebelum upload.'
+          ],
+          k: [
+            ['mask sensitive Redshift columns dynamically by user role without copying tables', '→ Amazon Redshift Dynamic Data Masking'],
+            ['detect and redact/hash PII automatically during Spark ETL', '→ AWS Glue PII Detection transform (atau DataBrew PII recipes)'],
+            ['cross-account decryption of SSE-KMS S3 objects fails with AccessDenied', '→ izin wajib ada di KMS Key Policy (Akun A) DAN IAM Policy (Akun B)'],
+            ['enforce HTTPS-only access to S3 data lake buckets', '→ S3 Bucket Policy Deny saat aws:SecureTransport = false'],
+            ['encrypt sensitive payload before leaving on-prem / client application', '→ Client-Side Encryption (before transit)'],
+            ['encrypt Glue job bookmarks, S3 output, and CloudWatch logs', '→ AWS Glue Security Configuration']
+          ],
+          s: ['AWS KMS', 'Amazon Redshift', 'AWS Glue', 'AWS Glue DataBrew', 'Amazon S3', 'AWS Lake Formation']
+        },
+        {
+          c: '4.4',
+          t: 'Menyiapkan log untuk kebutuhan audit',
+          d: 'Audit API CloudTrail, penyimpanan log aplikasi CloudWatch Logs, query terpusat CloudTrail Lake, serta analisis log memakai Athena, Logs Insights, OpenSearch, dan EMR.',
+          p: [
+            '<b>Audit Panggilan API &amp; Log Aplikasi</b>: aktifkan <b>AWS CloudTrail</b> (termasuk <i>Management Events</i>, <i>S3/Lambda Data Events</i>, serta <i>Log File Integrity Validation</i>) untuk bukti audit forensik siapa mengakses/mengubah data apa dan kapan. Kumpulkan seluruh log aplikasi ETL/container/Lambda secara terpusat di <b>Amazon CloudWatch Logs</b> (terenkripsi KMS dengan kebijakan retensi sesuai kepatuhan).',
+            '<b>AWS CloudTrail Lake</b>: gunakan <b>AWS CloudTrail Lake</b> bila auditor perlu menjalankan <b>query SQL terpusat langsung atas event CloudTrail</b> (plus AWS Config dan log audit eksternal) dengan penyimpanan <i>immutable</i> terkelola hingga 10 tahun — tanpa repot membangun pipeline S3 + Glue Crawler + Athena sendiri.',
+            '<b>Memilih Layanan Analisis Log Audit</b>: pilih <b>CloudWatch Logs Insights</b> untuk investigasi interaktif cepat pada log group; <b>Amazon Athena</b> untuk query SQL hemat biaya atas log historis yang tersimpan di S3; <b>Amazon OpenSearch Service</b> untuk pencarian teks penuh real-time &amp; dashboard SIEM/keamanan; dan <b>Amazon EMR</b> (Spark/Hadoop) bila volume log mentah sangat masif (skala petabyte) yang perlu pemrosesan batch terdistribusi.'
+          ],
+          k: [
+            ['run centralized SQL queries over immutable audit events without S3/Athena setup', '→ AWS CloudTrail Lake'],
+            ['audit object-level S3 GetObject / PutObject access in data lake', '→ AWS CloudTrail Data Events'],
+            ['quick ad-hoc log query over CloudWatch Log Groups', '→ CloudWatch Logs Insights'],
+            ['process petabyte-scale raw audit logs in distributed batch', '→ Amazon EMR'],
+            ['real-time full-text audit log exploration & dashboards', '→ Amazon OpenSearch Service']
+          ],
+          s: ['AWS CloudTrail', 'Amazon CloudWatch Logs', 'Amazon Athena', 'Amazon OpenSearch Service', 'Amazon EMR', 'Amazon Data Firehose']
+        },
+        {
+          c: '4.5',
+          t: 'Memahami privasi data dan tata kelola (Governance)',
+          d: 'Data sharing (Redshift), deteksi PII (Macie + Lake Formation), cegah replikasi lintas Region (SCP), riwayat konfigurasi AWS Config, kedaulatan data, dan SageMaker Catalog.',
+          p: [
+            '<b>Data Sharing Aman &amp; Pola Tata Kelola</b>: bagikan data live lintas cluster, akun, atau Region tanpa menyalin maupun memindahkan file memakai <b>Amazon Redshift Data Sharing</b> (producer memberi <code>GRANT USAGE</code> pada datashare ke consumer), atau lintas akun data lake memakai <b>AWS Lake Formation</b>. Terapkan pola tata kelola terfederasi (seperti <i>data mesh</i> / <i>hub-and-spoke</i>) dengan kepemilikan domain jelas, katalog terpusat, lineage, dan akses <i>least privilege</i>.',
+            '<b>Identifikasi PII Otomatis</b>: jalankan <b>Amazon Macie</b> untuk memindai bucket S3 secara otomatis dan mendeteksi data sensitif/PII (kartu kredit, paspor, nama, email). Hubungkan temuan Macie melalui EventBridge ke Lambda/Step Functions dan <b>AWS Lake Formation</b> untuk segera menandai tag PII atau mencabut akses kolom/tabel.',
+            '<b>Cegah Replikasi ke Region Terlarang &amp; Data Sovereignty</b>: untuk menjaga <b>kedaulatan data (<i>data sovereignty</i>)</b> agar data dan backup tidak pernah keluar dari negara/Region yang diizinkan, pasang <b>AWS Organizations Service Control Policies (SCPs)</b> dengan kondisi <code>aws:RequestedRegion</code>, batasi izin <code>s3:PutReplicationConfiguration</code>, dan verifikasi aturan <b>S3 Replication</b> serta snapshot AWS Backup hanya mengarah ke Region resmi.',
+            '<b>Audit Perubahan Konfigurasi &amp; SageMaker Catalog Projects</b>: pantau setiap perubahan konfigurasi resource dan ketidakpatuhan (mis. bucket S3 mendadak publik atau enkripsi dimatikan) menggunakan <b>AWS Config</b> (riwayat konfigurasi &amp; Config Rules). Kelola permintaan dan persetujuan akses aset data antar tim bisnis lewat <b>Amazon SageMaker Catalog projects</b> — pemilik data mempublikasikan aset ke katalog, lalu tim konsumen mengajukan langganan yang otomatis mengatur izin Lake Formation/Redshift setelah disetujui.'
+          ],
+          k: [
+            ['share live Redshift tables across AWS accounts without copying data', '→ Amazon Redshift Data Sharing'],
+            ['automatically discover PII in S3 and restrict access in data lake', '→ Amazon Macie (+ EventBridge + AWS Lake Formation)'],
+            ['prevent backups or S3 replication to disallowed AWS Regions (data sovereignty)', '→ AWS Organizations SCP (aws:RequestedRegion) + batasi S3 replication rules'],
+            ['view historical configuration changes & compliance drift of S3/Redshift', '→ AWS Config'],
+            ['self-service data product discovery, subscription approval & access grants', '→ Amazon SageMaker Catalog projects']
+          ],
+          s: ['Amazon Redshift', 'Amazon Macie', 'AWS Lake Formation', 'AWS Config', 'Amazon SageMaker Catalog', 'Amazon SageMaker Unified Studio', 'AWS Data Exchange', 'AWS Organizations']
+        }
+      ]
     }
   ],
   services: [],
