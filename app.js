@@ -10,27 +10,41 @@
       .replace(/"/g, '&quot;');
   }
 
+  const fallbackStore = Object.create(null);
+
   function storageGet(key) {
+    if (window.StudyStorage) return window.StudyStorage.rawGet(key);
     try {
-      return window.localStorage.getItem(key);
+      const val = window.localStorage.getItem(key);
+      return val !== null ? val : (Object.prototype.hasOwnProperty.call(fallbackStore, key) ? fallbackStore[key] : null);
     } catch (e) {
-      return null;
+      return Object.prototype.hasOwnProperty.call(fallbackStore, key) ? fallbackStore[key] : null;
     }
   }
 
   function storageSet(key, value) {
+    if (window.StudyStorage) {
+      window.StudyStorage.rawSet(key, value);
+      return;
+    }
+    fallbackStore[key] = String(value);
     try {
-      window.localStorage.setItem(key, value);
+      window.localStorage.setItem(key, String(value));
     } catch (e) {
-      /* ignore storage errors */
+      /* fallback in memory */
     }
   }
 
   function storageRemove(key) {
+    if (window.StudyStorage) {
+      window.StudyStorage.rawRemove(key);
+      return;
+    }
+    delete fallbackStore[key];
     try {
       window.localStorage.removeItem(key);
     } catch (e) {
-      /* ignore storage errors */
+      /* fallback in memory */
     }
   }
 
