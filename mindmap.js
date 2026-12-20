@@ -39,8 +39,8 @@ window.MINDMAP = {
             "Regression, classification, clustering",
             "Traditional ML vs Foundation Model",
             "Transcribe, Polly, Translate, Comprehend",
-            "Lex, Rekognition, Textract, Kendra",
-            "Personalize & Fraud Detector"
+            "Lex, Rekognition, Textract, Personalize",
+            "Kendra & Fraud Detector (pelanggan lama)"
           ]
         },
         {
@@ -48,10 +48,11 @@ window.MINDMAP = {
           label: "Siklus hidup ML & MLOps",
           leaves: [
             "Data → EDA → Prep → Train → Monitor",
-            "Ground Truth / Plus, Canvas (Data Wrangler), Autopilot",
-            "Feature Store, Pipelines, Model Registry",
-            "Experiments, Debugger, Model Monitor, Dashboard",
-            "Role Manager, Managed API vs self-hosted",
+            "Ground Truth (lama), Canvas (Data Wrangler), Autopilot",
+            "Feature Store, Pipelines, Model Registry, AWS Lambda",
+            "Experiments, Model Dashboard, AWS Transform",
+            "Debugger, Model Monitor & Role Manager (pelanggan lama)",
+            "Managed API vs self-hosted, JumpStart",
             "Confusion matrix, Accuracy, Precision, Recall, F1, AUC-ROC",
             "Regresi: RMSE & MAE · Bisnis: ROI, cost/user, CSAT"
           ]
@@ -94,11 +95,12 @@ window.MINDMAP = {
           leaves: [
             "Amazon Bedrock (serverless API)",
             "Amazon SageMaker AI & JumpStart",
-            "Amazon Nova, Q Business, Q Developer, PartyRock",
-            "Amazon Quick & Kiro",
+            "Amazon Nova, AWS PartyRock, AWS Transform",
+            "AWS Quick (Amazon Quick) & Kiro (IDE baru)",
+            "Q Business (pelanggan lama) & Q Developer IDE (akhir 30 Apr 2027)",
             "Strands Agents & Bedrock AgentCore",
-            "Pricing: On-demand, Batch (diskon), Provisioned (kapasitas khusus)",
-            "Cross-Region inference (ketahanan & kapasitas)"
+            "Pricing: On-demand, Batch (diskon), Provisioned Throughput",
+            "Cross-Region inference (cek tujuan Region profil)"
           ]
         }
       ]
@@ -118,7 +120,8 @@ window.MINDMAP = {
             "RAG & Bedrock Knowledge Bases",
             "Vector DB: OpenSearch/Serverless, Aurora & RDS pgvector",
             "Neptune Analytics (GraphRAG), DocumentDB, MemoryDB",
-            "Bedrock Agents, Bedrock Flows & Data Automation"
+            "Bedrock AgentCore, AWS Lambda, Flows & Data Automation",
+            "Bedrock Agents Classic (pelanggan lama sejak 30 Jul 2026)"
           ]
         },
         {
@@ -151,7 +154,7 @@ window.MINDMAP = {
             "ROUGE (ringkasan) & BLEU (terjemahan)",
             "BERTScore (makna), Perplexity & LLM-as-a-judge",
             "Bedrock Model Evaluation",
-            "Human-in-the-loop & Amazon A2I",
+            "Human-in-the-loop & Amazon A2I (pelanggan lama)",,
             "Evaluasi RAG, agents & workflows",
             "CSAT, conversion, task completion, cost/interaction"
           ]
@@ -171,7 +174,7 @@ window.MINDMAP = {
             "Fairness, inclusivity, robustness, safety, veracity",
             "Bedrock Guardrails (toxicity, PII, denied topics)",
             "Contextual grounding check (hallucination)",
-            "SageMaker Clarify (deteksi bias) & subgroup analysis",
+            "SageMaker Clarify (pelanggan lama) & subgroup analysis",,
             "Sustainability (pilih model terkecil)",
             "Risiko hukum: IP / copyright infringement",
             "Bias vs variance (under/overfitting)"
@@ -183,7 +186,7 @@ window.MINDMAP = {
           leaves: [
             "Interpretability vs Explainability (transparent vs black box)",
             "SageMaker Model Cards & Model Dashboard",
-            "SageMaker Clarify (SHAP features)",
+            "SageMaker Clarify (SHAP, pelanggan lama)",,
             "Trade-off interpretability vs performa",
             "Human-centered design & user feedback"
           ]
@@ -201,7 +204,7 @@ window.MINDMAP = {
           label: "Mengamankan sistem AI",
           leaves: [
             "Shared Responsibility Model",
-            "IAM least privilege, Role Manager & AWS KMS",
+            "IAM least privilege, Role Manager (lama) & AWS KMS",,
             "Amazon Macie (PII di S3)",
             "VPC, AWS PrivateLink / VPC endpoints, Secrets Manager",
             "AgentCore Identity & Policy",
@@ -213,11 +216,11 @@ window.MINDMAP = {
           code: "5.2",
           label: "Governance & compliance",
           leaves: [
-            "CloudTrail (API log) & CloudWatch",
+            "CloudTrail (API log), Bedrock invocation logs & CloudWatch",
             "AWS Config & Amazon Inspector",
-            "AWS Artifact (SOC/ISO) & Audit Manager",
+            "AWS Artifact (SOC/ISO) & Audit Manager (pelanggan lama)",
             "AWS Trusted Advisor (6 kategori) & Well-Architected",
-            "Data residency, retention & lifecycle",
+            "Data residency, retention & S3 Object Lock (compliance)",
             "GenAI Security Scoping Matrix (5 level)"
           ]
         }
