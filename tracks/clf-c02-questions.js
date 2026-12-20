@@ -3535,8 +3535,8 @@ window.CLF_QUESTIONS = [
     domain: 4,
     task: '4.3',
     q: {
-      en: 'A global airline runs mission-critical booking systems on AWS and requires a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM) for peak holiday launches, Well-Architected reviews, and the fastest critical-case response times. Which AWS Support plan fits BEST?',
-      id: 'Sebuah maskapai global menjalankan sistem pemesanan mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus, Infrastructure Event Management (IEM) untuk musim liburan puncak, review Well-Architected, dan waktu respons kasus kritis tercepat. Paket AWS Support mana yang PALING cocok?'
+      en: 'A global airline runs mission-critical booking systems on AWS and requires a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM) for peak holiday launches, Well-Architected reviews, and a 15-minute response time for business-critical system-down cases. Which AWS Support plan fits BEST?',
+      id: 'Sebuah maskapai global menjalankan sistem pemesanan mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus, Infrastructure Event Management (IEM) untuk musim liburan puncak, review Well-Architected, dan respons 15 menit untuk kasus sistem bisnis-kritis yang down. Paket AWS Support mana yang PALING cocok?'
     },
     options: [
       { en: 'Basic Support', id: 'Basic Support' },
@@ -3546,8 +3546,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS Enterprise Support is built for business- and mission-critical workloads, providing a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM), proactive guidance, and sub-15-minute response for business-critical system down events.',
-      id: 'AWS Enterprise Support dirancang untuk beban kerja mission-critical dengan Technical Account Manager (TAM), Infrastructure Event Management (IEM), panduan proaktif, dan respons kasus kritis tercepat (<15 menit).'
+      en: 'AWS Enterprise Support is built for business- and mission-critical workloads, providing a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM), proactive guidance, and a 15-minute response for business-critical system-down cases. (AWS Unified Operations is even higher, with 5-minute critical response, but it is not an option here.)',
+      id: 'AWS Enterprise Support dirancang untuk beban kerja mission-critical dengan Technical Account Manager (TAM), Infrastructure Event Management (IEM), panduan proaktif, dan respons 15 menit untuk kasus bisnis-kritis. (AWS Unified Operations lebih tinggi lagi, respons kritis 5 menit, tapi tidak ada di pilihan.)'
     },
     wrong: [
       { en: 'Basic Support is free and covers only account/billing inquiries, documentation, and core Trusted Advisor checks—no TAM or technical support cases.', id: 'Basic Support gratis hanya mencakup dukungan akun/tagihan dan dokumentasi, tanpa TAM atau tiket teknis.' },
