@@ -168,6 +168,29 @@
         questions: 'AIB_QUESTIONS',
         mindmap: 'AIB_MINDMAP'
       }
+    },
+    {
+      key: 'ans',
+      code: 'ANS-C01',
+      name: 'AWS Certified Advanced Networking - Specialty',
+      shortName: 'Advanced Networking',
+      level: 'Specialty',
+      logo: 'assets/logo-ans.svg',
+      desc: 'Peta 4 domain jaringan lanjutan AWS (desain, implementasi, operasi & troubleshooting, keamanan & kepatuhan), mind map, latihan soal EN/ID, dan kamus layanan & protokol.',
+      scoresKey: 'ans_c01_scores',
+      langKey: 'ans_c01_lang',
+      searchPlaceholder: 'contoh: BGP, Direct Connect, TGW, DNSSEC',
+      inline: false,
+      scripts: [
+        'tracks/ans-c01.js',
+        'tracks/ans-c01-questions.js',
+        'tracks/ans-c01-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_ANS',
+        questions: 'ANS_QUESTIONS',
+        mindmap: 'ANS_MINDMAP'
+      }
     }
   ];
 
