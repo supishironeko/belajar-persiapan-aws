@@ -97,14 +97,29 @@ const PRESETS = {
       '3.1', '3.2', '3.3', '3.4',
       '4.1', '4.2', '4.3'
     ]
+  },
+  aib: {
+    label: 'AIB-C01',
+    file: 'tracks/aib-c01-questions.js',
+    global: 'AIB_QUESTIONS',
+    minTotal: 120,
+    minTask: 5,
+    maxAnswerDiff: 2,
+    domainMins: { 1: 29, 2: 34, 3: 29, 4: 29 },
+    tasks: [
+      '1.1', '1.2', '1.3',
+      '2.1', '2.2', '2.3',
+      '3.1', '3.2', '3.3',
+      '4.1', '4.2', '4.3', '4.4'
+    ]
   }
 };
 
 function printUsage() {
   console.log(
     'Usage:\n' +
-    '  node tools/check-track-questions.js --track <aif|clf|soa|saa|dea|dva>\n' +
-    '  node tools/check-track-questions.js <aif|clf|soa|saa|dea|dva>\n' +
+    '  node tools/check-track-questions.js --track <aif|clf|soa|saa|dea|dva|aib>\n' +
+    '  node tools/check-track-questions.js <aif|clf|soa|saa|dea|dva|aib>\n' +
     '  node tools/check-track-questions.js --file <path> --global <windowVar> \\\n' +
     '    --min-total <n> --min-domain <1:26,2:26,...> --tasks <1.1,1.2,...> [--min-task <n>] [--max-answer-diff <n>]'
   );
