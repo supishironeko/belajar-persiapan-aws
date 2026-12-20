@@ -117,6 +117,93 @@ window.TRACK_SAA = {
           s: ['AWS KMS', 'AWS CloudHSM', 'AWS Certificate Manager (ACM)', 'Amazon S3', 'S3 Object Lock', 'Amazon Macie', 'AWS Backup', 'AWS Config', 'AWS CloudTrail', 'AWS Artifact', 'AWS Audit Manager']
         }
       ]
+    },
+    {
+      id: 'saa-d2',
+      n: 2,
+      name: 'Design Resilient Architectures',
+      idn: 'Arsitektur Tangguh',
+      weight: '26%',
+      one: 'Lepas ketergantungan antar komponen (SQS, SNS, EventBridge, Step Functions, serverless/container) lalu jaga HA & DR Multi-AZ/Region.',
+      to: 'Setelah sistem tangguh dan tidak punya single point of failure, optimalkan performa storage, compute, DB, jaringan, dan data di Domain 3.',
+      intro: 'Domain terbesar kedua (26%). Arsitek AWS harus mendesain sistem dengan asumsi komponen suatu saat pasti gagal. Kuncinya dua: pisahkan komponen agar skala independen (loose coupling), dan pastikan ketersediaan tinggi serta pemulihan bencana sesuai target RTO/RPO.',
+      from: '<b>Domain 1:</b> setiap komponen decoupled (API Gateway, Lambda, SQS, RDS) berjalan di dalam subnet aman dengan IAM role least privilege dan enkripsi KMS/TLS.',
+      next: '<b>Domain 3:</b> arsitektur yang sudah tangguh dan decoupled ini lalu di-tuning performanya di lapisan storage, compute, database, jaringan, dan analytics.',
+      flows: [
+        {
+          t: 'Pola decoupling & arsitektur event-driven',
+          s: [
+            ['API / Edge', 'CloudFront · API Gateway (REST/HTTP/WS) · ALB'],
+            ['Buffer & Fan-out', 'SQS (antrean) · SNS → SQS (fan-out) · EventBridge (routing)'],
+            ['Orkestrasi', 'Step Functions (Standard vs Express)'],
+            ['Compute Stateless', 'Lambda (≤15 mnt) · ECS/EKS (Fargate / EC2) · ASG'],
+            ['State & Cache', 'ElastiCache (session/cache) · DynamoDB · RDS/Aurora']
+          ],
+          lp: '<b>Pola favorit ujian:</b> <b>SNS fan-out ke beberapa SQS queue</b> dipakai saat satu event harus diproses independen oleh banyak microservice sekaligus.'
+        },
+        {
+          t: 'Tangga Disaster Recovery (RTO/RPO turun ↔ biaya naik)',
+          s: [
+            ['Backup & Restore', 'RTO/RPO jam; termurah, restore dari S3/AWS Backup'],
+            ['Pilot Light', 'RTO/RPO puluhan menit; data/DB replikasi aktif, compute mati'],
+            ['Warm Standby', 'RTO/RPO menit; versi skala kecil menyala terus, tinggal scale-up'],
+            ['Active-Active', 'RTO/RPO dekat nol; multi-Region melayani traffic penuh']
+          ],
+          lp: '<b>Jangan lupa:</b> pastikan <b>Service Quotas</b> di Region DR sudah dinaikkan sebelum bencana terjadi agar proses scale-out tidak kena throttling!'
+        }
+      ],
+      tasks: [
+        {
+          c: '2.1',
+          t: 'Desain arsitektur skalabel dan loosely coupled',
+          d: 'Membangun arsitektur multi-tier, microservices, serverless, container, caching, dan decoupling berbasis antrean/event.',
+          p: [
+            '<b>Stateless Microservices &amp; Multi-Tier</b>: pisahkan lapisan presentasi, aplikasi, dan data agar bisa <b>horizontal scaling</b> (scale out/in lewat Auto Scaling Group, lebih tahan gagal daripada <i>vertical scaling</i>). Buat tier web/app <b>stateless</b> dengan memindahkan sesi pengguna ke <b>Amazon ElastiCache</b> atau <b>Amazon DynamoDB</b>, dan file media ke <b>Amazon S3</b> atau <b>EFS</b>.',
+            '<b>Queuing &amp; Messaging (Loose Coupling)</b>: gunakan <b>Amazon SQS</b> untuk meredam lonjakan beban dan memisahkan produser dari konsumer. Bedakan <b>SQS Standard</b> (throughput hampir tak terbatas, <i>at-least-once</i>, urutan best-effort) vs <b>SQS FIFO</b> (urutan ketat <i>first-in-first-out</i> &amp; <i>exactly-once</i>, ada batas throughput default tanpa <i>high throughput mode</i>). Atur <b>Visibility Timeout</b> lebih besar dari waktu proses worker dan pasang <b>Dead-Letter Queue (DLQ)</b> untuk pesan gagal berulang. Gunakan <b>Amazon SNS fan-out ke beberapa SQS</b> untuk distribusi 1-ke-banyak, <b>Amazon EventBridge</b> untuk routing event berbasis aturan (AWS, kustom, SaaS), dan <b>Amazon MQ</b> jika aplikasi legacy wajib memakai protokol broker standar (JMS, AMQP, MQTT).',
+            '<b>API, Workflow &amp; Serverless</b>: ekspos API terkelola memakai <b>Amazon API Gateway</b> (REST/HTTP/WebSocket, throttling, caching) atau <b>AWS AppSync</b> (GraphQL). Orkestrasi alur multi-langkah dengan <b>AWS Step Functions</b> — bedakan <b>Standard</b> (hingga 1 tahun, audit penuh, <i>exactly-once</i>) vs <b>Express</b> (hingga 5 menit, volume tinggi/event streaming, <i>at-least-once</i>). Untuk komputasi tanpa server, kuasai batas <b>AWS Lambda</b>: timeout maks <b>15 menit</b>, memori hingga <b>10.240 MB</b> (CPU ikut naik proporsional dengan memori), <code>/tmp</code> hingga <b>10 GB</b>, serta beda <b>Reserved Concurrency</b> (batas maksimum &amp; jaminan kapasitas) vs <b>Provisioned Concurrency</b> (menghilangkan <i>cold start</i>).',
+            '<b>Containers (ECS / EKS / Fargate)</b>: kemas aplikasi ke container (simpan di <b>Amazon ECR</b>) dan jalankan di <b>Amazon ECS</b> (native AWS, paling sederhana) atau <b>Amazon EKS</b> (Kubernetes standar). Pilih <b>AWS Fargate launch type</b> untuk beban operasional minimal tanpa urus server EC2, atau <b>EC2 launch type</b> bila butuh kontrol OS, GPU/instance khusus, atau optimasi biaya penuh.',
+            '<b>Caching, Edge, Read Replicas &amp; Managed Services</b>: percepat konten &amp; API lewat <b>Amazon CloudFront</b> (CDN edge) atau <b>AWS Global Accelerator</b>, serta cache DB dengan <b>ElastiCache</b> / <b>DynamoDB DAX</b>. Gunakan <b>RDS/Aurora Read Replicas</b> untuk memecah beban baca berat. Pakai layanan terkelola khusus sesuai kebutuhan (<i>purpose-built</i>) seperti <b>AWS Transfer Family</b> (SFTP/FTPS/FTP langsung ke S3/EFS), <b>AWS Secrets Manager</b>, serta pilih tipe storage tepat (Object = S3, File = EFS/FSx, Block = EBS).'
+          ],
+          k: [
+            ['decouple microservices / absorb traffic spikes', '→ Amazon SQS (Standard vs FIFO + DLQ)'],
+            ['strict message ordering & exactly-once', '→ SQS FIFO (cek batas throughput / high throughput mode)'],
+            ['send one event to multiple independent queues', '→ SNS fan-out to SQS'],
+            ['route events from AWS/SaaS by JSON rules', '→ Amazon EventBridge'],
+            ['legacy app using JMS / AMQP / MQTT broker', '→ Amazon MQ'],
+            ['stateful long workflow vs high-volume <5 min workflow', '→ Step Functions Standard vs Express'],
+            ['eliminate Lambda cold starts', '→ Lambda Provisioned Concurrency'],
+            ['run containers with least operational overhead', '→ ECS/EKS on AWS Fargate'],
+            ['make web tier stateless across Auto Scaling', '→ simpan session di ElastiCache / DynamoDB'],
+            ['managed SFTP directly to S3 or EFS', '→ AWS Transfer Family']
+          ],
+          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'Amazon MQ', 'AWS Step Functions', 'Amazon API Gateway', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'Amazon CloudFront', 'Amazon ElastiCache', 'AWS Transfer Family']
+        },
+        {
+          c: '2.2',
+          t: 'Desain arsitektur High Availability & Fault Tolerant',
+          d: 'Menghilangkan single point of failure lintas AZ/Region, memilih strategi Disaster Recovery (RTO/RPO), dan meningkatkan reliabilitas aplikasi legacy.',
+          p: [
+            '<b>Eliminasi Single Point of Failure (Multi-AZ)</b>: sebarkan EC2 di beberapa Availability Zone dengan <b>Auto Scaling Group</b> di belakang <b>Elastic Load Balancer (ALB/NLB)</b> dan aktifkan <b>ELB Health Checks</b>. Pasang <b>NAT Gateway di setiap AZ</b> (bukan satu NAT bersama) agar kegagalan 1 AZ tidak memutus akses keluar AZ lain. Untuk database relasional, aktifkan <b>RDS Multi-AZ</b> (replikasi sinkron ke standby untuk failover otomatis) atau <b>Amazon Aurora</b> (6 salinan data otomatis di 3 AZ). Tambahkan <b>Amazon RDS Proxy</b> untuk connection pooling dan mempercepat waktu failover.',
+            '<b>Multi-Region Failover &amp; DNS</b>: gunakan <b>Amazon Route 53</b> dengan <b>Health Checks</b> dan <b>Failover routing</b> (Active-Passive) atau <b>Latency / Geoproximity / Weighted routing</b> (Active-Active), serta <b>AWS Global Accelerator</b> untuk failover lintas Region instan tanpa tertahan TTL DNS. Replikasi data lintas Region memakai <b>S3 Cross-Region Replication (CRR)</b>, <b>Aurora Global Database</b> (RPO &lt; 1 detik, promote &lt; 1 menit), <b>RDS Cross-Region Read Replicas</b>, atau <b>DynamoDB Global Tables</b> (active-active multi-Region).',
+            '<b>Immutable Infrastructure, Quotas &amp; Visibility</b>: terapkan <b>immutable infrastructure</b> (Golden AMI via EC2 Image Builder + Launch Template + CloudFormation) sehingga saat ada masalah cukup ganti instance baru alih-alih patching manual. Cek dan naikkan <b>Service Quotas</b> di Region standby agar failover tidak gagal karena batas kuota/throttling. Pantau alur request lintas microservice dengan <b>AWS X-Ray</b> (distributed tracing) dan <b>CloudWatch</b>.',
+            '<b>Reliabilitas aplikasi legacy (tanpa ubah kode) &amp; Purpose-Built AI</b>: untuk aplikasi monolithic/legacy yang tidak bisa dimodifikasi kodenya, gunakan <b>EC2 Auto Recovery</b> atau <b>ASG dengan min=1/max=1</b> di beberapa AZ + penyimpanan bersama <b>EFS/FSx</b>, <b>RDS Multi-AZ</b>, <b>AWS Storage Gateway</b>, atau <b>Route 53 health check</b>. Manfaatkan juga layanan AI terkelola (seperti <b>Amazon Comprehend</b> untuk analisis teks dan <b>Amazon Polly</b> untuk text-to-speech) agar tim tidak perlu mengelola infrastruktur ML sendiri.',
+            '<b>Tabel Keputusan Disaster Recovery (DR):</b><div class="scroll"><table class="stack"><thead><tr><th>Strategi DR</th><th>RTO / RPO Umum</th><th>Biaya &amp; Cara Kerja</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Strategi DR">Backup &amp; Restore</td><td data-l="RTO / RPO Umum">RTO: jam · RPO: jam</td><td data-l="Biaya &amp; Cara Kerja">Termurah; simpan backup/snapshot di S3 / AWS Backup lintas Region, lalu bangun ulang infra saat bencana</td><td data-l="Kapan Dipilih">Workload prioritas rendah / non-kritis yang toleran downtime beberapa jam</td></tr><tr><td data-l="Strategi DR">Pilot Light</td><td data-l="RTO / RPO Umum">RTO: 10–30+ mnt · RPO: menit</td><td data-l="Biaya &amp; Cara Kerja">Hemat; data/DB aktif direplikasi (mis. RDS replica / Aurora Global), server compute mati dan baru dinyalakan saat DR</td><td data-l="Kapan Dipilih">Keseimbangan biaya hemat dan kehilangan data minimal</td></tr><tr><td data-l="Strategi DR">Warm Standby</td><td data-l="RTO / RPO Umum">RTO: menit · RPO: detik–mnt</td><td data-l="Biaya &amp; Cara Kerja">Menengah; versi skala kecil dari stack penuh selalu menyala di Region DR, tinggal scale-out cepat</td><td data-l="Kapan Dipilih">Aplikasi bisnis penting yang butuh pemulihan cepat dalam hitungan menit</td></tr><tr><td data-l="Strategi DR">Multi-Site Active-Active</td><td data-l="RTO / RPO Umum">RTO: ~0 · RPO: ~0</td><td data-l="Biaya &amp; Cara Kerja">Termahal; semua Region aktif melayani traffic produksi penuh (Route 53 + DynamoDB Global Tables / Aurora Global)</td><td data-l="Kapan Dipilih">Sistem mission-critical yang tidak boleh downtime sama sekali</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['no single point of failure across AZs', '→ Multi-AZ ASG + ELB + NAT GW per AZ + RDS Multi-AZ'],
+            ['connection pooling & faster RDS failover', '→ Amazon RDS Proxy'],
+            ['multi-Region active-active NoSQL / SQL', '→ DynamoDB Global Tables / Aurora Global Database'],
+            ['standby Region failover hits capacity limit', '→ naikkan AWS Service Quotas di standby Region'],
+            ['trace latency across distributed microservices', '→ AWS X-Ray'],
+            ['lowest-cost DR tolerating hours of downtime', '→ Backup & Restore'],
+            ['DB replicated continuously, compute off until failover', '→ Pilot Light'],
+            ['scaled-down full copy always running in DR Region', '→ Warm Standby'],
+            ['near-zero RTO and RPO across Regions', '→ Multi-Site Active-Active'],
+            ['highly available legacy app without code changes', '→ ASG (min/max=1) multi-AZ / EC2 Auto Recovery + EFS/FSx']
+          ],
+          s: ['Amazon Route 53', 'Elastic Load Balancing (ELB)', 'Amazon EC2 Auto Scaling', 'Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon DynamoDB', 'AWS Backup', 'AWS X-Ray', 'AWS CloudFormation', 'Amazon Comprehend', 'Amazon Polly']
+        }
+      ]
     }
   ],
   services: [],
