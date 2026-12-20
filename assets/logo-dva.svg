@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" width="280" height="68" role="img" aria-label="DVA-C02 Developer Associate">
+  <defs>
+    <linearGradient id="dva-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2228"/>
+      <stop offset="100%" stop-color="#0b0c0d"/>
+    </linearGradient>
+    <linearGradient id="dva-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4b3e"/>
+      <stop offset="100%" stop-color="#e8251a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Original 4-domain Developer code & CI/CD mark (no AWS trademarks) -->
+  <g transform="translate(2,4)">
+    <rect x="0" y="0" width="60" height="60" rx="14" fill="url(#dva-tile)" stroke="#2f363c" stroke-width="1.5"/>
+    <!-- Subtle top red accent bar -->
+    <rect x="16" y="0" width="28" height="3" rx="1.5" fill="#e8251a"/>
+    <!-- Outer developer lifecycle frame -->
+    <rect x="12" y="14" width="36" height="34" rx="7" fill="none" stroke="#6b7783" stroke-width="1.5" stroke-opacity="0.7"/>
+    <!-- Code brackets < > -->
+    <polyline points="23,24 16,31 23,38" fill="none" stroke="#eef1f3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="37,24 44,31 37,38" fill="none" stroke="#eef1f3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Red developer slash / deploy spark -->
+    <line x1="33" y1="21.5" x2="27" y2="40.5" stroke="url(#dva-red)" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Four domain corner nodes (Develop, Security, Deploy, Troubleshoot) -->
+    <circle cx="15" cy="17" r="2.6" fill="#eef1f3"/>
+    <circle cx="45" cy="17" r="2.6" fill="#eef1f3"/>
+    <circle cx="15" cy="45" r="2.6" fill="#eef1f3"/>
+    <circle cx="45" cy="45" r="2.6" fill="#eef1f3"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Inter Tight', Inter, system-ui, -apple-system, sans-serif">
+    <text x="76" y="38" fill="#ffffff" font-size="32" font-weight="700" letter-spacing="-0.6">DVA<tspan fill="#e8251a">-</tspan>C02</text>
+    <text x="77" y="56" fill="#b9c3cc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.95">DEVELOPER ASSOCIATE</text>
+  </g>
+</svg>

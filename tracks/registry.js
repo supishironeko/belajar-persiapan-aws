@@ -119,6 +119,29 @@
         questions: 'DEA_QUESTIONS',
         mindmap: 'DEA_MINDMAP'
       }
+    },
+    {
+      key: 'dva',
+      code: 'DVA-C02',
+      name: 'AWS Certified Developer - Associate',
+      shortName: 'Developer',
+      level: 'Associate',
+      logo: 'assets/logo-dva.svg',
+      desc: 'Peta 4 domain pengembangan aplikasi AWS (development, keamanan, deployment CI/CD, troubleshooting & optimasi), mind map, latihan soal EN/ID, dan kamus layanan.',
+      scoresKey: 'dva_c02_scores',
+      langKey: 'dva_c02_lang',
+      searchPlaceholder: 'contoh: Lambda, DynamoDB, API Gateway, X-Ray',
+      inline: false,
+      scripts: [
+        'tracks/dva-c02.js',
+        'tracks/dva-c02-questions.js',
+        'tracks/dva-c02-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_DVA',
+        questions: 'DVA_QUESTIONS',
+        mindmap: 'DVA_MINDMAP'
+      }
     }
   ];
 
