@@ -3676,5 +3676,959 @@ window.SAA_QUESTIONS = [
       en: 'Fast automated online bulk transfer/sync between on-prem NFS/SMB and S3/EFS/FSx → AWS DataSync.',
       id: 'Transfer/sinkronisasi massal online cepat on-prem NFS/SMB ke S3/EFS/FSx → AWS DataSync.'
     }
+  },
+
+  // ===================== DOMAIN 4: Design Cost-Optimized Architectures (28 questions) =====================
+  {
+    id: 'saa-d4-01',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A media platform stores 150 TB of user-uploaded documents in Amazon S3. Some documents become viral overnight and are accessed millions of times, while others go untouched for months and then suddenly become active again. The company wants the MOST cost-effective S3 storage class with zero retrieval fees and no operational effort to predict access patterns. Which storage class should they choose?',
+      id: 'Sebuah platform media menyimpan 150 TB dokumen unggahan pengguna di Amazon S3. Sebagian dokumen mendadak viral dan diakses jutaan kali, sementara lainnya tidak disentuh berbulan-bulan lalu tiba-tiba aktif lagi. Perusahaan menginginkan kelas penyimpanan S3 yang PALING hemat biaya tanpa biaya retrieval dan tanpa repot memprediksi pola akses. Kelas penyimpanan mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' },
+      { en: 'Amazon S3 Standard-IA', id: 'Amazon S3 Standard-IA' },
+      { en: 'Amazon S3 Glacier Flexible Retrieval', id: 'Amazon S3 Glacier Flexible Retrieval' },
+      { en: 'Amazon S3 Standard', id: 'Amazon S3 Standard' }
+    ],
+    answer: 0,
+    why: {
+      en: 'S3 Intelligent-Tiering automatically monitors object access patterns and moves objects seamlessly between Frequent, Infrequent, and Archive Instant Access tiers for a small monthly monitoring fee, with ZERO retrieval charges—ideal for unknown or changing access patterns.',
+      id: 'S3 Intelligent-Tiering memantau pola akses secara otomatis dan memindahkan objek antar tier Frequent, Infrequent, hingga Archive Instant Access dengan biaya monitoring bulanan kecil dan NOL biaya retrieval—paling ideal untuk pola akses tak terduga.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Standard-IA charges per-GB retrieval fees and has a 30-day minimum storage duration, which becomes expensive when documents suddenly go viral.', id: 'S3 Standard-IA mengenakan biaya retrieval per GB dan durasi minimum 30 hari, sehingga mahal saat dokumen mendadak sering diakses.' },
+      { en: 'Glacier Flexible Retrieval has minutes-to-hours restore delays and retrieval charges, unsuitable for sudden viral access.', id: 'Glacier Flexible Retrieval punya jeda restore menit–jam dan biaya retrieval, tidak cocok untuk dokumen yang mendadak aktif.' },
+      { en: 'Keeping all 150 TB in S3 Standard wastes money on cold objects that sit untouched for months.', id: 'Menyimpan seluruh 150 TB di S3 Standard memboroskan biaya untuk objek yang menganggur berbulan-bulan.' }
+    ],
+    keywords: [
+      ['no operational effort to predict access patterns', 'pola akses tidak diketahui / berubah-ubah', 'Pilih Amazon S3 Intelligent-Tiering'],
+      ['zero retrieval fees', 'tanpa biaya retrieval', 'S3 Intelligent-Tiering']
+    ],
+    tip: {
+      en: 'Unknown or changing S3 access patterns + zero retrieval fees → Amazon S3 Intelligent-Tiering.',
+      id: 'Pola akses S3 tak diketahui/berubah-ubah + tanpa biaya retrieval → Amazon S3 Intelligent-Tiering.'
+    }
+  },
+  {
+    id: 'saa-d4-02',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A photo-sharing application stores original high-resolution master photos in Amazon S3 Standard and generates secondary preview thumbnails that are rarely accessed after 30 days. If a thumbnail is ever lost due to an Availability Zone outage, it can be easily regenerated from the original master photo. Which S3 storage class is the MOST cost-effective for these thumbnails?',
+      id: 'Sebuah aplikasi berbagi foto menyimpan foto master resolusi tinggi asli di Amazon S3 Standard dan membuat thumbnail pratinjau sekunder yang jarang diakses setelah 30 hari. Jika thumbnail hilang akibat gangguan satu Availability Zone, thumbnail dapat dengan mudah dibuat ulang dari foto master aslinya. Kelas penyimpanan S3 mana yang PALING hemat biaya untuk thumbnail ini?'
+    },
+    options: [
+      { en: 'Amazon S3 Standard-IA', id: 'Amazon S3 Standard-IA' },
+      { en: 'Amazon S3 One Zone-IA', id: 'Amazon S3 One Zone-IA' },
+      { en: 'Amazon S3 Standard', id: 'Amazon S3 Standard' },
+      { en: 'Amazon S3 Glacier Deep Archive', id: 'Amazon S3 Glacier Deep Archive' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon S3 One Zone-IA stores infrequently accessed data in a single Availability Zone at ~20% lower cost than S3 Standard-IA while still providing millisecond access—purpose-built for easily recreatable secondary data like thumbnails.',
+      id: 'Amazon S3 One Zone-IA menyimpan data jarang diakses di satu Availability Zone dengan harga ~20% lebih murah dari S3 Standard-IA sambil tetap memberi akses milidetik—dirancang khusus untuk data sekunder yang mudah dibuat ulang seperti thumbnail.'
+    },
+    wrong: [
+      { en: 'S3 Standard-IA replicates across at least 3 AZs and costs ~20% more than One Zone-IA, which is unnecessary for easily recreatable thumbnails.', id: 'S3 Standard-IA mereplikasi di minimal 3 AZ dan ~20% lebih mahal, padahal thumbnail mudah dibuat ulang.' },
+      { en: '', id: '' },
+      { en: 'S3 Standard is the most expensive general storage class and unnecessary for rarely accessed thumbnails.', id: 'S3 Standard jauh lebih mahal dan tidak diperlukan untuk thumbnail yang jarang diakses.' },
+      { en: 'Glacier Deep Archive takes 12–48 hours to restore and cannot serve live web preview thumbnails.', id: 'Glacier Deep Archive butuh 12–48 jam untuk restore, tidak bisa menyajikan thumbnail web.' }
+    ],
+    keywords: [
+      ['rarely accessed after 30 days', 'jarang diakses (IA)', 'Cocok dengan kelas Infrequent Access'],
+      ['easily regenerated from the original master photo', 'data bisa dibuat ulang', 'Pilih S3 One Zone-IA (20% lebih murah dari Standard-IA)']
+    ],
+    tip: {
+      en: 'Infrequently accessed + easily recreatable secondary data (thumbnails) → Amazon S3 One Zone-IA.',
+      id: 'Jarang diakses + data sekunder mudah dibuat ulang (thumbnail) → Amazon S3 One Zone-IA.'
+    }
+  },
+  {
+    id: 'saa-d4-03',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A hospital archives medical imaging scans in Amazon S3 for 5 years. Scans older than 90 days are accessed only once per quarter on average, but whenever a doctor requests an archived scan, it MUST load immediately in milliseconds. Which S3 storage class meets both the latency and cost-optimization goals?',
+      id: 'Sebuah rumah sakit mengarsipkan hasil pemindaian medis di Amazon S3 selama 5 tahun. Pemindaian yang berumur lebih dari 90 hari rata-rata hanya diakses sekali per kuartal, tetapi setiap kali dokter meminta arsip pemindaian tersebut, file WAJIB langsung terbuka dalam milidetik. Kelas penyimpanan S3 mana yang memenuhi syarat latensi sekaligus hemat biaya?'
+    },
+    options: [
+      { en: 'Amazon S3 Glacier Deep Archive', id: 'Amazon S3 Glacier Deep Archive' },
+      { en: 'Amazon S3 Glacier Flexible Retrieval', id: 'Amazon S3 Glacier Flexible Retrieval' },
+      { en: 'Amazon S3 Glacier Instant Retrieval', id: 'Amazon S3 Glacier Instant Retrieval' },
+      { en: 'Amazon S3 Standard', id: 'Amazon S3 Standard' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon S3 Glacier Instant Retrieval delivers the lowest-cost archive storage for long-lived data accessed roughly once a quarter (90-day minimum) while still serving objects instantaneously in milliseconds.',
+      id: 'Amazon S3 Glacier Instant Retrieval memberi biaya arsip sangat rendah untuk data jangka panjang yang diakses sekitar sekali per kuartal (minimum 90 hari) sambil tetap menyajikan objek instan dalam milidetik.'
+    },
+    wrong: [
+      { en: 'Glacier Deep Archive requires 12–48 hours to restore objects, failing the millisecond requirement.', id: 'Glacier Deep Archive butuh 12–48 jam untuk restore, gagal memenuhi syarat milidetik.' },
+      { en: 'Glacier Flexible Retrieval takes minutes to hours to restore objects asynchronously, failing millisecond retrieval.', id: 'Glacier Flexible Retrieval butuh menit hingga jam untuk restore, bukan milidetik.' },
+      { en: '', id: '' },
+      { en: 'S3 Standard is significantly more expensive than Glacier Instant Retrieval for data accessed once per quarter.', id: 'S3 Standard jauh lebih mahal dibanding Glacier Instant Retrieval untuk data yang hanya dibuka sekali per kuartal.' }
+    ],
+    keywords: [
+      ['accessed only once per quarter', 'arsip diakses 1x per kuartal (≥90 hari)', 'Glacier Instant Retrieval'],
+      ['MUST load immediately in milliseconds', 'wajib retrieval milidetik instan', 'Amazon S3 Glacier Instant Retrieval']
+    ],
+    tip: {
+      en: 'Archive accessed once per quarter + MUST retrieve in milliseconds → Amazon S3 Glacier Instant Retrieval.',
+      id: 'Arsip diakses 1x/kuartal + WAJIB retrieval milidetik → Amazon S3 Glacier Instant Retrieval.'
+    }
+  },
+  {
+    id: 'saa-d4-04',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A financial services firm must retain regulatory audit logs in Amazon S3 for 7 years. Logs are actively queried for the first 30 days and are almost never accessed afterward; if an auditor ever requests old logs, a 24-hour retrieval window is acceptable. Meanwhile, failed large uploads have left orphaned multipart fragments accumulating charges. Which S3 Lifecycle configuration is MOST cost-effective?',
+      id: 'Sebuah perusahaan jasa keuangan wajib menyimpan log audit regulasi di Amazon S3 selama 7 tahun. Log aktif di-query selama 30 hari pertama dan hampir tidak pernah diakses sesudahnya; bila auditor meminta log lama, waktu ambil 24 jam dapat diterima. Sementara itu, upload besar yang gagal meninggalkan fragmen multipart yatim yang terus menagih biaya. Konfigurasi S3 Lifecycle mana yang PALING hemat biaya?'
+    },
+    options: [
+      { en: 'Keep all logs in S3 Standard-IA for 7 years and manually delete multipart fragments each quarter.', id: 'Simpan seluruh log di S3 Standard-IA selama 7 tahun lalu hapus fragmen multipart secara manual tiap kuartal.' },
+      { en: 'Transition logs to S3 One Zone-IA after 30 days and disable multipart uploads.', id: 'Pindahkan log ke S3 One Zone-IA setelah 30 hari dan matikan multipart upload.' },
+      { en: 'Replicate all logs to a second Region in S3 Standard and delete them after 30 days in the primary Region.', id: 'Replikasikan semua log ke Region kedua di S3 Standard lalu hapus setelah 30 hari di Region utama.' },
+      { en: 'Configure an S3 Lifecycle rule to transition logs to S3 Glacier Deep Archive after 30 days, expire them after 7 years, and add an AbortIncompleteMultipartUpload rule (for example, after 7 days).', id: 'Konfigurasikan S3 Lifecycle rule untuk memindahkan log ke S3 Glacier Deep Archive setelah 30 hari, kedaluwarsakan setelah 7 tahun, dan tambahkan aturan AbortIncompleteMultipartUpload (misalnya setelah 7 hari).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'S3 Glacier Deep Archive is the lowest-cost storage class in AWS (ideal for 7-year compliance archives where 12–48 hour retrieval is acceptable), and AbortIncompleteMultipartUpload automatically cleans up orphaned upload parts that otherwise incur ongoing storage fees.',
+      id: 'S3 Glacier Deep Archive adalah kelas penyimpanan termurah di AWS (ideal untuk arsip 7 tahun dengan jendela ambil 12–48 jam), dan aturan AbortIncompleteMultipartUpload otomatis membersihkan pecahan upload gagal agar tidak terus menagih biaya.'
+    },
+    wrong: [
+      { en: 'S3 Standard-IA is many times more expensive than Glacier Deep Archive over 7 years, and manual cleanup adds operational overhead.', id: 'S3 Standard-IA jauh lebih mahal daripada Glacier Deep Archive selama 7 tahun, dan pembersihan manual merepotkan.' },
+      { en: 'One Zone-IA risks losing mandatory compliance audit logs if an AZ fails and costs far more than Deep Archive.', id: 'One Zone-IA berisiko kehilangan log audit kepatuhan bila satu AZ gagal dan jauh lebih mahal dari Deep Archive.' },
+      { en: 'Keeping 7-year archives in S3 Standard in another Region is expensive and fails cost optimization.', id: 'Menyimpan arsip 7 tahun di S3 Standard di Region lain sangat mahal dan tidak efisien.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['retain regulatory audit logs in Amazon S3 for 7 years', 'arsip 7 tahun', 'S3 Glacier Deep Archive (termurah)'],
+      ['24-hour retrieval window is acceptable', 'retrieval 12–48 jam OK', 'Glacier Deep Archive + AbortIncompleteMultipartUpload']
+    ],
+    tip: {
+      en: 'Lowest-cost 7–10 yr archive (12–48h restore OK) → S3 Glacier Deep Archive + Lifecycle AbortIncompleteMultipartUpload.',
+      id: 'Arsip 7–10 thn termurah (restore 12–48 jam OK) → S3 Glacier Deep Archive + Lifecycle AbortIncompleteMultipartUpload.'
+    }
+  },
+  {
+    id: 'saa-d4-05',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A climate institute shares a 200 TB open satellite imagery dataset stored in Amazon S3 with external researchers worldwide who have their own AWS accounts. Data transfer outbound costs from researchers downloading terabytes of imagery have exceeded the institute budget. How can the institute keep hosting the dataset while shifting download request and data transfer costs to the researchers?',
+      id: 'Sebuah lembaga iklim membagikan dataset citra satelit terbuka 200 TB di Amazon S3 kepada peneliti eksternal di seluruh dunia yang punya akun AWS sendiri. Biaya data transfer keluar dari peneliti yang mengunduh terabyte citra melebihi anggaran lembaga. Bagaimana cara tetap menghosting dataset sambil mengalihkan biaya request unduhan dan data transfer ke para peneliti?'
+    },
+    options: [
+      { en: 'Enable Amazon S3 Requester Pays on the bucket so authenticated AWS requesters pay for their own requests and data transfer while the institute pays only for storage.', id: 'Aktifkan Amazon S3 Requester Pays pada bucket agar peminta yang terautentikasi AWS membayar biaya request dan data transfer mereka sendiri sementara lembaga hanya membayar biaya penyimpanan.' },
+      { en: 'Move the dataset to Amazon EFS and share the mount target publicly.', id: 'Pindahkan dataset ke Amazon EFS lalu bagikan mount target secara publik.' },
+      { en: 'Enable S3 Transfer Acceleration on the bucket so downloads become free.', id: 'Aktifkan S3 Transfer Acceleration pada bucket agar unduhan menjadi gratis.' },
+      { en: 'Enable S3 Versioning on the bucket.', id: 'Aktifkan S3 Versioning pada bucket.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'S3 Requester Pays shifts request and data-transfer charges from the bucket owner to the authenticated AWS requester making the download, leaving the bucket owner paying only for object storage.',
+      id: 'S3 Requester Pays mengalihkan biaya request dan data transfer dari pemilik bucket ke peminta AWS terautentikasi yang mengunduh data, sehingga pemilik bucket hanya membayar biaya penyimpanan objek.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'EFS is VPC-private NFS storage, much more expensive per GB than S3, and cannot shift egress costs to external AWS accounts.', id: 'EFS adalah NFS privat VPC, jauh lebih mahal per GB dari S3, dan tidak mengalihkan biaya egress ke akun luar.' },
+      { en: 'S3 Transfer Acceleration adds an extra fee per GB rather than making downloads free or shifting cost.', id: 'S3 Transfer Acceleration justru menambah biaya per GB, bukan menggratiskan atau mengalihkan biaya.' },
+      { en: 'S3 Versioning keeps older object versions and increases storage cost rather than shifting transfer costs.', id: 'S3 Versioning menyimpan versi lama objek dan justru menambah biaya storage.' }
+    ],
+    keywords: [
+      ['external researchers worldwide who have their own AWS accounts', 'pengunduh punya akun AWS sendiri', 'Syarat S3 Requester Pays (harus terautentikasi)'],
+      ['shifting download request and data transfer costs to the researchers', 'alihkan biaya unduh/transfer ke peminta', 'Aktifkan S3 Requester Pays']
+    ],
+    tip: {
+      en: 'Make authenticated AWS downloaders pay S3 request & transfer costs → S3 Requester Pays.',
+      id: 'Buat pengunduh AWS terautentikasi membayar biaya request & transfer S3 → S3 Requester Pays.'
+    }
+  },
+  {
+    id: 'saa-d4-06',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A company stores 60 TB of shared Linux project files on Amazon EFS Standard, and monitoring shows that 85% of files have not been touched in over 30 days. Additionally, dozens of EC2 instances still run older 2 TB gp2 EBS volumes provisioned only to get 6,000 IOPS. Which two storage optimizations deliver immediate cost savings with minimal operational effort?',
+      id: 'Sebuah perusahaan menyimpan 60 TB file proyek Linux bersama di Amazon EFS Standard, dan pemantauan menunjukkan 85% file tidak disentuh lebih dari 30 hari. Selain itu, puluhan instance EC2 masih memakai volume EBS gp2 berukuran 2 TB hanya demi mendapatkan 6.000 IOPS. Dua optimasi storage mana yang langsung menghemat biaya dengan usaha operasional minimal?'
+    },
+    options: [
+      { en: 'Copy all EFS files to EC2 Instance Store and upgrade gp2 volumes to io2 Block Express.', id: 'Salin semua file EFS ke EC2 Instance Store dan upgrade volume gp2 ke io2 Block Express.' },
+      { en: 'Enable EFS Lifecycle Management to automatically transition files untouched for 30 days to EFS Infrequent Access (IA), and migrate gp2 volumes online to gp3 with right-sized storage and provisioned 6,000 IOPS.', id: 'Aktifkan EFS Lifecycle Management untuk otomatis memindahkan file tak disentuh 30 hari ke EFS Infrequent Access (IA), serta migrasikan volume gp2 secara online ke gp3 dengan ukuran storage pas dan provisioned 6.000 IOPS.' },
+      { en: 'Migrate EFS to FSx for Lustre and replace gp2 boot volumes with sc1 HDD.', id: 'Migrasikan EFS ke FSx for Lustre dan ganti volume boot gp2 dengan sc1 HDD.' },
+      { en: 'Disable EFS encryption and delete all EBS snapshots.', id: 'Matikan enkripsi EFS dan hapus semua snapshot EBS.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'EFS Lifecycle Management seamlessly moves cold files to EFS IA (or Archive) for up to 90%+ lower storage cost while keeping the same mount path. Migrating gp2 to gp3 online decouples IOPS from volume size so you do not need to over-provision 2 TB just to get 6,000 IOPS.',
+      id: 'EFS Lifecycle Management memindahkan file dingin otomatis ke EFS IA/Archive dengan penghematan hingga >90% tanpa ubah path mount. Migrasi online gp2 ke gp3 memisahkan IOPS dari ukuran disk sehingga tidak perlu over-provision 2 TB hanya demi 6.000 IOPS.'
+    },
+    wrong: [
+      { en: 'Instance Store is ephemeral and loses data on stop/terminate, and io2 Block Express is far more expensive than gp3.', id: 'Instance Store bersifat sementara (hilang saat stop/terminate), dan io2 Block Express jauh lebih mahal dari gp3.' },
+      { en: '', id: '' },
+      { en: 'FSx for Lustre is high-cost HPC storage, and EBS sc1 HDD cannot be used as a boot volume.', id: 'FSx for Lustre mahal untuk arsip proyek biasa, dan EBS sc1 tidak dapat dipakai sebagai boot volume.' },
+      { en: 'Disabling encryption does not save money and violates security; deleting all snapshots destroys recoverability.', id: 'Mematikan enkripsi tidak menghemat biaya dan melanggar keamanan; menghapus semua snapshot merusak pemulihan.' }
+    ],
+    keywords: [
+      ['85% of files have not been touched in over 30 days', 'file EFS jarang disentuh', 'Aktifkan EFS Lifecycle Management ke IA'],
+      ['gp2 EBS volumes provisioned only to get 6,000 IOPS', 'gp2 over-provisioned demi IOPS', 'Migrasi ke gp3 (IOPS terpisah dari kapasitas)']
+    ],
+    tip: {
+      en: 'Cut EFS cost → EFS Lifecycle to IA/Archive; Cut gp2 cost → Migrate to gp3 (decoupled IOPS & throughput).',
+      id: 'Hemat biaya EFS → EFS Lifecycle ke IA/Archive; Hemat biaya gp2 → Migrasi ke gp3 (IOPS & throughput independen).'
+    }
+  },
+  {
+    id: 'saa-d4-07',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A FinOps team manages 20 AWS accounts under AWS Organizations and needs the MOST granular, line-item hourly cost and usage data exported automatically to Amazon S3 for SQL analysis by cost-allocation tag using Amazon Athena, plus automated email alerts whenever any department forecast exceeds $5,000/month. Which two AWS cost management tools should they configure?',
+      id: 'Sebuah tim FinOps mengelola 20 akun AWS di bawah AWS Organizations dan membutuhkan data biaya dan pemakaian per jam yang PALING rinci per item diekspor otomatis ke Amazon S3 untuk analisis SQL berdasarkan cost-allocation tag memakai Amazon Athena, plus alert email otomatis setiap kali prediksi departemen melewati $5.000/bulan. Dua alat manajemen biaya AWS mana yang harus dikonfigurasi?'
+    },
+    options: [
+      { en: 'AWS Pricing Calculator and AWS Trusted Advisor.', id: 'AWS Pricing Calculator dan AWS Trusted Advisor.' },
+      { en: 'Amazon CloudWatch Logs and AWS Config.', id: 'Amazon CloudWatch Logs dan AWS Config.' },
+      { en: 'AWS Cost and Usage Report (CUR) delivered to S3 for Athena analysis, and AWS Budgets for forecasted $5,000 threshold alerts.', id: 'AWS Cost and Usage Report (CUR) yang dikirim ke S3 untuk analisis Athena, dan AWS Budgets untuk alert ambang prediksi $5.000.' },
+      { en: 'AWS Cost Explorer only, because Cost Explorer exports raw Parquet files to S3 and sends forecast alerts without Budgets.', id: 'AWS Cost Explorer saja, karena Cost Explorer mengekspor file Parquet mentah ke S3 dan mengirim alert prediksi tanpa Budgets.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Cost and Usage Report (CUR) provides the most granular billing line-item dataset delivered automatically to S3 (Parquet/CSV) ready for Athena/Quick (QuickSight), while AWS Budgets tracks actual and forecasted spend against thresholds and triggers alerts or automated actions.',
+      id: 'AWS Cost and Usage Report (CUR) menyediakan dataset tagihan paling rinci per item yang otomatis dikirim ke S3 siap di-query Athena/Quick (QuickSight), sementara AWS Budgets memantau biaya aktual maupun prediksi serta mengirim alert otomatis.'
+    },
+    wrong: [
+      { en: 'Pricing Calculator estimates future architecture costs prior to deployment, not actual hourly line-item billing exports.', id: 'Pricing Calculator untuk estimasi sebelum deploy, bukan laporan tagihan aktual per jam.' },
+      { en: 'CloudWatch Logs and AWS Config do not produce granular AWS billing line-item exports or monthly spend budget forecasts.', id: 'CloudWatch Logs dan AWS Config tidak menghasilkan ekspor tagihan rinci maupun alert anggaran bulanan.' },
+      { en: '', id: '' },
+      { en: 'Cost Explorer visualizes trends in the console/API, but CUR is the most granular S3 export and AWS Budgets handles threshold alerting.', id: 'Cost Explorer untuk visualisasi tren di konsol, sedangkan ekspor paling rinci ke S3 adalah CUR dan alert batas anggaran adalah AWS Budgets.' }
+    ],
+    keywords: [
+      ['MOST granular, line-item hourly cost and usage data exported automatically to Amazon S3', 'data tagihan paling rinci ke S3', 'AWS Cost and Usage Report (CUR)'],
+      ['automated email alerts whenever any department forecast exceeds $5,000/month', 'alert saat prediksi biaya lewat batas', 'AWS Budgets']
+    ],
+    tip: {
+      en: 'Most granular S3 billing export → CUR; Spend/forecast threshold alerts → AWS Budgets; Visual trends → Cost Explorer.',
+      id: 'Ekspor tagihan paling rinci ke S3 → CUR; Alert batas biaya/prediksi → AWS Budgets; Tren visual → Cost Explorer.'
+    }
+  },
+  {
+    id: 'saa-d4-08',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An animation studio renders thousands of independent 3D video frames overnight on Amazon EC2. Each rendering job checkpoints its progress every 60 seconds to Amazon S3 and can safely resume on another server if an instance is reclaimed with 2 minutes notice. Which EC2 purchasing option delivers the LOWEST compute cost?',
+      id: 'Sebuah studio animasi merender ribuan frame video 3D independen di malam hari pada Amazon EC2. Setiap job rendering menyimpan checkpoint ke Amazon S3 tiap 60 detik dan aman dilanjutkan di server lain jika instance ditarik kembali dengan pemberitahuan 2 menit. Opsi pembelian EC2 mana yang memberikan biaya compute PALING rendah?'
+    },
+    options: [
+      { en: 'On-Demand Instances', id: 'On-Demand Instances' },
+      { en: 'EC2 Dedicated Hosts', id: 'EC2 Dedicated Hosts' },
+      { en: '3-Year All Upfront Standard Reserved Instances', id: 'Standard Reserved Instances 3 Tahun All Upfront' },
+      { en: 'Amazon EC2 Spot Instances (diversified across multiple instance types and AZs via an Auto Scaling group / Spot Fleet)', id: 'Amazon EC2 Spot Instances (didiversifikasi lintas beberapa tipe instance dan AZ lewat Auto Scaling group / Spot Fleet)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'EC2 Spot Instances offer up to ~90% discount off On-Demand pricing for stateless, fault-tolerant, interruptible workloads like 3D rendering and batch jobs that checkpoint to S3 and tolerate a 2-minute interruption notice.',
+      id: 'EC2 Spot Instances memberi diskon hingga ~90% dari harga On-Demand untuk workload stateless, fault-tolerant, dan tahan interupsi seperti rendering 3D/batch yang menyimpan checkpoint ke S3 dan siap dengan notifikasi 2 menit.'
+    },
+    wrong: [
+      { en: 'On-Demand pays full undiscounted rates.', id: 'On-Demand membayar tarif penuh tanpa diskon.' },
+      { en: 'Dedicated Hosts are expensive physical servers meant for BYOL licensing or compliance isolation.', id: 'Dedicated Hosts adalah server fisik mahal untuk lisensi BYOL atau isolasi kepatuhan.' },
+      { en: '3-year RIs require paying 24/7 even when the studio only renders overnight and still cost far more per hour than Spot.', id: 'RI 3 tahun mewajibkan komitmen 24/7 walau studio hanya merender malam hari dan tetap lebih mahal dari Spot.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['checkpoints its progress every 60 seconds to Amazon S3 and can safely resume', 'stateless & tahan interupsi', 'Sangat cocok dengan EC2 Spot Instances'],
+      ['LOWEST compute cost', 'diskon hingga ~90%', 'Amazon EC2 Spot Instances']
+    ],
+    tip: {
+      en: 'Stateless, fault-tolerant, checkpointed batch/rendering/CI jobs at lowest cost → EC2 Spot Instances.',
+      id: 'Job batch/rendering/CI stateless & tahan interupsi termurah → EC2 Spot Instances.'
+    }
+  },
+  {
+    id: 'saa-d4-09',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A SaaS company currently runs a steady 24/7 baseline of 60 m6i.xlarge EC2 instances in us-east-1, but plans to modernize those services onto AWS Fargate and AWS Lambda across multiple AWS Regions over the next 18 months. Which purchasing option provides significant savings while automatically following their shift from EC2 to Fargate and Lambda?',
+      id: 'Sebuah perusahaan SaaS saat ini menjalankan baseline stabil 24/7 sebanyak 60 instance EC2 m6i.xlarge di us-east-1, tetapi berencana memodernisasi layanan tersebut ke AWS Fargate dan AWS Lambda di beberapa AWS Region selama 18 bulan ke depan. Opsi pembelian mana yang memberi penghematan besar sambil otomatis mengikuti peralihan dari EC2 ke Fargate dan Lambda?'
+    },
+    options: [
+      { en: 'Compute Savings Plans (1-year or 3-year commitment)', id: 'Compute Savings Plans (komitmen 1 tahun atau 3 tahun)' },
+      { en: 'EC2 Instance Savings Plans', id: 'EC2 Instance Savings Plans' },
+      { en: 'Standard Reserved Instances for m6i.xlarge in us-east-1', id: 'Standard Reserved Instances untuk m6i.xlarge di us-east-1' },
+      { en: 'On-Demand Capacity Reservations', id: 'On-Demand Capacity Reservations' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Compute Savings Plans automatically apply discounts across EC2 (any instance family, size, OS, tenancy, and AWS Region), AWS Fargate, AND AWS Lambda—making them the ideal choice when modernizing architectures.',
+      id: 'Compute Savings Plans otomatis menerapkan diskon ke EC2 (bebas famili, ukuran, OS, tenancy, dan Region), AWS Fargate, DAN AWS Lambda—pilihan ideal saat arsitektur akan berevolusi ke container/serverless.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'EC2 Instance Savings Plans lock you into one EC2 instance family in one Region and do NOT apply to Fargate or Lambda.', id: 'EC2 Instance Savings Plans mengikat ke satu famili EC2 di satu Region dan TIDAK berlaku untuk Fargate atau Lambda.' },
+      { en: 'Standard RIs lock you into m6i in us-east-1 and cannot apply to Fargate or Lambda.', id: 'Standard RI mengikat ke famili m6i di us-east-1 dan tidak berlaku untuk Fargate atau Lambda.' },
+      { en: 'On-Demand Capacity Reservations guarantee AZ capacity at full On-Demand rates and provide zero discount.', id: 'On-Demand Capacity Reservations hanya menjamin kapasitas AZ dengan tarif On-Demand penuh tanpa diskon.' }
+    ],
+    keywords: [
+      ['steady 24/7 baseline', 'komitmen 1/3 tahun', 'Savings Plans'],
+      ['modernize those services onto AWS Fargate and AWS Lambda across multiple AWS Regions', 'fleksibel EC2 → Fargate & Lambda lintas Region', 'Pilih Compute Savings Plans']
+    ],
+    tip: {
+      en: 'Compute discount covering EC2 + Fargate + Lambda across families & Regions → Compute Savings Plans.',
+      id: 'Diskon compute lintas EC2 + Fargate + Lambda, bebas famili & Region → Compute Savings Plans.'
+    }
+  },
+  {
+    id: 'saa-d4-10',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An enterprise runs a stable, unchanging core ERP fleet of 40 r7i.2xlarge Linux EC2 instances 24/7 in us-east-1 and has confirmed it will remain on the r7i family in us-east-1 for the next 3 years. They want a higher discount than Compute Savings Plans while still allowing flexible resizing within the r7i family (for example, changing from r7i.2xlarge to r7i.4xlarge). Which option fits best?',
+      id: 'Sebuah perusahaan menjalankan armada ERP inti stabil dan tak berubah sebanyak 40 instance EC2 Linux r7i.2xlarge 24/7 di us-east-1 dan memastikan akan tetap memakai famili r7i di us-east-1 selama 3 tahun ke depan. Mereka menginginkan diskon lebih besar daripada Compute Savings Plans sambil tetap bisa mengubah ukuran di dalam famili r7i (misalnya dari r7i.2xlarge ke r7i.4xlarge). Opsi mana yang paling pas?'
+    },
+    options: [
+      { en: 'EC2 Spot Instances', id: 'EC2 Spot Instances' },
+      { en: '3-Year EC2 Instance Savings Plans for the r7i family in us-east-1', id: 'EC2 Instance Savings Plans 3 Tahun untuk famili r7i di us-east-1' },
+      { en: '1-Year Convertible Reserved Instances', id: 'Convertible Reserved Instances 1 Tahun' },
+      { en: 'On-Demand Instances with AWS Budgets', id: 'On-Demand Instances dengan AWS Budgets' }
+    ],
+    answer: 1,
+    why: {
+      en: 'EC2 Instance Savings Plans offer the deepest Savings Plans discount (comparable to Standard RIs) in exchange for committing to a specific EC2 family (r7i) and Region (us-east-1), while automatically allowing size, OS, and tenancy flexibility within that family.',
+      id: 'EC2 Instance Savings Plans memberi diskon Savings Plans terbesar (setara Standard RI) dengan komitmen pada satu famili EC2 (r7i) dan satu Region (us-east-1), sembari tetap fleksibel berganti ukuran, OS, dan tenancy dalam famili tersebut.'
+    },
+    wrong: [
+      { en: 'Spot Instances can be interrupted with 2 minutes notice and are unsuitable for a 24/7 core ERP fleet.', id: 'Spot Instances bisa diinterupsi dengan pemberitahuan 2 menit dan tidak cocok untuk ERP inti 24/7.' },
+      { en: '', id: '' },
+      { en: '1-Year Convertible RIs provide a significantly smaller discount than a 3-year EC2 Instance Savings Plan.', id: 'Convertible RI 1 tahun memberi diskon jauh lebih kecil daripada EC2 Instance Savings Plan 3 tahun.' },
+      { en: 'AWS Budgets sends alerts but does not provide EC2 pricing discounts.', id: 'AWS Budgets hanya mengirim peringatan dan tidak memberi diskon harga EC2.' }
+    ],
+    keywords: [
+      ['remain on the r7i family in us-east-1 for the next 3 years', 'terikat 1 famili EC2 & 1 Region', 'EC2 Instance Savings Plans'],
+      ['higher discount than Compute Savings Plans while still allowing flexible resizing within the r7i family', 'diskon lebih tinggi + fleksibel ukuran dalam famili', '3-Year EC2 Instance Savings Plans']
+    ],
+    tip: {
+      en: 'Deeper discount locked to 1 EC2 family & 1 Region (flexible size/OS/tenancy) → EC2 Instance Savings Plans.',
+      id: 'Diskon lebih besar terikat 1 famili EC2 & 1 Region (fleksibel ukuran/OS/tenancy) → EC2 Instance Savings Plans.'
+    }
+  },
+  {
+    id: 'saa-d4-11',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A corporation must run legacy enterprise database software on Amazon EC2 using its existing Bring Your Own License (BYOL) contract, which is strictly licensed per physical CPU socket and core and requires visibility into underlying host sockets/cores plus tracking license limits automatically. Which EC2 tenancy and governance service should be used?',
+      id: 'Sebuah korporasi harus menjalankan software database enterprise legacy di Amazon EC2 memakai kontrak Bring Your Own License (BYOL) yang lisensinya dihitung ketat per socket dan core CPU fisik, serta butuh visibilitas ke socket/core host fisik dan pelacakan batas lisensi otomatis. Tenancy EC2 dan layanan tata kelola mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Shared Tenancy EC2 instances with AWS Trusted Advisor.', id: 'EC2 Shared Tenancy dengan AWS Trusted Advisor.' },
+      { en: 'EC2 Dedicated Instances with AWS Compute Optimizer.', id: 'EC2 Dedicated Instances dengan AWS Compute Optimizer.' },
+      { en: 'Amazon EC2 Dedicated Hosts paired with AWS License Manager.', id: 'Amazon EC2 Dedicated Hosts dipadukan dengan AWS License Manager.' },
+      { en: 'AWS Fargate Spot with AWS Budgets.', id: 'AWS Fargate Spot dengan AWS Budgets.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'EC2 Dedicated Hosts give you an entire physical server with visibility and control over physical sockets and cores (required for BYOL per-socket/per-core software agreements), and AWS License Manager tracks and enforces those license rules automatically.',
+      id: 'EC2 Dedicated Hosts memberikan satu server fisik utuh dengan visibilitas penuh ke jumlah socket dan core fisik (syarat kontrak BYOL per-socket/per-core), sementara AWS License Manager melacak dan menegakkan aturan lisensi secara otomatis.'
+    },
+    wrong: [
+      { en: 'Shared tenancy runs on multi-tenant hardware and does not satisfy per-socket/per-core BYOL licensing.', id: 'Shared tenancy berbagi server fisik dengan pelanggan lain dan tidak memenuhi syarat lisensi BYOL per-socket/core.' },
+      { en: 'Dedicated Instances isolate your VM on single-tenant hardware, but do NOT expose physical socket/core counts or bind instances to a specific physical host like Dedicated Hosts.', id: 'Dedicated Instances tidak memberikan visibilitas jumlah socket/core fisik atau kontrol penempatan host seperti Dedicated Hosts.' },
+      { en: '', id: '' },
+      { en: 'Fargate Spot is serverless container compute and cannot host per-socket BYOL VM software.', id: 'Fargate Spot adalah container serverless, bukan host fisik untuk lisensi VM BYOL.' }
+    ],
+    keywords: [
+      ['Bring Your Own License (BYOL) contract, which is strictly licensed per physical CPU socket and core', 'BYOL per-socket / per-core fisik', 'Wajib EC2 Dedicated Hosts (bukan Dedicated Instances)'],
+      ['tracking license limits automatically', 'lacak & tegakkan batas lisensi', 'AWS License Manager']
+    ],
+    tip: {
+      en: 'BYOL per-socket / per-core physical visibility → EC2 Dedicated Hosts + AWS License Manager.',
+      id: 'BYOL per-socket / per-core butuh visibilitas fisik → EC2 Dedicated Hosts + AWS License Manager.'
+    }
+  },
+  {
+    id: 'saa-d4-12',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A retail company expects a critical 10-day Black Friday event in a specific Availability Zone (us-east-1a) and wants to guarantee that 30 c7g.4xlarge EC2 instances will definitely be available in that AZ when the event starts, without committing to a 1-year or 3-year contract. Which EC2 capacity option should they reserve?',
+      id: 'Sebuah perusahaan ritel menghadapi acara Black Friday kritis selama 10 hari di Availability Zone tertentu (us-east-1a) dan ingin menjamin 30 instance EC2 c7g.4xlarge pasti tersedia di AZ tersebut saat acara dimulai, tanpa terikat kontrak 1 tahun atau 3 tahun. Opsi kapasitas EC2 mana yang harus dipesan?'
+    },
+    options: [
+      { en: 'Regional Standard Reserved Instances', id: 'Regional Standard Reserved Instances' },
+      { en: 'Compute Savings Plans', id: 'Compute Savings Plans' },
+      { en: 'EC2 Spot Fleet', id: 'EC2 Spot Fleet' },
+      { en: 'On-Demand Capacity Reservations in us-east-1a (canceled immediately after the 10-day event)', id: 'On-Demand Capacity Reservations di us-east-1a (dibatalkan segera setelah acara 10 hari selesai)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'On-Demand Capacity Reservations reserve guaranteed compute capacity in a specific Availability Zone for any duration (even 10 days) with no 1- or 3-year commitment—you pay On-Demand rates only while the reservation is active and cancel when done.',
+      id: 'On-Demand Capacity Reservations menjamin ketersediaan kapasitas compute di Availability Zone tertentu untuk durasi bebas (bahkan 10 hari) tanpa komitmen 1/3 tahun—cukup bayar tarif On-Demand selama aktif lalu batalkan setelah selesai.'
+    },
+    wrong: [
+      { en: 'Regional Reserved Instances do NOT provide a capacity reservation in a specific AZ and require a 1- or 3-year term.', id: 'Regional Reserved Instances TIDAK menjamin reservasi kapasitas di AZ tertentu dan butuh kontrak 1/3 tahun.' },
+      { en: 'Savings Plans provide billing discounts only; they never reserve AZ capacity and require a 1- or 3-year term.', id: 'Savings Plans hanya memberi diskon tagihan, tidak pernah memesan kapasitas AZ, dan mewajibkan kontrak 1/3 tahun.' },
+      { en: 'Spot instances offer zero capacity guarantee and can be reclaimed during peak events.', id: 'Spot instances tidak menjamin ketersediaan kapasitas dan justru rawan ditarik saat puncak permintaan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['guarantee that 30 c7g.4xlarge EC2 instances will definitely be available in that AZ', 'jaminan kapasitas di AZ spesifik', 'On-Demand Capacity Reservations'],
+      ['10-day Black Friday event', 'durasi singkat tanpa kontrak 1/3 tahun', 'On-Demand Capacity Reservations']
+    ],
+    tip: {
+      en: 'Short-term guaranteed AZ capacity with no 1/3-year commitment → On-Demand Capacity Reservations.',
+      id: 'Jaminan kapasitas AZ jangka pendek tanpa komitmen 1/3 tahun → On-Demand Capacity Reservations.'
+    }
+  },
+  {
+    id: 'saa-d4-13',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A quantitative finance application runs on memory-optimized EC2 instances only during weekday market hours (8 hours/day). Starting the application from scratch takes 25 minutes to load massive financial models into RAM, which is unacceptable each morning. The company wants to stop paying EC2 compute charges overnight and on weekends while resuming in seconds with RAM state preserved. Which EC2 feature meets this requirement?',
+      id: 'Sebuah aplikasi keuangan kuantitatif berjalan di instance EC2 memory-optimized hanya selama jam bursa hari kerja (8 jam/hari). Menyalakan aplikasi dari nol butuh 25 menit untuk memuat model keuangan besar ke RAM, yang tidak bisa diterima tiap pagi. Perusahaan ingin berhenti membayar biaya compute EC2 di malam hari dan akhir pekan sambil menyala kembali dalam hitungan detik dengan state RAM tetap utuh. Fitur EC2 mana yang memenuhi syarat ini?'
+    },
+    options: [
+      { en: 'EC2 Hibernation (saving RAM state to the encrypted EBS root volume when hibernated).', id: 'EC2 Hibernation (menyimpan isi RAM ke root volume EBS terenkripsi saat hibernasi).' },
+      { en: 'Standard EC2 Stop/Start scheduled with EventBridge.', id: 'Stop/Start EC2 standar terjadwal dengan EventBridge.' },
+      { en: 'EC2 Spot Instances with a 1-hour block.', id: 'EC2 Spot Instances dengan blok 1 jam.' },
+      { en: 'Auto Scaling Predictive Scaling.', id: 'Auto Scaling Predictive Scaling.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'EC2 Hibernation persists the in-memory RAM state to an encrypted EBS root volume when paused; you stop paying for EC2 compute hours while hibernated (paying only for EBS storage), and upon resume the application continues right where it left off without the 25-minute reload.',
+      id: 'EC2 Hibernation menyimpan isi memori RAM ke root volume EBS terenkripsi saat dijeda; biaya compute EC2 berhenti selama hibernasi (hanya bayar storage EBS), dan saat dinyalakan lagi aplikasi langsung lanjut tanpa menunggu 25 menit muat ulang.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'A standard EC2 Stop wipes RAM, forcing the full 25-minute model reload every morning.', id: 'Stop EC2 standar menghapus seluruh isi RAM sehingga memaksa muat ulang 25 menit setiap pagi.' },
+      { en: 'Spot Instances do not preserve RAM state overnight or guarantee morning availability.', id: 'Spot Instances tidak mempertahankan state RAM semalaman dan tidak menjamin ketersediaan pagi hari.' },
+      { en: 'Predictive Scaling launches fresh instances from scratch, which still incur the 25-minute bootstrap delay unless pre-warmed.', id: 'Predictive Scaling meluncurkan instance baru dari awal yang tetap mengalami waktu muat model.' }
+    ],
+    keywords: [
+      ['takes 25 minutes to load massive financial models into RAM', 'waktu preload RAM lama', 'Gunakan EC2 Hibernation'],
+      ['stop paying EC2 compute charges overnight and on weekends while resuming in seconds with RAM state preserved', 'hemat biaya compute + RAM utuh saat bangun', 'EC2 Hibernation (root EBS wajib terenkripsi)']
+    ],
+    tip: {
+      en: 'Stop paying EC2 compute off-hours + preserve RAM state for fast resume → EC2 Hibernation (requires encrypted EBS root).',
+      id: 'Hentikan biaya compute di luar jam kerja + jaga isi RAM agar langsung siap → EC2 Hibernation (wajib root EBS terenkripsi).'
+    }
+  },
+  {
+    id: 'saa-d4-14',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A company hosts 15 separate internal web microservices on Amazon ECS, each currently fronted by its own dedicated Application Load Balancer—resulting in 15 separate hourly ALB charges. Meanwhile, EC2 hosts running other services are heavily over-provisioned on x86 instances. Which two changes will significantly cut compute and load balancing costs with minimal disruption?',
+      id: 'Sebuah perusahaan menghosting 15 microservice web internal terpisah di Amazon ECS, masing-masing saat ini dipasangi Application Load Balancer sendiri—menghasilkan 15 tagihan ALB per jam terpisah. Sementara itu, host EC2 untuk layanan lain jauh over-provisioned di instance x86. Dua perubahan mana yang secara signifikan memangkas biaya compute dan load balancing dengan gangguan minimal?'
+    },
+    options: [
+      { en: 'Replace all 15 ALBs with 15 Network Load Balancers and migrate EC2 instances to Dedicated Hosts.', id: 'Ganti seluruh 15 ALB dengan 15 Network Load Balancer dan migrasikan EC2 ke Dedicated Hosts.' },
+      { en: 'Consolidate all 15 microservices behind a SINGLE Application Load Balancer using host-based or path-based listener routing rules, and use AWS Compute Optimizer recommendations (including right-sizing and AWS Graviton ARM instances where compatible).', id: 'Konsolidasikan seluruh 15 microservice di belakang SATU Application Load Balancer memakai aturan host-based atau path-based routing, serta ikuti rekomendasi AWS Compute Optimizer (termasuk rightsizing dan instance AWS Graviton ARM bila kompatibel).' },
+      { en: 'Expose all 15 ECS tasks directly with public Elastic IPs and remove load balancing entirely.', id: 'Ekspos seluruh 15 task ECS langsung memakai Elastic IP publik dan hapus load balancing sepenuhnya.' },
+      { en: 'Keep all 15 ALBs and enable AWS Shield Advanced on each ALB.', id: 'Pertahankan seluruh 15 ALB dan aktifkan AWS Shield Advanced pada setiap ALB.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'One ALB can route to up to 100+ target groups using host-based or path-based rules, eliminating 14 unnecessary hourly ALB bills. AWS Compute Optimizer analyzes CloudWatch utilization to recommend right-sized instances and cost-effective AWS Graviton (ARM) migrations.',
+      id: 'Satu ALB mampu merutekan ke puluhan target group lewat host-based atau path-based routing, langsung memangkas 14 tagihan ALB per jam. AWS Compute Optimizer menganalisis pemakaian nyata untuk merekomendasikan rightsizing serta migrasi ke AWS Graviton (ARM) yang lebih hemat.'
+    },
+    wrong: [
+      { en: '15 NLBs still incur 15 hourly LB charges and Dedicated Hosts dramatically increase EC2 costs.', id: '15 NLB tetap memakan 15 biaya per jam dan Dedicated Hosts justru menaikkan biaya EC2 drastis.' },
+      { en: '', id: '' },
+      { en: 'Exposing ECS tasks directly via public IPs breaks high availability, TLS termination, and security.', id: 'Mengekspos task ECS langsung dengan IP publik merusak High Availability, TLS, dan keamanan.' },
+      { en: 'Shield Advanced adds a large monthly fee and does nothing to reduce ALB or EC2 over-provisioning costs.', id: 'Shield Advanced menambah biaya bulanan besar dan tidak mengatasi pemborosan ALB maupun EC2.' }
+    ],
+    keywords: [
+      ['15 separate hourly ALB charges', 'terlalu banyak ALB terpisah', 'Konsolidasi ke 1 ALB dengan host/path-based routing'],
+      ['heavily over-provisioned on x86 instances', 'rightsizing EC2 & harga-performa lebih baik', 'AWS Compute Optimizer + AWS Graviton']
+    ],
+    tip: {
+      en: 'Cut LB bills → Consolidate HTTP microservices behind 1 ALB (host/path rules); Rightsizing → Compute Optimizer + Graviton.',
+      id: 'Pangkas biaya LB → Gabung microservice HTTP di 1 ALB (host/path rules); Rightsizing → Compute Optimizer + Graviton.'
+    }
+  },
+  {
+    id: 'saa-d4-15',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A development team runs 10 staging and QA PostgreSQL databases that are actively used for only 2–3 hours per day during automated test runs and sit completely idle for the remaining 21 hours. Currently, each runs on a provisioned Multi-AZ RDS instance 24/7. Which database option MOST cost-effectively supports this intermittent workload with minimal administrative work?',
+      id: 'Sebuah tim development menjalankan 10 database PostgreSQL staging dan QA yang hanya aktif dipakai 2–3 jam per hari saat uji otomatis dan menganggur total selama 21 jam sisanya. Saat ini semuanya berjalan di instance RDS Multi-AZ provisioned 24/7. Opsi database mana yang PALING hemat biaya untuk beban sporadis ini dengan kerja administrasi minimal?'
+    },
+    options: [
+      { en: 'Purchase 3-Year All Upfront RDS Reserved Instances for all 10 Multi-AZ databases.', id: 'Beli RDS Reserved Instances 3 Tahun All Upfront untuk seluruh 10 database Multi-AZ.' },
+      { en: 'Migrate the databases to Amazon Redshift Provisioned clusters.', id: 'Migrasikan database ke cluster Amazon Redshift Provisioned.' },
+      { en: 'Use Amazon Aurora PostgreSQL Serverless v2 (single-AZ for non-prod, with auto-pause / scale to minimum ACUs when idle) so you pay only for capacity consumed during active test windows.', id: 'Gunakan Amazon Aurora PostgreSQL Serverless v2 (single-AZ untuk non-prod, dengan auto-pause / skala ke ACU minimum saat menganggur) agar hanya membayar kapasitas saat jam tes aktif.' },
+      { en: 'Add Read Replicas to each of the 10 staging RDS instances.', id: 'Tambahkan Read Replica pada masing-masing dari 10 instance RDS staging.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Aurora Serverless v2 automatically scales down to minimal capacity (or pauses to 0 ACUs when configured) during the 21 idle hours each day and scales up instantly when tests run—eliminating 24/7 idle provisioned DB spend, and non-prod QA does not need costly Multi-AZ.',
+      id: 'Aurora Serverless v2 otomatis menurunkan kapasitas ke minimum (atau auto-pause ke 0 ACU bila dikonfigurasi) selama 21 jam menganggur dan langsung naik saat tes berjalan—menghapus biaya DB menganggur 24/7, dan QA non-prod tidak butuh Multi-AZ mahal.'
+    },
+    wrong: [
+      { en: 'Paying 24/7 for 3-year Multi-AZ RIs on databases used only 10% of the day wastes money.', id: 'Membayar RI Multi-AZ 24/7 untuk database yang hanya dipakai 10% waktu tetap memboroskan anggaran.' },
+      { en: 'Redshift is an expensive OLAP analytics warehouse, not a staging PostgreSQL OLTP database.', id: 'Redshift adalah data warehouse OLAP mahal, bukan database PostgreSQL OLTP staging.' },
+      { en: '', id: '' },
+      { en: 'Adding Read Replicas doubles database costs rather than reducing them.', id: 'Menambah Read Replica justru menggandakan biaya database.' }
+    ],
+    keywords: [
+      ['staging and QA PostgreSQL databases that are actively used for only 2–3 hours per day', 'DB non-prod sporadis / banyak menganggur', 'Pilih Aurora Serverless v2 (single-AZ)'],
+      ['MOST cost-effectively supports this intermittent workload', 'bayar saat dipakai saja', 'Amazon Aurora Serverless v2']
+    ],
+    tip: {
+      en: 'Intermittent / dev-test / QA SQL databases → Amazon Aurora Serverless v2 (avoid paying 24/7 Multi-AZ).',
+      id: 'Database SQL sporadis / dev-test / QA → Amazon Aurora Serverless v2 (hindari bayar Multi-AZ 24/7).'
+    }
+  },
+  {
+    id: 'saa-d4-16',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'When a startup launched its mobile app 6 months ago, traffic was unpredictable, so it chose Amazon DynamoDB On-Demand capacity mode. Now the app serves a steady, highly predictable baseline of 10,000 reads/sec and 4,000 writes/sec 24/7 with gentle daytime peaks, and the monthly DynamoDB bill has grown large. What is the MOST cost-effective DynamoDB capacity change?',
+      id: 'Saat sebuah startup meluncurkan aplikasi mobile 6 bulan lalu, trafiknya tak terduga sehingga memilih mode kapasitas Amazon DynamoDB On-Demand. Kini aplikasi melayani baseline stabil yang sangat terprediksi sebesar 10.000 baca/detik dan 4.000 tulis/detik 24/7 dengan puncak siang yang landai, dan tagihan DynamoDB bulanan membengkak. Perubahan kapasitas DynamoDB mana yang PALING hemat biaya?'
+    },
+    options: [
+      { en: 'Keep DynamoDB On-Demand mode and enable DynamoDB Global Tables across 3 Regions.', id: 'Pertahankan mode DynamoDB On-Demand dan aktifkan DynamoDB Global Tables di 3 Region.' },
+      { en: 'Migrate all items from DynamoDB to Amazon S3 Standard and query them with Amazon Athena.', id: 'Migrasikan semua item dari DynamoDB ke Amazon S3 Standard lalu query dengan Amazon Athena.' },
+      { en: 'Keep On-Demand mode and disable Point-in-Time Recovery (PITR).', id: 'Pertahankan mode On-Demand dan matikan Point-in-Time Recovery (PITR).' },
+      { en: 'Switch the table to DynamoDB Provisioned capacity mode with DynamoDB Auto Scaling enabled, and purchase DynamoDB Reserved Capacity for the steady 24/7 baseline.', id: 'Ubah tabel ke mode DynamoDB Provisioned capacity dengan DynamoDB Auto Scaling aktif, lalu beli DynamoDB Reserved Capacity untuk baseline stabil 24/7.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'While On-Demand is ideal for unknown/spiky traffic, Provisioned capacity mode with Auto Scaling is significantly cheaper once traffic becomes steady and predictable—and DynamoDB Reserved Capacity adds up to ~50–75% further discount on the steady baseline.',
+      id: 'Walau On-Demand cocok untuk trafik tak terduga, mode Provisioned + Auto Scaling jauh lebih murah saat trafik sudah stabil dan terprediksi—dan DynamoDB Reserved Capacity menambah diskon besar lagi untuk baseline 24/7.'
+    },
+    wrong: [
+      { en: 'Enabling Global Tables across 3 Regions triples write/storage costs rather than cutting them.', id: 'Mengaktifkan Global Tables di 3 Region justru melipatgandakan biaya tulis dan storage.' },
+      { en: 'S3 + Athena cannot serve real-time transactional mobile app reads/writes at 14,000 ops/sec.', id: 'S3 + Athena tidak bisa melayani transaksi aplikasi mobile real-time 14.000 ops/detik.' },
+      { en: 'Disabling PITR sacrifices backup protection while keeping expensive On-Demand per-request pricing on steady 24/7 load.', id: 'Mematikan PITR mengorbankan backup tanpa mengatasi mahalnya tarif On-Demand di beban stabil.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['steady, highly predictable baseline of 10,000 reads/sec and 4,000 writes/sec 24/7', 'trafik DynamoDB stabil & terprediksi', 'Pindah dari On-Demand ke Provisioned + Auto Scaling'],
+      ['MOST cost-effective DynamoDB capacity change', 'diskon tambahan baseline 24/7', 'Provisioned + Auto Scaling + DynamoDB Reserved Capacity']
+    ],
+    tip: {
+      en: 'DynamoDB: Unpredictable spikes → On-Demand; Steady predictable traffic → Provisioned + Auto Scaling (+ Reserved Capacity).',
+      id: 'DynamoDB: Lonjakan tak terduga → On-Demand; Trafik stabil terprediksi → Provisioned + Auto Scaling (+ Reserved Capacity).'
+    }
+  },
+  {
+    id: 'saa-d4-17',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An enterprise spends over $400,000 per year on commercial Oracle Database Enterprise Edition licenses running on Amazon RDS for Oracle. Leadership wants to eliminate commercial database licensing costs while maintaining enterprise-grade availability, high performance, and managed SQL operations. Which strategy is MOST cost-effective long term?',
+      id: 'Sebuah perusahaan menghabiskan lebih dari $400.000 per tahun untuk lisensi komersial Oracle Database Enterprise Edition di Amazon RDS for Oracle. Pimpinan ingin menghilangkan biaya lisensi database komersial sambil mempertahankan ketersediaan tingkat enterprise, performa tinggi, dan operasi SQL terkelola. Strategi mana yang PALING hemat biaya jangka panjang?'
+    },
+    options: [
+      { en: 'Perform a heterogeneous migration from Oracle to Amazon Aurora PostgreSQL (or RDS PostgreSQL/MySQL) using AWS Schema Conversion Tool (AWS SCT) and AWS DMS.', id: 'Lakukan migrasi heterogen dari Oracle ke Amazon Aurora PostgreSQL (atau RDS PostgreSQL/MySQL) memakai AWS Schema Conversion Tool (AWS SCT) dan AWS DMS.' },
+      { en: 'Keep Oracle Enterprise Edition on RDS and simply increase the EBS volume size.', id: 'Pertahankan Oracle Enterprise Edition di RDS dan cukup perbesar ukuran volume EBS.' },
+      { en: 'Move Oracle Enterprise Edition to EC2 On-Demand instances and buy additional Oracle licenses.', id: 'Pindahkan Oracle Enterprise Edition ke instance EC2 On-Demand lalu beli lisensi Oracle tambahan.' },
+      { en: 'Switch RDS for Oracle to Multi-AZ with 5 Read Replicas.', id: 'Ubah RDS for Oracle ke Multi-AZ dengan 5 Read Replica.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Migrating off commercial engines (Oracle / SQL Server) to open-source-compatible Amazon Aurora PostgreSQL or MySQL via AWS SCT + AWS DMS permanently eliminates expensive commercial database license fees while preserving managed enterprise HA and performance.',
+      id: 'Migrasi dari engine komersial (Oracle / SQL Server) ke Amazon Aurora PostgreSQL/MySQL lewat AWS SCT + AWS DMS menghapus biaya lisensi komersial mahal secara permanen sambil tetap mempertahankan HA dan performa tinggi terkelola.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Increasing EBS volume size adds storage cost without reducing Oracle licensing fees.', id: 'Memperbesar EBS menambah biaya storage tanpa mengurangi biaya lisensi Oracle.' },
+      { en: 'Buying more Oracle licenses on EC2 increases both licensing costs and operational management burden.', id: 'Membeli lisensi Oracle tambahan di EC2 justru menaikkan biaya lisensi dan beban operasional.' },
+      { en: 'Adding Multi-AZ and 5 Read Replicas multiplies Oracle Enterprise license and compute charges.', id: 'Menambah Multi-AZ dan 5 Read Replica melipatgandakan biaya lisensi Oracle dan compute.' }
+    ],
+    keywords: [
+      ['eliminate commercial database licensing costs', 'hapus biaya lisensi Oracle/SQL Server', 'Migrasi heterogen ke Aurora/RDS PostgreSQL atau MySQL'],
+      ['Oracle Database Enterprise Edition', 'konversi skema + data', 'AWS SCT + AWS DMS → Amazon Aurora PostgreSQL']
+    ],
+    tip: {
+      en: 'Eliminate commercial Oracle/SQL Server DB license costs → Migrate to Aurora/RDS PostgreSQL or MySQL (SCT + DMS).',
+      id: 'Hapus biaya lisensi komersial Oracle/SQL Server → Migrasi ke Aurora/RDS PostgreSQL atau MySQL (SCT + DMS).'
+    }
+  },
+  {
+    id: 'saa-d4-18',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A company runs a steady 24/7 production Amazon RDS for MySQL Multi-AZ database on db.r6g.2xlarge with consistent utilization all year, plus a separate development RDS database used only Monday through Friday during business hours. What is the MOST cost-effective way to lower RDS compute expenses for both?',
+      id: 'Sebuah perusahaan menjalankan database produksi Amazon RDS for MySQL Multi-AZ db.r6g.2xlarge 24/7 dengan pemakaian konsisten sepanjang tahun, plus satu database RDS development terpisah yang hanya dipakai Senin sampai Jumat di jam kerja. Cara PALING hemat biaya untuk menurunkan biaya compute RDS pada keduanya adalah?'
+    },
+    options: [
+      { en: 'Move the production database to EC2 Spot Instances and keep the dev database running 24/7.', id: 'Pindahkan database produksi ke EC2 Spot Instances dan biarkan database dev menyala 24/7.' },
+      { en: 'Purchase RDS Reserved Instances for the steady 24/7 production database, and automate stopping the dev RDS instance outside business hours (using EventBridge + Lambda or AWS Instance Scheduler).', id: 'Beli RDS Reserved Instances untuk database produksi stabil 24/7, dan otomatiskan penghentian (stop) instance RDS dev di luar jam kerja (memakai EventBridge + Lambda atau AWS Instance Scheduler).' },
+      { en: 'Purchase a Compute Savings Plan, because Compute Savings Plans cover Amazon RDS instances.', id: 'Beli Compute Savings Plan, karena Compute Savings Plans mencakup instance Amazon RDS.' },
+      { en: 'Disable automated backups on the production database to cut compute fees.', id: 'Matikan backup otomatis pada database produksi untuk memangkas biaya compute.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'RDS Reserved Instances discount steady 24/7 RDS DB compute by up to ~60%+, while automatically stopping non-production RDS instances nights and weekends avoids paying compute charges when idle (note: RDS auto-restarts after 7 days stopped, so scheduled stop/start handles it cleanly).',
+      id: 'RDS Reserved Instances memberi diskon besar untuk compute RDS produksi 24/7, sedangkan otomatisasi stop instance RDS dev di luar jam kerja menghindari pembayaran compute saat kosong.'
+    },
+    wrong: [
+      { en: 'Spot Instances can be terminated anytime and should never host a 24/7 production relational database.', id: 'Spot Instances bisa dihentikan sewaktu-waktu dan tidak boleh menghosting database produksi 24/7.' },
+      { en: '', id: '' },
+      { en: 'Compute Savings Plans apply ONLY to EC2, AWS Fargate, and AWS Lambda—they do NOT cover Amazon RDS.', id: 'Compute Savings Plans HANYA berlaku untuk EC2, Fargate, dan Lambda—TIDAK mencakup Amazon RDS.' },
+      { en: 'Automated backups equal to provisioned DB storage size are free in RDS, and disabling backups risks catastrophic data loss.', id: 'Backup otomatis RDS hingga sebesar kapasitas DB adalah gratis, dan mematikannya sangat berbahaya.' }
+    ],
+    keywords: [
+      ['steady 24/7 production Amazon RDS', 'DB RDS produksi stabil 24/7', 'Beli RDS Reserved Instances (Savings Plans TIDAK mencakup RDS)'],
+      ['development RDS database used only Monday through Friday', 'DB dev hanya jam kerja', 'Otomatiskan stop/start di luar jam kerja']
+    ],
+    tip: {
+      en: 'Remember: Savings Plans do NOT cover RDS (use RDS Reserved Instances for steady 24/7 RDS; stop dev RDS off-hours).',
+      id: 'Ingat: Savings Plans TIDAK mencakup RDS (pakai RDS Reserved Instances untuk RDS stabil 24/7; stop RDS dev di luar jam kerja).'
+    }
+  },
+  {
+    id: 'saa-d4-19',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A FinOps review using AWS Cost Explorer shows that Amazon RDS backup storage charges have doubled over the past year even though the active database size has not changed. Investigation reveals developers created hundreds of manual RDS snapshots before deployments and never cleaned them up—including snapshots from deleted staging databases. Why are those snapshots still billing, and what should the architect implement?',
+      id: 'Tinjauan FinOps di AWS Cost Explorer menunjukkan biaya penyimpanan backup Amazon RDS berlipat ganda dalam setahun terakhir padahal ukuran database aktif tidak berubah. Investigasi menemukan developer membuat ratusan snapshot manual RDS sebelum deploy dan tidak pernah menghapusnya—termasuk snapshot dari database staging yang sudah dihapus. Mengapa snapshot tersebut masih menagih biaya dan apa yang harus diterapkan?'
+    },
+    options: [
+      { en: 'Manual RDS snapshots are automatically deleted after 35 days; the bill increase must be from RDS Proxy.', id: 'Snapshot manual RDS otomatis terhapus setelah 35 hari; kenaikan tagihan pasti berasal dari RDS Proxy.' },
+      { en: 'Disable RDS automated backups completely and keep only manual snapshots.', id: 'Matikan backup otomatis RDS sepenuhnya dan simpan hanya snapshot manual.' },
+      { en: 'Manual RDS snapshots are never automatically expired—even after the parent DB instance is deleted—and count toward billable backup storage; audit and delete obsolete manual snapshots, enforce retention lifecycles via AWS Backup, and rely on automated backups with appropriate retention windows.', id: 'Snapshot manual RDS tidak pernah kedaluwarsa otomatis—bahkan setelah DB induk dihapus—dan masuk ke penyimpanan backup berbayar; audit dan hapus snapshot manual usang, terapkan retensi otomatis via AWS Backup, dan andalkan backup otomatis dengan jendela retensi tepat.' },
+      { en: 'Move the RDS instances to Single-AZ to stop manual snapshot billing.', id: 'Pindahkan instance RDS ke Single-AZ untuk menghentikan tagihan snapshot manual.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Unlike RDS automated backups (which expire per the configured retention period of 1–35 days), manual RDS snapshots persist indefinitely—even after the DB is deleted—and accumulate S3 backup storage charges. Cleaning them up and managing retention via AWS Backup / automated backup windows controls costs.',
+      id: 'Berbeda dari backup otomatis RDS (yang kedaluwarsa sesuai retensi 1–35 hari), snapshot manual RDS bertahan selamanya—bahkan setelah DB dihapus—dan terus menagih biaya backup. Membersihkan snapshot usang dan mengatur retensi lewat AWS Backup langsung menekan biaya.'
+    },
+    wrong: [
+      { en: 'Automated backups have a 35-day max retention, NOT manual snapshots—manual snapshots live until explicitly deleted.', id: 'Batas retensi 35 hari hanya berlaku untuk backup otomatis, BUKAN snapshot manual yang hidup selamanya sampai dihapus.' },
+      { en: 'Disabling automated backups removes PITR recovery and worsens manual snapshot sprawl.', id: 'Mematikan backup otomatis menghilangkan PITR dan memperparah penumpukan snapshot manual.' },
+      { en: '', id: '' },
+      { en: 'Single-AZ vs Multi-AZ affects DB instance availability, not orphaned manual snapshot storage charges.', id: 'Single-AZ vs Multi-AZ tidak menghapus tagihan snapshot manual yang sudah menumpuk.' }
+    ],
+    keywords: [
+      ['hundreds of manual RDS snapshots before deployments and never cleaned them up', 'snapshot manual tidak pernah expired otomatis', 'Audit & hapus snapshot manual usang + atur retensi AWS Backup'],
+      ['Amazon RDS backup storage charges have doubled', 'biaya backup RDS membengkak', 'Snapshot manual tetap menagih walau DB sudah dihapus']
+    ],
+    tip: {
+      en: 'RDS manual snapshots NEVER auto-expire (even after DB deletion) → Audit/clean old manual snapshots & use AWS Backup lifecycle.',
+      id: 'Snapshot manual RDS TIDAK PERNAH kedaluwarsa otomatis (walau DB dihapus) → Audit/hapus & atur retensi via AWS Backup.'
+    }
+  },
+  {
+    id: 'saa-d4-20',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A popular travel portal runs on Amazon RDS for PostgreSQL. Every minute, thousands of users run the exact same homepage query fetching featured destinations and flight deals, forcing the team to scale the RDS Multi-AZ primary to an expensive db.r6i.8xlarge instance. The featured data only changes every 15 minutes. What is the MOST cost-effective way to downsize the RDS instance?',
+      id: 'Sebuah portal wisata populer berjalan di Amazon RDS for PostgreSQL. Setiap menit ribuan pengguna menjalankan query halaman utama yang persis sama untuk mengambil destinasi unggulan dan promo penerbangan, memaksa tim membesarkan RDS Multi-AZ utama ke instance mahal db.r6i.8xlarge. Data unggulan tersebut hanya berubah setiap 15 menit. Cara PALING hemat biaya untuk mengecilkan instance RDS adalah?'
+    },
+    options: [
+      { en: 'Scale the RDS primary vertically to db.r6i.16xlarge and enable Provisioned IOPS io2.', id: 'Scale vertikal RDS utama ke db.r6i.16xlarge dan aktifkan Provisioned IOPS io2.' },
+      { en: 'Add 5 large RDS Read Replicas of size db.r6i.8xlarge.', id: 'Tambahkan 5 RDS Read Replica besar berukuran db.r6i.8xlarge.' },
+      { en: 'Export the homepage table to Amazon S3 Glacier Flexible Retrieval every 15 minutes.', id: 'Ekspor tabel halaman utama ke Amazon S3 Glacier Flexible Retrieval setiap 15 menit.' },
+      { en: 'Place a small Amazon ElastiCache cluster in front of RDS to cache the repeated homepage query results with a 15-minute TTL, then right-size the RDS primary down to a much smaller instance class.', id: 'Pasang cluster Amazon ElastiCache berukuran kecil di depan RDS untuk meng-cache hasil query halaman utama berulang dengan TTL 15 menit, lalu kecilkan (right-size) ukuran instance RDS utama jauh lebih rendah.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Caching identical, frequently read, slowly changing query results in a small Amazon ElastiCache cluster absorbs the vast majority of read load at a fraction of the cost of running an oversized Multi-AZ relational DB instance.',
+      id: 'Meng-cache hasil query yang identik, sangat sering dibaca, dan jarang berubah di cluster Amazon ElastiCache kecil menyerap mayoritas beban baca dengan biaya jauh lebih murah daripada menyewa instance RDS Multi-AZ raksasa.'
+    },
+    wrong: [
+      { en: 'Scaling up to db.r6i.16xlarge with io2 drastically increases costs instead of reducing them.', id: 'Membesarkan ke db.r6i.16xlarge dengan io2 justru melipatgandakan biaya.' },
+      { en: 'Adding 5 massive Read Replicas is far more expensive than a small in-memory cache for identical homepage queries.', id: 'Menambah 5 Read Replica besar jauh lebih mahal daripada cache in-memory kecil untuk query halaman utama yang identik.' },
+      { en: 'Glacier Flexible Retrieval has minutes-to-hours restore latency and cannot serve live homepage traffic.', id: 'Glacier Flexible Retrieval butuh menit–jam untuk diambil, tidak bisa melayani halaman utama situs.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['thousands of users run the exact same homepage query', 'query baca identik berulang kali', 'Cache di Amazon ElastiCache (TTL 15 mnt)'],
+      ['downsize the RDS instance', 'hindari scale-up DB utama mahal', 'ElastiCache + right-size RDS primary']
+    ],
+    tip: {
+      en: 'Avoid scaling up an expensive RDS primary for repetitive identical reads → Add ElastiCache with TTL + right-size RDS.',
+      id: 'Hindari membesarkan RDS utama mahal demi query baca berulang → Tambah ElastiCache + TTL lalu kecilkan RDS.'
+    }
+  },
+  {
+    id: 'saa-d4-21',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A retail chain keeps 10 years of historical point-of-sale receipts (40 TB) inside its live Amazon RDS database even though only the last 90 days are needed by the transactional application. Analysts only query older historical receipts a few times a month. How can the architect cut database storage and compute costs MOST effectively while keeping historical data SQL-queryable?',
+      id: 'Sebuah jaringan ritel menyimpan 10 tahun riwayat struk kasir (40 TB) di dalam database Amazon RDS aktifnya walau hanya 90 hari terakhir yang dibutuhkan aplikasi transaksi. Analis hanya meng-query struk historis lama beberapa kali per bulan. Bagaimana cara memangkas biaya storage dan compute database PALING efektif sambil menjaga data historis tetap bisa di-query SQL?'
+    },
+    options: [
+      { en: 'Archive records older than 90 days out of RDS into compressed Apache Parquet files in Amazon S3 (with S3 Lifecycle tiering) and let analysts run ad-hoc SQL queries directly via Amazon Athena.', id: 'Arsipkan data yang lebih tua dari 90 hari keluar dari RDS menjadi file Apache Parquet terkompresi di Amazon S3 (dengan tiering S3 Lifecycle) lalu biarkan analis menjalankan query SQL ad-hoc langsung memakai Amazon Athena.' },
+      { en: 'Move all 40 TB of historical receipts into Amazon DynamoDB Global Tables.', id: 'Pindahkan seluruh 40 TB struk historis ke Amazon DynamoDB Global Tables.' },
+      { en: 'Keep all 40 TB in RDS and add an Amazon ElastiCache cluster.', id: 'Biarkan seluruh 40 TB di RDS lalu tambahkan cluster Amazon ElastiCache.' },
+      { en: 'Replicate all 40 TB to an always-on 16-node Amazon Redshift Provisioned cluster.', id: 'Replikasikan seluruh 40 TB ke cluster Amazon Redshift Provisioned 16-node yang menyala terus.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Offloading cold historical data from expensive RDS block storage to compressed columnar Parquet files on Amazon S3 slashes storage costs dramatically, and serverless Amazon Athena charges only per TB scanned for occasional monthly SQL queries.',
+      id: 'Memindahkan data historis dingin dari block storage RDS yang mahal ke file kolumnar Parquet terkompresi di Amazon S3 memangkas biaya storage drastis, dan Amazon Athena serverless hanya menagih per TB yang dipindai saat di-query beberapa kali sebulan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DynamoDB Global Tables is expensive for 40 TB of cold analytical data and does not natively support ad-hoc SQL analytics.', id: 'DynamoDB Global Tables mahal untuk 40 TB data analitik dingin dan bukan mesin query SQL ad-hoc.' },
+      { en: 'Keeping 40 TB in RDS continues incurring high EBS/RDS storage and backup costs.', id: 'Menyimpan 40 TB di RDS tetap mempertahankan biaya storage dan backup RDS yang tinggi.' },
+      { en: 'An always-on 16-node Redshift cluster costs tens of thousands per month for just a few monthly queries.', id: 'Cluster Redshift 16-node yang menyala 24/7 sangat mahal hanya untuk beberapa query per bulan.' }
+    ],
+    keywords: [
+      ['only the last 90 days are needed by the transactional application', 'keluarkan data historis dingin dari RDS', 'Arsipkan ke Parquet di Amazon S3'],
+      ['query older historical receipts a few times a month', 'query SQL sesekali (ad-hoc)', 'Amazon Athena (pay per TB scanned)']
+    ],
+    tip: {
+      en: 'Cold historical DB data queried via SQL only a few times/month → Archive as Parquet in S3 + query with Amazon Athena.',
+      id: 'Data historis dingin dari DB yang jarang di-query SQL → Arsipkan sebagai Parquet di S3 + query dengan Amazon Athena.'
+    }
+  },
+  {
+    id: 'saa-d4-22',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A data-processing fleet in private subnets transfers 120 TB per month to and from Amazon S3 buckets in the same AWS Region. AWS Cost Explorer reveals unexpectedly high NAT Gateway data processing charges ($0.045/GB) every month. What is the MOST cost-effective way to eliminate those NAT Gateway charges immediately?',
+      id: 'Sebuah armada pemrosesan data di private subnet mentransfer 120 TB per bulan ke dan dari bucket Amazon S3 di AWS Region yang sama. AWS Cost Explorer menunjukkan biaya pemrosesan data NAT Gateway ($0,045/GB) yang membengkak setiap bulan. Cara PALING hemat biaya untuk langsung menghilangkan biaya NAT Gateway tersebut adalah?'
+    },
+    options: [
+      { en: 'Create an Interface VPC Endpoint for Amazon S3 in every Availability Zone.', id: 'Buat Interface VPC Endpoint untuk Amazon S3 di setiap Availability Zone.' },
+      { en: 'Create a Gateway VPC Endpoint for Amazon S3 and associate it with the private subnet route tables.', id: 'Buat Gateway VPC Endpoint untuk Amazon S3 dan asosiasikan ke route table private subnet.' },
+      { en: 'Add two more NAT Gateways to split the S3 traffic across multiple gateways.', id: 'Tambahkan dua NAT Gateway lagi untuk membagi trafik S3 ke beberapa gateway.' },
+      { en: 'Enable S3 Transfer Acceleration on the destination buckets.', id: 'Aktifkan S3 Transfer Acceleration pada bucket tujuan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Gateway VPC Endpoints for Amazon S3 (and DynamoDB) have ZERO hourly and ZERO per-GB data processing fees, routing private subnet S3 traffic directly inside AWS and immediately eliminating the 120 TB/month NAT Gateway processing bill.',
+      id: 'Gateway VPC Endpoint untuk Amazon S3 (dan DynamoDB) GRATIS tanpa biaya per jam maupun per GB, sehingga trafik S3 dari private subnet langsung melewati jaringan internal AWS dan seketika menghapus tagihan NAT Gateway 120 TB/bulan.'
+    },
+    wrong: [
+      { en: 'Interface VPC Endpoints for S3 incur both hourly and per-GB charges; Gateway Endpoints are completely free for in-Region VPC access.', id: 'Interface VPC Endpoint untuk S3 tetap berbayar per jam dan per GB, sedangkan Gateway Endpoint 100% gratis untuk akses dalam VPC.' },
+      { en: '', id: '' },
+      { en: 'Adding more NAT Gateways increases hourly costs while still paying the exact same $0.045/GB processing fee on 120 TB.', id: 'Menambah NAT Gateway justru menambah biaya per jam sementara biaya pemrosesan $0,045/GB pada 120 TB tetap sama.' },
+      { en: 'S3 Transfer Acceleration adds extra fees and routes over CloudFront edges rather than bypassing the NAT Gateway.', id: 'S3 Transfer Acceleration menambah biaya dan tidak membebaskan trafik dari NAT Gateway.' }
+    ],
+    keywords: [
+      ['120 TB per month to and from Amazon S3 buckets in the same AWS Region', 'trafik S3 besar dari private subnet', 'Gunakan Gateway VPC Endpoint (GRATIS)'],
+      ['high NAT Gateway data processing charges', 'hapus biaya proses data NAT Gateway', 'Gateway VPC Endpoint untuk S3']
+    ],
+    tip: {
+      en: 'Eliminate high NAT Gateway charges for S3 or DynamoDB → Add a FREE Gateway VPC Endpoint.',
+      id: 'Hilangkan tagihan NAT Gateway tinggi untuk S3 atau DynamoDB → Pasang Gateway VPC Endpoint (GRATIS).'
+    }
+  },
+  {
+    id: 'saa-d4-23',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A company maintains two VPCs: a high-volume multi-AZ production VPC transferring 30 TB/month of external API traffic from private subnets across 3 AZs, and a tiny non-production sandbox VPC used occasionally by 3 developers transferring under 5 GB/month where brief downtime is acceptable. Which NAT Gateway strategy is MOST cost-effective for each VPC?',
+      id: 'Sebuah perusahaan mengelola dua VPC: satu VPC produksi multi-AZ bervolume tinggi yang mentransfer 30 TB/bulan trafik API eksternal dari private subnet di 3 AZ, serta satu VPC sandbox non-produksi kecil yang sesekali dipakai 3 developer (<5 GB/bulan) dan boleh mengalami downtime singkat. Strategi NAT Gateway mana yang PALING hemat biaya untuk masing-masing VPC?'
+    },
+    options: [
+      { en: 'Use a single shared NAT Gateway in the production VPC and 3 NAT Gateways in the sandbox VPC.', id: 'Pakai satu NAT Gateway bersama di VPC produksi dan 3 NAT Gateway di VPC sandbox.' },
+      { en: 'Deploy 3 NAT Gateways in both the production VPC and the sandbox VPC.', id: 'Deploy 3 NAT Gateway baik di VPC produksi maupun di VPC sandbox.' },
+      { en: 'Deploy one NAT Gateway per AZ (3 total) in the production VPC to maintain HA and avoid cross-AZ data transfer fees on 30 TB/month, and use a single shared NAT Gateway (or small self-managed NAT instance) in the low-volume sandbox VPC to save hourly NAT charges.', id: 'Deploy satu NAT Gateway per AZ (total 3) di VPC produksi demi HA dan menghindari biaya cross-AZ transfer pada 30 TB/bulan, serta pakai satu NAT Gateway bersama (atau NAT instance kecil) di VPC sandbox bervolume rendah untuk menghemat biaya per jam.' },
+      { en: 'Remove all NAT Gateways from production and assign public Elastic IPs to every private database server.', id: 'Hapus semua NAT Gateway di produksi dan beri Elastic IP publik ke setiap server database privat.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'In high-volume production across 3 AZs, a single NAT Gateway forces ~20 TB/month across AZ boundaries ($0.02/GB round-trip cross-AZ transfer), which costs far more than two extra NAT Gateways while creating a single point of failure. In a tiny sandbox (<5 GB/month), avoiding 2 unnecessary hourly NAT Gateways saves money cleanly.',
+      id: 'Di produksi 3 AZ bervolume 30 TB/bulan, satu NAT bersama memaksa ~20 TB lewat lintas AZ (biaya cross-AZ jauh lebih mahal daripada 2 NAT tambahan sekaligus jadi SPOF). Di sandbox kecil (<5 GB/bulan), cukup 1 NAT bersama (atau NAT instance) agar hemat biaya per jam.'
+    },
+    wrong: [
+      { en: 'Putting a single NAT in production causes cross-AZ fees and a single point of failure, while 3 NATs in sandbox wastes hourly fees.', id: 'Satu NAT di produksi memicu biaya cross-AZ dan SPOF, sementara 3 NAT di sandbox memboroskan biaya per jam.' },
+      { en: 'Running 3 NAT Gateways in a tiny 5 GB/month sandbox wastes ~$65+/month on unneeded hourly fees.', id: 'Menjalankan 3 NAT Gateway di sandbox kecil (<5 GB/bln) memboroskan biaya per jam tanpa manfaat berarti.' },
+      { en: '', id: '' },
+      { en: 'Assigning public IPs to private database servers severely compromises security.', id: 'Memberi IP publik ke server database privat melanggar keamanan secara fatal.' }
+    ],
+    keywords: [
+      ['production VPC transferring 30 TB/month', 'produksi volume besar multi-AZ', 'NAT GW per AZ (HA + hindari biaya cross-AZ)'],
+      ['tiny non-production sandbox VPC', 'non-prod volume kecil (<5 GB/bln)', 'Single shared NAT GW (atau NAT instance) untuk hemat biaya per jam']
+    ],
+    tip: {
+      en: 'NAT cost trade-off: High-volume prod → NAT GW per AZ (HA + zero cross-AZ fee); Tiny dev/sandbox → 1 shared NAT GW (or NAT instance).',
+      id: 'Trade-off biaya NAT: Produksi volume besar → NAT GW per AZ (HA + nol cross-AZ); Dev kecil → 1 NAT GW bersama (atau NAT instance).'
+    }
+  },
+  {
+    id: 'saa-d4-24',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A scientific computing team runs a nightly Apache Spark data-crunching job across 20 EC2 instances that exchanges 50 TB of intermediate shuffle data between nodes every night. If the job fails due to an AZ issue, it can simply be restarted the next hour. Currently, instances are spread across 3 Availability Zones, generating high Regional Data Transfer charges. How can the architect eliminate these data transfer costs?',
+      id: 'Sebuah tim komputasi ilmiah menjalankan job Apache Spark malam hari di 20 instance EC2 yang saling bertukar 50 TB data shuffle antar-node setiap malam. Jika job gagal karena gangguan AZ, job cukup dijalankan ulang satu jam kemudian. Saat ini instance tersebar di 3 Availability Zone hingga memunculkan tagihan Regional Data Transfer yang besar. Bagaimana cara menghilangkan biaya transfer data ini?'
+    },
+    options: [
+      { en: 'Move the 20 EC2 instances into three different AWS Regions.', id: 'Pindahkan 20 instance EC2 ke tiga AWS Region berbeda.' },
+      { en: 'Route all Spark shuffle traffic through a NAT Gateway in each Availability Zone.', id: 'Rutekan seluruh trafik shuffle Spark melewati NAT Gateway di setiap Availability Zone.' },
+      { en: 'Have Spark nodes communicate using their public IPv4 addresses across the 3 AZs.', id: 'Buat node Spark berkomunikasi memakai alamat IPv4 publik lintas 3 AZ.' },
+      { en: 'Launch the Spark cluster inside a single Availability Zone (using private IPv4 addresses and optionally a Cluster Placement Group), since same-AZ private IP data transfer is free while cross-AZ transfer is charged.', id: 'Jalankan cluster Spark di dalam satu Availability Zone saja (memakai alamat IPv4 privat dan opsional Cluster Placement Group), karena transfer data IP privat dalam 1 AZ gratis sedangkan lintas AZ berbayar.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS charges for cross-AZ data transfer ($0.01/GB each direction) and inter-Region data transfer, whereas private IP traffic within the SAME Availability Zone is FREE. Because this nightly batch job tolerates restarting in another AZ if needed, co-locating it in a single AZ eliminates 50 TB/night of cross-AZ charges.',
+      id: 'AWS menagih transfer data lintas AZ (cross-AZ) dan lintas Region (inter-Region), sedangkan trafik IP privat di dalam AZ YANG SAMA adalah GRATIS. Karena job batch malam ini boleh diulang bila perlu, menaruhnya dalam satu AZ langsung menghapus biaya transfer 50 TB/malam.'
+    },
+    wrong: [
+      { en: 'Inter-Region data transfer is even more expensive than cross-AZ transfer and adds huge latency.', id: 'Transfer lintas Region jauh lebih mahal dari lintas AZ dan menambah latensi besar.' },
+      { en: 'Routing through NAT Gateways adds $0.045/GB processing charges on top of transfer charges.', id: 'Melewati NAT Gateway justru menambah biaya pemrosesan $0,045/GB.' },
+      { en: 'Using public IPv4 addresses incurs regional data transfer fees even inside the same AZ.', id: 'Memakai alamat IPv4 publik tetap dikenakan biaya transfer regional walau di AZ yang sama.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['exchanges 50 TB of intermediate shuffle data between nodes', 'trafik chatty antar-node sangat besar', 'Transfer lintas AZ berbayar; dalam 1 AZ (IP privat) GRATIS'],
+      ['can simply be restarted the next hour', 'toleran single-AZ untuk batch', 'Jalankan cluster di 1 AZ yang sama']
+    ],
+    tip: {
+      en: 'AWS Data Transfer rules: Inbound = FREE; Same-AZ private IP = FREE; Cross-AZ & Inter-Region = CHARGED.',
+      id: 'Aturan Data Transfer AWS: Inbound = GRATIS; IP privat di AZ sama = GRATIS; Cross-AZ & Inter-Region = BERBAYAR.'
+    }
+  },
+  {
+    id: 'saa-d4-25',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'An online learning platform serves 80 TB per month of static course PDFs and video lectures directly from an Amazon S3 bucket to students around the world. Monthly S3 internet data transfer outbound bills and S3 GET request costs are climbing rapidly. Which architecture change reduces monthly data transfer costs while ALSO improving global download speed?',
+      id: 'Sebuah platform belajar online menyajikan 80 TB per bulan PDF kursus dan video kuliah statis langsung dari bucket Amazon S3 ke siswa di seluruh dunia. Tagihan data transfer keluar internet S3 dan biaya request GET S3 meningkat pesat setiap bulan. Perubahan arsitektur mana yang menurunkan biaya data transfer bulanan SEKALIGUS mempercepat unduhan global?'
+    },
+    options: [
+      { en: 'Place an Amazon CloudFront distribution in front of the Amazon S3 bucket (with OAC), taking advantage of edge caching, free S3-to-CloudFront origin fetch transfer, and lower CloudFront internet egress pricing (plus free tier).', id: 'Pasang distribusi Amazon CloudFront di depan bucket Amazon S3 (dengan OAC), memanfaatkan edge caching, transfer origin fetch S3-ke-CloudFront yang gratis, serta tarif egress internet CloudFront yang lebih murah (plus free tier).' },
+      { en: 'Enable Amazon S3 Transfer Acceleration on the bucket for all student downloads.', id: 'Aktifkan Amazon S3 Transfer Acceleration pada bucket untuk semua unduhan siswa.' },
+      { en: 'Replicate the S3 bucket to 10 AWS Regions using S3 Cross-Region Replication (CRR) and let students download directly from S3.', id: 'Replikasikan bucket S3 ke 10 AWS Region memakai S3 Cross-Region Replication (CRR) lalu biarkan siswa mengunduh langsung dari S3.' },
+      { en: 'Serve the PDFs and videos through an EC2 Auto Scaling group behind a Network Load Balancer.', id: 'Sajikan PDF dan video lewat EC2 Auto Scaling group di belakang Network Load Balancer.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Data transfer from Amazon S3 to Amazon CloudFront is FREE, CloudFront edge caching drastically cuts S3 GET request fees, and CloudFront internet egress rates (plus its 1 TB/month always-free transfer tier) are cheaper than direct S3 internet egress while delivering faster global downloads.',
+      id: 'Transfer data dari Amazon S3 ke Amazon CloudFront adalah GRATIS, edge caching CloudFront memangkas biaya request GET S3, dan tarif egress internet CloudFront (plus free tier bulanan) lebih hemat daripada keluar langsung dari S3 sekaligus jauh lebih cepat.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Transfer Acceleration adds an extra per-GB charge on top of standard S3 egress costs and does not cache objects.', id: 'S3 Transfer Acceleration menambah biaya ekstra per GB di atas egress S3 dan tidak melakukan caching.' },
+      { en: 'Replicating 80 TB to 10 Regions multiplies storage costs 10x plus incurs cross-Region replication transfer fees.', id: 'Mereplikasi ke 10 Region melipatgandakan biaya storage 10x ditambah biaya transfer replikasi lintas Region.' },
+      { en: 'Proxying static files through EC2 + NLB adds compute and load balancer charges without lowering egress fees.', id: 'Menyajikan file statis lewat EC2 + NLB menambah biaya compute dan LB tanpa menurunkan biaya egress.' }
+    ],
+    keywords: [
+      ['80 TB per month of static course PDFs and video lectures directly from an Amazon S3 bucket', 'egress internet S3 & GET tinggi', 'Pasang Amazon CloudFront di depan S3'],
+      ['reduces monthly data transfer costs while ALSO improving global download speed', 'hemat biaya egress + lebih cepat global', 'CloudFront (S3→CF gratis + edge cache)']
+    ],
+    tip: {
+      en: 'High direct S3/EC2 internet egress for static media → Put Amazon CloudFront in front (free S3→CF fetch + lower egress + edge cache).',
+      id: 'Egress internet S3/EC2 tinggi untuk aset statis → Pasang Amazon CloudFront di depan (fetch S3→CF gratis + egress lebih hemat + cache).'
+    }
+  },
+  {
+    id: 'saa-d4-26',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A small startup has exactly TWO VPCs in us-east-1 (an Application VPC with 10.1.0.0/16 and a Shared Database VPC with 10.2.0.0/16) that exchange 25 TB of private traffic per month and has no plans to add more VPCs or hybrid VPNs. Which private VPC interconnection option is the MOST cost-effective?',
+      id: 'Sebuah startup kecil memiliki tepat DUA VPC di us-east-1 (Application VPC 10.1.0.0/16 dan Shared Database VPC 10.2.0.0/16) yang saling bertukar 25 TB trafik privat per bulan dan tidak berencana menambah VPC lain maupun VPN hybrid. Opsi interkoneksi privat antar-VPC mana yang PALING hemat biaya?'
+    },
+    options: [
+      { en: 'AWS Transit Gateway attaching both VPCs.', id: 'AWS Transit Gateway yang menautkan kedua VPC.' },
+      { en: 'VPC Peering between the two VPCs (no hourly connection fee and no per-GB gateway processing fee; same-AZ peered traffic is free).', id: 'VPC Peering antara kedua VPC (tanpa biaya koneksi per jam dan tanpa biaya pemrosesan gateway per GB; trafik peering di AZ yang sama gratis).' },
+      { en: 'AWS Site-to-Site VPN connecting the two VPCs over the internet.', id: 'AWS Site-to-Site VPN yang menyambungkan kedua VPC lewat internet.' },
+      { en: 'AWS Direct Connect between the two VPCs.', id: 'AWS Direct Connect antara kedua VPC.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'For just two non-overlapping VPCs, VPC Peering has NO hourly attachment charge and NO per-GB gateway data processing fee (and traffic staying in the same AZ is completely free), whereas Transit Gateway charges per VPC attachment per hour PLUS $0.02/GB processed.',
+      id: 'Untuk tepat dua VPC dengan CIDR tidak bertabrakan, VPC Peering tidak punya biaya attachment per jam maupun biaya pemrosesan data per GB (dan trafik dalam AZ yang sama gratis), sedangkan Transit Gateway menagih per attachment per jam PLUS $0,02/GB.'
+    },
+    wrong: [
+      { en: 'Transit Gateway adds hourly attachment charges plus $0.02/GB data processing ($500/month on 25 TB), unnecessary for just two VPCs.', id: 'Transit Gateway menambah biaya attachment per jam plus biaya proses $0,02/GB ($500/bulan pada 25 TB), mubazir untuk hanya dua VPC.' },
+      { en: '', id: '' },
+      { en: 'Site-to-Site VPN incurs hourly VPN charges, adds encryption latency, and has low tunnel bandwidth.', id: 'Site-to-Site VPN menagih biaya per jam, menambah latensi, dan bandwidth tunnel-nya terbatas.' },
+      { en: 'Direct Connect connects on-premises data centers to AWS, not two VPCs inside the same Region.', id: 'Direct Connect untuk menghubungkan data center on-premises ke AWS, bukan antar dua VPC di Region yang sama.' }
+    ],
+    keywords: [
+      ['exactly TWO VPCs in us-east-1', 'hanya 2 VPC tanpa overlap CIDR', 'Pilih VPC Peering (bukan Transit Gateway)'],
+      ['exchange 25 TB of private traffic per month', 'hindari biaya $0,02/GB & per-jam Transit Gateway', 'VPC Peering paling hemat']
+    ],
+    tip: {
+      en: 'Only 2 non-overlapping VPCs + lowest cost → VPC Peering (avoids Transit Gateway hourly & per-GB processing fees).',
+      id: 'Hanya 2 VPC tanpa overlap + biaya termurah → VPC Peering (hindari biaya per-jam & per-GB Transit Gateway).'
+    }
+  },
+  {
+    id: 'saa-d4-27',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'An industrial manufacturer transfers 150 TB per month of processed simulation outputs OUT of AWS back to its on-premises engineering data center over a Site-to-Site VPN running on the public internet. Because standard AWS internet egress pricing is high at 150 TB/month, the company wants a lower per-GB outbound transfer cost AND more consistent network performance. Which connectivity change should the architect recommend?',
+      id: 'Sebuah perusahaan manufaktur industri mentransfer 150 TB per bulan hasil simulasi KELUAR dari AWS kembali ke data center engineering on-premises melalui Site-to-Site VPN di internet publik. Karena tarif egress internet standar AWS sangat tinggi pada 150 TB/bulan, perusahaan menginginkan biaya transfer keluar per GB yang lebih rendah SEKALIGUS performa jaringan lebih konsisten. Perubahan konektivitas mana yang harus direkomendasikan?'
+    },
+    options: [
+      { en: 'Add four more Site-to-Site VPN tunnels over the public internet.', id: 'Tambahkan empat terowongan Site-to-Site VPN lagi di internet publik.' },
+      { en: 'Route the 150 TB outbound traffic through a NAT Gateway.', id: 'Rutekan trafik keluar 150 TB melalui NAT Gateway.' },
+      { en: 'Provision AWS Direct Connect, which offers significantly lower outbound data transfer rates per GB than standard internet egress alongside consistent dedicated bandwidth.', id: 'Sediakan AWS Direct Connect, yang menawarkan tarif data transfer keluar per GB jauh lebih rendah dibanding egress internet standar sekaligus bandwidth dedicated yang konsisten.' },
+      { en: 'Route the outbound data transfer through AWS Global Accelerator.', id: 'Rutekan transfer data keluar melalui AWS Global Accelerator.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'While Site-to-Site VPN is cheaper for small/occasional hybrid links, AWS Direct Connect outbound data transfer per GB is drastically cheaper (~$0.02/GB vs ~$0.09/GB internet egress), saving thousands per month at 150 TB/month while providing consistent dedicated fiber performance.',
+      id: 'Walau Site-to-Site VPN lebih murah untuk volume kecil, tarif data transfer keluar per GB AWS Direct Connect jauh lebih rendah (~$0,02/GB vs ~$0,09/GB internet egress), menghemat ribuan dolar per bulan pada 150 TB/bulan sekaligus memberi performa fiber yang konsisten.'
+    },
+    wrong: [
+      { en: 'Adding more internet VPN tunnels still pays expensive public internet egress rates per GB.', id: 'Menambah tunnel VPN internet tetap membayar tarif egress internet publik yang mahal per GB.' },
+      { en: 'Routing through a NAT Gateway adds $0.045/GB processing fees ON TOP of public internet egress charges.', id: 'Melewati NAT Gateway justru menambah biaya pemrosesan $0,045/GB di atas tarif egress internet.' },
+      { en: '', id: '' },
+      { en: 'Global Accelerator adds extra hourly and data-transfer premium charges rather than lowering hybrid egress costs.', id: 'Global Accelerator menambah biaya premium per jam dan transfer, bukan menurunkan biaya egress hybrid.' }
+    ],
+    keywords: [
+      ['150 TB per month of processed simulation outputs OUT of AWS back to its on-premises', 'egress hybrid volume sangat besar', 'Tarif egress per GB Direct Connect jauh lebih murah dari internet'],
+      ['lower per-GB outbound transfer cost AND more consistent network performance', 'hemat egress + bandwidth konsisten', 'AWS Direct Connect']
+    ],
+    tip: {
+      en: 'High-volume steady outbound transfer AWS → on-premises → AWS Direct Connect (much cheaper per-GB egress than internet/VPN).',
+      id: 'Transfer keluar rutin volume besar AWS → on-premises → AWS Direct Connect (tarif egress per GB jauh lebih murah dari internet/VPN).'
+    }
+  },
+  {
+    id: 'saa-d4-28',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A serverless public API built on Amazon API Gateway and AWS Lambda experienced a surprise $18,000 monthly bill after a misconfigured partner script entered an infinite retry loop, firing 50,000 requests per second for several hours. Which combination of architectural controls prevents runaway compute and transfer costs from abusive or misbehaving clients?',
+      id: 'Sebuah API publik serverless di atas Amazon API Gateway dan AWS Lambda mengalami tagihan bulanan mengejutkan sebesar $18.000 setelah skrip mitra yang salah konfigurasi masuk ke infinite retry loop dan menembakkan 50.000 request per detik selama beberapa jam. Kombinasi kontrol arsitektur mana yang mencegah pembengkakan biaya compute dan transfer akibat klien yang bermasalah atau abusif?'
+    },
+    options: [
+      { en: 'Disable Amazon CloudWatch Logs on API Gateway to save logging costs.', id: 'Matikan Amazon CloudWatch Logs pada API Gateway untuk menghemat biaya logging.' },
+      { en: 'Increase the Lambda memory to 10,240 MB and enable Lambda Provisioned Concurrency.', id: 'Naikkan memori Lambda ke 10.240 MB dan aktifkan Lambda Provisioned Concurrency.' },
+      { en: 'Enable S3 Requester Pays on the API Gateway deployment bucket.', id: 'Aktifkan S3 Requester Pays pada bucket deployment API Gateway.' },
+      { en: 'Configure Amazon API Gateway throttling (Usage Plans with per-partner rate/burst limits and quotas), attach an AWS WAF rate-based rule to block abusive IPs, and set AWS Budgets spend alerts.', id: 'Konfigurasikan throttling Amazon API Gateway (Usage Plans dengan batas rate/burst dan kuota per mitra), pasang AWS WAF rate-based rule untuk memblokir IP agresif, serta atur alert pengeluaran di AWS Budgets.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'API Gateway Usage Plans enforce per-client rate limits and daily/monthly quotas before requests ever invoke Lambda, AWS WAF rate-based rules block flooding IPs at the edge, and AWS Budgets alerts teams early if spend spikes anomalously.',
+      id: 'API Gateway Usage Plans membatasi laju request dan kuota per klien sebelum request memanggil Lambda, AWS WAF rate-based rule memblokir IP pembanjir di edge, dan AWS Budgets memberi peringatan dini bila biaya melonjak tak wajar.'
+    },
+    wrong: [
+      { en: 'Disabling logs hides visibility without stopping the 50,000 req/s Lambda execution bill.', id: 'Mematikan log menghilangkan visibilitas tanpa menghentikan tagihan eksekusi Lambda 50.000 req/detik.' },
+      { en: 'Raising Lambda memory and adding Provisioned Concurrency increases costs further during an unthrottled flood.', id: 'Menaikkan memori Lambda dan menambah Provisioned Concurrency justru makin membesarkan tagihan saat banjir request.' },
+      { en: 'S3 Requester Pays applies to S3 bucket downloads, not API Gateway/Lambda request floods.', id: 'S3 Requester Pays hanya berlaku untuk unduhan bucket S3, bukan banjir request API Gateway/Lambda.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['infinite retry loop, firing 50,000 requests per second', 'lonjakan klien bermasalah/bot', 'Pasang API Gateway throttling/Usage Plans + WAF rate-based rule'],
+      ['prevents runaway compute and transfer costs', 'kendalikan biaya API & alert dini', 'API Gateway Usage Plans + AWS WAF + AWS Budgets']
+    ],
+    tip: {
+      en: 'Stop runaway API/Lambda bills from retry loops or bots → API Gateway Throttling/Usage Plans + WAF rate-based rules + AWS Budgets.',
+      id: 'Cegah tagihan API/Lambda meledak akibat retry loop/bot → API Gateway Throttling/Usage Plans + WAF rate-based rules + AWS Budgets.'
+    }
   }
 ];
