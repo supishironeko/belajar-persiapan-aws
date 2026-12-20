@@ -396,6 +396,104 @@ window.TRACK_ANS = {
           s: ['Amazon EC2', 'Amazon VPC', 'VPC Peering', 'AWS Transit Gateway', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon Route 53', 'Amazon CloudFront', 'AWS Global Accelerator', 'Amazon EC2 Auto Scaling', 'AWS Cost Explorer']
         }
       ]
+    },
+    {
+      id: 'ans-d4',
+      n: 4,
+      name: 'Network Security, Compliance, and Governance',
+      idn: 'Keamanan, Kepatuhan & Tata Kelola',
+      weight: '24%',
+      one: 'Kunci inbound/outbound/inter-VPC (WAF, Shield, Network Firewall, GWLB, VPC Endpoint Policy), audit log lintas akun (Firewall Manager, Flow Logs, Config), dan enkripsi data in transit (IPsec/MACsec, ACM/Private CA, DNSSEC).',
+      to: 'Temuan audit log, kebutuhan kepatuhan, dan insiden keamanan di Domain 4 memberi umpan balik langsung untuk menyempurnakan topologi & segmentasi di Domain 1.',
+      intro: 'Domain keempat (24%) menggabungkan arsitektur pertahanan berlapis (defense-in-depth), visibilitas audit lintas akun di AWS Organizations, dan kerahasiaan trafik in transit dari edge hingga jalur fiber Direct Connect.',
+      from: '<b>Domain 3:</b> stabilitas BGP, Flow Logs, Traffic Mirroring, dan Reachability Analyzer dari Domain 3 kini diangkat ke level keamanan, kepatuhan regulasi, dan audit organisasi.',
+      next: '<b>↺ Kembali ke Domain 1:</b> perubahan kebijakan kepatuhan, temuan inspeksi, atau standar enkripsi baru memicu revisi desain segmentasi, TGW route domains, dan koneksi hybrid.',
+      flows: [
+        {
+          t: 'Model deployment AWS Network Firewall & GWLB Inspection',
+          s: [
+            ['Distributed', 'Firewall endpoint di tiap VPC · isolasi & skala maks · cocok ingress/egress mandiri'],
+            ['Centralized (TGW)', '1 Inspection VPC khusus terhubung TGW + WAJIB aktifkan Appliance Mode (simetri lintas AZ)'],
+            ['Combined', 'Ingress terdistribusi di VPC aplikasi + East-West & Egress terpusat lewat Inspection VPC'],
+            ['IGW Ingress Routing', 'Edge Association route table pada IGW arahkan paket masuk ke Firewall/GWLBE sebelum ALB/EC2']
+          ],
+          lp: '<b>Kesalahan fatal inspeksi terpusat:</b> lupa mengaktifkan <b>Appliance Mode</b> pada TGW attachment Inspection VPC → trafik pergi masuk AZ-a, trafik pulang masuk AZ-b → firewall stateful langsung drop paket!'
+        },
+        {
+          t: 'Enkripsi data in transit end-to-end (Edge → VPC → Hybrid)',
+          s: [
+            ['Edge & App TLS', 'CloudFront (ACM us-east-1, Field-Level Enc) · ALB (TLS term + re-encrypt) · NLB (TLS / passthrough)'],
+            ['Internal & Data', 'AWS Private CA (mTLS internal) · S3 (aws:SecureTransport) · RDS/Aurora (force SSL) · DNSSEC'],
+            ['Hybrid DX + VPN', 'DX tidak terenkripsi default → IPsec VPN over DX (Public/Private IP VIF) atau L2 MACsec'],
+            ['Tata Kelola', 'AWS Firewall Manager (WAF/Shield/SG/NFW lintas Organizations) · Config · CloudTrail']
+          ],
+          lp: '<b>Pembeda penting:</b> <b>MACsec</b> mengenkripsi hop fisik Layer 2 antara router on-prem dan port Dedicated DX; <b>IPsec VPN over DX</b> mengenkripsi Layer 3 sampai ke VGW/TGW.'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Menerapkan fitur keamanan & kepatuhan jaringan AWS',
+          d: 'Threat modeling, proteksi inbound (WAF, Shield, Network Firewall), outbound (proxy, GWLB, DNS Firewall), inter-VPC (SG, NACL, VPC Endpoint Policies), dan pengujian kepatuhan.',
+          p: [
+            '<b>Threat Modeling &amp; Proteksi Inbound</b>: petakan ancaman (DDoS L3/L4/L7, SQLi/XSS, bot, C2, exfiltration, lateral movement) untuk arsitektur tiga lapis, perimeter VPC, maupun untrusted network. Amankan trafik masuk dengan <b>AWS WAF</b> (filter L7 di CloudFront/ALB/API GW), <b>AWS Shield Standard</b> (gratis otomatis L3/L4) atau <b>AWS Shield Advanced</b> (proteksi DDoS lanjutan, akses 24/7 SRT, mitigasi L7 otomatis + proteksi biaya scaling), serta <b>IGW Ingress Routing</b> yang membelokkan paket dari Internet Gateway menuju <b>AWS Network Firewall</b> atau appliance pihak ketiga di belakang <b>GWLB</b> sebelum menyentuh ALB/EC2.',
+            '<b>AWS Network Firewall &amp; GWLB Appliances (Inbound, Outbound &amp; East-West)</b>: <b>AWS Network Firewall</b> adalah firewall terkelola berkinerja tinggi dengan <b>stateless rules</b> (evaluasi cepat 5-tuple) dan <b>stateful rules kompatibel Suricata</b> (IDS/IPS, inspeksi domain HTTP Host / HTTPS SNI, filter protokol). Pahami 3 model deployment-nya: <b>Distributed</b> (per VPC), <b>Centralized</b> (Inspection VPC via TGW + <b>Appliance Mode</b> aktif agar simetris lintas AZ), dan <b>Combined</b>. Jika organisasi wajib memakai vendor firewall pihak ketiga (Palo Alto, Fortinet, Check Point), pasang di belakang <b>Gateway Load Balancer (GENEVE UDP 6081)</b>. Untuk kontrol outbound tambahan, gunakan <b>Route 53 Resolver DNS Firewall</b> (blokir domain C2/exfiltration di layer DNS) atau proxy eksplisit.',
+            '<b>Keamanan Inter-VPC, VPC Endpoint Policies &amp; Pengujian Kepatuhan</b>: lapis pertahanan dalam VPC memakai <b>Security Groups</b> (stateful, ENI, Allow-only) dan <b>Network ACLs</b> (stateless, subnet, Allow/Deny). Cegah kebocoran data ke akun S3 eksternal lewat <b>VPC Endpoint Policies</b> (mis. izinkan hanya bucket milik <code>aws:ResourceOrgID</code> perusahaan!). Lakukan pengujian kepatuhan secara berkala (<i>failover test</i>, <i>resiliency test</i>) dan otomatiskan pelaporan serta alerting insiden keamanan memakai <b>EventBridge + SNS + GuardDuty + Security Hub + Lambda</b>.',
+            '<b>Tabel Keputusan Opsi Inspeksi &amp; Proteksi Jaringan AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan / Kontrol</th><th>Layer &amp; Sifat</th><th>Cakupan Utama</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan / Kontrol">Security Groups (SG)</td><td data-l="Layer &amp; Sifat">L3/L4 · <b>Stateful</b> · Allow-only</td><td data-l="Cakupan Utama">Level ENI / instance; bisa referensi SG lain (termasuk peering intra-Region)</td><td data-l="Kapan Dipilih">Kontrol akses utama antar-tier aplikasi dan micro-segmentation</td></tr><tr><td data-l="Layanan / Kontrol">Network ACLs (NACL)</td><td data-l="Layer &amp; Sifat">L3/L4 · <b>Stateless</b> · Allow &amp; Deny bernomor</td><td data-l="Cakupan Utama">Level subnet; wajib izinkan ephemeral ports untuk return traffic</td><td data-l="Kapan Dipilih">Blokir cepat (explicit Deny) alamat IP/CIDR berbahaya di batas subnet</td></tr><tr><td data-l="Layanan / Kontrol">AWS Network Firewall</td><td data-l="Layer &amp; Sifat">L3–L7 · Stateless + <b>Stateful (Suricata)</b></td><td data-l="Cakupan Utama">VPC (Distributed / Centralized TGW + Appliance Mode / Combined); FQDN/SNI &amp; IDS/IPS</td><td data-l="Kapan Dipilih">Inspeksi paket dalam VPC, egress domain filtering, dan IDS/IPS terkelola native AWS</td></tr><tr><td data-l="Layanan / Kontrol">GWLB + 3rd-Party Appliances</td><td data-l="Layer &amp; Sifat">L3 transparan (<b>GENEVE UDP 6081</b>) → NGFW</td><td data-l="Cakupan Utama">Armada firewall/IDS/DPI pihak ketiga skala elastis lintas VPC via GWLBE</td><td data-l="Kapan Dipilih">Kepatuhan mewajibkan vendor firewall/IPS tertentu (Palo Alto, Fortinet, dll.)</td></tr><tr><td data-l="Layanan / Kontrol">AWS WAF</td><td data-l="Layer &amp; Sifat"><b>Layer 7</b> (HTTP/HTTPS)</td><td data-l="Cakupan Utama">CloudFront, ALB, API Gateway, AppSync, Cognito; SQLi, XSS, bot, rate-limiting</td><td data-l="Kapan Dipilih">Melindungi aplikasi web/API dari eksploitasi HTTP, scraping, dan HTTP flood</td></tr><tr><td data-l="Layanan / Kontrol">AWS Shield (Std / Adv)</td><td data-l="Layer &amp; Sifat">DDoS L3/L4 (+ integrasi L7 WAF di Adv)</td><td data-l="Cakupan Utama">Standard gratis otomatis; Advanced tambah <b>24/7 SRT</b> &amp; proteksi biaya scaling</td><td data-l="Kapan Dipilih">Mitigasi DDoS volumetrik/protokol dan jaminan respons 24/7 untuk sistem kritis</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['asymmetric routing drops packets in centralized TGW Inspection VPC', '→ aktifkan Appliance Mode pada TGW attachment Inspection VPC'],
+            ['managed stateful IDS/IPS with Suricata rules & HTTPS SNI domain filtering', '→ AWS Network Firewall'],
+            ['prevent EC2 instances from uploading company data to external S3 buckets', '→ VPC Endpoint Policy (kondisi aws:ResourceOrgID / daftar bucket diizinkan)'],
+            ['inspect traffic from IGW before it reaches an internet-facing ALB', '→ VPC Ingress Routing (route table diasosiasikan ke IGW → Firewall/GWLBE)'],
+            ['deploy third-party virtual NGFW fleet with autoscaling across VPCs', '→ Gateway Load Balancer (GENEVE UDP 6081) + GWLB Endpoints'],
+            ['block DNS queries to known malware / C2 domains inside VPC', '→ Route 53 Resolver DNS Firewall'],
+            ['DDoS protection with 24/7 SRT response and scaling cost protection', '→ AWS Shield Advanced']
+          ],
+          s: ['AWS Network Firewall', 'Gateway Load Balancer (GWLB)', 'AWS WAF', 'AWS Shield', 'AWS Firewall Manager', 'Security Groups', 'Network ACLs', 'VPC Endpoint Policies', 'Route 53 Resolver DNS Firewall', 'Amazon EventBridge', 'Amazon SNS']
+        },
+        {
+          c: '4.2',
+          t: 'Validasi & audit keamanan lewat monitoring dan logging jaringan',
+          d: 'Audit lintas akun (Firewall Manager, Config, Trusted Advisor), VPC Flow Logs (base/extended), Traffic Mirroring, access logs, log delivery (Kinesis/S3/CW), dan korelasi log.',
+          p: [
+            '<b>Penciptaan &amp; Pengiriman Log Multi-Layanan</b>: gabungkan beragam sumber log jaringan: <b>VPC Flow Logs</b> (metadata base &amp; custom/extended fields seperti <code>pkt-srcaddr</code>, <code>pkt-dstaddr</code>, <code>tcp-flags</code>, <code>flow-direction</code>, <code>traffic-path</code> — ingat tidak menangkap DNS .2, DHCP, IMDS <code>169.254.169.254</code>, aktivasi Windows), <b>ALB/NLB Access Logs</b> (ke S3), <b>CloudFront Access Logs</b> (Standard ke S3 / Real-Time ke Kinesis Data Streams), <b>Route 53 Public &amp; Resolver Query Logs</b>, <b>AWS WAF Logs</b>, <b>Network Firewall Alert/Flow Logs</b>, serta <b>AWS CloudTrail</b> (audit siapa yang mengubah SG/route table/NACL). Salurkan log secara terpusat ke akun Security/Log Archive memakai <b>Amazon CloudWatch Logs</b>, <b>Amazon S3</b>, atau <b>Amazon Kinesis (Data Streams / Data Firehose)</b>.',
+            '<b>Analisis, Korelasi &amp; Alerting Otomatis</b>: korelasikan beberapa sumber log sekaligus memakai <b>Amazon Athena</b> (query SQL di S3, pakai format <b>Apache Parquet</b> + partisi Hive untuk Flow Logs agar cepat &amp; murah) atau <b>CloudWatch Logs Insights</b> untuk melacak serangan dari Edge (CloudFront/WAF) → ALB → VPC Flow Logs → CloudTrail. Buat <b>CloudWatch Metric Filters</b> dari pola log (mis. lonjakan <code>REJECT</code> atau perubahan SG di CloudTrail) menjadi <b>custom metrics</b>, pasang <b>CloudWatch Alarms</b>, dan kirim alert otomatis via SNS/EventBridge. Untuk bukti paket penuh (forensik/IDS), aktifkan <b>VPC Traffic Mirroring</b> (Nitro ENI → VXLAN UDP 4789 → ENI/NLB/GWLBE).',
+            '<b>Strategi Audit Konfigurasi Keamanan Lintas Akun</b>: gunakan <b>AWS Firewall Manager</b> (terintegrasi AWS Organizations) untuk menstandarkan, memantau, dan men-deploy kebijakan keamanan jaringan lintas seluruh akun secara otomatis — mencakup <b>AWS WAF, AWS Shield Advanced, VPC Security Groups (audit &amp; remediasi), AWS Network Firewall, dan Route 53 Resolver DNS Firewall</b>. Padukan dengan <b>AWS Config</b> (Config Rules + Conformance Packs + auto-remediation), <b>AWS Trusted Advisor</b> (cek port terbuka sensitif), <b>VPC Network Access Analyzer</b> (verifikasi tidak ada jalur tak sengaja dari internet), dan <b>Transit Gateway Network Manager</b> untuk tata kelola jaringan global.'
+          ],
+          k: [
+            ['centrally enforce and audit WAF, Shield, SG, and Network Firewall across Organizations', '→ AWS Firewall Manager'],
+            ['correlate VPC Flow Logs, ALB access logs, and CloudFront logs cost-effectively', '→ kirim terpusat ke Amazon S3 (Parquet) + query dengan Amazon Athena'],
+            ['stream WAF / Resolver / CloudFront real-time logs to SIEM', '→ Amazon Kinesis Data Streams / Amazon Data Firehose'],
+            ['trigger alarm when Flow Logs show spike in rejected SSH attempts', '→ CloudWatch Logs Metric Filter → Custom Metric → CloudWatch Alarm + SNS'],
+            ['audit who modified a Security Group or VPC Route Table', '→ AWS CloudTrail (+ AWS Config untuk riwayat konfigurasi & kepatuhan)'],
+            ['capture full payload packets for compliance forensic audit in VPC', '→ VPC Traffic Mirroring (Nitro source, VXLAN UDP 4789)'],
+            ['flag overly permissive 0.0.0.0/0 Security Groups across an account', '→ AWS Trusted Advisor / AWS Config / AWS Firewall Manager']
+          ],
+          s: ['AWS Firewall Manager', 'VPC Flow Logs', 'VPC Traffic Mirroring', 'Amazon CloudWatch', 'AWS CloudTrail', 'AWS Config', 'AWS Trusted Advisor', 'Amazon Kinesis', 'Amazon S3', 'AWS Transit Gateway Network Manager', 'Amazon Route 53']
+        },
+        {
+          c: '4.3',
+          t: 'Menjaga kerahasiaan data dan komunikasi jaringan (Enkripsi)',
+          d: 'Enkripsi in transit (TLS, IPsec, MACsec), VPN over Direct Connect, shared responsibility enkripsi, ACM vs AWS Private CA, serta komunikasi DNS aman (DNSSEC).',
+          p: [
+            '<b>Shared Responsibility Model &amp; Enkripsi Data in Transit di AWS</b>: AWS otomatis mengenkripsi trafik jaringan fisik lintas data center/Region dan trafik antar-instance Nitro tertentu (mis. <b>TGW Inter-Region Peering</b> dan <b>Inter-Region VPC Peering</b> terenkripsi di backbone AWS), tetapi pelanggan tetap bertanggung jawab atas enkripsi level aplikasi/kepatuhan. Terapkan enkripsi in transit di semua lapisan: <b>CloudFront</b> (HTTPS viewer-to-edge + edge-to-origin + <b>Field-Level Encryption</b> untuk field sensitif seperti kartu kredit), <b>ALB</b> (TLS termination + HTTPS re-encrypt ke backend), <b>NLB</b> (TLS listener atau TCP passthrough untuk end-to-end mTLS), <b>Amazon S3</b> (bucket policy <code>Deny</code> bila <code>aws:SecureTransport: false</code>), <b>RDS/Aurora</b> (paksa TLS via parameter <code>rds.force_ssl</code> / <code>require_secure_transport</code>), dan solusi kustom di EC2 (TLS/mTLS/IPsec).',
+            '<b>Enkripsi Hybrid: VPN over Direct Connect vs MACsec</b>: ingat selalu bahwa <b>AWS Direct Connect TIDAK mengenkripsi trafik secara default</b>! Ada 3 opsi enkripsi untuk kepatuhan hybrid: (1) <b>IPsec Site-to-Site VPN di atas DX Public VIF</b> (menggunakan IP publik peer — bisa ke VGW atau TGW); (2) <b>Private IP Site-to-Site VPN di atas DX Transit VIF (di Transit Gateway)</b> — mengenkripsi trafik dengan IPsec end-to-end memakai <b>IP privat sepenuhnya</b> tanpa IP publik; (3) <b>MACsec (IEEE 802.1AE)</b> — enkripsi Layer 2 kecepatan line-rate langsung pada port <b>Dedicated Direct Connect</b> yang mendukung (melindungi segmen colocation antara router pelanggan dan port AWS DX; bukan end-to-end sampai ke dalam VPC).',
+            '<b>Manajemen Sertifikat (ACM vs AWS Private CA)</b>: gunakan <b>AWS Certificate Manager (ACM)</b> untuk menerbitkan dan memperpanjang otomatis sertifikat TLS publik bagi CloudFront (<b>wajib di <code>us-east-1</code></b>), ALB, NLB (TLS listener), dan API Gateway — pakai validasi DNS agar auto-renewal lancar. Untuk sertifikat internal/privat (domain internal <code>.corp.local</code>, <b>mTLS</b> antar microservice, sertifikat klien <b>AWS Client VPN</b>, atau perangkat IoT), gunakan <b>AWS Private CA</b> (dulu bernama <i>ACM PCA</i>) yang terintegrasi dengan ACM dan dapat dibagikan lintas akun lewat <b>AWS RAM</b>.',
+            '<b>Komunikasi DNS yang Aman (DNSSEC)</b>: cegah serangan DNS cache poisoning dan spoofing dengan mengaktifkan <b>DNSSEC signing</b> di Route 53 Public Hosted Zone (buat <b>Customer Managed Asymmetric KMS Key di <code>us-east-1</code></b> untuk KSK → aktifkan signing → tambahkan <b>DS record</b> di parent zone/registrar untuk membangun <i>chain of trust</i>) dan aktifkan <b>Route 53 Resolver DNSSEC validation</b> pada VPC agar setiap resolusi eksternal terverifikasi kriptografis.'
+          ],
+          k: [
+            ['encrypt Direct Connect traffic with IPsec without using public IP addresses', '→ Private IP Site-to-Site VPN over Direct Connect Transit VIF (di TGW)'],
+            ['line-rate Layer 2 encryption on a 10 Gbps / 100 Gbps Dedicated DX port', '→ MACsec (hanya Dedicated DX yang mendukung, enkripsi hop colocation)'],
+            ['encrypt traffic over Direct Connect to a single VPC via VGW', '→ Site-to-Site VPN over Direct Connect Public VIF'],
+            ['manage internal private PKI and mTLS certificates across AWS accounts', '→ AWS Private CA (dulu ACM PCA) + AWS RAM'],
+            ['provision auto-renewing public TLS cert for CloudFront vs ALB', '→ ACM di us-east-1 (CloudFront) · ACM di Region ALB (ALB/NLB)'],
+            ['enforce encrypted HTTPS-only connections to Amazon S3', '→ S3 Bucket Policy Deny dengan kondisi aws:SecureTransport = false'],
+            ['protect public DNS records from spoofing / cache poisoning', '→ Route 53 DNSSEC signing (KSK KMS us-east-1 + DS record) + Resolver DNSSEC validation']
+          ],
+          s: ['AWS Direct Connect', 'AWS Site-to-Site VPN', 'AWS Transit Gateway', 'AWS Certificate Manager (ACM)', 'AWS Private CA', 'Amazon CloudFront', 'Elastic Load Balancing (ELB)', 'Amazon Route 53', 'Amazon S3', 'AWS KMS']
+        }
+      ]
     }
   ],
   services: [],
