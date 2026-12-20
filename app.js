@@ -1127,12 +1127,125 @@
     '</div>';
   }
 
-  function renderStudyBab(track, data, d, idx) {
-    return '<div class="study-content">' +
-      '<p class="study-kicker">Bab ' + d.n + (d.weight ? ' · ' + esc(d.weight) + ' bobot ujian' : '') + '</p>' +
-      '<h1>' + esc(d.idn) + '</h1>' +
-      (d.intro ? '<p class="study-lead">' + esc(d.intro) + '</p>' : '') +
+  function cleanStudyNoteHtml(str) {
+    return String(str || '')
+      .replace(/[↺←→↓]\s*/g, '')
+      .replace(/<b>\s*<\/b>/g, '')
+      .trim();
+  }
+
+  function buildStudyConnSentence(d) {
+    const clean = function (s) {
+      return String(s || '')
+        .replace(/<\/?b>/gi, '')
+        .replace(/[↺←→↓]\s*/g, '')
+        .replace(/\bDomain\s+(\d+)/g, 'Bab $1')
+        .trim()
+        .replace(/\.$/, '');
+    };
+    const fromTxt = clean(d.from);
+    const nextTxt = clean(d.next);
+    if (!fromTxt && !nextTxt) return '';
+    if (!nextTxt) return fromTxt + '.';
+    if (!fromTxt || /^titik awal/i.test(fromTxt)) {
+      const nextClause = /^kembali ke/i.test(nextTxt)
+        ? nextTxt.charAt(0).toLowerCase() + nextTxt.slice(1)
+        : 'lanjut ke ' + nextTxt;
+      return 'Ini titik awal tanpa prasyarat; setelah bab ini kamu ' + nextClause + '.';
+    }
+    const nextClause = /^kembali ke/i.test(nextTxt)
+      ? nextTxt.charAt(0).toLowerCase() + nextTxt.slice(1)
+      : 'lalu berlanjut ke ' + nextTxt;
+    return 'Melanjutkan ' + fromTxt + '; ' + nextClause + '.';
+  }
+
+  function renderStudyNest(nest, title) {
+    if (!Array.isArray(nest) || !nest.length) return '';
+    let inner = '';
+    for (let i = nest.length - 1; i >= 0; i--) {
+      const isLast = i === nest.length - 1;
+      inner = '<div class="study-outline-level' + (isLast ? ' is-leaf' : '') + '">' +
+        '<div class="study-outline-row">' +
+          '<span class="study-outline-term">' + nest[i][0] + '</span>' +
+          '<span class="study-outline-desc">' + nest[i][1] + '</span>' +
+        '</div>' +
+        inner +
       '</div>';
+    }
+    return '<figure class="study-diagram study-outline">' +
+      '<figcaption class="study-diagram-title">' + esc(title || 'Hubungan AI, ML, Deep Learning, GenAI, dan Agentic AI') + '</figcaption>' +
+      '<div class="study-outline-tree">' + inner + '</div>' +
+    '</figure>';
+  }
+
+  function renderStudyFlow(f) {
+    const steps = Array.isArray(f.s) ? f.s : [];
+    const cols = steps.length <= 5 ? steps.length : Math.ceil(steps.length / 2);
+    const items = steps.map(function (s, idx) {
+      return '<li class="study-step">' +
+        '<span class="study-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+        '<div class="study-step-body">' +
+          '<span class="study-step-title">' + s[0] + '</span>' +
+          '<span class="study-step-desc">' + s[1] + '</span>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+    const noteHtml = f.lp ? '<p class="study-diagram-note">' + cleanStudyNoteHtml(f.lp) + '</p>' : '';
+    return '<figure class="study-diagram study-flow">' +
+      '<figcaption class="study-diagram-title">' + cleanStudyNoteHtml(f.t) + '</figcaption>' +
+      '<ol class="study-steps" style="--step-cols:' + cols + '">' + items + '</ol>' +
+      noteHtml +
+    '</figure>';
+  }
+
+  function renderStudyPager(domains, idx) {
+    const prev = idx > 0 ? domains[idx - 1] : null;
+    const next = idx < domains.length - 1 ? domains[idx + 1] : null;
+    const prevHtml = prev
+      ? '<a class="study-pager-link prev" href="#bab-' + prev.n + '">' +
+          '<span class="study-pager-dir">← Bab sebelumnya</span>' +
+          '<span class="study-pager-name">Bab ' + prev.n + ' · ' + esc(prev.idn) + '</span>' +
+        '</a>'
+      : '<a class="study-pager-link prev" href="#ringkasan">' +
+          '<span class="study-pager-dir">← Bab sebelumnya</span>' +
+          '<span class="study-pager-name">Ringkasan ujian</span>' +
+        '</a>';
+    const nextHtml = next
+      ? '<a class="study-pager-link next" href="#bab-' + next.n + '">' +
+          '<span class="study-pager-dir">Bab berikutnya →</span>' +
+          '<span class="study-pager-name">Bab ' + next.n + ' · ' + esc(next.idn) + '</span>' +
+        '</a>'
+      : '<a class="study-pager-link next" href="#latihan">' +
+          '<span class="study-pager-dir">Bab berikutnya →</span>' +
+          '<span class="study-pager-name">Latihan soal</span>' +
+        '</a>';
+    return '<nav class="study-pager" aria-label="Navigasi antar bab">' + prevHtml + nextHtml + '</nav>';
+  }
+
+  function renderStudyLessons(track, d) {
+    return '';
+  }
+
+  function renderStudyBab(track, data, d, idx) {
+    const domains = Array.isArray(data.domains) ? data.domains : [];
+    const connSentence = buildStudyConnSentence(d);
+    const diagramsHtml =
+      (d.nest ? renderStudyNest(d.nest, d.nestTitle) : '') +
+      (Array.isArray(d.flows) ? d.flows.map(renderStudyFlow).join('') : '');
+    const lessonsHtml = renderStudyLessons(track, d);
+
+    return '<div class="study-bab">' +
+      '<header class="study-content study-bab-head">' +
+        '<p class="study-kicker">Bab ' + d.n + (d.weight ? ' · ' + esc(d.weight) + ' bobot ujian' : '') + '</p>' +
+        '<h1>' + esc(d.idn) + '</h1>' +
+        (d.name ? '<p class="study-bab-en">' + esc(d.name) + '</p>' : '') +
+        (d.intro ? '<p class="study-lead">' + esc(d.intro) + '</p>' : '') +
+        (connSentence ? '<p class="study-conn">' + esc(connSentence) + '</p>' : '') +
+      '</header>' +
+      (diagramsHtml ? '<div class="study-diagrams">' + diagramsHtml + '</div>' : '') +
+      lessonsHtml +
+      renderStudyPager(domains, idx) +
+    '</div>';
   }
 
   function renderStudyTrack(track, container, data, questions, services, mindmapData) {
