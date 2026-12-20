@@ -32,6 +32,7 @@
   var dismissTimer = null;
   var greetTimer = null;
   var silentRetryTimer = null;
+  var silentRetryOnlineHandler = null;
   var pendingSilentRetry = false;
 
   /* =========================================================
@@ -1037,6 +1038,7 @@
   if (logoutBtn) {
     logoutBtn.addEventListener('click', function () {
       var tokenToRevoke = currentSession ? currentSession.token : '';
+      cancelSilentRetry();
       closeNavMenu();
       setSession(null);
 
@@ -1069,6 +1071,18 @@
      SILENT SESSION RETRY (when offline at initial load)
      ========================================================= */
 
+  function cancelSilentRetry() {
+    pendingSilentRetry = false;
+    if (silentRetryTimer) {
+      window.clearTimeout(silentRetryTimer);
+      silentRetryTimer = null;
+    }
+    if (silentRetryOnlineHandler) {
+      window.removeEventListener('online', silentRetryOnlineHandler);
+      silentRetryOnlineHandler = null;
+    }
+  }
+
   function scheduleSilentRetry() {
     if (pendingSilentRetry || !currentSession || !isApiEnabled) return;
     pendingSilentRetry = true;
@@ -1079,26 +1093,28 @@
         window.clearTimeout(silentRetryTimer);
         silentRetryTimer = null;
       }
-      apiRequest('session', {}, currentSession.token).then(function (res) {
-        if (!currentSession) {
-          pendingSilentRetry = false;
+      var checkedToken = currentSession.token;
+      apiRequest('session', {}, checkedToken).then(function (res) {
+        if (!currentSession || currentSession.token !== checkedToken) {
+          cancelSilentRetry();
           return;
         }
         if (res && res.ok && res.user) {
-          pendingSilentRetry = false;
+          cancelSilentRetry();
           setSession({
-            token: currentSession.token,
+            token: checkedToken,
             name: res.user.name,
             email: res.user.email,
             expiresAt: res.expiresAt || currentSession.expiresAt
           });
         } else if (res && !res.networkError) {
           // Server secara tegas menyatakan sesi tidak valid/kedaluwarsa
-          pendingSilentRetry = false;
+          cancelSilentRetry();
           setSession(null);
-          if (isApiEnabled && !ALLOW_GUEST && !splashOpen) {
+          if (isApiEnabled && !ALLOW_GUEST && splashMode !== 'auth') {
             selectTab('login');
             openSplash('auth');
+            showServerError('Sesi login kamu telah berakhir. Silakan masuk kembali.');
           }
         } else {
           // Masih gagal jaringan: coba lagi nanti tanpa memblokir pengguna
@@ -1108,10 +1124,14 @@
     }
 
     silentRetryTimer = window.setTimeout(runRetry, SILENT_RETRY_MS);
-    window.addEventListener('online', function onOnline() {
-      window.removeEventListener('online', onOnline);
+    silentRetryOnlineHandler = function onOnline() {
+      if (silentRetryOnlineHandler) {
+        window.removeEventListener('online', silentRetryOnlineHandler);
+        silentRetryOnlineHandler = null;
+      }
       runRetry();
-    });
+    };
+    window.addEventListener('online', silentRetryOnlineHandler);
   }
 
   /* =========================================================
@@ -1155,13 +1175,18 @@
           // Server menolak token (tidak valid / kedaluwarsa / dicabut)
           setSession(null);
           showAuthCardOnSplash();
+          showServerError('Sesi login kamu telah berakhir. Silakan masuk kembali.');
         }
       });
     } else {
+      var hadExpiredSession = Boolean(stored);
       if (stored) clearStoredSession();
       currentSession = null;
       updateNavUI();
       openSplash('auth');
+      if (hadExpiredSession) {
+        showServerError('Sesi login kamu telah berakhir. Silakan masuk kembali.');
+      }
     }
   })();
 })();
