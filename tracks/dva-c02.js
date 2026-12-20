@@ -329,6 +329,102 @@ window.TRACK_DVA = {
           s: ['AWS CodePipeline', 'AWS CodeBuild', 'AWS CodeDeploy', 'AWS Elastic Beanstalk', 'AWS SAM', 'AWS CloudFormation', 'Amazon API Gateway', 'Amazon Route 53', 'AWS CodeConnections']
         }
       ]
+    },
+    {
+      id: 'dva-d4',
+      n: 4,
+      name: 'Troubleshooting and Optimization',
+      idn: 'Troubleshooting & Optimasi',
+      weight: '18%',
+      one: 'Lacak akar masalah lewat CloudWatch Logs Insights, EMF & X-Ray/ADOT, bangun observabilitas terstruktur, lalu optimalkan memori Lambda, filter event, dan caching.',
+      to: 'Temuan bottleneck & error di produksi langsung jadi bahan perbaikan desain kode dan arsitektur di Domain 1.',
+      intro: 'Domain terakhir (18%) berfokus pada kehidupan aplikasi setelah tayang di produksi: menganalisis log/metrik/trace untuk root cause analysis, memasang instrumentasi observabilitas yang benar (structured logs, EMF, X-Ray vs OpenTelemetry/ADOT), serta memangkas latensi dan biaya lewat tuning memori, event filtering, dan caching.',
+      from: '<b>Domain 3:</b> aplikasi sudah ter-deploy lewat pipeline CI/CD; kini saatnya memastikan kesehatannya terpantau, error cepat ketemu, dan resource tidak boros.',
+      next: '<b>↺ Kembali ke Domain 1:</b> data latensi subsegment, hot key, dan cold start yang ditemukan di sini dipakai untuk menyempurnakan kode, indeks database, dan arsitektur aplikasi.',
+      flows: [
+        {
+          t: 'Tiga pilar observabilitas aplikasi AWS',
+          s: [
+            ['Structured Logs', 'JSON logs + correlationId → CloudWatch Logs Insights · Metric Filters'],
+            ['Custom Metrics', 'CloudWatch EMF (async via log) · PutMetricData (high-res 1 dtk)'],
+            ['Distributed Trace', 'AWS X-Ray (Segments, Subsegments, Annotations vs Metadata) · ADOT'],
+            ['Health & Alerts', 'Application Signals · Lambda/Container Insights · Alarms → SNS']
+          ],
+          lp: '<b>Jebakan klasik X-Ray:</b> <b>Annotations</b> diindeks dan <b>bisa difilter/dicari</b>; <b>Metadata</b> <b>tidak diindeks</b> (hanya info tambahan saat membuka trace).'
+        },
+        {
+          t: 'Checklist optimasi performa & biaya developer',
+          s: [
+            ['Filter Dini', 'SNS Filter Policies · Lambda ESM Event Filtering (kurangi invokasi)'],
+            ['Edge & API Cache', 'CloudFront Cache Policies (header/query) · API GW Cache (300–3.600 dtk)'],
+            ['App & DB Cache', 'ElastiCache (lazy/write-through) · DynamoDB DAX · warm Lambda init'],
+            ['Right-Sizing', 'Tuning RAM Lambda (CPU ikut naik) · Reserved/Provisioned Concurrency']
+          ],
+          lp: '<b>Fakta unik Lambda:</b> menaikkan memori (mis. 128 MB → 1.024 MB) sering kali membuat fungsi CPU-bound selesai jauh lebih cepat dengan <b>biaya total sama atau lebih murah</b>!'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Membantu analisis akar masalah (Root Cause Analysis)',
+          d: 'Debugging kode, interpretasi metrik/log/trace, query CloudWatch Logs Insights, custom metrics EMF, dashboard health, troubleshooting deployment, dan debug integrasi layanan.',
+          p: [
+            '<b>Debugging Kode, Metrik, Log &amp; Trace</b>: kombinasikan <b>CloudWatch Metrics</b> (mis. Lambda <code>Errors</code>, <code>Throttles</code>, <code>Duration</code>, <code>IteratorAge</code>; API Gateway <code>4XXError</code>, <code>5XXError</code>, <code>IntegrationLatency</code>), <b>CloudWatch Logs</b>, dan <b>AWS X-Ray</b> (Service Map &amp; Trace Timeline) untuk menemukan layanan mana yang lambat atau gagal. Gunakan <b>CloudWatch Application Signals</b> (APM terkelola untuk SLO/latensi/error otomatis), <b>Lambda Insights</b>, <b>Container Insights</b>, dan <b>CloudWatch Contributor Insights</b> (melihat top-N <i>hot keys</i> DynamoDB atau IP penyebab lonjakan).',
+            '<b>Query Log dengan CloudWatch Logs Insights &amp; EMF</b>: cari pola error atau p99 latensi lintas log group dengan <b>CloudWatch Logs Insights</b> — mini-contoh query: <code>fields @timestamp, @message | filter @message like /ERROR/ | stats count() by bin(5m)</code>. Untuk membuat custom metrics dari Lambda/container <b>tanpa menambah latensi panggilan API sinkron</b>, cetak log JSON berformat <b>CloudWatch Embedded Metric Format (EMF)</b> ke stdout (CloudWatch otomatis mengekstrak metriknya secara asinkron).',
+            '<b>Troubleshooting Deployment &amp; Integrasi Layanan</b>: saat deploy gagal, baca <b>CloudFormation Events</b> (lihat resource pertama yang gagal beserta alasannya), <b>CodeBuild build logs</b>, log <b>CodeDeploy agent</b> (<code>/var/log/aws/codedeploy-agent/</code>) / lifecycle hooks, atau log Elastic Beanstalk. Untuk bug integrasi: <b>API Gateway 502</b> berarti format JSON respons Lambda proxy salah; <b>504</b> berarti backend melewati integration timeout (29 detik default); <b>429</b> berarti throttling; <b>CORS error</b> berarti header <code>Access-Control-Allow-Origin</code> / <code>OPTIONS</code> belum benar; <b>IAM AccessDenied</b> bisa diurai dengan <code>aws sts decode-authorization-message</code>; dan timeout dari Lambda di VPC sering karena tidak ada NAT Gateway atau Security Group/NACL memblokir.'
+          ],
+          k: [
+            ['query & aggregate JSON application logs across log groups', '→ CloudWatch Logs Insights'],
+            ['emit custom metrics from Lambda asynchronously without API latency', '→ CloudWatch Embedded Metric Format (EMF)'],
+            ['identify most frequently accessed DynamoDB hot partition keys', '→ CloudWatch Contributor Insights'],
+            ['automated APM dashboard for service SLOs, latency & faults', '→ CloudWatch Application Signals'],
+            ['API Gateway returns 502 Bad Gateway with Lambda proxy', '→ Cek format output JSON Lambda (statusCode, headers, body string)'],
+            ['Lambda in VPC times out connecting to external HTTPS API', '→ Cek NAT Gateway di public subnet, route table, dan Security Group']
+          ],
+          s: ['Amazon CloudWatch', 'AWS X-Ray', 'AWS CloudFormation', 'AWS CodeBuild', 'AWS CodeDeploy', 'Amazon API Gateway', 'AWS STS']
+        },
+        {
+          c: '4.2',
+          t: 'Menginstrumentasi kode untuk observabilitas',
+          d: 'Beda logging vs monitoring vs observability, structured logging, custom metrics (1 dtk / Metric Filter / EMF), X-Ray (Annotations vs Metadata) & OpenTelemetry/ADOT, alert, dan health checks.',
+          p: [
+            '<b>Logging vs Monitoring vs Observability &amp; Structured Logging</b>: <b>Logging</b> mencatat kejadian diskret (<i>event records</i>); <b>Monitoring</b> memantau metrik &amp; alarm untuk kondisi gagal yang sudah diketahui; <b>Observability</b> menggabungkan <b>logs + metrics + distributed traces</b> agar developer bisa menjawab pertanyaan tentang kegagalan baru yang belum pernah diduga sebelumnya. Terapkan <b>structured logging (JSON)</b> yang konsisten (sertakan <code>level</code>, <code>requestId</code>/<code>correlationId</code>, <code>action</code>; bebas PII) menggunakan <b>Powertools for AWS Lambda</b> agar mudah di-query di Logs Insights.',
+            '<b>Custom Metrics &amp; Notification Alerts</b>: kirim custom metrics lewat <b><code>PutMetricData</code></b> — mendukung <b>high-resolution custom metrics</b> hingga <b>1 detik</b> (<code>StorageResolution=1</code>) vs resolusi standar 60 detik — atau gunakan <b>CloudWatch Metric Filters</b> (ekstrak metrik dari teks log) dan <b>EMF</b>. Buat notifikasi otomatis untuk batas kuota (Service Quotas), deployment selesai/gagal, atau lonjakan error memakai <b>CloudWatch Alarms</b> atau aturan <b>Amazon EventBridge → Amazon SNS</b>.',
+            '<b>Distributed Tracing (AWS X-Ray &amp; OpenTelemetry / ADOT)</b>: di <b>AWS X-Ray</b>, pahami <b>Segments</b> (kerja layanan utama), <b>Subsegments</b> (panggilan downstream seperti DynamoDB/SQS/HTTP), dan <b>Sampling Rules</b> (mengatur persentase request yang di-trace agar hemat biaya). Wajib hafal bedanya: <b>Annotations</b> adalah key-value sederhana yang <b>diindeks dan bisa difilter</b> dalam pencarian trace (mis. <code>orderId</code>), sedangkan <b>Metadata</b> menyimpan data tambahan bebas tetapi <b>tidak diindeks / tidak bisa dicari</b>. Pada EC2/ECS, kirim trace lewat <b>X-Ray Daemon</b> (di Lambda cukup aktifkan <b>Active Tracing</b> + izin IAM <code>xray:PutTraceSegments</code>). <i>Best practice modern:</i> <b>AWS merekomendasikan OpenTelemetry (AWS Distro for OpenTelemetry / ADOT)</b> untuk instrumentasi aplikasi baru agar standar dan vendor-neutral.',
+            '<b>Health Checks &amp; Readiness Probes</b>: pastikan load balancer &amp; orkestrator hanya mengirim trafik ke instans yang benar-benar siap: atur <b>ELB/ALB Target Group Health Checks</b> (endpoint khusus mis. <code>/health</code>), <b>ECS container health checks</b>, <b>Amazon EKS liveness &amp; readiness probes</b> (readiness menahan trafik sampai cache/koneksi DB siap), serta <b>Route 53 Health Checks</b>.'
+          ],
+          k: [
+            ['filter/search X-Ray traces by customerId or orderId', '→ X-Ray Annotations (diindeks; Metadata TIDAK diindeks)'],
+            ['attach extra non-searchable debug JSON payload to X-Ray trace', '→ X-Ray Metadata'],
+            ['reduce X-Ray tracing cost on high-traffic API', '→ X-Ray Sampling Rules'],
+            ['recommended vendor-neutral instrumentation for new AWS apps', '→ OpenTelemetry (AWS Distro for OpenTelemetry / ADOT)'],
+            ['sub-minute custom metric granularity (every 1 second)', '→ CloudWatch High-Resolution Custom Metrics (PutMetricData StorageResolution=1)'],
+            ['count specific ERROR strings in logs and trigger alarm', '→ CloudWatch Logs Metric Filter + CloudWatch Alarm → SNS'],
+            ['prevent Kubernetes/EKS from routing traffic before pod warmup finishes', '→ Readiness probe (vs Liveness probe untuk restart container macet)']
+          ],
+          s: ['AWS X-Ray', 'AWS Distro for OpenTelemetry (ADOT)', 'Amazon CloudWatch', 'Amazon EventBridge', 'Amazon SNS', 'Elastic Load Balancing', 'Amazon ECS', 'Amazon EKS', 'Powertools for AWS Lambda']
+        },
+        {
+          c: '4.3',
+          t: 'Mengoptimalkan aplikasi memakai layanan & fitur AWS',
+          d: 'Concurrency, profiling & tuning memori/CPU, SNS filter policies, caching berbasis header (CloudFront/API GW), application caching, optimasi resource, dan analisis bottleneck dari log.',
+          p: [
+            '<b>Concurrency, Profiling &amp; Menentukan Memori/CPU Optimal</b>: pahami <b>Lambda Concurrency</b> (kuota akun default <b>1.000</b>, soft limit; <b>Reserved Concurrency</b> membatasi &amp; mengisolasi jatah fungsi; <b>Provisioned Concurrency</b> menjaga instance tetap hangat tanpa <i>cold start</i>). Lakukan profiling performa memakai trace X-Ray, Application Signals, dan eksperimen memori (mis. <i>AWS Lambda Power Tuning</i>): karena CPU Lambda naik proporsional dengan memori (<b>128–10.240 MB</b>), menaikkan memori untuk fungsi CPU-bound sering mempercepat durasi secara drastis sekaligus menurunkan biaya total!',
+            '<b>Filter Event Sebelum Invokasi &amp; Caching Berbasis Header</b>: kurangi pemanggilan Lambda yang tidak perlu memakai <b>SNS Subscription Filter Policies</b> (berbasis atribut atau payload pesan) dan <b>Event Source Mapping Event Filtering</b> (SQS/Kinesis/DynamoDB Streams) sehingga event yang tidak relevan langsung dibuang sebelum menyalakan fungsi. Untuk meng-cache respons API/konten berdasarkan request headers (mis. <code>Accept-Language</code>, versi API, atau query string), atur <b>Amazon CloudFront Cache Policies</b> atau <b>Amazon API Gateway Stage Caching</b> (TTL default 300 dtk, maks 3.600 dtk, dengan <i>cache key parameters</i>).',
+            '<b>Application-Level Caching, Efisiensi Resource &amp; Bottleneck di Log</b>: terapkan <b>Amazon ElastiCache</b> (Redis/Valkey atau Memcached) untuk hasil query DB &amp; sesi, <b>DynamoDB DAX</b> untuk baca mikrodetik, serta <b>warm in-memory cache</b> di luar handler Lambda (reuse klien SDK, koneksi DB / <b>RDS Proxy</b>, dan nilai Secrets Manager). Optimalkan akses data: ganti DynamoDB <code>Scan</code> menjadi <code>Query</code>, pakai <code>ProjectionExpression</code>, aktifkan SQS Long Polling, dan gunakan S3 Multipart Upload. Analisis log dengan <b>CloudWatch Logs Insights</b> untuk melacak bottleneck — mis. cek lonjakan <code>INIT_DURATION</code> (cold start), distribusi p95/p99 durasi (<code>stats pct(@duration, 95), pct(@duration, 99)</code>), atau lonjakan durasi subsegment downstream di X-Ray.'
+          ],
+          k: [
+            ['stop Lambda from being invoked for irrelevant SNS messages', '→ SNS Subscription Filter Policies (atribut / payload)'],
+            ['filter SQS/Kinesis/DynamoDB Stream records before invoking Lambda', '→ Lambda Event Source Mapping Event Filtering'],
+            ['cache API responses differently based on Accept-Language header', '→ CloudFront Cache Policy / API Gateway Cache Key Parameters'],
+            ['find best memory/cost balance for CPU-bound Lambda function', '→ Naikkan Memory (CPU ikut naik) + uji profiling (Lambda Power Tuning)'],
+            ['measure Lambda cold start overhead & p99 latency in logs', '→ CloudWatch Logs Insights (INIT_DURATION & pct(@duration, 99))'],
+            ['avoid re-creating DB/SDK connections on every Lambda execution', '→ Inisialisasi di luar handler (execution environment reuse) + RDS Proxy'],
+            ['keep Lambda warm with zero cold starts during predictable peak hours', '→ Provisioned Concurrency (+ Application Auto Scaling)']
+          ],
+          s: ['AWS Lambda', 'Amazon SNS', 'Amazon CloudFront', 'Amazon API Gateway', 'Amazon ElastiCache', 'DynamoDB Accelerator (DAX)', 'Amazon CloudWatch', 'AWS X-Ray', 'Amazon RDS']
+        }
+      ]
     }
   ],
   services: [],
