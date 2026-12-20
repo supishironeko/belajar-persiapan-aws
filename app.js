@@ -102,7 +102,7 @@
     if (!raw) return {};
     try {
       const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' ? parsed : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     } catch (e) {
       return {};
     }
@@ -302,7 +302,7 @@
       html += '<div class="q-bar-track" aria-hidden="true"><div class="q-bar-fill" style="width:' + pctBar + '%"></div></div>';
 
       // Question stem
-      html += '<h3 class="q-stem" id="quiz-stem">' + esc(item.q[lang]) + '</h3>';
+      html += '<h3 class="q-stem" id="quiz-stem" tabindex="-1">' + esc(item.q[lang]) + '</h3>';
 
       if (lang === 'en' && state.peekId) {
         html += '<div class="q-trans"><span class="q-trans-tag">Terjemahan ID</span><p>' + esc(item.q.id) + '</p></div>';
@@ -403,6 +403,8 @@
         peekBtn.addEventListener('click', function () {
           state.peekId = !state.peekId;
           renderStage();
+          const refreshedPeek = document.getElementById('quiz-peek-id');
+          if (refreshedPeek) refreshedPeek.focus({ preventScroll: true });
         });
       }
 
@@ -434,7 +436,11 @@
             state.peekId = false;
             renderStage();
             const stem = document.getElementById('quiz-stem');
-            if (stem) stem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (stem) {
+              const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              stem.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+              stem.focus({ preventScroll: true });
+            }
           } else {
             finishQuiz();
           }
@@ -450,6 +456,8 @@
       }
       state.phase = 'summary';
       renderStage();
+      const summaryCard = stage.querySelector('.q-summary');
+      if (summaryCard) summaryCard.focus({ preventScroll: true });
     }
 
     function renderSummary() {
@@ -474,7 +482,7 @@
       if (pct >= 85) msg = 'Mantap! Penguasaan materimu sudah sangat kuat untuk paket ini.';
       else if (pct >= 70) msg = 'Bagus! Sudah dekat target lulus, tinggal rapikan beberapa konsep yang terlewat.';
 
-      let html = '<div class="q-card q-summary">';
+      let html = '<div class="q-card q-summary" tabindex="-1">';
       html += '<p class="tag">Ringkasan latihan</p>';
       html += '<div class="q-sum-top">';
       html += '<div class="q-sum-score">' + score.correct + ' / ' + total + ' <span>(' + pct + '%)</span></div>';
