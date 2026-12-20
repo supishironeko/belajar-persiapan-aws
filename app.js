@@ -1222,8 +1222,68 @@
     return '<nav class="study-pager" aria-label="Navigasi antar bab">' + prevHtml + nextHtml + '</nav>';
   }
 
+  function highlightFirstTerm(html) {
+    let done = false;
+    return String(html || '').replace(/<b>([^<]{2,28})<\/b>/, function (m, inner) {
+      if (done) return m;
+      done = true;
+      return '<mark class="study-hl">' + inner + '</mark>';
+    });
+  }
+
   function renderStudyLessons(track, d) {
-    return '';
+    const tasks = Array.isArray(d.tasks) ? d.tasks : [];
+    const hasRich = tasks.length > 0 && typeof tasks[0] === 'object' && Array.isArray(tasks[0].p);
+    if (!hasRich) {
+      return '<div class="study-content"><p class="study-lead">Materi Bab ' + d.n + ' sedang disiapkan.</p></div>';
+    }
+
+    return '<div class="study-lessons">' + tasks.map(function (t) {
+      const taskId = 'study-' + esc(track.key) + '-task-' + esc(String(t.c).replace(/[^a-z0-9]+/gi, '-'));
+      const bulletsHtml = t.p.map(function (line, i) {
+        return '<li>' + (i === 0 ? highlightFirstTerm(line) : line) + '</li>';
+      }).join('');
+
+      const kwItems = Array.isArray(t.k) && t.k.length
+        ? '<div class="study-lesson-block">' +
+            '<h3 class="study-subhead">Kata kunci soal</h3>' +
+            '<dl class="study-kw-list">' +
+              t.k.map(function (pair) {
+                const phrase = Array.isArray(pair) ? pair[0] : String(pair);
+                const meaning = Array.isArray(pair)
+                  ? String(pair[1] || '').replace(/^→\s*/, '')
+                  : '';
+                return '<div class="study-kw-row"><dt>' + phrase + '</dt><dd>' + meaning + '</dd></div>';
+              }).join('') +
+            '</dl>' +
+          '</div>'
+        : '';
+
+      const svcItems = Array.isArray(t.s) && t.s.length
+        ? '<div class="study-lesson-block">' +
+            '<h3 class="study-subhead">Layanan terkait</h3>' +
+            '<p class="study-svc-line">' +
+              t.s.map(function (svc) {
+                const name = String(svc);
+                return '<a class="study-svc-link" href="#layanan?q=' + encodeURIComponent(name) + '" data-svc="' + esc(name) + '">' + esc(name) + '</a>';
+              }).join(', ') +
+            '</p>' +
+          '</div>'
+        : '';
+
+      return '<article class="study-lesson" id="' + taskId + '" data-task-article="' + esc(t.c) + '">' +
+        '<header class="study-lesson-head">' +
+          '<h2><span class="study-lesson-num">' + esc(t.c) + '</span> ' + esc(t.t) + '</h2>' +
+          (t.d ? '<p class="study-lesson-sub">' + esc(t.d) + '</p>' : '') +
+        '</header>' +
+        '<ul class="study-lesson-bullets">' + bulletsHtml + '</ul>' +
+        kwItems +
+        svcItems +
+        '<div class="study-lesson-foot">' +
+          '<button type="button" class="study-done-btn" data-done-task="' + esc(t.c) + '" aria-pressed="false">Tandai sudah paham</button>' +
+        '</div>' +
+      '</article>';
+    }).join('') + '</div>';
   }
 
   function renderStudyBab(track, data, d, idx) {
@@ -1609,6 +1669,14 @@
       a.addEventListener('click', function () {
         setDrawer(false);
       });
+    });
+
+    // Service links inside lessons open #layanan with pre-filled search
+    container.addEventListener('click', function (e) {
+      const svcLink = e.target.closest('a[data-svc]');
+      if (!svcLink) return;
+      e.preventDefault();
+      controller.openService(svcLink.getAttribute('data-svc') || '');
     });
 
     const controller = {
