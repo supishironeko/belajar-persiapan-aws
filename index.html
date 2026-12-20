@@ -130,6 +130,7 @@ body:not([data-track="clf"]) .clf-only{display:none!important}
 .task .desc{color:var(--mute);margin:8px 0 10px}
 .task ul{margin:0 0 14px;padding-left:18px}
 .task li{margin-bottom:6px}
+.task code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .task h4{font-size:13px;margin:12px 0 6px;color:var(--mute);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--soft);border-radius:6px;padding:4px 8px;font-size:13px;line-height:1.35}
@@ -153,6 +154,8 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 
 /* Quiz section (#latihan) */
 .quiz{background:var(--soft)}
+#track-clf .quiz{background:var(--bg)}
+#track-clf .dict{background:var(--soft)}
 .quiz .q-head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .quiz h2{font-size:clamp(30px,4vw,44px)}
 .quiz .q-lead{margin:8px 0 0;color:var(--mute);max-width:66ch;font-size:15px}
