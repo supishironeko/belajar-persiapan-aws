@@ -141,8 +141,8 @@ questions.forEach((item, idx) => {
   }
 });
 
-if (questions.length < 75) {
-  errors.push(`Total questions (${questions.length}) is below minimum 75`);
+if (questions.length < 100) {
+  errors.push(`Total questions (${questions.length}) is below minimum 100`);
 }
 
 for (const [dom, min] of Object.entries(DOMAIN_MINS)) {
@@ -152,9 +152,15 @@ for (const [dom, min] of Object.entries(DOMAIN_MINS)) {
 }
 
 for (const task of ALL_TASKS) {
-  if (taskCounts[task] < 2) {
-    errors.push(`Task ${task} has ${taskCounts[task]} questions (minimum 2)`);
+  if (taskCounts[task] < 3) {
+    errors.push(`Task ${task} has ${taskCounts[task]} questions (minimum 3)`);
   }
+}
+
+const maxAns = Math.max(...answerCounts);
+const minAns = Math.min(...answerCounts);
+if (maxAns - minAns > 2) {
+  errors.push(`Answer index distribution (${answerCounts.join(', ')}) differs by ${maxAns - minAns} (maximum allowed difference is 2)`);
 }
 
 console.log(`Total questions: ${questions.length}`);
