@@ -50,6 +50,29 @@
         questions: 'CLF_QUESTIONS',
         mindmap: 'CLF_MINDMAP'
       }
+    },
+    {
+      key: 'soa',
+      code: 'SOA-C03',
+      name: 'AWS Certified CloudOps Engineer - Associate',
+      shortName: 'CloudOps Engineer',
+      level: 'Associate',
+      logo: 'assets/logo-soa.svg',
+      desc: 'Peta 5 domain operasional AWS (monitoring, reliabilitas, otomasi, keamanan, jaringan), mind map, latihan soal EN/ID, dan kamus layanan.',
+      scoresKey: 'soa_c03_scores',
+      langKey: 'soa_c03_lang',
+      searchPlaceholder: 'contoh: CloudWatch, SSM, gp3, Route 53',
+      inline: false,
+      scripts: [
+        'tracks/soa-c03.js',
+        'tracks/soa-c03-questions.js',
+        'tracks/soa-c03-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_SOA',
+        questions: 'SOA_QUESTIONS',
+        mindmap: 'SOA_MINDMAP'
+      }
     }
   ];
 
