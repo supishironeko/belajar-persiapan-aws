@@ -150,11 +150,131 @@ window.TRACK_CLF = {
       weight: '30%',
       one: 'Model tanggung jawab bersama, kontrol akses IAM, enkripsi, proteksi jaringan, dan audit kepatuhan.',
       to: 'Dengan pondasi keamanan siap, pilih layanan teknologi yang tepat di Domain 3.',
-      intro: 'Materi Domain 2 sedang ditambahkan.',
-      from: '<b>Domain 1:</b> konsep cloud & Well-Architected menjadi dasar keamanan di AWS.',
-      next: '<b>Domain 3:</b> layanan compute, database, jaringan, dan storage berjalan di atas pondasi keamanan ini.',
-      flows: [],
-      tasks: []
+      intro: 'Domain terbesar kedua (30%). Intinya ada dua: pahami batas tanggung jawab antara AWS dan pelanggan, lalu kenali layanan untuk mengatur akses, enkripsi, deteksi ancaman, dan bukti kepatuhan.',
+      from: '<b>Domain 1:</b> pilar Security di Well-Architected dan perspektif Security di AWS CAF diwujudkan secara teknis di sini.',
+      next: '<b>Domain 3:</b> layanan compute, database, jaringan, dan storage yang kamu pilih nanti semuanya berdiri di atas aturan IAM, enkripsi, dan keamanan ini.',
+      flows: [
+        {
+          t: 'Shared Responsibility Model (pergeseran tanggung jawab per layanan)',
+          s: [
+            ['AWS: Security OF the Cloud', 'data center fisik, hardware, jaringan global, Region/AZ, hypervisor'],
+            ['Amazon EC2 (IaaS)', 'pelanggan urus patch guest OS, aplikasi, firewall, IAM, data'],
+            ['Amazon RDS (Managed)', 'AWS urus patch OS & DB engine; pelanggan urus skema, akses, enkripsi, data'],
+            ['AWS Lambda / S3 (Serverless)', 'AWS urus infra & runtime; pelanggan urus kode, izin IAM, kebijakan bucket, data']
+          ],
+          lp: '<b>Aturan emas:</b> data pelanggan, izin akses (IAM), dan keputusan enkripsi <b>selalu</b> menjadi tanggung jawab pelanggan.'
+        },
+        {
+          t: 'Alur akses & lapisan keamanan di AWS',
+          s: [
+            ['Root User', 'aktifkan MFA, jangan buat access key, pakai hanya untuk tugas khusus'],
+            ['Identitas (IAM)', 'Users, Groups, Roles (sementara), Identity Center (SSO)'],
+            ['Policies', 'prinsip least privilege (identity, resource, SCP)'],
+            ['Proteksi & Enkripsi', 'WAF, Shield, Firewall Manager, KMS, ACM, Secrets Manager'],
+            ['Deteksi & Audit', 'GuardDuty, Inspector, Security Hub, CloudTrail, Config, Artifact']
+          ],
+          lp: '<b>Best practice:</b> hindari kredensial statis; gunakan <b>IAM Roles</b> dan <b>IAM Identity Center</b> untuk akses harian.'
+        }
+      ],
+      tasks: [
+        {
+          c: '2.1',
+          t: 'AWS Shared Responsibility Model',
+          d: 'Siapa bertanggung jawab atas apa antara AWS dan pelanggan, serta bagaimana batasnya bergeser.',
+          p: [
+            '<b>AWS = Security OF the Cloud</b>: keamanan fisik data center, hardware server, jaringan global, Region/AZ/edge, serta lapisan virtualisasi (hypervisor).',
+            '<b>Customer = Security IN the Cloud</b>: data pelanggan, konfigurasi enkripsi, pengaturan IAM, konfigurasi jaringan/firewall (Security Groups, NACLs), aplikasi, dan sistem operasi tamu (guest OS).',
+            '<b>Inherited controls</b> = kontrol yang 100% diwarisi pelanggan dari AWS (mis. keamanan fisik & lingkungan data center).',
+            '<b>Shared controls</b> = ditangani keduanya di lapisan masing-masing: <b>patch management</b> (AWS patch infrastruktur, pelanggan patch guest OS), <b>configuration management</b>, dan <b>awareness &amp; training</b>.',
+            '<b>Pergeseran tanggung jawab per layanan</b>: di <b>EC2</b>, pelanggan wajib patch guest OS &amp; aplikasi; di <b>RDS</b>, AWS mem-patch OS &amp; database engine sementara pelanggan atur firewall/akses/data; di <b>Lambda &amp; S3</b>, AWS mengurus runtime &amp; infrastruktur sementara pelanggan mengurus kode, izin IAM/bucket policy, dan data.'
+          ],
+          k: [
+            ['Security OF the cloud', 'tanggung jawab AWS (fisik, hardware, hypervisor)'],
+            ['Security IN the cloud', 'tanggung jawab pelanggan (data, IAM, OS tamu)'],
+            ['patch guest OS on EC2', '→ tanggung jawab pelanggan'],
+            ['patch database engine on RDS', '→ tanggung jawab AWS'],
+            ['physical security / HVAC', '→ inherited control (AWS)'],
+            ['shared controls', 'patching, config management, training'],
+            ['customer data / encryption config', '→ selalu pelanggan']
+          ],
+          s: ['Amazon EC2', 'Amazon RDS', 'AWS Lambda', 'Amazon S3']
+        },
+        {
+          c: '2.2',
+          t: 'Keamanan, tata kelola, dan kepatuhan (Compliance)',
+          d: 'Bukti kepatuhan, enkripsi data, layanan proteksi ancaman, serta pencatatan log & audit.',
+          p: [
+            '<b>AWS Artifact</b> = portal gratis untuk mengunduh <b>Reports</b> kepatuhan AWS (SOC 2, ISO 27001, PCI DSS) dan mengelola <b>Agreements</b> (mis. BAA untuk HIPAA).',
+            'Kebutuhan kepatuhan berbeda menurut wilayah &amp; industri (GDPR, HIPAA, PCI DSS) dan cakupan kepatuhannya juga berbeda antar layanan AWS (cek daftar layanan eligible).',
+            '<b>Enkripsi</b>: <b>in transit</b> pakai TLS/HTTPS dan sertifikat dari <b>AWS Certificate Manager (ACM)</b>; <b>at rest</b> pakai <b>AWS KMS</b> (kunci terkelola) atau <b>AWS CloudHSM</b> (hardware HSM khusus single-tenant untuk regulasi ketat).',
+            'Deteksi &amp; proteksi: <b>Amazon GuardDuty</b> (deteksi ancaman cerdas berbasis ML dari log), <b>Amazon Inspector</b> (scan kerentanan otomatis di EC2, ECR, Lambda), <b>AWS Security Hub</b> (pusat temuan keamanan &amp; cek standar), <b>Amazon Macie</b> (temukan data sensitif/PII di S3), <b>Amazon Detective</b> (investigasi akar masalah temuan keamanan).',
+            'Governance, monitoring &amp; audit: <b>Amazon CloudWatch</b> (metrik, log, alarm), <b>AWS CloudTrail</b> (log audit siapa memanggil API apa), <b>AWS Config</b> (rekam &amp; evaluasi perubahan konfigurasi resource), <b>AWS Audit Manager</b> (kumpulkan bukti audit otomatis), serta <b>access reports</b> (IAM Credential Report, IAM Access Analyzer).'
+          ],
+          k: [
+            ['SOC / ISO reports / BAA agreements', '→ AWS Artifact'],
+            ['encryption in transit / SSL-TLS certs', '→ ACM'],
+            ['manage encryption keys (at rest)', '→ AWS KMS'],
+            ['dedicated single-tenant HSM', '→ AWS CloudHSM'],
+            ['intelligent threat detection', '→ Amazon GuardDuty'],
+            ['automated vulnerability scan', '→ Amazon Inspector'],
+            ['central security findings / posture', '→ AWS Security Hub'],
+            ['discover PII in S3', '→ Amazon Macie'],
+            ['who called which API', '→ AWS CloudTrail'],
+            ['track resource configuration compliance', '→ AWS Config']
+          ],
+          s: ['AWS Artifact', 'AWS KMS', 'AWS CloudHSM', 'ACM', 'Amazon GuardDuty', 'Amazon Inspector', 'AWS Security Hub', 'Amazon Macie', 'Amazon Detective', 'AWS Shield', 'Amazon CloudWatch', 'AWS CloudTrail', 'AWS Config', 'AWS Audit Manager']
+        },
+        {
+          c: '2.3',
+          t: 'Manajemen akses & identitas (IAM)',
+          d: 'Mengatur siapa boleh melakukan apa, melindungi akun root, dan menyimpan kredensial dengan aman.',
+          p: [
+            '<b>AWS IAM</b>: <b>Users</b> (identitas individual), <b>Groups</b> (kumpulan user dengan izin sama), <b>Roles</b> (kredensial sementara — wajib dipakai untuk EC2, Lambda, dan akses lintas akun / cross-account), serta <b>Policies</b> (dokumen JSON: AWS managed, customer managed, inline; identity-based vs resource-based; ditambah SCP di Organizations).',
+            '<b>Principle of least privilege</b>: beri izin seminimal mungkin yang benar-benar dibutuhkan untuk menyelesaikan pekerjaan.',
+            '<b>Tugas khusus Root User saja</b>: ubah email/password/nama akun root, tutup akun AWS, ubah/batalkan paket AWS Support, pulihkan izin IAM saat terkunci, daftar sebagai penjual di Reserved Instance Marketplace, dan aktifkan MFA Delete di bucket S3.',
+            '<b>Melindungi Root User</b>: wajib aktifkan <b>MFA</b>, jangan buat (atau hapus) root access keys, simpan kredensial rapat-rapat, dan gunakan user IAM atau <b>AWS IAM Identity Center</b> untuk kerja harian.',
+            '<b>Autentikasi &amp; federasi</b>: <b>MFA</b>, <b>AWS IAM Identity Center</b> (SSO terpusat lintas akun AWS Organizations &amp; aplikasi cloud), <b>Amazon Cognito</b> (login/signup user untuk aplikasi web &amp; mobile), <b>AWS Directory Service</b> (integrasi Active Directory), serta identitas terfederasi (SAML/OIDC).',
+            '<b>Kredensial &amp; rahasia</b>: atur <b>IAM password policy</b>, hindari hardcode access keys, simpan &amp; rotasi otomatis password DB/API key dengan <b>AWS Secrets Manager</b>, atau simpan konfigurasi &amp; parameter terenkripsi di <b>AWS Systems Manager Parameter Store</b>.'
+          ],
+          k: [
+            ['least privilege', 'izin seminimal mungkin'],
+            ['temporary credentials / EC2 access S3', '→ IAM Role'],
+            ['close account / change support plan', '→ Root User only'],
+            ['protect root account', 'MFA, hapus access key, pakai IAM'],
+            ['centralized SSO across accounts', '→ IAM Identity Center'],
+            ['web/mobile user sign-up & sign-in', '→ Amazon Cognito'],
+            ['store & auto-rotate DB passwords', '→ Secrets Manager'],
+            ['store config / secrets hierarchy', '→ Systems Manager Parameter Store'],
+            ['federated identity / Active Directory', '→ Identity Center / Directory Service']
+          ],
+          s: ['AWS IAM', 'AWS IAM Identity Center', 'Amazon Cognito', 'AWS Directory Service', 'AWS Secrets Manager', 'AWS Systems Manager', 'AWS Organizations']
+        },
+        {
+          c: '2.4',
+          t: 'Komponen proteksi & sumber info keamanan AWS',
+          d: 'Layanan pelindung aplikasi/jaringan, produk pihak ketiga, dan dokumentasi resmi keamanan AWS.',
+          p: [
+            '<b>AWS WAF</b> (Web Application Firewall): lindungi aplikasi web (CloudFront, ALB, API Gateway) dari serangan HTTP/HTTPS Layer 7 seperti <b>SQL injection</b> dan <b>cross-site scripting (XSS)</b>.',
+            '<b>AWS Shield</b>: perlindungan dari serangan <b>DDoS</b>. <b>Shield Standard</b> aktif otomatis &amp; gratis untuk semua pelanggan; <b>Shield Advanced</b> berbayar dengan proteksi lebih dalam, akses 24/7 ke AWS Shield Response Team (SRT), dan proteksi biaya lonjakan scaling akibat DDoS.',
+            '<b>AWS Firewall Manager</b>: kelola aturan WAF, Shield Advanced, VPC Security Groups, dan Network Firewall secara terpusat di banyak akun dalam AWS Organizations.',
+            '<b>AWS Resource Access Manager (AWS RAM)</b>: bagikan resource AWS tertentu (seperti subnet atau Transit Gateway) secara aman antar akun tanpa duplikasi.',
+            '<b>AWS Marketplace</b>: katalog untuk membeli dan men-deploy produk keamanan pihak ketiga (seperti next-gen firewall, SIEM, endpoint protection) langsung ke akun AWS.',
+            '<b>Sumber informasi keamanan resmi</b>: <b>AWS Security Center</b> (info fitur &amp; program keamanan), <b>AWS Security Blog</b> (artikel mendalam &amp; update), dan <b>AWS Knowledge Center</b> (tanya-jawab &amp; troubleshooting).',
+            '<b>AWS Trusted Advisor</b>: memeriksa potensi celah keamanan akun secara otomatis (mis. port Security Group terbuka ke 0.0.0.0/0, bucket S3 publik, MFA root belum aktif, access key terekspos).'
+          ],
+          k: [
+            ['SQL injection / XSS / HTTP filter', '→ AWS WAF'],
+            ['DDoS protection (free automatic)', '→ AWS Shield Standard'],
+            ['DDoS cost protection / 24/7 SRT', '→ AWS Shield Advanced'],
+            ['manage WAF & Shield across accounts', '→ AWS Firewall Manager'],
+            ['third-party firewall / SIEM', '→ AWS Marketplace'],
+            ['share subnets / resources across accounts', '→ AWS RAM'],
+            ['check open ports / root MFA / public S3', '→ AWS Trusted Advisor'],
+            ['official security articles & guidance', '→ AWS Security Blog / Security Center']
+          ],
+          s: ['AWS WAF', 'AWS Shield', 'AWS Firewall Manager', 'Amazon GuardDuty', 'AWS RAM', 'AWS Marketplace', 'AWS Trusted Advisor']
+        }
+      ]
     },
     {
       id: 'clf-d3',
