@@ -1342,6 +1342,23 @@
           '</div>'
         : '';
 
+      const trapsItems = Array.isArray(t.traps) && t.traps.length
+        ? '<div class="study-lesson-block study-traps-block">' +
+            '<h3 class="study-subhead">Jebakan ujian</h3>' +
+            '<ul class="study-traps-list">' +
+              t.traps.slice(0, 5).map(function (tr) {
+                const srcHtml = tr.url
+                  ? ' <a class="study-trap-src" href="' + esc(tr.url) + '" target="_blank" rel="noopener">Sumber</a>'
+                  : '';
+                return '<li class="study-trap-item" data-trap-id="' + esc(tr.id || '') + '">' +
+                  '<p class="study-trap-id">' + esc(tr.id_text || '') + '</p>' +
+                  '<p class="study-trap-en">' + esc(tr.en || '') + srcHtml + '</p>' +
+                '</li>';
+              }).join('') +
+            '</ul>' +
+          '</div>'
+        : '';
+
       const svcItems = Array.isArray(t.s) && t.s.length
         ? '<div class="study-lesson-block">' +
             '<h3 class="study-subhead">Layanan terkait</h3>' +
@@ -1365,6 +1382,7 @@
         '</header>' +
         '<ul class="study-lesson-bullets">' + bulletsHtml + '</ul>' +
         kwItems +
+        trapsItems +
         svcItems +
         '<div class="study-lesson-foot">' +
           '<button type="button" class="study-done-btn" data-done-task="' + esc(t.c) + '" aria-pressed="false">Tandai sudah paham</button>' +

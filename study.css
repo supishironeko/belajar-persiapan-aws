@@ -1179,6 +1179,48 @@ body[data-layout="study"] .study-kw-row dd {
   }
 }
 
+/* Exam traps block inside lessons */
+body[data-layout="study"] .study-traps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+body[data-layout="study"] .study-trap-item {
+  padding: 10px 0 10px 14px;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid var(--red);
+}
+
+body[data-layout="study"] .study-trap-id {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .study-trap-en {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-trap-src {
+  color: var(--mute);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+
+body[data-layout="study"] .study-trap-src:hover,
+body[data-layout="study"] .study-trap-src:focus-visible {
+  color: var(--red);
+}
+
 /* Related services: plain comma-separated links */
 body[data-layout="study"] .study-svc-line {
   margin: 0;
