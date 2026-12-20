@@ -289,6 +289,113 @@ window.TRACK_AIB = {
           s: ['Amazon Bedrock Guardrails', 'Amazon SageMaker AI', 'AWS AI Service Cards', 'NIST AI RMF']
         }
       ]
+    },
+    {
+      id: 'aib-d4',
+      n: 4,
+      name: 'Business Readiness, Leadership, and AI Transformation',
+      idn: 'Kesiapan & Transformasi AI',
+      weight: '24%',
+      one: 'Ukur kesiapan & kematangan AI, bereskan data silos & kepemilikan data, pimpin perubahan budaya & literasi SDM, lalu skalakan pilot ke enterprise lewat AI COE.',
+      to: 'Hasil scaling, metrik jangka panjang, dan feedback karyawan kembali mengasah literasi & strategi AI di Domain 1–2.',
+      intro: 'Domain keempat (24%) menjawab pertanyaan terbesar para eksekutif: "Bagaimana membawa AI dari proyek coba-coba menjadi kemampuan perusahaan yang dipakai sehari-hari?" Kuncinya ada pada kesiapan organisasi, fondasi data, kepemimpinan perubahan (change management), dan eksekusi bertahap.',
+      from: '<b>Domain 3:</b> aturan tata kelola, kepatuhan, dan Responsible AI yang sudah ditetapkan menjadi fondasi aman agar transformasi skala besar tidak macet di tengah jalan.',
+      next: '<b>↺ Kembali ke Domain 1 &amp; 2:</b> pelajaran dari produksi dan feedback pengguna terus memicu literasi baru, perbaikan model, dan pemilihan gelombang use case berikutnya.',
+      flows: [
+        {
+          t: 'Fase transformasi iteratif (Exam Guide: Envision → Experiment → Launch → Scale)',
+          s: [
+            ['Envision', 'tetapkan visi, sponsor eksekutif, selaraskan use case dengan target bisnis'],
+            ['Experiment', 'uji pilot/POC terkontrol, ukur baseline & bangun kesiapan tim/tata kelola'],
+            ['Launch', 'siapkan jalur produksi: kontrol risiko, SOP operasional & pelatihan pengguna'],
+            ['Scale', 'perluas ke seluruh perusahaan via AI COE, praktik standar & feedback rutin']
+          ],
+          lp: '<b>Pemetaan ke AWS CAF for AI:</b> fase resmi <b>AWS Cloud Adoption Framework for AI</b> adalah <b>Envision → Align → Launch → Scale</b>; fase <i>Experiment</i> di panduan ujian memetakan langsung ke tahap penyelarasan &amp; pembuktian awal sebelum produksi.'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Menilai kesiapan bisnis dan tingkat kematangan AI',
+          d: 'Dimensi kesiapan organisasi, model kematangan (maturity stages), memetakan gap people/process/technology/governance, dan prioritas jalur investasi.',
+          p: [
+            '<b>Dimensi Kesiapan Bisnis (4.1.1)</b>: sebelum belanja besar, ukur kesiapan di 5 dimensi kunci — <b>leadership alignment</b> (dukungan &amp; satu suara eksekutif), <b>data quality</b>, <b>cultural preparedness</b> (kesiapan karyawan menerima cara kerja baru), <b>technical infrastructure</b> (cloud &amp; integrasi), dan <b>governance frameworks</b>.',
+            '<b>Model Kematangan AI (4.1.2)</b>: gunakan <i>AI maturity model</i> untuk memetakan posisi perusahaan saat ini — mulai dari tahap eksplorasi/ad-hoc, eksperimen pilot terisolasi, adopsi lintas fungsi, hingga skala enterprise terintegrasi — agar targetnya realistis.',
+            '<b>Identifikasi Capability Gaps (4.1.3)</b>: petakan kesenjangan secara sistematis pada 4 pilar: <b>People</b> (literasi AI &amp; talenta), <b>Process</b> (alur kerja &amp; SOP belum siap AI), <b>Technology</b> (infrastruktur/integrasi usang), dan <b>Governance</b> (belum ada kebijakan/pemilik risiko).',
+            '<b>Prioritaskan Investasi &amp; Jalur Progresi (4.1.4)</b>: jangan langsung meloncat membangun sistem otonom canggih jika data masih berantakan dan tim belum terlatih. Susun <i>progression pathway</i> bertahap sesuai tujuan strategis dan level kematangan saat ini.',
+            '<b>Tabel Tahapan Kematangan AI (AI Maturity Stages):</b><div class="scroll"><table class="stack"><thead><tr><th>Tahap Kematangan</th><th>Ciri Utama Organisasi</th><th>Fokus Prioritas Pemimpin</th></tr></thead><tbody><tr><td data-l="Tahap Kematangan">1. Exploratory / Initial</td><td data-l="Ciri Utama Organisasi">Penggunaan ad-hoc atau shadow AI; belum ada strategi/tata kelola resmi</td><td data-l="Fokus Prioritas Pemimpin">Samakan literasi eksekutif, buat kebijakan dasar &amp; klasifikasi alat AI</td></tr><tr><td data-l="Tahap Kematangan">2. Experimenting / Pilot</td><td data-l="Ciri Utama Organisasi">Beberapa POC terpisah antar departemen; data masih sebagian silo</td><td data-l="Fokus Prioritas Pemimpin">Ukur baseline &amp; ROI pilot, rapikan data inti, pilih <i>quick wins</i> bernilai jelas</td></tr><tr><td data-l="Tahap Kematangan">3. Operationalizing / Repeatable</td><td data-l="Ciri Utama Organisasi">Beberapa sistem sudah masuk produksi dengan tata kelola &amp; monitoring baku</td><td data-l="Fokus Prioritas Pemimpin">Bangun AI COE, standarkan governance by design, percepat pelatihan SDM</td></tr><tr><td data-l="Tahap Kematangan">4. Enterprise-Scale / Transformative</td><td data-l="Ciri Utama Organisasi">AI tertanam di proses inti &amp; produk, diukur rutin, budaya inovasi matang</td><td data-l="Fokus Prioritas Pemimpin">Optimasi portofolio berkelanjutan, inovasi model bisnis &amp; keunggulan kompetitif</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['readiness dimensions', 'leadership alignment, data quality, culture, infrastructure, governance'],
+            ['AI maturity model', 'petakan posisi: eksplorasi → pilot → produksi → enterprise-scale'],
+            ['capability gaps', 'cek 4 pilar: people, process, technology, governance'],
+            ['progression pathways', 'prioritaskan investasi sesuai kematangan saat ini']
+          ],
+          s: ['AWS CAF for AI', 'ISO/IEC 42001']
+        },
+        {
+          c: '4.2',
+          t: 'Membangun fondasi data dan infrastruktur untuk AI',
+          d: 'Kesiapan & aksesibilitas data, dampak data silos, strategi/kepemilikan/berbagi data, serta kebutuhan infrastruktur teknologi dasar.',
+          p: [
+            '<b>Kesiapan Data &amp; Dampak Data Silos (4.2.1)</b>: AI yang andal butuh data berkualitas, mudah diakses pihak berwenang, dan terhubung. <b>Data silos</b> (data terkunci di tiap departemen dalam format berbeda tanpa integrasi) membuat model hanya melihat potongan cerita, memicu prediksi timpang, dan menghambat scaling.',
+            '<b>Strategi Data, Kepemilikan &amp; Kerangka Berbagi (4.2.2)</b>: tetapkan <b>data strategy</b> yang selaras tujuan bisnis, tunjuk <b>data ownership / stewardship</b> yang tegas (siapa bertanggung jawab atas akurasi, privasi, dan pembaruan tiap dataset), dan bangun <b>data sharing frameworks</b> agar lintas unit bisa berbagi data secara aman dan patuh regulasi.',
+            '<b>Fondasi Teknologi &amp; Infrastruktur (4.2.3)</b>: di level bisnis, pastikan infrastruktur cloud mampu diskalakan elastis saat beban naik, mendukung keamanan &amp; kepatuhan, mudah terintegrasi dengan sistem lama (ERP/CRM), serta menyediakan akses layanan AI terkelola (seperti <b>Amazon Bedrock</b>, <b>Amazon SageMaker AI</b>, dan <b>Amazon Quick</b>) tanpa harus membangun server dari nol.'
+          ],
+          k: [
+            ['data silos', 'data terisolasi per departemen → rusak akurasi & hambat scaling'],
+            ['data ownership / stewardship', 'penanggung jawab jelas atas kualitas & akses dataset'],
+            ['data sharing frameworks', 'aturan aman berbagi data lintas unit bisnis'],
+            ['foundational infrastructure', 'skalabilitas, keamanan, integrasi sistem & layanan terkelola']
+          ],
+          s: ['AWS CAF for AI', 'Amazon Bedrock', 'Amazon SageMaker AI', 'Amazon Quick']
+        },
+        {
+          c: '4.3',
+          t: 'Memimpin perubahan organisasi dan membangun kapabilitas SDM',
+          d: 'Sponsor eksekutif & AI champions, tim lintas fungsi, komunikasi transparan, atasi hambatan budaya, program literasi SDM, dan kolaborasi manusia–AI.',
+          p: [
+            '<b>Executive Sponsorship &amp; AI Champions (4.3.1)</b>: transformasi AI sering gagal jika hanya didorong satu divisi tanpa dukungan pimpinan puncak. <b>Executive sponsorship</b> menyatukan prioritas dan anggaran, sementara <b>AI champions</b> di tiap unit bisnis menjadi penggerak sehari-hari yang membantu rekan kerja mengadopsi AI.',
+            '<b>Tim Lintas Fungsi &amp; Akuntabilitas (4.3.2)</b>: gabungkan <b>business leads, technical experts, legal, dan compliance</b> dalam satu tim sejak awal proyek dengan standar akuntabilitas jelas agar solusi relevan dengan kebutuhan bisnis sekaligus aman secara hukum.',
+            '<b>Komunikasi Transparan ke Karyawan (4.3.3)</b>: ketidakjelasan memicu rumor dan penolakan. Komunikasikan secara jujur soal <b>timeline implementasi</b>, <b>ekspektasi hasil yang realistis</b>, dan <b>dampaknya pada peran kerja</b> (termasuk rencana pelatihan ulang / <i>reskilling</i>).',
+            '<b>Mengatasi Hambatan Budaya (4.3.4)</b>: kenali 3 hambatan budaya paling umum — <b>risk aversion</b> (takut mengambil risiko), <b>resistance to change</b> (nyaman dengan cara lama), dan <b>fear of failure</b> (takut disalahkan jika eksperimen gagal). Pimpinan mengatasinya dengan memberi ruang aman bereksperimen (sandbox terkontrol), merayakan pembelajaran dari pilot, dan menunjukkan contoh adopsi langsung.',
+            '<b>Program Pengembangan Literasi AI SDM (4.3.5)</b>: percepat literasi AI di seluruh level organisasi melalui kombinasi <b>program POC terarah</b>, <b>hackathons</b>, <b>pelatihan sesuai peran (role-based training)</b>, dan <b>pelatihan Responsible AI</b> (agar karyawan tahu batas keamanan data &amp; risiko halusinasi).',
+            '<b>Transisi Peran: Kolaborasi Manusia + AI (4.3.6)</b>: geser peran karyawan dari pekerjaan manual berulang menuju <b>human oversight</b> (pengawasan &amp; validasi output AI) serta kolaborasi bernilai tinggi. Padukan kecepatan/skala AI dengan keunggulan unik manusia: <b>critical thinking</b>, <b>empathy</b>, dan <b>creativity</b>.'
+          ],
+          k: [
+            ['executive sponsorship & AI champions', 'dukungan puncak + penggerak adopsi di tiap unit'],
+            ['cross-functional teams', 'bisnis + teknis + legal + compliance dengan akuntabilitas jelas'],
+            ['workforce concerns / transparent communication', 'jelaskan timeline, ekspektasi & dampak peran kerja'],
+            ['risk aversion / resistance / fear of failure', 'hambatan budaya → atasi dengan ruang aman eksperimen & kepemimpinan'],
+            ['accelerate AI literacy', 'POC programs, hackathons, role-based & responsible AI training'],
+            ['critical thinking, empathy, creativity', 'keunggulan manusia saat beralih ke human oversight & kolaborasi AI']
+          ],
+          s: ['AWS CAF for AI', 'Amazon Quick', 'Amazon Q Developer']
+        },
+        {
+          c: '4.4',
+          t: 'Menskalakan AI dari pilot ke seluruh perusahaan',
+          d: 'Transformasi iteratif (envision–experiment–launch–scale), strategi quick wins, AI Center of Excellence (COE), feedback berkelanjutan, dan transisi pilot ke produksi.',
+          p: [
+            '<b>Pendekatan Transformasi Iteratif (4.4.1)</b>: hindari pendekatan <i>big bang</i> sekaligus. Jalankan fase berulang <b>Envision → Experiment → Launch → Scale</b> (selaras dengan <b>AWS CAF for AI</b>: <i>Envision → Align → Launch → Scale</i>) agar organisasi belajar cepat, menekan risiko, dan memperluas hanya solusi yang terbukti bernilai.',
+            '<b>Mulai dari Short-Term Wins Menuju Enterprise Scale (4.4.2)</b>: pilih beberapa <b>short-term wins (quick wins)</b> bernilai tinggi dengan kompleksitas terkendali untuk membangun kepercayaan manajemen dan karyawan, lalu gunakan pola &amp; komponen yang sudah teruji sebagai cetak biru ekspansi ke departemen lain.',
+            '<b>AI Center of Excellence (COE) (4.4.3)</b>: bentuk <b>AI COE</b> lintas fungsi sebagai pusat praktik terbaik, standar tata kelola, komponen/template siap pakai ulang, dan pendampingan bagi unit bisnis — sehingga tiap departemen tidak mengulang kesalahan yang sama dari nol.',
+            '<b>Mekanisme Feedback &amp; Metrik Jangka Panjang (4.4.4)</b>: pasang saluran masukan rutin dari pengguna akhir bersama dashboard KPI (leading &amp; lagging) agar tim tahu apakah nilai bisnis tetap terjaga setelah euforia peluncuran mereda.',
+            '<b>Transisi Pilot/Eksperimental ke Production-Grade (4.4.5)</b>: pilot yang sukses di laptop belum tentu siap dipakai ribuan karyawan. Sebelum naik ke produksi, wajib lengkapi <b>persyaratan tata kelola</b> (audit risiko, persetujuan legal, guardrails) dan <b>persyaratan operasional</b> (SLA, monitoring drift, kontrol biaya/anggaran, dukungan pengguna, dan rencana eskalasi).',
+            '<b>Evaluasi Faktor Scaling: Business Continuity &amp; Performance (4.4.6)</b>: saat memperluas ke seluruh perusahaan, pantau bersama faktor kinerja/latensi pada beban besar, keamanan akses lintas unit, eskalasi biaya inference, kesiapan dukungan operasional, dan <b>business continuity</b> (proses tetap jalan aman jika layanan AI mengalami gangguan).',
+            '<b>Tabel Fase Transformasi AI (Envision → Experiment → Launch → Scale):</b><div class="scroll"><table class="stack"><thead><tr><th>Fase (Exam Guide)</th><th>Pemetaan AWS CAF for AI</th><th>Aktivitas Kunci</th><th>Target Output / Gerbang Lanjut</th></tr></thead><tbody><tr><td data-l="Fase (Exam Guide)">1. Envision</td><td data-l="Pemetaan AWS CAF for AI">Envision</td><td data-l="Aktivitas Kunci">Tetapkan visi bisnis, sponsor eksekutif, inventarisasi &amp; prioritas use case berdampak tinggi</td><td data-l="Target Output / Gerbang Lanjut">Roadmap prioritas use case &amp; dukungan pimpinan</td></tr><tr><td data-l="Fase (Exam Guide)">2. Experiment</td><td data-l="Pemetaan AWS CAF for AI">Align (penyelarasan &amp; uji awal)</td><td data-l="Aktivitas Kunci">Jalankan POC/pilot terkontrol, ukur baseline, identifikasi gap data/SDM/tata kelola</td><td data-l="Target Output / Gerbang Lanjut">Bukti kelayakan bisnis &amp; rencana kesiapan produksi</td></tr><tr><td data-l="Fase (Exam Guide)">3. Launch</td><td data-l="Pemetaan AWS CAF for AI">Launch</td><td data-l="Aktivitas Kunci">Rilis ke produksi dengan guardrails, SLA, monitoring, kontrol biaya &amp; pelatihan pengguna</td><td data-l="Target Output / Gerbang Lanjut">Sistem production-grade stabil &amp; quick wins terukur</td></tr><tr><td data-l="Fase (Exam Guide)">4. Scale</td><td data-l="Pemetaan AWS CAF for AI">Scale</td><td data-l="Aktivitas Kunci">Perluas lintas unit lewat AI COE, standarisasi komponen, feedback rutin &amp; optimasi portofolio</td><td data-l="Target Output / Gerbang Lanjut">Nilai bisnis berkelanjutan &amp; kapabilitas AI tingkat enterprise</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['envision, experiment, launch, scale', 'fase iteratif exam guide (memetakan ke AWS CAF: envision, align, launch, scale)'],
+            ['short-term wins / quick wins', 'bangun momentum & bukti nilai sebelum scaling besar'],
+            ['AI Center of Excellence (COE)', 'pusat praktik terbaik, standar tata kelola & komponen reusable'],
+            ['experimental to production-grade', 'lengkapi governance, monitoring, SLA, kontrol biaya & support'],
+            ['continuous feedback & long-term value', 'loop masukan pengguna + KPI jangka panjang'],
+            ['business continuity during scaling', 'rencana fallback, performa beban besar & kontrol biaya']
+          ],
+          s: ['AWS CAF for AI', 'Amazon Bedrock', 'Amazon SageMaker AI', 'AWS Cost Explorer', 'AWS Budgets']
+        }
+      ]
     }
   ],
   services: [],
