@@ -74,7 +74,10 @@ window.TRACK_CLF = {
             ['pay-as-you-go', 'bayar sesuai pemakaian'],
             ['undifferentiated heavy lifting', 'urus server fisik diserahkan ke AWS']
           ],
-          s: ['AWS Global Infrastructure', 'Amazon EC2 Auto Scaling', 'Amazon CloudFront', 'AWS Organizations']
+          s: ['AWS Global Infrastructure', 'Amazon EC2 Auto Scaling', 'Amazon CloudFront', 'AWS Organizations'],
+          traps: [
+            { id: 'C01', en: 'Agility shortens the time to experiment. Elasticity adjusts capacity to demand. Availability concerns continued access during failures.', id_text: 'Agility berarti cepat mencoba eksperimen, elasticity menyesuaikan kapasitas ke beban, dan availability menjaga akses saat gangguan.', url: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html' }
+          ]
         },
         {
           c: '1.2',
@@ -98,7 +101,11 @@ window.TRACK_CLF = {
             ['reduce energy / carbon footprint', '→ Sustainability'],
             ['review workloads against best practices', '→ Well-Architected Tool']
           ],
-          s: ['AWS Well-Architected Tool', 'AWS Trusted Advisor', 'AWS CloudFormation']
+          s: ['AWS Well-Architected Tool', 'AWS Trusted Advisor', 'AWS CloudFormation'],
+          traps: [
+            { id: 'C02', en: 'Operational excellence improves how you run and change systems. Reliability focuses on correct operation and recovery after failure.', id_text: 'Bedakan antara memperbaiki proses operasi dan memastikan sistem pulih dari kegagalan.', url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/workloads.html' },
+            { id: 'C03', en: 'Security protects data and access. Performance efficiency chooses suitable resource types. Cost optimization removes ineffective spend. Sustainability reduces environmental impact.', id_text: 'Cari dulu sasaran utama yang diminta soal sebelum memilih salah satu dari enam pilar.', url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/workloads.html' }
+          ]
         },
         {
           c: '1.3',
@@ -122,7 +129,13 @@ window.TRACK_CLF = {
             ['database replication / minimal downtime', '→ AWS DMS'],
             ['large data transfer (current)', '→ DataSync / Data Transfer Terminal (Snowball tutup pelanggan baru)']
           ],
-          s: ['AWS CAF', 'AWS Transform MGN', 'AWS Migration Hub', 'AWS Application Discovery Service', 'Migration Evaluator', 'AWS DMS', 'AWS SCT', 'AWS Snow Family', 'AWS Prescriptive Guidance']
+          s: ['AWS CAF', 'AWS Transform MGN', 'AWS Migration Hub', 'AWS Application Discovery Service', 'Migration Evaluator', 'AWS DMS', 'AWS SCT', 'AWS Snow Family', 'AWS Prescriptive Guidance'],
+          traps: [
+            { id: 'C04', en: 'CAF Business links investments to outcomes. People develops readiness and skills. Governance prioritizes initiatives and manages risk.', id_text: 'Perspektif bisnis CAF memisahkan hasil bisnis, kesiapan orang, dan pengelolaan risiko.', url: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html' },
+            { id: 'C05', en: 'CAF Platform builds the environment, Security protects it and Operations keeps services running. Envision, Align, Launch and Scale are phases.', id_text: 'Perspektif CAF membagi tanggung jawab tim, sedangkan Envision, Align, Launch, dan Scale adalah fase transformasi.', url: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html' },
+            { id: 'C06', en: 'Retire an unused system, retain a constrained one, repurchase when replacing it with a new product such as SaaS.', id_text: 'Matikan sistem tak terpakai dengan retire, tunda yang terkendala dengan retain, atau ganti produk dengan repurchase.', url: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html' },
+            { id: 'C07', en: 'Rehost moves with minimal change. Relocate moves the underlying platform at scale. Replatform adjusts a component. Refactor redesigns the application.', id_text: 'Bedakan pindah server apa adanya, pindah platform virtualisasi sekaligus, ubah komponen, atau rombak desain aplikasi.', url: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html' }
+          ]
         },
         {
           c: '1.4',
@@ -146,7 +159,10 @@ window.TRACK_CLF = {
             ['automation benefits', 'kurangi error & kerja manual'],
             ['Free Tier (paket baru)', 'paket Free hingga 6 bulan atau kredit habis (s.d. USD 200)']
           ],
-          s: ['AWS Pricing Calculator', 'AWS Compute Optimizer', 'AWS License Manager', 'Migration Evaluator', 'AWS Trusted Advisor']
+          s: ['AWS Pricing Calculator', 'AWS Compute Optimizer', 'AWS License Manager', 'Migration Evaluator', 'AWS Trusted Advisor'],
+          traps: [
+            { id: 'C08', en: 'Compare license-included cost with eligible BYOL terms. A Dedicated Host gives hardware visibility but does not create license rights.', id_text: 'Periksa dulu hak lisensi software sebelum memilih Dedicated Host karena host fisik tidak otomatis menciptakan hak BYOL.', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html' }
+          ]
         }
       ]
     },
@@ -205,7 +221,11 @@ window.TRACK_CLF = {
             ['shared controls', 'patching, config management, training'],
             ['customer data / encryption config', '→ selalu pelanggan']
           ],
-          s: ['Amazon EC2', 'Amazon RDS', 'AWS Lambda', 'Amazon S3']
+          s: ['Amazon EC2', 'Amazon RDS', 'AWS Lambda', 'Amazon S3'],
+          traps: [
+            { id: 'C09', en: 'AWS maintains physical infrastructure. On EC2 the customer patches the guest OS. With a standard managed RDS instance the customer still plans major version changes.', id_text: 'Semakin terkelola layanannya tanggung jawab bergeser ke AWS, tetapi pada RDS standar major upgrade tetap direncanakan pelanggan.', url: 'https://aws.amazon.com/compliance/shared-responsibility-model/' },
+            { id: 'C10', en: 'For Lambda container images, customers rebuild and redeploy images to consume runtime fixes. AWS manages the underlying host.', id_text: 'Jika memakai Lambda container image, pembaruan runtime lewat build dan deploy ulang image tetap tugas pemilik aplikasi.', url: 'https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html' }
+          ]
         },
         {
           c: '2.2',
@@ -230,7 +250,11 @@ window.TRACK_CLF = {
             ['who called which API', '→ AWS CloudTrail'],
             ['track resource configuration compliance', '→ AWS Config']
           ],
-          s: ['AWS Artifact', 'AWS KMS', 'AWS CloudHSM', 'ACM', 'Amazon GuardDuty', 'Amazon Inspector', 'AWS Security Hub', 'Amazon Macie', 'Amazon Detective', 'AWS Shield', 'Amazon CloudWatch', 'AWS CloudTrail', 'AWS Config', 'AWS Audit Manager']
+          s: ['AWS Artifact', 'AWS KMS', 'AWS CloudHSM', 'ACM', 'Amazon GuardDuty', 'Amazon Inspector', 'AWS Security Hub', 'Amazon Macie', 'Amazon Detective', 'AWS Shield', 'Amazon CloudWatch', 'AWS CloudTrail', 'AWS Config', 'AWS Audit Manager'],
+          traps: [
+            { id: 'C11', en: 'Artifact provides AWS assurance reports. Confirm the specific service and program are in scope and separately assess your own configuration.', id_text: 'Laporan di AWS Artifact membuktikan kepatuhan AWS, bukan otomatis membuat konfigurasi aplikasimu patuh.', url: 'https://aws.amazon.com/compliance/services-in-scope/' },
+            { id: 'C12', en: 'CloudTrail records API activity, Config records resource configurations and CloudWatch alarms signal metric thresholds. VPC Flow Logs capture traffic metadata.', id_text: 'Bedakan siapa memanggil API di CloudTrail, riwayat resource di Config, alarm metrik di CloudWatch, dan arus IP di VPC Flow Logs.', url: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html' }
+          ]
         },
         {
           c: '2.3',
@@ -255,7 +279,13 @@ window.TRACK_CLF = {
             ['store config / secrets hierarchy', '→ Systems Manager Parameter Store'],
             ['federated identity / Active Directory', '→ Identity Center / Directory Service']
           ],
-          s: ['AWS IAM', 'AWS IAM Identity Center', 'Amazon Cognito', 'AWS Directory Service', 'AWS Secrets Manager', 'AWS Systems Manager', 'AWS Organizations']
+          s: ['AWS IAM', 'AWS IAM Identity Center', 'Amazon Cognito', 'AWS Directory Service', 'AWS Secrets Manager', 'AWS Systems Manager', 'AWS Organizations'],
+          traps: [
+            { id: 'C13', en: 'MFA strengthens authentication. IAM policies govern authorization. An explicit applicable deny overrides an allow.', id_text: 'Verifikasi identitas lewat MFA berbeda dari pemberian izin kebijakan, dan explicit deny selalu mengalahkan allow.', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html' },
+            { id: 'C14', en: 'An SCP sets limits in member accounts. Attaching an SCP does not grant a developer access. Grant actions through appropriate IAM permissions.', id_text: 'SCP hanya memasang batas atas izin di akun anggota dan tidak pernah memberi akses tanpa kebijakan IAM.', url: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html' },
+            { id: 'C15', en: 'Use federation for a workforce and temporary credentials for workloads. A credential report helps audit IAM user MFA, passwords and access keys.', id_text: 'Pakai kredensial sementara untuk beban kerja dan unduh IAM credential report untuk audit MFA serta kunci pengguna.', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html' },
+            { id: 'C16', en: 'A standalone account needs root to close. Member accounts can be closed centrally. Avoid creating root keys and remove existing ones.', id_text: 'Akun mandiri butuh root untuk ditutup sedangkan akun anggota Organizations bisa ditutup terpusat, dan jangan pernah simpan root access key.', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html' }
+          ]
         },
         {
           c: '2.4',
@@ -280,7 +310,10 @@ window.TRACK_CLF = {
             ['check open ports / root MFA / public S3', '→ AWS Trusted Advisor'],
             ['official security articles & guidance', '→ AWS Security Blog / Security Center']
           ],
-          s: ['AWS WAF', 'AWS Shield', 'AWS Firewall Manager', 'Amazon GuardDuty', 'AWS RAM', 'AWS Marketplace', 'AWS Trusted Advisor']
+          s: ['AWS WAF', 'AWS Shield', 'AWS Firewall Manager', 'Amazon GuardDuty', 'AWS RAM', 'AWS Marketplace', 'AWS Trusted Advisor'],
+          traps: [
+            { id: 'C17', en: 'For compliance control results use Security Hub CSPM. For best-practice recommendations including service limits use Trusted Advisor.', id_text: 'Gunakan Security Hub CSPM untuk hasil pemeriksaan standar seperti CIS dan Trusted Advisor untuk saran best practice serta batas layanan.', url: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html' }
+          ]
         }
       ]
     },
@@ -346,7 +379,10 @@ window.TRACK_CLF = {
             ['multi-account landing zone', '→ AWS Control Tower'],
             ['pre-approved IT catalogs', '→ AWS Service Catalog']
           ],
-          s: ['AWS Management Console', 'AWS CLI', 'AWS SDKs', 'AWS CloudFormation', 'AWS Elastic Beanstalk', 'AWS Systems Manager', 'AWS Control Tower', 'AWS Service Catalog', 'AWS Outposts']
+          s: ['AWS Management Console', 'AWS CLI', 'AWS SDKs', 'AWS CloudFormation', 'AWS Elastic Beanstalk', 'AWS Systems Manager', 'AWS Control Tower', 'AWS Service Catalog', 'AWS Outposts'],
+          traps: [
+            { id: 'C18', en: 'Use the console for a visual one-off, the CLI for shell automation and CloudFormation for a repeatable declaration of desired resources.', id_text: 'Pilih Console untuk tugas visual sekali jalan, CLI untuk skrip terminal, dan CloudFormation untuk templat infrastruktur berulang.', url: 'https://aws.amazon.com/cloudformation/' }
+          ]
         },
         {
           c: '3.2',
@@ -367,7 +403,11 @@ window.TRACK_CLF = {
             ['cache content close to global users', '→ Edge Locations / CloudFront'],
             ['AWS hardware in customer data center', '→ AWS Outposts']
           ],
-          s: ['Amazon CloudFront', 'Amazon Route 53', 'AWS Global Accelerator', 'AWS Outposts']
+          s: ['Amazon CloudFront', 'Amazon Route 53', 'AWS Global Accelerator', 'AWS Outposts'],
+          traps: [
+            { id: 'C19', en: 'Independent AZs in one Region mitigate local failures. Multi-Region can address regional disruption. Verify residency requirements before copying data.', id_text: 'Tentukan apakah ancaman berada di tingkat satu data center atau satu Region, dan periksa aturan lokasi data sebelum menyalin ke luar Region.', url: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html' },
+            { id: 'C20', en: 'A Local Zone places selected resources nearer a metro area. An edge cache serves content near viewers. Neither implies a new Region.', id_text: 'Local Zone menempatkan komputasi dekat kota sedangkan edge location menyimpan cache konten, dan keduanya bukan Region baru.', url: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html' }
+          ]
         },
         {
           c: '3.3',
@@ -392,7 +432,11 @@ window.TRACK_CLF = {
             ['distribute HTTP/HTTPS traffic', '→ Application Load Balancer (ALB)'],
             ['automatic elasticity', '→ AWS Auto Scaling']
           ],
-          s: ['Amazon EC2', 'AWS Lambda', 'AWS Fargate', 'Amazon ECS', 'Amazon EKS', 'Amazon ECR', 'AWS Elastic Beanstalk', 'Amazon Lightsail', 'AWS Batch', 'AWS Auto Scaling', 'Elastic Load Balancing']
+          s: ['Amazon EC2', 'AWS Lambda', 'AWS Fargate', 'Amazon ECS', 'Amazon EKS', 'Amazon ECR', 'AWS Elastic Beanstalk', 'Amazon Lightsail', 'AWS Batch', 'AWS Auto Scaling', 'Elastic Load Balancing'],
+          traps: [
+            { id: 'C21', en: 'Storage optimized targets high local disk I/O. Memory optimized fits large working sets in RAM. Compute optimized fits CPU-heavy jobs.', id_text: 'Kenali hambatan utama beban kerja antara disk lokal, kapasitas RAM, atau kekuatan CPU sebelum memilih keluarga EC2.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html' },
+            { id: 'C22', en: 'ECR stores images, ECS and EKS orchestrate containers, and Fargate supplies serverless compute for supported tasks or pods.', id_text: 'Bedakan tempat simpan image di ECR, orkestrasi container di ECS atau EKS, dan mesin serverless di Fargate.', url: 'https://aws.amazon.com/ecr/' }
+          ]
         },
         {
           c: '3.4',
@@ -415,7 +459,11 @@ window.TRACK_CLF = {
             ['migrate DB with minimal downtime', '→ AWS DMS'],
             ['convert schema across DB engines', '→ AWS SCT']
           ],
-          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'AWS DMS', 'AWS SCT']
+          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'AWS DMS', 'AWS SCT'],
+          traps: [
+            { id: 'C23', en: 'A traditional RDS Multi-AZ DB instance standby handles failover. Use a read replica for read scaling. Multi-AZ DB clusters are a different deployment.', id_text: 'Standby pada RDS Multi-AZ DB instance hanya untuk pemulihan failover, sedangkan peningkatan kapasitas baca memakai read replica.', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html' },
+            { id: 'C24', en: 'AWS SCT converts schema and code where possible. DMS moves data and can replicate ongoing changes. DMS also offers schema conversion, so specify the named desktop tool if testing SCT.', id_text: 'Konversi struktur skema antar engine berbeda dari menyalin dan mereplikasi perubahan data yang berjalan.', url: 'https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html' }
+          ]
         },
         {
           c: '3.5',
@@ -439,7 +487,12 @@ window.TRACK_CLF = {
             ['hub connecting many VPCs & on-prem', '→ AWS Transit Gateway'],
             ['private service access without internet', '→ AWS PrivateLink']
           ],
-          s: ['Amazon VPC', 'Amazon Route 53', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Direct Connect', 'AWS VPN', 'AWS Site-to-Site VPN', 'AWS Client VPN', 'AWS Transit Gateway', 'AWS PrivateLink', 'Amazon API Gateway', 'Amazon Inspector']
+          s: ['Amazon VPC', 'Amazon Route 53', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Direct Connect', 'AWS VPN', 'AWS Site-to-Site VPN', 'AWS Client VPN', 'AWS Transit Gateway', 'AWS PrivateLink', 'Amazon API Gateway', 'Amazon Inspector'],
+          traps: [
+            { id: 'C25', en: 'Security groups are stateful allow lists. Subnet NACLs have ordered allow/deny rules and require a return path.', id_text: 'NACL bersifat stateless sehingga aturan masuk dan aturan arus balik keluar harus diizinkan secara terpisah.', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html' },
+            { id: 'C26', en: 'Route 53 answers DNS queries. CloudFront caches content. Global Accelerator supplies static entry IPs and steers traffic over the AWS network.', id_text: 'Bedakan layanan DNS di Route 53, cache konten di CloudFront, dan alamat IP publik tetap di Global Accelerator.', url: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html' },
+            { id: 'C27', en: 'A site-to-site VPN provides an encrypted tunnel. Direct Connect provides dedicated connectivity. Decide on encryption separately.', id_text: 'Koneksi fiber khusus lewat Direct Connect dan terowongan terenkripsi lewat VPN menjawab kebutuhan yang berbeda.', url: 'https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html' }
+          ]
         },
         {
           c: '3.6',
@@ -463,7 +516,13 @@ window.TRACK_CLF = {
             ['on-prem cached access to cloud storage', '→ AWS Storage Gateway'],
             ['centralized automated backup across services', '→ AWS Backup']
           ],
-          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS Backup', 'AWS Elastic Disaster Recovery']
+          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS Backup', 'AWS Elastic Disaster Recovery'],
+          traps: [
+            { id: 'C28', en: 'Instance store survives a normal reboot but loses data on stop or termination. An EBS volume is AZ-scoped. Check deletion settings before relying on persistence.', id_text: 'Instance store bertahan saat reboot biasa tetapi hilang saat stop atau terminate, dan selalu cek setelan hapus volume EBS.', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html' },
+            { id: 'C29', en: 'Use EFS for shared NFS access and FSx for Windows File Server for native Windows SMB. EBS is block storage.', id_text: 'Protokol berbagi file menentukan pilihan antara EFS untuk NFS Linux dan FSx untuk Windows SMB.', url: 'https://aws.amazon.com/fsx/windows/' },
+            { id: 'C30', en: 'S3 Lifecycle transitions or expires objects. AWS Backup centralizes backup policies across supported resources. Object Lock enforces version-level retention.', id_text: 'Bedakan memindahkan kelas di S3 Lifecycle, mencadangkan terpusat di AWS Backup, dan mencegah penghapusan dengan Object Lock.', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html' },
+            { id: 'C31', en: 'Match the archive class to retrieval delay, minimum duration and retrieval fees. Deep Archive is a poor fit for millisecond reads.', id_text: 'Jangan memilih kelas arsip hanya dari harga simpan termurah karena waktu ambil dan biaya retrieval bisa jauh lebih tinggi.', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html' }
+          ]
         },
         {
           c: '3.7',
@@ -486,7 +545,10 @@ window.TRACK_CLF = {
             ['BI dashboards & visualizations', '→ AWS Quick Sight (dulu Amazon QuickSight)'],
             ['petabyte SQL data warehouse', '→ Amazon Redshift']
           ],
-          s: ['Amazon SageMaker AI', 'Amazon Q', 'Amazon Lex', 'Amazon Comprehend', 'Amazon Rekognition', 'Amazon Textract', 'Amazon Transcribe', 'Amazon Polly', 'Amazon Translate', 'Amazon Kendra', 'Amazon Athena', 'Amazon Kinesis', 'AWS Glue', 'AWS Quick', 'Amazon EMR', 'Amazon Redshift', 'Amazon OpenSearch Service']
+          s: ['Amazon SageMaker AI', 'Amazon Q', 'Amazon Lex', 'Amazon Comprehend', 'Amazon Rekognition', 'Amazon Textract', 'Amazon Transcribe', 'Amazon Polly', 'Amazon Translate', 'Amazon Kendra', 'Amazon Athena', 'Amazon Kinesis', 'AWS Glue', 'AWS Quick', 'Amazon EMR', 'Amazon Redshift', 'Amazon OpenSearch Service'],
+          traps: [
+            { id: 'C32', en: 'Lex handles conversation, Polly produces speech and Translate changes languages. A chatbot can use multiple services.', id_text: 'Maksud percakapan ditangani Lex, keluaran suara oleh Polly, dan alih bahasa oleh Translate.', url: 'https://aws.amazon.com/lex/' }
+          ]
         },
         {
           c: '3.8',
@@ -511,7 +573,11 @@ window.TRACK_CLF = {
             ['virtual desktop / stream desktop apps', '→ WorkSpaces / WorkSpaces Applications (AppStream 2.0)'],
             ['connect billions of IoT devices', '→ AWS IoT Core']
           ],
-          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'AWS Step Functions', 'Amazon Connect', 'Amazon SES', 'AWS CodeBuild', 'AWS CodePipeline', 'AWS X-Ray', 'Amazon WorkSpaces', 'Amazon WorkSpaces Applications', 'Amazon WorkSpaces Secure Browser', 'AWS Amplify', 'AWS AppSync', 'AWS IoT Core', 'AWS Support']
+          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'AWS Step Functions', 'Amazon Connect', 'Amazon SES', 'AWS CodeBuild', 'AWS CodePipeline', 'AWS X-Ray', 'Amazon WorkSpaces', 'Amazon WorkSpaces Applications', 'Amazon WorkSpaces Secure Browser', 'AWS Amplify', 'AWS AppSync', 'AWS IoT Core', 'AWS Support'],
+          traps: [
+            { id: 'C33', en: 'SQS buffers work for consumers. SNS fans out to subscribers. EventBridge routes matching events to targets.', id_text: 'Gunakan SQS untuk antrean buffer, SNS untuk menyebarkan notifikasi, dan EventBridge untuk menyaring lalu merutekan event.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html' },
+            { id: 'C34', en: 'Connect Customer supports a contact center. SES sends application email. An email receipt alone does not require a contact center.', id_text: 'Pusat kontak pelanggan memakai Amazon Connect Customer, sedangkan kirim email aplikasi cukup memakai SES.', url: 'https://docs.aws.amazon.com/connect/latest/devguide/what-is-connect-dev.html' }
+          ]
         }
       ]
     },
@@ -576,7 +642,12 @@ window.TRACK_CLF = {
             ['data transfer out / cross-AZ / inter-Region', '→ sering berbayar, bergantung layanan & jalur'],
             ['new-customer Free plan', 'hingga 6 bulan atau kredit (s.d. USD 200) habis']
           ],
-          s: ['Amazon EC2', 'AWS Organizations', 'Amazon S3', 'Amazon EBS', 'Amazon EFS']
+          s: ['Amazon EC2', 'AWS Organizations', 'Amazon S3', 'Amazon EBS', 'Amazon EFS'],
+          traps: [
+            { id: 'C35', en: 'Compute Savings Plans cover eligible EC2, Fargate and Lambda use. EC2 Instance Savings Plans focus on an instance family in a Region.', id_text: 'Tentukan apakah butuh fleksibilitas lintas layanan komputasi atau komitmen pada satu keluarga instance di satu Region.', url: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html' },
+            { id: 'C36', en: 'Database Savings Plans cover eligible database use for a one-year commitment. SageMaker AI Savings Plans address eligible ML compute.', id_text: 'Komitmen Database Savings Plans berjangka satu tahun dan SageMaker AI Savings Plans punya cakupan layanan masing-masing.', url: 'https://aws.amazon.com/savingsplans/faqs/' },
+            { id: 'C37', en: 'Zonal RIs reserve matching capacity in an AZ. Regional RIs can offer size flexibility under restrictions. A Savings Plan alone is a billing commitment.', id_text: 'Diskon tagihan berbeda dari jaminan kapasitas karena Savings Plans dan Regional RI tidak mencadangkan kapasitas di satu AZ.', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html' }
+          ]
         },
         {
           c: '4.2',
@@ -599,7 +670,10 @@ window.TRACK_CLF = {
             ['track cost by department / project', '→ Cost Allocation Tags'],
             ['ML-based rightsizing recommendations', '→ AWS Compute Optimizer']
           ],
-          s: ['AWS Pricing Calculator', 'AWS Budgets', 'AWS Cost Explorer', 'AWS Cost and Usage Reports', 'AWS Organizations', 'AWS Compute Optimizer']
+          s: ['AWS Pricing Calculator', 'AWS Budgets', 'AWS Cost Explorer', 'AWS Cost and Usage Reports', 'AWS Organizations', 'AWS Compute Optimizer'],
+          traps: [
+            { id: 'C38', en: 'Activate AWS-generated and user-defined cost allocation tags separately. Budgets can alert on forecasts. An alert alone does not cap spend.', id_text: 'Aktifkan cost allocation tag di Billing Console agar muncul di laporan, dan ingat peringatan Budgets tidak otomatis menghentikan biaya.', url: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html' }
+          ]
         },
         {
           c: '4.3',
@@ -627,7 +701,11 @@ window.TRACK_CLF = {
             ['ISVs & System Integrators', '→ AWS Partner Network (APN)'],
             ['hands-on enterprise cloud experts', '→ AWS Professional Services']
           ],
-          s: ['AWS Support', 'AWS Trusted Advisor', 'AWS Health Dashboard', 'Service Quotas', 'AWS Marketplace', 'AWS Professional Services']
+          s: ['AWS Support', 'AWS Trusted Advisor', 'AWS Health Dashboard', 'Service Quotas', 'AWS Marketplace', 'AWS Professional Services'],
+          traps: [
+            { id: 'C39', en: 'Basic includes account help, core checks and Health Dashboard. Business Support+ adds technical support. A designated TAM points to Enterprise or higher. An incident management engineer with a sub-five-minute critical target points to Unified Operations.', id_text: 'Selalu pilih paket AWS Support paling rendah yang sudah memenuhi kebutuhan TAM atau target respons kritis di soal.', url: 'https://aws.amazon.com/premiumsupport/plans/' },
+            { id: 'C40', en: 'An ISV supplies software, an integrator helps implement solutions and Marketplace can govern procurement. Partner participation can provide training and events.', id_text: 'Bedakan pembuat software ISV, konsultan pelaksana System Integrator, dan katalog pengadaan AWS Marketplace.', url: 'https://aws.amazon.com/marketplace/features/' }
+          ]
         }
       ]
     }
