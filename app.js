@@ -686,8 +686,11 @@
         domLi.querySelectorAll('button.mm-task').forEach(function (tb) {
           setNodeExpanded(tb, true);
         });
-        domBtn.focus();
-        domBtn.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        if (domBtn) {
+          const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          domBtn.focus();
+          domBtn.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center', inline: 'center' });
+        }
       });
     }
 
@@ -713,7 +716,7 @@
 
     function handleCloseCleanup() {
       document.documentElement.classList.remove('mm-open');
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      if (!document.documentElement.classList.contains('splash-open') && lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
     }
