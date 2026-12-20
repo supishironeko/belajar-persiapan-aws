@@ -515,11 +515,112 @@ window.TRACK_CLF = {
       weight: '12%',
       one: 'Model harga compute & storage, alat anggaran dan tagihan, paket AWS Support, serta jaringan partner.',
       to: 'Hasil evaluasi biaya & kesehatan akun kembali menyempurnakan arsitektur di Domain 1.',
-      intro: 'Materi Domain 4 sedang ditambahkan.',
-      from: '<b>Domain 3:</b> arsitektur layanan yang dipilih memengaruhi biaya dan kebutuhan bantuan teknis.',
-      next: '<b>Kembali ke Domain 1:</b> temuan biaya dan optimasi memicu rightsizing dan review Well-Architected.',
-      flows: [],
-      tasks: []
+      intro: 'Domain penutup (12%) tapi sering jadi sumber poin mudah. Kuasai bedanya tiap opsi pembelian compute, aturan biaya transfer data, alat pelacak tagihan, serta paket dukungan dan sumber bantuan resmi AWS.',
+      from: '<b>Domain 3:</b> pilihan layanan, kelas S3, dan arsitektur lintas-AZ/Region menentukan struktur tagihanmu di sini.',
+      next: '<b>Kembali ke Domain 1:</b> laporan Cost Explorer, Trusted Advisor, dan Health Dashboard memicu rightsizing dan review Well-Architected.',
+      flows: [
+        {
+          t: 'Alur cepat memilih model harga compute (EC2 / serverless)',
+          s: [
+            ['Beban singkat / tak menentu', 'On-Demand (bayar per detik/jam, tanpa komitmen)'],
+            ['Stabil 1–3 tahun', 'Savings Plans (fleksibel) atau Reserved Instances (hemat s.d. 72%)'],
+            ['Tahan interupsi / batch', 'Spot Instances (hemat s.d. 90%, bisa dihentikan AWS)'],
+            ['Lisensi BYOL fisik', 'Dedicated Hosts (terlihat socket/core fisik)'],
+            ['Jamin kapasitas di AZ', 'On-Demand Capacity Reservations']
+          ],
+          lp: '<b>Tips ujian:</b> fleksibel lintas keluarga EC2/Fargate/Lambda → <b>Compute Savings Plans</b>; lisensi per-socket/core → <b>Dedicated Hosts</b>.'
+        },
+        {
+          t: 'Alur pengelolaan biaya & dukungan di AWS',
+          s: [
+            ['Estimasi awal', 'AWS Pricing Calculator (sebelum deploy)'],
+            ['Gabung akun', 'AWS Organizations (Consolidated Billing + volume discount)'],
+            ['Batas & tren', 'AWS Budgets (alert) + Cost Explorer (grafik & forecast)'],
+            ['Detail & tag', 'CUR + Cost Allocation Tags (user-defined & AWS-generated)'],
+            ['Optimasi & Support', 'Trusted Advisor, Health Dashboard/API, paket AWS Support']
+          ],
+          lp: '<b>Eskalasi dukungan:</b> cari dulu di Docs / Knowledge Center / re:Post → buka kasus di <b>AWS Support Center</b> → lapor abuse ke <b>AWS Trust and Safety</b>.'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Perbandingan model harga AWS',
+          d: 'Opsi pembelian compute, tier storage, aturan biaya transfer data, dan jenis Free Tier.',
+          p: [
+            '<b>On-Demand</b>: bayar per detik/jam tanpa komitmen awal; cocok untuk beban jangka pendek, uji coba, atau traffic tak terduga.',
+            '<b>Reserved Instances (RI)</b>: komitmen 1 atau 3 tahun (hemat hingga 72%). <b>Standard RI</b> (diskon terbesar, bisa dijual di RI Marketplace) vs <b>Convertible RI</b> (bisa tukar tipe/keluarga instance/OS). <b>Regional RI</b> (fleksibel ukuran di seluruh AZ dalam 1 Region) vs <b>Zonal RI</b> (cadangkan kapasitas di 1 AZ tertentu). RI dapat dibagikan antar akun dalam <b>AWS Organizations</b> consolidated billing.',
+            '<b>Savings Plans</b>: komitmen belanja $/jam selama 1 atau 3 tahun (hemat hingga 72%). <b>Compute Savings Plans</b> paling fleksibel (otomatis berlaku untuk EC2 lintas keluarga/Region, Fargate, dan Lambda); <b>EC2 Instance Savings Plans</b> terikat pada keluarga instance &amp; Region tertentu.',
+            '<b>Spot Instances</b>: kapasitas EC2 menganggur dengan diskon hingga <b>90%</b>, tetapi dapat diinterupsi AWS (notifikasi 2 menit) — cocok untuk beban stateless, fault-tolerant, batch, atau CI/CD.',
+            '<b>Dedicated Hosts</b> (server fisik eksklusif dengan visibilitas socket/core untuk <b>BYOL</b> &amp; kepatuhan ketat), <b>Dedicated Instances</b> (hardware single-tenant tanpa visibilitas socket/core), dan <b>On-Demand Capacity Reservations</b> (amankan kapasitas di AZ tertentu tanpa komitmen 1–3 tahun).',
+            '<b>Aturan biaya data transfer</b>: data <b>masuk dari internet (inbound) umumnya GRATIS</b> · data <b>keluar ke internet (outbound) BERBAYAR</b> · transfer <b>antar-Region BERBAYAR</b> · transfer <b>antar-AZ dalam Region sama BERBAYAR</b> · transfer <b>dalam AZ yang sama via private IP umumnya GRATIS</b>.',
+            '<b>Storage &amp; Free Tier</b>: harga S3 bergantung pada kelas storage, jumlah request, dan biaya retrieval (IA/Glacier). <b>AWS Free Tier</b> terdiri dari 3 jenis: <b>Always Free</b>, <b>12 Months Free</b>, dan <b>Short-Term Trials</b>.'
+          ],
+          k: [
+            ['short-term / unpredictable, no commitment', '→ On-Demand'],
+            ['flexible across EC2, Fargate, Lambda (1-3 yr)', '→ Compute Savings Plans'],
+            ['change instance family / OS during term', '→ Convertible Reserved Instances'],
+            ['stateless / fault-tolerant, up to 90% off', '→ Spot Instances'],
+            ['BYOL per-socket / per-core licensing', '→ Dedicated Hosts'],
+            ['reserve AZ capacity, no 1-3 yr term', '→ On-Demand Capacity Reservations'],
+            ['data transfer in from internet', '→ umumnya GRATIS'],
+            ['data transfer out / cross-AZ / inter-Region', '→ BERBAYAR'],
+            ['RI sharing across accounts', '→ AWS Organizations Consolidated Billing']
+          ],
+          s: ['Amazon EC2', 'AWS Organizations', 'Amazon S3', 'Amazon EBS', 'Amazon EFS']
+        },
+        {
+          c: '4.2',
+          t: 'Alat tagihan, anggaran & manajemen biaya',
+          d: 'Memperkirakan biaya sebelum jalan, mengatur batas anggaran, dan melacak pengeluaran per tim.',
+          p: [
+            '<b>AWS Pricing Calculator</b>: menghitung estimasi biaya bulanan arsitektur <b>sebelum</b> kamu men-deploy atau migrasi (gratis, bisa dipakai tanpa akun AWS).',
+            '<b>AWS Budgets</b>: pasang batas anggaran biaya, pemakaian, atau cakupan RI/Savings Plans, lalu kirim <b>peringatan otomatis</b> (email/SNS) atau jalankan aksi saat aktual/proyeksi melewati batas.',
+            '<b>AWS Cost Explorer</b>: visualisasikan tren biaya &amp; penggunaan historis (hingga 13 bulan), lihat <b>forecast</b> hingga 12 bulan ke depan, dan dapatkan rekomendasi pembelian RI/Savings Plans.',
+            '<b>AWS Cost and Usage Report (CUR)</b>: laporan tagihan paling rinci per baris item (format CSV/Parquet dikirim ke S3, bisa dianalisis dengan Athena atau QuickSight).',
+            '<b>AWS Organizations (Consolidated Billing)</b>: gabungkan tagihan banyak akun ke satu payer account, gabungkan pemakaian untuk mendapat <b>volume discounts</b> lebih cepat, dan bagikan diskon RI/Savings Plans lintas akun.',
+            '<b>Cost Allocation Tags</b>: label key-value (mis. <code>Department=Marketing</code>) untuk memisahkan biaya per proyek/tim di laporan tagihan. Ada 2 jenis: <b>AWS-generated tags</b> (otomatis, mis. <code>aws:createdBy</code>) dan <b>User-defined tags</b> (dibuat pelanggan dan <b>harus diaktifkan</b> dulu di Billing Console agar muncul di CUR/Cost Explorer).'
+          ],
+          k: [
+            ['estimate cost before deploying', '→ AWS Pricing Calculator'],
+            ['alerts when spending exceeds threshold', '→ AWS Budgets'],
+            ['visualize trends & 12-month forecast', '→ AWS Cost Explorer'],
+            ['most granular line-item billing report', '→ AWS Cost and Usage Report (CUR)'],
+            ['single bill / volume discounts across accounts', '→ AWS Organizations Consolidated Billing'],
+            ['track cost by department / project', '→ Cost Allocation Tags'],
+            ['ML-based rightsizing recommendations', '→ AWS Compute Optimizer']
+          ],
+          s: ['AWS Pricing Calculator', 'AWS Budgets', 'AWS Cost Explorer', 'AWS Cost and Usage Reports', 'AWS Organizations', 'AWS Compute Optimizer']
+        },
+        {
+          c: '4.3',
+          t: 'Sumber teknis, paket AWS Support & Partner Network',
+          d: 'Di mana mencari bantuan resmi, perbedaan paket dukungan AWS, dan peran partner AWS.',
+          p: [
+            '<b>Sumber dokumentasi resmi</b>: <b>AWS Whitepapers &amp; Documentation</b>, <b>AWS Blogs</b>, <b>AWS Prescriptive Guidance</b> (strategi &amp; pola migrasi teruji), <b>AWS Knowledge Center</b> (artikel FAQ &amp; solusi masalah umum), <b>AWS re:Post</b> (forum tanya-jawab komunitas &amp; pakar AWS), dan <b>AWS Support Center</b> (tempat membuka &amp; melacak tiket dukungan).',
+            '<b>Paket AWS Support terbaru</b> (sesuai exam guide): <b>Basic Support</b> (gratis: dukungan tagihan/akun 24/7, cek dasar Trusted Advisor, Health Dashboard) · <b>AWS Business Support+</b> (dukungan teknis 24/7, cek penuh Trusted Advisor, AWS Health API, panduan produksi) · <b>AWS Enterprise Support</b> (untuk beban kerja mission-critical, Technical Account Manager / TAM, Infrastructure Event Management, respons sangat cepat) · <b>AWS Unified Operations</b> (tingkat tertinggi untuk operasional skala besar yang kompleks &amp; proaktif). <em>Catatan: Developer Support dan Enterprise On-Ramp adalah paket lama yang telah digantikan jajaran baru ini.</em>',
+            '<b>Pemantauan kesehatan &amp; optimasi</b>: <b>AWS Trusted Advisor</b> (rekomendasi best practice di 5 area: Cost Optimization, Performance, Security, Fault Tolerance, Service Limits), <b>AWS Health Dashboard</b> (status kesehatan &amp; jadwal maintenance khusus akunmu), <b>AWS Health API</b> (integrasi otomatis ke sistem monitoring), dan <b>Service Quotas</b> (cek &amp; ajukan kenaikan limit layanan).',
+            '<b>Pelaporan penyalahgunaan</b>: hubungi <b>AWS Trust and Safety team</b> untuk melaporkan dugaan penyalahgunaan (abuse, phishing, spam, atau serangan dari resource AWS).',
+            '<b>AWS Partner Network (APN) &amp; AWS Marketplace</b>: terdiri dari <b>Independent Software Vendors (ISVs)</b> (pembuat software) dan <b>System Integrators (SIs)</b> (konsultan migrasi/implementasi). Manfaat menjadi partner meliputi <b>partner training &amp; certification</b>, <b>partner events</b>, dan <b>partner volume discounts</b>. <b>AWS Marketplace</b> menyediakan katalog software pihak ketiga lengkap dengan <b>cost management</b> serta <b>governance &amp; entitlement</b>.',
+            '<b>Bantuan teknis langsung AWS</b>: <b>AWS Professional Services</b> (tim konsultan global untuk proyek transformasi besar) dan <b>AWS Solutions Architects</b> (panduan desain arsitektur sesuai best practice).'
+          ],
+          k: [
+            ['free billing & account support', '→ Basic Support'],
+            ['24/7 technical support / Health API / production', '→ AWS Business Support+'],
+            ['mission-critical / TAM / IEM', '→ AWS Enterprise Support'],
+            ['highest-tier complex operations support', '→ AWS Unified Operations'],
+            ['report abuse / phishing from AWS IP', '→ AWS Trust and Safety team'],
+            ['personalized service events & maintenance', '→ AWS Health Dashboard / Health API'],
+            ['5-pillar best practice & cost checks', '→ AWS Trusted Advisor'],
+            ['migration patterns & playbooks', '→ AWS Prescriptive Guidance'],
+            ['community Q&A', '→ AWS re:Post'],
+            ['third-party software + governance & entitlement', '→ AWS Marketplace'],
+            ['ISVs & System Integrators', '→ AWS Partner Network (APN)'],
+            ['hands-on enterprise cloud experts', '→ AWS Professional Services']
+          ],
+          s: ['AWS Support', 'AWS Trusted Advisor', 'AWS Health Dashboard', 'Service Quotas', 'AWS Marketplace', 'AWS Professional Services']
+        }
+      ]
     }
   ],
   services: [],
