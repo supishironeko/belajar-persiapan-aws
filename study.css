@@ -1,0 +1,171 @@
+/* Study book layout for opt-in tracks (body[data-layout="study"])
+   All rules are strictly scoped under body[data-layout="study"] so non-study
+   tracks keep their existing styling untouched. */
+
+body[data-layout="study"] {
+  --bg: light-dark(#f6f4ef, #151412);
+  --paper: light-dark(#fffdf9, #1d1c19);
+  --ink: light-dark(#1c1b19, #ece8df);
+  --mute: light-dark(#5f5b53, #a39e93);
+  --line: light-dark(#e4dfd5, #33302b);
+  --red: light-dark(#c8281e, #ff6a5e);
+  --soft: light-dark(#efeae0, #25231f);
+  --ok: light-dark(#1f6f43, #5ad08b);
+  --ok-bg: light-dark(#eef7f1, #192920);
+  --err: light-dark(#c8281e, #ff6a5e);
+  --err-bg: light-dark(#fcf0ef, #2c1b1a);
+  --mark: light-dark(#ffe58a, rgba(255, 214, 90, 0.22));
+  --btn-primary-bg: light-dark(#c8281e, #c8281e);
+  --btn-primary-hover: light-dark(#a92018, #df362b);
+  --btn-primary-ink: #fffdf9;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --study-measure: 68ch;
+
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.7 Inter, system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme="light"] body[data-layout="study"] {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --paper: #fffdf9;
+  --ink: #1c1b19;
+  --mute: #5f5b53;
+  --line: #e4dfd5;
+  --red: #c8281e;
+  --soft: #efeae0;
+  --ok: #1f6f43;
+  --ok-bg: #eef7f1;
+  --err: #c8281e;
+  --err-bg: #fcf0ef;
+  --mark: #ffe58a;
+  --btn-primary-bg: #c8281e;
+  --btn-primary-hover: #a92018;
+  --btn-primary-ink: #fffdf9;
+}
+
+:root[data-theme="dark"] body[data-layout="study"] {
+  color-scheme: dark;
+  --bg: #151412;
+  --paper: #1d1c19;
+  --ink: #ece8df;
+  --mute: #a39e93;
+  --line: #33302b;
+  --red: #ff6a5e;
+  --soft: #25231f;
+  --ok: #5ad08b;
+  --ok-bg: #192920;
+  --err: #ff6a5e;
+  --err-bg: #2c1b1a;
+  --mark: rgba(255, 214, 90, 0.22);
+  --btn-primary-bg: #c8281e;
+  --btn-primary-hover: #df362b;
+  --btn-primary-ink: #fffdf9;
+}
+
+/* Typography inside study panels */
+body[data-layout="study"] .track-panel.is-study h1,
+body[data-layout="study"] .track-panel.is-study h2,
+body[data-layout="study"] .track-panel.is-study h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+  color: var(--ink);
+  text-transform: none;
+}
+
+body[data-layout="study"] .track-panel.is-study h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+body[data-layout="study"] .track-panel.is-study b,
+body[data-layout="study"] .track-panel.is-study strong {
+  font-weight: 600;
+}
+
+body[data-layout="study"] .study-hl {
+  background: linear-gradient(transparent 62%, var(--mark) 62%);
+  color: inherit;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* Calm top navigation bar for study layout */
+body[data-layout="study"] nav.links {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+body[data-layout="study"] nav.links .nav-track-label {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body[data-layout="study"] nav.links .nav-track-label b {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  margin-right: 8px;
+}
+
+body[data-layout="study"] nav.links a {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body[data-layout="study"] nav.links a:hover,
+body[data-layout="study"] nav.links a:focus-visible {
+  color: var(--ink);
+}
+
+body[data-layout="study"] nav.links a[aria-current="page"] {
+  color: var(--red);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--red);
+}
+
+body[data-layout="study"] nav.links .nav-btn {
+  border-color: var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+body[data-layout="study"] nav.links .nav-btn:hover {
+  border-color: var(--mute);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+body[data-layout="study"] nav.links .nav-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] footer.band {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+  padding-block: 28px;
+}
+
+body[data-layout="study"] footer.band a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body[data-layout="study"] footer.band a:hover {
+  color: var(--red);
+}
