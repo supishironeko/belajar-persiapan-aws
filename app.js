@@ -202,12 +202,20 @@
     const searchEl = opts && opts.searchEl;
     const noneEl = opts && opts.noneEl;
     const services = opts && opts.services;
+    const isStudy = Boolean(opts && opts.isStudy);
     if (!tbodyEl || !Array.isArray(services) || !services.length) return;
 
     tbodyEl.innerHTML = services.map(function (r) {
-      return r.length === 1
-        ? '<tr class="cat"><td class="c" colspan="4">' + r[0] + '</td></tr>'
-        : '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      if (r.length === 1) {
+        return '<tr class="cat"><td class="c" colspan="4">' + r[0] + '</td></tr>';
+      }
+      const domText = isStudy
+        ? (r[3] ? 'Bab ' + String(r[3]).trim() : '')
+        : r[3];
+      const domCell = isStudy
+        ? '<td class="study-dict-bab">' + domText + '</td>'
+        : '<td>' + domText + '</td>';
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td>' + domCell + '</tr>';
     }).join('');
 
     if (!searchEl) return;
@@ -1652,11 +1660,11 @@
       syncTopNavActiveRoute(targetView);
       setDrawer(false);
 
-      // Handle dictionary pre-filled query
-      if (targetView === 'layanan' && parsed.query && dictCtrl) {
-        dictCtrl.setQuery(parsed.query);
+      // Handle dictionary pre-filled query (or reset when opening #layanan directly)
+      if (targetView === 'layanan' && dictCtrl) {
+        dictCtrl.setQuery(parsed.query || '');
         const clearEl = document.getElementById(prefix + 'q-clear');
-        if (clearEl) clearEl.hidden = !parsed.query.trim();
+        if (clearEl) clearEl.hidden = !(parsed.query && parsed.query.trim());
       }
 
       if (scroll) {

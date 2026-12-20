@@ -1648,3 +1648,143 @@ body[data-layout="study"] .study-quiz-view .q-missed-list li {
   border-radius: 0;
   padding: 12px 0;
 }
+
+/* =========================================================
+   Dictionary view (study layout)
+   ========================================================= */
+body[data-layout="study"] .study-dict-head {
+  margin-bottom: 14px;
+}
+
+body[data-layout="study"] .study-dict-head .study-lead {
+  color: var(--mute);
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+body[data-layout="study"] .study-dict-search-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 3;
+  background: var(--bg);
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+body[data-layout="study"] .study-dict-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-layout="study"] .study-dict-view .dict-search {
+  flex: 1 1 260px;
+  max-width: 420px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px Inter, system-ui, sans-serif;
+}
+
+body[data-layout="study"] .study-dict-view .dict-search:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+body[data-layout="study"] .study-dict-clear {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14px/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body[data-layout="study"] .study-dict-clear[hidden] {
+  display: none;
+}
+
+body[data-layout="study"] .study-dict-clear:hover {
+  background: var(--soft);
+  border-color: var(--mute);
+}
+
+body[data-layout="study"] .study-dict-clear:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] .study-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+body[data-layout="study"] .study-dict-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+body[data-layout="study"] .study-dict-table thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 12px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+body[data-layout="study"] .study-dict-table tbody td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+body[data-layout="study"] .study-dict-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 160px;
+}
+
+body[data-layout="study"] .study-dict-table tbody td:last-child {
+  padding-right: 0;
+}
+
+body[data-layout="study"] .study-dict-table tbody td.study-dict-bab {
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+body[data-layout="study"] .study-dict-table tbody td.c {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  padding: 26px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-layout="study"] .study-dict-table tbody tr.cat:first-child td.c {
+  padding-top: 14px;
+}
+
+body[data-layout="study"] .study-dict-view .dict-none {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--mute);
+}
