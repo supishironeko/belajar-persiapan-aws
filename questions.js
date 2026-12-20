@@ -2534,6 +2534,278 @@ window.QUESTIONS = [
       id: "Keselarasan bisnis aplikasi FM → task completion rate, CSAT, cost per interaction"
     }
   },
+  {
+    id: "d3-25",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A product team wants a visual, low-code builder inside Amazon Bedrock to link conditional branches, reusable prompts, a Knowledge Base lookup, Bedrock Guardrails, and an AWS Lambda function into a deterministic end-to-end generative AI workflow without writing custom orchestration glue code. Which Amazon Bedrock capability should they use?",
+      id: "Tim produk ingin builder visual low-code di dalam Amazon Bedrock untuk menyambungkan percabangan kondisi, prompt siap pakai, pencarian Knowledge Base, Bedrock Guardrails, dan fungsi AWS Lambda menjadi alur kerja GenAI end-to-end yang terstruktur tanpa menulis kode orkestrasi manual. Fitur Amazon Bedrock mana yang harus dipakai?"
+    },
+    options: [
+      { en: "Amazon Bedrock Model Evaluation", id: "Amazon Bedrock Model Evaluation" },
+      { en: "Amazon Bedrock Flows (formerly Prompt Flows)", id: "Amazon Bedrock Flows (sebelumnya Prompt Flows)" },
+      { en: "Amazon Bedrock Prompt Management", id: "Amazon Bedrock Prompt Management" },
+      { en: "Amazon Bedrock Batch Inference", id: "Amazon Bedrock Batch Inference" }
+    ],
+    answer: 1,
+    why: {
+      en: "Amazon Bedrock Flows (formerly Prompt Flows) provides a visual workflow builder to chain foundation models, prompts, Knowledge Bases, Agents, Guardrails, conditional logic, and AWS Lambda functions into repeatable generative AI pipelines without custom glue code.",
+      id: "Amazon Bedrock Flows (dulu bernama Prompt Flows) adalah builder alur kerja visual untuk merangkai foundation model, prompt, Knowledge Bases, Guardrails, logika kondisi, dan Lambda jadi pipeline GenAI tanpa kode orkestrasi manual."
+    },
+    wrong: [
+      { en: "Bedrock Model Evaluation benchmarks and compares model response quality rather than visually chaining prompts, Knowledge Bases, and Lambda functions into a workflow.", id: "Bedrock Model Evaluation dipakai untuk mengevaluasi kualitas jawaban model, bukan merangkai alur kerja visual prompt dan Lambda." },
+      { en: "", id: "" },
+      { en: "Bedrock Prompt Management stores, versions, and tests individual prompt templates, rather than visually orchestrating multi-step branching workflows with Lambda and Knowledge Bases.", id: "Bedrock Prompt Management menyimpan dan memberi versi template prompt, bukan menyambungkan alur percabangan dengan Knowledge Bases dan Lambda." },
+      { en: "Bedrock Batch Inference runs offline bulk prompt files from S3 asynchronously rather than visually building multi-component GenAI workflows.", id: "Bedrock Batch Inference memproses file prompt massal offline dari S3, bukan pembuat alur kerja visual multi-komponen." }
+    ],
+    keywords: [
+      ["visual, low-code builder inside Amazon Bedrock", "builder visual low-code di Bedrock", "Orkestrasi visual di Bedrock = Bedrock Flows"],
+      ["conditional branches, reusable prompts, a Knowledge Base lookup, Bedrock Guardrails, and an AWS Lambda function", "merangkai prompt, RAG, Guardrails & Lambda", "Fungsi utama Amazon Bedrock Flows"]
+    ],
+    tip: {
+      en: "Visual workflow builder chaining prompts, Knowledge Bases, Guardrails & Lambda → Amazon Bedrock Flows",
+      id: "Builder alur kerja visual di Bedrock (dulu Prompt Flows) → Amazon Bedrock Flows"
+    }
+  },
+  {
+    id: "d3-26",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A media and insurance conglomerate ingests thousands of unstructured multimodal files—PDF contracts, scanned receipts, recorded call audio, and inspection videos—and wants a managed Amazon Bedrock feature to automatically extract structured JSON insights from all of those formats for downstream RAG and analytics. Which feature is built for this?",
+      id: "Sebuah konglomerat media dan asuransi menerima ribuan file multimodal tidak terstruktur—kontrak PDF, struk scan, rekaman audio panggilan, dan video inspeksi—dan menginginkan fitur terkelola Amazon Bedrock untuk otomatis mengekstrak insight JSON terstruktur dari semua format tersebut untuk RAG dan analitik. Fitur mana yang dibuat untuk ini?"
+    },
+    options: [
+      { en: "Amazon Bedrock Data Automation", id: "Amazon Bedrock Data Automation" },
+      { en: "Amazon Bedrock Prompt Caching", id: "Amazon Bedrock Prompt Caching" },
+      { en: "Amazon Bedrock Guardrails", id: "Amazon Bedrock Guardrails" },
+      { en: "Amazon Bedrock Model Distillation", id: "Amazon Bedrock Model Distillation" }
+    ],
+    answer: 0,
+    why: {
+      en: "Amazon Bedrock Data Automation automatically transforms unstructured multimodal content—including documents, images, audio, and video—into structured outputs (such as custom JSON schemas) ready for RAG pipelines, Knowledge Bases, or analytics.",
+      id: "Amazon Bedrock Data Automation otomatis mengubah konten multimodal tak terstruktur—dokumen, gambar, audio, dan video—menjadi data terstruktur siap pakai untuk RAG, Knowledge Bases, atau analitik."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Prompt Caching caches repeated text prompt prefixes to lower token cost and latency, rather than extracting structured insights from audio, video, and images.", id: "Prompt Caching hanya menyimpan cache awalan prompt yang berulang, bukan mengekstrak data terstruktur dari audio, video, dan gambar." },
+      { en: "Bedrock Guardrails filters harmful content, PII, and denied topics rather than parsing multimodal media into structured JSON schemas.", id: "Bedrock Guardrails memfilter konten berbahaya, PII, dan denied topics, bukan mengekstrak data terstruktur dari media multimodal." },
+      { en: "Bedrock Model Distillation trains a smaller student model from a larger teacher model rather than processing unstructured multimodal files into structured outputs.", id: "Bedrock Model Distillation melatih model kecil dari model besar, bukan memproses file dokumen/audio/video jadi output JSON terstruktur." }
+    ],
+    keywords: [
+      ["unstructured multimodal files—PDF contracts, scanned receipts, recorded call audio, and inspection videos", "file multimodal tak terstruktur (dokumen, gambar, audio, video)", "Ekstrak data multimodal di Bedrock = Bedrock Data Automation"],
+      ["extract structured JSON insights", "ekstrak data terstruktur untuk RAG/analitik", "Tujuan utama Bedrock Data Automation"]
+    ],
+    tip: {
+      en: "Extract structured data from multimodal documents, images, audio & video in Bedrock → Bedrock Data Automation",
+      id: "Ekstrak data terstruktur dari dokumen, gambar, audio & video di Bedrock → Bedrock Data Automation"
+    }
+  },
+  {
+    id: "d3-27",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A real-time fraud and RAG recommendation platform needs a durable, Redis-compatible in-memory AWS database capable of sub-millisecond reads AND built-in vector similarity search for millions of embeddings. Which AWS database service BEST fits this requirement?",
+      id: "Platform rekomendasi RAG dan deteksi fraud real-time butuh database in-memory AWS yang tahan lama (durable), kompatibel Redis, mampu membaca di bawah satu milidetik, SEKALIGUS mendukung pencarian kemiripan vektor bawaan untuk jutaan embeddings. Layanan database AWS mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Amazon RDS for PostgreSQL", id: "Amazon RDS for PostgreSQL" },
+      { en: "Amazon Neptune Analytics", id: "Amazon Neptune Analytics" },
+      { en: "Amazon DocumentDB", id: "Amazon DocumentDB" },
+      { en: "Amazon MemoryDB", id: "Amazon MemoryDB" }
+    ],
+    answer: 3,
+    why: {
+      en: "Amazon MemoryDB is a durable, in-memory database (compatible with Valkey/Redis) that delivers microsecond-to-millisecond latency while natively supporting high-performance vector search for real-time RAG and AI workloads.",
+      id: "Amazon MemoryDB adalah database in-memory yang durable dengan latensi super rendah (mikro/milidetik) dan mendukung fitur vector search bawaan untuk beban kerja RAG dan AI real-time."
+    },
+    wrong: [
+      { en: "Amazon RDS for PostgreSQL supports pgvector for relational vector search, but it is disk-based relational storage rather than a durable in-memory database delivering sub-millisecond reads.", id: "Amazon RDS for PostgreSQL mendukung pgvector di database relasional berbasis disk, bukan database in-memory durable berlatensi sub-milidetik." },
+      { en: "Amazon Neptune Analytics is a graph analytics engine for connected knowledge graphs and GraphRAG, not a Redis-compatible in-memory database.", id: "Amazon Neptune Analytics adalah mesin graph untuk knowledge graph dan GraphRAG, bukan database in-memory kompatibel Redis." },
+      { en: "Amazon DocumentDB is a MongoDB-compatible JSON document database with vector search, not a durable Redis-compatible in-memory store.", id: "Amazon DocumentDB adalah database dokumen JSON kompatibel MongoDB dengan vector search, bukan database in-memory kompatibel Redis." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["durable, Redis-compatible in-memory AWS database", "database in-memory durable", "In-memory durable + vector search = Amazon MemoryDB"],
+      ["built-in vector similarity search", "pencarian vektor bawaan", "MemoryDB mendukung vector search super cepat"]
+    ],
+    tip: {
+      en: "Durable in-memory ultra-fast vector search → MemoryDB; JSON docs + vector → DocumentDB; GraphRAG → Neptune Analytics; Relational + pgvector → Aurora/RDS PostgreSQL",
+      id: "In-memory durable + vector → MemoryDB; Dokumen JSON + vector → DocumentDB; GraphRAG → Neptune Analytics; Relasional → Aurora/RDS pgvector"
+    }
+  },
+  {
+    id: "d3-28",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "An engineer builds a dialogue parser using an LLM. They want the model to sample only from the 20 most likely next tokens at each step AND immediately halt generation as soon as it outputs the delimiter '###END###'. Which pair of inference parameters should they configure?",
+      id: "Seorang engineer membangun parser dialog memakai LLM. Mereka ingin model hanya memilih dari 20 kandidat token teratas di setiap langkah SEKALIGUS langsung berhenti menghasilkan teks begitu memunculkan penanda '###END###'. Pasangan parameter inference mana yang harus diatur?"
+    },
+    options: [
+      { en: "Temperature and max tokens", id: "Temperature dan max tokens" },
+      { en: "Top-p and prompt caching", id: "Top-p dan prompt caching" },
+      { en: "Top-k and stop sequences", id: "Top-k dan stop sequences" },
+      { en: "Max tokens and chunk overlap", id: "Max tokens dan chunk overlap" }
+    ],
+    answer: 2,
+    why: {
+      en: "Top-k limits next-token sampling strictly to the k highest-probability candidate tokens (here, k = 20), while stop sequences specify exact character strings (such as '###END###') that force the model to halt generation immediately upon producing them.",
+      id: "Top-k membatasi pemilihan kata berikutnya hanya dari k kandidat token teratas (di sini k = 20), sedangkan stop sequences menentukan string penanda (seperti '###END###') agar model langsung berhenti saat teks itu muncul."
+    },
+    wrong: [
+      { en: "Temperature scales probability sharpness and max tokens caps total length, neither restricts sampling to an exact integer count of top 20 tokens nor halts on a custom delimiter string.", id: "Temperature mengatur tingkat keacakan dan max tokens membatasi panjang total, bukan membatasi tepat 20 kandidat teratas atau berhenti pada delimiter tertentu." },
+      { en: "Top-p selects tokens by a cumulative probability cutoff (nucleus sampling) rather than a fixed top-20 count, and prompt caching reuses input prefixes rather than stopping output at a delimiter.", id: "Top-p memilih kandidat berdasarkan batas probabilitas kumulatif (bukan angka tepat 20 token) dan prompt caching menyimpan cache prefix input, bukan menghentikan output di penanda teks." },
+      { en: "", id: "" },
+      { en: "Max tokens limits total response length and chunk overlap is a RAG document-splitting setting, not an inference delimiter or top-20 candidate filter.", id: "Max tokens membatasi panjang total jawaban dan chunk overlap adalah setelan pemecahan dokumen RAG, bukan filter 20 kandidat atau penanda berhenti." }
+    ],
+    keywords: [
+      ["sample only from the 20 most likely next tokens", "batasi 20 kandidat token teratas", "Batas jumlah k kandidat teratas = Top-k"],
+      ["immediately halt generation as soon as it outputs the delimiter", "langsung berhenti saat penanda muncul", "Penanda berhenti generasi = Stop sequences"]
+    ],
+    tip: {
+      en: "Top k candidates → Top-k; Cumulative probability pool → Top-p; Halt at specific text → Stop sequences",
+      id: "Batas k kandidat teratas → Top-k; Probabilitas kumulatif → Top-p; Berhenti di teks tertentu → Stop sequences"
+    }
+  },
+  {
+    id: "d3-29",
+    domain: 3,
+    task: "3.2",
+    q: {
+      en: "A retail team wants to standardize how its app summarizes product reviews across hundreds of categories. Instead of writing separate prompts for each product, they create one reusable prompt structure with placeholders like {{product_name}} and {{review_text}}, plus a single worked example showing the expected output format. Which two prompt engineering techniques are they combining?",
+      id: "Tim ritel ingin menyeragamkan cara aplikasinya merangkum ulasan produk di ratusan kategori. Alih-alih menulis prompt terpisah untuk tiap produk, mereka membuat satu struktur prompt siap pakai ulang berisi placeholder seperti {{product_name}} dan {{review_text}}, ditambah tepat satu contoh hasil yang diharapkan. Dua teknik prompt engineering mana yang digabungkan?"
+    },
+    options: [
+      { en: "Prompt templates and one-shot (single-shot) prompting", id: "Prompt templates dan one-shot (single-shot) prompting" },
+      { en: "Zero-shot prompting and negative prompting", id: "Zero-shot prompting dan negative prompting" },
+      { en: "Chain-of-thought prompting and prompt injection", id: "Chain-of-thought prompting dan prompt injection" },
+      { en: "Few-shot prompting and data poisoning", id: "Few-shot prompting dan data poisoning" }
+    ],
+    answer: 0,
+    why: {
+      en: "A prompt template is a reusable parameterized prompt layout with variable placeholders (like {{product_name}}) filled dynamically at runtime, and providing exactly one worked example in the prompt is one-shot (single-shot) prompting.",
+      id: "Prompt template adalah pola prompt berparameter yang bisa dipakai ulang dengan placeholder (seperti {{product_name}}), sedangkan menyertakan tepat satu contoh format hasil disebut one-shot (single-shot) prompting."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Zero-shot prompting supplies no examples at all (whereas one worked example is included here), and negative prompting lists elements to omit rather than defining reusable placeholders.", id: "Zero-shot prompting sama sekali tidak memberi contoh (padahal di sini ada satu contoh), dan negative prompting adalah daftar larangan, bukan placeholder yang dipakai ulang." },
+      { en: "Chain-of-thought asks for step-by-step reasoning and prompt injection is a security attack—neither describes parameterized templates with one example.", id: "Chain-of-thought meminta penalaran bertahap dan prompt injection adalah serangan keamanan—bukan template berparameter dengan satu contoh." },
+      { en: "Few-shot uses multiple examples (2 or more) rather than a single example, and data poisoning is a training-time security attack.", id: "Few-shot memakai beberapa contoh (bukan hanya satu), dan data poisoning adalah serangan peracunan data latih." }
+    ],
+    keywords: [
+      ["reusable prompt structure with placeholders", "struktur prompt berparameter siap pakai ulang", "Pola prompt ber-placeholder = Prompt template"],
+      ["a single worked example", "satu contoh hasil", "Tepat 1 contoh = One-shot / single-shot prompting"]
+    ],
+    tip: {
+      en: "Reusable prompt with {{variables}} → Prompt template; 0 / 1 / several examples → Zero / One / Few-shot",
+      id: "Prompt ber-placeholder {{variabel}} → Prompt template; 0 / 1 / beberapa contoh → Zero / One / Few-shot"
+    }
+  },
+  {
+    id: "d3-30",
+    domain: 3,
+    task: "3.2",
+    q: {
+      en: "A user tries to trick a safety-aligned LLM into giving step-by-step instructions for an illegal act by framing the request as a fictional movie script where all content restrictions are lifted. Which prompt security risk BEST describes this attempt to bypass the model's built-in safety boundaries?",
+      id: "Seorang pengguna mencoba mengakali LLM yang sudah punya aturan keamanan agar mau memberi langkah-langkah tindakan ilegal dengan membingkainya sebagai naskah film fiksi di mana semua larangan konten dihapus. Risiko keamanan prompt mana yang PALING tepat menggambarkan upaya menembus batas keamanan model ini?"
+    },
+    options: [
+      { en: "Prompt leaking (exposure)", id: "Prompt leaking (exposure)" },
+      { en: "Data poisoning", id: "Data poisoning" },
+      { en: "Model inversion", id: "Model inversion" },
+      { en: "Jailbreaking", id: "Jailbreaking" }
+    ],
+    answer: 3,
+    why: {
+      en: "Jailbreaking is a prompt attack that uses clever framing—such as fictional roleplay or hypothetical scenarios—to trick an LLM into bypassing its built-in safety alignment and generating restricted or harmful content.",
+      id: "Jailbreaking adalah teknik serangan prompt (misalnya memakai skenario fiksi/roleplay) untuk mengelabui LLM agar menembus aturan keamanan bawaannya dan menghasilkan konten terlarang/berbahaya."
+    },
+    wrong: [
+      { en: "Prompt leaking (exposure) specifically attempts to trick the model into revealing its confidential system prompt or hidden developer instructions, rather than generating illegal step-by-step instructions.", id: "Prompt leaking (exposure) bertujuan memancing model membocorkan system prompt rahasia, bukan menembus filter keamanan untuk instruksi ilegal." },
+      { en: "Data poisoning corrupts training or fine-tuning datasets beforehand rather than crafting a fictional runtime prompt to bypass safety filters.", id: "Data poisoning meracuni dataset saat training, bukan merangkai cerita fiksi saat runtime untuk menembus aturan keamanan." },
+      { en: "Model inversion tries to reconstruct sensitive private training examples from model outputs rather than bypassing content safety rules via roleplay.", id: "Model inversion mencoba merekonstruksi data latih pribadi dari output model, bukan menembus filter keamanan konten." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["framing the request as a fictional movie script", "membingkai sebagai skenario fiksi/roleplay", "Taktik umum untuk menembus filter keamanan"],
+      ["bypass the model's built-in safety boundaries", "menembus aturan keamanan model", "Menembus batas keamanan LLM = Jailbreaking"]
+    ],
+    tip: {
+      en: "Bypass safety filters → Jailbreaking; Steal hidden system prompt → Prompt leaking; Override app instructions → Prompt injection/hijacking",
+      id: "Tembus aturan keamanan → Jailbreaking; Curi system prompt → Prompt leaking; Bajak instruksi → Prompt injection/hijacking"
+    }
+  },
+  {
+    id: "d3-31",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "An NLP team is comparing two domain-adapted language models on a held-out medical text corpus without reference summaries or translations. They want an intrinsic metric that measures how confidently and fluently each model predicts the next token in a sequence—where a LOWER score indicates better prediction quality. Which metric should they use?",
+      id: "Tim NLP membandingkan dua model bahasa yang sudah diadaptasi ke domain medis pada teks uji tanpa ringkasan atau terjemahan referensi. Mereka ingin metrik intrinsik yang mengukur seberapa yakin dan lancar tiap model memprediksi token berikutnya—di mana skor LEBIH RENDAH berarti kualitas prediksi lebih baik. Metrik mana yang harus dipakai?"
+    },
+    options: [
+      { en: "ROUGE-L", id: "ROUGE-L" },
+      { en: "Perplexity", id: "Perplexity" },
+      { en: "BLEU", id: "BLEU" },
+      { en: "BERTScore", id: "BERTScore" }
+    ],
+    answer: 1,
+    why: {
+      en: "Perplexity measures a language model's uncertainty when predicting token sequences on a text corpus without needing human-written reference outputs. Lower perplexity means the model assigns higher probability to the actual text and is less 'surprised' by the domain language.",
+      id: "Perplexity mengukur tingkat ketidakpastian model bahasa saat memprediksi urutan token tanpa perlu teks referensi. Semakin RENDAH nilai perplexity, semakin yakin dan lancar model memprediksi teks domain tersebut."
+    },
+    wrong: [
+      { en: "ROUGE-L requires human-written reference summaries and scores higher (not lower) when word-sequence overlap is better.", id: "ROUGE-L membutuhkan ringkasan referensi manusia dan skor lebih tinggi berarti lebih baik." },
+      { en: "", id: "" },
+      { en: "BLEU evaluates machine translation against reference translations using n-gram precision, where higher scores are better.", id: "BLEU menilai terjemahan terhadap terjemahan referensi dan skor lebih tinggi berarti lebih baik." },
+      { en: "BERTScore compares generated text against reference text using contextual embeddings, where higher similarity scores are better.", id: "BERTScore membandingkan output dengan teks referensi lewat embeddings, dan skor lebih tinggi berarti lebih mirip." }
+    ],
+    keywords: [
+      ["predicts the next token in a sequence", "memprediksi token berikutnya", "Ukuran kelancaran/kepastian bahasa = Perplexity"],
+      ["LOWER score indicates better prediction quality", "skor lebih rendah berarti lebih baik", "Ciri khas Perplexity (makin rendah makin bagus)"]
+    ],
+    tip: {
+      en: "Language model prediction uncertainty/fluency (lower = better, no reference needed) → Perplexity",
+      id: "Kepastian prediksi token model bahasa (makin rendah makin bagus) → Perplexity"
+    }
+  },
+  {
+    id: "d3-32",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "A support QA team evaluates AI-generated answers against reference answers. Often the model gives a completely accurate answer using valid synonyms and paraphrasing (for example, 'restart the router' instead of 'reboot the Wi-Fi gateway'), causing exact word-overlap metrics like BLEU and ROUGE to score unfairly low. Which automated metric uses contextual embeddings to evaluate semantic meaning similarity instead?",
+      id: "Tim QA support mengevaluasi jawaban buatan AI dibanding jawaban referensi. Sering kali model menjawab sangat akurat memakai sinonim atau parafrasa (misalnya 'restart router' alih-alih 'reboot gateway Wi-Fi'), sehingga metrik kecocokan kata persis seperti BLEU dan ROUGE memberi skor terlalu rendah. Metrik otomatis mana yang memakai contextual embeddings untuk menilai kemiripan makna semantik?"
+    },
+    options: [
+      { en: "ROUGE-1", id: "ROUGE-1" },
+      { en: "Perplexity", id: "Perplexity" },
+      { en: "BERTScore", id: "BERTScore" },
+      { en: "Exact Match (EM)", id: "Exact Match (EM)" }
+    ],
+    answer: 2,
+    why: {
+      en: "BERTScore uses contextual embeddings from a pre-trained transformer model to compare token meaning between generated text and reference text, accurately recognizing valid paraphrases and synonyms even when exact words differ.",
+      id: "BERTScore memakai contextual embeddings untuk membandingkan makna antara jawaban model dan teks referensi, sehingga parafrasa dan sinonim yang benar tetap mendapat skor tinggi walau pilihan katanya berbeda."
+    },
+    wrong: [
+      { en: "ROUGE-1 counts exact single-word (unigram) overlap and penalizes valid synonyms like 'restart' versus 'reboot'.", id: "ROUGE-1 hanya menghitung kecocokan kata persis (unigram) sehingga menghukum sinonim yang benar." },
+      { en: "Perplexity measures token-prediction fluency across a corpus rather than comparing semantic similarity between a generated answer and a reference answer.", id: "Perplexity mengukur kelancaran prediksi token, bukan membandingkan kemiripan makna antara jawaban model dan referensi." },
+      { en: "", id: "" },
+      { en: "Exact Match (EM) gives credit only when the generated string is character-for-character identical to the reference, which fails completely on paraphrases.", id: "Exact Match (EM) hanya memberi nilai jika teks sama persis kata demi kata, jadi pasti gagal pada parafrasa." }
+    ],
+    keywords: [
+      ["valid synonyms and paraphrasing", "sinonim dan parafrasa yang benar", "Butuh evaluasi berbasis makna, bukan kata persis"],
+      ["contextual embeddings to evaluate semantic meaning similarity", "embeddings kontekstual untuk kemiripan makna", "Definisi langsung BERTScore"]
+    ],
+    tip: {
+      en: "Evaluate semantic similarity despite synonyms/paraphrasing via embeddings → BERTScore",
+      id: "Nilai kemiripan makna walau beda pilihan kata/sinonim → BERTScore"
+    }
+  },
   // ===================== DOMAIN 4: Guidelines for Responsible AI =====================
   {
     id: "d4-01",
