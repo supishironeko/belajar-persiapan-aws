@@ -17,14 +17,15 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 | **AWS Certified Data Engineer - Associate (DEA-C01)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Developer - Associate (DVA-C02)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified AI Business Strategist (AIB-C01)** | Business | ✅ Tersedia | Peta 4 domain, 128 latihan soal EN/ID, mind map, kamus konsep & layanan |
+| **AWS Certified Advanced Networking - Specialty (ANS-C01)** | Specialty | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan & protokol |
 
 Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 ## Fitur
 
-- **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
+- **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, **Specialty**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (114 soal AIF-C01, 108 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (114 soal AIF-C01, 108 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
@@ -60,12 +61,15 @@ tracks/dva-c02-mindmap.js       Data mind map DVA-C02 (window.DVA_MINDMAP)
 tracks/aib-c01.js               Data domain & kamus konsep/layanan AIB-C01 (window.TRACK_AIB)
 tracks/aib-c01-questions.js     Bank soal AIB-C01 (window.AIB_QUESTIONS)
 tracks/aib-c01-mindmap.js       Data mind map AIB-C01 (window.AIB_MINDMAP)
-assets/                         Logo situs, logo per ujian (logo-aif/clf/soa/saa/dea/dva/aib.svg), favicon
+tracks/ans-c01.js               Data domain & kamus layanan/protokol ANS-C01 (window.TRACK_ANS)
+tracks/ans-c01-questions.js     Bank soal ANS-C01 (window.ANS_QUESTIONS)
+tracks/ans-c01-mindmap.js       Data mind map ANS-C01 (window.ANS_MINDMAP)
+assets/                         Logo situs, logo per ujian (logo-aif/clf/soa/saa/dea/dva/aib/ans.svg), favicon
 backend/                        Google Apps Script untuk login + panduan setup
 tools/check-track-questions.js  Skrip pengecek bank soal generik untuk semua track
 tools/check-questions.js        Skrip pengecek bank soal AIF-C01
 tools/check-clf-questions.js    Skrip pengecek bank soal CLF-C02
-exam-topics*.md                 Daftar topik resmi tiap ujian (AIF, CLF, SOA, SAA, DEA, DVA, AIB)
+exam-topics*.md                 Daftar topik resmi tiap ujian (AIF, CLF, SOA, SAA, DEA, DVA, AIB, ANS)
 ```
 
 Hanya satu track yang tampil dalam satu waktu, diatur lewat `document.body.dataset.track` (`"aif"`, `"clf"`, `"soa"`, dst.). Pilihan pengunjung disimpan di `localStorage` (`aws_prep_track`), dan skor serta bahasa kuis tersimpan terpisah per track (`scoresKey` dan `langKey` di registry).
@@ -84,11 +88,12 @@ Berkat registry terpusat di `tracks/registry.js`, menambah ujian baru tidak perl
 ```
 node tools/check-questions.js                 # validasi bank soal AIF-C01
 node tools/check-clf-questions.js             # validasi bank soal CLF-C02
-node tools/check-track-questions.js --track soa  # validasi bank soal SOA-C03 (bisa juga aif / clf / saa / dea / dva / aib / custom)
+node tools/check-track-questions.js --track soa  # validasi bank soal SOA-C03 (bisa juga aif / clf / saa / dea / dva / aib / ans / custom)
 node tools/check-track-questions.js --track saa  # validasi bank soal SAA-C03
 node tools/check-track-questions.js --track dea  # validasi bank soal DEA-C01
 node tools/check-track-questions.js --track dva  # validasi bank soal DVA-C02
 node tools/check-track-questions.js --track aib  # validasi bank soal AIB-C01
+node tools/check-track-questions.js --track ans  # validasi bank soal ANS-C01
 node backend/test/mock-test.js                # tes backend login (pakai mock, tanpa internet)
 ```
 
