@@ -195,6 +195,100 @@ window.TRACK_AIB = {
           s: ['Amazon Bedrock', 'Amazon SageMaker AI', 'AWS Marketplace', 'AWS CAF for AI']
         }
       ]
+    },
+    {
+      id: 'aib-d3',
+      n: 3,
+      name: 'AI Governance and Responsible AI Leadership',
+      idn: 'Tata Kelola & Responsible AI',
+      weight: '24%',
+      one: 'Prinsip Responsible AI, governance by design, human-in-the-loop, komite lintas fungsi, klasifikasi risiko (NIST/EU AI Act/ISO), shared responsibility, dan mitigasi risiko.',
+      to: 'Setelah pagar tata kelola dan risiko kokoh, pimpin kesiapan budaya, data, dan scaling di Domain 4.',
+      intro: 'Domain ketiga (24%) memastikan AI berjalan aman, etis, patuh aturan, dan terpercaya. Di ujian, kamu diuji mengambil keputusan bisnis saat kecepatan inovasi berbenturan dengan privasi, keadilan, regulasi, hak kekayaan intelektual (IP), atau keandalan model.',
+      from: '<b>Domain 2:</b> inisiatif AI ber-ROI tinggi baru boleh melaju ke produksi jika memenuhi standar Responsible AI, kepatuhan, dan batas risiko organisasi.',
+      next: '<b>Domain 4:</b> struktur tata kelola dan kontrol risiko dari sini menjadi landasan saat menyusun AI COE, melatih karyawan, dan membawa pilot ke skala perusahaan.',
+      flows: [
+        {
+          t: 'Governance by design sepanjang siklus hidup AI (selaras NIST AI RMF)',
+          s: [
+            ['Govern', 'kebijakan AI, komite lintas fungsi, akuntabilitas & standar ISO 42001'],
+            ['Map', 'klasifikasi tingkat risiko use case, cek regulasi & dampak pemangku kepentingan'],
+            ['Measure', 'uji bias, halusinasi, privasi & keandalan sebelum dan sesudah rilis'],
+            ['Manage', 'pasang guardrails, human-in-the-loop, kontrol akses & eskalasi insiden']
+          ],
+          lp: '<b>Prinsip inti:</b> <b>Governance by design</b> berarti tata kelola dimasukkan sejak tahap perencanaan, bukan ditempel belakangan setelah proyek hampir tayang.'
+        },
+        {
+          t: 'AWS Shared Responsibility Model untuk beban kerja AI',
+          s: [
+            ['Tanggung Jawab AWS', 'keamanan infrastruktur cloud, hardware, jaringan & layanan AI terkelola'],
+            ['Tanggung Jawab Pelanggan', 'data & prompt, kontrol akses, pemilihan/pemakaian model, tinjauan output & keputusan responsible use']
+          ],
+          lp: '<b>Aturan ujian:</b> memakai layanan AI terkelola seperti Amazon Bedrock <b>tidak</b> memindahkan tanggung jawab privasi data, kepatuhan, atau akurasi output ke AWS.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Menerapkan prinsip Responsible AI dalam keputusan bisnis',
+          d: 'Enam dimensi Responsible AI, navigasi tradeoff bisnis vs etika, governance by design, serta human oversight & kriteria eskalasi.',
+          p: [
+            '<b>Dimensi Responsible AI (3.1.1)</b>: terapkan 6 pilar utama pada setiap keputusan bisnis — <b>Fairness</b> (tidak diskriminatif antar kelompok), <b>Explainability</b> (alasan keputusan bisa dijelaskan ke pelanggan/auditor), <b>Privacy</b> (melindungi data pribadi &amp; rahasia), <b>Safety</b> (mencegah output berbahaya/beracun), <b>Transparency</b> (terbuka soal kapan AI dipakai &amp; keterbatasannya, didukung dokumentasi seperti <b>AWS AI Service Cards</b>), dan <b>Robustness</b> (stabil menghadapi input aneh atau kondisi tak terduga).',
+            '<b>Navigasi Tradeoff Bisnis vs Responsible AI (3.1.2)</b>: sering muncul benturan nyata — misalnya model paling akurat ternyata sulit dijelaskan (<i>black box</i>) pada keputusan kredit/medis, atau peluncuran cepat ingin melewati audit bias. Di soal ujian, bila keputusan berdampak tinggi pada manusia/regulasi, <b>prioritaskan keselamatan, kepatuhan, dan kepercayaan jangka panjang</b> dibanding sekadar kecepatan rilis jangka pendek.',
+            '<b>Governance by Design (3.1.3)</b>: masukkan pemeriksaan etika, legal, dan keamanan <b>sejak tahap perencanaan dan pemilihan use case</b> (bukan baru diperiksa menjelang go-live). Mendeteksi masalah di awal jauh lebih murah daripada menarik kembali sistem yang sudah merusak reputasi.',
+            '<b>Human Oversight &amp; Safeguards (3.1.4)</b>: keputusan berisiko tinggi (medis, hukum, keuangan, HR) wajib memakai <b>human-in-the-loop (HITL)</b>. Pasang pagar berlapis: <b>RAG / grounding</b> untuk fakta terverifikasi, <b>Amazon Bedrock Guardrails</b> (memblokir konten berbahaya, topik terlarang, PII, dan memeriksa grounding halusinasi), serta <b>escalation criteria</b> yang jelas kapan kasus harus otomatis dialihkan ke petugas manusia (mis. tingkat keyakinan rendah atau topik sensitif).'
+          ],
+          k: [
+            ['fairness, explainability, privacy, safety, transparency, robustness', '6 dimensi inti Responsible AI'],
+            ['transparency documentation for AWS AI services', '→ AWS AI Service Cards'],
+            ['integrate responsible AI at project planning', '→ Governance by design'],
+            ['accuracy vs explainability / speed vs safety', 'navigasi tradeoff — utamakan kepercayaan & kepatuhan pada risiko tinggi'],
+            ['human-in-the-loop / escalation criteria', 'wajib untuk keputusan berisiko tinggi atau confidence rendah'],
+            ['block harmful content / PII / hallucination grounding', '→ Amazon Bedrock Guardrails']
+          ],
+          s: ['Amazon Bedrock Guardrails', 'AWS AI Service Cards', 'ISO/IEC 42001', 'NIST AI RMF']
+        },
+        {
+          c: '3.2',
+          t: 'Membangun struktur tata kelola AI dan kepatuhan regulasi',
+          d: 'Struktur tata kelola lintas fungsi, risiko kepatuhan regulasi, kontrol akses & keamanan data (Shared Responsibility), serta kerangka klasifikasi risiko.',
+          p: [
+            '<b>Struktur Tata Kelola Lintas Fungsi (3.2.1)</b>: tata kelola AI tidak boleh hanya dipegang tim IT. Bentuk komite/dewan tata kelola lintas fungsi yang mencakup <b>pemimpin bisnis, teknis/data, legal, compliance, keamanan, dan HR/risiko</b> dengan pembagian <b>akuntabilitas</b> yang jelas (siapa menyetujui use case, siapa pemilik risiko, siapa meninjau insiden).',
+            '<b>Risiko Kepatuhan Regulasi (3.2.2)</b>: proses bisnis ber-AI tetap tunduk pada aturan privasi data, hak konsumen, regulasi sektoral (keuangan, kesehatan, ketenagakerjaan), serta aturan AI regional. Libatkan tim legal/compliance sejak awal agar jejak audit, persetujuan data, dan kewajiban transparansi terpenuhi.',
+            '<b>Kontrol Akses, Keamanan Data &amp; Shared Responsibility (3.2.3)</b>: terapkan <b>least-privilege access control</b> (hanya orang/sistem berwenang yang bisa mengakses data sensitif &amp; model), enkripsi data, dan pemisahan data rahasia agar tidak bocor lewat prompt. Ingat <b>AWS Shared Responsibility Model untuk AI</b>: AWS mengamankan infrastruktur &amp; layanan terkelola, sedangkan pelanggan bertanggung jawab penuh atas data, prompt, kontrol akses, pilihan/penggunaan model, peninjauan output, dan keputusan penggunaan bertanggung jawab.',
+            '<b>Kerangka Klasifikasi Risiko AI (3.2.4)</b>: tidak semua proyek AI perlu birokrasi seberat yang sama — pakai <b>klasifikasi berbasis risiko</b> untuk memprioritaskan pengawasan. Contoh populer: <b>EU AI Act</b> membagi risiko menjadi 4 tingkat (<i>unacceptable</i>/dilarang, <i>high</i>/pengawasan ketat, <i>limited/transparency</i>/wajib keterbukaan, <i>minimal</i>/risiko rendah), <b>NIST AI RMF</b> memakai 4 fungsi inti (<b>Govern, Map, Measure, Manage</b>), dan <b>ISO/IEC 42001</b> menyediakan standar sistem manajemen AI (AIMS) yang dapat disertifikasi.'
+          ],
+          k: [
+            ['cross-functional governance & clear accountability', 'libatkan bisnis, IT, legal, compliance, keamanan'],
+            ['AWS shared responsibility for AI', 'AWS: infra & managed service · Customer: data, prompts, access, output review'],
+            ['risk-based tiers (unacceptable, high, limited, minimal)', 'contoh klasifikasi risiko seperti EU AI Act'],
+            ['Govern, Map, Measure, Manage', '→ 4 fungsi inti NIST AI RMF'],
+            ['certifiable AI Management System (AIMS)', '→ ISO/IEC 42001'],
+            ['restrict sensitive data in AI systems', 'least-privilege access control & enkripsi']
+          ],
+          s: ['AWS Shared Responsibility Model', 'ISO/IEC 42001', 'NIST AI RMF', 'Amazon Bedrock Guardrails', 'AWS AI Service Cards']
+        },
+        {
+          c: '3.3',
+          t: 'Mengidentifikasi risiko AI perusahaan dan strategi mitigasinya',
+          d: 'Kontrol & monitoring produksi, bias di seluruh siklus hidup & bias drift, konten berbahaya & hak kekayaan intelektual (IP), serta risiko keandalan sistem AI.',
+          p: [
+            '<b>Kontrol Risiko &amp; Monitoring Produksi (3.3.1)</b>: risiko AI tidak selesai saat peluncuran. Organisasi butuh monitoring berkelanjutan di produksi (akurasi, pola output, insiden keamanan, perubahan perilaku pengguna) serta mekanisme eskalasi dan rollback cepat bila sistem menyimpang.',
+            '<b>Bias Lintas Siklus Hidup &amp; Bias Drift (3.3.2)</b>: <b>bias</b> bisa menyusup di <i>setiap</i> tahap — dari pemilihan data historis yang timpang, pelabelan subjektif, desain fitur, hingga perubahan populasi pengguna di produksi (<b>bias drift</b>). Karena itu, pengujian fairness harus dilakukan berkala setelah rilis, bukan hanya sekali sebelum peluncuran.',
+            '<b>Risiko Konten Berbahaya &amp; Hak Kekayaan Intelektual / IP (3.3.3)</b>: GenAI berisiko menghasilkan konten kasar/berbahaya, membocorkan rahasia dagang lewat prompt, atau memicu sengketa <b>Intellectual Property (IP) / hak cipta</b> dari data latih maupun output. Mitigasinya: terapkan filter guardrails, kebijakan penggunaan IP &amp; lisensi vendor yang jelas, tinjauan legal untuk konten publik, dan larang memasukkan data rahasia ke alat AI publik yang tidak disetujui.',
+            '<b>Risiko Keandalan Sistem AI (3.3.4)</b>: tiga ancaman utama keandalan di produksi adalah <b>hallucinations</b> (jawaban meyakinkan tapi keliru), <b>data quality degradation</b> (sumber data rusak/usang), dan <b>model drift</b> (performa meleset seiring waktu). Mitigasi halusinasi secara berlapis memakai <b>RAG / grounding</b> pada sumber tepercaya, <b>Amazon Bedrock Guardrails</b>, dan <b>human review</b> untuk output berdampak tinggi.',
+            '<b>Tabel Kategori Risiko AI Perusahaan &amp; Strategi Mitigasinya:</b><div class="scroll"><table class="stack"><thead><tr><th>Kategori Risiko</th><th>Contoh Dampak Bisnis</th><th>Mitigasi Utama</th></tr></thead><tbody><tr><td data-l="Kategori Risiko">Hallucination &amp; Ketidakandalan</td><td data-l="Contoh Dampak Bisnis">Chatbot memberi informasi kebijakan/harga palsu ke pelanggan</td><td data-l="Mitigasi Utama">RAG + grounding ke dokumen resmi, Bedrock Guardrails, human-in-the-loop untuk kasus kritis</td></tr><tr><td data-l="Kategori Risiko">Bias &amp; Bias Drift</td><td data-l="Contoh Dampak Bisnis">Keputusan kredit/rekrutmen tidak adil bagi kelompok tertentu</td><td data-l="Mitigasi Utama">Audit data representatif, uji fairness berkala pasca-rilis, pengawasan manusia</td></tr><tr><td data-l="Kategori Risiko">Privasi &amp; Kebocoran Data (Shadow AI)</td><td data-l="Contoh Dampak Bisnis">Data pelanggan/rahasia perusahaan ditempel ke tool AI publik</td><td data-l="Mitigasi Utama">Klasifikasi tool (Approved/Blocked), akses least-privilege, filter PII, sediakan tool internal aman</td></tr><tr><td data-l="Kategori Risiko">Konten Berbahaya &amp; Risiko IP</td><td data-l="Contoh Dampak Bisnis">Output kasar merusak merek atau materi marketing melanggar hak cipta</td><td data-l="Mitigasi Utama">Bedrock Guardrails (safety/denied topics), klausul IP vendor, review legal &amp; kebijakan konten</td></tr><tr><td data-l="Kategori Risiko">Data Degradation &amp; Model Drift</td><td data-l="Contoh Dampak Bisnis">Akurasi forecasting/rekomendasi pelan-pelan turun tanpa disadari</td><td data-l="Mitigasi Utama">Monitoring performa &amp; kualitas data produksi berkelanjutan, alert otomatis, jadwal refresh/retrain</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['bias can occur at multiple stages / bias drift', 'audit fairness berkala di seluruh siklus hidup, bukan sekali'],
+            ['hallucination mitigation', '→ RAG / grounding + Bedrock Guardrails + human review'],
+            ['intellectual property (IP) concerns', 'cek lisensi/ketentuan vendor, kebijakan konten & tinjauan legal'],
+            ['data quality degradation & model drift', 'monitoring produksi rutin + batas alert + pembaruan model'],
+            ['harmful / toxic content risk', '→ Guardrails + kebijakan penggunaan aman']
+          ],
+          s: ['Amazon Bedrock Guardrails', 'Amazon SageMaker AI', 'AWS AI Service Cards', 'NIST AI RMF']
+        }
+      ]
     }
   ],
   services: [],
