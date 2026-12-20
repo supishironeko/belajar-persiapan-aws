@@ -1356,8 +1356,8 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (either with no commitment billed hourly, or with a 1-month or 6-month commitment for discounted rates) to guarantee consistent throughput and performance for steady, high-volume workloads—and it is also required for serving custom models in Bedrock.",
-      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas khusus (model units)—bisa per jam tanpa komitmen atau komitmen 1/6 bulan dengan harga lebih hemat—untuk menjamin throughput dan latensi stabil pada traffic tinggi, serta dibutuhkan untuk menjalankan custom model di Bedrock."
+      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (either with no commitment billed hourly, or with a 1-month or 6-month commitment for discounted rates) to guarantee consistent throughput and performance for steady, high-volume workloads—and it is the standard way to serve most Bedrock custom models with dedicated capacity.",
+      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas khusus (model units)—bisa per jam tanpa komitmen atau komitmen 1/6 bulan dengan harga lebih hemat—untuk menjamin throughput dan latensi stabil pada traffic tinggi, dan jadi cara standar menjalankan kebanyakan custom model Bedrock dengan kapasitas khusus."
     },
     wrong: [
       { en: "On-demand pricing is best for variable or lower-volume traffic and does not reserve dedicated guaranteed throughput.", id: "On-demand cocok untuk traffic berubah-ubah/kecil, tidak memesan kapasitas khusus yang terjamin." },
@@ -1550,8 +1550,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A financial analytics team finishes fine-tuning a foundation model in Amazon Bedrock using proprietary labeled earnings call datasets, creating a Bedrock custom model. When deploying this custom model for inference in Amazon Bedrock, which capacity mode is required to serve it?",
-      id: "Tim analitik keuangan selesai melakukan fine-tuning foundation model di Amazon Bedrock dengan dataset berlabel milik sendiri sehingga menghasilkan custom model Bedrock. Saat men-deploy custom model ini untuk inference di Amazon Bedrock, mode kapasitas mana yang dibutuhkan?"
+      en: "A financial analytics team finishes fine-tuning a foundation model in Amazon Bedrock using proprietary labeled earnings call datasets, creating a Bedrock custom model. The model will serve steady production traffic around the clock, and the team needs dedicated, guaranteed inference capacity for it inside Amazon Bedrock. Which option should they purchase?",
+      id: "Tim analitik keuangan selesai melakukan fine-tuning foundation model di Amazon Bedrock dengan dataset berlabel milik sendiri sehingga menghasilkan custom model Bedrock. Model ini akan melayani traffic produksi yang stabil sepanjang hari, dan tim butuh kapasitas inference khusus yang terjamin di Amazon Bedrock. Opsi mana yang harus dibeli?"
     },
     options: [
       { en: "Standard On-Demand token pricing only", id: "Harga token On-Demand standar saja" },
@@ -1561,22 +1561,22 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "In Amazon Bedrock, customized models created through fine-tuning or continued pre-training require Provisioned Throughput (dedicated model units) to serve inference requests with guaranteed capacity.",
-      id: "Di Amazon Bedrock, custom model hasil fine-tuning atau continued pre-training membutuhkan Provisioned Throughput (kapasitas model unit khusus) untuk melayani permintaan inference."
+      en: "Amazon Bedrock Provisioned Throughput buys dedicated model units, so a custom model (from fine-tuning, continued pre-training or distillation) gets guaranteed capacity and stable latency. It is the standard way to serve Bedrock custom models. Some newer custom models (for example customized Amazon Nova or Meta Llama models) can also use on-demand custom model deployment, but on-demand does not guarantee dedicated capacity.",
+      id: "Amazon Bedrock Provisioned Throughput membeli model unit khusus, jadi custom model (hasil fine-tuning, continued pre-training, atau distillation) dapat kapasitas terjamin dan latensi stabil. Ini cara standar menjalankan custom model di Bedrock. Beberapa custom model baru (misalnya Amazon Nova atau Meta Llama yang di-customize) juga bisa pakai on-demand deployment, tapi on-demand tidak menjamin kapasitas khusus."
     },
     wrong: [
-      { en: "Standard pay-per-token On-Demand pricing applies to base foundation models rather than serving fine-tuned custom models in Amazon Bedrock.", id: "Harga On-Demand standar per token ditujukan untuk base model, bukan untuk menjalankan custom model hasil fine-tuning di Bedrock." },
+      { en: "On-demand is pay-per-use with shared capacity. It does not reserve dedicated capacity, and many custom models cannot use it at all.", id: "On-demand itu bayar per pemakaian dengan kapasitas bersama. Tidak ada kapasitas khusus yang dijamin, dan banyak custom model memang tidak bisa memakainya." },
       { en: "SageMaker Serverless Inference hosts models deployed on Amazon SageMaker AI endpoints, not custom models hosted inside Amazon Bedrock.", id: "SageMaker Serverless Inference adalah opsi hosting di Amazon SageMaker AI, bukan untuk custom model di Amazon Bedrock." },
       { en: "", id: "" },
       { en: "Prompt Caching caches repeated input prefixes to lower cost and latency, rather than provisioning inference capacity for a fine-tuned custom model.", id: "Prompt Caching hanya menyimpan cache awalan prompt yang berulang, bukan mode kapasitas untuk menjalankan custom model." }
     ],
     keywords: [
       ["fine-tuning a foundation model in Amazon Bedrock", "fine-tuning FM di Bedrock", "Menghasilkan custom model Bedrock"],
-      ["custom model", "custom model di Bedrock", "Custom model di Bedrock membutuhkan Provisioned Throughput"]
+      ["dedicated, guaranteed inference capacity", "kapasitas inference khusus yang terjamin", "Kapasitas khusus untuk custom model = Provisioned Throughput"]
     ],
     tip: {
-      en: "Bedrock custom models (fine-tuned / continued pre-trained) → Require Provisioned Throughput",
-      id: "Custom model di Bedrock (fine-tuned / continued pre-trained) → Butuh Provisioned Throughput"
+      en: "Bedrock custom model + dedicated guaranteed capacity → Provisioned Throughput",
+      id: "Custom model Bedrock + kapasitas khusus terjamin → Provisioned Throughput"
     }
   },
   {

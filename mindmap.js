@@ -97,7 +97,7 @@ window.MINDMAP = {
             "Amazon Nova, Q Business, Q Developer, PartyRock",
             "Amazon Quick & Kiro",
             "Strands Agents & Bedrock AgentCore",
-            "Pricing: On-demand, Batch (diskon), Provisioned (custom model)",
+            "Pricing: On-demand, Batch (diskon), Provisioned (kapasitas khusus)",
             "Cross-Region inference (ketahanan & kapasitas)"
           ]
         }
