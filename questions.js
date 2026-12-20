@@ -1184,8 +1184,8 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units for a fixed term (such as 1 or 6 months) to guarantee consistent throughput and performance for steady, high-volume production workloads.",
-      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas khusus (model units) untuk menjamin throughput dan latensi stabil pada traffic produksi yang tinggi dan konsisten."
+      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (either with no commitment billed hourly, or with a 1-month or 6-month commitment for discounted rates) to guarantee consistent throughput and performance for steady, high-volume workloads—and it is also required for serving custom models in Bedrock.",
+      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas khusus (model units)—bisa per jam tanpa komitmen atau komitmen 1/6 bulan dengan harga lebih hemat—untuk menjamin throughput dan latensi stabil pada traffic tinggi, serta dibutuhkan untuk menjalankan custom model di Bedrock."
     },
     wrong: [
       { en: "On-demand pricing is best for variable or lower-volume traffic and does not reserve dedicated guaranteed throughput.", id: "On-demand cocok untuk traffic berubah-ubah/kecil, tidak memesan kapasitas khusus yang terjamin." },
@@ -2926,8 +2926,8 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "AWS Audit Manager continuously audits AWS usage and automatically gathers evidence mapped to compliance frameworks (such as GDPR, HIPAA, and PCI-DSS), while AWS Trusted Advisor inspects your AWS environment and provides automated best-practice recommendations across security, cost optimization, performance, and fault tolerance.",
-      id: "AWS Audit Manager mengumpulkan bukti audit secara otomatis sesuai standar kepatuhan (GDPR, PCI-DSS, dll.), sedangkan AWS Trusted Advisor memberi rekomendasi best practice otomatis untuk keamanan, biaya, dan performa."
+      en: "AWS Audit Manager continuously audits AWS usage and automatically gathers evidence mapped to compliance frameworks (such as GDPR, HIPAA, and PCI-DSS), while AWS Trusted Advisor inspects your AWS environment and provides automated best-practice recommendations across six categories: cost optimization, performance, security, fault tolerance, service quotas, and operational excellence.",
+      id: "AWS Audit Manager mengumpulkan bukti audit secara otomatis sesuai standar kepatuhan (GDPR, PCI-DSS, dll.), sedangkan AWS Trusted Advisor memberi rekomendasi best practice otomatis di 6 kategori: cost optimization, performance, security, fault tolerance, service quotas, dan operational excellence."
     },
     wrong: [
       { en: "AWS Artifact provides AWS's own downloadable SOC/ISO reports (rather than continuously gathering audit evidence for your account), and AWS Config tracks resource configuration compliance rather than providing cost-optimization best-practice checks.", id: "AWS Artifact hanya menyediakan laporan compliance milik AWS (bukan mengumpulkan bukti audit akunmu), dan AWS Config memantau konfigurasi resource bukan rekomendasi optimasi biaya." },
