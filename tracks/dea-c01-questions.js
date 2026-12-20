@@ -1565,5 +1565,1197 @@ window.DEA_QUESTIONS = [
       en: 'Workflow dependencies (DAGs), lineage, connected relationships → Graph data structure. DB indexes / nested hierarchies → Tree.',
       id: 'Dependensi workflow (DAG) & lineage → Graph. Indeks DB & hierarki partisi → Tree.'
     }
+  },
+  // ===================== DOMAIN 2: Data Store Management (35 questions) =====================
+  {
+    id: 'dea-d2-01',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An analytics team stores 2 years of active financial data in Amazon Redshift and 10 years of historical Parquet archives in Amazon S3. Analysts occasionally need to join active Redshift tables with the 10-year S3 archive using SQL without loading the archive into Redshift storage. Which feature should the data engineer use?',
+      id: 'Tim analitik menyimpan 2 tahun data keuangan aktif di Amazon Redshift dan 10 tahun arsip Parquet historis di Amazon S3. Para analis kadang perlu menggabungkan tabel aktif Redshift dengan arsip S3 10 tahun memakai SQL tanpa memuat arsip tersebut ke penyimpanan Redshift. Fitur mana yang harus digunakan data engineer?'
+    },
+    options: [
+      { en: 'Amazon Redshift Federated Queries', id: 'Amazon Redshift Federated Queries' },
+      { en: 'Amazon Redshift Data Sharing', id: 'Amazon Redshift Data Sharing' },
+      { en: 'Amazon Redshift Spectrum', id: 'Amazon Redshift Spectrum' },
+      { en: 'Amazon Redshift UNLOAD', id: 'Amazon Redshift UNLOAD' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Redshift Spectrum lets you run standard SQL queries directly against exabytes of data in Amazon S3 via external tables registered in the AWS Glue Data Catalog and join them seamlessly with local Redshift tables without loading the S3 data.',
+      id: 'Amazon Redshift Spectrum memungkinkan query SQL langsung ke data di Amazon S3 melalui external tables di AWS Glue Data Catalog serta men-join-nya dengan tabel lokal Redshift tanpa memuat ulang data S3.'
+    },
+    wrong: [
+      { en: 'Redshift Federated Queries query live operational relational databases (Amazon RDS and Aurora PostgreSQL/MySQL), not S3 Parquet files.', id: 'Redshift Federated Queries dipakai untuk men-query database relasional RDS/Aurora secara live, bukan file Parquet di S3.' },
+      { en: 'Redshift Data Sharing shares live Redshift data between Redshift clusters/workgroups, not external S3 archives.', id: 'Redshift Data Sharing berbagi data antar cluster/workgroup Redshift, bukan membaca arsip S3.' },
+      { en: '', id: '' },
+      { en: 'UNLOAD exports query results out of Redshift to S3 rather than querying existing S3 archives.', id: 'UNLOAD mengekspor hasil query keluar dari Redshift ke S3, bukan men-query arsip S3.' }
+    ],
+    keywords: [
+      ['join active Redshift tables with the 10-year S3 archive', 'query S3 langsung dari Redshift', 'Amazon Redshift Spectrum'],
+      ['without loading the archive into Redshift storage', 'external table di Glue Catalog', 'Redshift Spectrum']
+    ],
+    tip: {
+      en: 'Redshift query S3 directly → Spectrum. Redshift query live RDS/Aurora → Federated Queries. Redshift cluster-to-cluster → Data Sharing.',
+      id: 'Redshift baca S3 → Spectrum. Redshift baca RDS/Aurora live → Federated Queries. Antar cluster Redshift → Data Sharing.'
+    }
+  },
+  {
+    id: 'dea-d2-02',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A retail BI dashboard in Amazon Redshift must combine historical sales tables in Redshift with up-to-the-second inventory counts stored in an Amazon Aurora PostgreSQL database without building a separate ETL pipeline. Which Redshift capability meets this requirement?',
+      id: 'Sebuah dashboard BI ritel di Amazon Redshift harus menggabungkan tabel penjualan historis di Redshift dengan stok inventaris detik-terkini di database Amazon Aurora PostgreSQL tanpa membangun pipeline ETL terpisah. Kemampuan Redshift mana yang memenuhi syarat ini?'
+    },
+    options: [
+      { en: 'Amazon Redshift Spectrum', id: 'Amazon Redshift Spectrum' },
+      { en: 'Amazon Redshift COPY from Aurora', id: 'Amazon Redshift COPY dari Aurora' },
+      { en: 'AWS Glue Crawlers over Aurora snapshots', id: 'AWS Glue Crawlers pada snapshot Aurora' },
+      { en: 'Amazon Redshift Federated Queries', id: 'Amazon Redshift Federated Queries' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Redshift Federated Queries let Redshift query live operational data in Amazon RDS and Amazon Aurora (PostgreSQL and MySQL) directly and join it with Redshift tables without ETL.',
+      id: 'Amazon Redshift Federated Queries memungkinkan Redshift men-query data operasional live di Amazon RDS dan Amazon Aurora (PostgreSQL dan MySQL) secara langsung dan men-join-nya dengan tabel Redshift tanpa ETL.'
+    },
+    wrong: [
+      { en: 'Redshift Spectrum queries data files stored in Amazon S3, not live operational Aurora databases.', id: 'Redshift Spectrum men-query file di S3, bukan tabel live di Aurora.' },
+      { en: 'Redshift COPY loads bulk files from S3, DynamoDB, or EMR—not live SQL joins against Aurora.', id: 'Redshift COPY memuat file massal (seperti dari S3), bukan query live ke Aurora.' },
+      { en: 'Glue Crawlers catalog metadata and snapshots are not up-to-the-second live inventory.', id: 'Glue Crawlers hanya mengatalog skema dan snapshot bukan data live detik-terkini.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['up-to-the-second inventory counts stored in an Amazon Aurora PostgreSQL', 'query live ke Aurora PostgreSQL dari Redshift', 'Amazon Redshift Federated Queries'],
+      ['without building a separate ETL pipeline', 'gabung langsung tanpa ETL', 'Redshift Federated Queries']
+    ],
+    tip: {
+      en: 'Join Redshift tables with live RDS/Aurora PostgreSQL or MySQL → Redshift Federated Queries.',
+      id: 'Join tabel Redshift dengan RDS/Aurora PostgreSQL/MySQL live → Redshift Federated Queries.'
+    }
+  },
+  {
+    id: 'dea-d2-03',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An Amazon Redshift cluster has an ETL batch update blocked for 45 minutes while a long-running reporting transaction holds an exclusive lock on the orders table. Which Redshift system view and function should the data engineer use to inspect active locks and release the blocking session?',
+      id: 'Sebuah cluster Amazon Redshift mengalami batch update ETL yang macet selama 45 menit karena transaksi pelaporan lama menahan exclusive lock pada tabel orders. System view dan fungsi Redshift mana yang harus digunakan data engineer untuk mengecek lock aktif dan memutus sesi penghambat?'
+    },
+    options: [
+      { en: 'Query STV_LOCKS to identify the lock owner process ID (lock_owner_pid) and call PG_TERMINATE_BACKEND(pid) to terminate the blocking session.', id: 'Query STV_LOCKS untuk mengidentifikasi process ID pemilik lock (lock_owner_pid) lalu panggil PG_TERMINATE_BACKEND(pid) untuk menghentikan sesi penghambat.' },
+      { en: 'Run VACUUM FULL on the orders table while the transaction is still holding the lock.', id: 'Jalankan VACUUM FULL pada tabel orders saat transaksi masih memegang lock.' },
+      { en: 'Restart the entire Redshift cluster via AWS CloudFormation.', id: 'Restart seluruh cluster Redshift lewat AWS CloudFormation.' },
+      { en: 'Switch the table DISTSTYLE to ALL to automatically clear active locks.', id: 'Ubah DISTSTYLE tabel ke ALL agar lock aktif otomatis bersih.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In Amazon Redshift, STV_LOCKS (often joined with STV_SESSIONS / SVV_TRANSACTIONS) reveals which PID holds table locks, and PG_TERMINATE_BACKEND(pid) cleanly terminates the blocking session without disrupting the whole cluster.',
+      id: 'Di Amazon Redshift, STV_LOCKS menampilkan PID pemilik lock pada tabel, lalu PG_TERMINATE_BACKEND(pid) menghentikan sesi penghambat dengan bersih tanpa harus merestart seluruh cluster.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'VACUUM FULL requires its own lock and will also wait behind the blocking transaction.', id: 'VACUUM FULL juga butuh lock sendiri sehingga ikut tertahan oleh transaksi penghambat.' },
+      { en: 'Rebooting the entire cluster kills all other users’ queries unnecessarily.', id: 'Merestart seluruh cluster menghentikan semua query pengguna lain tanpa perlu.' },
+      { en: 'Altering DISTSTYLE requires exclusive locks and does not resolve an active blocking session.', id: 'Mengubah DISTSTYLE juga memerlukan lock eksklusif dan tidak memutus sesi yang sedang memblokir.' }
+    ],
+    keywords: [
+      ['holds an exclusive lock', 'transaksi menahan lock di Redshift', 'STV_LOCKS'],
+      ['release the blocking session', 'hentikan sesi penghambat', 'PG_TERMINATE_BACKEND(pid)']
+    ],
+    tip: {
+      en: 'Redshift blocking locks → inspect STV_LOCKS, terminate with PG_TERMINATE_BACKEND.',
+      id: 'Lock macet di Redshift → cek STV_LOCKS, putus sesi pakai PG_TERMINATE_BACKEND.'
+    }
+  },
+  {
+    id: 'dea-d2-04',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A production Amazon DynamoDB table already contains 500 million order items with order_id as the partition key. A new business requirement needs fast queries by customer_email and order_date without scanning the whole table. Which index should the data engineer create?',
+      id: 'Sebuah tabel Amazon DynamoDB produksi sudah berisi 500 juta item pesanan dengan order_id sebagai partition key. Kebutuhan bisnis baru memerlukan query cepat berdasarkan customer_email dan order_date tanpa melakukan full scan tabel. Indeks mana yang harus dibuat data engineer?'
+    },
+    options: [
+      { en: 'A Local Secondary Index (LSI) with customer_email as the partition key', id: 'Local Secondary Index (LSI) dengan customer_email sebagai partition key' },
+      { en: 'A Global Secondary Index (GSI) with customer_email as the partition key and order_date as the sort key', id: 'Global Secondary Index (GSI) dengan customer_email sebagai partition key dan order_date sebagai sort key' },
+      { en: 'Enable DynamoDB TTL on customer_email to index lookups', id: 'Aktifkan DynamoDB TTL pada customer_email untuk mengindeks pencarian' },
+      { en: 'Enable DynamoDB Point-in-Time Recovery (PITR) to support secondary key queries', id: 'Aktifkan DynamoDB Point-in-Time Recovery (PITR) untuk mendukung query kunci sekunder' }
+    ],
+    answer: 1,
+    why: {
+      en: 'A Global Secondary Index (GSI) can be added to an existing DynamoDB table at any time and allows a completely different partition key (customer_email) and sort key (order_date). An LSI can ONLY be created when the table is first created and must share the same partition key.',
+      id: 'Global Secondary Index (GSI) bisa dibuat kapan saja pada tabel DynamoDB yang sudah ada serta mendukung partition key (customer_email) dan sort key (order_date) berbeda. LSI HANYA bisa dibuat saat tabel pertama kali dibuat dan wajib memakai partition key yang sama.'
+    },
+    wrong: [
+      { en: 'LSIs cannot be added after table creation and must share the base table partition key (order_id).', id: 'LSI tidak bisa ditambahkan setelah tabel dibuat dan wajib memakai partition key yang sama (order_id).' },
+      { en: '', id: '' },
+      { en: 'DynamoDB TTL expires old items; it does not index queries by customer_email.', id: 'DynamoDB TTL hanya menghapus item kadaluwarsa, bukan membuat indeks pencarian.' },
+      { en: 'PITR provides continuous backups for disaster recovery, not query indexing.', id: 'PITR adalah fitur backup pemulihan titik waktu, bukan indeks query.' }
+    ],
+    keywords: [
+      ['already contains 500 million order items', 'tabel DynamoDB sudah ada', 'GSI (LSI hanya bisa dibuat saat create table)'],
+      ['fast queries by customer_email and order_date', 'partition key baru yang berbeda', 'Global Secondary Index (GSI)']
+    ],
+    tip: {
+      en: 'DynamoDB: GSI = add anytime, any partition key. LSI = table creation ONLY, same partition key.',
+      id: 'DynamoDB: GSI = bisa ditambah kapan saja, partition key bebas. LSI = HANYA saat buat tabel, partition key sama.'
+    }
+  },
+  {
+    id: 'dea-d2-05',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A gaming analytics platform requires durable, multi-AZ, microsecond-read and single-digit-millisecond-write key-value storage compatible with Valkey/Redis OSS data structures (sorted sets and hashes) as a primary operational store rather than a volatile cache. Which AWS database should they choose?',
+      id: 'Sebuah platform analitik game memerlukan penyimpanan key-value yang durable, multi-AZ, baca mikrodetik dan tulis milidetik tunggal yang kompatibel dengan struktur data Valkey/Redis OSS (sorted sets dan hashes) sebagai penyimpanan operasional utama, bukan cache sementara. Database AWS mana yang harus mereka pilih?'
+    },
+    options: [
+      { en: 'Amazon Redshift Serverless', id: 'Amazon Redshift Serverless' },
+      { en: 'Amazon S3 Tables', id: 'Amazon S3 Tables' },
+      { en: 'Amazon MemoryDB', id: 'Amazon MemoryDB' },
+      { en: 'Amazon Athena', id: 'Amazon Athena' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon MemoryDB (Valkey and Redis OSS compatible) is an in-memory database that combines microsecond reads and rich Redis/Valkey structures with a multi-AZ transactional log for primary database durability.',
+      id: 'Amazon MemoryDB (kompatibel Valkey & Redis OSS) adalah database in-memory yang memadukan baca mikrodetik dan struktur data Redis/Valkey dengan transactional log multi-AZ sehingga cukup durable sebagai database utama.'
+    },
+    wrong: [
+      { en: 'Redshift is an OLAP analytical data warehouse, not a microsecond Valkey/Redis key-value store.', id: 'Redshift adalah data warehouse OLAP, bukan key-value store mikrodetik Valkey/Redis.' },
+      { en: 'S3 Tables hosts managed Apache Iceberg analytical tables, not microsecond key-value workloads.', id: 'S3 Tables menyimpan tabel analitik Apache Iceberg, bukan workload key-value mikrodetik.' },
+      { en: '', id: '' },
+      { en: 'Athena runs serverless SQL over S3 with seconds-level latency, not microsecond operational reads.', id: 'Athena men-query SQL ke S3 dengan latensi detik, bukan baca operasional mikrodetik.' }
+    ],
+    keywords: [
+      ['durable, multi-AZ, microsecond-read', 'in-memory durable sebagai store utama', 'Amazon MemoryDB'],
+      ['compatible with Valkey/Redis OSS', 'kompatibel Valkey/Redis OSS', 'Amazon MemoryDB']
+    ],
+    tip: {
+      en: 'Durable multi-AZ Valkey/Redis OSS in-memory primary key-value store → Amazon MemoryDB.',
+      id: 'Database utama in-memory durable multi-AZ Valkey/Redis OSS → Amazon MemoryDB.'
+    }
+  },
+  {
+    id: 'dea-d2-06',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A compliance-regulated fintech stores petabytes of transaction records in an Amazon S3 data lake. Teams need row-level ACID UPDATE and DELETE capabilities (for corrections and GDPR requests), time-travel queries to inspect last quarter’s exact table state, and automatic background table compaction with the LEAST operational overhead. Which solution fits BEST?',
+      id: 'Sebuah fintech teregulasi menyimpan petabyte catatan transaksi di data lake Amazon S3. Tim memerlukan kemampuan ACID UPDATE dan DELETE tingkat baris (untuk koreksi dan permintaan GDPR), query time-travel untuk memeriksa kondisi tabel kuartal lalu, serta kompaksi tabel latar belakang otomatis dengan beban operasional PALING kecil. Solusi mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Store raw CSV files in Amazon S3 Standard and rewrite whole folders manually via Lambda.', id: 'Simpan file CSV mentah di Amazon S3 Standard lalu tulis ulang seluruh folder secara manual lewat Lambda.' },
+      { en: 'Use Amazon OpenSearch Service as the primary petabyte cold archive.', id: 'Gunakan Amazon OpenSearch Service sebagai arsip dingin utama skala petabyte.' },
+      { en: 'Store transactions in Amazon ElastiCache for Memcached.', id: 'Simpan transaksi di Amazon ElastiCache for Memcached.' },
+      { en: 'Use Apache Iceberg open table format hosted on Amazon S3 Tables (managed Iceberg with automated compaction and snapshot management).', id: 'Gunakan open table format Apache Iceberg di atas Amazon S3 Tables (Iceberg terkelola penuh dengan kompaksi otomatis dan manajemen snapshot).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Apache Iceberg brings ACID UPDATE/DELETE/MERGE, time travel, and schema evolution to S3 data lakes, and Amazon S3 Tables provides fully managed Iceberg tables with automated compaction and snapshot maintenance.',
+      id: 'Apache Iceberg menghadirkan transaksi ACID UPDATE/DELETE/MERGE, time travel, dan schema evolution di data lake S3, sementara Amazon S3 Tables menyediakan tabel Iceberg terkelola penuh lengkap dengan kompaksi otomatis.'
+    },
+    wrong: [
+      { en: 'Rewriting raw CSV folders manually in Lambda lacks ACID guarantees, time travel, and cannot scale to petabytes.', id: 'Menulis ulang folder CSV manual di Lambda tidak punya jaminan ACID, time travel, dan tidak skalabel ke petabyte.' },
+      { en: 'OpenSearch is costly for petabyte cold archival storage and does not provide Iceberg time-travel SQL lake tables.', id: 'OpenSearch mahal untuk penyimpanan arsip skala petabyte dan bukan format tabel data lake Iceberg.' },
+      { en: 'Memcached is a volatile in-memory cache with no persistence or ACID compliance.', id: 'Memcached adalah cache volatil tanpa persistensi maupun kepatuhan ACID.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['row-level ACID UPDATE and DELETE', 'transaksi ACID di S3 data lake', 'Apache Iceberg'],
+      ['time-travel queries', 'kueri kondisi snapshot masa lalu', 'Apache Iceberg / Amazon S3 Tables'],
+      ['automatic background table compaction', 'Iceberg terkelola penuh di S3', 'Amazon S3 Tables']
+    ],
+    tip: {
+      en: 'ACID + time travel + schema evolution on S3 → Apache Iceberg; fully managed with auto compaction → Amazon S3 Tables.',
+      id: 'ACID + time travel + schema evolution di S3 → Apache Iceberg; terkelola penuh + auto compaction → Amazon S3 Tables.'
+    }
+  },
+  {
+    id: 'dea-d2-07',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A generative AI search application stores 10 million document embeddings in Amazon Aurora PostgreSQL using the pgvector extension. The team must choose between an HNSW index and an IVFFlat index. They have strict memory constraints and want fast index builds with lower RAM usage, accepting an initial training step and tunable recall. Which index type fits BEST?',
+      id: 'Sebuah aplikasi pencarian AI generatif menyimpan 10 juta embedding dokumen di Amazon Aurora PostgreSQL memakai ekstensi pgvector. Tim harus memilih antara indeks HNSW dan IVFFlat. Mereka punya batasan memori ketat dan ingin pembuatan indeks cepat dengan pemakaian RAM lebih rendah, serta bersedia melakukan tahap training awal dengan recall yang bisa diatur. Tipe indeks mana yang PALING pas?'
+    },
+    options: [
+      { en: 'IVFFlat (Inverted File Index), which clusters vectors into inverted lists using less memory and faster build times than HNSW.', id: 'IVFFlat (Inverted File Index), yang mengelompokkan vektor ke inverted lists dengan pemakaian memori lebih hemat dan waktu build lebih cepat dibanding HNSW.' },
+      { en: 'HNSW (Hierarchical Navigable Small Worlds), because graph indexes always consume the least RAM.', id: 'HNSW (Hierarchical Navigable Small Worlds), karena indeks graf selalu memakan RAM paling sedikit.' },
+      { en: 'A standard B-tree index on the vector column.', id: 'Indeks B-tree standar pada kolom vektor.' },
+      { en: 'An Amazon Redshift INTERLEAVED sort key.', id: 'INTERLEAVED sort key di Amazon Redshift.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In pgvector on Aurora PostgreSQL, IVF/IVFFlat clusters vectors into inverted lists—requiring less memory and faster build times (at the cost of needing training data first and tuning probe lists), whereas HNSW builds a multi-layer graph that offers higher query speed and recall but consumes significantly more memory.',
+      id: 'Di pgvector pada Aurora PostgreSQL, IVF/IVFFlat mengelompokkan vektor ke klaster sehingga lebih hemat memori dan lebih cepat dibangun (butuh training awal), sedangkan HNSW berbasis graf lebih cepat & akurat tetapi memakan RAM jauh lebih besar.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'HNSW is faster and more accurate at query time, but it uses significantly MORE memory and slower build times than IVF.', id: 'HNSW memang cepat dan akurat, tetapi justru memakan memori (RAM) JAUH lebih besar dibanding IVF.' },
+      { en: 'B-tree indexes support exact/range scalar comparisons, not approximate nearest-neighbor (ANN) high-dimensional vector similarity.', id: 'B-tree hanya untuk perbandingan skalar/rentang, bukan pencarian kemiripan vektor berdimensi tinggi.' },
+      { en: 'Redshift sort keys are not pgvector indexes in Aurora PostgreSQL.', id: 'Sort key Redshift bukan tipe indeks pgvector di Aurora PostgreSQL.' }
+    ],
+    keywords: [
+      ['strict memory constraints and want fast index builds with lower RAM', 'hemat memori, butuh training klaster', 'IVF / IVFFlat'],
+      ['pgvector extension', 'Aurora PostgreSQL mendukung HNSW & IVFFlat', 'HNSW (cepat/RAM besar) vs IVF (klaster/hemat RAM)']
+    ],
+    tip: {
+      en: 'Vector indexes: HNSW = graph, fast & high recall, MORE memory. IVF = clusters, LESS memory, needs training.',
+      id: 'Indeks vektor: HNSW = graf, cepat & akurat, RAM BESAR. IVF = klaster, RAM HEMAT, perlu training.'
+    }
+  },
+  {
+    id: 'dea-d2-08',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An external banking partner can only send nightly settlement files using SFTP and refuses to integrate with AWS S3 SDKs. The data engineering team wants incoming SFTP files to land directly in an Amazon S3 bucket to trigger an AWS Glue pipeline with the LEAST operational overhead. Which service should they deploy?',
+      id: 'Seorang mitra perbankan eksternal hanya bisa mengirim file settlement malam hari memakai SFTP dan menolak mengintegrasikan AWS S3 SDK. Tim data engineering ingin file SFTP masuk langsung mendarat di bucket Amazon S3 untuk memicu pipeline AWS Glue dengan beban operasional PALING kecil. Layanan mana yang harus mereka pasang?'
+    },
+    options: [
+      { en: 'An Amazon EC2 instance running self-managed OpenSSH with a cron script copying files to S3', id: 'Instance Amazon EC2 menjalankan OpenSSH kelola sendiri dengan skrip cron menyalin file ke S3' },
+      { en: 'AWS Transfer Family configured with an SFTP endpoint backed directly by Amazon S3', id: 'AWS Transfer Family yang dikonfigurasi dengan endpoint SFTP langsung di atas Amazon S3' },
+      { en: 'AWS Snow Family devices shipped back and forth every night', id: 'Perangkat AWS Snow Family yang dikirim bolak-balik tiap malam' },
+      { en: 'Amazon AppFlow connected to an SFTP server', id: 'Amazon AppFlow yang disambungkan ke server SFTP' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Transfer Family provides fully managed SFTP, FTPS, FTP, and AS2 endpoints that write files directly into Amazon S3 (or EFS), immediately enabling S3 Event Notifications to trigger ETL pipelines.',
+      id: 'AWS Transfer Family menyediakan endpoint SFTP, FTPS, FTP, dan AS2 terkelola penuh yang langsung menyimpan file ke Amazon S3 (atau EFS) sehingga otomatis bisa memicu S3 Event Notifications ke pipeline ETL.'
+    },
+    wrong: [
+      { en: 'Self-managing OpenSSH and sync scripts on EC2 requires patching, scaling, HA, and extra operational overhead.', id: 'Mengelola OpenSSH dan skrip sync sendiri di EC2 menambah beban patching, HA, dan operasional.' },
+      { en: '', id: '' },
+      { en: 'Snow Family is for physical offline transfers (and most devices are no longer offered to new customers), completely unsuitable for nightly SFTP.', id: 'Snow Family bukan untuk SFTP harian dan sebagian besar perangkatnya sudah tidak ditawarkan ke pelanggan baru.' },
+      { en: 'AppFlow connects SaaS APIs (Salesforce, SAP, ServiceNow), not SFTP endpoints.', id: 'AppFlow menghubungkan aplikasi SaaS, bukan menyediakan endpoint SFTP.' }
+    ],
+    keywords: [
+      ['only send nightly settlement files using SFTP', 'protokol SFTP langsung ke S3', 'AWS Transfer Family'],
+      ['LEAST operational overhead', 'SFTP serverless terkelola', 'AWS Transfer Family']
+    ],
+    tip: {
+      en: 'Managed SFTP/FTPS/FTP/AS2 directly into S3 or EFS → AWS Transfer Family.',
+      id: 'SFTP/FTPS/FTP/AS2 terkelola langsung ke S3 atau EFS → AWS Transfer Family.'
+    }
+  },
+  {
+    id: 'dea-d2-09',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An Amazon Redshift Provisioned RA3 cluster handles steady business-intelligence traffic all week, except on Monday mornings when 80 executives open dashboards simultaneously, causing long WLM queue wait times. How can the data engineer absorb Monday morning bursts automatically without permanently resizing the cluster?',
+      id: 'Sebuah cluster Amazon Redshift Provisioned RA3 melayani trafik BI stabil sepanjang minggu, kecuali Senin pagi saat 80 eksekutif membuka dashboard bersamaan sehingga antrean WLM menumpuk lama. Bagaimana data engineer menyerap lonjakan Senin pagi secara otomatis tanpa membesarkan ukuran cluster permanen?'
+    },
+    options: [
+      { en: 'Disable WLM so all 80 queries run without memory limits on one node.', id: 'Matikan WLM agar semua 80 query berjalan tanpa batas memori di satu node.' },
+      { en: 'Run VACUUM REINDEX every Monday at 09:00 AM during peak dashboard usage.', id: 'Jalankan VACUUM REINDEX setiap Senin jam 09.00 saat puncak pemakaian dashboard.' },
+      { en: 'Enable Amazon Redshift Concurrency Scaling on the WLM queue so Redshift automatically spins up transient clusters for burst read queries.', id: 'Aktifkan Amazon Redshift Concurrency Scaling pada antrean WLM agar Redshift otomatis menambah cluster sementara untuk lonjakan query baca.' },
+      { en: 'Convert all Redshift tables into CSV files on Amazon EBS.', id: 'Konversi seluruh tabel Redshift menjadi file CSV di Amazon EBS.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Redshift Concurrency Scaling automatically adds transient compute capacity in seconds when WLM queues experience concurrent read bursts, and includes free daily credits for steady clusters.',
+      id: 'Amazon Redshift Concurrency Scaling secara otomatis menambah kapasitas komputasi sementara dalam hitungan detik saat antrean WLM kebanjiran query paralel, tanpa perlu memperbesar cluster utama permanen.'
+    },
+    wrong: [
+      { en: 'WLM cannot simply be disabled to ignore memory; unconstrained queries cause disk spills and OOM.', id: 'Menjalankan 80 query tanpa kendali WLM malah memicu spill ke disk dan antrean macet.' },
+      { en: 'Running VACUUM REINDEX during peak hours adds heavy I/O overhead and slows dashboards further.', id: 'Menjalankan VACUUM REINDEX saat jam puncak justru membebani I/O dan memperlambat dashboard.' },
+      { en: '', id: '' },
+      { en: 'Moving tables to CSV on EBS eliminates Redshift MPP performance entirely.', id: 'Memindahkan tabel ke CSV di EBS menghilangkan seluruh keunggulan MPP Redshift.' }
+    ],
+    keywords: [
+      ['80 executives open dashboards simultaneously', 'lonjakan query BI paralel mendadak', 'Redshift Concurrency Scaling'],
+      ['long WLM queue wait times', 'antrean WLM menumpuk saat puncak', 'Aktifkan Concurrency Scaling di WLM']
+    ],
+    tip: {
+      en: 'Sudden Redshift read query concurrency spikes & WLM waits → enable Redshift Concurrency Scaling.',
+      id: 'Lonjakan query paralel & antrean WLM di Redshift → aktifkan Redshift Concurrency Scaling.'
+    }
+  },
+  {
+    id: 'dea-d2-10',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An analytics workload runs complex SQL aggregations in Amazon Redshift only for 2 hours every weekday morning and sits completely idle the rest of the day and all weekend. Which Redshift deployment option is MOST cost-effective with minimal capacity management?',
+      id: 'Sebuah beban kerja analitik menjalankan agregasi SQL kompleks di Amazon Redshift hanya selama 2 jam setiap pagi hari kerja dan menganggur total sepanjang sisa hari dan akhir pekan. Opsi deployment Redshift mana yang PALING hemat biaya dengan pengelolaan kapasitas minimal?'
+    },
+    options: [
+      { en: 'A 16-node Redshift Provisioned cluster running 24/7 on On-Demand pricing', id: 'Cluster Redshift Provisioned 16-node yang menyala 24/7 dengan tarif On-Demand' },
+      { en: 'Self-hosted PostgreSQL on 8 m6i.8xlarge EC2 instances', id: 'PostgreSQL kelola sendiri di 8 instance EC2 m6i.8xlarge' },
+      { en: 'Amazon Redshift Provisioned with 3-year All Upfront Reserved Nodes for peak load', id: 'Amazon Redshift Provisioned dengan Reserved Nodes 3 tahun untuk beban puncak' },
+      { en: 'Amazon Redshift Serverless, which automatically scales RPUs during the 2-hour window and scales down to zero compute billing when idle.', id: 'Amazon Redshift Serverless, yang otomatis menskalakan RPU selama jendela 2 jam dan menurunkan tagihan komputasi ke nol saat menganggur.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Redshift Serverless automatically provisions and scales compute (RPUs) on demand and charges zero compute fees when idle—ideal for intermittent, sporadic, or short daily analytics windows.',
+      id: 'Amazon Redshift Serverless otomatis menyalakan dan menskalakan kapasitas RPU saat dibutuhkan serta tidak menagih biaya compute saat menganggur—paling hemat untuk workload intermiten 2 jam per hari.'
+    },
+    wrong: [
+      { en: 'Paying 24/7 On-Demand for a cluster used only 10 hours a week wastes over 90% of compute spend.', id: 'Membayar cluster 24/7 padahal hanya dipakai 10 jam seminggu sangat boros.' },
+      { en: 'Self-hosted PostgreSQL on 8 large EC2s adds heavy ops overhead and lacks MPP columnar analytics.', id: 'PostgreSQL kelola sendiri di 8 EC2 besar boros biaya, tinggi beban ops, dan bukan MPP kolumnar.' },
+      { en: 'A 3-year Reserved Node commitment still pays for 24/7 capacity even when idle 94% of the week.', id: 'Komitmen Reserved Node 3 tahun tetap membayar kapasitas 24/7 meski menganggur 94% waktu.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['only for 2 hours every weekday morning and sits completely idle', 'beban warehouse sporadis/intermiten', 'Amazon Redshift Serverless'],
+      ['MOST cost-effective with minimal capacity management', 'bayar saat dipakai saja, nol saat idle', 'Amazon Redshift Serverless']
+    ],
+    tip: {
+      en: 'Intermittent / variable Redshift analytics → Redshift Serverless. Steady 24/7 predictable load → Provisioned RA3 (+ Reserved).',
+      id: 'Analitik Redshift sporadis/intermiten → Redshift Serverless. Beban 24/7 stabil → Provisioned RA3.'
+    }
+  },
+  {
+    id: 'dea-d2-11',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A security operations team needs interactive full-text search across 500 GB of JSON application and API logs per day with sub-second keyword highlighting, fuzzy text matching, and live operational dashboards. Which AWS data store is purpose-built for this workload?',
+      id: 'Tim operasi keamanan membutuhkan pencarian full-text interaktif atas 500 GB log aplikasi dan API JSON per hari dengan penyorotan kata kunci sub-detik, pencarian fuzzy, dan dashboard operasional live. Data store AWS mana yang dirancang khusus untuk beban kerja ini?'
+    },
+    options: [
+      { en: 'Amazon OpenSearch Service', id: 'Amazon OpenSearch Service' },
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' },
+      { en: 'Amazon S3 Glacier Instant Retrieval', id: 'Amazon S3 Glacier Instant Retrieval' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon OpenSearch Service uses inverted text indexes designed specifically for sub-second full-text search, fuzzy matching, real-time log analytics, and interactive OpenSearch Dashboards.',
+      id: 'Amazon OpenSearch Service memakai inverted index yang dirancang khusus untuk pencarian full-text sub-detik, fuzzy matching, analitik log real-time, dan OpenSearch Dashboards.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DynamoDB is a key-value store and does not natively support full-text fuzzy search across arbitrary JSON fields.', id: 'DynamoDB adalah key-value store dan tidak mendukung pencarian full-text fuzzy lintas field JSON.' },
+      { en: 'S3 Glacier Instant Retrieval is a cold object archive, not a real-time full-text search engine.', id: 'S3 Glacier Instant Retrieval adalah kelas arsip objek dingin, bukan mesin pencarian full-text.' },
+      { en: 'Neptune is a graph database for connected entity traversals, not full-text log analytics.', id: 'Neptune adalah graph database untuk relasi graf, bukan mesin pencarian teks log.' }
+    ],
+    keywords: [
+      ['full-text search across 500 GB of JSON', 'pencarian teks penuh & fuzzy', 'Amazon OpenSearch Service'],
+      ['live operational dashboards', 'analitik log near real-time + dashboard', 'Amazon OpenSearch Service (OpenSearch Dashboards)']
+    ],
+    tip: {
+      en: 'Full-text search + fuzzy matching + real-time log dashboards → Amazon OpenSearch Service.',
+      id: 'Full-text search + fuzzy matching + dashboard log real-time → Amazon OpenSearch Service.'
+    }
+  },
+  {
+    id: 'dea-d2-12',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An Amazon Athena table reads hourly IoT Parquet data stored in Amazon S3 under predictable prefixes s3://iot-lake/events/year=2026/month=05/day=14/hour=09/. Currently, running MSCK REPAIR TABLE every hour takes several minutes as tens of thousands of partitions accumulate. How can the data engineer make new partitions immediately queryable in Athena with ZERO Glue Crawler or MSCK REPAIR overhead?',
+      id: 'Sebuah tabel Amazon Athena membaca data Parquet IoT per jam di Amazon S3 di bawah prefix terprediksi s3://iot-lake/events/year=2026/month=05/day=14/hour=09/. Saat ini menjalankan MSCK REPAIR TABLE tiap jam memakan waktu beberapa menit seiring menumpuknya puluhan ribu partisi. Bagaimana data engineer membuat partisi baru langsung bisa di-query di Athena tanpa beban Glue Crawler atau MSCK REPAIR?'
+    },
+    options: [
+      { en: 'Schedule 24 separate AWS Glue Crawlers to scan the bucket every 5 minutes.', id: 'Jadwalkan 24 AWS Glue Crawlers terpisah untuk memindai bucket tiap 5 menit.' },
+      { en: 'Configure Amazon Athena Partition Projection on the table so Athena dynamically computes partition paths in memory from the predictable date/hour pattern.', id: 'Konfigurasikan Amazon Athena Partition Projection pada tabel agar Athena menghitung jalur partisi secara dinamis di memori dari pola tanggal/jam yang terprediksi.' },
+      { en: 'Remove all partitions and put all IoT files into one flat S3 folder.', id: 'Hapus semua partisi dan taruh seluruh file IoT di satu folder S3 datar.' },
+      { en: 'Copy all S3 files into Amazon DynamoDB before running Athena SQL.', id: 'Salin seluruh file S3 ke Amazon DynamoDB sebelum menjalankan SQL Athena.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Athena Partition Projection calculates partition locations in memory based on configured patterns (like date/hour ranges or enums), completely eliminating Glue Crawler runs, MSCK REPAIR TABLE delays, and Glue Data Catalog partition lookup bottlenecks.',
+      id: 'Athena Partition Projection menghitung lokasi partisi langsung di memori berdasarkan pola yang ditentukan (mis. rentang tanggal/jam), sehingga meniadakan kebutuhan Glue Crawler, MSCK REPAIR TABLE, dan lambatnya lookup ribuan partisi di Glue Catalog.'
+    },
+    wrong: [
+      { en: 'Running crawlers every 5 minutes incurs high DPU costs and still leaves metadata lag.', id: 'Menjalankan crawler tiap 5 menit sangat mahal DPU-nya dan tetap menimbulkan jeda.' },
+      { en: '', id: '' },
+      { en: 'Removing partitions forces Athena to scan the entire dataset on every query, skyrocketing query costs.', id: 'Menghapus partisi memaksa Athena memindai seluruh data di tiap query sehingga biaya melonjak.' },
+      { en: 'Copying IoT archives to DynamoDB is far more expensive and unnecessary for Athena S3 queries.', id: 'Menyalin arsip IoT ke DynamoDB jauh lebih mahal dan tidak diperlukan.' }
+    ],
+    keywords: [
+      ['predictable prefixes', 'pola partisi tanggal/jam terprediksi', 'Athena Partition Projection'],
+      ['ZERO Glue Crawler or MSCK REPAIR overhead', 'hitung lokasi partisi di memori tanpa update katalog', 'Athena Partition Projection']
+    ],
+    tip: {
+      en: 'Predictable S3 partition paths (dates/regions) with slow MSCK REPAIR/crawlers → Athena Partition Projection.',
+      id: 'Pola partisi S3 terprediksi + MSCK REPAIR/crawler lambat → Athena Partition Projection.'
+    }
+  },
+  {
+    id: 'dea-d2-13',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A big data team spins up transient Amazon EMR clusters for daily Spark and Hive jobs and terminates them once finished to save costs. However, every time a cluster terminates, the local Apache Hive metastore table definitions are lost and cannot be shared with Amazon Athena or Redshift Spectrum. What is the BEST solution?',
+      id: 'Tim big data menyalakan cluster Amazon EMR sementara (transient) untuk job Spark dan Hive harian lalu mematikannya setelah selesai demi hemat biaya. Namun tiap cluster mati, definisi tabel di Apache Hive metastore lokal ikut hilang dan tidak bisa dibagi ke Amazon Athena atau Redshift Spectrum. Apa solusi TERBAIK?'
+    },
+    options: [
+      { en: 'Keep the EMR cluster running 24/7 just to preserve the local Hive metastore.', id: 'Biarkan cluster EMR menyala 24/7 hanya demi menjaga Hive metastore lokal.' },
+      { en: 'Store Hive DDL scripts in email attachments and re-run them manually on each new cluster.', id: 'Simpan skrip DDL Hive di lampiran email lalu jalankan ulang manual di tiap cluster baru.' },
+      { en: 'Configure Amazon EMR to use AWS Glue Data Catalog as its external persistent Hive metastore, shared across EMR, Athena, Glue, and Redshift Spectrum.', id: 'Konfigurasikan Amazon EMR agar memakai AWS Glue Data Catalog sebagai external persistent Hive metastore yang dipakai bersama oleh EMR, Athena, Glue, dan Redshift Spectrum.' },
+      { en: 'Move the Hive metastore into Amazon S3 Glacier Deep Archive.', id: 'Pindahkan Hive metastore ke Amazon S3 Glacier Deep Archive.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Configuring AWS Glue Data Catalog as the external metastore for EMR Spark and Hive persists table metadata independently of transient cluster lifecycles and immediately shares the exact same catalog with Athena, Glue, and Redshift Spectrum.',
+      id: 'Memakai AWS Glue Data Catalog sebagai external metastore bagi EMR Spark dan Hive membuat metadata tabel tetap persisten meski cluster transient dimatikan, sekaligus langsung terbagi ke Athena, Glue, dan Redshift Spectrum.'
+    },
+    wrong: [
+      { en: 'Keeping EMR running 24/7 wastes compute money and still does not share metadata with Athena/Spectrum.', id: 'Menyalakan EMR 24/7 memboroskan biaya compute dan tetap tidak berbagi katalog ke Athena/Spectrum.' },
+      { en: 'Manually re-running DDL scripts is error-prone and adds operational toil.', id: 'Menjalankan skrip DDL secara manual rawan kesalahan dan menambah beban kerja.' },
+      { en: '', id: '' },
+      { en: 'Glacier Deep Archive is cold archive storage, not an active Hive metastore.', id: 'Glacier Deep Archive adalah arsip dingin, bukan metastore Hive aktif.' }
+    ],
+    keywords: [
+      ['transient Amazon EMR clusters', 'cluster EMR mati setelah job selesai', 'External persistent metastore'],
+      ['local Apache Hive metastore table definitions are lost', 'bagi katalog EMR + Athena + Spectrum', 'AWS Glue Data Catalog sebagai Hive metastore']
+    ],
+    tip: {
+      en: 'Transient EMR clusters losing Hive metastore / sharing metadata with Athena & Spectrum → AWS Glue Data Catalog.',
+      id: 'Cluster EMR sementara kehilangan Hive metastore / berbagi katalog ke Athena & Spectrum → AWS Glue Data Catalog.'
+    }
+  },
+  {
+    id: 'dea-d2-14',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'Multiple business units publish curated datasets across S3 and Redshift, but non-technical analysts struggle to search datasets by business glossary terms, see data owners, or request governed subscription access. Which AWS capability provides a centralized business data catalog?',
+      id: 'Beberapa unit bisnis menerbitkan dataset olahan di S3 dan Redshift, tetapi analis non-teknis kesulitan mencari dataset memakai istilah glosarium bisnis, melihat pemilik data, atau mengajukan permintaan akses langganan yang tertata. Fitur AWS mana yang menyediakan katalog data bisnis terpusat?'
+    },
+    options: [
+      { en: 'Amazon CloudWatch Log Groups', id: 'Amazon CloudWatch Log Groups' },
+      { en: 'AWS Glue Crawlers alone', id: 'AWS Glue Crawlers saja' },
+      { en: 'Amazon Route 53 Private Hosted Zones', id: 'Amazon Route 53 Private Hosted Zones' },
+      { en: 'Amazon SageMaker Catalog (in Amazon SageMaker Unified Studio, built on Amazon DataZone)', id: 'Amazon SageMaker Catalog (di Amazon SageMaker Unified Studio, dibangun di atas Amazon DataZone)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'While AWS Glue Data Catalog is a technical catalog (schemas, partitions, S3 paths), Amazon SageMaker Catalog (built on Amazon DataZone within SageMaker Unified Studio) is a business data catalog providing business glossaries, metadata forms, search, and governed publish/subscribe workflows.',
+      id: 'Sementara AWS Glue Data Catalog adalah katalog teknis (skema, partisi, jalur S3), Amazon SageMaker Catalog (dibangun di atas Amazon DataZone di SageMaker Unified Studio) adalah katalog data bisnis lengkap dengan glosarium bisnis, pencarian aset, dan alur publikasi/persetujuan langganan.'
+    },
+    wrong: [
+      { en: 'CloudWatch Log Groups store application and operational logs, not a business data catalog.', id: 'CloudWatch Log Groups menyimpan log aplikasi, bukan katalog data bisnis.' },
+      { en: 'Glue Crawlers populate technical table schemas in Glue Data Catalog; they do not provide business glossaries or subscription approval workflows.', id: 'Glue Crawlers hanya mengisi skema teknis di Glue Data Catalog tanpa glosarium bisnis atau alur persetujuan langganan.' },
+      { en: 'Route 53 manages DNS records, not business data cataloging.', id: 'Route 53 adalah layanan DNS, bukan katalog data bisnis.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['business glossary terms', 'istilah bisnis & penemuan aset', 'Amazon SageMaker Catalog'],
+      ['centralized business data catalog', 'katalog bisnis (bukan sekadar teknis)', 'Amazon SageMaker Catalog (DataZone / Unified Studio)']
+    ],
+    tip: {
+      en: 'Technical catalog (schemas/partitions) → AWS Glue Data Catalog. Business catalog (glossary/discovery/subscriptions) → Amazon SageMaker Catalog.',
+      id: 'Katalog teknis (skema/partisi) → AWS Glue Data Catalog. Katalog bisnis (glosarium/langganan) → Amazon SageMaker Catalog.'
+    }
+  },
+  {
+    id: 'dea-d2-15',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An S3 data lake prefix receives 10 GB of new Parquet files every day, and occasionally a new optional column is added to the schema. The team runs an AWS Glue Crawler daily to keep the Glue Data Catalog updated, but scanning the entire multi-terabyte history takes too long and costs too much. How should the data engineer optimize the crawler?',
+      id: 'Sebuah prefix data lake S3 menerima 10 GB file Parquet baru setiap hari, dan kadang ada kolom opsional baru ditambahkan ke skema. Tim menjalankan AWS Glue Crawler harian agar Glue Data Catalog tetap mutakhir, tetapi memindai seluruh riwayat multi-terabyte terlalu lama dan mahal. Bagaimana data engineer mengoptimalkan crawler tersebut?'
+    },
+    options: [
+      { en: 'Configure the Glue Crawler to perform incremental crawls (crawl new folders only or S3 event-based crawls) and set the schema change policy to update the table definition without deleting columns.', id: 'Konfigurasikan Glue Crawler untuk melakukan incremental crawl (crawl folder baru saja atau berbasis S3 event) dan atur schema change policy agar memperbarui definisi tabel tanpa menghapus kolom.' },
+      { en: 'Delete and recreate the entire Glue Data Catalog database before every daily run.', id: 'Hapus dan buat ulang seluruh database Glue Data Catalog sebelum setiap jadwal harian.' },
+      { en: 'Switch the crawler to scan Amazon S3 Glacier Deep Archive instead of S3 Standard.', id: 'Ubah crawler agar memindai Amazon S3 Glacier Deep Archive alih-alih S3 Standard.' },
+      { en: 'Convert all Parquet files to CSV so the crawler runs faster.', id: 'Konversi seluruh file Parquet menjadi CSV agar crawler berjalan lebih cepat.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Enabling incremental crawls (Crawl new folders only or S3 Event Notifications-driven crawls) avoids re-scanning historical terabytes, drastically reducing crawler runtime and DPU cost while still picking up new partitions and schema updates.',
+      id: 'Mengaktifkan incremental crawl (hanya folder baru atau pemicu S3 Event) mencegah crawler memindai ulang terabyte file lama sehingga menghemat waktu dan biaya DPU sembari tetap menangkap partisi dan kolom baru.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Deleting and recreating the catalog forces a full rescan and breaks Lake Formation permissions and downstream jobs.', id: 'Menghapus dan membuat ulang katalog memaksa scan penuh dan merusak izin Lake Formation serta job hilir.' },
+      { en: 'Glue Crawlers cannot crawl archived Glacier Deep Archive objects directly without restoring them.', id: 'Glue Crawlers tidak bisa memindai objek Glacier Deep Archive tanpa proses restore.' },
+      { en: 'CSV lacks embedded schema metadata and makes crawling slower and less accurate than Parquet.', id: 'CSV tidak punya metadata skema tertanam sehingga lebih lambat dan kurang akurat dibanding Parquet.' }
+    ],
+    keywords: [
+      ['scanning the entire multi-terabyte history takes too long', 'hindari full scan crawler berulang', 'Glue Crawler incremental crawl (new folders / S3 events)'],
+      ['new optional column is added', 'tangkap evolusi kolom', 'Schema change policy (update table definition)']
+    ],
+    tip: {
+      en: 'Speed up & cut cost of AWS Glue Crawlers on growing S3 lakes → Incremental crawls (new folders / S3 event-based).',
+      id: 'Percepat & hemat biaya AWS Glue Crawler di S3 besar → Incremental crawl (folder baru / S3 event).'
+    }
+  },
+  {
+    id: 'dea-d2-16',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A legacy ERP system exports pipe-delimited log files with a custom multi-line header format into Amazon S3. The built-in AWS Glue Crawler classifiers misinterpret the schema as a single string column. How should the data engineer enable the Glue Crawler to parse and catalog these files accurately?',
+      id: 'Sebuah sistem ERP legacy mengekspor file log berpemisah pipa (pipe-delimited) dengan format header multi-baris kustom ke Amazon S3. Classifier bawaan AWS Glue Crawler salah membaca skema sebagai satu kolom string. Bagaimana data engineer membuat Glue Crawler mem-parsing dan mengatalog file ini secara akurat?'
+    },
+    options: [
+      { en: 'Disable the Glue Data Catalog and store schemas in Amazon SNS topics.', id: 'Matikan Glue Data Catalog dan simpan skema di topik Amazon SNS.' },
+      { en: 'Create a custom classifier (Grok or custom CSV classifier with pipe delimiter and header options) and attach it to the AWS Glue Crawler.', id: 'Buat custom classifier (Grok atau custom CSV classifier dengan pemisah pipa dan opsi header) lalu pasang pada AWS Glue Crawler.' },
+      { en: 'Enable Amazon S3 Transfer Acceleration on the bucket.', id: 'Aktifkan Amazon S3 Transfer Acceleration pada bucket.' },
+      { en: 'Switch the Glue Crawler to run on Amazon MemoryDB.', id: 'Pindahkan Glue Crawler agar berjalan di Amazon MemoryDB.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Glue Crawlers support custom classifiers (Grok patterns, XML, JSON path, and custom CSV delimiters/headers) that are evaluated before built-in classifiers so non-standard file formats are accurately cataloged.',
+      id: 'AWS Glue Crawlers mendukung custom classifiers (pola Grok, XML, JSON, dan custom CSV delimiter/header) yang dievaluasi sebelum classifier bawaan agar format file tidak standar terkatalog secara akurat.'
+    },
+    wrong: [
+      { en: 'Amazon SNS is a messaging service and cannot store table catalog schemas.', id: 'Amazon SNS adalah layanan pesan pub/sub, bukan penyimpan skema katalog tabel.' },
+      { en: '', id: '' },
+      { en: 'S3 Transfer Acceleration speeds up long-distance uploads; it does not affect schema parsing.', id: 'S3 Transfer Acceleration mempercepat upload jarak jauh, tidak memengaruhi parsing skema.' },
+      { en: 'MemoryDB is an in-memory key-value database and cannot execute Glue Crawlers.', id: 'MemoryDB adalah database in-memory, bukan tempat menjalankan Glue Crawler.' }
+    ],
+    keywords: [
+      ['custom multi-line header format', 'format file kustom tak dikenali classifier bawaan', 'AWS Glue Custom Classifier (Grok / custom CSV)'],
+      ['Glue Crawler', 'pasang classifier kustom ke crawler', 'Custom classifier di AWS Glue']
+    ],
+    tip: {
+      en: 'Non-standard log/CSV format misread by Glue Crawler → attach a Glue Custom Classifier (Grok / custom CSV).',
+      id: 'Format log/CSV kustom salah dibaca Glue Crawler → buat & pasang Glue Custom Classifier (Grok / custom CSV).'
+    }
+  },
+  {
+    id: 'dea-d2-17',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An AWS Glue Crawler needs to catalog tables from an on-premises Oracle database reachable over AWS Direct Connect and also from a private Amazon Aurora PostgreSQL cluster. How should the data engineer store reusable connection details (JDBC URL, VPC subnets, security groups, and Secrets Manager credentials) for both crawlers and Glue ETL jobs?',
+      id: 'Sebuah AWS Glue Crawler perlu mengatalog tabel dari database Oracle on-premises yang terjangkau lewat AWS Direct Connect serta dari cluster Amazon Aurora PostgreSQL privat. Bagaimana data engineer menyimpan detail koneksi yang bisa dipakai ulang (JDBC URL, subnet VPC, security group, dan kredensial Secrets Manager) untuk crawler maupun job Glue ETL?'
+    },
+    options: [
+      { en: 'Hardcode JDBC URLs and plaintext passwords inside every PySpark script.', id: 'Tulis langsung JDBC URL dan password plaintext di dalam tiap skrip PySpark.' },
+      { en: 'Store JDBC passwords as public tags on the S3 data lake bucket.', id: 'Simpan password JDBC sebagai tag publik di bucket S3 data lake.' },
+      { en: 'Define reusable AWS Glue Connections referencing AWS Secrets Manager credentials and the private VPC/subnet/security group configuration.', id: 'Buat AWS Glue Connections yang bisa dipakai ulang dengan mereferensikan kredensial AWS Secrets Manager serta konfigurasi VPC/subnet/security group privat.' },
+      { en: 'Put the database credentials inside an Amazon CloudFront response header policy.', id: 'Taruh kredensial database di dalam response header policy Amazon CloudFront.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Glue Connections centralize source/target connection metadata—including JDBC URLs, VPC networking (subnets and security groups), and Secrets Manager credential references—so crawlers and ETL jobs can reuse them securely.',
+      id: 'AWS Glue Connections memusatkan metadata koneksi sumber/target—termasuk JDBC URL, jaringan VPC (subnet & security group), serta referensi kredensial Secrets Manager—agar aman dipakai ulang oleh crawler dan job ETL.'
+    },
+    wrong: [
+      { en: 'Hardcoding plaintext passwords in scripts is insecure and creates maintenance overhead during rotation.', id: 'Menulis password plaintext di skrip tidak aman dan menyulitkan rotasi kredensial.' },
+      { en: 'S3 bucket tags are not encrypted secret stores and should never hold passwords.', id: 'Tag bucket S3 bukan tempat penyimpanan rahasia terenkripsi.' },
+      { en: '', id: '' },
+      { en: 'CloudFront header policies are for CDN HTTP responses, not database connectivity.', id: 'Header policy CloudFront untuk respons HTTP CDN, bukan koneksi database.' }
+    ],
+    keywords: [
+      ['reusable connection details', 'metadata koneksi sumber/target terpusat', 'AWS Glue Connections'],
+      ['Secrets Manager credentials', 'koneksi JDBC privat & aman', 'Glue Connection + Secrets Manager + VPC']
+    ],
+    tip: {
+      en: 'Reusable JDBC/Kafka/VPC source & target metadata for Glue crawlers & jobs → AWS Glue Connections (+ Secrets Manager).',
+      id: 'Metadata koneksi JDBC/Kafka/VPC reusable untuk crawler & job Glue → AWS Glue Connections (+ Secrets Manager).'
+    }
+  },
+  {
+    id: 'dea-d2-18',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'After an ETL job writes two new daily partitions (dt=2026-06-01 and dt=2026-06-02) into an existing Hive-partitioned S3 table that does NOT use Partition Projection, an analyst runs a query in Amazon Athena and sees zero rows for those two days. What is the FASTEST, lowest-cost way to register just those two specific partitions in the Glue Data Catalog?',
+      id: 'Setelah job ETL menulis dua partisi harian baru (dt=2026-06-01 dan dt=2026-06-02) ke tabel S3 berpartisi Hive yang TIDAK memakai Partition Projection, seorang analis menjalankan query di Amazon Athena dan tidak melihat baris untuk kedua hari itu. Apa cara TERCEPAT dan termurah untuk mendaftarkan hanya dua partisi spesifik tersebut ke Glue Data Catalog?'
+    },
+    options: [
+      { en: 'Re-run an AWS Glue Crawler across the entire 50 TB S3 bucket.', id: 'Jalankan ulang AWS Glue Crawler pada seluruh bucket S3 berukuran 50 TB.' },
+      { en: 'Copy all 50 TB of data into a brand new S3 bucket.', id: 'Salin seluruh 50 TB data ke bucket S3 yang benar-benar baru.' },
+      { en: 'Export the table to Amazon Redshift and UNLOAD it back to S3.', id: 'Ekspor tabel ke Amazon Redshift lalu UNLOAD kembali ke S3.' },
+      { en: 'Run ALTER TABLE ... ADD IF NOT EXISTS PARTITION in Athena (or call the Glue BatchCreatePartition API from the pipeline) for those two specific partition paths.', id: 'Jalankan ALTER TABLE ... ADD IF NOT EXISTS PARTITION di Athena (atau panggil API Glue BatchCreatePartition dari pipeline) khusus untuk kedua jalur partisi tersebut.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'When you already know the exact newly written partition paths, ALTER TABLE ADD PARTITION (or AWS Glue BatchCreatePartition API) registers them in milliseconds at near-zero cost without listing S3 prefixes like MSCK REPAIR TABLE or scanning with a crawler.',
+      id: 'Saat jalur partisi baru sudah diketahui pasti, ALTER TABLE ADD PARTITION (atau API Glue BatchCreatePartition) mendaftarkannya dalam milidetik hampir gratis tanpa perlu listing seluruh S3 seperti MSCK REPAIR TABLE atau biaya crawler.'
+    },
+    wrong: [
+      { en: 'Full crawling a 50 TB bucket wastes DPU time and money just to register two known partitions.', id: 'Full crawl bucket 50 TB membuang waktu dan biaya DPU hanya untuk dua partisi yang sudah diketahui.' },
+      { en: 'Copying 50 TB does not even register partitions and incurs huge S3 request/storage costs.', id: 'Menyalin 50 TB tetap tidak mendaftarkan partisi dan memicu biaya besar.' },
+      { en: 'Loading and unloading 50 TB through Redshift is wildly expensive and slow.', id: 'Memuat dan UNLOAD 50 TB lewat Redshift sangat mahal dan lambat.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['two new daily partitions', 'jalur partisi baru sudah diketahui pasti', 'ALTER TABLE ADD PARTITION / Glue BatchCreatePartition'],
+      ['FASTEST, lowest-cost way', 'tanpa full crawl atau scan S3', 'ALTER TABLE ADD IF NOT EXISTS PARTITION']
+    ],
+    tip: {
+      en: 'Known new partitions → ALTER TABLE ADD PARTITION / BatchCreatePartition. Predictable pattern → Partition Projection.',
+      id: 'Partisi baru sudah tahu path-nya → ALTER TABLE ADD PARTITION. Pola terprediksi → Partition Projection.'
+    }
+  },
+  {
+    id: 'dea-d2-19',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'Three different teams query the exact same curated Amazon S3 Parquet datasets using Amazon Athena, Amazon EMR Spark, and Amazon Redshift Spectrum. The organization wants a single technical metadata catalog so schema updates appear consistently across all three engines without duplicating table definitions. Which service should they standardize on?',
+      id: 'Tiga tim berbeda men-query dataset Parquet Amazon S3 olahan yang sama persis memakai Amazon Athena, Amazon EMR Spark, dan Amazon Redshift Spectrum. Organisasi menginginkan satu katalog metadata teknis terpusat agar pembaruan skema muncul konsisten di ketiga engine tanpa menduplikasi definisi tabel. Layanan mana yang harus dijadikan standar?'
+    },
+    options: [
+      { en: 'AWS Glue Data Catalog', id: 'AWS Glue Data Catalog' },
+      { en: 'Amazon DynamoDB Global Tables', id: 'Amazon DynamoDB Global Tables' },
+      { en: 'AWS Systems Manager Parameter Store', id: 'AWS Systems Manager Parameter Store' },
+      { en: 'Amazon ElastiCache for Valkey', id: 'Amazon ElastiCache for Valkey' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Glue Data Catalog is the unified serverless technical metadata repository natively integrated with Amazon Athena, Amazon EMR, AWS Glue, AWS Lake Formation, and Amazon Redshift Spectrum.',
+      id: 'AWS Glue Data Catalog adalah repositori metadata teknis serverless terpadu yang terintegrasi native dengan Amazon Athena, Amazon EMR, AWS Glue, AWS Lake Formation, dan Amazon Redshift Spectrum.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DynamoDB is an operational NoSQL database, not a shared analytics metadata catalog for Athena/EMR/Spectrum.', id: 'DynamoDB adalah database NoSQL operasional, bukan katalog metadata analitik untuk Athena/EMR/Spectrum.' },
+      { en: 'Parameter Store stores configuration key-value strings, not Hive/Iceberg table schemas.', id: 'Parameter Store menyimpan string konfigurasi, bukan skema tabel Hive/Iceberg.' },
+      { en: 'ElastiCache is an in-memory cache and cannot act as the shared metadata catalog for Athena and Redshift Spectrum.', id: 'ElastiCache adalah cache in-memory, bukan katalog metadata untuk Athena dan Redshift Spectrum.' }
+    ],
+    keywords: [
+      ['Amazon Athena, Amazon EMR Spark, and Amazon Redshift Spectrum', 'multi-engine baca data lake S3 yang sama', 'AWS Glue Data Catalog'],
+      ['single technical metadata catalog', 'repositori metadata teknis terpusat', 'AWS Glue Data Catalog']
+    ],
+    tip: {
+      en: 'Shared technical metadata catalog across Athena + EMR + Glue + Redshift Spectrum → AWS Glue Data Catalog.',
+      id: 'Katalog metadata teknis bersama untuk Athena + EMR + Glue + Redshift Spectrum → AWS Glue Data Catalog.'
+    }
+  },
+  {
+    id: 'dea-d2-20',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A data engineer needs to load 400 GB of daily sales records from Amazon S3 into an Amazon Redshift cluster with 16 compute slices as quickly as possible while guaranteeing that only an exact approved list of files is loaded (avoiding partial or stray files in the same S3 prefix). Which approach follows Redshift best practices?',
+      id: 'Seorang data engineer perlu memuat 400 GB data penjualan harian dari Amazon S3 ke cluster Amazon Redshift dengan 16 compute slices secepat mungkin sambil memastikan hanya daftar file resmi yang dimuat (menghindari file parsial atau nyasar di prefix S3 yang sama). Pendekatan mana yang mengikuti best practice Redshift?'
+    },
+    options: [
+      { en: 'Combine all 400 GB into one uncompressed CSV file and run sequential INSERT statements.', id: 'Gabungkan seluruh 400 GB menjadi satu file CSV tanpa kompresi lalu jalankan pernyataan INSERT berurutan.' },
+      { en: 'Split the data into compressed files (e.g., Parquet or Gzip/Zstd) whose count is a multiple of the 16 slices, list the exact S3 URIs in a JSON manifest file, and run Redshift COPY with the MANIFEST option.', id: 'Pecah data menjadi file terkompresi (mis. Parquet atau Gzip/Zstd) berjumlah kelipatan 16 slices, daftarkan URI S3 pastinya di file JSON manifest, lalu jalankan Redshift COPY dengan opsi MANIFEST.' },
+      { en: 'Run Redshift UNLOAD from S3 into the Redshift table.', id: 'Jalankan Redshift UNLOAD dari S3 ke dalam tabel Redshift.' },
+      { en: 'Stream the 400 GB batch through Amazon SNS into Redshift.', id: 'Alirkan batch 400 GB melalui Amazon SNS ke Redshift.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Redshift COPY loads files in parallel across all cluster slices—splitting compressed input files into multiples of the slice count maximizes parallelism, and a JSON manifest file ensures exact, deterministic file loading without picking up stray objects.',
+      id: 'Redshift COPY memuat file secara paralel lintas seluruh slices cluster—memecah file terkompresi menjadi kelipatan jumlah slice memaksimalkan paralelisme, dan JSON manifest memastikan hanya file resmi yang dimuat tanpa file nyasar.'
+    },
+    wrong: [
+      { en: 'One giant file forces single-slice loading and sequential INSERT statements are orders of magnitude slower than COPY.', id: 'Satu file raksasa menghilangkan paralelisme dan INSERT berurutan jauh lebih lambat dibanding COPY.' },
+      { en: '', id: '' },
+      { en: 'UNLOAD exports data from Redshift to S3; COPY loads data from S3 into Redshift.', id: 'UNLOAD mengekspor data dari Redshift ke S3; untuk memuat masuk harus memakai COPY.' },
+      { en: 'Amazon SNS is a pub/sub notification service, not a 400 GB bulk loader for Redshift.', id: 'Amazon SNS adalah layanan notifikasi pub/sub, bukan pemuat massal 400 GB ke Redshift.' }
+    ],
+    keywords: [
+      ['16 compute slices as quickly as possible', 'muat paralel lintas slices', 'COPY + split files kelipatan slices'],
+      ['exact approved list of files', 'hindari file nyasar di prefix S3', 'Redshift COPY dengan JSON MANIFEST']
+    ],
+    tip: {
+      en: 'Fastest deterministic bulk load S3 → Redshift: COPY + compressed split files (multiple of slices) + MANIFEST.',
+      id: 'Muat massal S3 → Redshift tercepat & akurat: COPY + file terpecah terkompresi (kelipatan slices) + MANIFEST.'
+    }
+  },
+  {
+    id: 'dea-d2-21',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'After running nightly aggregations in Amazon Redshift, a team must export 150 GB of curated summary rows back to an Amazon S3 data lake in Apache Parquet format partitioned by region so Amazon Athena and SageMaker AI can consume them efficiently. Which Redshift command should they use?',
+      id: 'Setelah menjalankan agregasi malam hari di Amazon Redshift, sebuah tim harus mengekspor 150 GB baris ringkasan olahan kembali ke data lake Amazon S3 dalam format Apache Parquet yang dipartisi menurut region agar Amazon Athena dan SageMaker AI bisa memakainya secara efisien. Perintah Redshift mana yang harus digunakan?'
+    },
+    options: [
+      { en: 'COPY ... FORMAT AS PARQUET', id: 'COPY ... FORMAT AS PARQUET' },
+      { en: 'VACUUM TO S3', id: 'VACUUM TO S3' },
+      { en: 'UNLOAD (... SELECT ...) TO \'s3://...\' FORMAT AS PARQUET PARTITION BY (region)', id: 'UNLOAD (... SELECT ...) TO \'s3://...\' FORMAT AS PARQUET PARTITION BY (region)' },
+      { en: 'ANALYZE COMPRESSION TO S3', id: 'ANALYZE COMPRESSION TO S3' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The Redshift UNLOAD command exports SELECT query results in parallel across slices directly to Amazon S3, natively supporting FORMAT AS PARQUET and PARTITION BY clauses.',
+      id: 'Perintah Redshift UNLOAD mengekspor hasil query SELECT secara paralel lintas slices langsung ke Amazon S3 dengan dukungan native FORMAT AS PARQUET dan PARTITION BY.'
+    },
+    wrong: [
+      { en: 'COPY imports data from S3 into Redshift, the opposite direction.', id: 'COPY memuat data dari S3 masuk ke Redshift, arah yang berlawanan.' },
+      { en: 'VACUUM reclaims space and re-sorts Redshift tables; it does not export files to S3.', id: 'VACUUM hanya merapikan ruang dan urutan tabel Redshift, bukan ekspor ke S3.' },
+      { en: '', id: '' },
+      { en: 'ANALYZE COMPRESSION recommends column compression encodings rather than exporting data.', id: 'ANALYZE COMPRESSION hanya merekomendasikan encoding kompresi kolom.' }
+    ],
+    keywords: [
+      ['export 150 GB of curated summary rows back to an Amazon S3', 'ekspor paralel dari Redshift ke S3', 'Redshift UNLOAD'],
+      ['Apache Parquet format partitioned by region', 'format Parquet + partisi langsung saat ekspor', 'UNLOAD ... FORMAT AS PARQUET PARTITION BY']
+    ],
+    tip: {
+      en: 'S3 → Redshift = COPY. Redshift → S3 (parallel Parquet + partitioned) = UNLOAD.',
+      id: 'S3 → Redshift = COPY. Redshift → S3 (Parquet paralel + partisi) = UNLOAD.'
+    }
+  },
+  {
+    id: 'dea-d2-22',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A clickstream data lake stores raw JSON files in Amazon S3. Data is queried frequently for the first 30 days, occasionally over the next 60 days (with instant millisecond retrieval required), archived for 5 years for compliance (12-hour retrieval acceptable), and must be permanently deleted after 5 years. What is the MOST cost-effective automated way to manage this lifecycle?',
+      id: 'Sebuah data lake clickstream menyimpan file JSON mentah di Amazon S3. Data sering di-query selama 30 hari pertama, sesekali selama 60 hari berikutnya (butuh akses instan milidetik), diarsipkan 5 tahun untuk kepatuhan (waktu ambil 12 jam boleh), dan wajib dihapus permanen setelah 5 tahun. Apa cara otomatis PALING hemat biaya untuk mengelola siklus hidup ini?'
+    },
+    options: [
+      { en: 'Keep all files in S3 Standard for 5 years and run a monthly manual script to delete old folders.', id: 'Simpan semua file di S3 Standard selama 5 tahun lalu jalankan skrip manual bulanan untuk menghapus folder lama.' },
+      { en: 'Move files straight to S3 Glacier Deep Archive on day 1.', id: 'Pindahkan file langsung ke S3 Glacier Deep Archive sejak hari ke-1.' },
+      { en: 'Enable S3 Cross-Region Replication to automatically delete files after 5 years.', id: 'Aktifkan S3 Cross-Region Replication agar file otomatis terhapus setelah 5 tahun.' },
+      { en: 'Configure S3 Lifecycle policies: S3 Standard (0–30d) → S3 Standard-IA or Glacier Instant Retrieval (30–90d) → S3 Glacier Deep Archive (90d–5yr) → Expiration after 5 years.', id: 'Konfigurasikan S3 Lifecycle policies: S3 Standard (0–30 hari) → S3 Standard-IA atau Glacier Instant Retrieval (30–90 hari) → S3 Glacier Deep Archive (90 hari–5 tahun) → Expiration setelah 5 tahun.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'S3 Lifecycle policies automate both storage-class transitions (matching each access/retrieval SLA at lowest cost down to Glacier Deep Archive) and permanent object expiration after the 5-year legal retention period.',
+      id: 'S3 Lifecycle policies mengotomasi perpindahan kelas penyimpanan (sesuai SLA akses & waktu ambil dengan biaya termurah hingga Glacier Deep Archive) sekaligus penghapusan permanen (Expiration) setelah 5 tahun.'
+    },
+    wrong: [
+      { en: 'Keeping 5 years of data in S3 Standard is far more expensive than tiering to IA/Glacier, and manual scripts add ops toil.', id: 'Menyimpan 5 tahun di S3 Standard jauh lebih mahal dan skrip manual menambah beban operasional.' },
+      { en: 'Glacier Deep Archive has 12–48 hour retrieval times and a 180-day minimum storage charge, breaking the first 90 days of active/instant access.', id: 'Glacier Deep Archive butuh 12–48 jam untuk diambil dan ada minimum 180 hari sehingga melanggar syarat akses aktif 90 hari pertama.' },
+      { en: 'CRR replicates objects to another Region; it does not transition storage tiers by age or expire old data.', id: 'CRR menyalin objek ke Region lain, bukan mengelola transisi kelas dan kedaluwarsa berdasarkan umur.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['first 30 days', 'next 60 days', 'S3 Lifecycle Transition rules'],
+      ['permanently deleted after 5 years', 'hapus otomatis sesuai umur', 'S3 Lifecycle Expiration (+ Glacier Deep Archive)']
+    ],
+    tip: {
+      en: 'Automated S3 storage tiering by age + permanent deletion at age limit → S3 Lifecycle Transition & Expiration.',
+      id: 'Perpindahan kelas S3 otomatis + hapus permanen berdasarkan umur → S3 Lifecycle Transition & Expiration.'
+    }
+  },
+  {
+    id: 'dea-d2-23',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An IoT session table in Amazon DynamoDB grows by 20 million items per day, and items are only needed in DynamoDB for 14 days before being archived to Amazon S3 for historical analytics. The team wants expired items deleted automatically with ZERO write capacity unit (WCU) consumption. What should they configure?',
+      id: 'Sebuah tabel sesi IoT di Amazon DynamoDB bertambah 20 juta item per hari, dan item hanya diperlukan di DynamoDB selama 14 hari sebelum diarsipkan ke Amazon S3 untuk analitik historis. Tim ingin item kadaluwarsa dihapus otomatis dengan konsumsi write capacity unit (WCU) NOL. Apa yang harus mereka konfigurasi?'
+    },
+    options: [
+      { en: 'Enable Amazon DynamoDB Time to Live (TTL) on a Unix epoch expiration timestamp attribute, and attach DynamoDB Streams → Lambda/Firehose to archive TTL-deleted items to S3.', id: 'Aktifkan Amazon DynamoDB Time to Live (TTL) pada atribut timestamp epoch Unix kedaluwarsa, lalu sambungkan DynamoDB Streams → Lambda/Firehose untuk mengarsipkan item terhapus TTL ke S3.' },
+      { en: 'Schedule an AWS Glue job every night to scan the DynamoDB table and call BatchWriteItem DeleteRequest.', id: 'Jadwalkan job AWS Glue tiap malam untuk men-scan tabel DynamoDB dan memanggil BatchWriteItem DeleteRequest.' },
+      { en: 'Create an S3 Lifecycle rule pointing directly to the DynamoDB table.', id: 'Buat aturan S3 Lifecycle yang mengarah langsung ke tabel DynamoDB.' },
+      { en: 'Drop and recreate the DynamoDB table every 14 days.', id: 'Hapus dan buat ulang tabel DynamoDB setiap 14 hari.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'DynamoDB TTL automatically deletes expired items in the background at zero WCU cost, and TTL delete events appear in DynamoDB Streams (tagged with principalId dynamodb.amazonaws.com) so Lambda/Firehose can seamlessly archive them to S3.',
+      id: 'DynamoDB TTL menghapus item kadaluwarsa otomatis di latar belakang tanpa biaya WCU, dan event penghapusan TTL masuk ke DynamoDB Streams sehingga Lambda/Firehose bisa langsung mengarsipkannya ke S3.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Scanning and calling DeleteRequest consumes massive RCU and WCU capacity and incurs Glue costs.', id: 'Scan dan DeleteRequest memakan RCU dan WCU sangat besar plus biaya Glue.' },
+      { en: 'S3 Lifecycle rules only apply to S3 buckets, not DynamoDB tables.', id: 'S3 Lifecycle hanya berlaku untuk bucket S3, bukan tabel DynamoDB.' },
+      { en: 'Dropping the table wipes recent 1–13 day active sessions as well, causing data loss.', id: 'Menghapus tabel ikut memusnahkan sesi aktif 1–13 hari terakhir.' }
+    ],
+    keywords: [
+      ['deleted automatically with ZERO write capacity unit (WCU) consumption', 'hapus otomatis gratis WCU di DynamoDB', 'DynamoDB TTL'],
+      ['archived to Amazon S3', 'tangkap event hapus TTL untuk arsip', 'DynamoDB TTL + DynamoDB Streams → S3']
+    ],
+    tip: {
+      en: 'Auto-delete expired DynamoDB items at zero WCU cost (+ archive to S3) → DynamoDB TTL (+ DynamoDB Streams).',
+      id: 'Hapus otomatis item kadaluwarsa DynamoDB gratis WCU (+ arsip S3) → DynamoDB TTL (+ DynamoDB Streams).'
+    }
+  },
+  {
+    id: 'dea-d2-24',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A European consumer app stores 100 TB of user click history in an Amazon S3 data lake. Under GDPR right-to-be-forgotten rules, when a user requests deletion, all rows for that user_id must be removed cleanly across historical partitions within 7 days without manually rewriting hundreds of immutable Parquet files via custom scripts. Which design handles legal row deletion BEST?',
+      id: 'Sebuah aplikasi konsumen di Eropa menyimpan 100 TB riwayat klik pengguna di data lake Amazon S3. Di bawah aturan GDPR right-to-be-forgotten, saat pengguna meminta penghapusan, semua baris untuk user_id tersebut harus dihapus bersih di seluruh partisi historis dalam 7 hari tanpa menulis ulang ratusan file Parquet secara manual dengan skrip kustom. Desain mana yang menangani penghapusan baris legal ini TERBAIK?'
+    },
+    options: [
+      { en: 'Store the data as plain Gzip CSV files and use S3 Lifecycle expiration on the entire bucket.', id: 'Simpan data sebagai file CSV Gzip biasa lalu pakai S3 Lifecycle expiration pada seluruh bucket.' },
+      { en: 'Store the dataset as Apache Iceberg tables in S3 (or S3 Tables), execute SQL DELETE/MERGE statements by user_id in Athena/Glue/EMR, and expire/vacuum old snapshots so deleted records are physically purged.', id: 'Simpan dataset sebagai tabel Apache Iceberg di S3 (atau S3 Tables), jalankan perintah SQL DELETE/MERGE berdasarkan user_id di Athena/Glue/EMR, lalu expire/vacuum snapshot lama agar record benar-benar terhapus fisik.' },
+      { en: 'Enable S3 Object Lock in Compliance mode for 10 years on the click history bucket.', id: 'Aktifkan S3 Object Lock mode Compliance selama 10 tahun pada bucket riwayat klik.' },
+      { en: 'Run AWS Glue Crawlers with the DeleteBehavior set to LOG.', id: 'Jalankan AWS Glue Crawlers dengan pengaturan DeleteBehavior ke LOG.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Apache Iceberg natively supports transactional SQL DELETE/MERGE statements on S3 data lakes. Running DELETE followed by expiring/vacuuming old snapshots physically removes the deleted user’s data files to satisfy GDPR erasure.',
+      id: 'Apache Iceberg secara native mendukung SQL DELETE/MERGE transaksional di data lake S3. Menjalankan DELETE dilanjutkan expire/vacuum snapshot lama memastikan file data pengguna benar-benar terhapus fisik sesuai aturan GDPR.'
+    },
+    wrong: [
+      { en: 'S3 Lifecycle expires whole objects by age, not individual user_id rows inside shared files.', id: 'S3 Lifecycle menghapus seluruh file berdasarkan umur, bukan baris user_id tertentu.' },
+      { en: '', id: '' },
+      { en: 'S3 Object Lock Compliance mode PREVENTS deletion for 10 years, directly violating GDPR erasure requests.', id: 'S3 Object Lock Compliance justru MELARANG penghapusan selama 10 tahun sehingga melanggar GDPR.' },
+      { en: 'Glue Crawler DeleteBehavior only affects catalog metadata when S3 folders disappear, not row-level deletion.', id: 'DeleteBehavior Glue Crawler hanya mengatur metadata katalog, bukan menghapus baris data.' }
+    ],
+    keywords: [
+      ['GDPR right-to-be-forgotten', 'hapus baris spesifik patuh regulasi di S3', 'Apache Iceberg DELETE + expire/vacuum snapshots'],
+      ['removed cleanly across historical partitions', 'hapus level baris transaksional di data lake', 'Apache Iceberg / S3 Tables']
+    ],
+    tip: {
+      en: 'GDPR row-level deletion in S3 data lake → Apache Iceberg DELETE/MERGE + expire/vacuum old snapshots.',
+      id: 'Hapus baris GDPR di S3 data lake → Apache Iceberg DELETE/MERGE + expire/vacuum snapshot lama.'
+    }
+  },
+  {
+    id: 'dea-d2-25',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An operations engineer accidentally runs a buggy ETL script that overwrites a critical curated Parquet dataset in Amazon S3 and deletes 500 objects. Which S3 feature must have been enabled beforehand to recover previous object versions and restore deleted objects immediately?',
+      id: 'Seorang engineer operasional tidak sengaja menjalankan skrip ETL ber-bug yang menimpa dataset Parquet olahan penting di Amazon S3 dan menghapus 500 objek. Fitur S3 mana yang harus sudah diaktifkan sebelumnya agar versi objek lama dan objek terhapus dapat segera dipulihkan?'
+    },
+    options: [
+      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' },
+      { en: 'Amazon S3 Transfer Acceleration', id: 'Amazon S3 Transfer Acceleration' },
+      { en: 'Amazon S3 Versioning', id: 'Amazon S3 Versioning' },
+      { en: 'Amazon S3 Requester Pays', id: 'Amazon S3 Requester Pays' }
+    ],
+    answer: 2,
+    why: {
+      en: 'S3 Versioning preserves every version of an object when overwritten and places a delete marker instead of permanently erasing objects on standard delete calls, allowing instant recovery.',
+      id: 'S3 Versioning menyimpan setiap versi objek saat tertimpa dan hanya menaruh delete marker saat dihapus biasa sehingga objek dan versi lama dapat langsung dipulihkan.'
+    },
+    wrong: [
+      { en: 'Intelligent-Tiering optimizes storage class pricing based on access frequency; it does not keep overwritten versions.', id: 'Intelligent-Tiering hanya mengoptimalkan biaya kelas penyimpanan, bukan menyimpan versi lama objek.' },
+      { en: 'Transfer Acceleration speeds up uploads over edge locations, not object recovery.', id: 'Transfer Acceleration hanya mempercepat upload, bukan memulihkan objek terhapus.' },
+      { en: '', id: '' },
+      { en: 'Requester Pays shifts download billing to requesters; it does not protect against overwrites or deletions.', id: 'Requester Pays memindahkan tagihan unduhan ke peminta, bukan proteksi hapus/timpa.' }
+    ],
+    keywords: [
+      ['overwrites a critical curated Parquet dataset', 'proteksi penimpaan objek S3', 'Amazon S3 Versioning'],
+      ['recover previous object versions and restore deleted objects', 'kembalikan versi & hapus delete marker', 'Amazon S3 Versioning']
+    ],
+    tip: {
+      en: 'Protect S3 against accidental overwrite or delete → S3 Versioning (+ MFA Delete / Object Lock for stricter compliance).',
+      id: 'Lindungi S3 dari timpa/hapus tak sengaja → S3 Versioning (+ Object Lock untuk WORM).'
+    }
+  },
+  {
+    id: 'dea-d2-26',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A critical production Amazon DynamoDB table suffered accidental mass item corruption due to a faulty deployment 3 hours ago. The team needs to restore the table to its exact state 5 minutes before the deployment without affecting live production availability during restoration. Which DynamoDB feature enables this?',
+      id: 'Sebuah tabel produksi kritis Amazon DynamoDB mengalami kerusakan data massal akibat deployment keliru 3 jam lalu. Tim perlu memulihkan tabel ke kondisi persis 5 menit sebelum deployment tanpa mengganggu ketersediaan produksi saat proses pemulihan. Fitur DynamoDB mana yang memungkinkan ini?'
+    },
+    options: [
+      { en: 'DynamoDB Time to Live (TTL)', id: 'DynamoDB Time to Live (TTL)' },
+      { en: 'DynamoDB Adaptive Capacity', id: 'DynamoDB Adaptive Capacity' },
+      { en: 'DynamoDB DAX', id: 'DynamoDB DAX' },
+      { en: 'DynamoDB Point-in-Time Recovery (PITR)', id: 'DynamoDB Point-in-Time Recovery (PITR)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'DynamoDB Point-in-Time Recovery (PITR) provides continuous automated backups with per-second granularity for up to 35 days and always restores into a brand-new table without impacting the live table.',
+      id: 'DynamoDB Point-in-Time Recovery (PITR) menyediakan backup kontinu otomatis hingga 35 hari dengan presisi per detik dan memulihkan ke tabel baru tanpa mengganggu performa tabel produksi aktif.'
+    },
+    wrong: [
+      { en: 'TTL expires old items automatically and cannot roll back corrupted writes.', id: 'TTL hanya menghapus item kadaluwarsa, tidak bisa mengembalikan data rusak.' },
+      { en: 'Adaptive Capacity mitigates hot-partition throttling, not data corruption recovery.', id: 'Adaptive Capacity meredam throttling partisi panas, bukan pemulihan data rusak.' },
+      { en: 'DAX is an in-memory read cache, not a backup or recovery mechanism.', id: 'DAX adalah cache baca in-memory, bukan fitur backup/recovery.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['restore the table to its exact state 5 minutes before', 'pemulihan per-detik hingga 35 hari', 'DynamoDB Point-in-Time Recovery (PITR)'],
+      ['without affecting live production availability', 'restore ke tabel baru tanpa downtime', 'DynamoDB PITR']
+    ],
+    tip: {
+      en: 'Recover DynamoDB table to any second in the last 35 days → DynamoDB Point-in-Time Recovery (PITR).',
+      id: 'Pulihkan tabel DynamoDB ke detik mana pun dalam 35 hari terakhir → DynamoDB PITR.'
+    }
+  },
+  {
+    id: 'dea-d2-27',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An organization operates a multi-service data platform using Amazon S3, Amazon RDS, Amazon DynamoDB, and Amazon EFS. Compliance auditors require a single centralized policy engine to schedule daily backups, enforce cross-Region backup copies for disaster recovery, and lock backup vaults so backups cannot be deleted early. Which service should they adopt?',
+      id: 'Sebuah organisasi menjalankan platform data multi-layanan memakai Amazon S3, Amazon RDS, Amazon DynamoDB, dan Amazon EFS. Auditor kepatuhan mensyaratkan satu mesin kebijakan terpusat untuk menjadwalkan backup harian, memaksakan salinan backup lintas Region untuk DR, dan mengunci vault backup agar tidak bisa dihapus sebelum waktunya. Layanan mana yang harus diadopsi?'
+    },
+    options: [
+      { en: 'AWS Backup with Backup Plans, cross-Region copy, and AWS Backup Vault Lock', id: 'AWS Backup dengan Backup Plans, cross-Region copy, dan AWS Backup Vault Lock' },
+      { en: 'Manual AWS CLI snapshot scripts run from a developer laptop', id: 'Skrip snapshot AWS CLI manual dari laptop developer' },
+      { en: 'Amazon EventBridge Pipes', id: 'Amazon EventBridge Pipes' },
+      { en: 'AWS DataSync scheduled tasks', id: 'Tugas terjadwal AWS DataSync' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Backup provides centralized, tag-based Backup Plans across S3, RDS, DynamoDB, EFS, EBS, and more, with automated cross-Region copy and WORM protection via AWS Backup Vault Lock.',
+      id: 'AWS Backup menyediakan manajemen Backup Plans terpusat lintas S3, RDS, DynamoDB, EFS, dan EBS lengkap dengan salinan lintas Region otomatis dan penguncian WORM melalui AWS Backup Vault Lock.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Manual laptop scripts are unreliable, un-auditable, and cannot enforce immutable WORM locks.', id: 'Skrip manual di laptop tidak andal, sulit diaudit, dan tidak menyediakan kunci WORM.' },
+      { en: 'EventBridge Pipes connects event producers and consumers rather than managing cross-service backups.', id: 'EventBridge Pipes menghubungkan produser-konsumer event, bukan pengelola backup terpusat.' },
+      { en: 'DataSync transfers files between storage systems and does not manage RDS/DynamoDB backup vaults.', id: 'DataSync hanya memindahkan file storage, bukan mengatur backup vault RDS/DynamoDB.' }
+    ],
+    keywords: [
+      ['single centralized policy engine to schedule daily backups', 'backup terpusat lintas S3/RDS/DynamoDB/EFS', 'AWS Backup'],
+      ['lock backup vaults so backups cannot be deleted early', 'proteksi WORM pada backup', 'AWS Backup Vault Lock']
+    ],
+    tip: {
+      en: 'Centralized multi-service backups + cross-Region DR + WORM lock → AWS Backup + Vault Lock.',
+      id: 'Backup terpusat lintas layanan + salin lintas Region + kunci WORM → AWS Backup + Vault Lock.'
+    }
+  },
+  {
+    id: 'dea-d2-28',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'In Amazon Redshift, two large 2-billion-row fact tables (orders and order_items) are frequently joined on order_id, while a 10,000-row dim_currency dimension table is joined in almost every query. Currently, EXPLAIN plans show heavy network redistribution (DS_BCAST_INNER / DS_DIST_BOTH). Which distribution styles optimize these joins BEST?',
+      id: 'Di Amazon Redshift, dua tabel fakta besar berisi 2 miliar baris (orders dan order_items) sering di-join pada kolom order_id, sedangkan tabel dimensi dim_currency berisi 10.000 baris ikut di-join di hampir semua query. Saat ini rencana EXPLAIN menunjukkan redistribusi jaringan berat (DS_BCAST_INNER / DS_DIST_BOTH). Distribution style mana yang PALING mengoptimalkan join ini?'
+    },
+    options: [
+      { en: 'Set DISTSTYLE ALL on both 2-billion-row fact tables and DISTSTYLE EVEN on dim_currency.', id: 'Atur DISTSTYLE ALL pada kedua tabel fakta 2 miliar baris dan DISTSTYLE EVEN pada dim_currency.' },
+      { en: 'Set DISTSTYLE KEY with DISTKEY(order_id) on both orders and order_items so matching rows co-locate on the same slice, and set DISTSTYLE ALL on the small dim_currency table.', id: 'Atur DISTSTYLE KEY dengan DISTKEY(order_id) pada orders dan order_items agar baris yang cocok berada di slice yang sama, serta atur DISTSTYLE ALL pada tabel kecil dim_currency.' },
+      { en: 'Set DISTSTYLE EVEN on all three tables so Redshift broadcasts every join across nodes.', id: 'Atur DISTSTYLE EVEN pada ketiga tabel agar Redshift menyiarkan semua join lintas node.' },
+      { en: 'Disable distribution styles and move all tables into a single compute slice.', id: 'Matikan distribution style dan pindahkan seluruh tabel ke satu compute slice saja.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Using DISTSTYLE KEY on the common high-cardinality join column (order_id) co-locates matching rows of orders and order_items on the same Redshift slice (eliminating network shuffle), while DISTSTYLE ALL replicates the tiny dim_currency table onto every node for instant local joins.',
+      id: 'DISTSTYLE KEY pada kolom join yang sama (order_id) menempatkan baris cocok dari orders dan order_items di slice Redshift yang sama (tanpa shuffle jaringan), sementara DISTSTYLE ALL menyalin tabel kecil dim_currency ke semua node agar join berlangsung lokal seketika.'
+    },
+    wrong: [
+      { en: 'Replicating 2-billion-row tables with DISTSTYLE ALL wastes massive storage and slows data loads dramatically.', id: 'Menyalin tabel 2 miliar baris memakai DISTSTYLE ALL memboroskan storage besar dan memperlambat loading.' },
+      { en: '', id: '' },
+      { en: 'DISTSTYLE EVEN spreads rows round-robin and forces network redistribution on every join.', id: 'DISTSTYLE EVEN menyebar baris secara round-robin sehingga tetap memicu redistribusi jaringan saat join.' },
+      { en: 'Redshift requires distributed slices for MPP parallelism; forcing one slice removes MPP benefits.', id: 'Memaksa satu slice menghilangkan seluruh keunggulan pemrosesan paralel MPP Redshift.' }
+    ],
+    keywords: [
+      ['two large 2-billion-row fact tables', 'join besar di kolom yang sama (order_id)', 'DISTSTYLE KEY (DISTKEY order_id)'],
+      ['10,000-row dim_currency dimension table', 'tabel dimensi kecil sering di-join', 'DISTSTYLE ALL']
+    ],
+    tip: {
+      en: 'Redshift DISTSTYLE: Large joined tables → KEY on join column; Small dimension table → ALL; No clear join key → EVEN/AUTO.',
+      id: 'Redshift DISTSTYLE: Tabel besar sering join → KEY di kolom join; Dimensi kecil → ALL; Lainnya → EVEN/AUTO.'
+    }
+  },
+  {
+    id: 'dea-d2-29',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'After heavy daily DELETE and UPDATE batches on an Amazon Redshift table, query latency steadily degrades and storage usage grows unexpectedly even though total row count stays flat. Which Redshift maintenance operations reclaim deleted space, restore sort order, and refresh query planner statistics?',
+      id: 'Setelah batch DELETE dan UPDATE harian yang berat pada sebuah tabel Amazon Redshift, latensi query terus melambat dan pemakaian storage membengkak meski jumlah baris total tetap. Operasi pemeliharaan Redshift mana yang merebut kembali ruang terhapus, mengembalikan urutan sort key, dan memperbarui statistik query planner?'
+    },
+    options: [
+      { en: 'COPY and UNLOAD', id: 'COPY dan UNLOAD' },
+      { en: 'MSCK REPAIR TABLE and REFRESH', id: 'MSCK REPAIR TABLE dan REFRESH' },
+      { en: 'VACUUM (to reclaim space and re-sort) and ANALYZE (to update table statistics for the query optimizer)', id: 'VACUUM (merebut kembali ruang dan mengurutkan ulang) serta ANALYZE (memperbarui statistik tabel untuk query optimizer)' },
+      { en: 'GRANT and REVOKE', id: 'GRANT dan REVOKE' }
+    ],
+    answer: 2,
+    why: {
+      en: 'In Redshift, DELETE/UPDATE marks rows as deleted without immediately freeing disk blocks and inserts new rows into unsorted regions. VACUUM reclaims space and re-sorts blocks, while ANALYZE refreshes planner statistics so the optimizer chooses fast execution plans.',
+      id: 'Di Redshift, DELETE/UPDATE hanya menandai baris terhapus tanpa langsung membebaskan blok disk dan menaruh baris baru di area tak terurut. VACUUM merebut ruang & mengurutkan ulang, sedangkan ANALYZE memperbarui statistik agar query optimizer memilih rencana terbaik.'
+    },
+    wrong: [
+      { en: 'COPY and UNLOAD move data between S3 and Redshift rather than reclaiming space or refreshing optimizer stats.', id: 'COPY dan UNLOAD hanya memindahkan data antara S3 dan Redshift.' },
+      { en: 'MSCK REPAIR TABLE is an Athena/Hive partition sync command, not Redshift table maintenance.', id: 'MSCK REPAIR TABLE adalah perintah sinkronisasi partisi Athena/Hive, bukan pemeliharaan Redshift.' },
+      { en: '', id: '' },
+      { en: 'GRANT and REVOKE manage database permissions, not storage reclamation or query statistics.', id: 'GRANT dan REVOKE mengatur izin akses database, bukan ruang storage atau statistik query.' }
+    ],
+    keywords: [
+      ['heavy daily DELETE and UPDATE batches', 'ruang terhapus menumpuk & urutan berantakan', 'Redshift VACUUM'],
+      ['refresh query planner statistics', 'perbarui statistik optimizer Redshift', 'Redshift ANALYZE']
+    ],
+    tip: {
+      en: 'Redshift maintenance after heavy deletes/loads → VACUUM (reclaim + sort) & ANALYZE (planner stats).',
+      id: 'Pemeliharaan Redshift setelah banyak delete/load → VACUUM (ruang + sort) & ANALYZE (statistik planner).'
+    }
+  },
+  {
+    id: 'dea-d2-30',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'An enterprise is migrating a legacy on-premises Oracle data warehouse (with hundreds of tables, views, and PL/SQL stored procedures) to Amazon Redshift. Which AWS tool converts the Oracle schemas and procedural code to Redshift-compatible SQL before AWS DMS migrates the data?',
+      id: 'Sebuah perusahaan sedang memigrasi data warehouse Oracle on-premises legacy (dengan ratusan tabel, view, dan stored procedure PL/SQL) ke Amazon Redshift. Alat AWS mana yang mengonversi skema Oracle dan kode prosedural tersebut menjadi SQL yang kompatibel dengan Redshift sebelum AWS DMS memindahkan datanya?'
+    },
+    options: [
+      { en: 'AWS Glue DataBrew', id: 'AWS Glue DataBrew' },
+      { en: 'Amazon Athena CTAS', id: 'Amazon Athena CTAS' },
+      { en: 'AWS Transfer Family', id: 'AWS Transfer Family' },
+      { en: 'AWS Schema Conversion Tool (AWS SCT) / AWS DMS Schema Conversion', id: 'AWS Schema Conversion Tool (AWS SCT) / AWS DMS Schema Conversion' }
+    ],
+    answer: 3,
+    why: {
+      en: 'For heterogeneous migrations (such as Oracle/Teradata/SQL Server to Redshift or Aurora PostgreSQL), AWS SCT (or managed AWS DMS Schema Conversion) automatically assesses and converts database schemas, views, and stored procedures into the target dialect.',
+      id: 'Untuk migrasi heterogeneous (seperti Oracle/Teradata/SQL Server ke Redshift atau Aurora PostgreSQL), AWS SCT (atau AWS DMS Schema Conversion) menilai dan mengonversi skema, view, serta stored procedures ke dialek target secara otomatis.'
+    },
+    wrong: [
+      { en: 'Glue DataBrew cleans and profiles datasets; it does not convert Oracle PL/SQL stored procedures to Redshift.', id: 'Glue DataBrew untuk pembersihan data visual, bukan konversi skema PL/SQL Oracle.' },
+      { en: 'Athena CTAS creates S3 tables from SQL queries; it does not translate Oracle DDL/PL/SQL.', id: 'Athena CTAS hanya membuat tabel S3 dari query SQL, bukan menerjemahkan DDL/PL/SQL Oracle.' },
+      { en: 'Transfer Family handles SFTP/FTPS file transfers, not database schema conversion.', id: 'Transfer Family melayani transfer file SFTP/FTPS, bukan konversi skema database.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Oracle data warehouse', 'migrasi heterogeneous lintas engine', 'AWS SCT / AWS DMS Schema Conversion'],
+      ['converts the Oracle schemas and procedural code to Redshift', 'konversi DDL & PL/SQL ke Redshift', 'AWS Schema Conversion Tool (AWS SCT)']
+    ],
+    tip: {
+      en: 'Heterogeneous DB/DW schema & stored-procedure conversion → AWS SCT / AWS DMS Schema Conversion (+ AWS DMS for data).',
+      id: 'Konversi skema & stored procedure migrasi DB heterogeneous → AWS SCT / DMS Schema Conversion (+ AWS DMS).'
+    }
+  },
+  {
+    id: 'dea-d2-31',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'An ML engineering team trains fraud-detection models in Amazon SageMaker AI using curated Parquet datasets from an S3 data lake. Auditors require end-to-end provenance tracing which exact S3 dataset version, preprocessing job, hyperparameters, and model artifact produced each deployed model endpoint. Which AWS feature provides this lineage?',
+      id: 'Tim ML engineering melatih model deteksi fraud di Amazon SageMaker AI memakai dataset Parquet olahan dari data lake S3. Auditor mensyaratkan pelacakan asal-usul end-to-end mengenai versi dataset S3, job preprocessing, hyperparameter, dan artefak model mana yang menghasilkan tiap endpoint model yang di-deploy. Fitur AWS mana yang menyediakan lineage ini?'
+    },
+    options: [
+      { en: 'Amazon SageMaker ML Lineage Tracking', id: 'Amazon SageMaker ML Lineage Tracking' },
+      { en: 'Amazon S3 Transfer Acceleration', id: 'Amazon S3 Transfer Acceleration' },
+      { en: 'Amazon Kinesis Enhanced Fan-Out', id: 'Amazon Kinesis Enhanced Fan-Out' },
+      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon SageMaker ML Lineage Tracking automatically creates and stores a queryable graph of ML workflow steps—linking S3 datasets, processing jobs, training runs, hyperparameters, and model artifacts for governance and reproducibility.',
+      id: 'Amazon SageMaker ML Lineage Tracking otomatis mencatat dan menyimpan graf lineage alur kerja ML—menghubungkan dataset S3, job preprocessing, pelatihan, hyperparameter, dan artefak model untuk audit dan reproduksibilitas.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Transfer Acceleration speeds up file uploads and does not track ML lineage.', id: 'S3 Transfer Acceleration mempercepat upload file, bukan melacak lineage ML.' },
+      { en: 'Kinesis Enhanced Fan-Out accelerates stream consumers and has nothing to do with ML provenance.', id: 'Kinesis Enhanced Fan-Out untuk throughput baca stream, bukan lineage model ML.' },
+      { en: 'Cost Explorer analyzes AWS billing trends, not ML dataset-to-model lineage.', id: 'Cost Explorer hanya menganalisis tren biaya AWS.' }
+    ],
+    keywords: [
+      ['end-to-end provenance tracing', 'pelacakan asal-usul dataset & model ML', 'Amazon SageMaker ML Lineage Tracking'],
+      ['S3 dataset version, preprocessing job, hyperparameters, and model artifact', 'graf lineage eksperimen SageMaker', 'SageMaker ML Lineage Tracking']
+    ],
+    tip: {
+      en: 'Track ML dataset → preprocessing → training → model artifact lineage → Amazon SageMaker ML Lineage Tracking.',
+      id: 'Lacak lineage dataset → preprocessing → training → model ML → Amazon SageMaker ML Lineage Tracking.'
+    }
+  },
+  {
+    id: 'dea-d2-32',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A company wants to build a RAG (Retrieval-Augmented Generation) pipeline over 200,000 internal PDF and Markdown policy documents stored in Amazon S3. They want AWS to automatically handle document chunking, vector embedding generation, and syncing embeddings into a vector store (such as OpenSearch Serverless or Aurora pgvector) with the LEAST custom code. Which service should they use?',
+      id: 'Sebuah perusahaan ingin membangun pipeline RAG (Retrieval-Augmented Generation) atas 200.000 dokumen kebijakan PDF dan Markdown internal di Amazon S3. Mereka ingin AWS otomatis menangani chunking dokumen, pembuatan vector embedding, dan sinkronisasi embedding ke vector store (seperti OpenSearch Serverless atau Aurora pgvector) dengan kode kustom PALING sedikit. Layanan mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'AWS Glue Crawlers with a custom Grok classifier', id: 'AWS Glue Crawlers dengan custom Grok classifier' },
+      { en: 'Amazon Bedrock Knowledge Bases', id: 'Amazon Bedrock Knowledge Bases' },
+      { en: 'Amazon Redshift Spectrum', id: 'Amazon Redshift Spectrum' },
+      { en: 'Amazon Quick (QuickSight) SPICE', id: 'Amazon Quick (QuickSight) SPICE' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Bedrock Knowledge Bases fully manages end-to-end vectorization for RAG: ingesting documents from S3, splitting them into chunks, generating dense vector embeddings with foundation embedding models, and syncing them into supported vector stores.',
+      id: 'Amazon Bedrock Knowledge Bases mengelola penuh alur vektorisasi RAG secara otomatis: menarik dokumen dari S3, melakukan chunking, membuat vector embeddings dengan model embedding, dan menyinkronkannya ke vector store.'
+    },
+    wrong: [
+      { en: 'Glue Crawlers catalog tabular schemas and do not chunk PDFs or generate semantic vector embeddings.', id: 'Glue Crawlers hanya mengatalog skema tabel, tidak melakukan chunking PDF atau membuat vector embeddings.' },
+      { en: '', id: '' },
+      { en: 'Redshift Spectrum queries structured S3 tables via SQL rather than vectorizing PDFs for RAG.', id: 'Redshift Spectrum men-query tabel terstruktur di S3, bukan melakukan vektorisasi dokumen PDF.' },
+      { en: 'QuickSight SPICE is an in-memory BI analytics cache, not a document vectorization service.', id: 'SPICE di Quick (QuickSight) adalah cache BI visualisasi, bukan layanan vektorisasi dokumen.' }
+    ],
+    keywords: [
+      ['automatically handle document chunking, vector embedding generation', 'otomasi chunking & embedding untuk RAG', 'Amazon Bedrock Knowledge Bases'],
+      ['syncing embeddings into a vector store', 'sinkronisasi S3 → vector store tanpa kode berat', 'Amazon Bedrock Knowledge Bases']
+    ],
+    tip: {
+      en: 'Managed S3 document chunking + vector embeddings + vector store sync for RAG → Amazon Bedrock Knowledge Bases.',
+      id: 'Otomasi chunking dokumen S3 + embedding + sinkronisasi vector store → Amazon Bedrock Knowledge Bases.'
+    }
+  },
+  {
+    id: 'dea-d2-33',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A streaming platform ingests Avro events through Amazon MSK and Kinesis Data Streams from 30 microservice teams. Occasionally a producer pushes a breaking field-type change that crashes downstream Spark jobs. How can the data engineer centrally enforce schema compatibility rules (such as BACKWARD compatibility) as schemas evolve?',
+      id: 'Sebuah platform streaming menarik event Avro lewat Amazon MSK dan Kinesis Data Streams dari 30 tim microservice. Kadang seorang produser mengirim perubahan tipe kolom yang merusak (breaking change) hingga membuat job Spark hilir crash. Bagaimana data engineer menegakkan aturan kompatibilitas skema (seperti BACKWARD compatibility) secara terpusat saat skema berevolusi?'
+    },
+    options: [
+      { en: 'Store manual Word documents describing schemas in an S3 bucket.', id: 'Simpan dokumen Word manual berisi skema di dalam bucket S3.' },
+      { en: 'Disable Avro serialization and switch all producers to unstructured plain text.', id: 'Matikan serialisasi Avro dan pindahkan semua produser ke teks polos tanpa struktur.' },
+      { en: 'Use AWS Glue Schema Registry to centrally register Avro schemas, enforce compatibility modes (e.g., BACKWARD/FULL), and validate records at producer/consumer serialization time.', id: 'Gunakan AWS Glue Schema Registry untuk mendaftarkan skema Avro secara terpusat, menegakkan mode kompatibilitas (mis. BACKWARD/FULL), dan memvalidasi record saat serialisasi produser/konsumer.' },
+      { en: 'Run Redshift ANALYZE on the MSK brokers every hour.', id: 'Jalankan Redshift ANALYZE pada broker MSK tiap jam.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Glue Schema Registry integrates natively with MSK, Kinesis Data Streams, Managed Service for Apache Flink, and Glue to version Avro/JSON/Protobuf schemas and reject incompatible breaking schema changes automatically.',
+      id: 'AWS Glue Schema Registry terintegrasi native dengan MSK, Kinesis Data Streams, Managed Flink, dan Glue untuk membuat versi skema Avro/JSON/Protobuf serta menolak perubahan skema yang melanggar aturan kompatibilitas secara otomatis.'
+    },
+    wrong: [
+      { en: 'Word documents cannot programmatically validate or reject breaking event payloads at runtime.', id: 'Dokumen Word tidak bisa memvalidasi atau memblokir payload rusak secara otomatis saat runtime.' },
+      { en: 'Removing schemas makes breaking changes even harder to detect and parse downstream.', id: 'Menghapus skema justru membuat perubahan rusak makin sulit dideteksi.' },
+      { en: '', id: '' },
+      { en: 'Redshift ANALYZE only updates Redshift table statistics and does not interact with MSK.', id: 'Redshift ANALYZE hanya untuk statistik tabel Redshift, tidak berhubungan dengan MSK.' }
+    ],
+    keywords: [
+      ['Avro events through Amazon MSK and Kinesis', 'evolusi skema streaming Avro/JSON', 'AWS Glue Schema Registry'],
+      ['centrally enforce schema compatibility rules', 'validasi BACKWARD/FULL compatibility', 'AWS Glue Schema Registry']
+    ],
+    tip: {
+      en: 'Centrally validate & evolve streaming Avro/JSON schemas across MSK & Kinesis → AWS Glue Schema Registry.',
+      id: 'Validasi & evolusi skema streaming Avro/JSON terpusat di MSK/Kinesis → AWS Glue Schema Registry.'
+    }
+  },
+  {
+    id: 'dea-d2-34',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'An AWS Glue job ingests deeply nested JSON order documents (containing arrays of line items and nested shipping structs) from Amazon S3 and needs to flatten them into relational tables ready for Amazon Redshift loading with minimal custom PySpark code. Which built-in AWS Glue DynamicFrame transform is designed for this?',
+      id: 'Sebuah job AWS Glue menarik dokumen pesanan JSON bersarang dalam (berisi array line items dan struct pengiriman bertingkat) dari Amazon S3 dan perlu meratakannya menjadi tabel relasional siap muat ke Amazon Redshift dengan kode PySpark kustom minimal. Transformasi bawaan AWS Glue DynamicFrame mana yang dirancang untuk ini?'
+    },
+    options: [
+      { en: 'DropNullFields', id: 'DropNullFields' },
+      { en: 'ApplyMapping only', id: 'ApplyMapping saja' },
+      { en: 'Filter', id: 'Filter' },
+      { en: 'Relationalize', id: 'Relationalize' }
+    ],
+    answer: 3,
+    why: {
+      en: 'The AWS Glue Relationalize transform automatically un-nests complex nested JSON structures and pivots nested arrays into separate normalized relational DynamicFrames linked by generated keys—ideal before loading into Redshift or RDS.',
+      id: 'Transformasi AWS Glue Relationalize secara otomatis meratakan struktur JSON bersarang kompleks dan memecah array bersarang menjadi beberapa tabel relasional DynamicFrame terhubung oleh key—sangat pas sebelum dimuat ke Redshift atau RDS.'
+    },
+    wrong: [
+      { en: 'DropNullFields only removes columns whose values are entirely null; it does not flatten nested arrays into child tables.', id: 'DropNullFields hanya membuang kolom yang seluruh isinya null, tidak meratakan array bersarang.' },
+      { en: 'ApplyMapping renames or casts known fields but does not automatically pivot nested arrays into normalized child tables.', id: 'ApplyMapping hanya mengganti nama/tipe kolom, tidak otomatis memecah array bersarang menjadi tabel anak.' },
+      { en: 'Filter removes rows based on a predicate rather than flattening nested JSON schemas.', id: 'Filter hanya menyaring baris, bukan meratakan skema JSON bersarang.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['deeply nested JSON order documents (containing arrays', 'JSON bersarang dengan array', 'AWS Glue Relationalize'],
+      ['flatten them into relational tables ready for Amazon Redshift', 'pecah jadi tabel relasional otomatis', 'DynamicFrame Relationalize']
+    ],
+    tip: {
+      en: 'Flatten deeply nested JSON + arrays into relational tables in AWS Glue → Relationalize transform.',
+      id: 'Ratakan JSON bersarang + array menjadi tabel relasional di AWS Glue → transformasi Relationalize.'
+    }
+  },
+  {
+    id: 'dea-d2-35',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A data engineer designs a new Amazon DynamoDB table storing millions of IoT sensor readings per hour. If the engineer chooses sensor_type (only 3 distinct values: temp, pressure, humidity) as the partition key, what performance issue will occur and how should the key design be improved?',
+      id: 'Seorang data engineer merancang tabel Amazon DynamoDB baru yang menyimpan jutaan pembacaan sensor IoT per jam. Jika ia memilih sensor_type (hanya punya 3 nilai unik: temp, pressure, humidity) sebagai partition key, masalah performa apa yang akan terjadi dan bagaimana desain key harus diperbaiki?'
+    },
+    options: [
+      { en: 'DynamoDB will compress all 3 partition keys into a single S3 Parquet file.', id: 'DynamoDB akan mengompresi ketiga partition key menjadi satu file Parquet S3.' },
+      { en: 'Low partition key cardinality will create hot partitions and write throttling; use a high-cardinality partition key (such as sensor_id or composite sensor_type#device_id) paired with a timestamp sort key.', id: 'Kardinalitas partition key yang rendah akan memicu hot partitions dan throttling tulis; gunakan partition key berkardinalitas tinggi (seperti sensor_id atau gabungan sensor_type#device_id) dipadukan dengan sort key timestamp.' },
+      { en: 'The table will automatically reject writes whenever more than 3 items exist.', id: 'Tabel akan otomatis menolak penulisan bila jumlah item melebihi 3.' },
+      { en: 'Using only 3 distinct partition keys guarantees maximum write throughput across all storage partitions.', id: 'Memakai hanya 3 partition key unik menjamin throughput tulis maksimum di semua partisi penyimpanan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'DynamoDB distributes traffic by hashing the partition key. Having only 3 distinct values concentrates millions of writes onto at most 3 partitions (hot partitions), triggering throttling. A high-cardinality partition key (like device_id or salted composite key) plus a timestamp sort key spreads traffic evenly and enables efficient time-range queries.',
+      id: 'DynamoDB mendistribusikan trafik dengan meng-hash partition key. Hanya memiliki 3 nilai unik memusatkan jutaan tulis ke maksimal 3 partisi (hot partitions) yang memicu throttling. Partition key berkardinalitas tinggi (seperti sensor_id) ditambah sort key timestamp menyebarkan beban merata sekaligus mendukung range query waktu.'
+    },
+    wrong: [
+      { en: 'DynamoDB does not store live table partitions as S3 Parquet files.', id: 'DynamoDB tidak menyimpan partisi tabel aktif sebagai file Parquet S3.' },
+      { en: '', id: '' },
+      { en: 'DynamoDB allows many items per partition key when a sort key is present; the issue is throughput concentration (hot partitions), not a 3-item limit.', id: 'DynamoDB bisa menyimpan banyak item per partition key; masalahnya adalah konsentrasi beban (hot partition), bukan batas 3 item.' },
+      { en: 'Low cardinality does the exact opposite—it bottlenecks write throughput onto very few partitions.', id: 'Kardinalitas rendah justru sebaliknya—menumpuk beban tulis ke segelintir partisi saja.' }
+    ],
+    keywords: [
+      ['only 3 distinct values', 'partition key kardinalitas sangat rendah', 'Hot partitions & throttling di DynamoDB'],
+      ['millions of IoT sensor readings per hour', 'butuh distribusi tulis merata', 'High-cardinality partition key (sensor_id) + timestamp sort key']
+    ],
+    tip: {
+      en: 'DynamoDB key design: always choose a high-cardinality partition key to spread traffic evenly and avoid hot partitions.',
+      id: 'Desain key DynamoDB: selalu pilih partition key berkardinalitas tinggi untuk mencegah hot partition.'
+    }
   }
 ];
