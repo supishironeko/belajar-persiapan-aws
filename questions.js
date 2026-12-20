@@ -76,8 +76,8 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.1",
     q: {
-      en: "An internal HR application invokes an ML model only a few times a day with long idle periods between requests. The team can tolerate brief cold-start latency and wants to pay only for the compute used during inference. Which SageMaker inference option BEST meets these requirements?",
-      id: "Aplikasi HR internal hanya memanggil model ML beberapa kali sehari dengan jeda kosong yang lama. Tim bisa mentoleransi sedikit jeda cold-start dan ingin membayar hanya saat inference berjalan. Opsi inference SageMaker mana yang PALING sesuai?"
+      en: "An internal HR application invokes an ML model only a few times a day with long idle periods between requests. The team can tolerate brief cold-start latency and wants to pay only for the compute used during inference. Which Amazon SageMaker AI inference option BEST meets these requirements?",
+      id: "Aplikasi HR internal hanya memanggil model ML beberapa kali sehari dengan jeda kosong yang lama. Tim bisa mentoleransi sedikit jeda cold-start dan ingin membayar hanya saat inference berjalan. Opsi inference Amazon SageMaker AI mana yang PALING sesuai?"
     },
     options: [
       { en: "Serverless inference", id: "Serverless inference" },
@@ -87,8 +87,8 @@ window.QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: "SageMaker Serverless Inference automatically provisions, scales, and turns off compute capacity based on incoming traffic, so you pay only when requests run. It is ideal for intermittent, unpredictable workloads that can tolerate short cold starts.",
-      id: "SageMaker Serverless Inference otomatis menyalakan dan mematikan compute sesuai traffic, jadi kamu hanya bayar saat ada permintaan. Cocok banget untuk beban kerja jarang yang tidak keberatan dengan sedikit cold start."
+      en: "Amazon SageMaker AI Serverless Inference automatically provisions, scales, and turns off compute capacity based on incoming traffic, so you pay only when requests run. It is ideal for intermittent, unpredictable workloads that can tolerate short cold starts.",
+      id: "Amazon SageMaker AI Serverless Inference otomatis menyalakan dan mematikan compute sesuai traffic, jadi kamu hanya bayar saat ada permintaan. Cocok banget untuk beban kerja jarang yang tidak keberatan dengan sedikit cold start."
     },
     wrong: [
       { en: "", id: "" },
@@ -430,8 +430,8 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "Amazon SageMaker Model Monitor continuously monitors ML models in production to detect data quality drift, model quality degradation, bias drift, and feature attribution drift, alerting teams when retraining is needed.",
-      id: "Amazon SageMaker Model Monitor memantau model ML secara terus-menerus di produksi untuk mendeteksi data drift dan penurunan kualitas model, lalu memberi peringatan saat perlu re-training."
+      en: "Amazon SageMaker Model Monitor continuously monitors ML models in production to detect data quality drift and model quality degradation (and integrates with SageMaker Clarify to monitor bias drift and feature attribution drift), alerting teams when retraining is needed.",
+      id: "Amazon SageMaker Model Monitor memantau model ML secara terus-menerus di produksi untuk mendeteksi data quality drift dan penurunan kualitas model (serta bekerja bersama SageMaker Clarify untuk memantau bias drift dan feature attribution drift), lalu memberi peringatan saat perlu re-training."
     },
     wrong: [
       { en: "SageMaker JumpStart is a hub for discovering and deploying pre-trained models, not monitoring live endpoint drift.", id: "SageMaker JumpStart adalah hub model pre-trained siap deploy, bukan alat monitoring drift." },
@@ -2265,14 +2265,14 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.1",
     q: {
-      en: "An engineering team evaluates two models for classifying support emails into five folders. Both achieve 95% accuracy: Model A is a compact specialized model requiring minimal compute, while Model B is a massive general-purpose LLM requiring 15 times more GPU energy per request. Guided by Responsible AI environmental sustainability practices, which choice is BEST?",
-      id: "Tim engineering membandingkan dua model untuk mengklasifikasikan email support ke lima folder. Keduanya sama-sama mencapai akurasi 95%: Model A berukuran kecil dan hemat compute, sedangkan Model B adalah LLM raksasa yang butuh energi GPU 15 kali lebih besar per request. Sesuai prinsip sustainability Responsible AI, mana pilihan TERBAIK?"
+      en: "An engineering team evaluates two models for classifying support emails into five folders. Both achieve 95% accuracy: Model 1 is a compact specialized model requiring minimal compute, while Model 2 is a massive general-purpose LLM requiring 15 times more GPU energy per request. Guided by Responsible AI environmental sustainability practices, which choice is BEST?",
+      id: "Tim engineering membandingkan dua model untuk mengklasifikasikan email support ke lima folder. Keduanya sama-sama mencapai akurasi 95%: Model 1 berukuran kecil dan hemat compute, sedangkan Model 2 adalah LLM raksasa yang butuh energi GPU 15 kali lebih besar per request. Sesuai prinsip sustainability Responsible AI, mana pilihan TERBAIK?"
     },
     options: [
-      { en: "Choose Model B because a larger general-purpose LLM has broader world knowledge even though it uses 15x more energy", id: "Pilih Model B karena LLM umum yang besar punya wawasan lebih luas meski memakai energi 15x lebih besar" },
-      { en: "Ensemble Model A and Model B together on every email to add prediction redundancy", id: "Gabungkan (ensemble) Model A dan Model B di setiap email untuk redundansi prediksi" },
-      { en: "Deploy Model B with Provisioned Throughput so dedicated GPUs stay continuously allocated for the classifier", id: "Deploy Model B dengan Provisioned Throughput agar GPU khusus selalu aktif terus untuk classifier ini" },
-      { en: "Choose Model A to minimize energy consumption and environmental footprint while meeting accuracy goals", id: "Pilih Model A untuk meminimalkan konsumsi energi dan jejak lingkungan sambil tetap memenuhi target akurasi" }
+      { en: "Choose Model 2 because a larger general-purpose LLM has broader world knowledge even though it uses 15x more energy", id: "Pilih Model 2 karena LLM umum yang besar punya wawasan lebih luas meski memakai energi 15x lebih besar" },
+      { en: "Ensemble Model 1 and Model 2 together on every email to add prediction redundancy", id: "Gabungkan (ensemble) Model 1 dan Model 2 di setiap email untuk redundansi prediksi" },
+      { en: "Deploy Model 2 with Provisioned Throughput so dedicated GPUs stay continuously allocated for the classifier", id: "Deploy Model 2 dengan Provisioned Throughput agar GPU khusus selalu aktif terus untuk classifier ini" },
+      { en: "Choose Model 1 to minimize energy consumption and environmental footprint while meeting accuracy goals", id: "Pilih Model 1 untuk meminimalkan konsumsi energi dan jejak lingkungan sambil tetap memenuhi target akurasi" }
     ],
     answer: 3,
     why: {
@@ -2281,8 +2281,8 @@ window.QUESTIONS = [
     },
     wrong: [
       { en: "Choosing an oversized general-purpose LLM when a compact model already hits the same 95% accuracy burns 15x more GPU energy for no quality benefit, violating sustainability practices.", id: "Memakai LLM raksasa saat model kecil sudah mencapai akurasi 95% yang sama hanya memboroskan energi GPU 15x lipat tanpa manfaat akurasi." },
-      { en: "Ensembling both models on every email consumes even more compute and power than Model B alone without improving the already-matched 95% accuracy.", id: "Menjalankan ensemble kedua model sekaligus justru mengonsumsi lebih banyak energi dibanding Model B saja tanpa menambah akurasi." },
-      { en: "Reserving dedicated Provisioned Throughput GPUs for oversized Model B keeps heavy compute running 24/7 for a simple 5-folder classification task that compact Model A already solves.", id: "Memesan Provisioned Throughput GPU terus-menerus untuk Model B yang terlalu besar sangat boros energi untuk tugas klasifikasi 5 folder sederhana." },
+      { en: "Ensembling both models on every email consumes even more compute and power than Model 2 alone without improving the already-matched 95% accuracy.", id: "Menjalankan ensemble kedua model sekaligus justru mengonsumsi lebih banyak energi dibanding Model 2 saja tanpa menambah akurasi." },
+      { en: "Reserving dedicated Provisioned Throughput GPUs for oversized Model 2 keeps heavy compute running 24/7 for a simple 5-folder classification task that compact Model 1 already solves.", id: "Memesan Provisioned Throughput GPU terus-menerus untuk Model 2 yang terlalu besar sangat boros energi untuk tugas klasifikasi 5 folder sederhana." },
       { en: "", id: "" }
     ],
     keywords: [
