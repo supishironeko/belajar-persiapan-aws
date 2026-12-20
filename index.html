@@ -309,7 +309,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 .splash[hidden]{display:none}
 .splash.is-leaving{opacity:0;pointer-events:none}
 .splash-inner{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;animation:aifSplashIn .42s cubic-bezier(.22,1,.36,1) both}
-.splash-inner.is-chooser{max-width:760px}
+.splash-inner.is-chooser{max-width:960px}
 .splash-brand{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .splash-logo{width:min(308px,84vw);height:auto;display:block}
 .splash-tagline{margin:0;color:#c7d0d7;font-size:15px;line-height:1.45;max-width:34ch}
@@ -371,8 +371,13 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 .chooser-head{text-align:center;display:flex;flex-direction:column;gap:6px}
 .chooser-title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,4.5vw,32px);font-weight:700;color:#fff;margin:0;line-height:1.15}
 .chooser-sub{margin:0;color:#b9c3cc;font-size:15px;line-height:1.45}
-.chooser-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.track-card{position:relative;width:100%;min-height:180px;padding:20px;border-radius:14px;border:1.5px solid #2f363c;background:#15181c;color:#eef1f3;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease}
+.chooser-groups{width:100%;display:flex;flex-direction:column;gap:22px}
+.chooser-group{width:100%;display:flex;flex-direction:column;gap:12px}
+.chooser-group-head{display:flex;align-items:center;gap:12px}
+.chooser-group-title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#b9c3cc;margin:0;white-space:nowrap}
+.chooser-group-head::after{content:"";flex:1 1 auto;height:1px;background:#2a3036}
+.chooser-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
+.track-card{position:relative;width:100%;min-height:180px;padding:18px;border-radius:14px;border:1.5px solid #2f363c;background:#15181c;color:#eef1f3;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease}
 .track-card:hover{border-color:#ff5c50;background:#1a1f24;transform:translateY(-2px)}
 .track-card:focus-visible{outline:2px solid #ff5c50;outline-offset:3px;border-color:#ff5c50}
 .track-card.is-selected{border-color:#ff5c50;background:#191d22;box-shadow:0 0 0 1px rgba(255,92,80,.35),0 14px 34px rgba(0,0,0,.4)}
@@ -414,7 +419,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
     <div class="splash-brand">
       <h2 class="sr-only" id="splash-title">Belajar Persiapan AWS</h2>
       <img class="splash-logo" src="assets/logo-site.svg" alt="Belajar Persiapan AWS" width="320" height="68">
-      <p class="splash-tagline">Persiapan sertifikasi AWS: AI Practitioner &amp; Cloud Practitioner</p>
+      <p class="splash-tagline">Panduan belajar interaktif sertifikasi AWS dalam bahasa Indonesia</p>
     </div>
 
     <p class="splash-status" id="auth-splash-status" role="status" aria-live="polite" hidden></p>
@@ -429,26 +434,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
         <h2 class="chooser-title" id="chooser-title">Mau belajar apa hari ini?</h2>
         <p class="chooser-sub">Pilih jalur sertifikasi AWS yang ingin kamu pelajari.</p>
       </div>
-      <div class="chooser-grid" role="group" aria-labelledby="chooser-title">
-        <button type="button" class="track-card" id="choose-track-aif" data-track-choice="aif">
-          <div class="track-card-badges">
-            <span class="track-card-pill last" data-last-badge="aif" hidden>Terakhir dipilih</span>
-          </div>
-          <img class="track-card-logo" src="assets/logo-aif.svg" alt="" width="280" height="68">
-          <span class="track-card-title">AWS Certified AI Practitioner (AIF-C01)</span>
-          <span class="track-card-desc">Peta 5 domain AI/ML &amp; GenAI, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.</span>
-          <span class="track-card-cta">Mulai belajar →</span>
-        </button>
-        <button type="button" class="track-card" id="choose-track-clf" data-track-choice="clf">
-          <div class="track-card-badges">
-            <span class="track-card-pill last" data-last-badge="clf" hidden>Terakhir dipilih</span>
-          </div>
-          <img class="track-card-logo" src="assets/logo-clf.svg" alt="" width="280" height="68">
-          <span class="track-card-title">AWS Certified Cloud Practitioner (CLF-C02)</span>
-          <span class="track-card-desc">Peta 4 domain fondasi AWS Cloud, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.</span>
-          <span class="track-card-cta">Mulai belajar →</span>
-        </button>
-      </div>
+      <div class="chooser-groups" id="chooser-groups"></div>
       <div class="chooser-actions" id="chooser-actions" hidden>
         <button type="button" class="chooser-close-btn" id="chooser-close-btn">Kembali ke materi</button>
       </div>
@@ -928,6 +914,7 @@ window.TRACK_AIF={code:'AIF-C01',name:'AWS Certified AI Practitioner',domains:D,
 </dialog>
 
 <script src="config.js"></script>
+<script src="tracks/registry.js"></script>
 <script src="auth.js"></script>
 <script src="questions.js"></script>
 <script src="mindmap.js"></script>

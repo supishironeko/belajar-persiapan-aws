@@ -4,7 +4,17 @@
 
   var STORAGE_KEY = 'aif_c01_auth';
   var TRACK_STORAGE_KEY = 'aws_prep_track';
-  var VALID_TRACKS = { aif: true, clf: true };
+  var registry = window.TRACK_REGISTRY || null;
+  var DEFAULT_TRACK = (registry && registry.defaultKey) || 'aif';
+  var VALID_TRACKS = {};
+  if (registry && typeof registry.getAll === 'function') {
+    var regTracks = registry.getAll();
+    for (var r = 0; r < regTracks.length; r++) {
+      VALID_TRACKS[regTracks[r].key] = true;
+    }
+  } else {
+    VALID_TRACKS[DEFAULT_TRACK] = true;
+  }
   var REQUEST_TIMEOUT_MS = 15000;
   var GREET_DELAY_MS = 1000;
   var FADE_DURATION_MS = 320;
@@ -262,9 +272,10 @@
   var greetSubEl = document.getElementById('auth-greeting-sub');
   var cardEl = document.getElementById('auth-card');
   var chooserEl = document.getElementById('track-chooser');
+  var chooserGroupsEl = document.getElementById('chooser-groups');
   var chooserActionsEl = document.getElementById('chooser-actions');
   var chooserCloseBtn = document.getElementById('chooser-close-btn');
-  var trackCards = chooserEl ? Array.prototype.slice.call(chooserEl.querySelectorAll('[data-track-choice]')) : [];
+  var trackCards = [];
   var disabledNoticeEl = document.getElementById('auth-disabled-notice');
   var serverErrEl = document.getElementById('auth-server-err');
 
@@ -358,7 +369,7 @@
         if (chooserCanCancel) {
           dismissSplash();
         } else {
-          selectTrackAndEnter(loadSavedTrack() || document.body.dataset.track || 'aif');
+          selectTrackAndEnter(loadSavedTrack() || document.body.dataset.track || DEFAULT_TRACK);
         }
       } else if (splashMode === 'auth' && canUseGuest && !isSubmitting && !isGreeting) {
         if (loginInitiatedFromNav) {
@@ -398,11 +409,98 @@
      TRACK SELECTION & PERSISTENCE
      ========================================================= */
 
+  function renderChooserCards() {
+    if (!chooserGroupsEl || !registry || typeof registry.getGroupedByLevel !== 'function') {
+      trackCards = chooserEl ? Array.prototype.slice.call(chooserEl.querySelectorAll('[data-track-choice]')) : [];
+      return;
+    }
+
+    var groups = registry.getGroupedByLevel();
+    chooserGroupsEl.textContent = '';
+
+    for (var g = 0; g < groups.length; g++) {
+      var group = groups[g];
+      var section = document.createElement('section');
+      section.className = 'chooser-group';
+      var headingId = 'chooser-level-' + group.level.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      section.setAttribute('aria-labelledby', headingId);
+
+      var head = document.createElement('div');
+      head.className = 'chooser-group-head';
+      var title = document.createElement('h3');
+      title.className = 'chooser-group-title';
+      title.id = headingId;
+      title.textContent = group.level;
+      head.appendChild(title);
+      section.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'chooser-grid';
+      grid.setAttribute('role', 'group');
+      grid.setAttribute('aria-labelledby', headingId);
+
+      for (var t = 0; t < group.tracks.length; t++) {
+        var tr = group.tracks[t];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'track-card';
+        btn.id = 'choose-track-' + tr.key;
+        btn.setAttribute('data-track-choice', tr.key);
+
+        var badges = document.createElement('div');
+        badges.className = 'track-card-badges';
+        var lastPill = document.createElement('span');
+        lastPill.className = 'track-card-pill last';
+        lastPill.setAttribute('data-last-badge', tr.key);
+        lastPill.hidden = true;
+        lastPill.textContent = 'Terakhir dipilih';
+        badges.appendChild(lastPill);
+        btn.appendChild(badges);
+
+        if (tr.logo) {
+          var img = document.createElement('img');
+          img.className = 'track-card-logo';
+          img.src = tr.logo;
+          img.alt = '';
+          img.width = 280;
+          img.height = 68;
+          btn.appendChild(img);
+        }
+
+        var cardTitle = document.createElement('span');
+        cardTitle.className = 'track-card-title';
+        cardTitle.textContent = tr.name + ' (' + tr.code + ')';
+        btn.appendChild(cardTitle);
+
+        if (tr.desc) {
+          var cardDesc = document.createElement('span');
+          cardDesc.className = 'track-card-desc';
+          cardDesc.textContent = tr.desc;
+          btn.appendChild(cardDesc);
+        }
+
+        var cta = document.createElement('span');
+        cta.className = 'track-card-cta';
+        cta.textContent = 'Mulai belajar →';
+        btn.appendChild(cta);
+
+        grid.appendChild(btn);
+      }
+
+      section.appendChild(grid);
+      chooserGroupsEl.appendChild(section);
+    }
+
+    trackCards = Array.prototype.slice.call(chooserGroupsEl.querySelectorAll('[data-track-choice]'));
+  }
+
+  renderChooserCards();
+
   function updateChooserSelection() {
     if (!chooserEl) return;
     var saved = loadSavedTrack();
     var active = document.body.dataset.track;
-    var highlighted = (VALID_TRACKS[active] ? active : null) || saved || 'aif';
+    var highlighted = (VALID_TRACKS[active] ? active : null) || saved || DEFAULT_TRACK;
 
     for (var i = 0; i < trackCards.length; i++) {
       var card = trackCards[i];
@@ -422,7 +520,7 @@
   }
 
   function applyTrack(trackId, persist) {
-    var next = VALID_TRACKS[trackId] ? trackId : 'aif';
+    var next = VALID_TRACKS[trackId] ? trackId : DEFAULT_TRACK;
     document.body.dataset.track = next;
     if (persist) {
       saveTrack(next);
@@ -437,7 +535,7 @@
   }
 
   function selectTrackAndEnter(trackId) {
-    var next = VALID_TRACKS[trackId] ? trackId : 'aif';
+    var next = VALID_TRACKS[trackId] ? trackId : DEFAULT_TRACK;
     var changed = document.body.dataset.track !== next;
     applyTrack(next, true);
     dismissSplash({ scrollToTop: changed, focusTrack: changed });
@@ -450,7 +548,7 @@
 
   window.AWSPrep = {
     getTrack: function () {
-      return VALID_TRACKS[document.body.dataset.track] ? document.body.dataset.track : 'aif';
+      return VALID_TRACKS[document.body.dataset.track] ? document.body.dataset.track : DEFAULT_TRACK;
     },
     getSavedTrack: loadSavedTrack,
     setTrack: function (trackId) {
@@ -633,7 +731,7 @@
       }
 
       if (options && options.focusTrack) {
-        var activePanel = document.getElementById('track-' + (document.body.dataset.track || 'aif'));
+        var activePanel = document.getElementById('track-' + (document.body.dataset.track || DEFAULT_TRACK));
         var heading = activePanel ? activePanel.querySelector('h1') : null;
         if (heading) {
           if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
@@ -1144,7 +1242,7 @@
      ========================================================= */
 
   (function boot() {
-    applyTrack(loadSavedTrack() || 'aif', false);
+    applyTrack(loadSavedTrack() || DEFAULT_TRACK, false);
     selectTab('login');
     var stored = loadStoredSession();
 
