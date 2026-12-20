@@ -51,6 +51,11 @@
     light: 'Tema: Terang',
     dark: 'Tema: Gelap'
   };
+  const THEME_SHORT_LABELS = {
+    system: 'Tema',
+    light: 'Terang',
+    dark: 'Gelap'
+  };
   const THEME_NEXT_ARIA = {
     system: 'Mode tema saat ini Sistem. Klik untuk ganti ke Terang.',
     light: 'Mode tema saat ini Terang. Klik untuk ganti ke Gelap.',
@@ -72,7 +77,9 @@
     }
     const btn = document.getElementById('theme-toggle');
     if (btn) {
-      btn.textContent = THEME_LABELS[mode];
+      btn.innerHTML =
+        '<span class="theme-lbl-full">' + esc(THEME_LABELS[mode]) + '</span>' +
+        '<span class="theme-lbl-short" aria-hidden="true">' + esc(THEME_SHORT_LABELS[mode]) + '</span>';
       btn.setAttribute('aria-label', THEME_NEXT_ARIA[mode]);
       btn.dataset.mode = mode;
     }

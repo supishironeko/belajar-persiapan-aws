@@ -199,11 +199,72 @@ body[data-layout="study"] nav.links .study-brand-link:hover {
 }
 
 @media (max-width: 1023px) {
+  body[data-layout="study"] nav.links .nav-links {
+    display: none !important;
+  }
+
+  body[data-layout="study"] nav.links .nav-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
   body[data-layout="study"] nav.links .nav-track-label {
+    display: flex;
+    width: auto;
+    border-bottom: 0;
+    padding: 4px 0;
+  }
+
+  body[data-layout="study"] nav.links .nav-tools {
+    width: auto;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-block: 6px;
+  }
+
+  body[data-layout="study"] nav.links .nav-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  body[data-layout="study"] #theme-toggle .theme-lbl-full {
     display: none;
   }
-  body[data-layout="study"] nav.links .nav-links {
-    display: flex;
+
+  body[data-layout="study"] #theme-toggle .theme-lbl-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 719px) {
+  body[data-layout="study"] nav.links .nav-track-label {
+    display: none !important;
+  }
+
+  body[data-layout="study"] nav.links .nav-tools {
+    width: 100%;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 5px;
+    padding-block: 6px;
+  }
+
+  body[data-layout="study"] nav.links .nav-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  body[data-layout="study"] nav.links .nav-acct {
+    min-width: 0;
+  }
+
+  body[data-layout="study"] nav.links .nav-acct-btn {
+    max-width: 108px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -438,7 +499,7 @@ body[data-layout="study"] .study-content {
 }
 
 body[data-layout="study"] .study-content-wide {
-  max-width: 820px;
+  max-width: var(--study-measure);
 }
 
 body[data-layout="study"] .study-kicker {
@@ -827,6 +888,7 @@ body[data-layout="study"] .study-conn {
 }
 
 body[data-layout="study"] .study-diagrams {
+  max-width: var(--study-measure);
   margin-top: 32px;
   display: flex;
   flex-direction: column;
@@ -834,6 +896,7 @@ body[data-layout="study"] .study-diagrams {
 }
 
 body[data-layout="study"] .study-diagram {
+  max-width: 100%;
   margin: 0;
   padding: 0 0 28px;
   border-bottom: 1px solid var(--line);
@@ -893,7 +956,7 @@ body[data-layout="study"] .study-outline-desc {
 
 /* Flow numbered step list: horizontal line on desktop, vertical line on mobile */
 body[data-layout="study"] .study-flow {
-  max-width: 820px;
+  max-width: var(--study-measure);
   overflow-x: clip;
 }
 
@@ -1982,10 +2045,6 @@ body[data-layout="study"] .study-res-why {
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */
 @media (max-width: 900px) {
-  body[data-layout="study"] nav.links .nav-links {
-    border-bottom: 1px solid var(--line);
-  }
-
   body[data-layout="study"] .study-dict-search-wrap {
     top: 0;
   }
