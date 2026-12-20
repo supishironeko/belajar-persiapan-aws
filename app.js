@@ -1441,8 +1441,21 @@
       });
   }
 
+  function isStudyTrack(track) {
+    return Boolean(track && track.layout === 'study');
+  }
+
+  function syncBodyLayout(track) {
+    if (isStudyTrack(track)) {
+      document.body.dataset.layout = 'study';
+    } else {
+      delete document.body.dataset.layout;
+    }
+  }
+
   function activateTrack(trackKey) {
     const track = getTrackConfig(trackKey);
+    syncBodyLayout(track);
     ensureTrackPanel(track);
     setActivePanel(track.key);
 

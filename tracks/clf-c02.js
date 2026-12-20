@@ -3,6 +3,14 @@
 window.TRACK_CLF = {
   code: 'CLF-C02',
   name: 'AWS Certified Cloud Practitioner',
+  audience: 'Untuk siapa saja — baik peran non-teknis maupun teknis — yang ingin memahami dasar AWS Cloud, model keamanan, layanan inti, dan pengelolaan biayanya.',
+  examFacts: [
+    '65 soal (50 dinilai + 15 tidak dinilai)',
+    '90 menit',
+    'Skor lulus 700 (skala 100–1000)',
+    'USD 100'
+  ],
+  story: 'Keempat bab ini berjalan berurutan: mulai dari alasan bisnis dan prinsip desain di AWS Cloud, kunci akses serta keamanannya, pilih layanan compute, database, jaringan, dan storage yang sesuai, lalu atur tagihan serta paket dukungannya. Temuan dari pemantauan biaya dan kesehatan akun di Bab 4 kembali dipakai untuk menyempurnakan arsitektur di Bab 1.',
   note: 'Peta 4 domain fondasi AWS Cloud: konsep cloud, keamanan, layanan inti, serta tagihan dan dukungan.',
   hero: {
     title: 'Empat domain, satu alur cloud',
