@@ -3550,5 +3550,1095 @@ window.ANS_QUESTIONS = [
       en: 'Cut global TCP handshake latency + eliminate DNS TTL failover lag → AWS Global Accelerator.',
       id: 'Pangkas latensi handshake TCP global + hilangkan jeda failover TTL DNS → AWS Global Accelerator.'
     }
+  },
+
+  // ===================== DOMAIN 4: Network Security, Compliance, and Governance (32 questions) =====================
+  {
+    id: 'ans-d4-01',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An enterprise runs 25 spoke VPCs behind a central AWS Transit Gateway and routes all inter-VPC and internet egress traffic through a centralized Inspection VPC hosting AWS Network Firewall endpoints in AZ-a and AZ-b. Shortly after cutover, engineers notice that roughly half of all cross-AZ TCP connections time out after the initial SYN packet, even though the Network Firewall Suricata stateful rules explicitly allow the traffic. What critical configuration was missed?',
+      id: 'Sebuah perusahaan menjalankan 25 spoke VPC di belakang AWS Transit Gateway pusat dan mengarahkan seluruh trafik inter-VPC serta egress internet melalui Inspection VPC terpusat yang menjalankan endpoint AWS Network Firewall di AZ-a dan AZ-b. Sesaat setelah cutover, separuh koneksi TCP lintas AZ timeout setelah paket SYN pertama meskipun aturan stateful Suricata Network Firewall mengizinkannya. Konfigurasi krusial apa yang terlewat?'
+    },
+    options: [
+      { en: 'Enable Appliance Mode on the Transit Gateway VPC attachment for the Inspection VPC so both forward and return flows consistently route through the same AZ firewall endpoint.', id: 'Aktifkan Appliance Mode pada Transit Gateway VPC attachment untuk Inspection VPC agar aliran paket pergi dan pulang selalu melewati endpoint firewall di AZ yang sama.' },
+      { en: 'Disable stateful inspection in AWS Network Firewall and use stateless rules only.', id: 'Matikan stateful inspection di AWS Network Firewall dan gunakan stateless rules saja.' },
+      { en: 'Enable cross-zone load balancing on the Transit Gateway route table.', id: 'Aktifkan cross-zone load balancing pada Transit Gateway route table.' },
+      { en: 'Replace the Transit Gateway with a Direct Connect Gateway to guarantee symmetric routing.', id: 'Ganti Transit Gateway dengan Direct Connect Gateway untuk menjamin routing simetris.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'By default, Transit Gateway preserves AZ affinity independently per direction—meaning a packet from Spoke AZ-a goes to Inspection AZ-a, while the reply from Spoke AZ-b enters Inspection AZ-b, causing the stateful firewall in AZ-b to drop the unknown session. Enabling Appliance Mode on the Inspection VPC TGW attachment hashes the flow so both directions hit the exact same AZ firewall.',
+      id: 'Secara default, Transit Gateway menjaga afinitas AZ terpisah tiap arah—paket dari Spoke AZ-a masuk Inspection AZ-a, tapi balasan dari Spoke AZ-b masuk Inspection AZ-b sehingga firewall stateful AZ-b langsung membuangnya. Mengaktifkan Appliance Mode pada attachment TGW Inspection VPC menjamin aliran bolak-balik selalu masuk firewall di AZ yang sama.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Disabling stateful inspection breaks Suricata IDS/IPS and HTTPS SNI filtering; Appliance Mode fixes cross-AZ symmetry cleanly.', id: 'Mematikan stateful inspection merusak fitur IDS/IPS Suricata dan filter SNI; Appliance Mode menyelesaikan masalah simetri lintas AZ dengan bersih.' },
+      { en: 'Transit Gateway route tables do not have a "cross-zone load balancing" toggle—the exact feature is Appliance Mode on the VPC attachment.', id: 'TGW route table tidak punya opsi cross-zone load balancing—fitur resminya adalah Appliance Mode pada TGW VPC attachment.' },
+      { en: 'Direct Connect Gateway does not route VPC-to-VPC traffic at all.', id: 'Direct Connect Gateway sama sekali tidak merutekan trafik VPC-to-VPC.' }
+    ],
+    keywords: [
+      ['centralized Inspection VPC hosting AWS Network Firewall', 'inspeksi terpusat lewat TGW + firewall stateful', 'Aktifkan Appliance Mode pada TGW VPC attachment Inspection VPC'],
+      ['half of all cross-AZ TCP connections time out', 'asymmetric routing lintas AZ di-drop firewall stateful', 'TGW Appliance Mode menjaga simetri AZ']
+    ],
+    tip: {
+      en: 'Centralized Inspection VPC (Network Firewall or GWLB) behind TGW dropping cross-AZ flows → Enable Appliance Mode on the Inspection VPC TGW attachment!',
+      id: 'Inspection VPC terpusat di belakang TGW membuang koneksi lintas AZ → Aktifkan Appliance Mode pada TGW attachment Inspection VPC!'
+    }
+  },
+  {
+    id: 'ans-d4-02',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A security architect must filter outbound HTTPS traffic from private VPC subnets so EC2 workloads can only connect to an approved allowlist of partner FQDNs (for example, `api.trustedpartner.com`) and must run Suricata-compatible IPS signatures to drop command-and-control (C2) traffic—all using a fully managed AWS-native firewall without managing EC2 proxy servers. Which AWS service should be implemented?',
+      id: 'Seorang arsitek keamanan harus memfilter trafik HTTPS keluar dari private subnet VPC agar workload EC2 hanya bisa mengakses daftar FQDN mitra yang disetujui (mis. `api.trustedpartner.com`) sekaligus menjalankan signature IPS kompatibel Suricata untuk memblokir trafik C2—semuanya memakai firewall terkelola native AWS tanpa mengelola server proxy EC2. Layanan AWS mana yang harus diimplementasikan?'
+    },
+    options: [
+      { en: 'Amazon VPC Security Groups with FQDN outbound rules.', id: 'Amazon VPC Security Groups dengan aturan outbound berbasis FQDN.' },
+      { en: 'AWS Network Firewall configured with stateful domain list filtering (inspecting HTTP Host and HTTPS SNI) and Suricata-compatible IPS rule groups.', id: 'AWS Network Firewall yang dikonfigurasi dengan stateful domain list filtering (memeriksa HTTP Host & HTTPS SNI) serta Suricata-compatible IPS rule groups.' },
+      { en: 'AWS WAF attached to the VPC NAT Gateway.', id: 'AWS WAF yang dipasang ke NAT Gateway VPC.' },
+      { en: 'Network ACLs configured with Suricata signature deny rules.', id: 'Network ACL yang dikonfigurasi dengan aturan deny signature Suricata.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Network Firewall is a managed VPC firewall supporting both stateless 5-tuple rules and stateful Suricata-compatible IPS/domain-list rules (filtering outbound HTTP Host headers and HTTPS TLS SNI domain names) without managing third-party EC2 proxy instances.',
+      id: 'AWS Network Firewall adalah firewall VPC terkelola yang mendukung aturan stateless 5-tuple sekaligus stateful kompatibel Suricata untuk IDS/IPS dan filter domain keluar (HTTP Host / HTTPS SNI) tanpa mengelola server proxy EC2.'
+    },
+    wrong: [
+      { en: 'Security Groups only filter by IP CIDR, Prefix List, or SG ID—they do not support FQDN/SNI domain filtering or Suricata IPS signatures.', id: 'Security Group hanya memfilter berdasarkan IP CIDR, Prefix List, atau ID SG—tidak mendukung filter FQDN/SNI atau Suricata IPS.' },
+      { en: '', id: '' },
+      { en: 'AWS WAF inspects inbound Layer 7 web requests on CloudFront, ALB, API Gateway, AppSync, or Cognito—it cannot attach to a NAT Gateway for VPC egress.', id: 'AWS WAF hanya untuk trafik inbound L7 di CloudFront/ALB/API GW dan tidak bisa dipasang di NAT Gateway.' },
+      { en: 'Network ACLs are stateless L3/L4 IP/port filters and do not support Suricata IPS or domain inspection.', id: 'Network ACL adalah filter L3/L4 stateless berbasis IP/port dan tidak mendukung Suricata IPS atau inspeksi domain.' }
+    ],
+    keywords: [
+      ['approved allowlist of partner FQDNs', 'egress domain filtering HTTP Host / HTTPS SNI', 'AWS Network Firewall stateful domain list'],
+      ['Suricata-compatible IPS signatures', 'IDS/IPS stateful native AWS', 'AWS Network Firewall']
+    ],
+    tip: {
+      en: 'Managed AWS-native VPC egress FQDN/SNI filtering + Suricata IPS → AWS Network Firewall.',
+      id: 'Filter egress FQDN/SNI + Suricata IPS terkelola native AWS di VPC → AWS Network Firewall.'
+    }
+  },
+  {
+    id: 'ans-d4-03',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A security policy requires that every inbound internet packet arriving at a VPC Internet Gateway (IGW) must pass through an AWS Network Firewall (or GWLB endpoint) BEFORE reaching an internet-facing Application Load Balancer in the public subnet. How do you steer traffic arriving from an IGW through the firewall subnet before it reaches the ALB subnet?',
+      id: 'Kebijakan keamanan mewajibkan setiap paket internet masuk yang tiba di Internet Gateway (IGW) VPC harus melewati AWS Network Firewall (atau GWLB endpoint) SEBELUM menyentuh Application Load Balancer internet-facing di public subnet. Bagaimana cara membelokkan trafik dari IGW melewati subnet firewall sebelum masuk ke subnet ALB?'
+    },
+    options: [
+      { en: 'Attach a Security Group directly to the Internet Gateway pointing to the Network Firewall endpoint.', id: 'Pasang Security Group langsung ke Internet Gateway yang mengarah ke endpoint Network Firewall.' },
+      { en: 'Enable Appliance Mode on the Internet Gateway.', id: 'Aktifkan Appliance Mode pada Internet Gateway.' },
+      { en: 'Configure VPC Ingress Routing by creating a route table with an Edge Association attached to the Internet Gateway, adding a more specific route for the ALB subnet CIDR targeting the Network Firewall / GWLB endpoint (and routing return traffic from the ALB subnet back through the same firewall endpoint before the IGW).', id: 'Konfigurasikan VPC Ingress Routing dengan membuat route table ber-Edge Association pada Internet Gateway, menambahkan rute lebih spesifik untuk CIDR subnet ALB menuju endpoint Network Firewall / GWLB (serta mengarahkan trafik balik dari subnet ALB melewati endpoint firewall yang sama sebelum ke IGW).' },
+      { en: 'Move the ALB into a private subnet with a Private NAT Gateway.', id: 'Pindahkan ALB ke private subnet dengan Private NAT Gateway.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'VPC Ingress Routing lets you associate a route table directly with an Internet Gateway (Edge Association) and override the VPC local destination for specific subnet CIDRs (e.g., ALB public subnet → Network Firewall/GWLB endpoint), ensuring symmetric inline inspection of all inbound internet traffic.',
+      id: 'VPC Ingress Routing memungkinkan pemasangan route table langsung pada Internet Gateway (Edge Association) untuk mengarahkan CIDR subnet ALB ke endpoint Network Firewall / GWLB sebelum masuk ke ALB, dan trafik balik dari subnet ALB juga lewat firewall yang sama menuju IGW.'
+    },
+    wrong: [
+      { en: 'Internet Gateways do not support attaching Security Groups.', id: 'Internet Gateway tidak mendukung pemasangan Security Group.' },
+      { en: 'Appliance Mode is a Transit Gateway VPC attachment setting, not an Internet Gateway feature.', id: 'Appliance Mode adalah fitur Transit Gateway VPC attachment, bukan fitur Internet Gateway.' },
+      { en: '', id: '' },
+      { en: 'An internet-facing ALB requires public subnets with an IGW route, and a Private NAT Gateway has no internet connectivity.', id: 'ALB internet-facing membutuhkan public subnet dengan rute IGW, dan Private NAT Gateway tidak terhubung ke internet.' }
+    ],
+    keywords: [
+      ['arriving at a VPC Internet Gateway (IGW) must pass through an AWS Network Firewall', 'belokkan trafik masuk dari IGW ke firewall sebelum ALB', 'VPC Ingress Routing (IGW Edge Association route table)'],
+      ['BEFORE reaching an internet-facing Application Load Balancer', 'rute spesifik CIDR subnet ALB → Firewall/GWLBE', 'Edge Association pada IGW + rute balik simetris']
+    ],
+    tip: {
+      en: 'Inspect inbound IGW traffic BEFORE it reaches an ALB/EC2 → VPC Ingress Routing (Edge Association route table on the IGW)!',
+      id: 'Inspeksi trafik masuk dari IGW SEBELUM mencapai ALB/EC2 → VPC Ingress Routing (Edge Association route table di IGW)!'
+    }
+  },
+  {
+    id: 'ans-d4-04',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A company uses an Amazon S3 Gateway VPC Endpoint in its private data-processing subnets so EC2 workloads can upload sensitive datasets to corporate S3 buckets without touching the internet. However, a red-team test reveals that a compromised EC2 instance with an attacker IAM key can still exfiltrate sensitive files through the Gateway VPC Endpoint to an external attacker-owned S3 bucket in another AWS account. Which control blocks this exfiltration at the network boundary?',
+      id: 'Sebuah perusahaan memakai Amazon S3 Gateway VPC Endpoint di private subnet pemrosesan data agar EC2 dapat mengunggah dataset sensitif ke bucket S3 korporat tanpa menyentuh internet. Namun tes red-team menemukan instance EC2 yang terkompromi dengan access key penyerang tetap bisa membocorkan file sensitif lewat Gateway VPC Endpoint ke bucket S3 milik penyerang di akun AWS lain. Kontrol mana yang memblokir eksfiltrasi ini di batas jaringan?'
+    },
+    options: [
+      { en: 'Add a Network ACL deny rule blocking outbound port 443 to the attacker S3 bucket name.', id: 'Tambahkan aturan deny Network ACL yang memblokir outbound port 443 ke nama bucket S3 penyerang.' },
+      { en: 'Replace the Gateway VPC Endpoint with a NAT Gateway so S3 traffic leaves over the public internet.', id: 'Ganti Gateway VPC Endpoint dengan NAT Gateway agar trafik S3 keluar lewat internet publik.' },
+      { en: 'Enable AWS Shield Advanced on the S3 Gateway VPC Endpoint.', id: 'Aktifkan AWS Shield Advanced pada S3 Gateway VPC Endpoint.' },
+      { en: 'Attach a restrictive VPC Endpoint Policy on the S3 Gateway VPC Endpoint that allows s3:* ONLY when aws:ResourceOrgID matches the company AWS Organization ID (or explicitly lists approved corporate bucket ARNs) and aws:PrincipalOrgID matches the company Organization.', id: 'Pasang VPC Endpoint Policy ketat pada S3 Gateway VPC Endpoint yang hanya mengizinkan akses S3 jika aws:ResourceOrgID cocok dengan ID AWS Organization perusahaan (atau daftar ARN bucket korporat resmi) dan aws:PrincipalOrgID cocok dengan organisasi perusahaan.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'By default, a VPC Endpoint Policy allows full access (`*`) to any S3 bucket in any AWS account! Tightening the VPC Endpoint Policy with `aws:ResourceOrgID` (and `aws:PrincipalOrgID`) blocks data exfiltration to external attacker S3 buckets even if the attacker brings their own external IAM credentials.',
+      id: 'Secara default, VPC Endpoint Policy mengizinkan akses penuh (`*`) ke bucket S3 akun mana pun! Memperketat VPC Endpoint Policy dengan kondisi `aws:ResourceOrgID` (dan `aws:PrincipalOrgID`) langsung memblokir eksfiltrasi data ke bucket S3 eksternal milik penyerang meskipun penyerang memakai IAM key miliknya sendiri.'
+    },
+    wrong: [
+      { en: 'Network ACLs filter IP addresses and ports only—they cannot inspect S3 bucket names or AWS account IDs.', id: 'Network ACL hanya memfilter alamat IP dan port—tidak bisa memeriksa nama bucket S3 atau ID akun AWS.' },
+      { en: 'Using a NAT Gateway removes the VPC Endpoint Policy control point and still allows exfiltration to external S3 buckets.', id: 'Memakai NAT Gateway justru menghilangkan kontrol VPC Endpoint Policy dan tetap meloloskan eksfiltrasi ke S3 luar.' },
+      { en: 'AWS Shield Advanced mitigates DDoS attacks and does not enforce S3 bucket organization boundaries on VPC Endpoints.', id: 'AWS Shield Advanced memitigasi serangan DDoS, bukan membatasi akses akun/bucket S3 pada VPC Endpoint.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['exfiltrate sensitive files through the Gateway VPC Endpoint to an external attacker-owned S3 bucket', 'cegah data exfiltration lewat VPC Endpoint', 'VPC Endpoint Policy ketat'],
+      ['blocks this exfiltration at the network boundary', 'batasi bucket & principal milik organisasi sendiri', 'Kondisi aws:ResourceOrgID & aws:PrincipalOrgID']
+    ],
+    tip: {
+      en: 'Stop data exfiltration to external S3 buckets via VPC Endpoint → restrictive VPC Endpoint Policy with aws:ResourceOrgID / aws:PrincipalOrgID!',
+      id: 'Cegah eksfiltrasi data ke bucket S3 eksternal lewat VPC Endpoint → VPC Endpoint Policy dengan aws:ResourceOrgID / aws:PrincipalOrgID!'
+    }
+  },
+  {
+    id: 'ans-d4-05',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A security team wants to prevent compromised EC2 instances inside VPCs from resolving known ransomware and command-and-control (C2) domains or exfiltrating encoded data via DNS tunneling—strictly at the DNS resolution layer before any TCP/UDP connection is even attempted. Which AWS service provides managed threat-intelligence domain blocklists directly inside the VPC DNS resolver?',
+      id: 'Tim keamanan ingin mencegah instance EC2 yang terkompromi di dalam VPC meresolve domain ransomware dan C2 atau melakukan eksfiltrasi data lewat DNS tunneling—langsung di lapisan resolusi DNS sebelum koneksi TCP/UDP sempat dibuat. Layanan AWS mana yang menyediakan daftar blokir domain threat-intelligence terkelola langsung di VPC DNS resolver?'
+    },
+    options: [
+      { en: 'Amazon Route 53 Resolver DNS Firewall with AWS Managed Domain Lists (malware/botnet/C2) and custom allow/block rule groups (deployable across accounts via AWS Firewall Manager or Route 53 Profiles).', id: 'Amazon Route 53 Resolver DNS Firewall dengan AWS Managed Domain Lists (malware/botnet/C2) dan rule group allow/block kustom (bisa di-deploy lintas akun via AWS Firewall Manager atau Route 53 Profiles).' },
+      { en: 'Route 53 Public Hosted Zone DNSSEC signing.', id: 'Route 53 Public Hosted Zone DNSSEC signing.' },
+      { en: 'AWS Shield Standard on the Route 53 Resolver.', id: 'AWS Shield Standard pada Route 53 Resolver.' },
+      { en: 'Amazon CloudFront geo-restriction rules.', id: 'Aturan geo-restriction Amazon CloudFront.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Route 53 Resolver DNS Firewall inspects outbound VPC DNS queries inside the Amazon VPC .2 resolver, blocking known malicious/C2 domains using AWS Managed Domain Lists or enforcing strict walled-garden domain allowlists before any IP connection starts.',
+      id: 'Route 53 Resolver DNS Firewall memfilter query DNS keluar dari VPC langsung di resolver .2 Amazon VPC, memblokir domain malware/C2 memakai AWS Managed Domain Lists atau menegakkan allowlist domain ketat sebelum koneksi IP sempat terjadi.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DNSSEC signing signs your own public DNS zone to prevent spoofing; it does not block VPC instances from querying malicious C2 domains.', id: 'DNSSEC signing hanya menandatangani zona publik milikmu, bukan memblokir query VPC ke domain C2.' },
+      { en: 'Shield Standard mitigates volumetric L3/L4 DDoS attacks rather than filtering outbound VPC DNS domain queries.', id: 'Shield Standard memitigasi DDoS L3/L4, bukan memfilter query domain DNS keluar dari VPC.' },
+      { en: 'CloudFront geo-restriction blocks inbound internet web viewers by country, unrelated to outbound VPC DNS queries.', id: 'Geo-restriction CloudFront memblokir pengguna web masuk berdasarkan negara, tidak terkait dengan DNS keluar VPC.' }
+    ],
+    keywords: [
+      ['resolving known ransomware and command-and-control (C2) domains', 'blokir domain berbahaya di lapisan DNS VPC', 'Route 53 Resolver DNS Firewall'],
+      ['at the DNS resolution layer before any TCP/UDP connection', 'AWS Managed Domain Lists di resolver VPC', 'Route 53 Resolver DNS Firewall']
+    ],
+    tip: {
+      en: 'Block C2/malware/exfiltration domains at the VPC DNS layer → Route 53 Resolver DNS Firewall.',
+      id: 'Blokir domain C2/malware/eksfiltrasi di layer DNS VPC → Route 53 Resolver DNS Firewall.'
+    }
+  },
+  {
+    id: 'ans-d4-06',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A financial trading portal runs behind Amazon CloudFront and an Application Load Balancer. The security team needs automated Layer 7 HTTP flood mitigation, 24/7 direct access to the AWS Shield Response Team (SRT) during active DDoS attacks, and financial cost protection against Auto Scaling/CloudFront usage spikes caused by a DDoS event. Which service tier is required?',
+      id: 'Sebuah portal trading finansial berjalan di belakang Amazon CloudFront dan Application Load Balancer. Tim keamanan membutuhkan mitigasi otomatis HTTP flood Layer 7, akses langsung 24/7 ke AWS Shield Response Team (SRT) saat serangan DDoS aktif, serta proteksi biaya terhadap lonjakan scaling Auto Scaling/CloudFront akibat serangan DDoS. Layanan mana yang dibutuhkan?'
+    },
+    options: [
+      { en: 'AWS Shield Standard alone, because it includes 24/7 SRT access and DDoS cost protection at no extra charge.', id: 'AWS Shield Standard saja, karena sudah mencakup akses SRT 24/7 dan proteksi biaya DDoS tanpa biaya tambahan.' },
+      { en: 'AWS Shield Advanced (with AWS WAF automatic application-layer DDoS mitigation enabled and protected resources registered).', id: 'AWS Shield Advanced (dengan mitigasi otomatis DDoS Layer 7 AWS WAF aktif dan resource dilindungi terdaftar).' },
+      { en: 'AWS Network Firewall deployed in Distributed mode without WAF or Shield.', id: 'AWS Network Firewall dalam mode Distributed tanpa WAF atau Shield.' },
+      { en: 'Amazon GuardDuty S3 Protection with VPC Flow Logs.', id: 'Amazon GuardDuty S3 Protection dengan VPC Flow Logs.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Shield Standard provides free baseline L3/L4 DDoS mitigation only. AWS Shield Advanced adds automated L7 DDoS mitigation (integrated with AWS WAF at no extra standard WAF charge for protected resources), 24/7 access to the AWS Shield Response Team (SRT), and DDoS Cost Protection for CloudFront/ELB/Route 53/Global Accelerator/EIP scaling bills.',
+      id: 'AWS Shield Standard hanya memberi proteksi dasar L3/L4 gratis. AWS Shield Advanced menambahkan mitigasi otomatis L7 (terintegrasi AWS WAF), akses 24/7 ke AWS Shield Response Team (SRT), dan DDoS Cost Protection terhadap lonjakan tagihan scaling akibat DDoS.'
+    },
+    wrong: [
+      { en: 'Shield Standard does NOT include 24/7 SRT access, automated L7 mitigation, or DDoS cost protection.', id: 'Shield Standard TIDAK mencakup akses SRT 24/7, mitigasi otomatis L7, maupun proteksi biaya DDoS.' },
+      { en: '', id: '' },
+      { en: 'Network Firewall does not provide 24/7 SRT DDoS response or AWS DDoS bill cost protection.', id: 'Network Firewall tidak menyediakan tim SRT 24/7 maupun proteksi biaya tagihan akibat DDoS.' },
+      { en: 'GuardDuty is a threat detection service and does not mitigate DDoS attacks or provide DDoS cost protection.', id: 'GuardDuty hanya mendeteksi ancaman, tidak memitigasi serangan DDoS atau memberi proteksi biaya DDoS.' }
+    ],
+    keywords: [
+      ['24/7 direct access to the AWS Shield Response Team (SRT)', 'akses 24/7 SRT untuk insiden DDoS', 'AWS Shield Advanced'],
+      ['financial cost protection against Auto Scaling/CloudFront usage spikes', 'proteksi biaya lonjakan scaling akibat DDoS', 'AWS Shield Advanced (+ AWS WAF L7 auto mitigation)']
+    ],
+    tip: {
+      en: 'DDoS + 24/7 SRT + DDoS Cost Protection + automated L7 mitigation → AWS Shield Advanced (+ AWS WAF).',
+      id: 'DDoS + akses SRT 24/7 + DDoS Cost Protection + mitigasi L7 otomatis → AWS Shield Advanced (+ AWS WAF).'
+    }
+  },
+  {
+    id: 'ans-d4-07',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A web application is served through Amazon CloudFront (protected by AWS WAF) to an internet-facing Application Load Balancer origin. During a penetration test, testers discover they can send HTTP requests directly to the ALB public DNS name and completely bypass CloudFront and its AWS WAF rules. What two-part network control locks the ALB so ONLY requests coming through the company CloudFront distribution are accepted?',
+      id: 'Sebuah aplikasi web dilayani lewat Amazon CloudFront (dilindungi AWS WAF) menuju origin Application Load Balancer internet-facing. Saat uji penetrasi, penguji menemukan mereka bisa mengirim request HTTP langsung ke nama DNS publik ALB dan melewati CloudFront serta aturan AWS WAF sepenuhnya. Kontrol jaringan dua bagian mana yang mengunci ALB agar HANYA menerima request dari distribusi CloudFront perusahaan?'
+    },
+    options: [
+      { en: 'Configure CloudFront Origin Access Control (OAC) on the ALB origin because OAC locks ALB origins just like S3 buckets.', id: 'Konfigurasikan CloudFront Origin Access Control (OAC) pada origin ALB karena OAC mengunci ALB sama seperti bucket S3.' },
+      { en: 'Add a Security Group deny rule on the ALB blocking every IP address except 127.0.0.1.', id: 'Tambahkan aturan deny di Security Group ALB yang memblokir semua IP kecuali 127.0.0.1.' },
+      { en: 'Restrict the ALB Security Group inbound rule to the AWS-managed Prefix List for CloudFront (com.amazonaws.global.cloudfront.origin-facing) AND inject a secret custom HTTP header from CloudFront verified by an ALB listener rule (returning 403 if missing).', id: 'Batasi inbound Security Group ALB hanya dari AWS-managed Prefix List CloudFront (com.amazonaws.global.cloudfront.origin-facing) DAN sisipkan custom HTTP header rahasia dari CloudFront yang diverifikasi oleh listener rule ALB (kembalikan 403 jika tidak cocok).' },
+      { en: 'Move the ALB into an isolated subnet with no Internet Gateway and connect CloudFront via VPC Peering.', id: 'Pindahkan ALB ke subnet terisolasi tanpa Internet Gateway lalu hubungkan CloudFront lewat VPC Peering.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Restricting the ALB Security Group to the AWS-managed CloudFront Prefix List stops direct internet connections from arbitrary IPs, AND validating a secret custom HTTP header (rotated via Secrets Manager) in an ALB listener rule prevents other AWS customers CloudFront distributions from targeting your ALB.',
+      id: 'Membatasi inbound Security Group ALB ke AWS-managed Prefix List CloudFront menghentikan koneksi langsung dari internet, DAN memeriksa custom HTTP header rahasia di listener rule ALB mencegah distribusi CloudFront milik akun AWS lain menembak ALB-mu.'
+    },
+    wrong: [
+      { en: 'CloudFront OAC signs AWS SigV4 requests for S3, MediaPackage, and Lambda Function URLs—not generic ALB origins.', id: 'CloudFront OAC digunakan untuk origin S3, MediaPackage, dan Lambda Function URL, bukan origin ALB biasa.' },
+      { en: 'Security Groups are Allow-only (no Deny rules) and allowing 127.0.0.1 would block CloudFront too.', id: 'Security Group bersifat Allow-only (tidak ada aturan Deny) dan 127.0.0.1 akan memblokir CloudFront juga.' },
+      { en: '', id: '' },
+      { en: 'CloudFront cannot connect to an ALB via standard VPC Peering (for private origins AWS provides CloudFront VPC Origins, whereas here the ALB is internet-facing).', id: 'CloudFront tidak tersambung ke ALB lewat VPC Peering standar.' }
+    ],
+    keywords: [
+      ['bypass CloudFront and its AWS WAF rules', 'cegah akses langsung ke ALB melewati CloudFront', 'AWS-managed CloudFront Prefix List di SG ALB + custom HTTP header rahasia'],
+      ['ONLY requests coming through the company CloudFront distribution', 'cegah distribusi CloudFront akun lain juga', 'Custom HTTP header di CloudFront + cek di ALB listener rule']
+    ],
+    tip: {
+      en: 'Prevent CloudFront/WAF bypass to an internet-facing ALB → CloudFront AWS-managed Prefix List in ALB SG + secret custom HTTP header checked by ALB.',
+      id: 'Cegah bypass CloudFront/WAF ke ALB publik → AWS-managed Prefix List CloudFront di SG ALB + custom HTTP header rahasia dicek di ALB.'
+    }
+  },
+  {
+    id: 'ans-d4-08',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An operations engineer notices a single abusive external IPv4 address (198.51.100.77) flooding an EC2 application hosted in a public subnet on raw TCP port 8443 (not behind CloudFront or ALB). The engineer needs to immediately block ONLY 198.51.100.77 at the VPC boundary while continuing to allow all other legitimate global IPs. Which VPC control supports an explicit IP deny rule?',
+      id: 'Seorang engineer operasional melihat satu alamat IPv4 eksternal jahat (198.51.100.77) membanjiri aplikasi EC2 di public subnet pada port TCP mentah 8443 (tidak di belakang CloudFront atau ALB). Engineer perlu segera memblokir HANYA 198.51.100.77 di batas VPC sambil tetap mengizinkan seluruh IP global sah lainnya. Kontrol VPC mana yang mendukung aturan explicit IP deny?'
+    },
+    options: [
+      { en: 'Add a Security Group inbound Deny rule for 198.51.100.77/32 at priority 1.', id: 'Tambahkan aturan inbound Deny di Security Group untuk 198.51.100.77/32 pada prioritas 1.' },
+      { en: 'Attach an AWS WAF IP Set directly to the EC2 ENI.', id: 'Pasang AWS WAF IP Set langsung ke ENI EC2 tersebut.' },
+      { en: 'Create a Route 53 Geolocation record blocking 198.51.100.77/32.', id: 'Buat record Route 53 Geolocation yang memblokir 198.51.100.77/32.' },
+      { en: 'Add a low-numbered explicit DENY rule for 198.51.100.77/32 (above the broader ALLOW rule) in the subnet Network ACL (NACL).', id: 'Tambahkan aturan explicit DENY bernomor rendah untuk 198.51.100.77/32 (di atas aturan ALLOW yang lebih luas) pada Network ACL (NACL) subnet.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Security Groups are strictly Allow-only and cannot block a single bad IP while keeping 0.0.0.0/0 open. Network ACLs evaluate numbered rules in order (lowest number first) and support explicit DENY rules, letting you immediately drop 198.51.100.77/32 before the broader allow rule.',
+      id: 'Security Group bersifat Allow-only sehingga tidak bisa memblokir 1 IP tertentu sambil membuka 0.0.0.0/0. Network ACL mengevaluasi aturan bernomor dari yang terkecil dan mendukung explicit DENY untuk langsung memblokir 198.51.100.77/32 di atas aturan ALLOW.'
+    },
+    wrong: [
+      { en: 'Security Groups do NOT support Deny rules or rule priority numbers.', id: 'Security Group TIDAK mendukung aturan Deny maupun nomor prioritas.' },
+      { en: 'AWS WAF cannot be attached directly to an EC2 ENI and only inspects HTTP/HTTPS (L7), not raw TCP.', id: 'AWS WAF tidak bisa dipasang langsung ke ENI EC2 dan hanya memeriksa HTTP/HTTPS.' },
+      { en: 'An attacker targeting the IP directly bypasses DNS, and Geolocation does not block individual /32 IPs.', id: 'Penyerang yang menembak IP langsung melewati DNS, dan Geolocation tidak memblokir satu IP /32.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['block ONLY 198.51.100.77', 'blokir eksplisit satu IP spesifik di VPC', 'Network ACL (NACL) explicit DENY bernomor lebih rendah'],
+      ['explicit IP deny rule', 'SG hanya Allow-only', 'Gunakan Network ACL (Allow & Deny bernomor)']
+    ],
+    tip: {
+      en: 'Block a specific abusive IP/CIDR at VPC subnet boundary → Network ACL (low-numbered explicit DENY rule); Security Groups are Allow-only.',
+      id: 'Blokir IP/CIDR berbahaya spesifik di batas subnet VPC → Network ACL (explicit DENY bernomor rendah); Security Group hanya Allow-only.'
+    }
+  },
+  {
+    id: 'ans-d4-09',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An enterprise with strict compliance rules runs a multi-VPC environment where (1) internet-facing web VPCs must have ultra-low-latency isolated ingress inspection with independent scaling per VPC, AND (2) east-west traffic between all internal VPCs plus outbound internet egress must be inspected centrally through one shared Inspection VPC behind Transit Gateway. Which AWS Network Firewall deployment model matches this architecture?',
+      id: 'Sebuah perusahaan dengan kepatuhan ketat menjalankan lingkungan multi-VPC di mana (1) VPC web internet-facing harus punya inspeksi ingress terisolasi berlatensi sangat rendah dengan skala independen per VPC, DAN (2) trafik east-west antar seluruh VPC internal serta egress internet keluar harus diinspeksi terpusat lewat satu Inspection VPC di belakang Transit Gateway. Model deployment AWS Network Firewall mana yang sesuai?'
+    },
+    options: [
+      { en: 'The Combined deployment model: distributed Network Firewall endpoints in the internet-facing ingress VPCs plus a centralized Inspection VPC attached to Transit Gateway (with Appliance Mode enabled) for east-west and egress traffic.', id: 'Model deployment Combined: endpoint Network Firewall terdistribusi di VPC ingress internet-facing ditambah satu Inspection VPC terpusat di Transit Gateway (dengan Appliance Mode aktif) untuk trafik east-west dan egress.' },
+      { en: 'The purely Distributed deployment model with zero Transit Gateway inspection.', id: 'Model deployment Distributed murni tanpa inspeksi Transit Gateway.' },
+      { en: 'The purely Centralized deployment model routing every public web ingress packet through Transit Gateway first.', id: 'Model deployment Centralized murni yang mengarahkan semua ingress web publik lewat Transit Gateway terlebih dahulu.' },
+      { en: 'Replacing Network Firewall with Security Groups only, because Security Groups inspect L7 east-west and ingress payloads.', id: 'Mengganti Network Firewall hanya dengan Security Groups karena SG menginspeksi payload L7 east-west dan ingress.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS defines three Network Firewall deployment models: Distributed (firewall in every VPC), Centralized (one Inspection VPC via TGW with Appliance Mode), and Combined (distributed ingress firewalls in public-facing VPCs for isolation/scale + centralized east-west/egress Inspection VPC via TGW).',
+      id: 'AWS mendefinisikan 3 model deployment Network Firewall: Distributed (tiap VPC punya firewall), Centralized (1 Inspection VPC via TGW + Appliance Mode), dan Combined (ingress terdistribusi di VPC web publik + east-west dan egress terpusat lewat Inspection VPC di TGW).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Purely Distributed does not satisfy the requirement for centralized east-west and egress inspection.', id: 'Distributed murni tidak memenuhi syarat inspeksi east-west dan egress terpusat.' },
+      { en: 'Purely Centralized funnels public web ingress through TGW, failing the isolated per-VPC ingress scaling requirement.', id: 'Centralized murni menyalurkan ingress web lewat TGW sehingga tidak memenuhi isolasi & skala independen per VPC ingress.' },
+      { en: 'Security Groups operate at L3/L4 only and cannot perform stateful Suricata IDS/IPS or SNI filtering.', id: 'Security Group hanya L3/L4 dan tidak bisa melakukan IDS/IPS Suricata atau filter SNI.' }
+    ],
+    keywords: [
+      ['isolated ingress inspection with independent scaling per VPC', 'ingress terdistribusi per VPC', 'Model Combined AWS Network Firewall'],
+      ['east-west traffic between all internal VPCs plus outbound internet egress must be inspected centrally', 'east-west & egress terpusat via TGW', 'Distributed ingress + Centralized Inspection VPC (+ Appliance Mode)']
+    ],
+    tip: {
+      en: 'Network Firewall models: Distributed (each VPC) · Centralized (1 TGW Inspection VPC + Appliance Mode) · Combined (Distributed ingress + Centralized east-west/egress).',
+      id: 'Model Network Firewall: Distributed (tiap VPC) · Centralized (1 TGW Inspection VPC + Appliance Mode) · Combined (Ingress terdistribusi + East-West/Egress terpusat).'
+    }
+  },
+  {
+    id: 'ans-d4-10',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A regulated defense contractor must deploy an existing third-party Next-Generation Firewall (NGFW) vendor appliance (certified to FIPS/Common Criteria) to inspect all outbound and east-west traffic across 15 VPCs with automatic horizontal scaling and zero manual EC2 route-table failover scripting. Which AWS architecture supports autoscaling third-party NGFW appliances transparently?',
+      id: 'Sebuah kontraktor pertahanan teregulasi wajib men-deploy appliance Next-Generation Firewall (NGFW) vendor pihak ketiga tertentu untuk menginspeksi semua trafik outbound dan east-west lintas 15 VPC dengan horizontal scaling otomatis dan tanpa skrip failover route table EC2 manual. Arsitektur AWS mana yang mendukung autoscaling appliance NGFW pihak ketiga secara transparan?'
+    },
+    options: [
+      { en: 'Deploy two NGFW EC2 instances in active/standby mode and run a custom Lambda script to rewrite VPC ENI routes on failover.', id: 'Deploy dua EC2 NGFW dalam mode active/standby lalu jalankan skrip Lambda kustom untuk menulis ulang rute ENI VPC saat failover.' },
+      { en: 'Deploy the third-party NGFW fleet in an Auto Scaling Group behind a Gateway Load Balancer (GWLB using GENEVE on UDP 6081) inside a centralized Inspection VPC attached to Transit Gateway (with Appliance Mode enabled), exposing GWLB Endpoints to the Inspection VPC route tables.', id: 'Deploy armada NGFW pihak ketiga dalam Auto Scaling Group di belakang Gateway Load Balancer (GWLB memakai GENEVE di UDP 6081) di Inspection VPC terpusat yang terpasang ke Transit Gateway (dengan Appliance Mode aktif), serta arahkan route table Inspection VPC ke GWLB Endpoints.' },
+      { en: 'Place the third-party NGFW appliances behind an Application Load Balancer with HTTP health checks.', id: 'Taruh appliance NGFW pihak ketiga di belakang Application Load Balancer dengan HTTP health checks.' },
+      { en: 'Import the third-party vendor NGFW binary directly into AWS Network Firewall.', id: 'Impor binary NGFW vendor pihak ketiga langsung ke dalam AWS Network Firewall.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Gateway Load Balancer (Layer 3, GENEVE UDP 6081) natively health-checks and horizontally scales third-party virtual security appliances in an Auto Scaling Group transparently via GWLB Endpoints—eliminating fragile active/standby EC2 ENI route-rewriting scripts.',
+      id: 'Gateway Load Balancer (Layer 3, GENEVE UDP 6081) otomatis melakukan health check dan scaling horizontal armada appliance keamanan pihak ketiga dalam Auto Scaling Group secara transparan lewat GWLB Endpoints tanpa skrip penulisan ulang ENI yang rapuh.'
+    },
+    wrong: [
+      { en: 'Active/standby EC2 ENI route-rewriting scripts do not horizontally scale and violate the zero-manual-failover-scripting requirement.', id: 'Skrip penulisan ulang ENI active/standby tidak mendukung horizontal scaling dan melanggar syarat tanpa skrip failover manual.' },
+      { en: '', id: '' },
+      { en: 'ALB only handles Layer 7 HTTP/HTTPS and terminates connections rather than passing unmodified Layer 3 IP flows to NGFW appliances.', id: 'ALB hanya menangani HTTP/HTTPS Layer 7 dan memutus koneksi, bukan meneruskan paket IP Layer 3 secara transparan ke NGFW.' },
+      { en: 'AWS Network Firewall runs Suricata rules, not third-party vendor virtual appliance binaries.', id: 'AWS Network Firewall menjalankan aturan Suricata, bukan binary appliance virtual vendor pihak ketiga.' }
+    ],
+    keywords: [
+      ['third-party Next-Generation Firewall (NGFW) vendor appliance', 'wajib appliance firewall pihak ketiga + autoscaling', 'Gateway Load Balancer (GWLB) + ASG'],
+      ['zero manual EC2 route-table failover scripting', 'tanpa skrip failover ENI manual', 'GWLB (GENEVE UDP 6081) + GWLB Endpoints + TGW Appliance Mode']
+    ],
+    tip: {
+      en: 'Autoscaling third-party NGFW/IDS appliances transparently across VPCs → Gateway Load Balancer (GENEVE UDP 6081) + GWLBE + TGW Appliance Mode.',
+      id: 'Autoscaling appliance NGFW/IDS pihak ketiga secara transparan → Gateway Load Balancer (GENEVE UDP 6081) + GWLBE + TGW Appliance Mode.'
+    }
+  },
+  {
+    id: 'ans-d4-11',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'After completing an enterprise three-tier network architecture with a perimeter VPC, Network Firewall, and multi-Region Direct Connect + VPN failover, the compliance auditor requires regular verification that failover actually works under outage conditions and that any critical security incident triggers automated alerting to the SOC within seconds. Which combination fulfills both operational compliance skills?',
+      id: 'Setelah menyelesaikan arsitektur jaringan 3-tier enterprise dengan perimeter VPC, Network Firewall, dan failover multi-Region Direct Connect + VPN, auditor kepatuhan mewajibkan pengujian rutin bahwa failover benar-benar berfungsi saat gangguan sekaligus memastikan insiden keamanan kritis memicu alert otomatis ke SOC dalam hitungan detik. Kombinasi mana yang memenuhi keduanya?'
+    },
+    options: [
+      { en: 'Rely solely on theoretical architecture diagrams for failover compliance and review CloudTrail CSV files manually once a quarter.', id: 'Andalkan diagram arsitektur teoretis saja untuk kepatuhan failover dan tinjau file CSV CloudTrail manual tiap kuartal.' },
+      { en: 'Disable BGP on the backup VPN permanently so only Direct Connect is tested.', id: 'Matikan BGP di VPN cadangan secara permanen agar hanya Direct Connect yang diuji.' },
+      { en: 'Execute scheduled AWS Direct Connect Failover Tests (simulating BGP down to verify VPN/secondary DX failover) and route Amazon GuardDuty / Security Hub / Network Firewall alert findings via Amazon EventBridge to Amazon SNS / SOC ticketing automation.', id: 'Jalankan AWS Direct Connect Failover Tests terjadwal (mensimulasikan BGP down untuk memverifikasi failover ke VPN/DX sekunder) serta arahkan temuan alert Amazon GuardDuty / Security Hub / Network Firewall lewat Amazon EventBridge ke Amazon SNS / otomasi tiket SOC.' },
+      { en: 'Turn off VPC Flow Logs during failover tests to avoid generating alert noise.', id: 'Matikan VPC Flow Logs selama uji failover agar tidak menimbulkan keramaian alert.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Direct Connect provides built-in Resiliency Toolkit Failover Testing (which safely brings a VIF BGP session down for a chosen duration to prove failover works), while routing GuardDuty, Security Hub, and Network Firewall alerts through EventBridge → SNS/Lambda automates real-time SOC incident reporting.',
+      id: 'AWS Direct Connect menyediakan fitur Failover Testing bawaan (menurunkan sesi BGP VIF sementara untuk membuktikan failover berjalan mulus), sementara EventBridge → SNS/Lambda mengotomatiskan pelaporan insiden dari GuardDuty, Security Hub, dan Network Firewall ke SOC secara instan.'
+    },
+    wrong: [
+      { en: 'Untested diagrams do not prove failover resiliency, and quarterly manual log checks fail sub-minute automated SOC alerting.', id: 'Diagram tanpa uji coba tidak membuktikan ketahanan failover, dan pemeriksaan manual kuartalan gagal memenuhi alert otomatis SOC.' },
+      { en: 'Permanently disabling backup VPN BGP breaks failover resiliency.', id: 'Mematikan BGP VPN cadangan justru merusak kemampuan failover.' },
+      { en: '', id: '' },
+      { en: 'Disabling Flow Logs during testing removes critical audit and troubleshooting evidence.', id: 'Mematikan Flow Logs saat pengujian menghilangkan bukti audit dan troubleshooting penting.' }
+    ],
+    keywords: [
+      ['verification that failover actually works', 'uji ketahanan failover hybrid DX/VPN', 'AWS Direct Connect Failover Tests'],
+      ['automated alerting to the SOC within seconds', 'otomasi pelaporan insiden keamanan', 'GuardDuty / Security Hub → EventBridge → SNS']
+    ],
+    tip: {
+      en: 'Test hybrid DX failover safely → Direct Connect Resiliency Toolkit Failover Test · Automated SOC alerting → GuardDuty/Security Hub → EventBridge → SNS.',
+      id: 'Uji failover DX aman → Direct Connect Failover Test · Alerting SOC otomatis → GuardDuty/Security Hub → EventBridge → SNS.'
+    }
+  },
+  {
+    id: 'ans-d4-12',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A CISO manages 75 member accounts inside AWS Organizations and needs a single delegated Security account to centrally deploy, enforce, and audit consistent AWS WAF Web ACLs, AWS Shield Advanced protections, VPC Security Group baseline audits, AWS Network Firewall policies, and Route 53 Resolver DNS Firewall rules—automatically applying them to every newly created account and resource. Which AWS service provides this centralized multi-account network security governance?',
+      id: 'Seorang CISO mengelola 75 member account di dalam AWS Organizations dan butuh satu akun Security terdelegasi untuk secara terpusat men-deploy, menegakkan, dan mengaudit AWS WAF Web ACL, proteksi AWS Shield Advanced, audit Security Group VPC, kebijakan AWS Network Firewall, serta aturan Route 53 Resolver DNS Firewall—termasuk otomatis berlaku ke setiap akun dan resource baru. Layanan AWS mana yang menyediakan tata kelola keamanan jaringan terpusat ini?'
+    },
+    options: [
+      { en: 'AWS Trusted Advisor Organizational View.', id: 'AWS Trusted Advisor Organizational View.' },
+      { en: 'Amazon VPC Reachability Analyzer.', id: 'Amazon VPC Reachability Analyzer.' },
+      { en: 'AWS Resource Access Manager (AWS RAM).', id: 'AWS Resource Access Manager (AWS RAM).' },
+      { en: 'AWS Firewall Manager integrated with AWS Organizations (and AWS Config enabled in member accounts).', id: 'AWS Firewall Manager yang terintegrasi dengan AWS Organizations (dengan AWS Config aktif di member accounts).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Firewall Manager is purpose-built for centralized multi-account governance across AWS Organizations: a delegated administrator enforces and audits AWS WAF, Shield Advanced, VPC Security Groups, AWS Network Firewall, and Route 53 Resolver DNS Firewall automatically across existing and newly created accounts/resources.',
+      id: 'AWS Firewall Manager dirancang khusus untuk tata kelola keamanan jaringan multi-akun lintas AWS Organizations: satu admin terdelegasi menegakkan dan mengaudit WAF, Shield Advanced, Security Groups, AWS Network Firewall, dan Route 53 Resolver DNS Firewall secara otomatis ke seluruh akun lama maupun baru.'
+    },
+    wrong: [
+      { en: 'Trusted Advisor provides read-only best-practice checks and cannot deploy or enforce WAF, Network Firewall, or DNS Firewall policies.', id: 'Trusted Advisor hanya memberi laporan rekomendasi read-only, tidak bisa men-deploy atau menegakkan kebijakan WAF/Network Firewall.' },
+      { en: 'Reachability Analyzer validates static network paths and does not deploy security policies across Organizations.', id: 'Reachability Analyzer hanya mengecek jalur jaringan statis, bukan men-deploy kebijakan keamanan lintas Organizations.' },
+      { en: 'AWS RAM shares networking resources (like TGW, subnets, Resolver rules) but does not centrally enforce/audit WAF, Shield Advanced, or Security Group compliance.', id: 'AWS RAM hanya berbagi resource jaringan, bukan menegakkan dan mengaudit kepatuhan WAF/Shield/SG lintas organisasi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['75 member accounts inside AWS Organizations', 'tata kelola keamanan jaringan lintas akun terpusat', 'AWS Firewall Manager'],
+      ['AWS WAF Web ACLs, AWS Shield Advanced protections, VPC Security Group baseline audits, AWS Network Firewall', 'cakupan 5 layanan Firewall Manager', 'AWS Firewall Manager (+ AWS Config di member accounts)']
+    ],
+    tip: {
+      en: 'Central multi-account enforcement & audit of WAF + Shield Advanced + SG + Network Firewall + DNS Firewall → AWS Firewall Manager!',
+      id: 'Penegakan & audit terpusat multi-akun untuk WAF + Shield Advanced + SG + Network Firewall + DNS Firewall → AWS Firewall Manager!'
+    }
+  },
+  {
+    id: 'ans-d4-13',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A security analyst needs to correlate a multi-stage web attack across three massive log sources stored in a central Log Archive Amazon S3 bucket: CloudFront Standard Access Logs, ALB Access Logs, and VPC Flow Logs (delivering tens of terabytes per month). The team wants fast, serverless SQL queries across all three log sources at the lowest storage and query cost. Which storage format and analytics setup should be implemented?',
+      id: 'Seorang analis keamanan perlu mengorelasikan serangan web multi-tahap lintas tiga sumber log raksasa di bucket Amazon S3 Log Archive terpusat: CloudFront Standard Access Logs, ALB Access Logs, dan VPC Flow Logs (puluhan TB per bulan). Tim menginginkan query SQL serverless yang cepat lintas ketiga log dengan biaya penyimpanan dan query paling rendah. Format penyimpanan dan analitik mana yang paling tepat?'
+    },
+    options: [
+      { en: 'Deliver VPC Flow Logs in Apache Parquet format with Hive-compatible hourly partitioning into S3, store CloudFront and ALB access logs partitioned in S3, and run serverless SQL joins across all three sources using Amazon Athena.', id: 'Kirim VPC Flow Logs dalam format Apache Parquet dengan partisi per jam kompatibel Hive ke S3, simpan CloudFront dan ALB access logs terpartisi di S3, lalu jalankan query SQL serverless lintas ketiganya memakai Amazon Athena.' },
+      { en: 'Download all 30 TB of uncompressed plaintext log files onto a single EC2 instance and run grep scripts.', id: 'Unduh seluruh 30 TB file log teks tak terkompresi ke satu instance EC2 lalu jalankan skrip grep.' },
+      { en: 'Send all three log sources directly to AWS CloudTrail Management Events for SQL querying.', id: 'Kirim ketiga sumber log langsung ke AWS CloudTrail Management Events untuk query SQL.' },
+      { en: 'Use VPC Reachability Analyzer to join CloudFront HTTP logs with VPC Flow Logs.', id: 'Gunakan VPC Reachability Analyzer untuk menggabungkan log HTTP CloudFront dengan VPC Flow Logs.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'VPC Flow Logs natively support delivery to S3 in compressed columnar Apache Parquet format with Hive-compatible partitions. Querying partitioned S3 logs with Amazon Athena (pay-per-TB scanned) drastically cuts data scanned, query latency, and storage costs while allowing SQL correlation across CloudFront, ALB, and VPC Flow Logs.',
+      id: 'VPC Flow Logs mendukung pengiriman langsung ke S3 dalam format kolumnar Apache Parquet terkompresi dengan partisi Hive. Menjalankan query SQL serverless dengan Amazon Athena lintas CloudFront, ALB, dan Flow Logs memangkas data yang dipindai, waktu query, dan biaya secara drastis.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Downloading tens of terabytes onto one EC2 instance for grep is slow, costly, and operationally unscalable.', id: 'Mengunduh puluhan TB ke satu EC2 untuk di-grep lambat, mahal, dan tidak skalabel.' },
+      { en: 'CloudTrail records AWS control-plane API activity and cannot ingest CloudFront, ALB, or VPC Flow Logs.', id: 'CloudTrail hanya mencatat aktivitas API control-plane AWS, bukan menampung log CloudFront/ALB/Flow Logs.' },
+      { en: 'Reachability Analyzer checks static network configuration paths and does not query or correlate S3 log archives.', id: 'Reachability Analyzer mengecek konfigurasi jalur statis, bukan alat korelasi log di S3.' }
+    ],
+    keywords: [
+      ['correlate a multi-stage web attack across three massive log sources', 'korelasi multi-log di S3', 'Amazon Athena (SQL serverless)'],
+      ['lowest storage and query cost', 'format optimal untuk VPC Flow Logs di S3', 'Apache Parquet + partisi Hive']
+    ],
+    tip: {
+      en: 'Correlate multi-TB Flow Logs + ALB + CloudFront logs in S3 cheaply → VPC Flow Logs in Parquet + Hive partitions + Amazon Athena.',
+      id: 'Korelasi multi-TB Flow Logs + ALB + CloudFront logs di S3 paling hemat → Flow Logs format Parquet + partisi Hive + Amazon Athena.'
+    }
+  },
+  {
+    id: 'ans-d4-14',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A security operations center (SOC) wants near-real-time delivery (within seconds) of Amazon CloudFront viewer request logs AND AWS WAF / Route 53 Resolver Query Logs into a third-party SIEM platform (Splunk/Datadog) for instant attack detection. Which log delivery pipeline satisfies both low-latency requirements?',
+      id: 'Sebuah Security Operations Center (SOC) menginginkan pengiriman log near-real-time (dalam hitungan detik) untuk Amazon CloudFront viewer request logs DAN AWS WAF / Route 53 Resolver Query Logs menuju platform SIEM pihak ketiga (Splunk/Datadog) untuk deteksi serangan instan. Pipeline pengiriman log mana yang memenuhi keduanya?'
+    },
+    options: [
+      { en: 'Use CloudFront Standard Logs to S3 (hourly batching) and download files manually to the SIEM.', id: 'Gunakan CloudFront Standard Logs ke S3 (batch per jam) lalu unduh file secara manual ke SIEM.' },
+      { en: 'Enable CloudFront Real-Time Logs streaming to Amazon Kinesis Data Streams (feeding Amazon Data Firehose to the SIEM) AND configure AWS WAF and Route 53 Resolver Query Logging to deliver via Amazon Data Firehose directly to the SIEM.', id: 'Aktifkan CloudFront Real-Time Logs ke Amazon Kinesis Data Streams (diteruskan lewat Amazon Data Firehose ke SIEM) DAN konfigurasikan AWS WAF serta Route 53 Resolver Query Logging untuk dikirim lewat Amazon Data Firehose langsung ke SIEM.' },
+      { en: 'Route CloudFront logs through AWS Direct Connect Public VIF directly into VPC Flow Logs.', id: 'Arahkan log CloudFront melewati Direct Connect Public VIF langsung ke VPC Flow Logs.' },
+      { en: 'Enable AWS Trusted Advisor real-time log streaming to Splunk.', id: 'Aktifkan streaming log real-time AWS Trusted Advisor ke Splunk.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'CloudFront Real-Time Logs stream edge requests within seconds to Amazon Kinesis Data Streams (which can feed Amazon Data Firehose to SIEMs like Splunk/Datadog), and both AWS WAF and Route 53 Resolver Query Logging natively integrate with Amazon Data Firehose for near-real-time SIEM ingestion.',
+      id: 'CloudFront Real-Time Logs mengalirkan request edge dalam hitungan detik ke Amazon Kinesis Data Streams (lalu Firehose ke SIEM), dan AWS WAF serta Route 53 Resolver Query Logging mendukung integrasi langsung ke Amazon Data Firehose untuk pengiriman near-real-time ke SIEM.'
+    },
+    wrong: [
+      { en: 'CloudFront Standard Logs deliver to S3 on a best-effort delayed schedule (minutes to hours), missing the real-time requirement.', id: 'CloudFront Standard Logs ke S3 bersifat tertunda (menit hingga jam) sehingga tidak memenuhi syarat real-time.' },
+      { en: '', id: '' },
+      { en: 'CloudFront logs cannot be injected into VPC Flow Logs via Direct Connect.', id: 'Log CloudFront tidak bisa dimasukkan ke VPC Flow Logs lewat Direct Connect.' },
+      { en: 'Trusted Advisor does not stream edge or DNS logs to SIEMs.', id: 'Trusted Advisor tidak mengalirkan log edge atau DNS ke SIEM.' }
+    ],
+    keywords: [
+      ['near-real-time delivery (within seconds) of Amazon CloudFront viewer request logs', 'log CloudFront dalam hitungan detik', 'CloudFront Real-Time Logs → Kinesis Data Streams'],
+      ['third-party SIEM platform', 'pengiriman log WAF/Resolver/Kinesis ke SIEM', 'Amazon Data Firehose']
+    ],
+    tip: {
+      en: 'CloudFront logs in seconds → Real-Time Logs (Kinesis Data Streams) · Streaming WAF/Resolver/Flow logs to SIEM → Amazon Data Firehose.',
+      id: 'Log CloudFront dalam hitungan detik → Real-Time Logs (Kinesis Data Streams) · Kirim log WAF/Resolver/Flow ke SIEM → Amazon Data Firehose.'
+    }
+  },
+  {
+    id: 'ans-d4-15',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A security team streams VPC Flow Logs to Amazon CloudWatch Logs and wants to trigger an immediate automated alert whenever more than 100 rejected inbound SSH (port 22) connection attempts occur within any 5-minute window. How should the team build this automated alerting mechanism using native CloudWatch features?',
+      id: 'Tim keamanan mengalirkan VPC Flow Logs ke Amazon CloudWatch Logs dan ingin memicu alert otomatis instan setiap kali terjadi lebih dari 100 percobaan koneksi SSH inbound (port 22) yang berstatus REJECT dalam jendela 5 menit. Bagaimana cara membangun mekanisme alert otomatis ini memakai fitur native CloudWatch?'
+    },
+    options: [
+      { en: 'Run manual CloudWatch Logs Insights queries every 5 minutes and copy results to email.', id: 'Jalankan query CloudWatch Logs Insights manual setiap 5 menit lalu salin hasilnya ke email.' },
+      { en: 'Enable CloudWatch Agent ENA ethtool metrics on the EC2 instances to count SSH REJECT logs.', id: 'Aktifkan metrik ENA ethtool CloudWatch Agent pada instance EC2 untuk menghitung log SSH REJECT.' },
+      { en: 'Create a CloudWatch Logs Metric Filter on the VPC Flow Logs log group matching `dstport=22` and `action=REJECT`, publish it as a Custom CloudWatch Metric, and attach a CloudWatch Alarm (>100 in 5 minutes) sending notifications to Amazon SNS.', id: 'Buat CloudWatch Logs Metric Filter pada log group VPC Flow Logs yang mencocokkan `dstport=22` dan `action=REJECT`, publikasikan sebagai Custom CloudWatch Metric, lalu pasang CloudWatch Alarm (>100 dalam 5 menit) yang mengirim notifikasi ke Amazon SNS.' },
+      { en: 'Configure a Route 53 Health Check to inspect the CloudWatch Logs group for SSH rejections.', id: 'Konfigurasikan Route 53 Health Check untuk memeriksa log group CloudWatch atas penolakan SSH.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'CloudWatch Logs Metric Filters turn matching text/field patterns inside VPC Flow Logs (such as dstport=22 and action=REJECT) into numerical Custom CloudWatch Metrics in real time, which directly drive CloudWatch Alarms and Amazon SNS / EventBridge notifications.',
+      id: 'CloudWatch Logs Metric Filters mengubah pola log pada VPC Flow Logs (mis. dstport=22 dan action=REJECT) menjadi Custom CloudWatch Metric secara real-time, yang langsung memicu CloudWatch Alarm dan notifikasi Amazon SNS.'
+    },
+    wrong: [
+      { en: 'Manual Logs Insights queries are not automated alerting.', id: 'Query Logs Insights manual bukan mekanisme alerting otomatis.' },
+      { en: 'ENA ethtool metrics count hardware bandwidth/PPS/conntrack drops, not SG/NACL port-22 REJECT flow log lines.', id: 'Metrik ethtool ENA menghitung drop hardware bandwidth/PPS/conntrack, bukan baris REJECT port 22 di Flow Logs.' },
+      { en: '', id: '' },
+      { en: 'Route 53 Health Checks can monitor an existing CloudWatch Alarm, not parse raw CloudWatch Logs directly.', id: 'Route 53 Health Check hanya membaca status CloudWatch Alarm, bukan mem-parsing isi CloudWatch Logs.' }
+    ],
+    keywords: [
+      ['VPC Flow Logs to Amazon CloudWatch Logs', 'ubah pola log Flow Logs jadi angka metrik', 'CloudWatch Logs Metric Filter → Custom Metric'],
+      ['more than 100 rejected inbound SSH (port 22) connection attempts', 'alert otomatis ambang batas', 'CloudWatch Alarm + Amazon SNS']
+    ],
+    tip: {
+      en: 'Alert on patterns inside CloudWatch Logs (Flow Logs / CloudTrail) → Metric Filter → Custom Metric → CloudWatch Alarm → SNS.',
+      id: 'Alert dari pola di CloudWatch Logs (Flow Logs / CloudTrail) → Metric Filter → Custom Metric → CloudWatch Alarm → SNS.'
+    }
+  },
+  {
+    id: 'ans-d4-16',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'During a post-incident audit, security investigators discover that a sensitive database Security Group was temporarily opened to `0.0.0.0/0` on port 3306 for 18 minutes last Tuesday and then closed again. Investigators need to prove WHO opened it, from what source IP, and see the exact historical before-and-after Security Group JSON configuration. Which two AWS services provide this complete audit evidence?',
+      id: 'Saat audit pasca-insiden, tim investigasi menemukan sebuah Security Group database sensitif sempat dibuka ke `0.0.0.0/0` di port 3306 selama 18 menit Selasa lalu lalu ditutup kembali. Investigator perlu membuktikan SIAPA yang membukanya, dari IP sumber mana, serta melihat riwayat konfigurasi JSON Security Group sebelum dan sesudahnya. Dua layanan AWS mana yang menyediakan bukti audit lengkap ini?'
+    },
+    options: [
+      { en: 'VPC Flow Logs and VPC Traffic Mirroring.', id: 'VPC Flow Logs dan VPC Traffic Mirroring.' },
+      { en: 'AWS Trusted Advisor and Amazon CloudFront Access Logs.', id: 'AWS Trusted Advisor dan Amazon CloudFront Access Logs.' },
+      { en: 'AWS Transit Gateway Network Manager and VPC Reachability Analyzer.', id: 'AWS Transit Gateway Network Manager dan VPC Reachability Analyzer.' },
+      { en: 'AWS CloudTrail (logging the AuthorizeSecurityGroupIngress / RevokeSecurityGroupIngress API calls, IAM principal, timestamp, and caller IP) and AWS Config (recording the historical configuration timeline and before/after Security Group snapshots).', id: 'AWS CloudTrail (mencatat panggilan API AuthorizeSecurityGroupIngress / RevokeSecurityGroupIngress, IAM principal, waktu, dan IP pemanggil) serta AWS Config (merekam linimasa riwayat konfigurasi dan snapshot Security Group sebelum/sesudah).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS CloudTrail answers "WHO did WHAT API action, WHEN, and from WHICH IP" (AuthorizeSecurityGroupIngress), while AWS Config records the full point-in-time configuration history and resource relationships so auditors can inspect the exact Security Group state during those 18 minutes.',
+      id: 'AWS CloudTrail menjawab "SIAPA melakukan aksi API APA, KAPAN, dan dari IP MANA", sedangkan AWS Config menyimpan linimasa riwayat konfigurasi resource sehingga auditor bisa melihat bentuk persis Security Group selama 18 menit tersebut.'
+    },
+    wrong: [
+      { en: 'VPC Flow Logs and Traffic Mirroring record data-plane packets, not control-plane IAM API changes or Security Group config history.', id: 'VPC Flow Logs dan Traffic Mirroring hanya mencatat paket data-plane, bukan panggilan API IAM atau riwayat konfigurasi SG.' },
+      { en: 'Trusted Advisor checks current live state (it would miss an already-closed 18-minute window) and CloudFront logs web hits.', id: 'Trusted Advisor hanya mengecek kondisi saat ini (melewatkan celah 18 menit yang sudah ditutup), dan CloudFront mencatat akses web.' },
+      { en: 'Network Manager and Reachability Analyzer do not record IAM caller identities or historical Security Group configuration snapshots.', id: 'Network Manager dan Reachability Analyzer tidak mencatat identitas IAM pemanggil atau snapshot riwayat Security Group.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['WHO opened it, from what source IP', 'audit siapa melakukan panggilan API control-plane', 'AWS CloudTrail'],
+      ['exact historical before-and-after Security Group JSON configuration', 'riwayat perubahan konfigurasi resource', 'AWS Config']
+    ],
+    tip: {
+      en: 'WHO changed a network setting (API audit) → AWS CloudTrail · Historical before/after config state & compliance timeline → AWS Config.',
+      id: 'SIAPA yang mengubah konfigurasi jaringan → AWS CloudTrail · Riwayat state konfigurasi sebelum/sesudah → AWS Config.'
+    }
+  },
+  {
+    id: 'ans-d4-17',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An auditor reviews VPC Flow Logs for a private subnet whose EC2 instances connect to external partners through a NAT Gateway. With the default Flow Logs format, every outbound log line on the NAT Gateway ENI shows the NAT Gateway private IP as `srcaddr`, making it impossible to identify which specific backend EC2 instance initiated a suspicious outbound connection. How should the engineer upgrade the Flow Logs configuration?',
+      id: 'Seorang auditor meninjau VPC Flow Logs untuk private subnet yang instance EC2-nya mengakses mitra eksternal lewat NAT Gateway. Dengan format default Flow Logs, setiap baris log keluar pada ENI NAT Gateway menampilkan IP privat NAT Gateway sebagai `srcaddr`, sehingga tidak ketahuan EC2 backend mana yang memulai koneksi mencurigakan. Bagaimana engineer harus memperbarui konfigurasi Flow Logs?'
+    },
+    options: [
+      { en: 'Configure a custom VPC Flow Logs format that includes `pkt-srcaddr` and `pkt-dstaddr` (alongside `srcaddr`, `dstaddr`, `flow-direction`, and `traffic-path`) so both the pre-NAT source EC2 IP and final destination IP appear in the audit logs.', id: 'Konfigurasikan custom format VPC Flow Logs yang menyertakan `pkt-srcaddr` dan `pkt-dstaddr` (bersama `srcaddr`, `dstaddr`, `flow-direction`, dan `traffic-path`) agar IP EC2 sumber sebelum NAT dan IP tujuan akhir sama-sama tampil di log audit.' },
+      { en: 'Switch the NAT Gateway to a Public VIF on Direct Connect so Flow Logs show private IPs.', id: 'Ganti NAT Gateway dengan Public VIF di Direct Connect agar Flow Logs menampilkan IP privat.' },
+      { en: 'Disable NAT Gateway SNAT translation so private RFC 1918 EC2 IPs route directly across the public internet.', id: 'Matikan translasi SNAT NAT Gateway agar IP privat RFC 1918 EC2 langsung merutekan ke internet publik.' },
+      { en: 'Enable Route 53 Public DNS query logging in us-east-1 to map NAT Gateway flows back to EC2 instances.', id: 'Aktifkan Route 53 Public DNS query logging di us-east-1 untuk memetakan aliran NAT Gateway ke EC2.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'When traffic passes through an intermediate translation/balancing ENI (NAT Gateway, Transit Gateway, or NLB), default `srcaddr`/`dstaddr` reflect the intermediate hop IP. Extended VPC Flow Logs fields `pkt-srcaddr` and `pkt-dstaddr` reveal the original packet-level source EC2 IP and destination IP for accurate security auditing.',
+      id: 'Saat trafik melewati ENI perantara (NAT Gateway, TGW, NLB), `srcaddr`/`dstaddr` default menampilkan IP hop perantara. Extended fields `pkt-srcaddr` dan `pkt-dstaddr` mengungkap IP asli EC2 sumber sebelum NAT dan IP tujuan sebenarnya untuk audit forensik.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Direct Connect Public VIF is for on-premises access to AWS public endpoints, not auditing VPC NAT Gateway flows.', id: 'Direct Connect Public VIF untuk akses on-prem ke endpoint publik AWS, bukan audit aliran NAT Gateway VPC.' },
+      { en: 'RFC 1918 private IPs are unroutable on the public internet and NAT Gateway SNAT cannot be disabled.', id: 'IP privat RFC 1918 tidak bisa dirutekan di internet publik dan SNAT pada NAT Gateway tidak bisa dimatikan.' },
+      { en: 'Public DNS query logging records external queries to your Public Hosted Zone, not outbound VPC NAT flows.', id: 'Public DNS query logging hanya mencatat query eksternal ke Public Hosted Zone, bukan aliran NAT VPC.' }
+    ],
+    keywords: [
+      ['shows the NAT Gateway private IP as `srcaddr`', 'IP asli EC2 tertutup oleh IP NAT Gateway di format default', 'Extended fields pkt-srcaddr & pkt-dstaddr'],
+      ['identify which specific backend EC2 instance initiated a suspicious outbound connection', 'audit sumber asli di balik NAT/NLB', 'Custom VPC Flow Logs format (pkt-srcaddr, pkt-dstaddr)']
+    ],
+    tip: {
+      en: 'See original EC2 IP behind a NAT Gateway or NLB in Flow Logs → Extended/custom fields `pkt-srcaddr` and `pkt-dstaddr`!',
+      id: 'Lihat IP EC2 asli di balik NAT Gateway atau NLB di Flow Logs → Extended/custom fields `pkt-srcaddr` dan `pkt-dstaddr`!'
+    }
+  },
+  {
+    id: 'ans-d4-18',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A security architect configures VPC Traffic Mirroring to send mirrored packets from 200 Nitro EC2 instances to a central forensic appliance behind a Network Load Balancer. To keep the forensic appliance storage and bandwidth costs under control, analysts only need the first 128 bytes of each TCP/HTTPS packet header (not the full encrypted 1500-byte payload) and want to ignore noisy health-check traffic on port 8080. Which Traffic Mirroring features handle this?',
+      id: 'Seorang arsitek keamanan mengonfigurasi VPC Traffic Mirroring untuk mengirim salinan paket dari 200 instance EC2 Nitro ke appliance forensik pusat di belakang NLB. Agar biaya storage dan bandwidth tetap hemat, analis hanya butuh 128 byte pertama header setiap paket TCP/HTTPS (bukan seluruh payload terenkripsi 1500 byte) dan ingin mengabaikan trafik health check di port 8080. Fitur Traffic Mirroring mana yang menanganinya?'
+    },
+    options: [
+      { en: 'Configure a Network ACL to truncate packets to 128 bytes before mirroring.', id: 'Konfigurasikan Network ACL untuk memotong paket menjadi 128 byte sebelum di-mirror.' },
+      { en: 'Configure the Traffic Mirror Filter with specific inbound/outbound accept/reject rules (excluding port 8080) AND set the Packet Length (truncation) parameter on the Traffic Mirror Session to 128 bytes.', id: 'Konfigurasikan Traffic Mirror Filter dengan aturan accept/reject spesifik (mengecualikan port 8080) DAN atur parameter Packet Length (truncation) pada Traffic Mirror Session menjadi 128 byte.' },
+      { en: 'Set the production EC2 ENI MTU down to 128 bytes so only small packets cross the VPC.', id: 'Turunkan MTU ENI EC2 produksi menjadi 128 byte agar hanya paket kecil yang melintasi VPC.' },
+      { en: 'Replace VPC Traffic Mirroring with VPC Flow Logs because Flow Logs capture the first 128 bytes of payload.', id: 'Ganti VPC Traffic Mirroring dengan VPC Flow Logs karena Flow Logs menangkap 128 byte pertama payload.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'VPC Traffic Mirroring includes Traffic Mirror Filters (allowing/rejecting specific protocols, CIDRs, and port ranges like excluding port 8080) AND a Traffic Mirror Session Packet Length parameter that truncates mirrored copies (e.g., to 128 bytes) without affecting production packets at all.',
+      id: 'VPC Traffic Mirroring menyediakan Traffic Mirror Filter (memfilter protokol/port tertentu termasuk mengecualikan port 8080) DAN parameter Packet Length pada Traffic Mirror Session untuk memotong (truncate) panjang salinan paket ke 128 byte tanpa memengaruhi trafik produksi.'
+    },
+    wrong: [
+      { en: 'Network ACLs can only allow or drop entire packets; they cannot truncate packets.', id: 'Network ACL hanya mengizinkan atau membuang paket utuh, tidak bisa memotong (truncate) isi paket.' },
+      { en: '', id: '' },
+      { en: 'Lowering production ENI MTU to 128 bytes is invalid/destructive and would cripple live application traffic.', id: 'Menurunkan MTU ENI produksi ke 128 byte merusak trafik produksi.' },
+      { en: 'VPC Flow Logs never capture raw packet bytes or payload headers—only aggregated IP flow metadata.', id: 'VPC Flow Logs tidak pernah menangkap byte header/payload paket mentah—hanya metadata aliran IP.' }
+    ],
+    keywords: [
+      ['first 128 bytes of each TCP/HTTPS packet header', 'potong panjang salinan paket Traffic Mirroring', 'Traffic Mirror Session Packet Length (truncation)'],
+      ['ignore noisy health-check traffic on port 8080', 'filter port/protokol sebelum di-mirror', 'Traffic Mirror Filter']
+    ],
+    tip: {
+      en: 'Optimize VPC Traffic Mirroring volume → Traffic Mirror Filter (port/CIDR rules) + Session Packet Length (truncation).',
+      id: 'Optimalkan volume VPC Traffic Mirroring → Traffic Mirror Filter (aturan port/CIDR) + Session Packet Length (truncation).'
+    }
+  },
+  {
+    id: 'ans-d4-19',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A security team operates AWS Network Firewall in a centralized Inspection VPC and needs separate visibility into (a) every packet that triggered an IDS/IPS Suricata alert or drop rule, (b) summary records of all network flows traversing the firewall, and (c) TLS handshake metadata such as SNI hostnames. Which AWS Network Firewall logging configuration provides all three?',
+      id: 'Tim keamanan mengoperasikan AWS Network Firewall di Inspection VPC terpusat dan membutuhkan visibilitas terpisah untuk (a) setiap paket yang memicu aturan alert/drop Suricata IDS/IPS, (b) ringkasan semua aliran jaringan yang melewati firewall, dan (c) metadata handshake TLS seperti hostname SNI. Konfigurasi logging AWS Network Firewall mana yang menyediakan ketiganya?'
+    },
+    options: [
+      { en: 'Enable VPC Flow Logs on the Network Firewall subnet only, because Flow Logs automatically include Suricata alerts and TLS SNI.', id: 'Aktifkan VPC Flow Logs di subnet Network Firewall saja, karena Flow Logs otomatis menyertakan alert Suricata dan TLS SNI.' },
+      { en: 'Enable CloudTrail Data Events on the Network Firewall ARN to capture every packet flow and TLS SNI.', id: 'Aktifkan CloudTrail Data Events pada ARN Network Firewall untuk menangkap setiap aliran paket dan TLS SNI.' },
+      { en: 'Configure AWS Network Firewall Logging with all three log types enabled—Alert logs, Flow logs, and TLS logs—delivering to Amazon S3, CloudWatch Logs, or Amazon Data Firehose.', id: 'Konfigurasikan AWS Network Firewall Logging dengan ketiga tipe log aktif—Alert logs, Flow logs, dan TLS logs—dikirim ke Amazon S3, CloudWatch Logs, atau Amazon Data Firehose.' },
+      { en: 'Enable ALB Access Logs on the Inspection VPC Transit Gateway attachment.', id: 'Aktifkan ALB Access Logs pada attachment Transit Gateway Inspection VPC.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Network Firewall natively provides three distinct data-plane log streams—Alert logs (Suricata rule matches/drops), Flow logs (all stateful network flows), and TLS logs (TLS handshake/SNI inspection events)—each deliverable independently to S3, CloudWatch Logs, or Amazon Data Firehose.',
+      id: 'AWS Network Firewall secara native menyediakan tiga jenis log data-plane: Alert logs (kecocokan/drop aturan Suricata), Flow logs (semua aliran stateful), dan TLS logs (metadata handshake/SNI)—masing-masing dapat dikirim ke S3, CloudWatch Logs, atau Data Firehose.'
+    },
+    wrong: [
+      { en: 'VPC Flow Logs do not contain Suricata alert signatures or TLS SNI hostnames.', id: 'VPC Flow Logs tidak memuat signature alert Suricata maupun hostname TLS SNI.' },
+      { en: 'CloudTrail records management API calls (like updating a firewall policy), not data-plane packets or TLS SNI.', id: 'CloudTrail hanya mencatat panggilan API manajemen, bukan paket data-plane atau TLS SNI.' },
+      { en: '', id: '' },
+      { en: 'ALB Access Logs apply only to Application Load Balancers, not Transit Gateway attachments or Network Firewall.', id: 'ALB Access Logs hanya untuk Application Load Balancer, bukan attachment TGW atau Network Firewall.' }
+    ],
+    keywords: [
+      ['Suricata alert or drop rule', 'log kecocokan aturan IDS/IPS Network Firewall', 'Network Firewall Alert logs'],
+      ['TLS handshake metadata such as SNI hostnames', 'log inspeksi TLS/SNI', 'Network Firewall TLS logs (+ Flow logs ke S3/CW/Firehose)']
+    ],
+    tip: {
+      en: 'AWS Network Firewall has 3 native log types: Alert logs (Suricata), Flow logs, and TLS logs → S3 / CloudWatch Logs / Data Firehose.',
+      id: 'AWS Network Firewall punya 3 tipe log native: Alert logs (Suricata), Flow logs, dan TLS logs → S3 / CloudWatch Logs / Data Firehose.'
+    }
+  },
+  {
+    id: 'ans-d4-20',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A compliance auditor asks the network team to prove that ZERO unintended network paths exist anywhere across 20 VPCs from an Internet Gateway directly to sensitive PCI-DSS database subnets—and wants to catch any future misconfiguration across the whole VPC fleet rather than manually testing one source-destination pair at a time. Which AWS VPC auditing tool evaluates broad network-wide access scope against compliance boundaries?',
+      id: 'Seorang auditor kepatuhan meminta tim jaringan membuktikan bahwa TIDAK ADA satu pun jalur jaringan tak sengaja di seluruh 20 VPC dari Internet Gateway langsung menuju subnet database PCI-DSS—dan ingin mendeteksi misconfig di seluruh armada VPC sekaligus daripada menguji satu per satu pasangan sumber-tujuan secara manual. Alat audit VPC AWS mana yang mengevaluasi cakupan akses skala luas terhadap batas kepatuhan?'
+    },
+    options: [
+      { en: 'Amazon VPC Traffic Mirroring running Wireshark on every database ENI.', id: 'Amazon VPC Traffic Mirroring yang menjalankan Wireshark di setiap ENI database.' },
+      { en: 'AWS Cost Explorer network utilization reports.', id: 'Laporan utilisasi jaringan AWS Cost Explorer.' },
+      { en: 'Route 53 Public DNS query logging in us-east-1.', id: 'Route 53 Public DNS query logging di us-east-1.' },
+      { en: 'Amazon VPC Network Access Analyzer (using Network Access Scopes to detect unintended paths from Internet Gateways to PCI-tagged database resources across VPCs).', id: 'Amazon VPC Network Access Analyzer (memakai Network Access Scopes untuk mendeteksi jalur tak sengaja dari Internet Gateway ke resource database bertag PCI lintas VPC).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'While VPC Reachability Analyzer tests a single specific source-to-destination path, Amazon VPC Network Access Analyzer evaluates broad declarative compliance scopes across entire VPCs/accounts (e.g., "find any path from any IGW to any resource tagged PCI=true") to prove zero unintended exposure.',
+      id: 'Sementara VPC Reachability Analyzer menguji satu pasangan sumber-tujuan spesifik, Amazon VPC Network Access Analyzer mengevaluasi cakupan kepatuhan deklaratif skala luas lintas VPC/akun (mis. "temukan jalur apa pun dari IGW mana pun ke resource bertag PCI=true") untuk membuktikan nol eksposur tak sengaja.'
+    },
+    wrong: [
+      { en: 'Traffic Mirroring observes live packets only; it cannot prove the absence of dormant misconfigured paths.', id: 'Traffic Mirroring hanya mengamati paket live, tidak bisa membuktikan ketiadaan jalur misconfig yang belum dilewati trafik.' },
+      { en: 'Cost Explorer analyzes billing costs, not network security reachability compliance.', id: 'Cost Explorer menganalisis biaya tagihan, bukan kepatuhan keterjangkauan keamanan jaringan.' },
+      { en: 'Public DNS query logging logs external DNS queries and does not audit VPC route tables, SG, or IGW paths.', id: 'Public DNS query logging hanya mencatat query DNS eksternal, bukan mengaudit jalur IGW/route table/SG VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['ZERO unintended network paths exist anywhere across 20 VPCs', 'audit kepatuhan jalur tak sengaja skala luas', 'Amazon VPC Network Access Analyzer'],
+      ['rather than manually testing one source-destination pair at a time', 'beda Network Access Analyzer vs Reachability Analyzer', 'Network Access Scopes (deklaratif lintas VPC)']
+    ],
+    tip: {
+      en: 'Test 1 specific path (A → B) → VPC Reachability Analyzer · Audit ALL unintended paths across VPCs for compliance → VPC Network Access Analyzer.',
+      id: 'Uji 1 jalur spesifik (A → B) → VPC Reachability Analyzer · Audit SEMUA jalur tak sengaja lintas VPC untuk kepatuhan → VPC Network Access Analyzer.'
+    }
+  },
+  {
+    id: 'ans-d4-21',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A small startup on AWS Business Support wants quick, out-of-the-box automated security checks flagging VPC Security Groups with unrestricted ports (0.0.0.0/0 on SSH/RDP/DB ports), public S3 buckets, and approaching VPC/EIP service quota limits without writing custom Lambda scripts. Which AWS service provides these built-in checks?',
+      id: 'Sebuah startup kecil pada AWS Business Support menginginkan pemeriksaan keamanan otomatis siap pakai untuk menandai VPC Security Group dengan port terbuka bebas (0.0.0.0/0 pada port SSH/RDP/DB), bucket S3 publik, serta kuota VPC/EIP yang hampir penuh tanpa menulis skrip Lambda kustom. Layanan AWS mana yang menyediakan pemeriksaan bawaan ini?'
+    },
+    options: [
+      { en: 'AWS Trusted Advisor.', id: 'AWS Trusted Advisor.' },
+      { en: 'AWS Direct Connect SiteLink.', id: 'AWS Direct Connect SiteLink.' },
+      { en: 'Amazon CloudFront Origin Shield.', id: 'Amazon CloudFront Origin Shield.' },
+      { en: 'AWS Global Accelerator Custom Routing.', id: 'AWS Global Accelerator Custom Routing.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Trusted Advisor provides out-of-the-box automated checks across Security (unrestricted Security Group ports 0.0.0.0/0, open S3 buckets), Service Limits (VPCs, EIPs, Security Groups), Cost Optimization, Performance, and Fault Tolerance (full check set included with Business/Enterprise Support).',
+      id: 'AWS Trusted Advisor menyediakan pemeriksaan best-practice otomatis siap pakai untuk Keamanan (port SG terbuka 0.0.0.0/0, S3 publik), Service Limits (kuota VPC/EIP), Biaya, Performa, dan Fault Tolerance.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Direct Connect SiteLink routes between on-premises DX sites and performs no account security checks.', id: 'Direct Connect SiteLink untuk routing antar lokasi on-prem DX, bukan audit keamanan akun.' },
+      { en: 'CloudFront Origin Shield is a centralized CDN caching layer, not a security audit tool.', id: 'CloudFront Origin Shield adalah lapisan cache CDN terpusat, bukan alat audit keamanan.' },
+      { en: 'Global Accelerator Custom Routing maps edge ports to EC2 IPs and does not audit Security Groups or quotas.', id: 'Global Accelerator Custom Routing memetakan port edge ke IP EC2, bukan mengaudit SG atau kuota.' }
+    ],
+    keywords: [
+      ['unrestricted ports (0.0.0.0/0 on SSH/RDP/DB ports)', 'cek otomatis port SG terbuka & best practice', 'AWS Trusted Advisor'],
+      ['approaching VPC/EIP service quota limits', 'cek batas kuota layanan bawaan', 'AWS Trusted Advisor (Business/Enterprise Support)']
+    ],
+    tip: {
+      en: 'Built-in best-practice audit for open 0.0.0.0/0 SG ports + service quota alerts → AWS Trusted Advisor.',
+      id: 'Audit best-practice bawaan untuk port SG 0.0.0.0/0 terbuka + peringatan kuota layanan → AWS Trusted Advisor.'
+    }
+  },
+  {
+    id: 'ans-d4-22',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An operations team runs a Transit Gateway connecting 30 VPCs, 4 Site-to-Site VPNs, and 2 Direct Connect links across 2 Regions. Security auditors want automated alerts whenever a VPN tunnel goes down, a Direct Connect BGP session changes state, or a new VPC attachment is added to the global network. Where do these global network topology and status events natively surface for alerting?',
+      id: 'Tim operasional menjalankan Transit Gateway yang menyambungkan 30 VPC, 4 Site-to-Site VPN, dan 2 link Direct Connect di 2 Region. Auditor keamanan menginginkan alert otomatis setiap kali tunnel VPN down, sesi BGP Direct Connect berubah status, atau VPC attachment baru ditambahkan ke jaringan global. Di mana event topologi dan status jaringan global ini muncul secara native untuk alerting?'
+    },
+    options: [
+      { en: 'Inside Amazon S3 Server Access Logs only.', id: 'Hanya di dalam Amazon S3 Server Access Logs.' },
+      { en: 'In AWS Transit Gateway Network Manager Events (published natively to Amazon EventBridge, which can trigger CloudWatch Alarms, Amazon SNS, or Lambda incident workflows).', id: 'Di AWS Transit Gateway Network Manager Events (diterbitkan secara native ke Amazon EventBridge, yang bisa memicu CloudWatch, Amazon SNS, atau workflow insiden Lambda).' },
+      { en: 'Inside Route 53 Public DNS query logs in us-east-1.', id: 'Di dalam Route 53 Public DNS query logs di us-east-1.' },
+      { en: 'Inside ALB Access Logs stored in Amazon S3.', id: 'Di dalam ALB Access Logs yang disimpan di Amazon S3.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Transit Gateway Network Manager aggregates topology changes, BGP status updates, IPsec tunnel status changes, and attachment events across Regions and emits them directly to Amazon EventBridge for real-time alerting and audit logging.',
+      id: 'AWS Transit Gateway Network Manager mengumpulkan perubahan topologi, status BGP, status tunnel IPsec, dan event attachment lintas Region lalu menerbitkannya langsung ke Amazon EventBridge untuk alerting dan log audit real-time.'
+    },
+    wrong: [
+      { en: 'S3 Server Access Logs record HTTP object requests to S3 buckets, not global TGW/VPN/BGP state events.', id: 'S3 Server Access Logs hanya mencatat akses objek S3, bukan event status global TGW/VPN/BGP.' },
+      { en: '', id: '' },
+      { en: 'Route 53 Public DNS query logs capture internet DNS queries, not BGP or VPN tunnel events.', id: 'Route 53 Public DNS query logs mencatat query DNS internet, bukan event BGP atau tunnel VPN.' },
+      { en: 'ALB Access Logs record HTTP/HTTPS web requests to an ALB, not hybrid TGW/VPN/DX topology events.', id: 'ALB Access Logs hanya mencatat request web ke ALB, bukan event topologi TGW/VPN/DX.' }
+    ],
+    keywords: [
+      ['VPN tunnel goes down, a Direct Connect BGP session changes state, or a new VPC attachment is added', 'event status & topologi jaringan global', 'AWS Transit Gateway Network Manager Events'],
+      ['automated alerts', 'routing event jaringan ke SNS/Lambda', 'Amazon EventBridge']
+    ],
+    tip: {
+      en: 'Global TGW + VPN + DX topology & BGP state change alerting → TGW Network Manager Events → Amazon EventBridge → SNS.',
+      id: 'Alerting perubahan topologi & status BGP global TGW + VPN + DX → TGW Network Manager Events → Amazon EventBridge → SNS.'
+    }
+  },
+  {
+    id: 'ans-d4-23',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A banking regulator audits a hybrid architecture using an AWS Direct Connect Transit VIF connected to an AWS Transit Gateway. The auditor points out that AWS Direct Connect does NOT encrypt traffic by default and mandates end-to-end IPsec encryption over the Direct Connect link—while company security policy strictly forbids using any public IP addresses or Public VIFs. Which encryption architecture satisfies every constraint?',
+      id: 'Seorang regulator perbankan mengaudit arsitektur hybrid yang memakai AWS Direct Connect Transit VIF ke AWS Transit Gateway. Auditor menegaskan bahwa AWS Direct Connect TIDAK mengenkripsi trafik secara default dan mewajibkan enkripsi IPsec end-to-end di atas link Direct Connect—sementara kebijakan keamanan melarang penggunaan alamat IP publik atau Public VIF sama sekali. Arsitektur enkripsi mana yang memenuhi semua syarat?'
+    },
+    options: [
+      { en: 'Create a Direct Connect Public VIF and run a public IP Site-to-Site VPN over it.', id: 'Buat Direct Connect Public VIF lalu jalankan Site-to-Site VPN ber-IP publik di atasnya.' },
+      { en: 'Enable TLS 1.3 directly on the Direct Connect Gateway console toggle.', id: 'Aktifkan TLS 1.3 langsung pada tombol pengaturan console Direct Connect Gateway.' },
+      { en: 'Configure Private IP AWS Site-to-Site VPN over the Direct Connect Transit VIF attached to the AWS Transit Gateway, establishing IPsec tunnels using strictly private RFC 1918 IP addresses.', id: 'Konfigurasikan Private IP AWS Site-to-Site VPN di atas Direct Connect Transit VIF yang terpasang ke AWS Transit Gateway, membangun tunnel IPsec sepenuhnya memakai alamat IP privat RFC 1918.' },
+      { en: 'Use AWS Direct Connect SiteLink because SiteLink automatically enables Layer 3 IPsec encryption into VPCs.', id: 'Gunakan AWS Direct Connect SiteLink karena SiteLink otomatis mengaktifkan enkripsi IPsec Layer 3 hingga ke VPC.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Direct Connect is NOT encrypted by default. Private IP Site-to-Site VPN (supported on AWS Transit Gateway over a Direct Connect Transit VIF) runs end-to-end Layer 3 IPsec tunnels using completely private RFC 1918 outer tunnel IPs—eliminating the need for public IPs or Public VIFs.',
+      id: 'AWS Direct Connect TIDAK terenkripsi secara default. Private IP Site-to-Site VPN (didukung di AWS Transit Gateway lewat DX Transit VIF) menjalankan tunnel IPsec Layer 3 end-to-end memakai alamat IP privat RFC 1918 sepenuhnya tanpa membutuhkan IP publik atau Public VIF.'
+    },
+    wrong: [
+      { en: 'A Public VIF + public IP VPN violates the strict rule forbidding public IP addresses and Public VIFs.', id: 'Public VIF + VPN IP publik melanggar larangan penggunaan IP publik dan Public VIF.' },
+      { en: 'Direct Connect Gateway has no TLS 1.3 encryption toggle.', id: 'Direct Connect Gateway tidak memiliki tombol enkripsi TLS 1.3.' },
+      { en: '', id: '' },
+      { en: 'Direct Connect SiteLink provides site-to-site routing across AWS backbone; it does not provide end-to-end IPsec encryption into VPCs.', id: 'Direct Connect SiteLink untuk routing site-to-site di backbone AWS, bukan enkripsi IPsec ke VPC.' }
+    ],
+    keywords: [
+      ['AWS Direct Connect does NOT encrypt traffic by default', 'wajib enkripsi IPsec di atas DX', 'Private IP Site-to-Site VPN over Direct Connect'],
+      ['strictly forbids using any public IP addresses or Public VIFs', 'tanpa IP publik / tanpa Public VIF', 'Private IP VPN di atas Transit VIF pada Transit Gateway']
+    ],
+    tip: {
+      en: 'IPsec over Direct Connect WITHOUT public IPs or Public VIF → Private IP Site-to-Site VPN over Transit VIF (on Transit Gateway)!',
+      id: 'IPsec di atas Direct Connect TANPA IP publik / Public VIF → Private IP Site-to-Site VPN di atas Transit VIF (di Transit Gateway)!'
+    }
+  },
+  {
+    id: 'ans-d4-24',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A capital markets firm operates a 100 Gbps Dedicated Direct Connect link at a colocation facility and wants wire-speed Layer 2 encryption protecting the physical cross-connect hop between its on-premises router and the AWS Direct Connect router—without suffering the ~1.25 Gbps per-tunnel bottleneck and MTU reduction of IPsec VPN. What technology meets this requirement, and what is its exact scope?',
+      id: 'Sebuah perusahaan pasar modal mengoperasikan koneksi Dedicated Direct Connect 100 Gbps di fasilitas colocation dan menginginkan enkripsi Layer 2 kecepatan line-rate untuk melindungi hop fisik cross-connect antara router on-premises dan router AWS Direct Connect—tanpa terkena bottleneck ~1,25 Gbps per tunnel dan penurunan MTU IPsec VPN. Teknologi mana yang tepat, dan apa batasan cakupannya?'
+    },
+    options: [
+      { en: 'Enable MACsec on a Hosted Direct Connect connection; it encrypts traffic end-to-end all the way to EC2 instances.', id: 'Aktifkan MACsec pada koneksi Hosted Direct Connect; fitur ini mengenkripsi trafik end-to-end sampai ke instance EC2.' },
+      { en: 'Enable AWS Private CA directly on the 802.1Q VLAN tag.', id: 'Aktifkan AWS Private CA langsung pada tag VLAN 802.1Q.' },
+      { en: 'Use Transit Gateway Connect GRE tunnels because GRE natively performs AES-256 wire-speed encryption.', id: 'Gunakan tunnel GRE Transit Gateway Connect karena GRE secara native melakukan enkripsi AES-256 kecepatan line-rate.' },
+      { en: 'Enable IEEE 802.1AE MACsec on the supported 100 Gbps Dedicated Direct Connect port (using a Connection Key Name/CKN and Connectivity Association Key/CAK); note that MACsec provides line-rate Layer 2 encryption on the hop between customer router and AWS DX router (not end-to-end into the VPC).', id: 'Aktifkan IEEE 802.1AE MACsec pada port Dedicated Direct Connect 100 Gbps yang mendukung (memakai CKN/CAK); catat bahwa MACsec memberi enkripsi Layer 2 line-rate pada hop antara router pelanggan dan router AWS DX (bukan end-to-end sampai ke dalam VPC).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'MACsec (IEEE 802.1AE) provides line-rate Layer 2 encryption on supported Dedicated Direct Connect ports (10/100/400 Gbps) without IPsec tunnel throughput caps. Crucially, MACsec encrypts the physical hop between the customer router and the AWS Direct Connect router—combine with TLS/IPsec if end-to-end encryption all the way to EC2 is also required.',
+      id: 'MACsec (IEEE 802.1AE) memberi enkripsi Layer 2 kecepatan penuh (line-rate) pada port Dedicated Direct Connect yang mendukung (10/100/400 Gbps) tanpa batas throughput IPsec. Catatan penting: MACsec mengenkripsi hop fisik colocation antara router pelanggan dan router AWS DX (bukan end-to-end hingga EC2).'
+    },
+    wrong: [
+      { en: 'MACsec is only supported on compatible Dedicated Direct Connect ports (not Hosted connections) and encrypts the L2 colocation hop, not end-to-end to EC2.', id: 'MACsec hanya didukung pada port Dedicated DX tertentu (bukan Hosted) dan hanya mengenkripsi hop L2 colocation, bukan end-to-end ke EC2.' },
+      { en: 'AWS Private CA issues X.509 certificates and does not encrypt 802.1Q VLAN frames.', id: 'AWS Private CA menerbitkan sertifikat X.509 dan tidak mengenkripsi frame VLAN 802.1Q.' },
+      { en: 'GRE provides encapsulation only and has ZERO built-in encryption.', id: 'GRE hanya menyediakan enkapsulasi dan TIDAK memiliki enkripsi bawaan sama sekali.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['100 Gbps Dedicated Direct Connect', 'enkripsi L2 kecepatan penuh di port Dedicated DX', 'MACsec (IEEE 802.1AE)'],
+      ['physical cross-connect hop', 'cakupan MACsec (hop colocation)', 'Router pelanggan ↔ router AWS DX (bukan end-to-end VPC)']
+    ],
+    tip: {
+      en: 'MACsec = line-rate Layer 2 encryption on supported Dedicated DX ports (10/100/400 Gbps) for the customer-router ↔ AWS-DX-router hop.',
+      id: 'MACsec = enkripsi L2 line-rate di port Dedicated DX yang mendukung (10/100/400 Gbps) untuk hop router pelanggan ↔ router AWS DX.'
+    }
+  },
+  {
+    id: 'ans-d4-25',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A single-VPC company connects its on-premises office to a Virtual Private Gateway (VGW) via an existing Direct Connect connection (no Transit Gateway) and must add IPsec encryption over Direct Connect quickly to satisfy an auditor. Which Direct Connect Virtual Interface and VPN combination works with a VGW?',
+      id: 'Sebuah perusahaan dengan satu VPC menghubungkan kantor on-premises ke Virtual Private Gateway (VGW) lewat koneksi Direct Connect (tanpa Transit Gateway) dan harus cepat menambahkan enkripsi IPsec di atas Direct Connect demi memenuhi auditor. Kombinasi Direct Connect Virtual Interface dan VPN mana yang bekerja dengan VGW?'
+    },
+    options: [
+      { en: 'Create a Direct Connect Public VIF to reach the AWS Site-to-Site VPN public endpoint IP addresses privately over the Direct Connect fiber, and terminate the IPsec Site-to-Site VPN tunnels on the VGW.', id: 'Buat Direct Connect Public VIF untuk menjangkau alamat IP publik endpoint AWS Site-to-Site VPN secara privat lewat fiber Direct Connect, lalu terminasi tunnel IPsec Site-to-Site VPN pada VGW.' },
+      { en: 'Run Private IP Site-to-Site VPN directly on the VGW over a Private VIF.', id: 'Jalankan Private IP Site-to-Site VPN langsung pada VGW di atas Private VIF.' },
+      { en: 'Create a Direct Connect Transit VIF attached directly to the VGW.', id: 'Buat Direct Connect Transit VIF yang dipasang langsung ke VGW.' },
+      { en: 'Attach AWS Shield Advanced to the Private VIF to enable IPsec encryption.', id: 'Pasang AWS Shield Advanced ke Private VIF untuk mengaktifkan enkripsi IPsec.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Private IP VPN over Direct Connect is only supported on AWS Transit Gateway (via Transit VIF). When terminating on a VGW (single VPC without TGW), the classic AWS pattern is running AWS Site-to-Site VPN over a Direct Connect Public VIF (so the public VPN endpoint IPs traverse the private DX fiber instead of the public internet).',
+      id: 'Private IP VPN over DX hanya didukung di Transit Gateway (Transit VIF). Jika hanya memakai VGW tanpa TGW, pola standarnya adalah menjalankan AWS Site-to-Site VPN di atas Direct Connect Public VIF agar endpoint IPsec VPN melewati fiber privat DX.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Private IP VPN over Direct Connect is supported only on AWS Transit Gateway (via Transit VIF), not on VGW/Private VIF.', id: 'Private IP VPN over Direct Connect hanya didukung di Transit Gateway (lewat Transit VIF), bukan di VGW/Private VIF.' },
+      { en: 'A Direct Connect Transit VIF can only attach to a Transit Gateway via a Direct Connect Gateway—never to a VGW.', id: 'Transit VIF hanya bisa menuju Transit Gateway lewat Direct Connect Gateway—tidak pernah ke VGW.' },
+      { en: 'Shield Advanced protects against DDoS attacks and does not provide IPsec VPN encryption.', id: 'Shield Advanced melindungi dari DDoS, bukan menyediakan enkripsi IPsec VPN.' }
+    ],
+    keywords: [
+      ['Virtual Private Gateway (VGW)', 'IPsec over DX tanpa Transit Gateway', 'Direct Connect Public VIF + Site-to-Site VPN ke VGW'],
+      ['add IPsec encryption over Direct Connect', 'beda VGW (Public VIF) vs TGW (Private IP VPN / Transit VIF)', 'Public VIF → endpoint VPN VGW']
+    ],
+    tip: {
+      en: 'IPsec over DX: Single VPC / VGW → Public VIF + Site-to-Site VPN · Transit Gateway (no public IP) → Transit VIF + Private IP VPN.',
+      id: 'IPsec di atas DX: 1 VPC / VGW → Public VIF + Site-to-Site VPN · Transit Gateway (tanpa IP publik) → Transit VIF + Private IP VPN.'
+    }
+  },
+  {
+    id: 'ans-d4-26',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An enterprise with 40 AWS accounts wants to enforce mutual TLS (mTLS) across internal microservices using non-public `.corp.internal` domain names and issue client TLS certificates for AWS Client VPN users, without running self-managed OpenSSL/ADCS CA servers on EC2. Which AWS service should be centrally deployed and shared across the 40 accounts?',
+      id: 'Sebuah perusahaan dengan 40 akun AWS ingin menegakkan mutual TLS (mTLS) antar microservice internal memakai domain non-publik `.corp.internal` dan menerbitkan sertifikat TLS klien untuk pengguna AWS Client VPN, tanpa mengelola server CA OpenSSL/ADCS sendiri di EC2. Layanan AWS mana yang harus di-deploy terpusat dan dibagikan ke 40 akun tersebut?'
+    },
+    options: [
+      { en: 'Public certificates issued by AWS Certificate Manager (ACM) for `.corp.internal`.', id: 'Sertifikat publik yang diterbitkan AWS Certificate Manager (ACM) untuk `.corp.internal`.' },
+      { en: 'AWS Private Certificate Authority (AWS Private CA, formerly ACM PCA) created in a central Security account, shared across AWS Organizations via AWS RAM, and integrated with ACM for automated private certificate issuance and renewal.', id: 'AWS Private Certificate Authority (AWS Private CA, dulu ACM PCA) yang dibuat di akun Security pusat, dibagikan lintas AWS Organizations lewat AWS RAM, dan terintegrasi dengan ACM untuk penerbitan serta pembaruan sertifikat privat otomatis.' },
+      { en: 'AWS KMS symmetric customer managed keys attached directly to ALB listeners.', id: 'Symmetric customer managed key AWS KMS yang dipasang langsung ke listener ALB.' },
+      { en: 'Amazon Route 53 DNSSEC Key-Signing Keys distributed to EC2 instances.', id: 'Key-Signing Key DNSSEC Amazon Route 53 yang didistribusikan ke instance EC2.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Public ACM certificates cannot be issued for private non-public domains like `.corp.internal` or for user Client VPN certificates. AWS Private CA (formerly ACM PCA) provides a managed private PKI that can be shared across AWS accounts via AWS RAM to issue private mTLS and Client VPN certificates without managing CA servers.',
+      id: 'Sertifikat publik ACM tidak bisa diterbitkan untuk domain privat seperti `.corp.internal` atau sertifikat klien Client VPN. AWS Private CA (dulu ACM PCA) menyediakan PKI privat terkelola yang bisa dibagikan lintas akun via AWS RAM untuk mTLS internal dan Client VPN.'
+    },
+    wrong: [
+      { en: 'Public CAs (including ACM public certs) are prohibited from issuing certificates for non-public internal domains like `.corp.internal`.', id: 'CA publik (termasuk ACM publik) dilarang menerbitkan sertifikat untuk domain privat seperti `.corp.internal`.' },
+      { en: '', id: '' },
+      { en: 'KMS symmetric keys encrypt data at rest; they are not X.509 TLS certificates for ALB/mTLS.', id: 'KMS symmetric key dipakai untuk enkripsi data at rest, bukan sertifikat X.509 TLS untuk ALB/mTLS.' },
+      { en: 'DNSSEC KSKs sign public DNS records and cannot issue X.509 mTLS or Client VPN certificates.', id: 'KSK DNSSEC menandatangani record DNS publik, bukan menerbitkan sertifikat X.509 mTLS atau Client VPN.' }
+    ],
+    keywords: [
+      ['non-public `.corp.internal` domain names', 'sertifikat TLS privat / mTLS internal / Client VPN', 'AWS Private CA (dulu ACM PCA)'],
+      ['shared across the 40 accounts', 'PKI privat terpusat lintas akun', 'AWS Private CA + AWS RAM']
+    ],
+    tip: {
+      en: 'Public TLS certs (auto-renew) → ACM · Internal `.internal` domains / mTLS / Client VPN PKI → AWS Private CA (formerly ACM PCA) + AWS RAM.',
+      id: 'Sertifikat TLS publik → ACM · Domain internal / mTLS / Client VPN PKI → AWS Private CA (dulu ACM PCA) + AWS RAM.'
+    }
+  },
+  {
+    id: 'ans-d4-27',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A compliance mandate requires that EVERY connection to an Amazon S3 bucket storing customer financial statements and EVERY connection to an Amazon RDS for PostgreSQL database MUST be encrypted in transit using TLS—rejecting any accidental plaintext HTTP or non-SSL database connections. Which two native controls enforce encryption in transit strictly?',
+      id: 'Aturan kepatuhan mewajibkan SETIAP koneksi ke bucket Amazon S3 penyimpan laporan keuangan pelanggan dan SETIAP koneksi ke database Amazon RDS for PostgreSQL WAJIB terenkripsi in transit memakai TLS—menolak koneksi HTTP plaintext atau koneksi DB non-SSL yang tak sengaja terjadi. Dua kontrol native mana yang menegakkan enkripsi in transit secara ketat?'
+    },
+    options: [
+      { en: 'Enable S3 Default Encryption (SSE-S3) and enable EBS/RDS KMS storage encryption.', id: 'Aktifkan S3 Default Encryption (SSE-S3) dan aktifkan enkripsi storage KMS EBS/RDS.' },
+      { en: 'Attach a Security Group allowing TCP port 80 on S3 and TCP port 5432 on RDS.', id: 'Pasang Security Group yang mengizinkan TCP port 80 di S3 dan TCP port 5432 di RDS.' },
+      { en: 'Add an S3 bucket policy with an explicit `Deny` whenever `aws:SecureTransport` is `false`, AND set the RDS PostgreSQL parameter group parameter `rds.force_ssl` to `1` (requiring clients to connect over SSL/TLS).', id: 'Tambahkan bucket policy S3 dengan `Deny` eksplisit saat `aws:SecureTransport` bernilai `false`, DAN atur parameter RDS PostgreSQL parameter group `rds.force_ssl` menjadi `1` (mewajibkan klien memakai SSL/TLS).' },
+      { en: 'Enable S3 Object Lock Compliance mode and RDS Multi-AZ deployment.', id: 'Aktifkan mode S3 Object Lock Compliance dan deployment RDS Multi-AZ.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'An S3 bucket policy denying any request where `aws:SecureTransport` is `false` strictly rejects plaintext HTTP calls to S3, while setting `rds.force_ssl = 1` in the RDS PostgreSQL DB parameter group (or `require_secure_transport = ON` in MySQL) strictly rejects non-TLS database connections.',
+      id: 'Bucket policy S3 dengan `Deny` pada `aws:SecureTransport = false` menolak seluruh request HTTP plaintext ke S3, sementara parameter `rds.force_ssl = 1` di DB parameter group RDS PostgreSQL menolak semua koneksi database tanpa SSL/TLS.'
+    },
+    wrong: [
+      { en: 'SSE-S3 and RDS KMS storage encryption protect data AT REST, not data IN TRANSIT.', id: 'SSE-S3 dan enkripsi storage KMS RDS hanya melindungi data AT REST, bukan data IN TRANSIT.' },
+      { en: 'Security Groups do not apply to S3 buckets, and allowing port 5432 alone still permits unencrypted PostgreSQL sessions unless `rds.force_ssl=1` is enforced.', id: 'Security Group tidak menempel di S3, dan membuka port 5432 saja tetap meloloskan koneksi PostgreSQL tanpa TLS jika `rds.force_ssl` tidak aktif.' },
+      { en: '', id: '' },
+      { en: 'Object Lock enforces WORM immutability and Multi-AZ provides high availability—neither enforces TLS in transit.', id: 'Object Lock untuk retensi WORM dan Multi-AZ untuk ketersediaan tinggi—keduanya tidak memaksa TLS in transit.' }
+    ],
+    keywords: [
+      ['rejecting any accidental plaintext HTTP', 'paksa HTTPS-only di Amazon S3', 'S3 Bucket Policy Deny aws:SecureTransport = false'],
+      ['non-SSL database connections', 'paksa TLS in transit di RDS PostgreSQL', 'Parameter rds.force_ssl = 1']
+    ],
+    tip: {
+      en: 'Enforce encryption in transit: S3 → Bucket Policy Deny `aws:SecureTransport: false` · RDS PostgreSQL → `rds.force_ssl = 1` (MySQL: `require_secure_transport = ON`).',
+      id: 'Paksa enkripsi in transit: S3 → Bucket Policy Deny `aws:SecureTransport: false` · RDS PostgreSQL → `rds.force_ssl = 1`.'
+    }
+  },
+  {
+    id: 'ans-d4-28',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A security architect reviews the AWS Shared Responsibility Model for network encryption in transit across an organization that uses (a) Transit Gateway Inter-Region Peering between us-east-1 and eu-west-1, (b) Inter-Region VPC Peering, and (c) HTTP applications running on EC2 talking over Direct Connect. Which statement accurately separates AWS automatic network encryption from customer responsibility?',
+      id: 'Seorang arsitek keamanan meninjau AWS Shared Responsibility Model untuk enkripsi jaringan in transit di organisasi yang memakai (a) Transit Gateway Inter-Region Peering antara us-east-1 dan eu-west-1, (b) Inter-Region VPC Peering, dan (c) aplikasi HTTP di EC2 yang melintasi Direct Connect. Pernyataan mana yang akurat memisahkan enkripsi otomatis AWS dari tanggung jawab pelanggan?'
+    },
+    options: [
+      { en: 'AWS automatically encrypts Direct Connect traffic end-to-end, while customers must manually deploy IPsec VPNs over Inter-Region VPC Peering.', id: 'AWS otomatis mengenkripsi trafik Direct Connect end-to-end, sementara pelanggan harus memasang IPsec VPN manual di atas Inter-Region VPC Peering.' },
+      { en: 'AWS does not encrypt any inter-Region AWS backbone traffic; customers must build manual GRE tunnels between Regions.', id: 'AWS tidak mengenkripsi trafik backbone antar-Region sama sekali; pelanggan wajib membuat tunnel GRE manual antar Region.' },
+      { en: 'Enabling VPC Flow Logs automatically encrypts all EC2 HTTP traffic over Direct Connect.', id: 'Mengaktifkan VPC Flow Logs otomatis mengenkripsi seluruh trafik HTTP EC2 di atas Direct Connect.' },
+      { en: 'AWS automatically encrypts Transit Gateway Inter-Region Peering and Inter-Region VPC Peering traffic traversing the AWS global network, whereas Direct Connect is NOT encrypted by default—so the customer is responsible for adding TLS, IPsec VPN over DX, or MACsec.', id: 'AWS otomatis mengenkripsi trafik Transit Gateway Inter-Region Peering dan Inter-Region VPC Peering di jaringan global AWS, sedangkan Direct Connect TIDAK terenkripsi secara default—sehingga pelanggan bertanggung jawab menambahkan TLS, IPsec VPN over DX, atau MACsec.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Under the AWS Shared Responsibility Model, AWS automatically encrypts traffic on Inter-Region VPC Peering and Transit Gateway Inter-Region Peering over the AWS global backbone (and modern Nitro intra-Region traffic at the physical layer), whereas Direct Connect has NO default encryption and application-layer TLS/IPsec remains the customer responsibility.',
+      id: 'Dalam AWS Shared Responsibility Model, AWS otomatis mengenkripsi trafik pada Inter-Region VPC Peering dan TGW Inter-Region Peering di backbone global AWS, sedangkan Direct Connect TIDAK terenkripsi default sehingga enkripsi TLS/IPsec/MACsec menjadi tanggung jawab pelanggan.'
+    },
+    wrong: [
+      { en: 'That is completely backwards: Inter-Region VPC Peering is automatically encrypted by AWS, whereas Direct Connect is NOT encrypted by default.', id: 'Itu terbalik sepenuhnya: Inter-Region VPC Peering otomatis terenkripsi oleh AWS, sedangkan Direct Connect TIDAK terenkripsi default.' },
+      { en: 'AWS automatically encrypts inter-Region peering traffic across its backbone, and GRE has no encryption.', id: 'AWS otomatis mengenkripsi trafik peering antar-Region di backbone-nya, dan GRE tidak mengenkripsi trafik.' },
+      { en: 'VPC Flow Logs only log IP metadata and never encrypt application traffic.', id: 'VPC Flow Logs hanya mencatat metadata IP dan tidak pernah mengenkripsi trafik aplikasi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Shared Responsibility Model for network encryption in transit', 'enkripsi otomatis backbone AWS vs tanggung jawab pelanggan', 'TGW/VPC Inter-Region Peering terenkripsi otomatis · DX TIDAK terenkripsi default'],
+      ['HTTP applications running on EC2 talking over Direct Connect', 'tanggung jawab pelanggan di DX & lapisan aplikasi', 'Tambahkan TLS / IPsec VPN over DX / MACsec']
+    ],
+    tip: {
+      en: 'AWS auto-encrypts Inter-Region VPC Peering & TGW Inter-Region Peering; Direct Connect is NEVER encrypted by default (customer adds TLS / VPN over DX / MACsec).',
+      id: 'AWS otomatis mengenkripsi Inter-Region VPC Peering & TGW Inter-Region Peering; Direct Connect TIDAK terenkripsi default (pelanggan tambah TLS / VPN over DX / MACsec).'
+    }
+  },
+  {
+    id: 'ans-d4-29',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A public e-commerce platform uses an Application Load Balancer in ap-southeast-1 fronted by Amazon CloudFront. Compliance requires (1) automated public TLS certificate renewal with zero manual email approval, (2) HTTPS encryption between viewers and CloudFront, (3) HTTPS encryption between CloudFront and the ALB, and (4) HTTPS re-encryption between the ALB and backend EC2 targets. Where must the ACM certificates reside and which validation method supports seamless auto-renewal?',
+      id: 'Sebuah platform e-commerce publik memakai Application Load Balancer di ap-southeast-1 di belakang Amazon CloudFront. Kepatuhan mewajibkan (1) pembaruan otomatis sertifikat TLS publik tanpa klik email manual, (2) HTTPS viewer ke CloudFront, (3) HTTPS CloudFront ke ALB, dan (4) re-enkripsi HTTPS dari ALB ke target EC2 backend. Di mana sertifikat ACM harus berada dan metode validasi mana yang mendukung auto-renewal mulus?'
+    },
+    options: [
+      { en: 'Provision the CloudFront ACM certificate in us-east-1 and the ALB ACM certificate in ap-southeast-1—both using DNS validation (CNAME in Route 53) for automatic renewal—and configure an HTTPS target group on the ALB for backend re-encryption.', id: 'Buat sertifikat ACM CloudFront di us-east-1 dan sertifikat ACM ALB di ap-southeast-1—keduanya memakai DNS validation (CNAME di Route 53) untuk auto-renewal otomatis—serta konfigurasikan target group HTTPS pada ALB untuk re-enkripsi ke backend.' },
+      { en: 'Provision a single ACM certificate in ap-southeast-1 and attach it to both CloudFront and the ALB using email validation.', id: 'Buat satu sertifikat ACM di ap-southeast-1 lalu pasang ke CloudFront dan ALB sekaligus memakai email validation.' },
+      { en: 'Provision a single ACM certificate in us-east-1 and attach it to both CloudFront and the ALB in ap-southeast-1.', id: 'Buat satu sertifikat ACM di us-east-1 lalu pasang ke CloudFront sekaligus ALB di ap-southeast-1.' },
+      { en: 'Disable HTTPS between the ALB and EC2 targets because ACM cannot validate HTTPS target groups.', id: 'Matikan HTTPS antara ALB dan target EC2 karena ALB tidak mendukung target group HTTPS.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'CloudFront strictly requires its ACM certificate in us-east-1, while a Regional ALB requires its ACM certificate in the ALB own Region (ap-southeast-1). DNS validation enables completely hands-free automated renewal (unlike email validation), and configuring the ALB target group protocol as HTTPS re-encrypts traffic all the way to backend EC2 instances.',
+      id: 'CloudFront wajib memakai sertifikat ACM di us-east-1, sedangkan ALB wajib memakai sertifikat ACM di Region ALB itu sendiri (ap-southeast-1). DNS validation memungkinkan auto-renewal tanpa klik email manual, dan target group protokol HTTPS pada ALB melakukan re-enkripsi hingga EC2.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CloudFront cannot use an ACM certificate in ap-southeast-1, and email validation requires manual renewal clicks.', id: 'CloudFront menolak sertifikat ACM di ap-southeast-1, dan email validation butuh persetujuan manual saat perpanjangan.' },
+      { en: 'An ALB in ap-southeast-1 cannot attach an ACM certificate stored in us-east-1—ACM certificates are Regional.', id: 'ALB di ap-southeast-1 tidak dapat memakai sertifikat ACM di us-east-1 karena sertifikat ACM bersifat Regional.' },
+      { en: 'ALB fully supports HTTPS target groups for end-to-end re-encryption to backend targets.', id: 'ALB mendukung penuh target group HTTPS untuk re-enkripsi sampai ke target backend.' }
+    ],
+    keywords: [
+      ['Application Load Balancer in ap-southeast-1 fronted by Amazon CloudFront', 'beda Region sertifikat ACM CloudFront vs ALB', 'CloudFront ACM di us-east-1 · ALB ACM di ap-southeast-1'],
+      ['zero manual email approval', 'auto-renewal sertifikat ACM tanpa klik manual', 'ACM DNS validation (+ HTTPS target group di ALB)']
+    ],
+    tip: {
+      en: 'ACM Regions: CloudFront = ALWAYS us-east-1 · ALB/NLB = local Region · Auto-renewal without email clicks = DNS validation!',
+      id: 'Region ACM: CloudFront = SELALU us-east-1 · ALB/NLB = Region lokal · Auto-renewal tanpa klik email = DNS validation!'
+    }
+  },
+  {
+    id: 'ans-d4-30',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A security team wants to protect both (1) external customers resolving the company public domain `bank.example.com` from DNS cache-poisoning/spoofing attacks, AND (2) internal VPC workloads resolving external partner domains from accepting tampered DNS responses. Which paired Route 53 security configuration secures both directions of DNS communication?',
+      id: 'Tim keamanan ingin melindungi (1) pelanggan eksternal yang meresolve domain publik `bank.example.com` dari serangan DNS cache-poisoning/spoofing, DAN (2) workload VPC internal yang meresolve domain mitra eksternal agar tidak menerima respons DNS yang dipalsukan. Konfigurasi pasangan Route 53 mana yang mengamankan kedua arah komunikasi DNS ini?'
+    },
+    options: [
+      { en: 'Enable DNSSEC signing on the Private Hosted Zone only and disable Resolver validation.', id: 'Aktifkan DNSSEC signing pada Private Hosted Zone saja lalu matikan Resolver validation.' },
+      { en: 'Enable DNSSEC signing on the Route 53 Public Hosted Zone (using a customer managed asymmetric KMS key in us-east-1 as the KSK + adding the DS record at the parent/registrar) AND enable Route 53 Resolver DNSSEC validation on the VPCs.', id: 'Aktifkan DNSSEC signing pada Route 53 Public Hosted Zone (memakai customer managed asymmetric KMS key di us-east-1 sebagai KSK + menambah DS record di parent/registrar) DAN aktifkan Route 53 Resolver DNSSEC validation pada VPC.' },
+      { en: 'Switch all public A records to TXT records encrypted with AWS KMS.', id: 'Ubah semua A record publik menjadi TXT record yang dienkripsi memakai AWS KMS.' },
+      { en: 'Attach an AWS WAF Web ACL to the Route 53 Public Hosted Zone.', id: 'Pasang AWS WAF Web ACL ke Route 53 Public Hosted Zone.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'DNSSEC signing on the Public Hosted Zone (asymmetric CMK in us-east-1 + DS record at parent) protects external resolvers querying your domain, while Route 53 Resolver DNSSEC validation on your VPCs protects internal EC2/ECS/Lambda workloads from accepting spoofed external DNS responses.',
+      id: 'DNSSEC signing di Public Hosted Zone (asymmetric CMK di us-east-1 + DS record di parent) melindungi pengguna eksternal yang meresolve domainmu, sedangkan Route 53 Resolver DNSSEC validation di VPC melindungi workload internal dari jawaban DNS eksternal palsu.'
+    },
+    wrong: [
+      { en: 'DNSSEC signing is for Public Hosted Zones (not Private Hosted Zones), and disabling Resolver validation leaves VPC clients unprotected.', id: 'DNSSEC signing berlaku untuk Public Hosted Zones (bukan PHZ), dan mematikan Resolver validation membiarkan VPC rentan spoofing.' },
+      { en: '', id: '' },
+      { en: 'Browsers and standard DNS resolvers cannot resolve IP addresses from KMS-encrypted TXT records.', id: 'Browser dan resolver DNS standar tidak bisa meresolve alamat IP dari TXT record terenkripsi KMS.' },
+      { en: 'AWS WAF protects Layer 7 HTTP/HTTPS endpoints (CloudFront/ALB/API GW), not Route 53 DNS zones.', id: 'AWS WAF melindungi endpoint HTTP/HTTPS Layer 7, bukan zona DNS Route 53.' }
+    ],
+    keywords: [
+      ['external customers resolving the company public domain', 'lindungi domain publik dari spoofing', 'Route 53 Public Hosted Zone DNSSEC signing (KSK KMS us-east-1 + DS)'],
+      ['internal VPC workloads resolving external partner domains', 'validasi tanda tangan DNS keluar dari VPC', 'Route 53 Resolver DNSSEC validation']
+    ],
+    tip: {
+      en: 'Secure DNS both ways: Public Hosted Zone DNSSEC signing (KSK in us-east-1 + DS) + VPC Resolver DNSSEC validation.',
+      id: 'Amankan DNS dua arah: DNSSEC signing Public Hosted Zone (KSK us-east-1 + DS) + VPC Resolver DNSSEC validation.'
+    }
+  },
+  {
+    id: 'ans-d4-31',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A security policy requires that all hybrid DNS queries sent between on-premises resolvers and AWS Route 53 Resolver Endpoints over Direct Connect or VPN must be encrypted in transit using DNS-over-HTTPS (DoH) rather than plaintext UDP/TCP port 53. How can the engineer meet this DNS transport encryption requirement natively with Route 53 Resolver?',
+      id: 'Kebijakan keamanan mewajibkan semua query DNS hybrid yang dikirim antara resolver on-premises dan AWS Route 53 Resolver Endpoints lewat Direct Connect atau VPN harus terenkripsi in transit memakai DNS-over-HTTPS (DoH), bukan UDP/TCP port 53 plaintext. Bagaimana engineer memenuhi syarat enkripsi transport DNS ini secara native di Route 53 Resolver?'
+    },
+    options: [
+      { en: 'Route port 53 UDP queries through an Application Load Balancer HTTPS listener.', id: 'Arahkan query UDP port 53 melalui HTTPS listener Application Load Balancer.' },
+      { en: 'Enable Route 53 DNSSEC signing on the Private Hosted Zone because DNSSEC encrypts DNS packets.', id: 'Aktifkan Route 53 DNSSEC signing pada Private Hosted Zone karena DNSSEC mengenkripsi paket DNS.' },
+      { en: 'Attach an ACM certificate directly to the VPC .2 DNS resolver IP address.', id: 'Pasang sertifikat ACM langsung pada alamat IP resolver DNS .2 VPC.' },
+      { en: 'Configure Route 53 Resolver Inbound and Outbound Endpoints with the DoH protocol (UDP/TCP 443 HTTPS) enabled alongside compatible DoH forwarders on-premises.', id: 'Konfigurasikan Route 53 Resolver Inbound dan Outbound Endpoints dengan protokol DoH (HTTPS port 443) aktif berpasangan dengan forwarder DoH yang kompatibel di on-premises.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'DNSSEC provides cryptographic authenticity/integrity (preventing spoofing), NOT confidentiality/encryption! To encrypt DNS queries in transit natively, Route 53 Resolver Inbound and Outbound Endpoints support DNS-over-HTTPS (DoH) over TLS/HTTPS (port 443).',
+      id: 'DNSSEC hanya memberi integritas/keaslian kriptografis (anti-spoofing), BUKAN kerahasiaan/enkripsi! Untuk mengenkripsi query DNS in transit secara native, Route 53 Resolver Inbound & Outbound Endpoints mendukung protokol DNS-over-HTTPS (DoH).'
+    },
+    wrong: [
+      { en: 'ALB cannot accept raw UDP port 53 DNS packets.', id: 'ALB tidak dapat menerima paket DNS UDP port 53 mentah.' },
+      { en: 'Classic DNS security distinction: DNSSEC signs DNS records for integrity/authenticity, NOT encryption (and does not apply to Private Hosted Zones).', id: 'Perbedaan klasik keamanan DNS: DNSSEC menandatangani record untuk integritas, BUKAN mengenkripsi isi paket DNS.' },
+      { en: 'You cannot attach an ACM certificate directly to the AWS-managed VPC .2 IP address.', id: 'Sertifikat ACM tidak dapat dipasang langsung pada IP resolver .2 bawaan VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['DNS-over-HTTPS (DoH)', 'enkripsi kerahasiaan query DNS in transit', 'Route 53 Resolver Endpoints dengan protokol DoH'],
+      ['rather than plaintext UDP/TCP port 53', 'DNSSEC = integritas · DoH = enkripsi', 'Aktifkan DoH pada Route 53 Resolver Inbound/Outbound Endpoints']
+    ],
+    tip: {
+      en: 'DNSSEC = authenticity/anti-spoofing (NOT encrypted) · Encrypted DNS queries in transit → Route 53 Resolver Endpoints with DoH (DNS-over-HTTPS)!',
+      id: 'DNSSEC = autentisitas/anti-spoofing (TIDAK mengenkripsi) · Enkripsi query DNS in transit → Route 53 Resolver Endpoints dengan DoH!'
+    }
+  },
+  {
+    id: 'ans-d4-32',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A security team wants to enforce strict TLS 1.3 cipher suites on an internet-facing Network Load Balancer serving a legacy financial TCP protocol wrapped in TLS, offloading TLS certificate management to AWS Certificate Manager (ACM) with automatic renewal while preserving backend performance. Which NLB listener configuration achieves this?',
+      id: 'Tim keamanan ingin menegakkan cipher suite TLS 1.3 ketat pada Network Load Balancer internet-facing yang melayani protokol TCP keuangan terbungkus TLS, sekaligus mengalihkan manajemen dan pembaruan sertifikat TLS otomatis ke AWS Certificate Manager (ACM) demi menjaga performa backend. Konfigurasi listener NLB mana yang tepat?'
+    },
+    options: [
+      { en: 'Configure a TCP listener on port 443 (TLS passthrough) and attach an ACM certificate to the TCP listener.', id: 'Konfigurasikan TCP listener pada port 443 (TLS passthrough) lalu pasang sertifikat ACM pada TCP listener tersebut.' },
+      { en: 'Replace the NLB with a Gateway Load Balancer configured with an ACM TLS 1.3 policy.', id: 'Ganti NLB dengan Gateway Load Balancer yang dikonfigurasi dengan policy ACM TLS 1.3.' },
+      { en: 'Configure an NLB TLS listener on port 443 with a TLS 1.3 security policy and an ACM certificate (in the NLB Region), forwarding to targets over TLS (for end-to-end re-encryption) or TCP as required by compliance.', id: 'Konfigurasikan TLS listener NLB pada port 443 dengan security policy TLS 1.3 dan sertifikat ACM (di Region NLB), lalu teruskan ke target lewat TLS (untuk re-enkripsi end-to-end) atau TCP sesuai kepatuhan.' },
+      { en: 'Configure a UDP listener on port 443 with AWS Private CA.', id: 'Konfigurasikan UDP listener pada port 443 dengan AWS Private CA.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Network Load Balancer supports dedicated TLS listeners that offload TLS handshakes using ACM certificates (auto-renewed) and enforce strict TLS 1.3 security policies (supporting SNI for multiple certificates), with optional TLS re-encryption to target groups—unlike TCP listeners which pass packets through untouched without ACM.',
+      id: 'Network Load Balancer mendukung TLS listener khusus yang meng-offload handshake TLS memakai sertifikat ACM (auto-renew) serta menegakkan security policy TLS 1.3 ketat (mendukung SNI), dengan opsi re-enkripsi TLS ke target group.'
+    },
+    wrong: [
+      { en: 'An NLB TCP listener performs raw TCP passthrough and cannot attach an ACM certificate or enforce TLS 1.3 cipher policies.', id: 'TCP listener pada NLB melakukan passthrough mentah dan tidak bisa dipasangi sertifikat ACM atau policy TLS 1.3.' },
+      { en: 'Gateway Load Balancer operates transparently at Layer 3 (GENEVE) and does not terminate TLS or attach ACM certificates.', id: 'Gateway Load Balancer bekerja transparan di Layer 3 (GENEVE) dan tidak menghentikan TLS atau memasang sertifikat ACM.' },
+      { en: '', id: '' },
+      { en: 'Standard TLS over TCP runs on a TLS listener, not a UDP listener.', id: 'TLS di atas protokol TCP berjalan pada TLS listener, bukan UDP listener.' }
+    ],
+    keywords: [
+      ['offloading TLS certificate management to AWS Certificate Manager (ACM)', 'TLS termination di NLB + auto-renew ACM', 'NLB TLS listener'],
+      ['strict TLS 1.3 cipher suites', 'kendali cipher policy TLS 1.3 di NLB', 'NLB TLS listener + TLS 1.3 security policy']
+    ],
+    tip: {
+      en: 'NLB has TWO encryption modes: TLS listener (offload/terminate with ACM + TLS 1.3 policy) vs TCP listener (pure end-to-end TLS passthrough).',
+      id: 'NLB punya DUA mode enkripsi: TLS listener (offload/terminate dengan ACM + policy TLS 1.3) vs TCP listener (TLS passthrough end-to-end murni).'
+    }
   }
 ];
