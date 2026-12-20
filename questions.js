@@ -619,6 +619,178 @@ window.QUESTIONS = [
       id: "Sistem rekomendasi produk/konten → Amazon Personalize"
     }
   },
+  {
+    id: "d1-19",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "An autonomous driving startup collected 200,000 unlabeled street images in Amazon S3 and needs high-accuracy bounding boxes drawn around pedestrians and traffic signs by a managed human labeling workforce before training its computer vision model. Which Amazon SageMaker AI capability BEST meets this need?",
+      id: "Startup mobil otonom mengumpulkan 200.000 gambar jalanan tanpa label di Amazon S3 dan butuh kotak pembatas (bounding box) akurat di sekitar pejalan kaki dan rambu lalu lintas yang dikerjakan tenaga pelabelan manusia terkelola sebelum melatih model computer vision. Fitur Amazon SageMaker AI mana yang PALING sesuai?"
+    },
+    options: [
+      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
+      { en: "Amazon SageMaker Ground Truth (or Ground Truth Plus)", id: "Amazon SageMaker Ground Truth (atau Ground Truth Plus)" },
+      { en: "Amazon Augmented AI (Amazon A2I)", id: "Amazon Augmented AI (Amazon A2I)" },
+      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" }
+    ],
+    answer: 1,
+    why: {
+      en: "Amazon SageMaker Ground Truth helps teams build highly accurate labeled training datasets using human annotators and automated active learning, while Ground Truth Plus provides a turnkey AWS-managed expert labeling workforce for large-scale labeling jobs.",
+      id: "Amazon SageMaker Ground Truth membantu membuat dataset latih berlabel yang akurat dengan tenaga pelabelan manusia, sedangkan Ground Truth Plus menyediakan tim pelabelan ahli yang dikelola penuh oleh AWS."
+    },
+    wrong: [
+      { en: "SageMaker Clarify detects bias in datasets and computes SHAP feature attributions rather than managing human bounding-box labeling workflows.", id: "SageMaker Clarify dipakai untuk mendeteksi bias dan menjelaskan prediksi (SHAP), bukan untuk melabeli gambar dengan kotak pembatas oleh manusia." },
+      { en: "", id: "" },
+      { en: "Amazon A2I routes low-confidence live inference predictions to human reviewers after a model is already trained, rather than creating initial labeled training datasets.", id: "Amazon A2I digunakan untuk review manusia pada prediksi inference ber-confidence rendah setelah model jadi, bukan melabeli 200.000 data latih awal." },
+      { en: "SageMaker Feature Store stores and serves engineered ML features for reuse across models, rather than labeling raw street images.", id: "SageMaker Feature Store menyimpan dan membagikan fitur ML yang sudah diolah, bukan alat pelabelan gambar mentah." }
+    ],
+    keywords: [
+      ["200,000 unlabeled street images", "gambar mentah tanpa label", "Butuh pembuatan dataset berlabel sebelum training"],
+      ["managed human labeling workforce", "tenaga pelabelan manusia terkelola", "Pelabelan data latih = SageMaker Ground Truth / Plus"]
+    ],
+    tip: {
+      en: "Create labeled training datasets with human labelers → SageMaker Ground Truth / Ground Truth Plus (post-inference review → Amazon A2I)",
+      id: "Buat dataset latih berlabel dengan manusia → SageMaker Ground Truth / Plus (review prediksi → A2I)"
+    }
+  },
+  {
+    id: "d1-20",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "A retail operations analyst with no programming background wants to visually clean and prepare sales spreadsheets, build a churn prediction model without writing code, and generate forecasts through a point-and-click workspace in Amazon SageMaker AI. Which capability is BEST suited?",
+      id: "Seorang analis operasional ritel tanpa latar belakang pemrograman ingin membersihkan dan menyiapkan data penjualan secara visual, membangun model prediksi churn tanpa menulis kode, dan membuat prediksi lewat tampilan klik-dan-pilih di Amazon SageMaker AI. Fitur mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" },
+      { en: "Amazon SageMaker Pipelines", id: "Amazon SageMaker Pipelines" },
+      { en: "Amazon SageMaker Canvas (including Data Wrangler and Autopilot capabilities)", id: "Amazon SageMaker Canvas (mencakup fitur Data Wrangler dan Autopilot)" },
+      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" }
+    ],
+    answer: 2,
+    why: {
+      en: "Amazon SageMaker Canvas gives business analysts a visual, no-code interface to prepare data (incorporating SageMaker Data Wrangler capabilities), automatically train and tune models (powered by AutoML / Autopilot), and generate predictions without writing code.",
+      id: "Amazon SageMaker Canvas memberi antarmuka visual tanpa kode (no-code) bagi analis bisnis untuk menyiapkan data (kini mencakup fitur Data Wrangler), melatih model otomatis (didukung AutoML / Autopilot), dan menghasilkan prediksi."
+    },
+    wrong: [
+      { en: "SageMaker Debugger monitors training jobs in code to detect issues like vanishing gradients or resource bottlenecks, rather than providing a no-code analyst workspace.", id: "SageMaker Debugger memantau job training ML untuk mendeteksi masalah seperti overfitting atau vanishing gradient, bukan workspace no-code bagi analis bisnis." },
+      { en: "SageMaker Pipelines orchestrates automated CI/CD ML workflows for MLOps engineers rather than offering a no-code visual modeling tool for business analysts.", id: "SageMaker Pipelines untuk orkestrasi CI/CD alur kerja MLOps, bukan alat buat model tanpa kode untuk analis bisnis." },
+      { en: "", id: "" },
+      { en: "SageMaker Model Registry catalogs, versions, and manages approval status for trained models rather than cleaning spreadsheets or training no-code models.", id: "SageMaker Model Registry hanya untuk katalog, versi, dan persetujuan model, bukan alat olah data dan training tanpa kode." }
+    ],
+    keywords: [
+      ["no programming background", "tanpa latar belakang coding", "Analis bisnis tanpa kode → SageMaker Canvas"],
+      ["visually clean and prepare sales spreadsheets", "persiapan data secara visual", "Fitur Data Wrangler yang kini terintegrasi di Canvas"],
+      ["build a churn prediction model without writing code", "buat model ML tanpa kode", "No-code ML & AutoML → SageMaker Canvas / Autopilot"]
+    ],
+    tip: {
+      en: "No-code ML + visual data prep for business analysts → Amazon SageMaker Canvas (with Data Wrangler & Autopilot)",
+      id: "ML tanpa kode & prep data visual untuk analis bisnis → SageMaker Canvas (mencakup Data Wrangler & Autopilot)"
+    }
+  },
+  {
+    id: "d1-21",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "An enterprise MLOps team wants to store engineered customer features once so multiple models can reuse them consistently, automate repeatable training-to-deployment CI/CD workflows, and track model versions with manual approval gates before production release. Which set of Amazon SageMaker AI tools meets all three needs?",
+      id: "Tim MLOps enterprise ingin menyimpan fitur pelanggan yang sudah diolah di satu tempat agar bisa dipakai ulang banyak model secara konsisten, mengotomatiskan alur kerja CI/CD training hingga deployment yang berulang, serta melacak versi model dengan persetujuan sebelum rilis ke produksi. Paket alat Amazon SageMaker AI mana yang memenuhi ketiganya?"
+    },
+    options: [
+      { en: "SageMaker Feature Store, SageMaker Pipelines, and SageMaker Model Registry", id: "SageMaker Feature Store, SageMaker Pipelines, dan SageMaker Model Registry" },
+      { en: "SageMaker JumpStart, SageMaker Ground Truth, and SageMaker Canvas", id: "SageMaker JumpStart, SageMaker Ground Truth, dan SageMaker Canvas" },
+      { en: "SageMaker Clarify, SageMaker Model Cards, and SageMaker Role Manager", id: "SageMaker Clarify, SageMaker Model Cards, dan SageMaker Role Manager" },
+      { en: "SageMaker Debugger, SageMaker Experiments, and SageMaker Model Monitor", id: "SageMaker Debugger, SageMaker Experiments, dan SageMaker Model Monitor" }
+    ],
+    answer: 0,
+    why: {
+      en: "SageMaker Feature Store provides a centralized repository to store, share, and reuse ML features (online and offline); SageMaker Pipelines automates repeatable MLOps CI/CD workflows; and SageMaker Model Registry catalogs model versions and manages approval status before production deployment.",
+      id: "SageMaker Feature Store adalah gudang fitur terpusat siap pakai ulang; SageMaker Pipelines mengotomatiskan alur CI/CD MLOps yang repeatable; dan SageMaker Model Registry mengelola katalog, versi, serta persetujuan rilis model."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "JumpStart (pre-trained model hub), Ground Truth (data labeling), and Canvas (no-code ML) do not provide a centralized feature repository, CI/CD orchestration, or model approval registry.", id: "JumpStart (katalog model siap pakai), Ground Truth (pelabelan data), dan Canvas (ML no-code) bukan alat untuk gudang fitur, CI/CD pipeline, atau registry versi model." },
+      { en: "Clarify (bias/SHAP), Model Cards (documentation), and Role Manager (ML IAM personas) focus on governance, fairness, and access control rather than feature reuse and CI/CD pipelines.", id: "Clarify (bias/SHAP), Model Cards (dokumentasi), dan Role Manager (izin IAM ML) fokus pada governance dan keamanan, bukan feature store atau CI/CD pipeline." },
+      { en: "Debugger (training diagnostics), Experiments (run tracking), and Model Monitor (production drift) focus on inspecting training and post-deployment quality rather than feature sharing, CI/CD orchestration, and model approval gates.", id: "Debugger, Experiments, dan Model Monitor berfokus pada pemantauan training dan drift produksi, bukan gudang fitur, CI/CD MLOps, dan persetujuan versi model." }
+    ],
+    keywords: [
+      ["store engineered customer features once so multiple models can reuse them", "simpan & pakai ulang fitur ML", "Gudang fitur = SageMaker Feature Store"],
+      ["automate repeatable training-to-deployment CI/CD workflows", "otomatisasi alur CI/CD ML", "MLOps CI/CD = SageMaker Pipelines"],
+      ["track model versions with manual approval gates", "versi & persetujuan model", "Katalog & approval model = SageMaker Model Registry"]
+    ],
+    tip: {
+      en: "Reuse features → Feature Store; ML CI/CD → Pipelines; Model versions & approvals → Model Registry",
+      id: "Pakai ulang fitur → Feature Store; CI/CD ML → Pipelines; Versi & approval → Model Registry"
+    }
+  },
+  {
+    id: "d1-22",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "A deep learning engineer runs dozens of training trials with different learning rates and batch sizes. They want to systematically log and compare metrics across all trials, while also receiving real-time alerts if a training job develops vanishing gradients or GPU bottlenecks so it can stop early. Which pair of Amazon SageMaker AI features should they use?",
+      id: "Seorang deep learning engineer menjalankan puluhan percobaan training dengan learning rate dan batch size berbeda. Mereka ingin mencatat dan membandingkan metrik semua percobaan secara rapi, sekaligus mendapat peringatan real-time jika job training mengalami vanishing gradient atau bottleneck GPU agar bisa dihentikan lebih awal. Pasangan fitur Amazon SageMaker AI mana yang tepat?"
+    },
+    options: [
+      { en: "SageMaker Ground Truth and SageMaker Data Wrangler", id: "SageMaker Ground Truth dan SageMaker Data Wrangler" },
+      { en: "SageMaker Model Cards and SageMaker Model Dashboard", id: "SageMaker Model Cards dan SageMaker Model Dashboard" },
+      { en: "SageMaker JumpStart and SageMaker Feature Store", id: "SageMaker JumpStart dan SageMaker Feature Store" },
+      { en: "SageMaker Experiments and SageMaker Debugger", id: "SageMaker Experiments dan SageMaker Debugger" }
+    ],
+    answer: 3,
+    why: {
+      en: "Amazon SageMaker Experiments organizes, tracks, and compares ML training runs, hyperparameters, and metrics across trials, while Amazon SageMaker Debugger monitors training jobs in real time to detect issues like vanishing gradients, overfitting, and hardware bottlenecks.",
+      id: "Amazon SageMaker Experiments mencatat dan membandingkan percobaan training, hyperparameter, dan metrik, sedangkan Amazon SageMaker Debugger memantau training secara real-time untuk mendeteksi masalah seperti vanishing gradient, overfitting, dan bottleneck GPU."
+    },
+    wrong: [
+      { en: "Ground Truth handles human data labeling and Data Wrangler handles visual data preparation before training begins.", id: "Ground Truth untuk pelabelan data dan Data Wrangler untuk persiapan data sebelum training." },
+      { en: "Model Cards document model governance details and Model Dashboard tracks deployed production models, not live vanishing gradients during training.", id: "Model Cards untuk dokumentasi tata kelola dan Model Dashboard untuk memantau model yang sudah di-deploy, bukan debug training real-time." },
+      { en: "JumpStart offers pre-trained models and Feature Store stores ML features; neither tracks trial comparisons or detects live training gradient anomalies.", id: "JumpStart adalah hub model pre-trained dan Feature Store menyimpan fitur ML, bukan alat bandingkan percobaan training atau debug gradient." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["log and compare metrics across all trials", "catat & bandingkan percobaan training", "Lacak percobaan = SageMaker Experiments"],
+      ["real-time alerts if a training job develops vanishing gradients or GPU bottlenecks", "deteksi masalah training real-time", "Pantau & debug training = SageMaker Debugger"]
+    ],
+    tip: {
+      en: "Track & compare training trials → SageMaker Experiments; Real-time training diagnostics → SageMaker Debugger",
+      id: "Bandingkan percobaan training → Experiments; Deteksi masalah training real-time → Debugger"
+    }
+  },
+  {
+    id: "d1-23",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "An energy utility evaluates a regression model that forecasts peak daily megawatt demand. Large forecasting errors are far more costly to the power grid than small ones, so engineers want a regression metric that squares each error before averaging to penalize big outliers more heavily than Mean Absolute Error (MAE). Which metric should they choose?",
+      id: "Perusahaan listrik mengevaluasi model regresi yang meramalkan beban puncak megawatt harian. Kesalahan prediksi yang besar jauh lebih merugikan jaringan listrik dibanding kesalahan kecil, sehingga engineer menginginkan metrik regresi yang mengkuadratkan tiap error agar kesalahan besar dihukum lebih berat dibanding Mean Absolute Error (MAE). Metrik mana yang harus dipilih?"
+    },
+    options: [
+      { en: "Area Under the ROC Curve (AUC-ROC)", id: "Area Under the ROC Curve (AUC-ROC)" },
+      { en: "Root Mean Squared Error (RMSE)", id: "Root Mean Squared Error (RMSE)" },
+      { en: "F1 score", id: "F1 score" },
+      { en: "Confusion matrix", id: "Confusion matrix" }
+    ],
+    answer: 1,
+    why: {
+      en: "Root Mean Squared Error (RMSE) is a standard regression metric that squares prediction errors before averaging and taking the square root, giving disproportionately higher weight to large outlier errors compared to MAE (which weights all error sizes linearly).",
+      id: "Root Mean Squared Error (RMSE) adalah metrik regresi yang mengkuadratkan selisih error sebelum dirata-rata lalu diakarkan, sehingga kesalahan besar (outlier) mendapat penalti jauh lebih berat dibanding MAE."
+    },
+    wrong: [
+      { en: "AUC-ROC evaluates how well a classification model separates positive and negative classes across thresholds, not continuous numerical regression errors.", id: "AUC-ROC dipakai untuk mengevaluasi model klasifikasi dalam memisahkan kelas, bukan mengukur error angka kontinu pada regresi." },
+      { en: "", id: "" },
+      { en: "F1 score is the harmonic mean of precision and recall for classification tasks, not a regression error metric.", id: "F1 score menggabungkan precision dan recall untuk tugas klasifikasi, bukan metrik error regresi." },
+      { en: "A confusion matrix tabulates true/false positives and negatives (TP, TN, FP, FN) for classification models, rather than measuring continuous megawatt forecast errors.", id: "Confusion matrix adalah tabel TP, TN, FP, FN untuk model klasifikasi, bukan ukuran error angka kontinu pada regresi." }
+    ],
+    keywords: [
+      ["regression model that forecasts peak daily megawatt demand", "evaluasi model regresi angka kontinu", "Metrik regresi = RMSE / MAE"],
+      ["squares each error before averaging to penalize big outliers more heavily", "kuadratkan error agar outlier besar dihukum lebih berat", "Definisi langsung RMSE vs MAE"]
+    ],
+    tip: {
+      en: "Regression metrics → RMSE (penalizes large errors heavily) & MAE (equal linear weight); Classification → Confusion matrix, F1, AUC-ROC",
+      id: "Metrik regresi → RMSE (hukum error besar lebih berat) & MAE; Klasifikasi → Confusion matrix, F1, AUC-ROC"
+    }
+  },
   // ===================== DOMAIN 2: Fundamentals of GenAI =====================
   {
     id: "d2-01",
