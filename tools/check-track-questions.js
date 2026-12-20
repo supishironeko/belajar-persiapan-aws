@@ -52,14 +52,29 @@ const PRESETS = {
       '4.1', '4.2',
       '5.1', '5.2', '5.3'
     ]
+  },
+  saa: {
+    label: 'SAA-C03',
+    file: 'tracks/saa-c03-questions.js',
+    global: 'SAA_QUESTIONS',
+    minTotal: 130,
+    minTask: 5,
+    maxAnswerDiff: 2,
+    domainMins: { 1: 39, 2: 34, 3: 31, 4: 26 },
+    tasks: [
+      '1.1', '1.2', '1.3',
+      '2.1', '2.2',
+      '3.1', '3.2', '3.3', '3.4', '3.5',
+      '4.1', '4.2', '4.3', '4.4'
+    ]
   }
 };
 
 function printUsage() {
   console.log(
     'Usage:\n' +
-    '  node tools/check-track-questions.js --track <aif|clf|soa>\n' +
-    '  node tools/check-track-questions.js <aif|clf|soa>\n' +
+    '  node tools/check-track-questions.js --track <aif|clf|soa|saa>\n' +
+    '  node tools/check-track-questions.js <aif|clf|soa|saa>\n' +
     '  node tools/check-track-questions.js --file <path> --global <windowVar> \\\n' +
     '    --min-total <n> --min-domain <1:26,2:26,...> --tasks <1.1,1.2,...> [--min-task <n>] [--max-answer-diff <n>]'
   );
