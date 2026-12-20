@@ -2721,5 +2721,1094 @@ window.DVA_QUESTIONS = [
       en: 'Lambda env vars max = 4 KB total. Larger config or secrets → AppConfig, Parameter Store SecureString, or Secrets Manager.',
       id: 'Maks env vars Lambda = 4 KB total. Lebih besar → AppConfig, Parameter Store SecureString, atau Secrets Manager.'
     }
+  },
+  // ===================== DOMAIN 3: Deployment (32 questions) =====================
+  {
+    id: 'dva-d3-01',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A product team wants to roll out a new checkout UI using feature flags that can be toggled gradually (10% over 10 minutes) without redeploying application code, validate every config update against a JSON Schema before release, and roll back automatically if a CloudWatch Alarm fires. Which AWS service should they use?',
+      id: 'Sebuah tim produk ingin meluncurkan UI checkout baru memakai feature flags yang dapat diaktifkan bertahap (10% selama 10 menit) tanpa redeploy kode aplikasi, memvalidasi tiap pembaruan konfigurasi terhadap JSON Schema sebelum rilis, dan otomatis rollback jika CloudWatch Alarm menyala. Layanan AWS mana yang harus mereka gunakan?'
+    },
+    options: [
+      { en: 'AWS AppConfig', id: 'AWS AppConfig' },
+      { en: 'AWS CodeArtifact', id: 'AWS CodeArtifact' },
+      { en: 'Amazon S3 Static Website Hosting', id: 'Amazon S3 Static Website Hosting' },
+      { en: 'AWS CloudFormation StackSets', id: 'AWS CloudFormation StackSets' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS AppConfig is purpose-built for feature flags and dynamic runtime configurations without redeploying code, supporting JSON Schema / Lambda validators, gradual deployment strategies, and automatic rollback triggered by CloudWatch Alarms.',
+      id: 'AWS AppConfig dirancang khusus untuk feature flags dan konfigurasi runtime dinamis tanpa redeploy kode, mendukung validator JSON Schema / Lambda, strategi deploy bertahap, serta rollback otomatis jika CloudWatch Alarm menyala.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CodeArtifact is a package repository for build dependencies (npm, PyPI, Maven), not dynamic runtime feature flags.', id: 'CodeArtifact adalah repositori paket dependensi build (npm, PyPI, Maven), bukan feature flags runtime.' },
+      { en: 'S3 static hosting does not provide JSON Schema validators, gradual config rollout strategies, or alarm-triggered rollbacks.', id: 'S3 tidak menyediakan validator JSON Schema, strategi rilis konfigurasi bertahap, maupun rollback berbasis alarm.' },
+      { en: 'CloudFormation StackSets deploy infrastructure templates across accounts/Regions, not runtime feature flags without redeployment.', id: 'CloudFormation StackSets men-deploy infrastruktur lintas akun/Region, bukan feature flags runtime.' }
+    ],
+    keywords: [
+      ['feature flags', 'konfigurasi dinamis tanpa redeploy kode', 'AWS AppConfig'],
+      ['validate every config update against a JSON Schema', 'AppConfig Validators + rollback on CloudWatch Alarm', 'AWS AppConfig']
+    ],
+    tip: {
+      en: 'Feature flags + JSON Schema/Lambda validators + gradual rollout + CloudWatch alarm rollback without code deploy → AWS AppConfig.',
+      id: 'Feature flags + validator + rilis bertahap + rollback otomatis alarm tanpa deploy kode → AWS AppConfig.'
+    }
+  },
+  {
+    id: 'dva-d3-02',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'Several Node.js and Python microservices depend on shared internal packages as well as public npm and PyPI libraries. Builds occasionally fail when public registries have outages, and security wants all internal packages hosted privately in AWS with IAM access control. Which service should the team adopt?',
+      id: 'Beberapa microservice Node.js dan Python bergantung pada paket internal bersama sekaligus pustaka publik npm dan PyPI. Build sesekali gagal saat registri publik mengalami gangguan, dan tim keamanan ingin semua paket internal di-host privat di AWS dengan kontrol akses IAM. Layanan mana yang harus diadopsi tim?'
+    },
+    options: [
+      { en: 'Amazon ECR', id: 'Amazon ECR' },
+      { en: 'AWS CodeArtifact', id: 'AWS CodeArtifact' },
+      { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' },
+      { en: 'Amazon EFS', id: 'Amazon EFS' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS CodeArtifact is a fully managed private artifact repository for npm, PyPI, Maven, NuGet, and more; it caches packages from external public registries and secures internal libraries with IAM policies.',
+      id: 'AWS CodeArtifact adalah repositori artefak privat terkelola untuk npm, PyPI, Maven, NuGet, dll.; ia bisa meng-cache paket dari registri publik sekaligus mengamankan paket internal dengan IAM.'
+    },
+    wrong: [
+      { en: 'Amazon ECR stores Docker/OCI container images, not npm or PyPI language package registries.', id: 'Amazon ECR menyimpan container image Docker/OCI, bukan paket npm atau PyPI.' },
+      { en: '', id: '' },
+      { en: 'Secrets Manager stores credentials and tokens, not software package libraries.', id: 'Secrets Manager menyimpan kredensial, bukan pustaka paket kode.' },
+      { en: 'EFS is an NFS file system and does not implement npm/PyPI package manager protocols or upstream caching.', id: 'EFS adalah file system NFS dan bukan repositori paket npm/PyPI.' }
+    ],
+    keywords: [
+      ['shared internal packages as well as public npm and PyPI libraries', 'repositori paket dependensi privat & upstream cache', 'AWS CodeArtifact'],
+      ['hosted privately in AWS with IAM access control', 'manajemen dependensi terkelola', 'AWS CodeArtifact']
+    ],
+    tip: {
+      en: 'Managed private npm / PyPI / Maven / NuGet artifact repository → AWS CodeArtifact.',
+      id: 'Repositori paket privat terkelola untuk npm / PyPI / Maven / NuGet → AWS CodeArtifact.'
+    }
+  },
+  {
+    id: 'dva-d3-03',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A developer is deploying a web app to AWS Elastic Beanstalk and wants to automatically install an extra Linux package and customize an environment setting every time new EC2 instances launch, packaged right inside the application source bundle. Where should these configuration files be placed?',
+      id: 'Seorang developer men-deploy aplikasi web ke AWS Elastic Beanstalk dan ingin secara otomatis memasang paket Linux tambahan serta menyesuaikan konfigurasi environment setiap kali instance EC2 baru diluncurkan, dikemas langsung di dalam source bundle aplikasi. Di mana file konfigurasi ini harus diletakkan?'
+    },
+    options: [
+      { en: 'Inside a buildspec.yml file in the /tmp directory of the instance', id: 'Di dalam file buildspec.yml pada direktori /tmp instance' },
+      { en: 'Inside an appspec.yml file in Amazon S3', id: 'Di dalam file appspec.yml di Amazon S3' },
+      { en: 'Inside a .ebextensions/ directory at the root of the application source bundle as YAML/JSON .config files', id: 'Di dalam direktori .ebextensions/ di root source bundle aplikasi sebagai file .config berformat YAML/JSON' },
+      { en: 'Inside Lambda environment variables', id: 'Di dalam environment variables Lambda' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Elastic Beanstalk automatically reads YAML/JSON .config files located in the .ebextensions/ folder at the root of the source bundle to install packages, run setup commands, and customize AWS resources.',
+      id: 'Elastic Beanstalk secara otomatis membaca file .config (YAML/JSON) di dalam folder .ebextensions/ di root source bundle aplikasi untuk memasang paket, perintah setup, dan konfigurasi resource.'
+    },
+    wrong: [
+      { en: 'buildspec.yml is used by AWS CodeBuild, not Elastic Beanstalk instance customization.', id: 'buildspec.yml dipakai oleh AWS CodeBuild, bukan kustomisasi instance Elastic Beanstalk.' },
+      { en: 'appspec.yml is used by AWS CodeDeploy, not Elastic Beanstalk.', id: 'appspec.yml dipakai oleh AWS CodeDeploy, bukan Elastic Beanstalk.' },
+      { en: '', id: '' },
+      { en: 'Lambda environment variables are unrelated to Elastic Beanstalk EC2 bundles.', id: 'Environment variables Lambda tidak berkaitan dengan bundle Elastic Beanstalk.' }
+    ],
+    keywords: [
+      ['AWS Elastic Beanstalk', 'kustomisasi paket & environment di bundle aplikasi', '.ebextensions/*.config'],
+      ['inside the application source bundle', 'struktur direktori standar Beanstalk', '.ebextensions/']
+    ],
+    tip: {
+      en: 'Customize Elastic Beanstalk packages/resources in the source bundle → .ebextensions/*.config at repo root.',
+      id: 'Kustomisasi paket/resource di source bundle Elastic Beanstalk → .ebextensions/*.config di root bundle.'
+    }
+  },
+  {
+    id: 'dva-d3-04',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A team hosts its application source code in a Git repository (such as GitHub) and wants every push to the main branch to automatically trigger an AWS CodePipeline workflow without storing long-lived personal access tokens in CodePipeline. How should they connect the repository?',
+      id: 'Sebuah tim menyimpan kode sumber aplikasinya di repositori Git (seperti GitHub) dan ingin setiap push ke branch main otomatis memicu workflow AWS CodePipeline tanpa menyimpan personal access token permanen di CodePipeline. Bagaimana mereka harus menghubungkan repositori tersebut?'
+    },
+    options: [
+      { en: 'Embed a GitHub personal access token in plaintext inside buildspec.yml.', id: 'Tanam personal access token GitHub dalam teks biasa di dalam buildspec.yml.' },
+      { en: 'Upload a .zip snapshot manually to Amazon S3 after every commit.', id: 'Unggah snapshot .zip secara manual ke Amazon S3 setelah setiap commit.' },
+      { en: 'Run a cron job on EC2 to clone the Git repository every minute.', id: 'Jalankan cron job di EC2 untuk melakukan clone repositori Git setiap menit.' },
+      { en: 'Configure an AWS CodeConnections connection to the Git repository (e.g., GitHub) as the CodePipeline Source action.', id: 'Konfigurasikan koneksi AWS CodeConnections ke repositori Git (mis. GitHub) sebagai Source action di CodePipeline.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS CodeConnections securely links external Git repositories (such as GitHub, GitLab, or Bitbucket) to CodePipeline and CodeBuild using OAuth/app authorization without static personal access tokens, triggering pipelines automatically on commits.',
+      id: 'AWS CodeConnections menghubungkan repositori Git eksternal (seperti GitHub, GitLab, Bitbucket) secara aman ke CodePipeline dan CodeBuild tanpa personal access token statis, dan memicu pipeline otomatis saat push.'
+    },
+    wrong: [
+      { en: 'Committing personal access tokens in plaintext inside buildspec.yml leaks repository credentials.', id: 'Menyimpan personal access token di buildspec.yml membocorkan kredensial repositori.' },
+      { en: 'Manually uploading .zip files to S3 breaks automated commit-triggered CI/CD.', id: 'Mengunggah .zip manual ke S3 merusak otomasi CI/CD berbasis commit.' },
+      { en: 'Polling with a cron job on EC2 adds unnecessary infrastructure and latency.', id: 'Polling cron di EC2 menambah server tak perlu dan latensi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Git repository (such as GitHub)', 'hubungkan repo Git ke CodePipeline', 'AWS CodeConnections'],
+      ['without storing long-lived personal access tokens', 'integrasi aman berbasis koneksi terkelola', 'AWS CodeConnections']
+    ],
+    tip: {
+      en: 'Connect external Git repositories (e.g., GitHub/GitLab/Bitbucket) to CodePipeline/CodeBuild → AWS CodeConnections.',
+      id: 'Hubungkan repositori Git (mis. GitHub/GitLab/Bitbucket) ke CodePipeline/CodeBuild → AWS CodeConnections.'
+    }
+  },
+  {
+    id: 'dva-d3-05',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A developer containerizes a Python API for Amazon ECS on AWS Fargate. During load testing, the container is repeatedly killed with Exit Code 137 (OutOfMemoryError) because it peaks at 1.4 GB RAM while currently assigned 512 MB. Where must the developer adjust the CPU and memory requirements?',
+      id: 'Seorang developer mengemas API Python dalam container untuk Amazon ECS di AWS Fargate. Saat load testing, container berulang kali dihentikan dengan Exit Code 137 (OutOfMemoryError) karena puncak RAM-nya 1,4 GB sementara saat ini hanya diberi 512 MB. Di mana developer harus menyesuaikan kebutuhan CPU dan memori?'
+    },
+    options: [
+      { en: 'Update the task-level cpu and memory values in the Amazon ECS Task Definition (e.g., 2 GB memory with a valid Fargate CPU combination) and register a new revision.', id: 'Perbarui nilai cpu dan memory level task pada Amazon ECS Task Definition (mis. memori 2 GB dengan kombinasi CPU Fargate yang valid) lalu daftarkan revisi baru.' },
+      { en: 'Edit the Dockerfile to allocate 2 GB of RAM at build time.', id: 'Edit Dockerfile untuk mengalokasikan RAM 2 GB pada saat build.' },
+      { en: 'Increase the Amazon ECR repository storage quota.', id: 'Naikkan kuota penyimpanan repositori Amazon ECR.' },
+      { en: 'Change the API Gateway integration timeout.', id: 'Ubah integration timeout Amazon API Gateway.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In Amazon ECS on Fargate, compute resources are defined by the cpu and memory fields in the ECS Task Definition. Registering a new task definition revision with sufficient memory (e.g., 2,048 MiB) and updating the service resolves OOM kills.',
+      id: 'Pada Amazon ECS di Fargate, alokasi komputasi diatur di field cpu dan memory dalam ECS Task Definition. Mendaftarkan revisi baru dengan memori cukup (mis. 2.048 MiB) lalu update service menyelesaikan error OOM.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'A Dockerfile builds the container image filesystem and cannot control Fargate runtime RAM allocation.', id: 'Dockerfile hanya membangun image dan tidak mengatur alokasi RAM runtime Fargate.' },
+      { en: 'ECR stores container images and does not control runtime memory in ECS.', id: 'ECR hanya menyimpan image container, bukan memori runtime di ECS.' },
+      { en: 'API Gateway timeout does not resolve an ECS container OutOfMemoryError.', id: 'Timeout API Gateway tidak memperbaiki OutOfMemoryError pada container ECS.' }
+    ],
+    keywords: [
+      ['Amazon ECS on AWS Fargate', 'atur resource CPU & RAM container', 'ECS Task Definition'],
+      ['OutOfMemoryError', 'naikkan alokasi memory & cpu valid', 'Revisi baru ECS Task Definition']
+    ],
+    tip: {
+      en: 'Container CPU/memory limits on ECS/Fargate → configured in the ECS Task Definition.',
+      id: 'Batas CPU/memori container di ECS/Fargate → diatur pada ECS Task Definition.'
+    }
+  },
+  {
+    id: 'dva-d3-06',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A developer sets up an AWS CodeBuild project and an AWS CodeDeploy application for an EC2 deployment pipeline. Where should buildspec.yml and appspec.yml live by default inside the repository/artifact structure so both services locate them automatically?',
+      id: 'Seorang developer menyiapkan proyek AWS CodeBuild dan aplikasi AWS CodeDeploy untuk pipeline deployment EC2. Di mana file buildspec.yml dan appspec.yml harus diletakkan secara default di dalam struktur repositori/artefak agar kedua layanan otomatis menemukannya?'
+    },
+    options: [
+      { en: 'Both files must be stored inside /etc/aws/ on the developer\'s laptop.', id: 'Kedua file harus disimpan di dalam /etc/aws/ di laptop developer.' },
+      { en: 'Place buildspec.yml at the root of the source repository for CodeBuild, and include appspec.yml at the root of the deployment artifact bundle packaged for CodeDeploy.', id: 'Letakkan buildspec.yml di root repositori sumber untuk CodeBuild, dan sertakan appspec.yml di root bundel artefak deployment yang dikemas untuk CodeDeploy.' },
+      { en: 'Combine both into a single .ebextensions/pipeline.config file.', id: 'Gabungkan keduanya ke dalam satu file .ebextensions/pipeline.config.' },
+      { en: 'Store both as Lambda environment variables.', id: 'Simpan keduanya sebagai environment variables Lambda.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'By default, CodeBuild looks for buildspec.yml in the root of the source repo, and CodeDeploy expects appspec.yml (or appspec.json for Lambda/ECS) at the root of the deployment revision bundle.',
+      id: 'Secara default, CodeBuild mencari buildspec.yml di root source repo, dan CodeDeploy mencari appspec.yml (atau appspec.json untuk Lambda/ECS) di root bundel artefak deployment.'
+    },
+    wrong: [
+      { en: 'Local laptop directories are not accessible to cloud CI/CD services.', id: 'Direktori lokal laptop tidak bisa dibaca layanan CI/CD di cloud.' },
+      { en: '', id: '' },
+      { en: '.ebextensions is for Elastic Beanstalk, not CodeBuild or CodeDeploy.', id: '.ebextensions khusus untuk Elastic Beanstalk, bukan CodeBuild atau CodeDeploy.' },
+      { en: 'Build and deployment specifications belong in source control/artifacts, not Lambda environment variables.', id: 'File buildspec dan appspec berada di source repo/artefak, bukan environment variables Lambda.' }
+    ],
+    keywords: [
+      ['buildspec.yml and appspec.yml', 'posisi standar file konfigurasi CI/CD AWS', 'Root source repo (buildspec) & root deployment bundle (appspec)'],
+      ['locate them automatically', 'konvensi default CodeBuild & CodeDeploy', 'Root directory']
+    ],
+    tip: {
+      en: 'Default locations: buildspec.yml → root of source repo; appspec.yml → root of CodeDeploy artifact; .ebextensions/ → root of Beanstalk bundle.',
+      id: 'Lokasi default: buildspec.yml → root repo; appspec.yml → root artefak CodeDeploy; .ebextensions/ → root bundle Beanstalk.'
+    }
+  },
+  {
+    id: 'dva-d3-07',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A security team requires that container images pushed for production releases in Amazon ECR cannot be accidentally overwritten by reusing the same tag (such as v2.1.0), and that every pushed image is checked for OS vulnerabilities. Which ECR settings should the developer enable?',
+      id: 'Tim keamanan mewajibkan agar container image yang di-push untuk rilis produksi di Amazon ECR tidak bisa tertimpa secara tidak sengaja saat tag yang sama (seperti v2.1.0) dipakai ulang, serta setiap image yang di-push diperiksa kerentanan OS-nya. Pengaturan ECR mana yang harus diaktifkan developer?'
+    },
+    options: [
+      { en: 'Switch ECR to public repositories so anyone can verify image hashes.', id: 'Ubah ECR menjadi repositori publik agar siapa saja bisa mengecek hash image.' },
+      { en: 'Disable image tagging completely and push untagged layers only.', id: 'Matikan penandaan tag image sepenuhnya dan hanya push layer tanpa tag.' },
+      { en: 'Enable Immutable Image Tags on the ECR repository and turn on ECR image scanning (scan on push / Amazon Inspector integration).', id: 'Aktifkan Immutable Image Tags pada repositori ECR dan nyalakan pemindaian image ECR (scan on push / integrasi Amazon Inspector).' },
+      { en: 'Move container images from ECR into DynamoDB items.', id: 'Pindahkan container image dari ECR ke dalam item DynamoDB.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'ECR Immutable Image Tags block overwriting any existing tag (like v2.1.0), guaranteeing repeatable builds/rollbacks, while ECR image scanning detects known CVEs automatically when images are pushed.',
+      id: 'ECR Immutable Image Tags memblokir penimpaan tag yang sudah ada (seperti v2.1.0) sehingga rilis & rollback konsisten, sementara ECR image scanning otomatis memeriksa CVE saat image di-push.'
+    },
+    wrong: [
+      { en: 'Making private production images public exposes proprietary application code.', id: 'Membuat image produksi menjadi publik membocorkan kode aplikasi perusahaan.' },
+      { en: 'Untagged images make release tracking harder rather than enforcing immutable release tags.', id: 'Image tanpa tag menyulitkan pelacakan versi rilis.' },
+      { en: '', id: '' },
+      { en: 'DynamoDB has a 400 KB item limit and cannot act as a Docker registry.', id: 'DynamoDB dibatasi 400 KB per item dan bukan Docker registry.' }
+    ],
+    keywords: [
+      ['cannot be accidentally overwritten by reusing the same tag', 'kunci tag rilis container di ECR', 'Immutable Image Tags'],
+      ['checked for OS vulnerabilities', 'scan CVE otomatis saat push', 'ECR image scanning']
+    ],
+    tip: {
+      en: 'Prevent overwriting release container tags in ECR → Immutable Image Tags + image scanning.',
+      id: 'Cegah penimpaan tag container rilis di ECR → Immutable Image Tags + image scanning.'
+    }
+  },
+  {
+    id: 'dva-d3-08',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A developer is iterating on a serverless app defined with AWS SAM (API Gateway + Lambda) and wants to run and step-debug both a single Lambda event and local HTTP endpoints on their laptop before deploying to AWS. Which AWS SAM CLI commands should they use?',
+      id: 'Seorang developer sedang mengembangkan aplikasi serverless dengan AWS SAM (API Gateway + Lambda) dan ingin menjalankan serta men-debug baik satu event Lambda maupun endpoint HTTP lokal di laptopnya sebelum deploy ke AWS. Perintah AWS SAM CLI mana yang harus mereka pakai?'
+    },
+    options: [
+      { en: 'sam deploy --guided and sam delete', id: 'sam deploy --guided dan sam delete' },
+      { en: 'cdk bootstrap and cdk synth', id: 'cdk bootstrap dan cdk synth' },
+      { en: 'aws cloudformation create-change-set and execute-change-set', id: 'aws cloudformation create-change-set dan execute-change-set' },
+      { en: 'sam build followed by sam local invoke (for single events) and sam local start-api (for a local HTTP API server)', id: 'sam build dilanjutkan dengan sam local invoke (untuk satu event) dan sam local start-api (untuk server HTTP API lokal)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS SAM CLI uses Docker locally: sam build compiles dependencies, sam local invoke executes one Lambda function with a test event payload, and sam local start-api spins up a local HTTP endpoint mirroring API Gateway.',
+      id: 'AWS SAM CLI memanfaatkan Docker lokal: sam build mengompilasi dependensi, sam local invoke menjalankan satu fungsi Lambda dengan payload event, dan sam local start-api menyalakan server HTTP lokal mirip API Gateway.'
+    },
+    wrong: [
+      { en: 'sam deploy deploys to AWS in the cloud rather than running locally on the developer\'s laptop.', id: 'sam deploy men-deploy ke cloud AWS, bukan menjalankan lokal di laptop.' },
+      { en: 'cdk bootstrap and cdk synth are AWS CDK commands, not SAM local test runners.', id: 'cdk bootstrap dan cdk synth adalah perintah AWS CDK, bukan runner tes lokal SAM.' },
+      { en: 'CloudFormation Change Sets preview cloud stack updates and do not execute Lambda locally.', id: 'CloudFormation Change Sets meninjau perubahan stack di cloud, tidak menjalankan Lambda lokal.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['single Lambda event and local HTTP endpoints on their laptop', 'uji lokal Lambda & API Gateway dengan SAM', 'sam local invoke & sam local start-api'],
+      ['AWS SAM', 'siklus build & tes lokal', 'sam build → sam local invoke / sam local start-api']
+    ],
+    tip: {
+      en: 'SAM CLI cheatsheet: sam build → sam local invoke / sam local start-api → sam sync (fast dev cloud) → sam deploy.',
+      id: 'Ringkasan SAM CLI: sam build → sam local invoke / sam local start-api → sam sync (dev cepat) → sam deploy.'
+    }
+  },
+  {
+    id: 'dva-d3-09',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A frontend team needs to start integration testing against a new Amazon API Gateway REST API immediately, even though the backend Lambda team has not finished implementing the business logic yet. Which API Gateway feature lets the API return static JSON responses directly from API Gateway with zero backend compute?',
+      id: 'Tim frontend perlu segera memulai integration testing terhadap Amazon API Gateway REST API baru meskipun tim backend Lambda belum selesai menulis logika bisnisnya. Fitur API Gateway mana yang memungkinkan API mengembalikan respons JSON statis langsung dari API Gateway tanpa compute backend?'
+    },
+    options: [
+      { en: 'API Gateway Mock Integration', id: 'API Gateway Mock Integration' },
+      { en: 'API Gateway Canary Release', id: 'API Gateway Canary Release' },
+      { en: 'API Gateway VPC Link', id: 'API Gateway VPC Link' },
+      { en: 'API Gateway Usage Plans', id: 'API Gateway Usage Plans' }
+    ],
+    answer: 0,
+    why: {
+      en: 'API Gateway Mock Integration returns static/templated JSON responses directly from API Gateway without invoking any Lambda or HTTP backend—ideal for parallel frontend development and integration tests.',
+      id: 'API Gateway Mock Integration langsung mengembalikan respons JSON statis/template dari API Gateway tanpa memanggil Lambda atau backend HTTP—ideal untuk pengembangan frontend paralel dan tes integrasi.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Canary releases split live traffic between two deployed stage versions rather than returning stubbed mock responses.', id: 'Canary release membagi trafik antar versi stage, bukan mengembalikan respons mock statis.' },
+      { en: 'VPC Link connects API Gateway to private VPC resources like an NLB/ALB.', id: 'VPC Link menghubungkan API Gateway ke resource privat VPC seperti NLB/ALB.' },
+      { en: 'Usage Plans control throttling and quotas per API key.', id: 'Usage Plans mengatur throttling dan kuota per API key.' }
+    ],
+    keywords: [
+      ['backend Lambda team has not finished implementing', 'butuh respons dummy/stub sementara', 'API Gateway Mock Integration'],
+      ['return static JSON responses directly from API Gateway', 'tanpa compute backend', 'Mock Integration']
+    ],
+    tip: {
+      en: 'Return stub API responses before the backend exists → API Gateway Mock Integration.',
+      id: 'Kembalikan respons API dummy sebelum backend jadi → API Gateway Mock Integration.'
+    }
+  },
+  {
+    id: 'dva-d3-10',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A developer is modifying an existing AWS CloudFormation template for a staging environment that contains an Amazon RDS database and DynamoDB tables. Before applying the update, the developer wants to preview whether any database resource will be replaced or deleted. Which feature should they use?',
+      id: 'Seorang developer memodifikasi template AWS CloudFormation yang sudah ada untuk environment staging yang berisi database Amazon RDS dan tabel DynamoDB. Sebelum menerapkan pembaruan, developer ingin melihat pratinjau apakah ada resource database yang akan diganti atau dihapus. Fitur mana yang harus digunakan?'
+    },
+    options: [
+      { en: 'CloudFormation Drift Detection', id: 'CloudFormation Drift Detection' },
+      { en: 'CloudFormation Change Sets', id: 'CloudFormation Change Sets' },
+      { en: 'CloudFormation Nested Stacks', id: 'CloudFormation Nested Stacks' },
+      { en: 'CloudFormation Outputs and Exports', id: 'CloudFormation Outputs and Exports' }
+    ],
+    answer: 1,
+    why: {
+      en: 'CloudFormation Change Sets generate a preview of proposed additions, modifications, and replacements (including Replacement: True on stateful resources like RDS) before executing the stack update.',
+      id: 'CloudFormation Change Sets menampilkan pratinjau penambahan, modifikasi, dan penggantian resource (termasuk apakah DB akan di-replace) sebelum pembaruan stack benar-benar dieksekusi.'
+    },
+    wrong: [
+      { en: 'Drift Detection checks whether live resources were manually changed outside CloudFormation after deployment, rather than previewing a new template update.', id: 'Drift Detection mengecek perubahan manual di luar CloudFormation, bukan mempratinjau update template baru.' },
+      { en: '', id: '' },
+      { en: 'Nested Stacks organize reusable sub-templates and do not preview replacements by themselves.', id: 'Nested Stacks hanya memecah template besar menjadi sub-template.' },
+      { en: 'Outputs/Exports share values across stacks and do not preview stack modifications.', id: 'Outputs/Exports hanya membagikan nilai antar-stack.' }
+    ],
+    keywords: [
+      ['preview whether any database resource will be replaced or deleted', 'tinjau dampak perubahan sebelum eksekusi stack', 'CloudFormation Change Sets'],
+      ['Before applying the update', 'pratinjau aman update IaC', 'CloudFormation Change Sets']
+    ],
+    tip: {
+      en: 'Preview impact of a CloudFormation update before executing → Change Sets. Check manual console edits → Drift Detection.',
+      id: 'Pratinjau dampak update CloudFormation sebelum eksekusi → Change Sets. Cek edit manual → Drift Detection.'
+    }
+  },
+  {
+    id: 'dva-d3-11',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'During active development of an AWS SAM application in a personal AWS dev account, running a full CloudFormation deployment takes several minutes on every small Lambda code tweak. Which SAM CLI command speeds up dev iterations by rapidly syncing local code changes directly to the cloud dev stack?',
+      id: 'Selama pengembangan aktif aplikasi AWS SAM di akun dev pribadi, menjalankan deployment CloudFormation penuh memakan waktu beberapa menit setiap kali ada perubahan kecil kode Lambda. Perintah SAM CLI mana yang mempercepat iterasi dev dengan menyinkronkan perubahan kode lokal secara cepat langsung ke stack dev cloud?'
+    },
+    options: [
+      { en: 'sam init', id: 'sam init' },
+      { en: 'sam package', id: 'sam package' },
+      { en: 'sam sync (e.g., sam sync --watch for dev environments)', id: 'sam sync (mis. sam sync --watch untuk lingkungan dev)' },
+      { en: 'sam validate', id: 'sam validate' }
+    ],
+    answer: 2,
+    why: {
+      en: 'sam sync (especially with --watch or --code) rapidly syncs code-only changes directly to Lambda/API Gateway in a development stack bypassing slow full CloudFormation runs (intended for dev environments, while sam deploy is for production CI/CD).',
+      id: 'sam sync (terutama dengan --watch atau --code) menyinkronkan perubahan kode dengan cepat langsung ke Lambda/API Gateway di stack dev tanpa menunggu deploy CloudFormation penuh (khusus dev; produksi tetap memakai sam deploy).'
+    },
+    wrong: [
+      { en: 'sam init scaffolds a brand-new SAM starter project.', id: 'sam init hanya membuat kerangka proyek SAM baru.' },
+      { en: 'sam package uploads artifacts to S3 and outputs a packaged template without deploying.', id: 'sam package hanya mengunggah artefak ke S3 tanpa men-deploy perubahan.' },
+      { en: '', id: '' },
+      { en: 'sam validate only checks the syntax of template.yaml.', id: 'sam validate hanya memeriksa sintaks template.yaml.' }
+    ],
+    keywords: [
+      ['rapidly syncing local code changes directly to the cloud dev stack', 'iterasi cepat dev cloud di AWS SAM', 'sam sync (--watch)'],
+      ['small Lambda code tweak', 'lewati siklus CFN penuh saat dev', 'sam sync']
+    ],
+    tip: {
+      en: 'Fast cloud dev iteration in AWS SAM → sam sync (--watch). Production/CI/CD deployment → sam deploy.',
+      id: 'Iterasi dev cloud super cepat di AWS SAM → sam sync (--watch). Rilis produksi/CI/CD → sam deploy.'
+    }
+  },
+  {
+    id: 'dva-d3-12',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A developer fixed a subtle parsing bug in an event-driven microservice subscribed to an Amazon EventBridge custom bus. Before deploying to production, they want to test the fix in staging using the exact historical events from yesterday\'s outage window. Which EventBridge feature supports this?',
+      id: 'Seorang developer memperbaiki bug parsing halus pada microservice event-driven yang berlangganan custom bus Amazon EventBridge. Sebelum rilis ke produksi, mereka ingin menguji perbaikan di staging memakai event historis persis dari rentang gangguan kemarin. Fitur EventBridge mana yang mendukung ini?'
+    },
+    options: [
+      { en: 'EventBridge Scheduler', id: 'EventBridge Scheduler' },
+      { en: 'EventBridge Schema Registry', id: 'EventBridge Schema Registry' },
+      { en: 'Amazon SNS Message Filtering', id: 'Amazon SNS Message Filtering' },
+      { en: 'EventBridge Archive and Replay', id: 'EventBridge Archive and Replay' }
+    ],
+    answer: 3,
+    why: {
+      en: 'EventBridge Archive stores matching events on an event bus, and Replay re-emits events from any chosen time window to targeted rules—making it ideal for regression testing event-driven bug fixes.',
+      id: 'EventBridge Archive menyimpan event di event bus, dan Replay memancarkan ulang event dari rentang waktu tertentu ke rule target—sangat ideal untuk menguji perbaikan bug pada aplikasi event-driven.'
+    },
+    wrong: [
+      { en: 'EventBridge Scheduler triggers future timed/cron schedules rather than replaying historical events.', id: 'EventBridge Scheduler untuk jadwal waktu ke depan, bukan memutar ulang event masa lalu.' },
+      { en: 'Schema Registry discovers event schemas and generates typed code bindings, not historical event replay.', id: 'Schema Registry menemukan skema event dan membuat binding kode, bukan replay event historis.' },
+      { en: 'SNS does not archive or replay historical event streams.', id: 'SNS tidak mengarsipkan atau memutar ulang event historis.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['historical events from yesterday\'s outage window', 'putar ulang event lampau untuk testing', 'EventBridge Archive and Replay'],
+      ['event-driven microservice', 'uji ulang event di EventBridge', 'Archive & Replay']
+    ],
+    tip: {
+      en: 'Re-run historical EventBridge events to test a fix or recover → EventBridge Archive and Replay.',
+      id: 'Putar ulang event EventBridge lampau untuk uji bug fix / pemulihan → EventBridge Archive and Replay.'
+    }
+  },
+  {
+    id: 'dva-d3-13',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A developer needs to quickly run a few AWS CLI test commands and inspect a staging DynamoDB table from a locked-down corporate laptop where installing local CLI tools is prohibited. Which browser-based AWS developer tool provides a pre-authenticated shell with AWS CLI and common dev tools ready to use?',
+      id: 'Seorang developer perlu menjalankan beberapa perintah tes AWS CLI secara cepat dan memeriksa tabel DynamoDB staging dari laptop perusahaan terkunci yang melarang instalasi alat CLI lokal. Alat developer AWS berbasis browser mana yang menyediakan shell terautentikasi lengkap dengan AWS CLI dan alat dev siap pakai?'
+    },
+    options: [
+      { en: 'AWS CloudShell', id: 'AWS CloudShell' },
+      { en: 'AWS CodeDeploy', id: 'AWS CodeDeploy' },
+      { en: 'AWS AppConfig', id: 'AWS AppConfig' },
+      { en: 'Amazon AppSync', id: 'Amazon AppSync' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS CloudShell launches a free, browser-based shell directly in the AWS Console, automatically inheriting the user\'s console IAM credentials with AWS CLI, Python, Node.js, and Git preinstalled.',
+      id: 'AWS CloudShell membuka shell berbasis browser langsung di Konsol AWS yang otomatis mewarisi kredensial konsol user lengkap dengan AWS CLI, Python, Node.js, dan Git siap pakai.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CodeDeploy automates application deployments and is not an interactive browser CLI shell.', id: 'CodeDeploy untuk otomasi deployment, bukan terminal CLI interaktif di browser.' },
+      { en: 'AppConfig manages feature flags and dynamic configurations.', id: 'AppConfig untuk feature flags dan konfigurasi dinamis.' },
+      { en: 'AppSync is a managed GraphQL API service.', id: 'AppSync adalah layanan API GraphQL terkelola.' }
+    ],
+    keywords: [
+      ['browser-based AWS developer tool', 'terminal langsung di konsol AWS', 'AWS CloudShell'],
+      ['pre-authenticated shell with AWS CLI', 'mewarisi kredensial konsol tanpa install lokal', 'AWS CloudShell']
+    ],
+    tip: {
+      en: 'Browser-based pre-authenticated shell with AWS CLI preinstalled → AWS CloudShell.',
+      id: 'Terminal berbasis browser sudah terautentikasi + AWS CLI siap pakai → AWS CloudShell.'
+    }
+  },
+  {
+    id: 'dva-d3-14',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A team wants to test new endpoints of an Amazon API Gateway REST API in an isolated development endpoint (https://api.example.com/dev) with debug logging enabled, without impacting the live production endpoint (https://api.example.com/prod) that enforces stricter throttling and response caching. How should they structure API Gateway?',
+      id: 'Sebuah tim ingin menguji endpoint baru pada Amazon API Gateway REST API di endpoint development terisolasi (https://api.example.com/dev) dengan debug logging aktif, tanpa mengganggu endpoint produksi live (https://api.example.com/prod) yang memakai throttling ketat dan response caching. Bagaimana mereka harus menata API Gateway?'
+    },
+    options: [
+      { en: 'Disable throttling and caching on prod whenever developers run tests.', id: 'Matikan throttling dan caching di prod setiap kali developer menjalankan tes.' },
+      { en: 'Deploy the API to separate API Gateway Stages (e.g., dev and prod), each with its own stage settings (logging, throttling, caching) and stage variables.', id: 'Deploy API ke API Gateway Stages terpisah (mis. dev dan prod), masing-masing dengan pengaturan stage sendiri (logging, throttling, caching) dan stage variables.' },
+      { en: 'Attach two different API keys to the same single stage to change logging levels.', id: 'Pasang dua API key berbeda pada satu stage yang sama untuk mengubah level logging.' },
+      { en: 'Use Amazon Route 53 latency routing between two Lambda versions without stages.', id: 'Gunakan Route 53 latency routing antara dua versi Lambda tanpa stages.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'API Gateway Stages represent independent lifecycle deployments (dev, test, prod), each supporting its own execution logging level, throttling rates, response cache settings, and stage variables.',
+      id: 'API Gateway Stages merepresentasikan deployment lingkungan terpisah (dev, test, prod), di mana tiap stage memiliki pengaturan logging, throttling, cache, dan stage variables masing-masing.'
+    },
+    wrong: [
+      { en: 'Changing prod settings during dev testing puts live users at risk.', id: 'Mengubah pengaturan prod saat testing membahayakan trafik produksi.' },
+      { en: '', id: '' },
+      { en: 'API keys only control client quotas/throttling via usage plans, not per-environment deployment isolation or logging.', id: 'API key hanya mengatur kuota klien, bukan isolasi deployment atau level logging.' },
+      { en: 'API Gateway always requires deploying to a stage; Route 53 does not replace API Gateway stage configuration.', id: 'API Gateway selalu di-deploy ke stage; Route 53 tidak menggantikan konfigurasi stage.' }
+    ],
+    keywords: [
+      ['isolated development endpoint', 'pisahkan lingkungan dev/staging/prod di API Gateway', 'API Gateway Stages'],
+      ['stricter throttling and response caching', 'pengaturan logging/throttling/cache per lingkungan', 'API Gateway Stages']
+    ],
+    tip: {
+      en: 'Isolate dev / test / prod API environments with separate logging, caching, throttling & variables → API Gateway Stages.',
+      id: 'Pisahkan lingkungan dev / test / prod API dengan logging, cache, throttling & variabel sendiri → API Gateway Stages.'
+    }
+  },
+  {
+    id: 'dva-d3-15',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A developer writes an AWS SAM template containing an AWS::Serverless::Function resource and tries to deploy it with CloudFormation, which rejects the resource type as unrecognized. Which required header line is missing from the SAM template?',
+      id: 'Seorang developer menulis template AWS SAM yang berisi resource AWS::Serverless::Function lalu mencoba men-deploy lewat CloudFormation, tetapi ditolak karena tipe resource tidak dikenali. Baris header wajib apa yang hilang dari template SAM tersebut?'
+    },
+    options: [
+      { en: 'AWSTemplateFormatVersion: "2024-01-01"', id: 'AWSTemplateFormatVersion: "2024-01-01"' },
+      { en: 'Metadata: AWS::SAM::Enabled', id: 'Metadata: AWS::SAM::Enabled' },
+      { en: 'Transform: AWS::Serverless-2016-10-31', id: 'Transform: AWS::Serverless-2016-10-31' },
+      { en: 'Resources: AWS::Lambda::Transform', id: 'Resources: AWS::Lambda::Transform' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Every AWS SAM template MUST include `Transform: AWS::Serverless-2016-10-31` so CloudFormation expands shorthand AWS::Serverless::* resources into standard CloudFormation resources.',
+      id: 'Setiap template AWS SAM WAJIB menyertakan `Transform: AWS::Serverless-2016-10-31` agar CloudFormation menerjemahkan resource ringkas AWS::Serverless::* menjadi resource CloudFormation standar.'
+    },
+    wrong: [
+      { en: 'CloudFormation\'s template format version is always "2010-09-09", and it alone does not enable SAM transforms.', id: 'Versi format template CloudFormation selalu "2010-09-09" dan tidak mengaktifkan transformasi SAM.' },
+      { en: 'Metadata: AWS::SAM::Enabled is not a valid CloudFormation SAM directive.', id: 'Metadata: AWS::SAM::Enabled bukan direktif valid di CloudFormation.' },
+      { en: '', id: '' },
+      { en: 'AWS::Lambda::Transform is not a valid CloudFormation resource type.', id: 'AWS::Lambda::Transform bukan tipe resource CloudFormation yang valid.' }
+    ],
+    keywords: [
+      ['AWS::Serverless::Function', 'tipe resource ringkas AWS SAM', 'Wajib header Transform'],
+      ['required header line is missing', 'deklarasi wajib di bagian atas template SAM', 'Transform: AWS::Serverless-2016-10-31']
+    ],
+    tip: {
+      en: 'Mandatory AWS SAM template declaration: Transform: AWS::Serverless-2016-10-31.',
+      id: 'Header wajib di setiap template AWS SAM: Transform: AWS::Serverless-2016-10-31.'
+    }
+  },
+  {
+    id: 'dva-d3-16',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A TypeScript engineering team wants to define its AWS Lambda functions, DynamoDB tables, and API Gateways using familiar TypeScript classes and loops instead of writing raw YAML, and deploy them into a brand-new AWS account/Region. What is the correct AWS CDK command sequence?',
+      id: 'Tim engineer TypeScript ingin mendefinisikan fungsi AWS Lambda, tabel DynamoDB, dan API Gateway memakai class dan loop TypeScript daripada menulis YAML mentah, lalu men-deploy ke akun/Region AWS yang masih baru. Apa urutan perintah AWS CDK yang benar?'
+    },
+    options: [
+      { en: 'cdk init → cdk push → cdk run', id: 'cdk init → cdk push → cdk run' },
+      { en: 'sam build → sam local invoke → cdk upload', id: 'sam build → sam local invoke → cdk upload' },
+      { en: 'cdk deploy first, then cdk bootstrap afterward', id: 'cdk deploy dulu, baru cdk bootstrap setelahnya' },
+      { en: 'cdk bootstrap (once per account/Region) → cdk synth (generate CloudFormation template) → cdk deploy', id: 'cdk bootstrap (sekali per akun/Region) → cdk synth (menghasilkan template CloudFormation) → cdk deploy' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS CDK requires `cdk bootstrap` once per target account/Region to create deployment assets (S3 bucket, ECR repo, IAM roles), `cdk synth` to synthesize the CloudFormation template, and `cdk deploy` to provision the stack.',
+      id: 'AWS CDK membutuhkan `cdk bootstrap` sekali per akun/Region untuk menyiapkan S3 bucket/role deployment, `cdk synth` untuk menghasilkan template CloudFormation, dan `cdk deploy` untuk membuat/update stack.'
+    },
+    wrong: [
+      { en: 'cdk push and cdk run are not standard AWS CDK deployment commands.', id: 'cdk push dan cdk run bukan perintah standar AWS CDK.' },
+      { en: 'sam local invoke is a SAM command, and cdk upload does not exist.', id: 'sam local invoke adalah perintah SAM, dan cdk upload tidak ada.' },
+      { en: 'Deploying a CDK app with assets into an unbootstrapped account/Region fails until cdk bootstrap has been run first.', id: 'Menjalankan cdk deploy pada akun/Region baru akan gagal jika belum di-bootstrap lebih dulu.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['TypeScript classes and loops instead of writing raw YAML', 'IaC dengan bahasa pemrograman', 'AWS CDK'],
+      ['brand-new AWS account/Region', 'siapkan bucket & role CDK dulu sekali', 'cdk bootstrap → cdk synth → cdk deploy']
+    ],
+    tip: {
+      en: 'AWS CDK workflow for a new account/Region: cdk bootstrap → cdk synth → cdk deploy.',
+      id: 'Alur AWS CDK di akun/Region baru: cdk bootstrap → cdk synth → cdk deploy.'
+    }
+  },
+  {
+    id: 'dva-d3-17',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A web team hosts a React frontend on AWS Amplify Hosting and wants every pull request / feature branch pushed to their Git repository to automatically spin up an isolated preview URL for QA integration testing, then tear it down when merged. Which feature provides this out of the box?',
+      id: 'Tim web meng-host frontend React di AWS Amplify Hosting dan ingin setiap pull request / feature branch yang di-push ke repositori Git otomatis membuat URL preview terisolasi untuk integration testing QA, lalu menghapusnya saat di-merge. Fitur mana yang menyediakan ini langsung siap pakai?'
+    },
+    options: [
+      { en: 'AWS Amplify Hosting branch-based deployments and pull request previews', id: 'Deployment berbasis branch AWS Amplify Hosting (Amplify Hosting branches) dan pull request previews' },
+      { en: 'Amazon S3 Bucket Versioning', id: 'Amazon S3 Bucket Versioning' },
+      { en: 'AWS CodeDeploy EC2 In-Place deployments', id: 'Deployment In-Place EC2 AWS CodeDeploy' },
+      { en: 'Amazon CloudFront Origin Shield', id: 'Amazon CloudFront Origin Shield' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Amplify Hosting connects directly to Git branches and automatically builds, deploys, and serves isolated preview URLs per branch or pull request, tearing down previews when PRs close.',
+      id: 'AWS Amplify Hosting terhubung langsung ke branch Git dan otomatis membangun serta menyajikan URL preview terisolasi untuk tiap branch atau pull request, lalu membersihkannya saat PR ditutup.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Versioning keeps older versions of objects; it does not provision per-branch preview environments.', id: 'S3 Versioning hanya menyimpan versi lama objek, bukan membuat environment preview per branch.' },
+      { en: 'CodeDeploy EC2 In-Place updates existing EC2 instances rather than creating ephemeral frontend branch previews.', id: 'CodeDeploy EC2 In-Place memperbarui instance EC2 yang ada, bukan membuat preview branch frontend.' },
+      { en: 'CloudFront Origin Shield is an extra caching layer, not a branch preview CI/CD workflow.', id: 'CloudFront Origin Shield adalah lapisan cache tambahan, bukan sistem preview per branch.' }
+    ],
+    keywords: [
+      ['AWS Amplify Hosting', 'lingkungan preview otomatis per branch Git', 'Amplify Hosting branches'],
+      ['isolated preview URL for QA integration testing', 'branch & PR preview otomatis', 'AWS Amplify Hosting branches']
+    ],
+    tip: {
+      en: 'Automatic isolated preview URLs per Git branch/PR for web apps → AWS Amplify Hosting branches.',
+      id: 'URL preview terisolasi otomatis per branch/PR Git untuk aplikasi web → AWS Amplify Hosting branches.'
+    }
+  },
+  {
+    id: 'dva-d3-18',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A QA team runs automated integration tests against a staging environment and insists that the staging Lambda functions must ALWAYS point to a fixed, approved release snapshot so developers pushing experimental code to $LATEST cannot break QA tests. How should the team configure Lambda?',
+      id: 'Tim QA menjalankan integration tests otomatis pada environment staging dan mewajibkan fungsi Lambda staging SELALU menunjuk ke snapshot rilis tetap yang sudah disetujui agar kode eksperimen developer di $LATEST tidak merusak tes QA. Bagaimana tim harus mengonfigurasi Lambda?'
+    },
+    options: [
+      { en: 'Point the staging API Gateway directly to $LATEST and ask developers not to deploy during QA hours.', id: 'Arahkan API Gateway staging langsung ke $LATEST dan minta developer tidak deploy saat jam QA.' },
+      { en: 'Publish an immutable Lambda Version for each approved release and point a staging Lambda Alias to that approved version number.', id: 'Publikasikan Lambda Version yang immutable untuk setiap rilis terverifikasi lalu arahkan Lambda Alias staging ke nomor versi yang disetujui tersebut.' },
+      { en: 'Set Reserved Concurrency to 0 on the staging function.', id: 'Atur Reserved Concurrency menjadi 0 pada fungsi staging.' },
+      { en: 'Store the approved code inside a CloudWatch Log Group.', id: 'Simpan kode yang disetujui di dalam CloudWatch Log Group.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Published Lambda versions are immutable (code and config cannot change). Pointing a `staging` Lambda alias to an approved numbered version isolates QA completely from ongoing edits to $LATEST.',
+      id: 'Lambda Version yang dipublikasikan bersifat immutable (kode & konfigurasi terkunci). Mengarahkan alias `staging` ke nomor versi yang disetujui mengisolasi QA sepenuhnya dari eksperimen di $LATEST.'
+    },
+    wrong: [
+      { en: '$LATEST is mutable and immediately overwritten on any code push, breaking QA stability.', id: '$LATEST selalu berubah setiap kali ada push kode sehingga merusak stabilitas QA.' },
+      { en: '', id: '' },
+      { en: 'Setting Reserved Concurrency to 0 throttles and blocks ALL invocations of the function.', id: 'Menyetel Reserved Concurrency ke 0 justru memblokir SEMUA pemanggilan fungsi.' },
+      { en: 'CloudWatch Log Groups store logs, not executable Lambda releases.', id: 'CloudWatch Log Group menyimpan log, bukan rilis kode Lambda.' }
+    ],
+    keywords: [
+      ['fixed, approved release snapshot', 'snapshot kode + konfigurasi terkunci', 'Immutable Lambda Version'],
+      ['pushing experimental code to $LATEST cannot break QA', 'isolasi staging dari $LATEST', 'Lambda Alias menunjuk nomor versi terverifikasi']
+    ],
+    tip: {
+      en: 'Pin staging/QA/prod to approved releases isolated from $LATEST → Immutable Lambda Versions + Aliases.',
+      id: 'Kunci staging/QA/prod ke rilis terverifikasi terpisah dari $LATEST → Immutable Lambda Versions + Aliases.'
+    }
+  },
+  {
+    id: 'dva-d3-19',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A developer wants to generate sample JSON test event payloads for Amazon S3, SQS, and API Gateway triggers automatically so they can be committed to Git and run in automated CI tests with AWS SAM. Which SAM CLI command generates these realistic test event JSON payloads?',
+      id: 'Seorang developer ingin menghasilkan contoh payload JSON test event untuk pemicu Amazon S3, SQS, dan API Gateway secara otomatis agar dapat di-commit ke Git dan dijalankan pada tes CI otomatis dengan AWS SAM. Perintah SAM CLI mana yang menghasilkan payload JSON test event realistis tersebut?'
+    },
+    options: [
+      { en: 'sam deploy --generate-events', id: 'sam deploy --generate-events' },
+      { en: 'sam logs --tail', id: 'sam logs --tail' },
+      { en: 'sam local generate-event (e.g., sam local generate-event s3 put / apigateway aws-proxy)', id: 'sam local generate-event (mis. sam local generate-event s3 put / apigateway aws-proxy)' },
+      { en: 'sam delete --event-file', id: 'sam delete --event-file' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The `sam local generate-event` command produces realistic sample JSON payloads for AWS event sources (S3, SQS, SNS, API Gateway, DynamoDB Streams, etc.) that can be piped directly into `sam local invoke`.',
+      id: 'Perintah `sam local generate-event` menghasilkan contoh payload JSON realistis untuk berbagai sumber event AWS (S3, SQS, SNS, API Gateway, DynamoDB Streams, dll.) yang siap dipakai oleh `sam local invoke`.'
+    },
+    wrong: [
+      { en: 'sam deploy deploys stacks to AWS and does not have a --generate-events payload generator.', id: 'sam deploy untuk deploy stack ke AWS, tidak menghasilkan payload event tes.' },
+      { en: 'sam logs --tail streams CloudWatch Logs from deployed functions.', id: 'sam logs --tail hanya menampilkan aliran CloudWatch Logs.' },
+      { en: '', id: '' },
+      { en: 'sam delete removes a deployed stack from AWS.', id: 'sam delete menghapus stack yang sudah di-deploy di AWS.' }
+    ],
+    keywords: [
+      ['sample JSON test event payloads', 'buat contoh payload JSON S3/SQS/API GW', 'sam local generate-event'],
+      ['AWS SAM', 'input siap pakai untuk sam local invoke', 'sam local generate-event']
+    ],
+    tip: {
+      en: 'Generate sample AWS JSON event payloads for Lambda/SAM testing → sam local generate-event.',
+      id: 'Buat contoh payload JSON event AWS untuk tes Lambda/SAM → sam local generate-event.'
+    }
+  },
+  {
+    id: 'dva-d3-20',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A small team building containerized microservices wants a streamlined AWS CLI workflow to create and manage isolated test and production container environments without hand-authoring hundreds of lines of raw CloudFormation VPC, ALB, and ECS boilerplate. Which AWS developer CLI tool helps set up containerized environments generically?',
+      id: 'Sebuah tim kecil yang membangun microservice containerized menginginkan alur CLI AWS yang ringkas untuk membuat dan mengelola environment container test dan produksi terisolasi tanpa menulis ratusan baris boilerplate CloudFormation VPC, ALB, dan ECS secara manual. Alat CLI developer AWS mana yang membantu menyiapkan environment container secara praktis?'
+    },
+    options: [
+      { en: 'AWS CloudTrail CLI', id: 'AWS CloudTrail CLI' },
+      { en: 'AWS Schema Conversion Tool', id: 'AWS Schema Conversion Tool' },
+      { en: 'Amazon Athena CLI', id: 'Amazon Athena CLI' },
+      { en: 'AWS Copilot CLI', id: 'AWS Copilot CLI' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Copilot is a developer-oriented CLI tool that streamlines creating, configuring, and deploying containerized application environments on AWS with generated infrastructure templates.',
+      id: 'AWS Copilot adalah alat CLI developer yang menyederhanakan pembuatan, konfigurasi, dan deployment environment aplikasi containerized di AWS tanpa menulis boilerplate infrastruktur manual.'
+    },
+    wrong: [
+      { en: 'CloudTrail records AWS API audit logs rather than provisioning container environments.', id: 'CloudTrail merekam log audit API AWS, bukan menyiapkan environment container.' },
+      { en: 'AWS SCT converts database schemas for migrations.', id: 'AWS SCT digunakan untuk konversi skema database saat migrasi.' },
+      { en: 'Athena runs SQL queries against S3 data, not container environment deployments.', id: 'Athena untuk query SQL di S3, bukan deployment environment container.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['isolated test and production container environments', 'CLI untuk setup environment container cepat', 'AWS Copilot CLI'],
+      ['without hand-authoring hundreds of lines of raw CloudFormation', 'otomatiskan infrastruktur container', 'AWS Copilot']
+    ],
+    tip: {
+      en: 'Developer CLI for spinning up isolated containerized test/prod environments → AWS Copilot.',
+      id: 'CLI developer untuk menyiapkan environment container test/prod terisolasi → AWS Copilot.'
+    }
+  },
+  {
+    id: 'dva-d3-21',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A developer has written a new payment calculation module in Java and wants to accelerate unit and integration test coverage by automatically generating test cases and edge-case assertions inside their IDE before opening a pull request. Which AWS service provides AI-powered automated test generation?',
+      id: 'Seorang developer baru selesai menulis modul kalkulasi pembayaran di Java dan ingin mempercepat cakupan unit test serta integration test dengan men-generate test case dan edge-case assertions secara otomatis di IDE sebelum membuka pull request. Layanan AWS mana yang menyediakan pembuatan tes otomatis berbasis AI?'
+    },
+    options: [
+      { en: 'Amazon Q Developer', id: 'Amazon Q Developer' },
+      { en: 'AWS CodeDeploy', id: 'AWS CodeDeploy' },
+      { en: 'AWS Config', id: 'AWS Config' },
+      { en: 'Amazon EventBridge Pipes', id: 'Amazon EventBridge Pipes' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Q Developer can analyze existing application code in the IDE and automatically generate unit and edge-case tests to improve deployment test automation.',
+      id: 'Amazon Q Developer dapat menganalisis kode aplikasi di IDE dan secara otomatis men-generate unit test beserta skenario edge-case untuk mempercepat otomasi pengujian deployment.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CodeDeploy deploys packaged code to compute targets; it does not generate unit test code.', id: 'CodeDeploy hanya men-deploy artefak kode, tidak men-generate unit test.' },
+      { en: 'AWS Config evaluates AWS resource configuration compliance, not Java unit test generation.', id: 'AWS Config menilai kepatuhan konfigurasi resource AWS, bukan membuat unit test.' },
+      { en: 'EventBridge Pipes connects event sources to targets with filtering/enrichment.', id: 'EventBridge Pipes menghubungkan sumber event ke target, bukan membuat unit test.' }
+    ],
+    keywords: [
+      ['automatically generating test cases', 'buat unit test otomatis di IDE', 'Amazon Q Developer'],
+      ['AI-powered automated test generation', 'asisten AI developer AWS', 'Amazon Q Developer']
+    ],
+    tip: {
+      en: 'Generate automated unit/integration tests from code → Amazon Q Developer.',
+      id: 'Generate automated unit/integration tests dari kode → Amazon Q Developer.'
+    }
+  },
+  {
+    id: 'dva-d3-22',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A team deploys an identical serverless application across dev, test, and prod using one shared AWS CloudFormation template, where prod needs larger RDS instances and different DynamoDB throughput than dev. Which CloudFormation template features allow one template to adapt cleanly per environment?',
+      id: 'Sebuah tim men-deploy aplikasi serverless identik ke dev, test, dan prod memakai satu template AWS CloudFormation bersama, di mana prod membutuhkan instance RDS lebih besar dan kapasitas DynamoDB berbeda dari dev. Fitur template CloudFormation mana yang memungkinkan satu template beradaptasi rapi per environment?'
+    },
+    options: [
+      { en: 'Hardcode three separate duplicate templates with copy-pasted passwords.', id: 'Hardcode tiga template terpisah terduplikasi lengkap dengan password.' },
+      { en: 'Use Parameters (e.g., Env = dev/test/prod), Mappings (lookup tables per Env/Region via Fn::FindInMap), and Conditions (create prod-only alarms/replicas).', id: 'Gunakan Parameters (mis. Env = dev/test/prod), Mappings (tabel lookup per Env/Region via Fn::FindInMap), dan Conditions (buat alarm/replika khusus prod).' },
+      { en: 'Run aws cloudformation detect-stack-drift to change instance sizes.', id: 'Jalankan aws cloudformation detect-stack-drift untuk mengubah ukuran instance.' },
+      { en: 'Use only the Outputs section to resize RDS instances dynamically.', id: 'Gunakan bagian Outputs saja untuk mengubah ukuran instance RDS secara dinamis.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'CloudFormation Parameters accept per-environment inputs, Mappings look up environment-specific values (like instance class) with Fn::FindInMap, and Conditions conditionally create prod-only resources.',
+      id: 'Parameters menerima input lingkungan, Mappings mencari nilai khusus lingkungan (seperti kelas instance) lewat Fn::FindInMap, dan Conditions membuat resource tertentu hanya di prod.'
+    },
+    wrong: [
+      { en: 'Copy-pasting templates causes configuration drift and embedding passwords is insecure.', id: 'Menyalin template menimbulkan drift dan menanam password tidak aman.' },
+      { en: '', id: '' },
+      { en: 'Drift detection only reports manual out-of-band modifications; it does not parameterize templates.', id: 'Drift detection hanya melaporkan perubahan manual, bukan memparameterisasi template.' },
+      { en: 'Outputs export stack values after creation and cannot drive resource sizing.', id: 'Outputs hanya mengekspor nilai setelah stack dibuat.' }
+    ],
+    keywords: [
+      ['one shared AWS CloudFormation template', 'satu template IaC lintas dev/test/prod', 'Parameters + Mappings + Conditions'],
+      ['adapt cleanly per environment', 'lookup ukuran per environment & resource kondisional', 'Fn::FindInMap + Conditions']
+    ],
+    tip: {
+      en: 'Reusable multi-environment CloudFormation template → Parameters + Mappings (Fn::FindInMap) + Conditions.',
+      id: 'Template CloudFormation reusable lintas environment → Parameters + Mappings (Fn::FindInMap) + Conditions.'
+    }
+  },
+  {
+    id: 'dva-d3-23',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A developer is authoring a buildspec.yml file for AWS CodeBuild. In what exact order do CodeBuild\'s four build phases execute, and how should the build retrieve a database test password securely from AWS Secrets Manager?',
+      id: 'Seorang developer sedang menulis file buildspec.yml untuk AWS CodeBuild. Dalam urutan persis apa keempat fase build CodeBuild dijalankan, dan bagaimana build mengambil password tes database secara aman dari AWS Secrets Manager?'
+    },
+    options: [
+      { en: 'pre_build → install → build → post_build; paste the password directly under env.variables.', id: 'pre_build → install → build → post_build; tempel password langsung di bawah env.variables.' },
+      { en: 'build → install → pre_build → post_build; read the password from a public S3 bucket.', id: 'build → install → pre_build → post_build; baca password dari bucket S3 publik.' },
+      { en: 'install → pre_build → build → post_build; reference the secret under env.secrets-manager (or env.parameter-store for SSM) with IAM permissions on the CodeBuild service role.', id: 'install → pre_build → build → post_build; referensikan secret di bawah env.secrets-manager (atau env.parameter-store untuk SSM) dengan izin IAM pada service role CodeBuild.' },
+      { en: 'install → build → pre_build → post_build; store the secret inside the artifacts section.', id: 'install → build → pre_build → post_build; simpan secret di dalam bagian artifacts.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS CodeBuild executes phases strictly in the order `install` → `pre_build` → `build` → `post_build`, and natively injects secrets into the build environment via `env.secrets-manager` and `env.parameter-store` without hardcoding values.',
+      id: 'AWS CodeBuild menjalankan fase secara berurutan `install` → `pre_build` → `build` → `post_build`, serta mendukung pengambilan rahasia native lewat `env.secrets-manager` dan `env.parameter-store` tanpa hardcode.'
+    },
+    wrong: [
+      { en: 'install always runs before pre_build, and plaintext secrets should never be placed in env.variables.', id: 'install selalu berjalan sebelum pre_build, dan rahasia tidak boleh ditaruh di env.variables teks biasa.' },
+      { en: 'install and pre_build run before build, and public S3 buckets expose credentials.', id: 'install dan pre_build berjalan sebelum build, dan bucket S3 publik membocorkan kredensial.' },
+      { en: '', id: '' },
+      { en: 'pre_build runs before build, and the artifacts section declares output files to upload, not secrets.', id: 'pre_build berjalan sebelum build, dan bagian artifacts hanya mendeklarasikan file output build.' }
+    ],
+    keywords: [
+      ['four build phases execute', 'urutan fase buildspec.yml CodeBuild', 'install → pre_build → build → post_build'],
+      ['retrieve a database test password securely', 'referensi secret native di buildspec.yml', 'env.secrets-manager / env.parameter-store']
+    ],
+    tip: {
+      en: 'CodeBuild buildspec.yml phases: install → pre_build → build → post_build (+ env.parameter-store / env.secrets-manager, artifacts, cache).',
+      id: 'Fase buildspec.yml CodeBuild: install → pre_build → build → post_build (+ env.parameter-store / secrets-manager, artifacts, cache).'
+    }
+  },
+  {
+    id: 'dva-d3-24',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'An AWS CodeBuild job takes 8 minutes on every commit mostly because it re-downloads 600 MB of npm node_modules dependencies from scratch on each run. What is the simplest buildspec.yml optimization to speed up repeat builds?',
+      id: 'Sebuah job AWS CodeBuild memakan waktu 8 menit di setiap commit terutama karena mengunduh ulang 600 MB dependensi npm node_modules dari nol di tiap eksekusi. Apa optimasi buildspec.yml paling sederhana untuk mempercepat build berulang?'
+    },
+    options: [
+      { en: 'Commit the entire 600 MB node_modules folder into the Git repository.', id: 'Commit seluruh folder node_modules 600 MB ke dalam repositori Git.' },
+      { en: 'Move npm install from the install phase into the post_build phase.', id: 'Pindahkan npm install dari fase install ke fase post_build.' },
+      { en: 'Replace CodeBuild with AWS Lambda.', id: 'Ganti CodeBuild dengan AWS Lambda.' },
+      { en: 'Configure CodeBuild caching (S3 or local cache) and declare the dependency paths (e.g., node_modules/**/*) in the cache.paths section of buildspec.yml.', id: 'Konfigurasikan caching CodeBuild (S3 atau local cache) dan deklarasikan path dependensi (mis. node_modules/**/*) di bagian cache.paths pada buildspec.yml.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'CodeBuild caching (local or S3 cache) combined with `cache.paths` in buildspec.yml preserves dependency directories across build runs so unchanged packages are reused instead of downloaded from scratch.',
+      id: 'CodeBuild caching (local atau S3) yang dipadukan dengan `cache.paths` di buildspec.yml menyimpan direktori dependensi lintas build sehingga paket tidak perlu diunduh ulang dari nol.'
+    },
+    wrong: [
+      { en: 'Committing huge binary/node_modules trees bloats Git history and causes platform mismatches.', id: 'Meng-commit folder node_modules membengkakkan repo Git dan menimbulkan ketidaksesuaian platform.' },
+      { en: 'Running npm install in post_build breaks the build phase that needs dependencies first.', id: 'Menaruh npm install di post_build justru membuat fase build gagal karena dependensi belum terpasang.' },
+      { en: 'Lambda is not a replacement for managed CI/CD build environments with Docker/dependency caching.', id: 'Lambda bukan pengganti layanan CI/CD build terkelola.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['re-downloads 600 MB of npm node_modules', 'build lambat karena unduh dependensi ulang', 'CodeBuild cache + cache.paths'],
+      ['buildspec.yml optimization', 'simpan folder dependensi antar build', 'cache: paths: ["node_modules/**/*"]']
+    ],
+    tip: {
+      en: 'Slow CodeBuild re-downloading dependencies → enable CodeBuild cache + specify cache.paths in buildspec.yml.',
+      id: 'CodeBuild lambat karena unduh ulang dependensi → aktifkan CodeBuild cache + tulis cache.paths di buildspec.yml.'
+    }
+  },
+  {
+    id: 'dva-d3-25',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A developer is configuring an AWS CodeDeploy appspec.yml file for an EC2 in-place deployment. Which lifecycle hook execution order is CORRECT?',
+      id: 'Seorang developer sedang mengonfigurasi file appspec.yml AWS CodeDeploy untuk deployment EC2 in-place. Urutan eksekusi lifecycle hook mana yang BENAR?'
+    },
+    options: [
+      { en: 'ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService', id: 'ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService' },
+      { en: 'DownloadBundle → ApplicationStop → Install → BeforeInstall → AfterInstall → ValidateService → ApplicationStart', id: 'DownloadBundle → ApplicationStop → Install → BeforeInstall → AfterInstall → ValidateService → ApplicationStart' },
+      { en: 'BeforeInstall → ApplicationStop → DownloadBundle → Install → ApplicationStart → AfterInstall → ValidateService', id: 'BeforeInstall → ApplicationStop → DownloadBundle → Install → ApplicationStart → AfterInstall → ValidateService' },
+      { en: 'BeforeAllowTraffic → DownloadBundle → Install → AfterAllowTraffic → ValidateService', id: 'BeforeAllowTraffic → DownloadBundle → Install → AfterAllowTraffic → ValidateService' }
+    ],
+    answer: 0,
+    why: {
+      en: 'The standard CodeDeploy EC2/On-Premises lifecycle event order is ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService (note: DownloadBundle and Install are reserved by CodeDeploy and cannot run custom scripts).',
+      id: 'Urutan standar lifecycle hooks CodeDeploy EC2/On-Premises adalah ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'ApplicationStop runs before DownloadBundle, BeforeInstall runs before Install, and ApplicationStart runs before ValidateService.', id: 'ApplicationStop berjalan sebelum DownloadBundle, BeforeInstall sebelum Install, dan ApplicationStart sebelum ValidateService.' },
+      { en: 'BeforeInstall runs AFTER DownloadBundle, and AfterInstall runs BEFORE ApplicationStart.', id: 'BeforeInstall berjalan SETELAH DownloadBundle, dan AfterInstall berjalan SEBELUM ApplicationStart.' },
+      { en: 'BeforeAllowTraffic and AfterAllowTraffic are Lambda/ECS traffic-shifting hooks, not the core EC2 in-place install order.', id: 'BeforeAllowTraffic dan AfterAllowTraffic adalah hook untuk Lambda/ECS, bukan urutan install EC2 in-place.' }
+    ],
+    keywords: [
+      ['EC2 in-place deployment', 'urutan lifecycle hook appspec.yml EC2', 'ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService'],
+      ['lifecycle hook execution order', 'hafalan wajib CodeDeploy EC2', 'Start di ApplicationStop, akhiri di ValidateService']
+    ],
+    tip: {
+      en: 'CodeDeploy EC2 hooks order: ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService.',
+      id: 'Urutan hooks CodeDeploy EC2: ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService.'
+    }
+  },
+  {
+    id: 'dva-d3-26',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A serverless team uses AWS SAM and CodeDeploy to shift production traffic to a new AWS Lambda version using Canary10Percent5Minutes. They want to run an automated smoke-test Lambda function BEFORE any live user traffic shifts to the new version, run another verification check AFTER traffic shifts, and roll back automatically if a CloudWatch Error Alarm triggers. What should they configure?',
+      id: 'Tim serverless memakai AWS SAM dan CodeDeploy untuk menggeser trafik produksi ke versi AWS Lambda baru memakai Canary10Percent5Minutes. Mereka ingin menjalankan fungsi Lambda smoke-test otomatis SEBELUM trafik live masuk ke versi baru, verifikasi lagi SETELAH trafik berpindah, dan otomatis rollback bila CloudWatch Error Alarm menyala. Apa yang harus mereka konfigurasikan?'
+    },
+    options: [
+      { en: 'EC2 ApplicationStop and ValidateService shell scripts in appspec.yml', id: 'Skrip shell EC2 ApplicationStop dan ValidateService di appspec.yml' },
+      { en: 'SAM AutoPublishAlias + DeploymentPreference (Type: Canary10Percent5Minutes, Alarms pointing to the CloudWatch Alarm, and PreTraffic / PostTraffic hooks mapped to CodeDeploy BeforeAllowTraffic / AfterAllowTraffic)', id: 'SAM AutoPublishAlias + DeploymentPreference (Type: Canary10Percent5Minutes, Alarms menunjuk CloudWatch Alarm, serta hooks PreTraffic / PostTraffic yang memetakan ke CodeDeploy BeforeAllowTraffic / AfterAllowTraffic)' },
+      { en: 'Elastic Beanstalk Swap Environment URLs', id: 'Elastic Beanstalk Swap Environment URLs' },
+      { en: 'CloudFormation Drift Detection scheduled every 5 minutes', id: 'CloudFormation Drift Detection terjadwal tiap 5 menit' }
+    ],
+    answer: 1,
+    why: {
+      en: 'In AWS SAM, setting AutoPublishAlias and DeploymentPreference wires up CodeDeploy for Lambda with Canary/Linear/AllAtOnce traffic shifting, BeforeAllowTraffic (PreTraffic) and AfterAllowTraffic (PostTraffic) validation hooks, and automatic rollback on CloudWatch Alarms.',
+      id: 'Di AWS SAM, AutoPublishAlias + DeploymentPreference otomatis menyiapkan CodeDeploy untuk Lambda dengan strategi Canary/Linear/AllAtOnce, hook BeforeAllowTraffic (PreTraffic) & AfterAllowTraffic (PostTraffic), serta automatic rollback saat CloudWatch Alarm menyala.'
+    },
+    wrong: [
+      { en: 'ApplicationStop and ValidateService are EC2/On-Premises hooks, not Lambda CodeDeploy hooks.', id: 'ApplicationStop dan ValidateService adalah hook EC2, bukan hook Lambda.' },
+      { en: '', id: '' },
+      { en: 'Swap Environment URLs is an Elastic Beanstalk Blue/Green feature, not Lambda SAM deployment.', id: 'Swap Environment URLs adalah fitur Blue/Green Elastic Beanstalk, bukan Lambda SAM.' },
+      { en: 'Drift Detection does not perform canary traffic shifting or automatic Lambda rollbacks.', id: 'Drift Detection tidak melakukan canary traffic shifting maupun rollback Lambda otomatis.' }
+    ],
+    keywords: [
+      ['Canary10Percent5Minutes', 'strategi traffic shifting CodeDeploy Lambda via SAM', 'AutoPublishAlias + DeploymentPreference'],
+      ['BEFORE any live user traffic shifts', 'hook validasi CodeDeploy Lambda', 'BeforeAllowTraffic / AfterAllowTraffic + Alarms rollback']
+    ],
+    tip: {
+      en: 'SAM + CodeDeploy for Lambda: AutoPublishAlias + DeploymentPreference (Canary/Linear/AllAtOnce, Alarms, PreTraffic=BeforeAllowTraffic, PostTraffic=AfterAllowTraffic).',
+      id: 'SAM + CodeDeploy Lambda: AutoPublishAlias + DeploymentPreference (Canary/Linear/AllAtOnce, Alarms, BeforeAllowTraffic / AfterAllowTraffic).'
+    }
+  },
+  {
+    id: 'dva-d3-27',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'An enterprise CI/CD pipeline in AWS CodePipeline automatically builds, runs unit tests, and deploys to staging, but compliance policy requires a release manager to explicitly review and click Approve (after receiving an email notification) before deploying to production. How should this be configured in CodePipeline?',
+      id: 'Pipeline CI/CD perusahaan di AWS CodePipeline otomatis melakukan build, unit test, dan deploy ke staging, tetapi aturan kepatuhan mewajibkan release manager meninjau dan klik Approve secara eksplisit (setelah mendapat email notifikasi) sebelum deploy ke produksi. Bagaimana ini dikonfigurasi di CodePipeline?'
+    },
+    options: [
+      { en: 'Add a sleep 86400 command inside CodeBuild post_build.', id: 'Tambahkan perintah sleep 86400 di dalam post_build CodeBuild.' },
+      { en: 'Delete the Deploy stage and require manual zip uploads to S3.', id: 'Hapus stage Deploy dan wajibkan upload zip manual ke S3.' },
+      { en: 'Add a Manual Approval action in a stage before the Production Deploy stage, configured with an Amazon SNS topic to notify the release manager.', id: 'Tambahkan Manual Approval action pada stage sebelum Production Deploy, yang dikonfigurasi dengan topik Amazon SNS untuk memberi tahu release manager.' },
+      { en: 'Enable CloudFormation Stack Policies to send approval emails.', id: 'Aktifkan CloudFormation Stack Policies untuk mengirim email persetujuan.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS CodePipeline natively supports a Manual Approval action that pauses execution until an authorized reviewer approves or rejects it, optionally sending notifications via an Amazon SNS topic.',
+      id: 'AWS CodePipeline secara native menyediakan Manual Approval action yang menjeda eksekusi hingga peninjau berwenang menekan Approve atau Reject, dan dapat mengirim notifikasi lewat topik Amazon SNS.'
+    },
+    wrong: [
+      { en: 'Sleeping inside CodeBuild wastes build minutes, hits timeouts, and does not provide an approval gate.', id: 'Menjalankan sleep di CodeBuild memboroskan menit build dan bukan gerbang persetujuan.' },
+      { en: 'Removing the Deploy stage destroys CD automation.', id: 'Menghapus stage Deploy merusak otomasi CI/CD.' },
+      { en: '', id: '' },
+      { en: 'CloudFormation Stack Policies protect specific stack resources from updates/deletes; they are not pipeline approval gates.', id: 'Stack Policies melindungi resource dari modifikasi/hapus, bukan gerbang persetujuan pipeline.' }
+    ],
+    keywords: [
+      ['review and click Approve', 'gerbang persetujuan manual di CodePipeline', 'Manual Approval action'],
+      ['receiving an email notification', 'notifikasi ke release manager', 'Amazon SNS topic pada Manual Approval']
+    ],
+    tip: {
+      en: 'Pause CodePipeline for human sign-off before prod → Manual Approval action + Amazon SNS topic.',
+      id: 'Jeda CodePipeline untuk persetujuan manusia sebelum prod → Manual Approval action + topik Amazon SNS.'
+    }
+  },
+  {
+    id: 'dva-d3-28',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A developer maintains a single Amazon API Gateway REST API with three stages (dev, staging, prod) and wants each stage to invoke its corresponding AWS Lambda alias (dev, staging, prod) dynamically without maintaining three duplicate API definitions. How can this be wired up?',
+      id: 'Seorang developer mengelola satu Amazon API Gateway REST API dengan tiga stage (dev, staging, prod) dan ingin tiap stage memanggil alias AWS Lambda pasangannya (dev, staging, prod) secara dinamis tanpa memelihara tiga definisi API terduplikasi. Bagaimana cara menghubungkannya?'
+    },
+    options: [
+      { en: 'Store the alias name inside a browser cookie sent by end users.', id: 'Simpan nama alias di dalam cookie browser yang dikirim oleh pengguna.' },
+      { en: 'Use three separate Route 53 hosted zones pointing to $LATEST.', id: 'Gunakan tiga hosted zone Route 53 terpisah yang mengarah ke $LATEST.' },
+      { en: 'Configure a VTL mapping template to change the Lambda execution role.', id: 'Konfigurasikan VTL mapping template untuk mengganti execution role Lambda.' },
+      { en: 'Define an API Gateway Stage Variable (e.g., lambdaAlias) on each stage, reference myFunction:${stageVariables.lambdaAlias} as the Lambda integration target, and grant API Gateway invoke permission on each Lambda alias.', id: 'Definisikan API Gateway Stage Variable (mis. lambdaAlias) di tiap stage, referensikan myFunction:${stageVariables.lambdaAlias} sebagai target integrasi Lambda, dan beri izin invoke API Gateway pada masing-masing alias Lambda.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'API Gateway Stage Variables let a single API definition dynamically target different Lambda aliases per stage (`myFunction:${stageVariables.lambdaAlias}`). Because dynamic variable targets aren\'t auto-permitted by the console, you must add Lambda resource-based invoke permissions for each alias.',
+      id: 'API Gateway Stage Variables memungkinkan satu definisi API menunjuk alias Lambda berbeda per stage (`myFunction:${stageVariables.lambdaAlias}`). Jangan lupa tambahkan resource-based permission agar API Gateway boleh memanggil tiap alias.'
+    },
+    wrong: [
+      { en: 'Trusting client-supplied cookies to select prod vs dev backend aliases is insecure and unreliable.', id: 'Memercayai cookie klien untuk memilih alias prod vs dev sangat tidak aman.' },
+      { en: 'Pointing to $LATEST defeats stage-to-alias isolation.', id: 'Mengarah ke $LATEST merusak pemisahan versi antar-stage.' },
+      { en: 'VTL mapping templates transform payloads and cannot alter Lambda execution roles or stage routing targets.', id: 'VTL hanya mengubah payload, tidak bisa mengubah execution role atau target alias.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['three stages (dev, staging, prod)', 'mapping dinamis stage API GW ke alias Lambda', 'API Gateway Stage Variables'],
+      ['invoke its corresponding AWS Lambda alias', 'sintaks dinamis + izin invoke per alias', 'myFunction:${stageVariables.lambdaAlias}']
+    ],
+    tip: {
+      en: 'Dynamic API Gateway stage → Lambda alias routing: Stage Variables (${stageVariables.lambdaAlias}) + Lambda resource permission per alias!',
+      id: 'Routing dinamis stage API Gateway → alias Lambda: Stage Variables (${stageVariables.lambdaAlias}) + izin invoke tiap alias!'
+    }
+  },
+  {
+    id: 'dva-d3-29',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A production web app runs on AWS Elastic Beanstalk. During deployments, the application MUST suffer ZERO downtime, MUST maintain 100% of its serving capacity throughout the update, MUST deploy onto fresh instances (never modifying running instances in place), and MUST support fast rollback if health checks fail—without maintaining a second permanent environment. Which Elastic Beanstalk deployment policy matches BEST?',
+      id: 'Aplikasi web produksi berjalan di AWS Elastic Beanstalk. Saat deployment, aplikasi WAJIB ZERO downtime, WAJIB menjaga 100% kapasitas penuh selama update, WAJIB men-deploy ke instance baru (tidak pernah mengubah instance lama di tempat), dan WAJIB mendukung rollback cepat jika health check gagal—tanpa memelihara environment permanen kedua. Kebijakan deployment Elastic Beanstalk mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Immutable', id: 'Immutable' },
+      { en: 'All at once', id: 'All at once' },
+      { en: 'Rolling', id: 'Rolling' },
+      { en: 'Rolling with additional batch', id: 'Rolling with additional batch' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Elastic Beanstalk\'s Immutable policy launches a temporary second Auto Scaling Group of fresh instances with the new version, verifies health, moves them into the primary ASG, and terminates the old instances—giving zero downtime, 100% capacity, clean isolation, and instant rollback by deleting the temporary ASG.',
+      id: 'Kebijakan Immutable Elastic Beanstalk meluncurkan ASG sementara berisi instance baru dengan versi baru, memverifikasi kesehatannya, memindahkannya ke ASG utama, lalu mematikan instance lama—memberi zero downtime, kapasitas 100%, tanpa ubah instance lama, dan rollback super cepat.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'All at once updates all existing instances simultaneously and causes downtime.', id: 'All at once memperbarui semua instance serentak dan menyebabkan downtime.' },
+      { en: 'Rolling modifies existing instances in place and temporarily reduces capacity during the update.', id: 'Rolling memodifikasi instance lama di tempat dan menurunkan kapasitas sementara.' },
+      { en: 'Rolling with additional batch preserves 100% capacity, but still updates the original existing instances in place and has a slower rollback than Immutable.', id: 'Rolling with additional batch menjaga kapasitas 100%, tetapi tetap memodifikasi instance lama di tempat dan rollback-nya lebih lambat daripada Immutable.' }
+    ],
+    keywords: [
+      ['ZERO downtime', 'tanpa gangguan + kapasitas 100% + instance baru', 'Elastic Beanstalk Immutable'],
+      ['fresh instances (never modifying running instances in place)', 'ASG baru sementara & rollback cepat', 'Immutable deployment policy']
+    ],
+    tip: {
+      en: 'Beanstalk policies: All at once (downtime) · Rolling (reduced cap) · Rolling+batch (100% cap, in-place) · Immutable (fresh ASG, fast rollback) · Traffic splitting (canary) · Blue/Green (Swap URLs).',
+      id: 'Beanstalk: All at once (downtime) · Rolling (cap turun) · Rolling+batch (100% cap) · Immutable (ASG baru, rollback cepat) · Traffic splitting (canary) · Blue/Green (Swap URLs).'
+    }
+  },
+  {
+    id: 'dva-d3-30',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A team running on AWS Elastic Beanstalk wants to test a new release by sending 10% of live user traffic to the newly provisioned instances for 15 minutes while 90% remains on the current version, and automatically shift 100% only if the new instances remain healthy. Which Elastic Beanstalk deployment policy is built for this?',
+      id: 'Sebuah tim di AWS Elastic Beanstalk ingin menguji rilis baru dengan mengirim 10% trafik live ke instance baru selama 15 menit sementara 90% tetap di versi lama, dan otomatis mengalihkan 100% hanya jika instance baru tetap sehat. Kebijakan deployment Elastic Beanstalk mana yang dibuat untuk ini?'
+    },
+    options: [
+      { en: 'All at once', id: 'All at once' },
+      { en: 'Traffic splitting', id: 'Traffic splitting' },
+      { en: 'Rolling', id: 'Rolling' },
+      { en: 'In-place OneAtATime', id: 'In-place OneAtATime' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Elastic Beanstalk\'s Traffic splitting policy launches fresh instances (like Immutable) and routes a configured percentage (e.g., 10%) of live traffic to them for an evaluation period (e.g., 15 minutes) before completing or rolling back.',
+      id: 'Kebijakan Traffic splitting di Elastic Beanstalk meluncurkan instance baru (mirip Immutable) lalu mengarahkan persentase trafik tertentu (mis. 10%) selama durasi uji (mis. 15 menit) sebelum menyelesaikan rilis atau rollback.'
+    },
+    wrong: [
+      { en: 'All at once cuts over 100% immediately with downtime.', id: 'All at once langsung mengganti 100% dengan downtime.' },
+      { en: '', id: '' },
+      { en: 'Rolling updates batches in place without canary percentage traffic evaluation.', id: 'Rolling memperbarui per batch tanpa pengujian persentase trafik canary.' },
+      { en: 'OneAtATime is a CodeDeploy EC2 config, not an Elastic Beanstalk canary policy.', id: 'OneAtATime adalah konfigurasi CodeDeploy EC2, bukan kebijakan canary Elastic Beanstalk.' }
+    ],
+    keywords: [
+      ['sending 10% of live user traffic', 'pengujian canary persentase di Beanstalk', 'Traffic splitting'],
+      ['Elastic Beanstalk deployment policy', 'uji % trafik selama periode evaluasi', 'Traffic splitting']
+    ],
+    tip: {
+      en: 'Canary percentage test on Elastic Beanstalk → Traffic splitting policy.',
+      id: 'Pengujian canary berbasis persentase di Elastic Beanstalk → kebijakan Traffic splitting.'
+    }
+  },
+  {
+    id: 'dva-d3-31',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A company wants true zero-downtime Blue/Green releases on AWS Elastic Beanstalk where the new release runs in a completely separate cloned environment for full verification, and cutover (or instant rollback) happens in seconds without recreating instances. How is Blue/Green performed in Elastic Beanstalk?',
+      id: 'Sebuah perusahaan menginginkan rilis Blue/Green zero-downtime sejati di AWS Elastic Beanstalk di mana rilis baru berjalan di environment kloning yang benar-benar terpisah untuk verifikasi penuh, dan cutover (atau rollback instan) terjadi dalam hitungan detik tanpa membuat ulang instance. Bagaimana Blue/Green dilakukan di Elastic Beanstalk?'
+    },
+    options: [
+      { en: 'Use the All at once policy with health checks disabled.', id: 'Gunakan kebijakan All at once dengan health check dimatikan.' },
+      { en: 'Manually terminate all Blue EC2 instances and launch Green instances.', id: 'Hentikan semua instance EC2 Blue secara manual lalu luncurkan instance Green.' },
+      { en: 'Deploy the new version to a separate cloned Green environment, verify it, and execute Swap Environment URLs to swap the Route 53 CNAMEs between Blue and Green.', id: 'Deploy versi baru ke environment Green kloning terpisah, verifikasi kesehatannya, lalu jalankan Swap Environment URLs untuk menukar CNAME Route 53 antara Blue dan Green.' },
+      { en: 'Edit .ebextensions to rename the VPC.', id: 'Edit .ebextensions untuk mengganti nama VPC.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Elastic Beanstalk implements Blue/Green deployments by deploying to a separate cloned environment and running Swap Environment URLs (swapping the environment CNAMEs), enabling instant cutover and instant rollback by swapping back.',
+      id: 'Elastic Beanstalk menerapkan Blue/Green dengan men-deploy ke environment kloning terpisah lalu menjalankan Swap Environment URLs (menukar CNAME environment), memungkinkan cutover dan rollback instan.'
+    },
+    wrong: [
+      { en: 'All at once causes downtime on the existing environment.', id: 'All at once menyebabkan downtime pada environment eksisting.' },
+      { en: 'Terminating Blue instances manually causes downtime and eliminates instant rollback.', id: 'Mematikan instance Blue secara manual memicu downtime dan menghilangkan rollback instan.' },
+      { en: '', id: '' },
+      { en: 'Renaming a VPC does not shift production traffic between Elastic Beanstalk environments.', id: 'Mengganti nama VPC tidak memindahkan trafik antar environment Elastic Beanstalk.' }
+    ],
+    keywords: [
+      ['Blue/Green releases on AWS Elastic Beanstalk', 'dua environment terpisah + cutover instan', 'Swap Environment URLs'],
+      ['completely separate cloned environment', 'tukar CNAME antar Blue & Green', 'Swap Environment URLs']
+    ],
+    tip: {
+      en: 'Elastic Beanstalk Blue/Green = clone Green environment → verify → Swap Environment URLs.',
+      id: 'Blue/Green di Elastic Beanstalk = kloning environment Green → verifikasi → Swap Environment URLs.'
+    }
+  },
+  {
+    id: 'dva-d3-32',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A company exposes two separate Amazon API Gateway APIs—Orders API and Billing API—and wants external clients to call them through clean branded URLs (https://api.company.com/orders and https://api.company.com/billing) using a single TLS certificate. What should the developer configure?',
+      id: 'Sebuah perusahaan mengekspos dua Amazon API Gateway API terpisah—Orders API dan Billing API—dan ingin klien eksternal memanggilnya lewat URL bermerek rapi (https://api.company.com/orders dan https://api.company.com/billing) memakai satu sertifikat TLS. Apa yang harus dikonfigurasi developer?'
+    },
+    options: [
+      { en: 'Merge all Lambda functions into a single S3 bucket with static website redirects.', id: 'Gabungkan semua fungsi Lambda ke satu bucket S3 dengan redirect situs statis.' },
+      { en: 'Assign public Elastic IP addresses directly to each API Gateway stage.', id: 'Pasang alamat Elastic IP publik langsung ke setiap stage API Gateway.' },
+      { en: 'Use API Gateway Stage Variables to rewrite the domain name in the client browser.', id: 'Gunakan API Gateway Stage Variables untuk menulis ulang nama domain di browser klien.' },
+      { en: 'Create an API Gateway Custom Domain Name (api.company.com) with an ACM TLS certificate, add Base Path Mappings (/orders → Orders API stage, /billing → Billing API stage), and point Route 53 Alias record to the custom domain target.', id: 'Buat API Gateway Custom Domain Name (api.company.com) dengan sertifikat TLS ACM, tambahkan Base Path Mappings (/orders → stage Orders API, /billing → stage Billing API), lalu arahkan Route 53 Alias record ke target custom domain tersebut.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'API Gateway Custom Domain Names pair an ACM TLS certificate with Base Path Mappings (mapping /orders and /billing to distinct APIs and stages) and a Route 53 Alias record to expose clean, unified URLs.',
+      id: 'API Gateway Custom Domain Names memadukan sertifikat TLS ACM dengan Base Path Mappings (memetakan /orders dan /billing ke API & stage berbeda) serta Route 53 Alias record untuk URL rapi terpadu.'
+    },
+    wrong: [
+      { en: 'S3 static website redirects cannot act as a unified HTTPS API Gateway router.', id: 'Redirect situs statis S3 tidak bisa menjadi router HTTPS API Gateway terpadu.' },
+      { en: 'API Gateway stages do not take Elastic IP addresses.', id: 'Stage API Gateway tidak menggunakan alamat Elastic IP.' },
+      { en: 'Stage Variables configure backend integration targets, not client DNS custom domain mappings.', id: 'Stage Variables mengatur target integrasi backend, bukan pemetaan custom domain DNS.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['clean branded URLs (https://api.company.com/orders and https://api.company.com/billing)', 'satu domain untuk beberapa API Gateway', 'Custom Domain Name + Base Path Mappings'],
+      ['single TLS certificate', 'ACM + Route 53 Alias', 'API Gateway Custom Domain Name']
+    ],
+    tip: {
+      en: 'Branded API Gateway URLs routing different paths to multiple APIs/stages → Custom Domain Name + Base Path Mappings + ACM + Route 53 Alias.',
+      id: 'URL API Gateway bermerek yang memetakan path ke beberapa API/stage → Custom Domain Name + Base Path Mappings + ACM + Route 53 Alias.'
+    }
   }
 ];
