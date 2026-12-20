@@ -298,6 +298,104 @@ window.TRACK_ANS = {
           s: ['AWS CloudFormation', 'AWS CDK', 'AWS CLI', 'AWS SDK', 'Amazon EventBridge', 'AWS Lambda', 'Amazon SNS', 'Amazon SQS', 'AWS Config', 'AWS Control Tower', 'Amazon VPC']
         }
       ]
+    },
+    {
+      id: 'ans-d3',
+      n: 3,
+      name: 'Network Management and Operation',
+      idn: 'Operasi & Optimasi Jaringan',
+      weight: '20%',
+      one: 'Jaga kesehatan BGP & kuota rute hybrid, bedah VPC Flow Logs/Traffic Mirroring/Reachability Analyzer/MTU, lalu optimalkan throughput (ENA/EFA), IP subnet, dan biaya transfer.',
+      to: 'Setelah operasi harian stabil dan performa optimal, kunci perimeter, audit keamanan, dan enkripsi data in transit di Domain 4.',
+      intro: 'Domain ketiga (20%) adalah arena troubleshooting dan tuning tingkat Specialty. Soal sering menyodorkan potongan VPC Flow Logs, isi route table, status BGP, atau gejala koneksi macet di paket besar — lalu memintamu menemukan akar masalah sekaligus cara paling efisien dari sisi performa dan biaya.',
+      from: '<b>Domain 2:</b> jaringan hybrid, TGW, DNS, dan template IaC yang baru diimplementasikan harus dipelihara, diuji, dan dioptimalkan operasionalnya setiap hari.',
+      next: '<b>Domain 4:</b> alat visibilitas yang sama (Flow Logs, Traffic Mirroring, CloudWatch, Reachability Analyzer) dipakai lebih lanjut untuk audit keamanan, kepatuhan, dan deteksi ancaman.',
+      flows: [
+        {
+          t: 'Alur troubleshooting konektivitas & paket di AWS',
+          s: [
+            ['1. Cek Jalur Statis', 'VPC Reachability Analyzer (SG/NACL/RT) · TGW Route Analyzer (route domain & blackhole)'],
+            ['2. Cek Aliran & Log', 'VPC Flow Logs (ACCEPT/REJECT, tcp-flags, pkt-srcaddr/dstaddr, ephemeral ports)'],
+            ['3. Cek Hybrid & BGP', 'Status BGP/BFD · batas 100 prefix (summarization) · LPM · asymmetric routing'],
+            ['4. Cek Paket & MTU', 'VPC Traffic Mirroring (VXLAN UDP 4789) · cek MTU path & ICMP Fragmentation Needed (PMTUD)']
+          ],
+          lp: '<b>Petunjuk klasik ujian:</b> ping kecil lolos tapi transfer data besar/TLS handshake macet → <b>MTU mismatch / PMTUD blackhole</b> (ICMP Type 3 Code 4 diblokir firewall/NACL!).'
+        },
+        {
+          t: 'Checklist optimasi performa & biaya jaringan',
+          s: [
+            ['Interface & Compute', 'Cluster Placement Group + ENA (high PPS/throughput) vs EFA (OS-bypass HPC/MPI)'],
+            ['Frame & IP Subnet', 'Jumbo frames sesuai path MTU · Secondary CIDR / IPv6 cegah kehabisan IP ASG/EKS'],
+            ['Pola Konektivitas', 'VPC Peering (2 VPC volume besar) vs TGW (banyak VPC) · TGW Multicast (1-to-many)'],
+            ['Pangkas Egress', 'Gateway Endpoint S3/DDB (gratis) · CloudFront (cache) · DX (egress murah) · Keep Same-AZ']
+          ],
+          lp: '<b>Penghemat cepat:</b> trafik sesama AZ via IP privat itu <b>gratis</b>; trafik lintas AZ dan lewat NAT Gateway <b>berbayar per GB</b>.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Memelihara routing & konektivitas AWS serta hybrid',
+          d: 'Operasional BGP di DX/VPN, batas & kuota jaringan (rute/bandwidth), akses privat vs publik layanan kustom, pola intra/inter-Region, summarization, dan route table.',
+          p: [
+            '<b>Operasional BGP &amp; Kuota Rute Hybrid</b>: pantau sesi BGP pada Direct Connect dan Site-to-Site VPN. <b>Jebakan kuota paling sering di ujian:</b> AWS menerapkan batas <b>100 prefix BGP</b> pada <b>Private VIF, Transit VIF, dan VGW</b> (serta 1.000 prefix pada Public VIF). Jika router on-prem mengiklankan lebih dari 100 rute, <b>sesi BGP otomatis terputus (reset/idle)</b>! Solusinya: lakukan <b>route summarization</b> (agregasi subnet menjadi supernet/summary route, mis. <code>10.0.0.0/16</code> atau <code>0.0.0.0/0</code>) sebelum diiklankan ke AWS. Perhatikan juga batas bandwidth (~1,25 Gbps per tunnel VPN → aktifkan ECMP di TGW) dan kuota entri VPC route table.',
+            '<b>Pengelolaan Route Table &amp; Pemecahan Konflik Rute</b>: ingat prioritas evaluasi rute di VPC dan hybrid: <b>Longest Prefix Match (LPM)</b> selalu menang lebih dulu; di VPC route table, <b>static route mengalahkan BGP propagated route</b> (berguna untuk memaksa trafik ke firewall/GWLB); dan untuk prefix identik, <b>DX mengalahkan VPN</b>. Gunakan <b>blackhole route</b> di TGW route table untuk memblokir komunikasi antar environment (mis. Dev tidak boleh ke Prod). Jika dua jaringan memakai CIDR yang tumpang tindih (overlap), selesaikan dengan <b>PrivateLink</b>, <b>Private NAT Gateway + secondary CIDR</b>, atau <b>VPC Lattice</b>.',
+            '<b>Akses Privat vs Publik untuk Layanan Kustom &amp; AWS</b>: pelihara akses privat antar layanan kustom lewat <b>AWS PrivateLink</b> (NLB + Endpoint Service, satu arah, aman terhadap CIDR overlap) atau <b>VPC Peering</b> (dua arah, tanpa biaya per jam). Untuk akses ke layanan publik AWS dari on-prem, bedakan: <b>Public VIF</b> (lewat DX dengan IP publik + scope community <code>7224:9100/9200/9300</code>) vs <b>Private/Transit VIF + Interface VPC Endpoint</b> (jika kebijakan melarang IP publik sama sekali — ingat <b>Gateway Endpoint S3/DynamoDB TIDAK bisa diakses langsung dari on-prem</b>, jadi on-prem wajib lewat <b>Interface Endpoint S3</b> atau proxy!).',
+            '<b>Pola Intra-Region &amp; Inter-Region</b>: dalam satu Region gunakan TGW, VPC Peering, atau PrivateLink. Lintas Region gunakan <b>TGW Inter-Region Peering</b> (wajib tambah <b>static routes</b> di TGW route table tiap Region), <b>Inter-Region VPC Peering</b> (terenkripsi otomatis, MTU 1500), atau <b>Direct Connect Gateway</b> (1 koneksi DX bisa menjangkau banyak VGW/TGW di berbagai Region tanpa sewa DX baru).'
+          ],
+          k: [
+            ['BGP session on DX Private/Transit VIF drops after adding on-prem subnets', '→ melebihi batas 100 BGP routes → lakukan Route Summarization'],
+            ['on-prem servers cannot reach S3 via Gateway VPC Endpoint over DX/VPN', '→ Gateway Endpoint hanya untuk VPC; ganti ke Interface VPC Endpoint (PrivateLink) untuk S3'],
+            ['VPN backup unexpectedly carries traffic even though Direct Connect is UP', '→ cek Longest Prefix Match (VPN mungkin mengiklankan prefix lebih spesifik daripada DX)'],
+            ['block Dev VPC from reaching Prod VPC on the same Transit Gateway', '→ pisahkan TGW Route Tables atau tambahkan Blackhole Route'],
+            ['static routes required after peering two Transit Gateways across Regions', '→ TGW Inter-Region Peering hanya mendukung static routes (bukan propagasi dinamis)']
+          ],
+          s: ['AWS Direct Connect', 'Direct Connect Gateway', 'AWS Transit Gateway', 'AWS Site-to-Site VPN', 'AWS PrivateLink', 'VPC Peering', 'VPC Endpoints', 'Amazon VPC']
+        },
+        {
+          c: '3.2',
+          t: 'Memantau & menganalisis trafik untuk troubleshooting jaringan',
+          d: 'Analisis VPC Flow Logs, CloudWatch, TGW Network Manager, VPC Traffic Mirroring, VPC Reachability Analyzer (verifikasi otomatis), dan troubleshooting MTU/packet shaping.',
+          p: [
+            '<b>Membedah VPC Flow Logs &amp; CloudWatch</b>: pahami clue khas di Flow Logs: jika koneksi TCP masuk menunjukkan <code>ACCEPT</code> (<code>tcp-flags</code> = <code>2</code> / SYN) namun balasan keluar ke port acak tinggi (<code>1024–65535</code>) menunjukkan <code>REJECT</code>, pelakunya adalah <b>Network ACL stateless</b> yang lupa membuka <i>ephemeral ports</i>! (Security Group bersifat stateful sehingga return traffic otomatis lolos). Aktifkan custom fields <code>pkt-srcaddr</code>, <code>pkt-dstaddr</code>, <code>flow-direction</code>, dan <code>traffic-path</code> untuk melacak IP asli di balik NAT Gateway/NLB. Di CloudWatch, cek <code>ErrorPortAllocation</code> pada NAT Gateway (SNAT port exhaustion → tambah IP sekunder di NAT GW atau sebar NAT GW), <code>PacketDropCountBlackhole</code> di TGW, serta metrik <code>ethtool</code> ENA di EC2 (<code>conntrack_allowance_exceeded</code>, <code>pps_allowance_exceeded</code>).',
+            '<b>TGW Network Manager &amp; VPC Reachability Analyzer</b>: petakan seluruh topologi jaringan global (TGW, VPN, DX, SD-WAN) di <b>AWS Transit Gateway Network Manager</b> dan pakai <b>Route Analyzer</b> untuk mengecek asymmetric routing atau rute hilang antar attachment TGW. Gunakan <b>VPC Reachability Analyzer</b> untuk mendiagnosis misconfig (SG, NACL, route table, peering, firewall) sekaligus memverifikasi bahwa jaringan sesuai desain; integrasikan ke pipeline CI/CD atau EventBridge agar <b>verifikasi connectivity intent berjalan otomatis</b> setiap ada perubahan jaringan.',
+            '<b>VPC Traffic Mirroring (Analisis Paket &amp; Packet Shaping)</b>: saat Flow Logs saja tidak cukup (misalnya mendeteksi <i>packet shaping</i>, retransmisi TCP, payload korup, fragmentasi, atau investigasi IDS mendalam), aktifkan <b>VPC Traffic Mirroring</b> pada ENI instance <b>berbasis Nitro</b>. Paket disalin dalam enkapsulasi <b>VXLAN (UDP port 4789)</b> menuju target <b>ENI, NLB, atau GWLB Endpoint</b> (pastikan SG target membuka <b>UDP 4789</b>!).',
+            '<b>Troubleshooting Ketidakcocokan Ukuran Paket (MTU &amp; PMTUD)</b>: jika koneksi SSH/ping kecil berjalan lancar tetapi transfer file besar, query DB besar, atau TLS handshake menggantung/timeout, curigai <b>MTU mismatch</b> (mis. EC2 mengirim paket jumbo 9001 byte melewati jalur TGW 8500, inter-Region peering 1500, atau VPN 1446). Agar <b>Path MTU Discovery (PMTUD)</b> bekerja, SG, NACL, dan firewall on-prem <b>WAJIB mengizinkan ICMP "Fragmentation Needed" (Type 3, Code 4)</b> (atau ICMPv6 Packet Too Big); untuk Site-to-Site VPN terapkan juga <b>TCP MSS Clamping (1406 byte)</b> pada router on-prem.'
+          ],
+          k: [
+            ['VPC Flow Logs show inbound ACCEPT on port 443 but outbound REJECT on ephemeral ports', '→ Network ACL (stateless) belum mengizinkan outbound ephemeral ports 1024-65535'],
+            ['small pings work over VPN/inter-Region peering but large payloads or TLS hang', '→ MTU mismatch / PMTUD blackhole → izinkan ICMP Type 3 Code 4 (Fragmentation Needed) & MSS clamp 1406'],
+            ['inspect packet payloads / TCP retransmissions / packet shaping in a VPC', '→ VPC Traffic Mirroring (Nitro ENI → VXLAN UDP 4789 → ENI/NLB/GWLBE)'],
+            ['automate verification of network connectivity intent after IaC changes', '→ VPC Reachability Analyzer via API/CLI di CI/CD atau EventBridge'],
+            ['NAT Gateway drops connections with ErrorPortAllocation CloudWatch metric', '→ SNAT port exhaustion → asosiasikan secondary Elastic IP ke NAT GW atau tambah NAT GW'],
+            ['EC2 drops packets despite low CPU utilization', '→ cek metrik CloudWatch Agent ENA ethtool (conntrack_allowance_exceeded / pps_allowance_exceeded)']
+          ],
+          s: ['VPC Flow Logs', 'Amazon CloudWatch', 'VPC Reachability Analyzer', 'AWS Transit Gateway Network Manager', 'VPC Traffic Mirroring', 'NAT Gateways', 'Amazon VPC']
+        },
+        {
+          c: '3.3',
+          t: 'Optimasi performa, reliabilitas & efisiensi biaya jaringan',
+          d: 'Peering vs TGW vs proxy, reduksi bandwidth (Multicast, CloudFront), efisiensi transfer on-prem, ENA vs EFA, HA Route 53, optimasi subnet/CIDR, Global Accelerator, dan MTU.',
+          p: [
+            '<b>Optimasi Throughput &amp; Memilih Network Interface (ENI vs ENA vs EFA)</b>: setiap EC2 memakai <b>ENI</b> virtual, namun untuk throughput tinggi (hingga 100+ Gbps), PPS tinggi, dan latensi rendah pastikan driver <b>Elastic Network Adapter (ENA)</b> (Enhanced Networking) aktif (plus <b>ENA Express</b> berbasis SRD untuk memangkas tail latency). Untuk beban kerja <b>HPC, MPI, atau distributed ML</b> yang menuntut latensi mikrodetik super konsisten, gunakan <b>Elastic Fabric Adapter (EFA)</b> yang menyediakan <i>OS-bypass</i> langsung ke hardware jaringan — padukan dengan <b>EC2 Cluster Placement Group</b> agar node berada dekat secara fisik di AZ yang sama.',
+            '<b>VPC Peering vs Transit Gateway vs Proxy &amp; Penghematan Biaya Data Transfer</b>: jika 2 VPC bertukar ratusan TB/bulan, <b>VPC Peering</b> jauh lebih hemat daripada Transit Gateway (bebas biaya attachment per jam &amp; biaya pemrosesan per GB TGW; atau gunakan VPC Peering pintas/shortcut di samping TGW khusus pasangan VPC bertrafik raksasa). Untuk data besar antara VPC dan on-prem, <b>AWS Direct Connect</b> menawarkan tarif egress per GB jauh lebih murah dibanding internet/VPN. Kurangi biaya transfer dengan: memasang <b>Gateway VPC Endpoint (gratis)</b> untuk S3/DynamoDB, menaruh <b>Amazon CloudFront</b> di depan origin (menurunkan egress origin &amp; memangkas bandwidth), serta menjaga trafik tetap <b>sesama AZ</b> (gratis via IP privat; gunakan <b>zonal private DNS entries</b> atau NAT GW/Interface Endpoint per AZ).',
+            '<b>Multicast, Route 53 HA &amp; Global Accelerator</b>: saat satu sumber harus mengirim stream data identik ke ratusan penerima (mis. data pasar saham real-time atau video broadcast), ganti <i>unicast</i> yang boros bandwidth dengan <b>Transit Gateway Multicast</b> (mendukung pendaftaran grup dinamis IGMPv2 maupun statis, serta bisa diperluas ke on-prem lewat GRE/TGW Connect). Untuk reliabilitas &amp; ketersediaan tinggi, kombinasikan <b>Route 53 Health Checks</b> dengan <b>Latency / Weighted / Failover routing</b>, atau gunakan <b>AWS Global Accelerator</b> agar trafik TCP/UDP masuk lewat AWS global backbone dengan failover instan.',
+            '<b>Optimasi Subnet (Auto Scaling &amp; IP Depletion) &amp; Jumbo Frames</b>: saat Auto Scaling Group atau cluster EKS kehabisan IP privat di subnet yang terlalu kecil, jangan bangun ulang seluruh VPC — tambahkan <b>Secondary IPv4 CIDR block</b> ke VPC (bisa RFC 1918 tambahan atau <code>100.64.0.0/10</code> untuk pod EKS), buat subnet baru yang lebih lega, tambahkan ke ASG/EKS, atau migrasi ke <b>dual-stack IPv6</b> (serta <i>ENI Prefix Delegation</i> di EKS). Maksimalkan throughput per paket memakai <b>Jumbo Frames</b> sesuai batas MTU tiap jalur di bawah (ingat: <b>PMTUD membutuhkan ICMP "Fragmentation Needed" tetap diizinkan</b>).',
+            '<b>Tabel Keputusan MTU &amp; Jumbo Frames per Jalur AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Jalur Jaringan (Path)</th><th>MTU Maksimum</th><th>Catatan Penting Ujian</th></tr></thead><tbody><tr><td data-l="Jalur Jaringan (Path)">Di dalam 1 VPC (Same/Cross-AZ)</td><td data-l="MTU Maksimum"><b>9001</b></td><td data-l="Catatan Penting Ujian">Jumbo frames aktif default di instance EC2 modern</td></tr><tr><td data-l="Jalur Jaringan (Path)">Intra-Region VPC Peering</td><td data-l="MTU Maksimum"><b>9001</b></td><td data-l="Catatan Penting Ujian">Mendukung jumbo frames penuh dalam Region yang sama</td></tr><tr><td data-l="Jalur Jaringan (Path)">Inter-Region VPC Peering</td><td data-l="MTU Maksimum"><b>1500</b></td><td data-l="Catatan Penting Ujian">Paket &gt; 1500 akan difragmentasi/drop jika PMTUD diblokir</td></tr><tr><td data-l="Jalur Jaringan (Path)">Internet Gateway (IGW) / Internet</td><td data-l="MTU Maksimum"><b>1500</b></td><td data-l="Catatan Penting Ujian">Standar Ethernet internet publik</td></tr><tr><td data-l="Jalur Jaringan (Path)">AWS Transit Gateway (TGW)</td><td data-l="MTU Maksimum"><b>8500</b></td><td data-l="Catatan Penting Ujian">Lebih kecil dari VPC 9001 — penting untuk PMTUD!</td></tr><tr><td data-l="Jalur Jaringan (Path)">Direct Connect Private VIF</td><td data-l="MTU Maksimum">Hingga <b>9001</b></td><td data-l="Catatan Penting Ujian">Wajib aktifkan jumbo frames di VIF &amp; router on-prem (default 1500)</td></tr><tr><td data-l="Jalur Jaringan (Path)">Direct Connect Transit VIF</td><td data-l="MTU Maksimum">Hingga <b>8500</b></td><td data-l="Catatan Penting Ujian">Mengikuti batas MTU Transit Gateway (8500)</td></tr><tr><td data-l="Jalur Jaringan (Path)">AWS Site-to-Site VPN (IPsec)</td><td data-l="MTU Maksimum"><b>1446</b> (MSS <b>1406</b>)</td><td data-l="Catatan Penting Ujian">Overhead header IPsec; atur TCP MSS clamping 1406 di CGW</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['OS-bypass ultra-low-latency networking for HPC / MPI cluster', '→ Elastic Fabric Adapter (EFA) + Cluster Placement Group'],
+            ['high-PPS enhanced networking for general EC2 workloads', '→ Elastic Network Adapter (ENA)'],
+            ['reduce bandwidth for 1-to-many financial market data feeds in VPC', '→ AWS Transit Gateway Multicast (ganti unicast)'],
+            ['Auto Scaling / EKS cluster running out of private IP addresses', '→ tambahkan Secondary CIDR block ke VPC + buat subnet baru (atau IPv6)'],
+            ['cut Transit Gateway per-GB charges between two high-volume VPCs', '→ tambahkan shortcut VPC Peering antara kedua VPC tersebut'],
+            ['MTU for Transit Gateway and DX Transit VIF vs DX Private VIF', '→ TGW & DX Transit VIF = 8500 · DX Private VIF & Intra-Region Peering = 9001'],
+            ['MTU and MSS values for AWS Site-to-Site VPN', '→ MTU 1446 byte · TCP MSS 1406 byte'],
+            ['keep multi-AZ app traffic local to the same AZ to avoid cross-AZ fees', '→ Private zonal DNS entries / NLB cross-zone OFF / NAT GW per AZ']
+          ],
+          s: ['Amazon EC2', 'Amazon VPC', 'VPC Peering', 'AWS Transit Gateway', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon Route 53', 'Amazon CloudFront', 'AWS Global Accelerator', 'Amazon EC2 Auto Scaling', 'AWS Cost Explorer']
+        }
+      ]
     }
   ],
   services: [],
