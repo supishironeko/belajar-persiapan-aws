@@ -3,6 +3,8 @@
   'use strict';
 
   var STORAGE_KEY = 'aif_c01_auth';
+  var TRACK_STORAGE_KEY = 'aws_prep_track';
+  var VALID_TRACKS = { aif: true, clf: true };
   var REQUEST_TIMEOUT_MS = 15000;
   var GREET_DELAY_MS = 1000;
   var FADE_DURATION_MS = 320;
@@ -21,9 +23,14 @@
   var currentSession = null; // { token, name, email, expiresAt } | null
   var listeners = [];
   var splashOpen = false;
+  var splashMode = 'closed'; // 'closed' | 'checking' | 'auth' | 'greeting' | 'chooser'
   var isSubmitting = false;
   var isGreeting = false;
+  var chooserCanCancel = false;
+  var loginInitiatedFromNav = false;
   var lastFocusedBeforeSplash = null;
+  var dismissTimer = null;
+  var greetTimer = null;
   var silentRetryTimer = null;
   var pendingSilentRetry = false;
 
@@ -72,6 +79,24 @@
   function clearStoredSession() {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      /* abaikan error localStorage */
+    }
+  }
+
+  function loadSavedTrack() {
+    try {
+      var val = window.localStorage.getItem(TRACK_STORAGE_KEY);
+      return val && VALID_TRACKS[val] ? val : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveTrack(trackId) {
+    if (!VALID_TRACKS[trackId]) return;
+    try {
+      window.localStorage.setItem(TRACK_STORAGE_KEY, trackId);
     } catch (e) {
       /* abaikan error localStorage */
     }
@@ -229,10 +254,16 @@
      ========================================================= */
 
   var splashEl = document.getElementById('aif-splash');
+  var splashInnerEl = splashEl ? splashEl.querySelector('.splash-inner') : null;
   var statusEl = document.getElementById('auth-splash-status');
   var greetEl = document.getElementById('auth-greeting');
   var greetNameEl = document.getElementById('auth-greeting-name');
+  var greetSubEl = document.getElementById('auth-greeting-sub');
   var cardEl = document.getElementById('auth-card');
+  var chooserEl = document.getElementById('track-chooser');
+  var chooserActionsEl = document.getElementById('chooser-actions');
+  var chooserCloseBtn = document.getElementById('chooser-close-btn');
+  var trackCards = chooserEl ? Array.prototype.slice.call(chooserEl.querySelectorAll('[data-track-choice]')) : [];
   var disabledNoticeEl = document.getElementById('auth-disabled-notice');
   var serverErrEl = document.getElementById('auth-server-err');
 
@@ -256,6 +287,7 @@
   var guestWrap = document.getElementById('auth-guest-wrap');
   var guestBtn = document.getElementById('auth-guest-btn');
 
+  var navSwitchTrackBtn = document.getElementById('nav-switch-track');
   var navAcct = document.getElementById('nav-acct');
   var navBtn = document.getElementById('auth-nav-btn');
   var navMenu = document.getElementById('auth-nav-menu');
@@ -320,11 +352,19 @@
     if (!splashOpen) return;
 
     if (e.key === 'Escape') {
-      if (canUseGuest && !isSubmitting && !isGreeting) {
-        e.preventDefault();
-        dismissSplash();
-      } else {
-        e.preventDefault();
+      e.preventDefault();
+      if (splashMode === 'chooser') {
+        if (chooserCanCancel) {
+          dismissSplash();
+        } else {
+          selectTrackAndEnter(loadSavedTrack() || document.body.dataset.track || 'aif');
+        }
+      } else if (splashMode === 'auth' && canUseGuest && !isSubmitting && !isGreeting) {
+        if (loginInitiatedFromNav) {
+          dismissSplash();
+        } else {
+          showChooserOnSplash(false);
+        }
       }
       return;
     }
@@ -354,12 +394,95 @@
   });
 
   /* =========================================================
+     TRACK SELECTION & PERSISTENCE
+     ========================================================= */
+
+  function updateChooserSelection() {
+    if (!chooserEl) return;
+    var saved = loadSavedTrack();
+    var active = document.body.dataset.track;
+    var highlighted = (VALID_TRACKS[active] ? active : null) || saved || 'aif';
+
+    for (var i = 0; i < trackCards.length; i++) {
+      var card = trackCards[i];
+      var code = card.getAttribute('data-track-choice');
+      var isSelected = code === highlighted;
+      card.classList.toggle('is-selected', isSelected);
+      if (isSelected) {
+        card.setAttribute('aria-current', 'true');
+      } else {
+        card.removeAttribute('aria-current');
+      }
+      var lastBadge = card.querySelector('[data-last-badge]');
+      if (lastBadge) {
+        lastBadge.hidden = saved !== code;
+      }
+    }
+  }
+
+  function applyTrack(trackId, persist) {
+    var next = VALID_TRACKS[trackId] ? trackId : 'aif';
+    document.body.dataset.track = next;
+    if (persist) {
+      saveTrack(next);
+    }
+    updateChooserSelection();
+    return next;
+  }
+
+  function selectTrackAndEnter(trackId) {
+    var next = VALID_TRACKS[trackId] ? trackId : 'aif';
+    var changed = document.body.dataset.track !== next;
+    applyTrack(next, true);
+    dismissSplash({ scrollToTop: changed, focusTrack: changed });
+  }
+
+  function openChooser(canCancel) {
+    chooserCanCancel = Boolean(canCancel);
+    openSplash('chooser');
+  }
+
+  window.AWSPrep = {
+    getTrack: function () {
+      return VALID_TRACKS[document.body.dataset.track] ? document.body.dataset.track : 'aif';
+    },
+    getSavedTrack: loadSavedTrack,
+    setTrack: function (trackId) {
+      return applyTrack(trackId, true);
+    },
+    openChooser: function () {
+      openChooser(true);
+    }
+  };
+
+  /* =========================================================
      SPLASH STATE TRANSITIONS
      ========================================================= */
 
+  function clearSplashTimers() {
+    if (dismissTimer) {
+      window.clearTimeout(dismissTimer);
+      dismissTimer = null;
+    }
+    if (greetTimer) {
+      window.clearTimeout(greetTimer);
+      greetTimer = null;
+    }
+  }
+
   function openSplash(mode) {
-    lastFocusedBeforeSplash = document.activeElement;
+    clearSplashTimers();
+    closeNavMenu();
+    var mmDialog = document.getElementById('mindmap-dialog');
+    if (mmDialog && mmDialog.open && typeof mmDialog.close === 'function') {
+      mmDialog.close();
+    }
+
+    if (!splashOpen) {
+      lastFocusedBeforeSplash = document.activeElement;
+    }
     splashOpen = true;
+    splashMode = mode;
     isGreeting = false;
     splashEl.classList.remove('is-leaving');
     splashEl.hidden = false;
@@ -367,21 +490,30 @@
     setBackgroundInert(true);
 
     if (mode === 'checking') {
+      if (splashInnerEl) splashInnerEl.classList.remove('is-chooser');
+      splashEl.setAttribute('aria-labelledby', 'splash-title');
       if (statusEl) {
         statusEl.textContent = 'Memeriksa sesi…';
         statusEl.hidden = false;
       }
       if (greetEl) greetEl.hidden = true;
       if (cardEl) cardEl.hidden = true;
+      if (chooserEl) chooserEl.hidden = true;
     } else if (mode === 'auth') {
       showAuthCardOnSplash();
+    } else if (mode === 'chooser') {
+      showChooserOnSplash(chooserCanCancel);
     }
   }
 
   function showAuthCardOnSplash() {
+    splashMode = 'auth';
     isGreeting = false;
+    if (splashInnerEl) splashInnerEl.classList.remove('is-chooser');
+    splashEl.setAttribute('aria-labelledby', 'splash-title');
     if (statusEl) statusEl.hidden = true;
     if (greetEl) greetEl.hidden = true;
+    if (chooserEl) chooserEl.hidden = true;
     if (cardEl) cardEl.hidden = false;
     clearServerError();
     clearAllFieldErrors();
@@ -399,7 +531,7 @@
     }
 
     window.setTimeout(function () {
-      if (!splashOpen) return;
+      if (!splashOpen || splashMode !== 'auth') return;
       if (!isApiEnabled && guestBtn) {
         guestBtn.focus();
       } else if (tabLogin && tabLogin.getAttribute('aria-selected') === 'true' && loginEmail && !loginEmail.disabled) {
@@ -410,34 +542,106 @@
     }, 30);
   }
 
-  function greetAndEnter(name) {
-    isGreeting = true;
+  function showChooserOnSplash(canCancel) {
+    clearSplashTimers();
+    splashMode = 'chooser';
+    isGreeting = false;
+    chooserCanCancel = Boolean(canCancel);
+    if (splashInnerEl) splashInnerEl.classList.add('is-chooser');
+    splashEl.setAttribute('aria-labelledby', 'chooser-title');
     if (statusEl) statusEl.hidden = true;
+    if (greetEl) greetEl.hidden = true;
     if (cardEl) cardEl.hidden = true;
-    if (greetNameEl) greetNameEl.textContent = 'Halo, ' + name;
-    if (greetEl) greetEl.hidden = false;
+    if (chooserEl) chooserEl.hidden = false;
+    if (chooserActionsEl) chooserActionsEl.hidden = !chooserCanCancel;
+    updateChooserSelection();
 
     window.setTimeout(function () {
-      dismissSplash();
+      if (!splashOpen || splashMode !== 'chooser') return;
+      var selected = chooserEl ? chooserEl.querySelector('.track-card.is-selected') : null;
+      if (selected) {
+        selected.focus();
+      } else {
+        focusFirstInSplash();
+      }
+    }, 30);
+  }
+
+  function greetAndEnter(name, options) {
+    clearSplashTimers();
+    var skipChooserIfSaved = Boolean(options && options.skipChooserIfSaved);
+    var saved = loadSavedTrack();
+    var goStraight = skipChooserIfSaved && Boolean(saved);
+
+    if (goStraight) {
+      applyTrack(saved, false);
+    }
+
+    splashMode = 'greeting';
+    isGreeting = true;
+    if (splashInnerEl) splashInnerEl.classList.remove('is-chooser');
+    splashEl.setAttribute('aria-labelledby', 'splash-title');
+    if (statusEl) statusEl.hidden = true;
+    if (cardEl) cardEl.hidden = true;
+    if (chooserEl) chooserEl.hidden = true;
+    if (greetNameEl) greetNameEl.textContent = 'Halo, ' + name;
+    if (greetSubEl) {
+      greetSubEl.textContent = goStraight ? 'Membuka materi belajar…' : 'Menyiapkan pilihan materi…';
+    }
+    if (greetEl) greetEl.hidden = false;
+
+    greetTimer = window.setTimeout(function () {
+      greetTimer = null;
+      if (!splashOpen) return;
+      if (goStraight) {
+        dismissSplash();
+      } else {
+        showChooserOnSplash(false);
+      }
     }, GREET_DELAY_MS);
   }
 
-  function dismissSplash() {
+  function dismissSplash(options) {
     if (!splashOpen) return;
+    clearSplashTimers();
     splashOpen = false;
+    splashMode = 'closed';
     isGreeting = false;
+    loginInitiatedFromNav = false;
+    chooserCanCancel = false;
     splashEl.classList.add('is-leaving');
 
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var delay = prefersReduced ? 10 : FADE_DURATION_MS;
 
-    window.setTimeout(function () {
+    dismissTimer = window.setTimeout(function () {
+      dismissTimer = null;
       splashEl.hidden = true;
       splashEl.classList.remove('is-leaving');
+      if (splashInnerEl) splashInnerEl.classList.remove('is-chooser');
       document.documentElement.classList.remove('splash-open');
       setBackgroundInert(false);
 
-      if (lastFocusedBeforeSplash && document.body.contains(lastFocusedBeforeSplash) && lastFocusedBeforeSplash !== document.body) {
+      if (options && options.scrollToTop) {
+        window.scrollTo(0, 0);
+      }
+
+      if (options && options.focusTrack) {
+        var activePanel = document.getElementById('track-' + (document.body.dataset.track || 'aif'));
+        var heading = activePanel ? activePanel.querySelector('h1') : null;
+        if (heading) {
+          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+          try {
+            heading.focus({ preventScroll: true });
+          } catch (e) {
+            /* abaikan */
+          }
+          lastFocusedBeforeSplash = null;
+          return;
+        }
+      }
+
+      if (lastFocusedBeforeSplash && document.body.contains(lastFocusedBeforeSplash) && lastFocusedBeforeSplash !== document.body && !splashEl.contains(lastFocusedBeforeSplash)) {
         try {
           lastFocusedBeforeSplash.focus();
         } catch (e) {
@@ -718,7 +922,44 @@
   if (guestBtn) {
     guestBtn.addEventListener('click', function () {
       if (!canUseGuest || isSubmitting) return;
-      dismissSplash();
+      if (loginInitiatedFromNav) {
+        dismissSplash();
+      } else {
+        showChooserOnSplash(false);
+      }
+    });
+  }
+
+  /* Track chooser card interactions */
+  for (var c = 0; c < trackCards.length; c++) {
+    (function (card, idx) {
+      card.addEventListener('click', function () {
+        var choice = card.getAttribute('data-track-choice');
+        selectTrackAndEnter(choice);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          trackCards[(idx + 1) % trackCards.length].focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          trackCards[(idx - 1 + trackCards.length) % trackCards.length].focus();
+        }
+      });
+    })(trackCards[c], c);
+  }
+
+  if (chooserCloseBtn) {
+    chooserCloseBtn.addEventListener('click', function () {
+      if (chooserCanCancel) {
+        dismissSplash();
+      }
+    });
+  }
+
+  if (navSwitchTrackBtn) {
+    navSwitchTrackBtn.addEventListener('click', function () {
+      openChooser(true);
     });
   }
 
@@ -765,6 +1006,7 @@
           closeNavMenu();
         }
       } else {
+        loginInitiatedFromNav = true;
         selectTab('login');
         openSplash('auth');
       }
@@ -856,6 +1098,7 @@
      ========================================================= */
 
   (function boot() {
+    applyTrack(loadSavedTrack() || 'aif', false);
     selectTab('login');
     var stored = loadStoredSession();
 
@@ -881,11 +1124,11 @@
             email: res.user.email,
             expiresAt: res.expiresAt || stored.expiresAt
           });
-          greetAndEnter(res.user.name);
+          greetAndEnter(res.user.name, { skipChooserIfSaved: true });
         } else if (res && res.networkError) {
           // Gagal jaringan: tetap izinkan masuk dengan nama cache dan cek ulang diam-diam nanti
           notifyChange();
-          greetAndEnter(stored.name);
+          greetAndEnter(stored.name, { skipChooserIfSaved: true });
           scheduleSilentRetry();
         } else {
           // Server menolak token (tidak valid / kedaluwarsa / dicabut)

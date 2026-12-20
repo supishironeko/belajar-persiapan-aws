@@ -27,6 +27,7 @@ html.mm-open,html.splash-open{overflow:hidden}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1:focus:not(:focus-visible){outline:none}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}.scroll a{flex:none}
@@ -282,10 +283,11 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 /* Splash Screen & Auth Card */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes aifSplashIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.splash{position:fixed;inset:0;z-index:1000;background:#0b0c0d;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(232,37,26,.16),transparent 70%);color:#eef1f3;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:1;transition:opacity .3s ease}
+.splash{position:fixed;inset:0;z-index:1000;color-scheme:dark;background:#0b0c0d;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(232,37,26,.16),transparent 70%);color:#eef1f3;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:1;transition:opacity .3s ease}
 .splash[hidden]{display:none}
 .splash.is-leaving{opacity:0;pointer-events:none}
 .splash-inner{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;animation:aifSplashIn .42s cubic-bezier(.22,1,.36,1) both}
+.splash-inner.is-chooser{max-width:760px}
 .splash-brand{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .splash-logo{width:min(308px,84vw);height:auto;display:block}
 .splash-tagline{margin:0;color:#c7d0d7;font-size:15px;line-height:1.45;max-width:34ch}
@@ -341,6 +343,34 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 .auth-guest-btn.primary:hover{background:#b9180f;border-color:#ff7b70}
 .auth-guest-btn:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
 
+/* Track chooser (inside splash overlay) */
+.chooser-panel{width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;animation:aifSplashIn .32s cubic-bezier(.22,1,.36,1) both}
+.chooser-panel[hidden]{display:none}
+.chooser-head{text-align:center;display:flex;flex-direction:column;gap:6px}
+.chooser-title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(24px,4.5vw,32px);font-weight:700;color:#fff;margin:0;line-height:1.15}
+.chooser-sub{margin:0;color:#b9c3cc;font-size:15px;line-height:1.45}
+.chooser-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.track-card{position:relative;width:100%;min-height:180px;padding:20px;border-radius:14px;border:1.5px solid #2f363c;background:#15181c;color:#eef1f3;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease}
+.track-card:hover{border-color:#ff5c50;background:#1a1f24;transform:translateY(-2px)}
+.track-card:focus-visible{outline:2px solid #ff5c50;outline-offset:3px;border-color:#ff5c50}
+.track-card.is-selected{border-color:#ff5c50;background:#191d22;box-shadow:0 0 0 1px rgba(255,92,80,.35),0 14px 34px rgba(0,0,0,.4)}
+.track-card-top{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.track-card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:24px}
+.track-card-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.2}
+.track-card-pill.last{background:rgba(232,37,26,.2);border:1px solid #ff5c50;color:#ffd2ce}
+.track-card-pill.last[hidden]{display:none}
+.track-card-pill.soon{background:#2a2210;border:1px solid #8c6b21;color:#fde68a}
+.track-card-logo{width:min(220px,100%);height:auto;display:block}
+.track-card-title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25}
+.track-card-desc{font-size:14px;line-height:1.45;color:#c7d0d7}
+.track-card-cta{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#ff6b61}
+.chooser-actions{display:flex;justify-content:center;width:100%}
+.chooser-actions[hidden]{display:none}
+.chooser-close-btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid #4a535b;background:#1b1f23;color:#eef1f3;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.chooser-close-btn:hover{border-color:#ff5c50;color:#fff}
+.chooser-close-btn:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
+@media(max-width:680px){.chooser-grid{grid-template-columns:minmax(0,1fr)}.track-card{min-height:0;padding:16px}}
+
 /* Sticky nav account menu */
 .nav-acct{position:relative;display:inline-flex;align-items:center}
 .nav-acct-btn{max-width:170px;overflow:hidden;text-overflow:ellipsis}
@@ -369,7 +399,38 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 
     <div class="splash-greet" id="auth-greeting" role="status" aria-live="polite" hidden>
       <p class="splash-greet-name" id="auth-greeting-name"></p>
-      <p class="splash-greet-sub">Membuka materi belajar…</p>
+      <p class="splash-greet-sub" id="auth-greeting-sub">Membuka materi belajar…</p>
+    </div>
+
+    <div class="chooser-panel" id="track-chooser" hidden>
+      <div class="chooser-head">
+        <h2 class="chooser-title" id="chooser-title">Mau belajar apa hari ini?</h2>
+        <p class="chooser-sub">Pilih jalur sertifikasi AWS yang ingin kamu pelajari.</p>
+      </div>
+      <div class="chooser-grid" role="group" aria-labelledby="chooser-title">
+        <button type="button" class="track-card" id="choose-track-aif" data-track-choice="aif">
+          <div class="track-card-badges">
+            <span class="track-card-pill last" data-last-badge="aif" hidden>Terakhir dipilih</span>
+          </div>
+          <img class="track-card-logo" src="assets/logo-aif.svg" alt="" width="280" height="68">
+          <span class="track-card-title">AWS Certified AI Practitioner (AIF-C01)</span>
+          <span class="track-card-desc">Peta 5 domain AI/ML &amp; GenAI, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.</span>
+          <span class="track-card-cta">Mulai belajar →</span>
+        </button>
+        <button type="button" class="track-card" id="choose-track-clf" data-track-choice="clf">
+          <div class="track-card-badges">
+            <span class="track-card-pill soon">Materi segera hadir</span>
+            <span class="track-card-pill last" data-last-badge="clf" hidden>Terakhir dipilih</span>
+          </div>
+          <img class="track-card-logo" src="assets/logo-clf.svg" alt="" width="280" height="68">
+          <span class="track-card-title">AWS Certified Cloud Practitioner (CLF-C02)</span>
+          <span class="track-card-desc">Fondasi AWS Cloud: konsep cloud, keamanan, teknologi inti, serta billing dan dukungan.</span>
+          <span class="track-card-cta">Lihat ringkasan →</span>
+        </button>
+      </div>
+      <div class="chooser-actions" id="chooser-actions" hidden>
+        <button type="button" class="chooser-close-btn" id="chooser-close-btn">Kembali ke materi</button>
+      </div>
     </div>
 
     <div class="auth-card" id="auth-card" hidden>
@@ -450,6 +511,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
     <div class="nav-track-label clf-only"><b>CLF-C02</b> Cloud Practitioner</div>
     <div class="nav-tools">
       <button type="button" class="nav-btn aif-only" id="nav-mindmap">Mind map</button>
+      <button type="button" class="nav-btn" id="nav-switch-track">Ganti materi</button>
       <button type="button" class="nav-btn" id="theme-toggle" aria-live="polite">Tema: Sistem</button>
       <div class="nav-acct" id="nav-acct">
         <button type="button" class="nav-btn nav-acct-btn" id="auth-nav-btn">Masuk</button>
