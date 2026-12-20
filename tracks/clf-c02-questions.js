@@ -1983,6 +1983,1243 @@ window.CLF_QUESTIONS = [
       en: 'Share subnets, Transit Gateways & resources securely across AWS accounts → AWS RAM',
       id: 'Bagikan subnet, Transit Gateway & resource aman lintas akun → AWS RAM'
     }
+  },
+
+  // ===================== DOMAIN 3: Cloud Technology and Services (36 questions) =====================
+  {
+    id: 'clf-d3-01',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An infrastructure team needs to deploy identical VPCs, subnets, security groups, and EC2 fleets repeatedly across development, staging, and production environments with minimal manual errors. Which AWS approach and service BEST fits this requirement?',
+      id: 'Sebuah tim infrastruktur perlu men-deploy VPC, subnet, security group, dan fleet EC2 yang identik berulang kali ke environment development, staging, dan production dengan kesalahan manual seminimal mungkin. Pendekatan dan layanan AWS mana yang PALING sesuai?'
+    },
+    options: [
+      { en: 'Provisioning manually in the AWS Management Console each time', id: 'Provisioning manual di AWS Management Console setiap kali' },
+      { en: 'Using AWS CloudFormation templates as Infrastructure as Code (IaC)', id: 'Menggunakan template AWS CloudFormation sebagai Infrastructure as Code (IaC)' },
+      { en: 'Using AWS Support tickets to ask AWS engineers to create the VPCs', id: 'Membuka tiket AWS Support agar engineer AWS membuatkan VPC' },
+      { en: 'Deploying via Amazon CloudFront edge locations', id: 'Men-deploy lewat edge locations Amazon CloudFront' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS CloudFormation lets you define cloud resources in JSON or YAML templates (Infrastructure as Code), enabling repeatable, version-controlled, consistent deployments across multiple environments.',
+      id: 'AWS CloudFormation memungkinkan kamu mendefinisikan resource cloud dalam template JSON/YAML (Infrastructure as Code), sehingga deployment bisa diulang secara konsisten dan bebas error manual lintas environment.'
+    },
+    wrong: [
+      { en: 'Manual console clicks are fine for learning or one-time tasks, not repeatable multi-environment provisioning.', id: 'Klik manual di Console cocok untuk belajar atau tugas sekali jalan, bukan provisioning berulang lintas environment.' },
+      { en: '', id: '' },
+      { en: 'AWS Support does not manually build customer VPCs and EC2 fleets on demand.', id: 'AWS Support tidak membuatkan VPC dan EC2 pelanggan secara manual berdasarkan tiket.' },
+      { en: 'Amazon CloudFront is a CDN for content delivery, not an infrastructure provisioning tool.', id: 'Amazon CloudFront adalah CDN pengiriman konten, bukan alat provisioning infrastruktur.' }
+    ],
+    keywords: [
+      ['repeatedly across development, staging, and production', 'berulang lintas dev, staging, prod', 'Proses repeatable → Infrastructure as Code'],
+      ['minimal manual errors', 'minim kesalahan manual', 'Template konsisten → AWS CloudFormation']
+    ],
+    tip: {
+      en: 'Repeatable, consistent infrastructure across environments → AWS CloudFormation (IaC)',
+      id: 'Provisioning infrastruktur berulang & konsisten → AWS CloudFormation (IaC)'
+    }
+  },
+  {
+    id: 'clf-d3-02',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A Python backend developer wants their application code to upload invoice PDFs directly to Amazon S3 and write metadata into Amazon DynamoDB programmatically. Which AWS tool should the developer include in the application?',
+      id: 'Seorang developer backend Python ingin kode aplikasinya mengunggah file PDF faktur langsung ke Amazon S3 dan menulis metadata ke Amazon DynamoDB secara terprogram. Alat AWS mana yang harus disertakan developer di dalam aplikasi?'
+    },
+    options: [
+      { en: 'AWS Management Console', id: 'AWS Management Console' },
+      { en: 'AWS Well-Architected Tool', id: 'AWS Well-Architected Tool' },
+      { en: 'AWS SDK (such as AWS SDK for Python / Boto3)', id: 'AWS SDK (seperti AWS SDK for Python / Boto3)' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Software Development Kits (SDKs) provide language-specific libraries (Python/Boto3, JavaScript, Java, Go, etc.) so application source code can call AWS service APIs programmatically.',
+      id: 'AWS SDK menyediakan pustaka bahasa pemrograman resmi (Python/Boto3, JS, Java, Go, dll.) agar kode aplikasi bisa memanggil API layanan AWS secara langsung.'
+    },
+    wrong: [
+      { en: 'The AWS Management Console is a web browser UI for human operators, not embedded inside Python app code.', id: 'AWS Management Console adalah UI web untuk manusia, bukan pustaka di dalam kode Python.' },
+      { en: 'AWS Well-Architected Tool reviews architectures against the 6 pillars rather than providing S3/DynamoDB API clients.', id: 'AWS Well-Architected Tool untuk meninjau 6 pilar arsitektur, bukan klien API S3/DynamoDB.' },
+      { en: '', id: '' },
+      { en: 'AWS Trusted Advisor gives best-practice recommendations rather than programming libraries.', id: 'AWS Trusted Advisor memberi rekomendasi best practice, bukan pustaka pemrograman.' }
+    ],
+    keywords: [
+      ['Python backend developer', 'developer Python', 'Akses dari dalam kode aplikasi → AWS SDK'],
+      ['application code to upload', 'kode aplikasi mengunggah', 'Pemanggilan API terprogram dari kode → AWS SDK']
+    ],
+    tip: {
+      en: 'Call AWS APIs from inside application code → AWS SDK | Terminal scripts → AWS CLI | Web UI → Console',
+      id: 'Panggil AWS dari kode aplikasi → AWS SDK | Skrip terminal → AWS CLI | UI web → Console'
+    }
+  },
+  {
+    id: 'clf-d3-03',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A manufacturing factory must run real-time robotics control workloads on-premises with ultra-low latency while still using the same AWS APIs, tools, and services connected to its cloud VPC. Which cloud deployment model and AWS service BEST fit?',
+      id: 'Sebuah pabrik manufaktur harus menjalankan kontrol robotika real-time di lokasi on-premises dengan latensi super rendah namun tetap memakai API, alat, dan layanan AWS yang sama dan terhubung ke VPC cloud-nya. Model deployment cloud dan layanan AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'All-in cloud deployment with Amazon Lightsail', id: 'Deployment all-in cloud dengan Amazon Lightsail' },
+      { en: 'On-premises only with Amazon S3 Glacier', id: 'On-premises saja dengan Amazon S3 Glacier' },
+      { en: 'Public cloud only with AWS Amplify', id: 'Public cloud saja dengan AWS Amplify' },
+      { en: 'Hybrid cloud deployment with AWS Outposts', id: 'Deployment hybrid cloud dengan AWS Outposts' }
+    ],
+    answer: 3,
+    why: {
+      en: 'A hybrid deployment combines on-premises infrastructure with AWS Cloud. AWS Outposts delivers AWS-designed physical racks directly to your on-premises facility so you run AWS services locally with ultra-low latency using the same AWS APIs.',
+      id: 'Deployment hybrid menggabungkan on-premises dengan AWS Cloud. AWS Outposts memasang rak hardware resmi AWS di lokasi on-premises agar kamu bisa menjalankan layanan & API AWS secara lokal dengan latensi sangat rendah.'
+    },
+    wrong: [
+      { en: 'All-in cloud places all compute in remote AWS Regions, which may not meet factory-floor ultra-low-latency needs.', id: 'All-in cloud menaruh seluruh compute di Region AWS jarak jauh sehingga tidak cocok untuk latensi super rendah di lantai pabrik.' },
+      { en: 'Amazon S3 Glacier is for long-term cloud archival storage, not running on-premises robotics compute.', id: 'Amazon S3 Glacier untuk arsip jangka panjang di cloud, bukan compute robotika on-premises.' },
+      { en: 'AWS Amplify hosts frontend web and mobile apps in the cloud rather than running on-premises factory hardware.', id: 'AWS Amplify meng-host aplikasi web/mobile di cloud, bukan menjalankan hardware pabrik lokal.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['on-premises with ultra-low latency', 'on-premises berlatensi super rendah', 'Menunjukkan kebutuhan hardware AWS lokal → AWS Outposts'],
+      ['same AWS APIs', 'API AWS yang sama', 'Ciri khas hybrid cloud memakai AWS Outposts']
+    ],
+    tip: {
+      en: 'Run AWS hardware & APIs inside your own data center / factory → Hybrid cloud + AWS Outposts',
+      id: 'Jalankan hardware & API AWS di lokasi on-premises sendiri → Hybrid cloud + AWS Outposts'
+    }
+  },
+  {
+    id: 'clf-d3-04',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A large enterprise wants to quickly set up a secure, governed multi-account AWS environment ("landing zone") with automated account creation and pre-configured guardrails. Which AWS service is designed for this?',
+      id: 'Sebuah perusahaan besar ingin menyiapkan lingkungan multi-akun AWS ("landing zone") yang aman dan tertata dengan cepat, lengkap dengan pembuatan akun otomatis dan guardrail siap pakai. Layanan AWS mana yang dirancang untuk ini?'
+    },
+    options: [
+      { en: 'AWS Control Tower', id: 'AWS Control Tower' },
+      { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' },
+      { en: 'Amazon AppStream 2.0', id: 'Amazon AppStream 2.0' },
+      { en: 'AWS CodeBuild', id: 'AWS CodeBuild' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Control Tower automates setting up and governing a secure multi-account AWS environment (landing zone) built on AWS Organizations, complete with Account Factory and preventive/detective guardrails.',
+      id: 'AWS Control Tower mengotomatisasi pembuatan dan tata kelola lingkungan multi-akun AWS (landing zone) berbasis AWS Organizations lengkap dengan Account Factory dan guardrail keamanan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Elastic Beanstalk deploys individual web applications (PaaS), not multi-account enterprise landing zones.', id: 'AWS Elastic Beanstalk untuk deploy aplikasi web (PaaS), bukan landing zone multi-akun.' },
+      { en: 'Amazon AppStream 2.0 streams desktop applications to user browsers, not governing AWS accounts.', id: 'Amazon AppStream 2.0 untuk streaming aplikasi desktop ke browser, bukan tata kelola akun AWS.' },
+      { en: 'AWS CodeBuild compiles source code and runs unit tests rather than provisioning governed AWS accounts.', id: 'AWS CodeBuild untuk compile kode dan unit test, bukan membuat landing zone multi-akun.' }
+    ],
+    keywords: [
+      ['multi-account AWS environment ("landing zone")', 'lingkungan multi-akun (landing zone)', 'Definisi persis AWS Control Tower'],
+      ['pre-configured guardrails', 'guardrail siap pakai', 'Fitur utama AWS Control Tower']
+    ],
+    tip: {
+      en: 'Governed multi-account landing zone + guardrails + Account Factory → AWS Control Tower',
+      id: 'Landing zone multi-akun + guardrail siap pakai → AWS Control Tower'
+    }
+  },
+  {
+    id: 'clf-d3-05',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'Which statement accurately describes an AWS Availability Zone (AZ)?',
+      id: 'Pernyataan mana yang secara akurat menggambarkan AWS Availability Zone (AZ)?'
+    },
+    options: [
+      { en: 'A caching server located inside a customer office building', id: 'Server cache yang ditempatkan di dalam gedung kantor pelanggan' },
+      { en: 'One or more discrete data centers with redundant power, networking, and connectivity that do not share a single point of failure with other AZs', id: 'Satu atau lebih data center fisik diskrit dengan listrik, jaringan, dan konektivitas cadangan yang tidak berbagi single point of failure dengan AZ lain' },
+      { en: 'A collection of multiple geographic Regions spread across different continents', id: 'Kumpulan beberapa Region geografis yang tersebar di berbagai benua' },
+      { en: 'A virtual subnet inside an Amazon VPC that always spans three different countries', id: 'Subnet virtual di dalam Amazon VPC yang selalu membentang di tiga negara berbeda' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Each Availability Zone consists of one or more discrete physical data centers with independent power, cooling, and physical security, physically separated within a Region so AZs do not share a single point of failure.',
+      id: 'Setiap Availability Zone terdiri dari satu atau lebih data center fisik diskrit dengan listrik, pendingin, dan keamanan independen, terpisah secara fisik dalam satu Region sehingga tidak berbagi single point of failure.'
+    },
+    wrong: [
+      { en: 'Edge locations cache content for CloudFront (not inside customer offices), and AWS Outposts is hardware placed in customer facilities.', id: 'Edge locations bukan AZ, dan hardware di gedung pelanggan adalah AWS Outposts.' },
+      { en: '', id: '' },
+      { en: 'Regions contain multiple AZs, not the other way around.', id: 'Justru satu Region berisi beberapa AZ, bukan sebaliknya.' },
+      { en: 'A VPC subnet is tied to a single AZ inside a single Region, never spanning three countries.', id: 'Subnet VPC selalu terikat pada satu AZ dalam satu Region, tidak lintas negara.' }
+    ],
+    keywords: [
+      ['AWS Availability Zone (AZ)', 'Availability Zone AWS', '1+ data center diskrit, tanpa single point of failure'],
+      ['accurately describes', 'menggambarkan secara akurat', 'Hierarki: Region berisi beberapa AZ terisolasi']
+    ],
+    tip: {
+      en: 'Region = multiple isolated AZs | AZ = 1+ discrete data centers, no shared single point of failure',
+      id: 'Region = beberapa AZ terisolasi | AZ = 1+ data center diskrit tanpa single point of failure'
+    }
+  },
+  {
+    id: 'clf-d3-06',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A global banking application must keep European citizen data physically stored inside the European Union for legal data sovereignty while also serving customers in Asia with low latency and maintaining disaster recovery across continents. Which AWS Global Infrastructure design is required?',
+      id: 'Sebuah aplikasi perbankan global wajib menyimpan data warga Eropa secara fisik di dalam Uni Eropa demi data sovereignty, sekaligus melayani nasabah di Asia dengan latensi rendah dan menjaga disaster recovery lintas benua. Desain AWS Global Infrastructure mana yang dibutuhkan?'
+    },
+    options: [
+      { en: 'Single Availability Zone within one AWS Region', id: 'Satu Availability Zone dalam satu AWS Region' },
+      { en: 'Multiple subnets within one Availability Zone', id: 'Beberapa subnet dalam satu Availability Zone' },
+      { en: 'Multi-Region architecture across multiple AWS Regions', id: 'Arsitektur Multi-Region di beberapa AWS Region' },
+      { en: 'Single VPC with an Internet Gateway only', id: 'Satu VPC dengan Internet Gateway saja' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Using multiple AWS Regions is required for cross-continent disaster recovery, business continuity, serving geographically dispersed users with low latency, and meeting regional data sovereignty laws.',
+      id: 'Arsitektur Multi-Region diperlukan untuk disaster recovery lintas wilayah, business continuity, latensi rendah bagi pengguna global, dan kepatuhan data sovereignty negara/kawasan.'
+    },
+    wrong: [
+      { en: 'A single AZ in one Region fails all three goals: no HA, no cross-continent DR, and cannot satisfy regional residency across continents.', id: 'Satu AZ di satu Region tidak menyediakan HA, DR lintas benua, maupun kepatuhan lokasi data berbeda.' },
+      { en: 'Multiple subnets in one AZ still share one geographic location and one AZ failure domain.', id: 'Beberapa subnet di satu AZ tetap berada di lokasi geografis dan satu AZ yang sama.' },
+      { en: '', id: '' },
+      { en: 'A VPC is scoped to a single AWS Region and cannot alone provide Multi-Region data sovereignty or cross-continent DR.', id: 'Satu VPC hanya berada di satu Region dan tidak bisa menyediakan Multi-Region DR atau data sovereignty lintas benua.' }
+    ],
+    keywords: [
+      ['legal data sovereignty', 'kedaulatan data (hukum wilayah)', 'Alasan utama memilih Multi-Region'],
+      ['serving customers in Asia with low latency', 'latensi rendah lintas benua', 'Menempatkan Region dekat pengguna global'],
+      ['disaster recovery across continents', 'DR lintas benua', 'Membutuhkan Multi-Region']
+    ],
+    tip: {
+      en: 'DR + business continuity + global low latency + data sovereignty → Multi-Region',
+      id: 'DR + business continuity + latensi global + data sovereignty → Multi-Region'
+    }
+  },
+  {
+    id: 'clf-d3-07',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A video news website hosted in us-east-1 serves images and short clips to readers worldwide. Readers in Australia and Japan complain about slow page loads. Which AWS infrastructure component and service will speed up delivery by caching content close to viewers?',
+      id: 'Sebuah situs berita video yang di-host di us-east-1 menyajikan gambar dan klip pendek ke pembaca di seluruh dunia. Pembaca di Australia dan Jepang mengeluh halaman lambat dimuat. Komponen infrastruktur dan layanan AWS mana yang mempercepat pengiriman dengan caching dekat pembaca?'
+    },
+    options: [
+      { en: 'AWS Direct Connect and Amazon EBS', id: 'AWS Direct Connect dan Amazon EBS' },
+      { en: 'AWS Transit Gateway and Amazon EFS', id: 'AWS Transit Gateway dan Amazon EFS' },
+      { en: 'NAT Gateways and AWS PrivateLink', id: 'NAT Gateway dan AWS PrivateLink' },
+      { en: 'AWS Edge Locations and Amazon CloudFront', id: 'AWS Edge Locations dan Amazon CloudFront' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon CloudFront is a global Content Delivery Network (CDN) that caches static and dynamic web content at AWS Edge Locations around the world, drastically reducing latency for international viewers.',
+      id: 'Amazon CloudFront adalah CDN global yang menyimpan cache konten web di AWS Edge Locations di seluruh dunia sehingga pembaca di Australia dan Jepang mendapat respons jauh lebih cepat.'
+    },
+    wrong: [
+      { en: 'Direct Connect links a private office/data center to AWS, and EBS is block storage for EC2—neither caches public web media globally.', id: 'Direct Connect menghubungkan kantor privat ke AWS dan EBS adalah disk EC2, bukan cache web global.' },
+      { en: 'Transit Gateway routes VPC traffic and EFS is shared file storage, not a global web CDN.', id: 'Transit Gateway merutekan VPC dan EFS adalah file storage, bukan CDN global.' },
+      { en: 'NAT Gateways and PrivateLink handle private VPC networking rather than global viewer caching.', id: 'NAT Gateway dan PrivateLink untuk jaringan privat VPC, bukan cache konten pembaca global.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['readers worldwide', 'pembaca di seluruh dunia', 'Distribusi global → Edge Locations'],
+      ['caching content close to viewers', 'cache konten dekat pembaca', 'Definisi CDN → Amazon CloudFront']
+    ],
+    tip: {
+      en: 'Cache web/media content globally close to end users → AWS Edge Locations + Amazon CloudFront',
+      id: 'Cache konten web/media dekat pengguna global → Edge Locations + Amazon CloudFront'
+    }
+  },
+  {
+    id: 'clf-d3-08',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A team is choosing which AWS Region to deploy a new customer-facing application into. Which set of factors should guide AWS Region selection?',
+      id: 'Sebuah tim sedang memilih AWS Region untuk men-deploy aplikasi baru bagi pelanggan. Faktor-faktor mana yang harus memandu pemilihan AWS Region?'
+    },
+    options: [
+      { en: 'Compliance/data governance requirements, proximity (latency) to end users, available AWS services, and regional pricing', id: 'Persyaratan kepatuhan/tata kelola data, kedekatan (latensi) ke pengguna, ketersediaan layanan AWS, dan harga per Region' },
+      { en: 'The number of IAM users in the account and the AWS Support plan tier', id: 'Jumlah IAM user di akun dan tingkat paket AWS Support' },
+      { en: 'Only alphabetical order of Region codes because pricing and services are identical everywhere', id: 'Hanya urutan abjad kode Region karena harga dan layanan selalu identik di mana saja' },
+      { en: 'The brand of web browser used by the developers', id: 'Merek browser web yang dipakai oleh para developer' }
+    ],
+    answer: 0,
+    why: {
+      en: 'The four classic AWS Region selection criteria are: (1) compliance and data residency laws, (2) proximity/low latency to users, (3) availability of specific AWS services/features, and (4) regional pricing differences.',
+      id: 'Empat faktor utama memilih AWS Region adalah: (1) kepatuhan & lokasi data, (2) kedekatan/latensi ke pengguna, (3) ketersediaan layanan/fitur AWS tertentu, dan (4) perbedaan harga tiap Region.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'IAM is a global service and support plans apply across the account regardless of which Region you pick.', id: 'IAM bersifat global dan paket Support berlaku untuk akun, bukan penentu pilihan Region.' },
+      { en: 'Both AWS pricing and the availability of newer AWS services can vary across Regions.', id: 'Harga layanan dan ketersediaan fitur baru AWS dapat berbeda antar Region.' },
+      { en: 'Developer browser choice has no effect on AWS Region architecture selection.', id: 'Pilihan browser developer tidak berpengaruh pada pemilihan AWS Region.' }
+    ],
+    keywords: [
+      ['choosing which AWS Region', 'memilih AWS Region', '4 faktor: compliance, latency, layanan tersedia, harga'],
+      ['Region selection', 'pemilihan Region', 'Ingat CLSP: Compliance, Latency, Services, Pricing']
+    ],
+    tip: {
+      en: '4 Region selection factors (CLSP): Compliance, Latency, Service availability, Pricing',
+      id: '4 faktor pilih Region (CLSP): Compliance, Latency, ketersediaan Services, Pricing'
+    }
+  },
+  {
+    id: 'clf-d3-09',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A scientific team runs high-performance video transcoding and complex mathematical simulations that heavily saturate CPU cores. Which Amazon EC2 instance family is BEST optimized for this workload?',
+      id: 'Sebuah tim sains menjalankan transcoding video performa tinggi dan simulasi matematika kompleks yang sangat membebani core CPU. Keluarga instance Amazon EC2 mana yang PALING optimal untuk beban kerja ini?'
+    },
+    options: [
+      { en: 'Storage Optimized', id: 'Storage Optimized' },
+      { en: 'Compute Optimized', id: 'Compute Optimized' },
+      { en: 'Memory Optimized', id: 'Memory Optimized' },
+      { en: 'General Purpose burstable', id: 'General Purpose burstable' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Compute Optimized EC2 instances (such as the C family) offer high-performance processors ideal for compute-bound workloads like scientific modeling, batch processing, media transcoding, and dedicated game servers.',
+      id: 'EC2 Compute Optimized (keluarga C) memakai prosesor performa tinggi yang dirancang khusus untuk beban kerja berat CPU seperti simulasi ilmiah, transcoding video, dan server game.'
+    },
+    wrong: [
+      { en: 'Storage Optimized instances prioritize ultra-high local sequential read/write IOPS for large local datasets rather than raw CPU intensity.', id: 'Storage Optimized fokus pada kecepatan IOPS disk lokal tinggi, bukan beban CPU murni.' },
+      { en: '', id: '' },
+      { en: 'Memory Optimized instances prioritize large RAM capacity for in-memory databases and analytics rather than CPU-bound transcoding.', id: 'Memory Optimized fokus pada kapasitas RAM besar untuk in-memory database, bukan beban berat CPU.' },
+      { en: 'General Purpose burstable instances balance CPU, memory, and networking for moderate baseline workloads rather than sustained heavy CPU saturation.', id: 'General Purpose burstable untuk beban seimbang moderat, bukan saturasi CPU berat terus-menerus.' }
+    ],
+    keywords: [
+      ['heavily saturate CPU cores', 'sangat membebani core CPU', 'Beban CPU-bound → Compute Optimized (C family)'],
+      ['EC2 instance family', 'keluarga instance EC2', 'General, Compute, Memory, Storage, Accelerated']
+    ],
+    tip: {
+      en: 'CPU-heavy (HPC, transcoding) → Compute Optimized | Huge RAM → Memory Optimized | High local disk IOPS → Storage Optimized',
+      id: 'Berat CPU → Compute Optimized | RAM besar → Memory Optimized | IOPS disk lokal tinggi → Storage Optimized'
+    }
+  },
+  {
+    id: 'clf-d3-10',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An e-commerce app needs to generate thumbnail images automatically every time a seller uploads a photo to Amazon S3. The team wants zero server management and wants to pay only for the milliseconds of execution time. Which AWS compute service should they choose?',
+      id: 'Sebuah aplikasi e-commerce perlu membuat gambar thumbnail secara otomatis setiap kali penjual mengunggah foto ke Amazon S3. Tim ingin tanpa manajemen server sama sekali dan hanya membayar per milidetik waktu eksekusi. Layanan compute AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon EC2', id: 'Amazon EC2' },
+      { en: 'Amazon Lightsail', id: 'Amazon Lightsail' },
+      { en: 'AWS Lambda', id: 'AWS Lambda' },
+      { en: 'AWS Outposts', id: 'AWS Outposts' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Lambda is an event-driven serverless compute service that can trigger directly from Amazon S3 upload events, scales automatically, requires zero server administration, and bills only for actual compute duration.',
+      id: 'AWS Lambda adalah compute serverless berbasis event yang langsung terpanggil saat ada unggahan ke S3, skala otomatis tanpa kelola server, dan hanya menagih waktu eksekusi aktual.'
+    },
+    wrong: [
+      { en: 'Amazon EC2 requires provisioning, patching, and paying for running virtual servers even during idle periods.', id: 'Amazon EC2 mengharuskan kamu mengelola, mem-patch, dan membayar server yang menyala meski sepi.' },
+      { en: 'Amazon Lightsail provides fixed-price virtual private servers that still require OS management and run continuously.', id: 'Amazon Lightsail adalah VPS berharga tetap bulanan yang tetap perlu dikelola OS-nya.' },
+      { en: '', id: '' },
+      { en: 'AWS Outposts installs physical racks on-premises, which is the opposite of zero server management.', id: 'AWS Outposts adalah rak fisik di on-premises, berlawanan dengan kebutuhan tanpa server.' }
+    ],
+    keywords: [
+      ['every time a seller uploads a photo to Amazon S3', 'setiap kali ada upload ke S3', 'Pemicu event-driven → AWS Lambda'],
+      ['zero server management', 'tanpa manajemen server', 'Compute serverless → AWS Lambda'],
+      ['milliseconds of execution time', 'milidetik waktu eksekusi', 'Model billing khas AWS Lambda']
+    ],
+    tip: {
+      en: 'Event-driven short code + zero servers + pay per millisecond → AWS Lambda',
+      id: 'Kode event-driven + tanpa server + bayar per milidetik → AWS Lambda'
+    }
+  },
+  {
+    id: 'clf-d3-11',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A company runs microservices packaged as Docker containers using Amazon ECS and Amazon EKS, but the operations team does not want to provision, patch, or scale underlying EC2 worker nodes. Which AWS serverless compute engine solves this?',
+      id: 'Sebuah perusahaan menjalankan microservices dalam container Docker memakai Amazon ECS dan Amazon EKS, tetapi tim operasi tidak mau menyediakan, mem-patch, atau menskalakan node EC2 di bawahnya. Mesin compute serverless AWS mana yang menyelesaikannya?'
+    },
+    options: [
+      { en: 'Amazon ECR', id: 'Amazon ECR' },
+      { en: 'AWS Batch', id: 'AWS Batch' },
+      { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' },
+      { en: 'AWS Fargate', id: 'AWS Fargate' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Fargate is a serverless compute engine that works with both Amazon ECS and Amazon EKS so you run containers without provisioning or managing underlying EC2 instances.',
+      id: 'AWS Fargate adalah mesin compute serverless untuk Amazon ECS dan Amazon EKS sehingga kamu bisa menjalankan container tanpa menyediakan atau mengurus instance EC2 di bawahnya.'
+    },
+    wrong: [
+      { en: 'Amazon ECR is a container image registry for storing Docker images, not a compute engine that runs containers.', id: 'Amazon ECR adalah registry penyimpanan image Docker, bukan mesin yang menjalankan container.' },
+      { en: 'AWS Batch runs scheduled batch computing jobs rather than serving as the serverless launch type for ECS/EKS microservices.', id: 'AWS Batch untuk pekerjaan batch terjadwal, bukan mesin serverless bagi container ECS/EKS.' },
+      { en: 'AWS Elastic Beanstalk is a PaaS for web apps that still provisions EC2 instances under the hood.', id: 'AWS Elastic Beanstalk adalah PaaS aplikasi web yang di belakang layar tetap membuat instance EC2.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Amazon ECS and Amazon EKS', 'orkestrasi container ECS & EKS', 'Pasangan langsung AWS Fargate'],
+      ['not want to provision, patch, or scale underlying EC2', 'tidak mau kelola EC2 di bawah container', 'Serverless containers → AWS Fargate']
+    ],
+    tip: {
+      en: 'Run ECS / EKS containers without managing EC2 nodes → AWS Fargate',
+      id: 'Jalankan container ECS / EKS tanpa urus server EC2 → AWS Fargate'
+    }
+  },
+  {
+    id: 'clf-d3-12',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A web storefront experiences unpredictable traffic surges. The architects want to distribute incoming HTTPS requests across healthy EC2 web servers in multiple AZs and automatically add or remove instances as CPU demand changes. Which combination of services is BEST?',
+      id: 'Sebuah toko online mengalami lonjakan traffic tak menentu. Arsitek ingin membagi permintaan HTTPS masuk ke web server EC2 yang sehat di beberapa AZ sekaligus menambah atau mengurangi instance otomatis saat beban CPU berubah. Kombinasi layanan mana yang PALING tepat?'
+    },
+    options: [
+      { en: 'Application Load Balancer (ELB) and Amazon EC2 Auto Scaling', id: 'Application Load Balancer (ELB) dan Amazon EC2 Auto Scaling' },
+      { en: 'Amazon Route 53 and AWS Backup', id: 'Amazon Route 53 dan AWS Backup' },
+      { en: 'Amazon SQS and Amazon S3', id: 'Amazon SQS dan Amazon S3' },
+      { en: 'AWS Direct Connect and Amazon EBS', id: 'AWS Direct Connect dan Amazon EBS' }
+    ],
+    answer: 0,
+    why: {
+      en: 'An Application Load Balancer (part of Elastic Load Balancing) routes incoming HTTP/HTTPS traffic only to healthy instances across AZs, while EC2 Auto Scaling dynamically adds or terminates instances to match demand (elasticity).',
+      id: 'Application Load Balancer (bagian dari ELB) membagi traffic HTTP/HTTPS hanya ke instance sehat lintas AZ, sedangkan EC2 Auto Scaling otomatis menambah/mengurangi instance mengikuti beban (elasticity).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Route 53 provides DNS routing and AWS Backup handles automated backups—neither scales EC2 capacity dynamically.', id: 'Route 53 untuk DNS dan AWS Backup untuk cadangan data, bukan membagi HTTPS & menskalakan EC2 otomatis.' },
+      { en: 'SQS queues messages and S3 stores objects rather than load balancing live HTTPS connections to EC2.', id: 'SQS adalah antrean pesan dan S3 adalah object storage, bukan load balancer HTTPS untuk EC2.' },
+      { en: 'Direct Connect links on-premises networks and EBS is block storage, not traffic distribution or auto scaling.', id: 'Direct Connect untuk koneksi on-premises dan EBS adalah disk blok, bukan load balancer atau auto scaling.' }
+    ],
+    keywords: [
+      ['distribute incoming HTTPS requests', 'membagi permintaan HTTPS masuk', 'Layer 7 HTTP/HTTPS → Application Load Balancer (ELB)'],
+      ['automatically add or remove instances', 'tambah/kurangi instance otomatis', 'Elasticity → EC2 Auto Scaling']
+    ],
+    tip: {
+      en: 'Distribute HTTP/HTTPS traffic → ALB (ELB) | Auto-adjust instance count → Auto Scaling',
+      id: 'Bagi traffic HTTP/HTTPS → ALB (ELB) | Tambah/kurangi instance otomatis → Auto Scaling'
+    }
+  },
+  {
+    id: 'clf-d3-13',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A small development team wants to deploy a Node.js web app quickly by simply uploading its code package, letting AWS automatically handle EC2 provisioning, load balancing, auto scaling, and health monitoring while still keeping control over the underlying resources if needed. Which service fits BEST?',
+      id: 'Sebuah tim pengembang kecil ingin men-deploy aplikasi web Node.js dengan cepat cukup dengan mengunggah paket kodenya, membiarkan AWS otomatis mengurus provisioning EC2, load balancing, auto scaling, dan monitoring kesehatan sambil tetap bisa mengontrol resource dasarnya bila perlu. Layanan mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'AWS Lambda', id: 'AWS Lambda' },
+      { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' },
+      { en: 'Amazon EKS', id: 'Amazon EKS' },
+      { en: 'AWS Batch', id: 'AWS Batch' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Elastic Beanstalk is a Platform as a Service (PaaS): developers upload their application code (Node.js, Java, Python, .NET, etc.), and AWS automates provisioning, load balancing, scaling, and monitoring while still allowing access to underlying EC2/RDS resources.',
+      id: 'AWS Elastic Beanstalk adalah layanan PaaS: developer cukup unggah kode aplikasi, lalu AWS mengotomatisasi provisioning, load balancing, scaling, dan monitoring, sementara akses ke resource EC2 di bawahnya tetap terbuka.'
+    },
+    wrong: [
+      { en: 'AWS Lambda runs individual event-driven functions without exposing underlying EC2 instances or managing traditional full web server stacks.', id: 'AWS Lambda menjalankan fungsi event-driven tanpa akses ke instance EC2 di bawahnya.' },
+      { en: '', id: '' },
+      { en: 'Amazon EKS requires containerizing the app and managing Kubernetes manifests and clusters, adding unnecessary complexity for simple code upload.', id: 'Amazon EKS mengharuskan containerisasi dan pengelolaan cluster Kubernetes yang jauh lebih kompleks.' },
+      { en: 'AWS Batch is designed for asynchronous batch compute jobs, not hosting interactive web applications.', id: 'AWS Batch dibuat untuk pekerjaan batch asinkron, bukan menghosting aplikasi web interaktif.' }
+    ],
+    keywords: [
+      ['simply uploading its code package', 'cukup mengunggah paket kode', 'Ciri khas PaaS → AWS Elastic Beanstalk'],
+      ['handle EC2 provisioning, load balancing, auto scaling', 'urus provisioning, load balancing, scaling otomatis', 'Fungsi inti Elastic Beanstalk']
+    ],
+    tip: {
+      en: 'Upload web app code + AWS automates EC2/ELB/scaling (PaaS) → AWS Elastic Beanstalk',
+      id: 'Unggah kode web + AWS urus EC2/ELB/scaling otomatis (PaaS) → AWS Elastic Beanstalk'
+    }
+  },
+  {
+    id: 'clf-d3-14',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A company wants a managed relational database compatible with PostgreSQL that delivers up to three times the throughput of standard PostgreSQL, automatically scales storage up to 128 TiB, and replicates data across three Availability Zones. Which AWS database should they choose?',
+      id: 'Sebuah perusahaan ingin database relasional terkelola yang kompatibel dengan PostgreSQL dengan throughput hingga tiga kali lipat PostgreSQL standar, storage auto-scale hingga 128 TiB, dan replikasi data lintas tiga Availability Zone. Database AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' },
+      { en: 'Amazon ElastiCache', id: 'Amazon ElastiCache' },
+      { en: 'Amazon Aurora', id: 'Amazon Aurora' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Aurora is an AWS cloud-native relational database compatible with MySQL (up to 5x faster) and PostgreSQL (up to 3x faster), featuring auto-scaling distributed storage across 3 AZs for high durability and availability.',
+      id: 'Amazon Aurora adalah database relasional cloud-native buatan AWS yang kompatibel dengan MySQL (s.d. 5× lebih cepat) dan PostgreSQL (s.d. 3× lebih cepat), dengan storage terdistribusi auto-scale di 3 AZ.'
+    },
+    wrong: [
+      { en: 'Amazon DynamoDB is a serverless NoSQL key-value database, not a PostgreSQL-compatible relational SQL engine.', id: 'Amazon DynamoDB adalah database NoSQL key-value, bukan database SQL kompatibel PostgreSQL.' },
+      { en: 'Amazon ElastiCache is an in-memory caching service (Valkey/Redis/Memcached), not a durable relational PostgreSQL database.', id: 'Amazon ElastiCache adalah cache in-memory, bukan database relasional PostgreSQL persisten.' },
+      { en: '', id: '' },
+      { en: 'Amazon Neptune is a graph database for connected relationships rather than a PostgreSQL relational database.', id: 'Amazon Neptune adalah graph database untuk data berelasi, bukan database relasional PostgreSQL.' }
+    ],
+    keywords: [
+      ['managed relational database compatible with PostgreSQL', 'DB relasional kompatibel PostgreSQL', 'Amazon RDS / Aurora'],
+      ['three times the throughput', 'throughput 3× lebih cepat', 'Ciri khas Amazon Aurora (5× MySQL / 3× PostgreSQL)']
+    ],
+    tip: {
+      en: 'Cloud-native MySQL (5x) / PostgreSQL (3x) + auto-scaling distributed storage → Amazon Aurora',
+      id: 'Relasional cloud-native MySQL (5×) / PostgreSQL (3×) + storage auto-scale → Amazon Aurora'
+    }
+  },
+  {
+    id: 'clf-d3-15',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A mobile shopping app needs a fully managed, serverless NoSQL database that stores user shopping carts as key-value pairs and delivers consistent single-digit millisecond performance at any traffic scale. Which service fits BEST?',
+      id: 'Sebuah aplikasi belanja mobile butuh database NoSQL serverless terkelola penuh yang menyimpan keranjang belanja sebagai pasangan key-value dan memberi performa konsisten milidetik satu digit pada skala traffic berapa pun. Layanan mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon RDS for MySQL', id: 'Amazon RDS for MySQL' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'Amazon DocumentDB', id: 'Amazon DocumentDB' },
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon DynamoDB is a fully managed, serverless key-value and document NoSQL database built to deliver consistent single-digit millisecond latency at virtually any scale—ideal for shopping carts and session state.',
+      id: 'Amazon DynamoDB adalah database NoSQL key-value serverless terkelola penuh dengan latensi milidetik satu digit di skala apa pun—sangat ideal untuk keranjang belanja dan sesi pengguna.'
+    },
+    wrong: [
+      { en: 'Amazon RDS for MySQL is a relational SQL database that requires instance sizing rather than serverless key-value NoSQL scaling.', id: 'Amazon RDS for MySQL adalah database relasional SQL, bukan NoSQL key-value serverless.' },
+      { en: 'Amazon Redshift is an analytical SQL data warehouse for petabyte reporting, not millisecond shopping carts.', id: 'Amazon Redshift adalah data warehouse analitik SQL, bukan penyimpanan keranjang belanja milidetik.' },
+      { en: 'Amazon DocumentDB is a MongoDB-compatible JSON document cluster rather than AWS serverless key-value DynamoDB.', id: 'Amazon DocumentDB adalah database dokumen kompatibel MongoDB berbasis cluster, bukan key-value serverless.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['serverless NoSQL database', 'database NoSQL serverless', 'Menunjuk langsung ke Amazon DynamoDB'],
+      ['key-value pairs', 'pasangan key-value', 'Model data utama DynamoDB'],
+      ['single-digit millisecond performance', 'latensi milidetik satu digit', 'Kata kunci klasik Amazon DynamoDB']
+    ],
+    tip: {
+      en: 'Serverless NoSQL key-value + single-digit millisecond latency at any scale → Amazon DynamoDB',
+      id: 'NoSQL key-value serverless + latensi milidetik satu digit → Amazon DynamoDB'
+    }
+  },
+  {
+    id: 'clf-d3-16',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A high-traffic gaming leaderboard queries the same top-100 player rankings thousands of times per second, overloading the primary Amazon RDS database. Which AWS service should be placed in front of RDS to serve frequent reads from memory with microsecond latency?',
+      id: 'Sebuah papan peringkat (leaderboard) game bertraffic tinggi menanyakan 100 pemain teratas ribuan kali per detik sehingga membebani database utama Amazon RDS. Layanan AWS mana yang sebaiknya dipasang di depan RDS untuk melayani pembacaan berulang dari memori berlatensi mikrodetik?'
+    },
+    options: [
+      { en: 'Amazon ElastiCache', id: 'Amazon ElastiCache' },
+      { en: 'Amazon S3 Glacier', id: 'Amazon S3 Glacier' },
+      { en: 'Amazon Athena', id: 'Amazon Athena' },
+      { en: 'AWS Glue', id: 'AWS Glue' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon ElastiCache provides fully managed in-memory caching (Valkey, Redis, Memcached) with sub-millisecond/microsecond latency, offloading repetitive read queries like leaderboards and session caches from RDS.',
+      id: 'Amazon ElastiCache menyediakan caching in-memory terkelola (Valkey, Redis, Memcached) berlatensi mikrodetik untuk meringankan beban query baca berulang seperti leaderboard dari RDS.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon S3 Glacier is low-cost cold archival storage, not an in-memory cache.', id: 'Amazon S3 Glacier adalah arsip dingin berbiaya rendah, bukan cache in-memory.' },
+      { en: 'Amazon Athena runs ad-hoc SQL queries on S3 files rather than microsecond in-memory caching.', id: 'Amazon Athena untuk query SQL ad-hoc di S3, bukan cache in-memory mikrodetik.' },
+      { en: 'AWS Glue is a serverless ETL and Data Catalog service rather than a real-time memory cache.', id: 'AWS Glue adalah layanan ETL dan Data Catalog, bukan cache memori real-time.' }
+    ],
+    keywords: [
+      ['gaming leaderboard', 'papan peringkat game', 'Use case klasik in-memory Redis/Valkey → ElastiCache'],
+      ['from memory with microsecond latency', 'dari memori berlatensi mikrodetik', 'Definisi Amazon ElastiCache']
+    ],
+    tip: {
+      en: 'Offload frequent DB reads + leaderboards + microsecond in-memory cache → Amazon ElastiCache',
+      id: 'Ringankan baca DB + leaderboard + cache in-memory mikrodetik → Amazon ElastiCache'
+    }
+  },
+  {
+    id: 'clf-d3-17',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A fraud-analytics team needs to query complex many-to-many relationships between accounts, devices, shared addresses, and transactions in real time to uncover fraud rings. Which AWS database is purpose-built for highly connected graph data?',
+      id: 'Sebuah tim analitik fraud perlu menelusuri relasi kompleks banyak-ke-banyak antara akun, perangkat, alamat bersama, dan transaksi secara real-time untuk membongkar jaringan penipuan. Database AWS mana yang dibuat khusus untuk data graf yang saling terhubung erat?'
+    },
+    options: [
+      { en: 'Amazon RDS for SQL Server', id: 'Amazon RDS for SQL Server' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'Amazon ElastiCache', id: 'Amazon ElastiCache' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Neptune is a fast, fully managed graph database purpose-built for storing and navigating billions of highly connected relationships such as fraud detection networks, social graphs, and knowledge graphs.',
+      id: 'Amazon Neptune adalah graph database terkelola penuh yang dirancang khusus untuk menyimpan dan menelusuri miliaran relasi terhubung seperti jaringan deteksi fraud, jejaring sosial, dan knowledge graph.'
+    },
+    wrong: [
+      { en: 'Relational SQL databases struggle with deep multi-hop relationship joins at real-time scale compared to a native graph engine.', id: 'Database relasional SQL kurang efisien untuk penelusuran relasi bertingkat banyak secara real-time dibanding graph database.' },
+      { en: '', id: '' },
+      { en: 'Amazon Redshift is a columnar analytical data warehouse rather than a real-time graph relationship database.', id: 'Amazon Redshift adalah data warehouse analitik kolumnar, bukan graph database real-time.' },
+      { en: 'Amazon ElastiCache is an in-memory cache, not a persistent graph database.', id: 'Amazon ElastiCache adalah cache in-memory, bukan graph database persisten.' }
+    ],
+    keywords: [
+      ['complex many-to-many relationships', 'relasi kompleks banyak-ke-banyak', 'Struktur data graf → Amazon Neptune'],
+      ['highly connected graph data', 'data graf terhubung erat', 'Purpose-built graph DB → Amazon Neptune']
+    ],
+    tip: {
+      en: 'Highly connected relationships (social network, fraud rings, knowledge graph) → Amazon Neptune',
+      id: 'Relasi saling terhubung kompleks (jejaring sosial, fraud ring) → Amazon Neptune'
+    }
+  },
+  {
+    id: 'clf-d3-18',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'When is hosting a database directly on Amazon EC2 preferable over using Amazon RDS?',
+      id: 'Kapan menjalankan database langsung di atas Amazon EC2 lebih dipilih dibandingkan memakai Amazon RDS?'
+    },
+    options: [
+      { en: 'When the team wants AWS to handle automated OS patching, minor engine upgrades, and Multi-AZ failover automatically', id: 'Saat tim ingin AWS otomatis mengurus patching OS, upgrade engine minor, dan Multi-AZ failover' },
+      { en: 'When the team wants zero operational overhead for database maintenance', id: 'Saat tim menginginkan beban operasional perawatan database seminimal mungkin' },
+      { en: 'When the workload requires full root OS access, custom kernel tweaks, or a niche database engine not supported by Amazon RDS', id: 'Saat beban kerja membutuhkan akses root OS penuh, setelan kernel custom, atau engine database khusus yang tidak didukung Amazon RDS' },
+      { en: 'When the team wants serverless automatic scaling without managing instances', id: 'Saat tim ingin penskalaan otomatis serverless tanpa mengelola instance' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Running a database on Amazon EC2 gives full control over the OS, storage layout, custom extensions, and unsupported DB engines—at the trade-off of managing patching, backups, and high availability yourself.',
+      id: 'Menjalankan database di Amazon EC2 memberi kontrol penuh atas OS, konfigurasi custom, atau engine DB yang belum didukung RDS—dengan konsekuensi tim harus mengurus sendiri patching, backup, dan HA.'
+    },
+    wrong: [
+      { en: 'Automated OS patching, engine upgrades, and Multi-AZ failover are key benefits of managed Amazon RDS, not self-managed EC2.', id: 'Patching OS otomatis, upgrade engine, dan Multi-AZ failover adalah keunggulan Amazon RDS, bukan EC2 mandiri.' },
+      { en: 'Minimal operational overhead strongly favors AWS managed databases like RDS, Aurora, or DynamoDB.', id: 'Beban operasional minimal justru alasan memilih managed DB seperti RDS/Aurora/DynamoDB.' },
+      { en: '', id: '' },
+      { en: 'Serverless scaling without managing instances points to Aurora Serverless or DynamoDB, not EC2.', id: 'Penskalaan serverless tanpa kelola instance mengarah ke Aurora Serverless atau DynamoDB, bukan EC2.' }
+    ],
+    keywords: [
+      ['hosting a database directly on Amazon EC2', 'jalankan DB langsung di EC2', 'Pilih EC2 hanya bila butuh kontrol penuh OS/engine custom'],
+      ['preferable over using Amazon RDS', 'lebih dipilih daripada RDS', 'Trade-off kontrol penuh vs managed overhead']
+    ],
+    tip: {
+      en: 'Need OS root access / custom DB engine → DB on EC2 | Less admin overhead → Managed RDS/Aurora',
+      id: 'Butuh kontrol root OS / engine tak didukung RDS → DB di EC2 | Minim urus infra → Managed RDS/Aurora'
+    }
+  },
+  {
+    id: 'clf-d3-19',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'A network engineer needs to explicitly DENY traffic from a specific malicious IP address range at the VPC subnet boundary before packets reach any EC2 instance. Which VPC security feature supports explicit DENY rules and operates statelessly at the subnet level?',
+      id: 'Seorang network engineer perlu memblokir (DENY) secara eksplisit traffic dari rentang alamat IP berbahaya di batas subnet VPC sebelum paket mencapai instance EC2 mana pun. Fitur keamanan VPC mana yang mendukung aturan DENY eksplisit dan bekerja secara stateless di level subnet?'
+    },
+    options: [
+      { en: 'Security Group', id: 'Security Group' },
+      { en: 'AWS IAM Policy', id: 'AWS IAM Policy' },
+      { en: 'Internet Gateway', id: 'Internet Gateway' },
+      { en: 'Network ACL (NACL)', id: 'Network ACL (NACL)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Network ACLs (NACLs) operate at the subnet level, are stateless (return traffic must be explicitly allowed), and support numbered Allow and Deny rules evaluated in order—making them ideal for blocking specific bad IP ranges.',
+      id: 'Network ACL (NACL) bekerja di tingkat subnet, bersifat stateless, serta mendukung aturan Allow dan Deny berurutan berdasarkan nomor—cocok untuk memblokir IP berbahaya tertentu.'
+    },
+    wrong: [
+      { en: 'Security Groups operate at the instance/ENI level, are stateful, and support ONLY Allow rules (no explicit Deny).', id: 'Security Group bekerja di tingkat instance, bersifat stateful, dan HANYA mendukung aturan Allow (tidak ada Deny).' },
+      { en: 'IAM policies control AWS API permissions for users and roles, not subnet packet filtering.', id: 'IAM policy mengatur izin API AWS untuk user/role, bukan menyaring paket IP subnet.' },
+      { en: 'An Internet Gateway enables VPC connectivity to the public internet rather than acting as a subnet Deny list.', id: 'Internet Gateway menghubungkan VPC ke internet publik, bukan daftar blokir IP subnet.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['explicitly DENY traffic from a specific malicious IP', 'blokir (DENY) IP tertentu', 'Security Group hanya Allow; butuh Deny → NACL'],
+      ['statelessly at the subnet level', 'stateless di level subnet', 'Ciri khas Network ACL (NACL)']
+    ],
+    tip: {
+      en: 'Security Group = Instance, Stateful, Allow only | Network ACL = Subnet, Stateless, Allow & Deny',
+      id: 'Security Group = Instance, Stateful, Allow saja | NACL = Subnet, Stateless, Allow & Deny'
+    }
+  },
+  {
+    id: 'clf-d3-20',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'Application servers sit inside a private VPC subnet with no public IP addresses. They need outbound access to the internet to download OS security updates, while blocking any unsolicited inbound connections from the internet. Which VPC component should be added in a public subnet?',
+      id: 'Server aplikasi berada di dalam private subnet VPC tanpa alamat IP publik. Server tersebut butuh akses keluar ke internet untuk mengunduh pembaruan keamanan OS, sambil mencegah koneksi masuk dari internet. Komponen VPC mana yang harus ditambahkan di public subnet?'
+    },
+    options: [
+      { en: 'NAT Gateway', id: 'NAT Gateway' },
+      { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
+      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' },
+      { en: 'AWS Client VPN', id: 'AWS Client VPN' }
+    ],
+    answer: 0,
+    why: {
+      en: 'A NAT Gateway placed in a public subnet allows instances in private subnets to initiate outbound connections to the internet (such as downloading patches) while preventing external hosts from initiating inbound connections to them.',
+      id: 'NAT Gateway yang dipasang di public subnet memungkinkan instance di private subnet mengakses internet keluar (mis. unduh patch) sembari memblokir koneksi masuk langsung dari internet.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Direct Connect establishes a private fiber connection to an on-premises data center rather than outbound internet patching.', id: 'AWS Direct Connect adalah jalur fiber privat ke data center on-premises, bukan akses internet keluar dari private subnet.' },
+      { en: 'Amazon CloudFront is a CDN for delivering web content to global users, not routing outbound private-subnet OS updates.', id: 'Amazon CloudFront adalah CDN pengiriman konten web, bukan gerbang internet keluar untuk private subnet.' },
+      { en: 'AWS Client VPN lets remote employees connect into a VPC rather than giving private servers outbound internet access.', id: 'AWS Client VPN untuk karyawan remote masuk ke VPC, bukan akses keluar server private subnet.' }
+    ],
+    keywords: [
+      ['private VPC subnet', 'private subnet VPC', 'Tidak punya akses internet langsung'],
+      ['outbound access to the internet', 'akses keluar ke internet', 'Outbound only dari private subnet → NAT Gateway'],
+      ['blocking any unsolicited inbound', 'cegah koneksi masuk dari luar', 'Fungsi keamanan utama NAT Gateway']
+    ],
+    tip: {
+      en: 'Private subnet outbound internet (updates) + block inbound → NAT Gateway (in public subnet)',
+      id: 'Private subnet akses internet keluar (patch) + blokir masuk → NAT Gateway'
+    }
+  },
+  {
+    id: 'clf-d3-21',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'A company wants to register a custom domain name (example.com), translate human-readable domain names into IP addresses, and automatically route traffic away from an unhealthy Region using health checks. Which AWS service provides this?',
+      id: 'Sebuah perusahaan ingin mendaftarkan nama domain custom (example.com), menerjemahkan nama domain ke alamat IP, dan otomatis mengalihkan traffic dari Region yang tidak sehat memakai health check. Layanan AWS mana yang menyediakannya?'
+    },
+    options: [
+      { en: 'Amazon API Gateway', id: 'Amazon API Gateway' },
+      { en: 'Amazon Route 53', id: 'Amazon Route 53' },
+      { en: 'AWS PrivateLink', id: 'AWS PrivateLink' },
+      { en: 'AWS Transit Gateway', id: 'AWS Transit Gateway' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Route 53 is a highly available, scalable cloud Domain Name System (DNS) service offering domain registration, DNS routing policies (latency, geolocation, failover), and automated health checks.',
+      id: 'Amazon Route 53 adalah layanan DNS cloud yang sangat andal, menyediakan registrasi domain, berbagai kebijakan routing (latency, geolocation, failover), dan health check otomatis.'
+    },
+    wrong: [
+      { en: 'Amazon API Gateway creates and manages REST/WebSocket APIs rather than registering domains or serving DNS records.', id: 'Amazon API Gateway mengelola REST/WebSocket API, bukan registrasi domain atau DNS.' },
+      { en: '', id: '' },
+      { en: 'AWS PrivateLink provides private VPC connectivity to services without crossing the public internet.', id: 'AWS PrivateLink menyediakan koneksi privat antar VPC/layanan tanpa internet publik.' },
+      { en: 'AWS Transit Gateway acts as a central network hub interconnecting VPCs and on-premises networks.', id: 'AWS Transit Gateway adalah hub jaringan penghubung banyak VPC dan on-premises.' }
+    ],
+    keywords: [
+      ['register a custom domain name', 'daftarkan nama domain', 'Registrasi domain → Amazon Route 53'],
+      ['translate human-readable domain names into IP', 'terjemahkan domain ke IP (DNS)', 'Layanan DNS AWS → Amazon Route 53'],
+      ['health checks', 'pemeriksaan kesehatan endpoint', 'Failover routing DNS di Route 53']
+    ],
+    tip: {
+      en: 'DNS + domain registration + health checks & failover routing → Amazon Route 53',
+      id: 'DNS + registrasi domain + health check & failover → Amazon Route 53'
+    }
+  },
+  {
+    id: 'clf-d3-22',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'A media company transfers terabytes of video daily between its on-premises studio and AWS VPC. It requires consistent, dedicated network bandwidth and lower latency that bypasses the public internet completely. Which connectivity option should it choose?',
+      id: 'Sebuah perusahaan media mentransfer terabyte video setiap hari antara studio on-premises dan AWS VPC. Mereka butuh bandwidth jaringan privat yang konsisten serta latensi rendah tanpa melewati internet publik sama sekali. Opsi konektivitas mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'AWS Site-to-Site VPN', id: 'AWS Site-to-Site VPN' },
+      { en: 'Internet Gateway', id: 'Internet Gateway' },
+      { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
+      { en: 'AWS Client VPN', id: 'AWS Client VPN' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Direct Connect establishes a dedicated private physical fiber network connection from your on-premises environment to AWS, bypassing the public internet for consistent throughput and lower latency.',
+      id: 'AWS Direct Connect membangun jalur fiber optik fisik privat khusus dari on-premises ke AWS tanpa melewati internet publik, memberikan bandwidth konsisten dan latensi rendah.'
+    },
+    wrong: [
+      { en: 'AWS Site-to-Site VPN creates an encrypted tunnel over the public internet, so bandwidth and latency are subject to internet variability.', id: 'AWS Site-to-Site VPN melewati internet publik yang terenkripsi, sehingga bandwidth dan latensinya bergantung kondisi internet.' },
+      { en: 'An Internet Gateway connects a VPC directly to the public internet rather than providing a private studio fiber link.', id: 'Internet Gateway menghubungkan VPC ke internet publik, bukan jalur fiber privat ke studio.' },
+      { en: '', id: '' },
+      { en: 'AWS Client VPN connects individual remote user laptops over the public internet rather than dedicated studio fiber.', id: 'AWS Client VPN untuk laptop karyawan remote lewat internet publik, bukan jalur fiber khusus studio.' }
+    ],
+    keywords: [
+      ['consistent, dedicated network bandwidth', 'bandwidth privat konsisten', 'Ciri khas AWS Direct Connect'],
+      ['bypasses the public internet completely', 'tidak lewat internet publik sama sekali', 'Dedicated fiber → AWS Direct Connect (bukan VPN)']
+    ],
+    tip: {
+      en: 'Dedicated private fiber bypassing public internet → AWS Direct Connect | Fast encrypted over internet → Site-to-Site VPN',
+      id: 'Fiber privat tanpa internet publik → Direct Connect | Cepat terenkripsi lewat internet → Site-to-Site VPN'
+    }
+  },
+  {
+    id: 'clf-d3-23',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'An enterprise has grown to 60 Amazon VPCs plus two on-premises data centers. Maintaining hundreds of point-to-point VPC peering connections has become unmanageable. Which AWS networking service replaces that mesh with a single central hub?',
+      id: 'Sebuah perusahaan telah berkembang menjadi 60 Amazon VPC ditambah dua data center on-premises. Mengelola ratusan koneksi VPC peering satu-ke-satu menjadi sangat rumit. Layanan jaringan AWS mana yang mengganti jaringan rumit itu dengan satu hub terpusat?'
+    },
+    options: [
+      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' },
+      { en: 'AWS Global Accelerator', id: 'AWS Global Accelerator' },
+      { en: 'Amazon API Gateway', id: 'Amazon API Gateway' },
+      { en: 'AWS Transit Gateway', id: 'AWS Transit Gateway' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Transit Gateway acts as a regional cloud router (hub-and-spoke topology) that connects thousands of VPCs and on-premises VPN/Direct Connect links through one central hub instead of complex point-to-point peering meshes.',
+      id: 'AWS Transit Gateway bertindak sebagai router hub-and-spoke terpusat yang menghubungkan banyak VPC serta jaringan on-premises lewat satu titik tanpa harus membuat ratusan VPC peering satu-ke-satu.'
+    },
+    wrong: [
+      { en: 'Amazon CloudFront is a web CDN for end users rather than an internal VPC-to-VPC routing hub.', id: 'Amazon CloudFront adalah CDN web, bukan hub routing antar-VPC.' },
+      { en: 'AWS Global Accelerator optimizes global user traffic to public endpoints with static anycast IPs, not interconnecting 60 internal VPCs.', id: 'AWS Global Accelerator mengoptimalkan traffic pengguna global lewat IP anycast statis, bukan hub 60 VPC.' },
+      { en: 'Amazon API Gateway fronts HTTP/WebSocket APIs rather than acting as a multi-VPC network hub.', id: 'Amazon API Gateway mengelola endpoint API, bukan hub jaringan multi-VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['60 Amazon VPCs plus two on-premises data centers', 'puluhan VPC + on-premises', 'Skala banyak VPC butuh hub terpusat'],
+      ['single central hub', 'satu hub terpusat', 'Hub-and-spoke → AWS Transit Gateway']
+    ],
+    tip: {
+      en: 'Connect many VPCs + on-premises through one central hub → AWS Transit Gateway',
+      id: 'Hubungkan banyak VPC + on-premises lewat satu hub pusat → AWS Transit Gateway'
+    }
+  },
+  {
+    id: 'clf-d3-24',
+    domain: 3,
+    task: '3.6',
+    q: {
+      en: 'A legal firm must retain compliance records in Amazon S3 for 7 years at the lowest possible storage cost. The records are almost never read, and a 12-hour retrieval window during an audit is acceptable. Which S3 storage class should they use?',
+      id: 'Sebuah firma hukum wajib menyimpan dokumen kepatuhan di Amazon S3 selama 7 tahun dengan biaya penyimpanan serendah mungkin. Dokumen hampir tidak pernah dibuka, dan waktu pengambilan 12 jam saat audit masih bisa diterima. Kelas storage S3 mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Amazon S3 Glacier Deep Archive', id: 'Amazon S3 Glacier Deep Archive' },
+      { en: 'Amazon S3 Standard', id: 'Amazon S3 Standard' },
+      { en: 'Amazon S3 Standard-IA', id: 'Amazon S3 Standard-IA' },
+      { en: 'Amazon S3 Glacier Instant Retrieval', id: 'Amazon S3 Glacier Instant Retrieval' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon S3 Glacier Deep Archive is the lowest-cost S3 storage class, built for long-term regulatory archives accessed once or twice a year with a standard retrieval time of 12 hours (or up to 48 hours bulk).',
+      id: 'Amazon S3 Glacier Deep Archive adalah kelas storage S3 termurah, khusus untuk arsip kepatuhan jangka panjang yang sangat jarang diakses dengan waktu pengambilan 12 jam.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Standard is the most expensive general tier, meant for frequently accessed hot data.', id: 'S3 Standard adalah kelas paling mahal untuk data yang sering diakses.' },
+      { en: 'S3 Standard-IA is for infrequently accessed data needing millisecond retrieval, costing much more than Glacier Deep Archive.', id: 'S3 Standard-IA untuk data jarang diakses yang butuh ambil instan milidetik, jauh lebih mahal dari Deep Archive.' },
+      { en: 'S3 Glacier Instant Retrieval costs more because it guarantees millisecond retrieval rather than a 12-hour restore window.', id: 'S3 Glacier Instant Retrieval lebih mahal karena memberi pengambilan instan milidetik, bukan 12 jam.' }
+    ],
+    keywords: [
+      ['lowest possible storage cost', 'biaya penyimpanan serendah mungkin', 'Kelas termurah → S3 Glacier Deep Archive'],
+      ['retain compliance records in Amazon S3 for 7 years', 'retensi kepatuhan 7 tahun', 'Arsip jangka panjang'],
+      ['12-hour retrieval window', 'waktu ambil 12 jam', 'Waktu retrieval standar S3 Glacier Deep Archive']
+    ],
+    tip: {
+      en: 'Lowest-cost long-term S3 archive + 12h retrieval OK → S3 Glacier Deep Archive',
+      id: 'Arsip S3 termurah jangka panjang + tunggu 12 jam boleh → S3 Glacier Deep Archive'
+    }
+  },
+  {
+    id: 'clf-d3-25',
+    domain: 3,
+    task: '3.6',
+    q: {
+      en: 'An analytics team stores millions of datasets in Amazon S3 whose access frequency is unpredictable and changes over time. The team wants automatic cost savings without writing custom transition schedules or paying retrieval fees. Which S3 storage class fits BEST?',
+      id: 'Sebuah tim analitik menyimpan jutaan dataset di Amazon S3 dengan frekuensi akses yang tidak terduga dan sering berubah. Tim ingin penghematan biaya otomatis tanpa membuat jadwal transisi manual atau membayar biaya retrieval. Kelas storage S3 mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon S3 One Zone-IA', id: 'Amazon S3 One Zone-IA' },
+      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' },
+      { en: 'Amazon S3 Glacier Flexible Retrieval', id: 'Amazon S3 Glacier Flexible Retrieval' },
+      { en: 'Amazon S3 Standard', id: 'Amazon S3 Standard' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon S3 Intelligent-Tiering automatically monitors object access patterns and moves data between frequent, infrequent, and archive instant access tiers for a small monthly monitoring fee, with no retrieval charges.',
+      id: 'Amazon S3 Intelligent-Tiering memantau pola akses objek dan otomatis memindahkannya ke tier lebih murah tanpa biaya retrieval saat pola akses tidak menentu atau berubah-ubah.'
+    },
+    wrong: [
+      { en: 'S3 One Zone-IA stores data in a single AZ for infrequently accessed reproducible data and charges retrieval fees.', id: 'S3 One Zone-IA menyimpan di satu AZ saja dan mengenakan biaya retrieval.' },
+      { en: '', id: '' },
+      { en: 'S3 Glacier Flexible Retrieval requires manual or lifecycle transitions and charges retrieval fees with minutes-to-hours restore times.', id: 'S3 Glacier Flexible Retrieval butuh aturan lifecycle/manual dan punya waktu tunggu serta biaya retrieval.' },
+      { en: 'S3 Standard keeps all objects at the highest frequent-access price even when they go cold.', id: 'S3 Standard menahan semua objek di tarif termahal walau sudah jarang dibuka.' }
+    ],
+    keywords: [
+      ['access frequency is unpredictable and changes over time', 'pola akses tak terduga & berubah-ubah', 'Kata kunci wajib → S3 Intelligent-Tiering'],
+      ['automatic cost savings', 'hemat otomatis', 'Pindah tier otomatis di S3 Intelligent-Tiering']
+    ],
+    tip: {
+      en: 'Unknown or changing S3 access patterns → Amazon S3 Intelligent-Tiering',
+      id: 'Pola akses S3 tidak diketahui / berubah-ubah → Amazon S3 Intelligent-Tiering'
+    }
+  },
+  {
+    id: 'clf-d3-26',
+    domain: 3,
+    task: '3.6',
+    q: {
+      en: 'An engineer attaches a storage volume to an Amazon EC2 instance to store application database files that MUST survive if the EC2 instance is stopped and later restarted. Which block storage option should be used?',
+      id: 'Seorang engineer memasang volume storage ke instance Amazon EC2 untuk menyimpan file database aplikasi yang HARUS tetap ada meskipun instance EC2 dihentikan (stop) lalu dinyalakan ulang. Opsi block storage mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'EC2 Instance Store', id: 'EC2 Instance Store' },
+      { en: 'Amazon S3', id: 'Amazon S3' },
+      { en: 'Amazon Elastic Block Store (Amazon EBS)', id: 'Amazon Elastic Block Store (Amazon EBS)' },
+      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon EBS provides persistent block-level storage volumes attached to EC2 instances within an Availability Zone; data persists independently of EC2 stop/start cycles and can be backed up via EBS snapshots to S3.',
+      id: 'Amazon EBS menyediakan volume block storage persisten yang menempel ke EC2 dalam satu AZ; datanya tetap bertahan saat EC2 di-stop/start dan bisa di-backup ke S3 lewat snapshot.'
+    },
+    wrong: [
+      { en: 'EC2 Instance Store is ephemeral/temporary physically attached storage—all data is permanently lost when the instance stops or terminates.', id: 'EC2 Instance Store bersifat sementara (ephemeral)—seluruh datanya langsung hilang saat instance di-stop atau di-terminate.' },
+      { en: 'Amazon S3 is object storage accessed over HTTP/API, not an attached block volume for live database files.', id: 'Amazon S3 adalah object storage via API/HTTP, bukan volume block storage untuk file database aktif.' },
+      { en: '', id: '' },
+      { en: 'Amazon CloudFront is a content delivery network, not EC2 block storage.', id: 'Amazon CloudFront adalah CDN, bukan block storage EC2.' }
+    ],
+    keywords: [
+      ['MUST survive if the EC2 instance is stopped', 'wajib bertahan saat EC2 di-stop', 'Persisten → Amazon EBS (bukan Instance Store)'],
+      ['block storage option', 'opsi block storage', 'EBS (persisten) vs Instance Store (ephemeral)']
+    ],
+    tip: {
+      en: 'Persistent block disk for EC2 → Amazon EBS | Temporary scratch/cache lost on stop → Instance Store',
+      id: 'Disk blok persisten untuk EC2 → Amazon EBS | Disk sementara hilang saat stop → Instance Store'
+    }
+  },
+  {
+    id: 'clf-d3-27',
+    domain: 3,
+    task: '3.6',
+    q: {
+      en: 'Twenty Linux web servers running on Amazon EC2 across three Availability Zones need simultaneous read/write access to a single shared POSIX/NFS file directory that grows automatically as files are added. Which AWS storage service fits BEST?',
+      id: 'Dua puluh web server Linux di Amazon EC2 yang tersebar di tiga Availability Zone butuh akses baca/tulis bersamaan ke satu direktori file NFS/POSIX bersama yang membesar otomatis saat file bertambah. Layanan storage AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon EBS', id: 'Amazon EBS' },
+      { en: 'Amazon S3 Glacier Deep Archive', id: 'Amazon S3 Glacier Deep Archive' },
+      { en: 'EC2 Instance Store', id: 'EC2 Instance Store' },
+      { en: 'Amazon Elastic File System (Amazon EFS)', id: 'Amazon Elastic File System (Amazon EFS)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon EFS is a serverless, elastic NFS file system that can be mounted simultaneously by hundreds or thousands of Linux EC2 instances across multiple Availability Zones and scales automatically.',
+      id: 'Amazon EFS adalah file system NFS serverless yang elastis, bisa di-mount bersamaan oleh banyak instance EC2 Linux lintas beberapa Availability Zone, dan kapasitasnya membesar otomatis.'
+    },
+    wrong: [
+      { en: 'Amazon EBS volumes are tied to a single Availability Zone and generally attach to a single EC2 instance rather than serving as a multi-AZ shared NFS filesystem.', id: 'Volume Amazon EBS terikat pada satu AZ saja, bukan shared NFS multi-AZ.' },
+      { en: 'S3 Glacier Deep Archive is offline cold object archival storage, not a live shared filesystem.', id: 'S3 Glacier Deep Archive adalah arsip objek dingin, bukan file system aktif bersama.' },
+      { en: 'EC2 Instance Store is temporary local storage pinned to a single physical host.', id: 'EC2 Instance Store adalah disk lokal sementara yang terikat ke satu host fisik.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Linux web servers', 'server Linux', 'Shared Linux NFS → Amazon EFS (Windows SMB → FSx)'],
+      ['across three Availability Zones', 'lintas tiga AZ', 'Multi-AZ shared file storage → Amazon EFS'],
+      ['shared POSIX/NFS file directory', 'direktori file NFS bersama', 'Protokol inti Amazon EFS']
+    ],
+    tip: {
+      en: 'Shared elastic Linux NFS across multiple AZs → Amazon EFS | Managed Windows SMB → Amazon FSx',
+      id: 'Shared NFS Linux elastis multi-AZ → Amazon EFS | Windows SMB terkelola → Amazon FSx'
+    }
+  },
+  {
+    id: 'clf-d3-28',
+    domain: 3,
+    task: '3.6',
+    q: {
+      en: 'A hospital runs an on-premises medical imaging application that needs low-latency local access to recent scans while seamlessly backing up and storing the full archive in Amazon S3. Which hybrid storage service provides a local cache bridged to AWS cloud storage?',
+      id: 'Sebuah rumah sakit menjalankan aplikasi pencitraan medis on-premises yang butuh akses lokal berlatensi rendah ke hasil scan terbaru sambil menyimpan seluruh arsipnya ke Amazon S3 secara mulus. Layanan storage hybrid mana yang menyediakan cache lokal yang terhubung ke storage cloud AWS?'
+    },
+    options: [
+      { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' },
+      { en: 'AWS Backup', id: 'AWS Backup' },
+      { en: 'Amazon EFS', id: 'Amazon EFS' },
+      { en: 'AWS Snowball Edge', id: 'AWS Snowball Edge' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Storage Gateway connects on-premises environments to AWS cloud storage (S3, EBS, Glacier) through File, Volume, and Tape Gateways, keeping frequently accessed data cached locally for low latency.',
+      id: 'AWS Storage Gateway menjembatani aplikasi on-premises dengan storage cloud AWS (S3, EBS, Glacier) lewat File/Volume/Tape Gateway sambil menyimpan cache lokal berlatensi rendah untuk data terbaru.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Backup centrally schedules and automates backups across AWS services rather than providing an on-premises local cache gateway.', id: 'AWS Backup mengelola jadwal backup terpusat antar layanan AWS, bukan menyediakan cache lokal on-premises.' },
+      { en: 'Amazon EFS is a cloud-native NFS file system for Linux workloads rather than an on-premises cached hybrid gateway to S3.', id: 'Amazon EFS adalah file system NFS di cloud, bukan gateway cache lokal on-premises ke S3.' },
+      { en: 'AWS Snowball Edge is a physical device for offline bulk migration/edge compute rather than a continuous cached file gateway.', id: 'AWS Snowball Edge untuk transfer massal offline/edge, bukan gateway file cache berkelanjutan.' }
+    ],
+    keywords: [
+      ['on-premises medical imaging application', 'aplikasi on-premises', 'Kebutuhan storage hybrid'],
+      ['local cache bridged to AWS cloud storage', 'cache lokal terhubung ke cloud storage', 'Definisi langsung AWS Storage Gateway']
+    ],
+    tip: {
+      en: 'On-prem apps + local low-latency cache + cloud S3/archive backend → AWS Storage Gateway',
+      id: 'Aplikasi on-prem + cache lokal cepat + backend cloud AWS → AWS Storage Gateway'
+    }
+  },
+  {
+    id: 'clf-d3-29',
+    domain: 3,
+    task: '3.7',
+    q: {
+      en: 'A customer support center wants to automatically convert recorded phone calls into text transcripts, detect whether customers sound positive or frustrated, and translate transcripts into Indonesian. Which combination of AWS AI services accomplishes all three tasks without building custom ML models?',
+      id: 'Sebuah pusat layanan pelanggan ingin otomatis mengubah rekaman telepon menjadi teks transkrip, mendeteksi apakah pelanggan bersikap positif atau kecewa, lalu menerjemahkan transkrip ke bahasa Indonesia. Kombinasi layanan AI AWS mana yang menyelesaikan ketiga tugas ini tanpa melatih model ML sendiri?'
+    },
+    options: [
+      { en: 'Amazon Polly, Amazon Rekognition, and Amazon Kendra', id: 'Amazon Polly, Amazon Rekognition, dan Amazon Kendra' },
+      { en: 'Amazon Transcribe, Amazon Comprehend, and Amazon Translate', id: 'Amazon Transcribe, Amazon Comprehend, dan Amazon Translate' },
+      { en: 'Amazon Textract, Amazon Lex, and Amazon SageMaker AI', id: 'Amazon Textract, Amazon Lex, dan Amazon SageMaker AI' },
+      { en: 'Amazon Kinesis, AWS Glue, and Amazon Redshift', id: 'Amazon Kinesis, AWS Glue, dan Amazon Redshift' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Transcribe converts speech to text, Amazon Comprehend performs NLP sentiment and entity analysis on text, and Amazon Translate translates text across languages—all as managed APIs without custom ML training.',
+      id: 'Amazon Transcribe mengubah suara menjadi teks, Amazon Comprehend melakukan analisis sentimen/NLP pada teks, dan Amazon Translate menerjemahkan bahasa—semuanya siap pakai via API.'
+    },
+    wrong: [
+      { en: 'Polly converts text to speech (reverse of transcribe), Rekognition analyzes images/video, and Kendra is enterprise search.', id: 'Polly mengubah teks jadi suara (kebalikan Transcribe), Rekognition untuk gambar/video, dan Kendra untuk enterprise search.' },
+      { en: '', id: '' },
+      { en: 'Textract extracts text from scanned documents/forms, Lex builds chatbots, and SageMaker AI is for building custom ML models.', id: 'Textract untuk dokumen pindaian/OCR, Lex untuk chatbot, dan SageMaker AI untuk melatih model ML custom.' },
+      { en: 'Kinesis, Glue, and Redshift are data analytics and warehousing services, not speech/NLP/translation AI APIs.', id: 'Kinesis, Glue, dan Redshift adalah layanan analitik data, bukan API speech/NLP/terjemahan.' }
+    ],
+    keywords: [
+      ['recorded phone calls into text', 'rekaman telepon jadi teks', 'Speech-to-text → Amazon Transcribe'],
+      ['positive or frustrated', 'sentimen positif atau kecewa', 'Sentiment analysis → Amazon Comprehend'],
+      ['translate transcripts', 'terjemahkan transkrip', 'Terjemahan bahasa → Amazon Translate']
+    ],
+    tip: {
+      en: 'Speech→Text = Transcribe | Sentiment/NLP = Comprehend | Translate = Translate | Text→Speech = Polly',
+      id: 'Suara→Teks = Transcribe | Sentimen/NLP = Comprehend | Terjemah = Translate | Teks→Suara = Polly'
+    }
+  },
+  {
+    id: 'clf-d3-30',
+    domain: 3,
+    task: '3.7',
+    q: {
+      en: 'A data analyst needs to run ad-hoc SQL queries directly against terabytes of CSV and Parquet sales logs stored in Amazon S3 without provisioning servers or loading data into a database first. Which AWS analytics service should the analyst use?',
+      id: 'Seorang analis data perlu menjalankan query SQL ad-hoc langsung terhadap terabyte log penjualan CSV dan Parquet di Amazon S3 tanpa menyiapkan server atau memuat data ke database dulu. Layanan analitik AWS mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'Amazon EMR', id: 'Amazon EMR' },
+      { en: 'Amazon Athena', id: 'Amazon Athena' },
+      { en: 'Amazon Kinesis', id: 'Amazon Kinesis' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Athena is an interactive, serverless query service that lets you analyze data directly in Amazon S3 using standard SQL—paying only per query based on data scanned, with no servers or ETL load required.',
+      id: 'Amazon Athena adalah layanan query interaktif serverless untuk menjalankan SQL standar langsung di file Amazon S3—bayar sesuai data yang dipindai tanpa mengelola server atau memuat ke database.'
+    },
+    wrong: [
+      { en: 'Amazon Redshift is a data warehouse where data is typically loaded into tables for structured petabyte analytics rather than quick ad-hoc serverless S3 queries.', id: 'Amazon Redshift adalah data warehouse untuk analitik terstruktur, bukan sekadar query ad-hoc langsung di file S3 tanpa server.' },
+      { en: 'Amazon EMR provisions big-data Hadoop/Spark clusters, adding cluster management overhead unnecessary for simple SQL on S3.', id: 'Amazon EMR menjalankan cluster big data Hadoop/Spark yang lebih kompleks untuk sekadar SQL ad-hoc di S3.' },
+      { en: '', id: '' },
+      { en: 'Amazon Kinesis ingests and processes real-time streaming data rather than querying stored S3 files with SQL.', id: 'Amazon Kinesis menangkap dan mengolah data streaming real-time, bukan query SQL file S3.' }
+    ],
+    keywords: [
+      ['ad-hoc SQL queries directly against', 'query SQL ad-hoc langsung', 'Serverless SQL di S3 → Amazon Athena'],
+      ['stored in Amazon S3 without provisioning servers', 'file di S3 tanpa server', 'Ciri khas Amazon Athena']
+    ],
+    tip: {
+      en: 'Serverless ad-hoc SQL queries directly on S3 files → Amazon Athena',
+      id: 'Query SQL ad-hoc serverless langsung di file S3 → Amazon Athena'
+    }
+  },
+  {
+    id: 'clf-d3-31',
+    domain: 3,
+    task: '3.7',
+    q: {
+      en: 'A ride-hailing platform wants to ingest millions of real-time GPS location events per second from drivers, clean and transform raw datasets via serverless ETL, and visualize business KPIs in interactive BI dashboards. Which trio of AWS services matches these three steps?',
+      id: 'Sebuah platform transportasi online ingin menangkap jutaan event lokasi GPS real-time per detik dari pengemudi, membersihkan dan mengubah dataset mentah via ETL serverless, lalu menampilkan KPI bisnis di dashboard BI interaktif. Tiga layanan AWS mana yang sesuai untuk ketiga langkah ini?'
+    },
+    options: [
+      { en: 'Amazon S3, Amazon EBS, and Amazon EFS', id: 'Amazon S3, Amazon EBS, dan Amazon EFS' },
+      { en: 'AWS DMS, AWS SCT, and Amazon RDS', id: 'AWS DMS, AWS SCT, dan Amazon RDS' },
+      { en: 'Amazon Lex, Amazon Polly, and Amazon Textract', id: 'Amazon Lex, Amazon Polly, dan Amazon Textract' },
+      { en: 'Amazon Kinesis, AWS Glue, and Amazon Quick (QuickSight)', id: 'Amazon Kinesis, AWS Glue, dan Amazon Quick (QuickSight)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Kinesis ingests real-time streaming telemetry at scale, AWS Glue provides serverless ETL and a Data Catalog to clean/transform data, and Amazon Quick (including Amazon QuickSight) builds interactive BI dashboards.',
+      id: 'Amazon Kinesis menangkap data streaming real-time berskala besar, AWS Glue melakukan ETL serverless dan Data Catalog, serta Amazon Quick (termasuk QuickSight) membangun dashboard BI interaktif.'
+    },
+    wrong: [
+      { en: 'S3, EBS, and EFS are storage services, not streaming ingestion, serverless ETL, and BI visualization tools.', id: 'S3, EBS, dan EFS adalah layanan storage, bukan streaming, ETL serverless, dan dashboard BI.' },
+      { en: 'DMS, SCT, and RDS handle database migration and relational storage rather than real-time streaming and BI dashboards.', id: 'DMS, SCT, dan RDS untuk migrasi dan database relasional, bukan streaming real-time dan BI.' },
+      { en: 'Lex, Polly, and Textract are AI APIs for chatbots, voice synthesis, and OCR rather than streaming/ETL/BI.', id: 'Lex, Polly, dan Textract adalah API AI untuk chatbot, suara, dan OCR, bukan streaming/ETL/BI.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['real-time GPS location events', 'event lokasi real-time', 'Real-time streaming → Amazon Kinesis'],
+      ['serverless ETL', 'ETL serverless', 'Transformasi data → AWS Glue'],
+      ['interactive BI dashboards', 'dashboard BI interaktif', 'Visualisasi bisnis → Amazon Quick / QuickSight']
+    ],
+    tip: {
+      en: 'Real-time streaming = Kinesis | Serverless ETL = Glue | BI dashboards = Quick / QuickSight',
+      id: 'Streaming real-time = Kinesis | ETL serverless = Glue | Dashboard BI = Quick / QuickSight'
+    }
+  },
+  {
+    id: 'clf-d3-32',
+    domain: 3,
+    task: '3.7',
+    q: {
+      en: 'A data science team wants a comprehensive AWS platform to prepare training datasets, train custom deep learning models on GPU clusters, tune hyperparameters, and deploy production endpoints. Which AWS service should they use?',
+      id: 'Sebuah tim data science ingin platform AWS lengkap untuk menyiapkan dataset latih, melatih model deep learning custom di cluster GPU, menyetel hyperparameter, dan men-deploy endpoint produksi. Layanan AWS mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Amazon SageMaker AI', id: 'Amazon SageMaker AI' },
+      { en: 'Amazon Lex', id: 'Amazon Lex' },
+      { en: 'Amazon Rekognition', id: 'Amazon Rekognition' },
+      { en: 'Amazon Athena', id: 'Amazon Athena' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon SageMaker AI is AWS end-to-end machine learning platform for building, training, tuning, and deploying custom ML and deep learning models at scale.',
+      id: 'Amazon SageMaker AI adalah platform machine learning lengkap dari AWS untuk membangun, melatih, menyetel, dan men-deploy model ML/deep learning custom berskala besar.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon Lex is a managed conversational chatbot service, not a general custom model training platform.', id: 'Amazon Lex adalah layanan pembuat chatbot, bukan platform melatih model deep learning custom.' },
+      { en: 'Amazon Rekognition is a pre-trained computer vision API for images and video rather than a custom ML training workbench.', id: 'Amazon Rekognition adalah API visi komputer siap pakai, bukan platform melatih model custom.' },
+      { en: 'Amazon Athena runs serverless SQL queries on S3 rather than training GPU deep learning models.', id: 'Amazon Athena menjalankan query SQL di S3, bukan melatih model deep learning di GPU.' }
+    ],
+    keywords: [
+      ['train custom deep learning models', 'melatih model deep learning custom', 'Platform ML custom → Amazon SageMaker AI'],
+      ['deploy production endpoints', 'deploy endpoint produksi', 'Siklus ML penuh di SageMaker AI']
+    ],
+    tip: {
+      en: 'Build, train, tune & deploy custom ML models → Amazon SageMaker AI',
+      id: 'Bangun, latih, setel & deploy model ML custom → Amazon SageMaker AI'
+    }
+  },
+  {
+    id: 'clf-d3-33',
+    domain: 3,
+    task: '3.8',
+    q: {
+      en: 'An order-processing web frontend needs to decouple itself from a slower fulfillment backend so that sudden order spikes are buffered safely without losing orders. Separately, the team wants to send instant SMS and email alerts to multiple subscribers whenever a high-value order arrives. Which pair of services fits BEST?',
+      id: 'Frontend pemrosesan pesanan ingin dipisahkan (decouple) dari backend pemenuhan yang lebih lambat agar lonjakan pesanan tertampung aman tanpa hilang. Secara terpisah, tim ingin mengirim peringatan SMS dan email seketika ke banyak pelanggan setiap ada pesanan bernilai besar. Pasangan layanan mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon SES and Amazon Connect', id: 'Amazon SES dan Amazon Connect' },
+      { en: 'Amazon SQS and Amazon SNS', id: 'Amazon SQS dan Amazon SNS' },
+      { en: 'AWS CodeBuild and AWS X-Ray', id: 'AWS CodeBuild dan AWS X-Ray' },
+      { en: 'AWS Amplify and AWS AppSync', id: 'AWS Amplify dan AWS AppSync' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon SQS (Simple Queue Service) decouples and buffers messages between microservices (pull model), while Amazon SNS (Simple Notification Service) provides pub/sub push notifications via SMS, email, mobile push, or fan-out.',
+      id: 'Amazon SQS (antrean pesan) memisahkan dan menampung pesan antar microservices agar aman saat lonjakan, sedangkan Amazon SNS (pub/sub) mengirim notifikasi instan lewat SMS, email, atau fan-out ke banyak subscriber.'
+    },
+    wrong: [
+      { en: 'Amazon SES sends transactional/bulk email and Connect is a cloud contact center; neither decouples microservices with queues.', id: 'Amazon SES untuk kirim email massal/transaksional dan Connect adalah call center, bukan antrean decoupling microservices.' },
+      { en: '', id: '' },
+      { en: 'CodeBuild compiles code and X-Ray traces microservice latency rather than queuing orders or sending SMS alerts.', id: 'CodeBuild untuk compile kode dan X-Ray untuk tracing, bukan antrean pesan atau notifikasi SMS.' },
+      { en: 'Amplify and AppSync build frontend web/mobile apps and GraphQL APIs rather than backend queuing and pub/sub SMS alerts.', id: 'Amplify dan AppSync untuk frontend web/mobile dan GraphQL, bukan antrean pesan dan pub/sub SMS.' }
+    ],
+    keywords: [
+      ['decouple itself', 'memisahkan komponen (decouple)', 'Antrean pesan → Amazon SQS'],
+      ['buffered safely without losing orders', 'tampung aman tanpa hilang', 'Message queue → Amazon SQS'],
+      ['instant SMS and email alerts to multiple subscribers', 'peringatan SMS/email ke banyak subscriber', 'Pub/sub push → Amazon SNS']
+    ],
+    tip: {
+      en: 'Decouple / buffer queue = Amazon SQS | Pub/sub alerts (SMS, email, fan-out) = Amazon SNS',
+      id: 'Antrean decouple / buffer = Amazon SQS | Notifikasi pub/sub (SMS, email) = Amazon SNS'
+    }
+  },
+  {
+    id: 'clf-d3-34',
+    domain: 3,
+    task: '3.8',
+    q: {
+      en: 'A distributed engineering team wants to automate its CI/CD release workflow (build, test, deploy) and also trace requests across microservices to diagnose latency bottlenecks. Which combination of AWS developer tools should they adopt?',
+      id: 'Sebuah tim engineering terdistribusi ingin mengotomatisasi alur rilis CI/CD (build, test, deploy) sekaligus melacak permintaan lintas microservices untuk menemukan sumber bottleneck latensi. Kombinasi alat developer AWS mana yang harus mereka pakai?'
+    },
+    options: [
+      { en: 'AWS Step Functions and Amazon EventBridge', id: 'AWS Step Functions dan Amazon EventBridge' },
+      { en: 'Amazon WorkSpaces and Amazon AppStream 2.0', id: 'Amazon WorkSpaces dan Amazon AppStream 2.0' },
+      { en: 'AWS CodePipeline, AWS CodeBuild, and AWS X-Ray', id: 'AWS CodePipeline, AWS CodeBuild, dan AWS X-Ray' },
+      { en: 'Amazon Connect and Amazon SES', id: 'Amazon Connect dan Amazon SES' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS CodePipeline orchestrates continuous integration and delivery (CI/CD) release stages, AWS CodeBuild compiles source code and runs unit tests, and AWS X-Ray provides distributed tracing to analyze and debug microservice latency.',
+      id: 'AWS CodePipeline mengotomatisasi alur CI/CD, AWS CodeBuild mengompilasi kode dan menjalankan unit test, serta AWS X-Ray menyediakan distributed tracing untuk mendiagnosis bottleneck microservices.'
+    },
+    wrong: [
+      { en: 'Step Functions and EventBridge are application integration services for runtime workflows and events, not CI/CD build pipelines and code tracing.', id: 'Step Functions dan EventBridge adalah layanan integrasi aplikasi, bukan pipeline CI/CD dan distributed tracing.' },
+      { en: 'WorkSpaces and AppStream 2.0 are end-user computing services for virtual desktops and app streaming.', id: 'WorkSpaces dan AppStream 2.0 adalah layanan end-user computing (desktop virtual & streaming aplikasi).' },
+      { en: '', id: '' },
+      { en: 'Connect and SES are business application services for contact centers and email sending.', id: 'Connect dan SES adalah layanan aplikasi bisnis untuk call center dan pengiriman email.' }
+    ],
+    keywords: [
+      ['automate its CI/CD release workflow (build, test, deploy)', 'otomatisasi CI/CD build/test/deploy', 'AWS CodePipeline + AWS CodeBuild'],
+      ['trace requests across microservices', 'lacak request lintas microservices', 'Distributed tracing → AWS X-Ray']
+    ],
+    tip: {
+      en: 'CI/CD release = CodePipeline | Compile & test = CodeBuild | Trace microservices = AWS X-Ray',
+      id: 'Alur CI/CD = CodePipeline | Compile & test = CodeBuild | Tracing microservices = AWS X-Ray'
+    }
+  },
+  {
+    id: 'clf-d3-35',
+    domain: 3,
+    task: '3.8',
+    q: {
+      en: 'A company hires remote contractors who need full persistent Windows virtual desktops in the cloud, while another department only needs to stream a single CAD desktop application into a web browser without local installation. Which pair of AWS End-User Computing services fits these two use cases?',
+      id: 'Sebuah perusahaan merekrut kontraktor remote yang butuh desktop virtual Windows penuh di cloud, sementara departemen lain hanya perlu melakukan streaming satu aplikasi desktop CAD ke browser web tanpa instalasi lokal. Pasangan layanan End-User Computing AWS mana yang cocok?'
+    },
+    options: [
+      { en: 'Amazon EC2 and AWS Lambda', id: 'Amazon EC2 dan AWS Lambda' },
+      { en: 'AWS Amplify and AWS IoT Core', id: 'AWS Amplify dan AWS IoT Core' },
+      { en: 'Amazon Connect and Amazon Cognito', id: 'Amazon Connect dan Amazon Cognito' },
+      { en: 'Amazon WorkSpaces and Amazon AppStream 2.0', id: 'Amazon WorkSpaces dan Amazon AppStream 2.0' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon WorkSpaces delivers managed virtual desktops (DaaS) for Windows or Linux, whereas Amazon AppStream 2.0 streams individual desktop applications directly to a browser without local installation. (For secure browser-only access to internal web apps, AWS offers Amazon WorkSpaces Secure Browser.)',
+      id: 'Amazon WorkSpaces menyediakan desktop virtual terkelola (Windows/Linux), sedangkan Amazon AppStream 2.0 men-streaming aplikasi desktop tertentu langsung ke browser tanpa install lokal.'
+    },
+    wrong: [
+      { en: 'EC2 and Lambda are general compute services rather than managed virtual desktop and application streaming services.', id: 'EC2 dan Lambda adalah compute umum, bukan layanan desktop virtual dan streaming aplikasi terkelola.' },
+      { en: 'Amplify hosts frontend web/mobile apps and IoT Core connects IoT devices, not end-user desktops.', id: 'Amplify untuk web/mobile dan IoT Core untuk perangkat IoT, bukan desktop virtual.' },
+      { en: 'Connect is a cloud contact center and Cognito handles app user authentication.', id: 'Connect adalah cloud contact center dan Cognito untuk autentikasi pengguna aplikasi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['full persistent Windows virtual desktops', 'desktop virtual Windows penuh', 'DaaS → Amazon WorkSpaces'],
+      ['stream a single CAD desktop application into a web browser', 'streaming aplikasi desktop ke browser', 'App streaming → Amazon AppStream 2.0']
+    ],
+    tip: {
+      en: 'Virtual desktop = WorkSpaces | Stream desktop app = AppStream 2.0 | Secure browser for internal web = WorkSpaces Secure Browser',
+      id: 'Desktop virtual = WorkSpaces | Stream aplikasi desktop = AppStream 2.0 | Browser aman web internal = WorkSpaces Secure Browser'
+    }
+  },
+  {
+    id: 'clf-d3-36',
+    domain: 3,
+    task: '3.8',
+    q: {
+      en: 'A smart-agriculture startup deploys 500,000 soil moisture sensors across farms that must securely connect over MQTT, send telemetry into AWS, and be managed at scale, while the company also builds a quick web dashboard for farmers with built-in hosting and authentication. Which two AWS services fit BEST?',
+      id: 'Sebuah startup pertanian pintar memasang 500.000 sensor kelembapan tanah yang harus terhubung aman lewat MQTT, mengirim telemetri ke AWS, dan dikelola dalam skala besar, sementara perusahaan juga membangun web dashboard cepat untuk petani dengan hosting dan autentikasi terintegrasi. Dua layanan AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'AWS IoT Core and AWS Amplify', id: 'AWS IoT Core dan AWS Amplify' },
+      { en: 'AWS Outposts and Amazon Lightsail', id: 'AWS Outposts dan Amazon Lightsail' },
+      { en: 'Amazon SES and Amazon SQS', id: 'Amazon SES dan Amazon SQS' },
+      { en: 'AWS Direct Connect and Amazon Route 53', id: 'AWS Direct Connect dan Amazon Route 53' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS IoT Core securely connects and manages billions of IoT devices via MQTT/HTTPS and routes their messages to AWS services, while AWS Amplify accelerates building and hosting full-stack frontend web and mobile apps.',
+      id: 'AWS IoT Core menghubungkan dan mengelola miliaran perangkat IoT secara aman via MQTT/HTTPS, sedangkan AWS Amplify mempercepat pembangunan dan hosting aplikasi frontend web & mobile full-stack.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Outposts installs on-premises hardware racks and Lightsail is a simple VPS—neither is built for 500,000 MQTT IoT sensors.', id: 'Outposts adalah rak hardware on-premises dan Lightsail adalah VPS sederhana, bukan platform 500.000 sensor MQTT.' },
+      { en: 'SES sends email and SQS queues messages; neither provides an IoT device broker or frontend web hosting platform.', id: 'SES untuk email dan SQS untuk antrean pesan, bukan broker perangkat IoT atau hosting frontend.' },
+      { en: 'Direct Connect provides private fiber links and Route 53 provides DNS rather than IoT device management and rapid frontend hosting.', id: 'Direct Connect adalah jalur fiber privat dan Route 53 adalah DNS, bukan manajemen IoT dan hosting frontend.' }
+    ],
+    keywords: [
+      ['500,000 soil moisture sensors', '500.000 sensor IoT', 'Kelola perangkat IoT skala besar → AWS IoT Core'],
+      ['connect over MQTT', 'koneksi lewat MQTT', 'Protokol inti AWS IoT Core'],
+      ['quick web dashboard for farmers with built-in hosting', 'bangun & host web frontend cepat', 'Frontend web/mobile → AWS Amplify']
+    ],
+    tip: {
+      en: 'Manage billions of IoT sensors (MQTT) → AWS IoT Core | Rapid frontend web/mobile hosting → AWS Amplify',
+      id: 'Kelola sensor IoT (MQTT) → AWS IoT Core | Bangun & host web/mobile cepat → AWS Amplify'
+    }
   }
 ];
 if (window.TRACK_CLF) {
