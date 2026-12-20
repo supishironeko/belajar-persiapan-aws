@@ -45,7 +45,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'A composite alarm can directly execute both the SNS notification and the EC2 reboot action without any other service.', id: 'Composite alarm dapat langsung menjalankan notifikasi SNS sekaligus aksi reboot EC2 tanpa layanan lain.' },
-      { en: 'A composite alarm can trigger SNS notifications and Systems Manager OpsItems/incidents, but cannot directly run EC2 actions; invoke a Lambda function or EventBridge rule from the composite alarm to reboot the instance.', id: 'Composite alarm hanya bisa memicu notifikasi SNS dan Systems Manager OpsItems/incidents, bukan aksi EC2 langsung; panggil fungsi Lambda atau EventBridge rule dari composite alarm untuk me-reboot instance.' },
+      { en: 'A composite alarm can trigger SNS notifications and Systems Manager OpsItems/incidents, but cannot directly run EC2 actions; use an EventBridge rule that matches the composite alarm state change (or a Lambda function subscribed to the SNS topic) to reboot the instance.', id: 'Composite alarm hanya bisa memicu notifikasi SNS dan Systems Manager OpsItems/incidents, bukan aksi EC2 langsung; pakai EventBridge rule yang menangkap perubahan state composite alarm (atau Lambda yang subscribe ke topik SNS) untuk me-reboot instance.' },
       { en: 'Composite alarms cannot combine alarms from different AWS namespaces such as EC2 and Application Load Balancer.', id: 'Composite alarm tidak dapat menggabungkan alarm dari namespace AWS yang berbeda seperti EC2 dan Application Load Balancer.' },
       { en: 'Composite alarms only evaluate metrics at 1-second resolution and require CloudWatch Anomaly Detection to be enabled first.', id: 'Composite alarm hanya mengevaluasi metrik beresolusi 1 detik dan mewajibkan CloudWatch Anomaly Detection aktif terlebih dahulu.' }
     ],
@@ -1714,23 +1714,23 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Backup and Restore.', id: 'Backup and Restore.' },
       { en: 'Multi-site Active/Active at 100% production capacity in both Regions.', id: 'Multi-site Active/Active dengan kapasitas produksi 100% di kedua Region.' },
-      { en: 'Pilot Light (continuous data replication active in us-west-2, with core compute turned off or scaled to zero until failover) or Warm Standby (minimal scaled-down version always running, ready to scale up in minutes).', id: 'Pilot Light (replikasi data kontinu aktif di us-west-2 dengan compute dimatikan sampai failover) atau Warm Standby (versi skala kecil selalu menyala, siap scale-up dalam hitungan menit).' },
-      { en: 'Single-AZ local EBS snapshots stored only in us-east-1.', id: 'Snapshot EBS lokal Single-AZ yang hanya disimpan di us-east-1.' }
+      { en: 'Warm Standby: continuous data replication plus a scaled-down but fully working copy of the stack always running in us-west-2, scaled up at failover.', id: 'Warm Standby: replikasi data terus-menerus plus salinan stack versi kecil yang selalu menyala di us-west-2, tinggal di-scale up saat failover.' },
+      { en: 'Pilot Light: continuous data replication in us-west-2, with application servers kept off and provisioned only at failover.', id: 'Pilot Light: replikasi data terus-menerus di us-west-2, server aplikasi dimatikan dan baru dinyalakan saat failover.' }
     ],
     answer: 2,
     why: {
-      en: 'With continuous DB replication (meeting RPO < 5 min) and either a Warm Standby (minimal scaled-down stack running, scaling up rapidly to meet a 15-minute RTO) or Pilot Light, you achieve tight RTO/RPO at significantly lower cost than full Multi-site Active/Active.',
-      id: 'Dengan replikasi database berkelanjutan (RPO < 5 menit) serta Warm Standby (versi skala kecil selalu aktif, tinggal scale-up cepat demi RTO 15 menit) atau Pilot Light, target RTO/RPO ketat tercapai dengan biaya jauh lebih hemat daripada Active/Active penuh.'
+      en: 'Warm Standby keeps data replicating continuously (RPO under 5 minutes) and a small working copy of the whole stack already running, so failover only needs a scale-up that fits a 15-minute RTO. It costs much less than full Multi-site Active/Active.',
+      id: 'Warm Standby menjaga replikasi data terus jalan (RPO < 5 menit) dan salinan kecil seluruh stack sudah menyala, jadi saat failover tinggal scale-up, cukup untuk RTO 15 menit. Biayanya jauh lebih hemat daripada Active/Active penuh.'
     },
     wrong: [
       { en: 'Backup and Restore has the lowest cost but typically takes hours to restore infrastructure and data, missing a 15-minute RTO and 5-minute RPO.', id: 'Backup and Restore paling murah, tetapi pemulihannya biasanya memakan waktu berjam-jam sehingga gagal memenuhi RTO 15 menit dan RPO 5 menit.' },
       { en: 'Full 100% Multi-site Active/Active achieves near-zero RTO/RPO but violates the requirement to keep standby compute costs lower than full dual-Region capacity.', id: 'Multi-site Active/Active 100% berbiaya paling mahal dan melanggar syarat menjaga biaya compute standby lebih rendah.' },
       { en: '', id: '' },
-      { en: 'Snapshots kept only in us-east-1 provide zero protection against a us-east-1 Region outage.', id: 'Snapshot yang hanya disimpan di us-east-1 tidak melindungi sama sekali saat Region us-east-1 padam.' }
+      { en: 'Pilot Light meets the RPO, but application servers must be started and configured during failover, which usually takes tens of minutes, so a 15-minute RTO is at risk.', id: 'Pilot Light memenuhi RPO, tapi server aplikasi harus dinyalakan dan disiapkan saat failover, biasanya puluhan menit, jadi RTO 15 menit berisiko lewat.' }
     ],
     keywords: [
       ['RTO of 15 minutes and an RPO of under 5 minutes', 'RTO menit + RPO < 5 menit', 'Terlalu cepat untuk Backup & Restore'],
-      ['keep standby compute costs lower than running full production capacity', 'lebih hemat dari Active/Active penuh', 'Warm Standby / Pilot Light']
+      ['keep standby compute costs lower than running full production capacity', 'lebih hemat dari Active/Active penuh', 'Warm Standby']
     ],
     tip: {
       en: 'DR ladder: Backup & Restore (hrs, cheapest) → Pilot Light (tens of min) → Warm Standby (min) → Active/Active (near-zero, costliest)',
