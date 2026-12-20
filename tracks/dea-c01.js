@@ -138,6 +138,128 @@ window.TRACK_DEA = {
           s: ['AWS Lambda', 'Amazon EFS', 'AWS SAM', 'AWS CloudFormation', 'AWS CDK', 'AWS CodePipeline', 'AWS CodeBuild', 'AWS CodeDeploy', 'AWS CLI']
         }
       ]
+    },
+    {
+      id: 'dea-d2',
+      n: 2,
+      name: 'Data Store Management',
+      idn: 'Manajemen Data Store',
+      weight: '26%',
+      one: 'Pilih data store tepat (Redshift, S3 lake, DynamoDB, RDS/Aurora, OpenSearch, MemoryDB, Iceberg), kelola Data Catalog, siklus hidup data, serta desain skema & vektor.',
+      to: 'Data yang tertata, terkatalog, dan punya skema rapi siap diotomasi, dianalisis, dipantau, dan dicek kualitasnya di Domain 3.',
+      intro: 'Domain kedua (26%) fokus pada cara menyimpan dan merapikan data agar query cepat, biaya hemat, dan skema siap berkembang: pemilihan data store purpose-built, katalog teknis & bisnis, load/unload & lifecycle, hingga pemodelan data, open table format (Iceberg), dan vector indexing.',
+      from: '<b>Domain 1:</b> data mentah dan hasil ETL (Parquet/ORC/Iceberg) mengalir masuk dari Kinesis, Firehose, Glue, EMR, dan DMS ke data store pilihanmu.',
+      next: '<b>Domain 3:</b> tabel di Data Catalog, Redshift, dan S3 data lake menjadi sumber utama untuk otomasi pipeline, query Athena/Spark, visualisasi, dan pengecekan kualitas data.',
+      flows: [
+        {
+          t: 'Memilih & menghubungkan ekosistem penyimpanan data AWS',
+          s: [
+            ['Data Lake (S3)', 'Parquet/ORC + Apache Iceberg / S3 Tables + Lake Formation'],
+            ['Data Warehouse', 'Redshift (RA3 / Serverless) · Spectrum ke S3 · Federated ke RDS'],
+            ['Operasional & Cache', 'RDS/Aurora (SQL + pgvector) · DynamoDB (NoSQL) · MemoryDB'],
+            ['Search & Vektor', 'OpenSearch Service (teks/log/vektor) · Aurora pgvector (HNSW/IVF)'],
+            ['Katalog Data', 'Glue Data Catalog (teknis) · SageMaker Catalog (bisnis)']
+          ],
+          lp: '<b>Pola klasik Redshift:</b> pakai <b>COPY</b> dari S3 (file terpecah / manifest) untuk muat paralel, <b>UNLOAD</b> ke S3 (Parquet) untuk ekspor paralel, dan <b>Spectrum</b> untuk query langsung ke S3 tanpa menyalin data.'
+        },
+        {
+          t: 'Siklus hidup data dari ingest hingga arsip / hapus',
+          s: [
+            ['Hot / Aktif', 'S3 Standard · DynamoDB aktif · Redshift RA3 / Serverless'],
+            ['Aging / Tiering', 'S3 Lifecycle → Intelligent-Tiering / Standard-IA / Glacier'],
+            ['Auto-Expire', 'S3 Lifecycle Expiration · DynamoDB TTL (gratis WCU) + Streams'],
+            ['Kepatuhan & DR', 'Iceberg DELETE/MERGE · S3 Versioning/Object Lock · PITR · Backup']
+          ],
+          lp: '<b>Hemat biaya DynamoDB:</b> aktifkan <b>DynamoDB TTL</b> agar item kadaluwarsa dihapus otomatis di latar belakang <b>tanpa memakan WCU</b> — bisa dipadukan dengan DynamoDB Streams untuk arsip ke S3.'
+        }
+      ],
+      tasks: [
+        {
+          c: '2.1',
+          t: 'Memilih dan mengonfigurasi data store yang tepat',
+          d: 'Menentukan data store sesuai biaya, performa, dan pola akses; remote access Redshift, manajemen lock, Apache Iceberg, migrasi, serta indeks vektor (HNSW vs IVF).',
+          p: [
+            '<b>Data Warehouse, Data Lake, NoSQL &amp; In-Memory</b>: pilih <b>Amazon Redshift</b> (<b>Provisioned RA3</b> dengan pemisahan compute-storage vs <b>Redshift Serverless</b> untuk beban fluktuatif; atur <b>WLM</b> dan <b>Concurrency Scaling</b> untuk lonjakan query), <b>Amazon S3 Data Lake + Lake Formation</b>, <b>Amazon DynamoDB</b> (<b>On-Demand</b> vs <b>Provisioned</b>, <i>partition key</i> + <i>sort key</i>, <b>GSI</b> bisa dibuat kapan saja vs <b>LSI hanya bisa dibuat saat tabel pertama kali dibuat</b>), <b>Amazon RDS / Aurora</b>, <b>Amazon OpenSearch Service</b> (full-text search &amp; log real-time), <b>Amazon MemoryDB</b> (kini kompatibel Valkey/Redis OSS dengan durabilitas multi-AZ untuk akses key/value mikrodetik–milidetik), serta <b>Amazon EMR</b>.',
+            '<b>Akses Remote, Migrasi &amp; Integrasi Transfer</b>: di Redshift, pakai <b>Redshift Spectrum</b> untuk query data langsung di S3, <b>Redshift Federated Queries</b> untuk query live ke RDS/Aurora PostgreSQL &amp; MySQL tanpa ETL, <b>Redshift Materialized Views</b> (dengan <i>auto refresh</i>) untuk mempercepat query berulang, dan <b>Redshift Data Sharing</b> untuk berbagi data lintas cluster/akun tanpa salin data. Integrasikan transfer file dari mitra memakai <b>AWS Transfer Family</b> (SFTP/FTPS/FTP/AS2 langsung ke S3/EFS), <b>AWS DataSync</b>, atau <b>AWS Data Exchange</b>. <i>Catatan:</i> sebagian besar perangkat <i>AWS Snow Family</i> tidak lagi ditawarkan ke pelanggan baru — jangan pilih untuk desain baru bila ada opsi transfer online seperti DataSync.',
+            '<b>Manajemen Lock &amp; Open Table Formats (Apache Iceberg)</b>: cegah query saling tunggu (<i>deadlock/blocking</i>) di Redshift dengan memeriksa tabel sistem <code>STV_LOCKS</code> dan memutus sesi bermasalah lewat <code>PG_TERMINATE_BACKEND</code> (di RDS/Aurora gunakan level isolasi tepat &amp; monitor lock). Untuk transaksi data lake skala besar di S3, gunakan <b>Apache Iceberg</b> (mendukung <b>ACID</b> <code>INSERT/UPDATE/DELETE/MERGE</code>, <b>time travel</b>, dan <i>schema evolution</i>) atau <b>Amazon S3 Tables</b> (tabel Apache Iceberg terkelola penuh dengan kompaksi otomatis).',
+            '<b>Vector Index Types (HNSW vs IVF)</b>: untuk pencarian kemiripan semantik (AI/RAG) pada database vektor seperti <b><code>pgvector</code> di Amazon Aurora PostgreSQL</b> atau OpenSearch: <b>HNSW (Hierarchical Navigable Small Worlds)</b> memakai struktur graf bertingkat yang sangat cepat dan akurasi (<i>recall</i>) tinggi tanpa perlu fase training, tetapi <b>memakan memori (RAM) lebih besar</b>; sedangkan <b>IVF / IVFFlat (Inverted File Index)</b> mengelompokkan vektor ke klaster sehingga <b>hemat memori</b> dan build cepat, tetapi butuh fase training klaster dan akurasinya bergantung pada jumlah <i>probe</i>.',
+            '<b>Tabel Keputusan Data Store AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Model &amp; Pola Akses</th><th>Kekuatan Utama</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon Redshift</td><td data-l="Model &amp; Pola Akses">Data Warehouse OLAP kolumnar (MPP)</td><td data-l="Kekuatan Utama">Provisioned RA3 / Serverless, Spectrum ke S3, Federated Query, Materialized Views, Data Sharing</td><td data-l="Kapan Dipilih">Query analitik SQL kompleks, agregasi &amp; join besar, serta dashboard BI rutin</td></tr><tr><td data-l="Layanan">Amazon DynamoDB</td><td data-l="Model &amp; Pola Akses">NoSQL key-value &amp; document serverless</td><td data-l="Kekuatan Utama">Latensi ms tunggal, On-Demand/Provisioned, GSI/LSI, TTL, Streams, Global Tables</td><td data-l="Kapan Dipilih">Akses operasional berkecepatan tinggi berbasis key, traffic tak terduga, skala tak terbatas</td></tr><tr><td data-l="Layanan">Amazon RDS / Aurora</td><td data-l="Model &amp; Pola Akses">Relasional OLTP (SQL + ACID)</td><td data-l="Kekuatan Utama">Multi-AZ HA, Read Replicas, RDS Proxy, Aurora Serverless v2, <b>pgvector (HNSW/IVFFlat)</b></td><td data-l="Kapan Dipilih">Transaksi bisnis relasional kompleks, foreign key, atau hybrid SQL + vector search</td></tr><tr><td data-l="Layanan">Amazon S3 Data Lake</td><td data-l="Model &amp; Pola Akses">Object storage + Parquet/ORC/Iceberg</td><td data-l="Kekuatan Utama">Termurah di skala petabyte, query via Athena/EMR/Glue/Spectrum, izin via Lake Formation</td><td data-l="Kapan Dipilih">Simpan seluruh data mentah &amp; olahan terpusat untuk multi-engine analitik &amp; ML</td></tr><tr><td data-l="Layanan">Amazon OpenSearch Service</td><td data-l="Model &amp; Pola Akses">Search engine indeks terbalik &amp; vektor</td><td data-l="Kekuatan Utama">Full-text search, analitik log near real-time, k-NN vector search, OpenSearch Dashboards</td><td data-l="Kapan Dipilih">Pencarian teks bebas, eksplorasi log aplikasi/keamanan real-time, dan analitik operasional</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['query S3 directly from Redshift without loading data', '→ Amazon Redshift Spectrum'],
+            ['query live Aurora/RDS PostgreSQL tables from Redshift', '→ Amazon Redshift Federated Queries'],
+            ['share live Redshift data across accounts without copying', '→ Amazon Redshift Data Sharing'],
+            ['resolve blocking table locks in Amazon Redshift', '→ STV_LOCKS + PG_TERMINATE_BACKEND'],
+            ['add secondary index after DynamoDB table already exists', '→ GSI (LSI hanya bisa dibuat saat create table)'],
+            ['managed Apache Iceberg tables with automatic compaction', '→ Amazon S3 Tables'],
+            ['fast high-recall vector search using more RAM vs low-memory clustered index', '→ HNSW vs IVF / IVFFlat (didukung Aurora pgvector)'],
+            ['durable in-memory key-value store (Valkey/Redis OSS)', '→ Amazon MemoryDB'],
+            ['managed SFTP endpoint landing files directly in S3', '→ AWS Transfer Family']
+          ],
+          s: ['Amazon Redshift', 'Amazon S3', 'Amazon S3 Tables', 'Apache Iceberg', 'AWS Lake Formation', 'Amazon DynamoDB', 'Amazon RDS', 'Amazon Aurora', 'Amazon OpenSearch Service', 'Amazon MemoryDB', 'Amazon EMR', 'AWS Transfer Family']
+        },
+        {
+          c: '2.2',
+          t: 'Memahami sistem data cataloging',
+          d: 'Membangun katalog teknis (Glue Data Catalog, Hive metastore), Glue Crawlers, sinkronisasi partisi, Glue Connections, dan katalog bisnis (SageMaker Catalog).',
+          p: [
+            '<b>Katalog Teknis (Technical Data Catalog)</b>: gunakan <b>AWS Glue Data Catalog</b> sebagai repositori metadata terpusat (database, tabel, skema, lokasi S3, dan partisi) yang langsung dipakai bersama oleh <b>Athena, AWS Glue, Amazon EMR, dan Redshift Spectrum</b>. Glue Data Catalog juga bisa menggantikan <b>Apache Hive metastore</b> eksternal di cluster Amazon EMR agar metadata tetap persisten meski cluster EMR dimatikan.',
+            '<b>Schema Discovery &amp; AWS Glue Crawlers</b>: jalankan <b>AWS Glue Crawlers</b> (bisa dijadwalkan atau dipicu event) untuk memindai data di S3/JDBC secara otomatis, mendeteksi format (CSV, JSON, Parquet, Avro, atau <i>custom classifiers</i>), dan memperbarui definisi tabel di Data Catalog.',
+            '<b>Sinkronisasi Partisi ke Katalog</b>: bandingkan tiga cara mengenali partisi baru di S3: (1) <b>Glue Crawlers</b> (otomatis tapi ada biaya DPU &amp; waktu jalan); (2) <code>MSCK REPAIR TABLE</code> atau <code>ALTER TABLE ADD PARTITION</code> di Athena (cepat untuk beberapa partisi, tapi <code>MSCK REPAIR TABLE</code> melambat bila partisi ribuan); (3) <b>Athena Partition Projection</b> (<b>paling cepat &amp; tanpa biaya metadata</b> — Athena menghitung jalur partisi dinamis di memori untuk pola terprediksi seperti <code>year/month/day</code> tanpa perlu memperbarui Glue Catalog setiap hari).',
+            '<b>Koneksi Sumber/Target &amp; Katalog Bisnis</b>: buat <b>AWS Glue Connections</b> untuk menyimpan detail JDBC/Kafka/VPC (subnet, security group, Secrets Manager) agar crawler dan job bisa membaca sumber privat. Untuk kebutuhan tata kelola bisnis (glosarium istilah bisnis, pencarian aset lintas tim, dan alur persetujuan langganan data), gunakan <b>Amazon SageMaker Catalog</b> (katalog data bisnis di dalam <b>Amazon SageMaker Unified Studio</b>, dibangun di atas Amazon DataZone).'
+          ],
+          k: [
+            ['shared persistent metadata store for EMR Spark/Hive & Athena', '→ AWS Glue Data Catalog (sebagai Hive metastore)'],
+            ['auto-discover schema changes from new S3 files', '→ AWS Glue Crawlers'],
+            ['avoid running crawlers or MSCK REPAIR TABLE for predictable date partitions', '→ Athena Partition Projection'],
+            ['register a few newly added S3 partitions manually in Athena', '→ ALTER TABLE ADD PARTITION / MSCK REPAIR TABLE'],
+            ['store VPC and JDBC metadata for Glue crawlers & jobs', '→ AWS Glue Connections'],
+            ['business data catalog, glossary, and data product discovery', '→ Amazon SageMaker Catalog (di SageMaker Unified Studio)']
+          ],
+          s: ['AWS Glue', 'Amazon Athena', 'Amazon EMR', 'Amazon Redshift', 'Amazon SageMaker Catalog', 'Amazon SageMaker Unified Studio']
+        },
+        {
+          c: '2.3',
+          t: 'Mengelola siklus hidup (lifecycle) data',
+          d: 'COPY/UNLOAD S3 ↔ Redshift, S3 Lifecycle tiering & expiration, S3 Versioning, DynamoDB TTL, penghapusan patuh regulasi, serta resiliensi & backup.',
+          p: [
+            '<b>Load &amp; Unload S3 ↔ Amazon Redshift</b>: muat data massal ke Redshift memakai perintah <b><code>COPY</code> dari Amazon S3</b> (<b>jauh lebih cepat</b> daripada <code>INSERT</code> satu per satu karena membaca secara paralel lintas <i>slices</i>; pecah file menjadi kelipatan jumlah slice, kompres dengan Gzip/Zstd/Parquet, dan pakai <b>manifest file</b> agar hanya memuat daftar file pasti tanpa duplikat). Untuk mengekspor hasil query Redshift kembali ke S3 secara paralel (mis. sebagai Parquet terpartisi untuk data lake), gunakan perintah <b><code>UNLOAD</code></b>.',
+            '<b>S3 Lifecycle Tiering &amp; Expiration</b>: buat aturan <b>S3 Lifecycle</b> untuk memindahkan data lama secara otomatis ke kelas lebih hemat (Standard → <b>Intelligent-Tiering</b> / Standard-IA → <b>Glacier Instant</b> / <b>Glacier Flexible</b> / <b>Glacier Deep Archive</b>) dan menghapus objek secara otomatis saat mencapai umur retensi (<i>Expiration</i>), termasuk menghapus versi lama (<i>noncurrent versions</i>) dan membatalkan multipart upload yang gagal.',
+            '<b>S3 Versioning, DynamoDB TTL &amp; Penghapusan Legal</b>: aktifkan <b>S3 Versioning</b> untuk melindungi objek dari penimpaan atau hapus tak sengaja. Aktifkan <b>DynamoDB TTL (Time to Live)</b> untuk menghapus item kadaluwarsa otomatis di latar belakang <b>tanpa biaya WCU</b> (hubungkan ke DynamoDB Streams → Lambda/Firehose bila item yang terhapus perlu diarsipkan ke S3). Untuk permintaan hapus regulasi (mis. GDPR <i>right to be forgotten</i>), gunakan <code>DELETE</code>/<code>MERGE</code> pada tabel <b>Apache Iceberg</b> (lalu bersihkan snapshot lama) atau <code>DELETE</code> + <code>VACUUM</code> di Redshift.',
+            '<b>Resiliensi &amp; Ketersediaan Data</b>: lindungi data penting dengan <b>S3 Cross-Region Replication (CRR)</b>, <b>S3 Object Lock</b> (WORM), <b>DynamoDB Point-in-Time Recovery (PITR)</b> &amp; Global Tables, <b>RDS Multi-AZ</b> &amp; automated snapshots, <b>Redshift cross-Region snapshot copy</b>, serta <b>AWS Backup</b> terpusat.'
+          ],
+          k: [
+            ['fastest way to bulk-load S3 files into Redshift', '→ COPY command (split files sesuai jumlah slices + manifest)'],
+            ['export Redshift query results to S3 as Parquet in parallel', '→ UNLOAD command (FORMAT AS PARQUET)'],
+            ['move aging S3 data lake logs to archive & expire after 7 years', '→ S3 Lifecycle policies (Transition + Expiration)'],
+            ['auto-delete expired DynamoDB items at zero write cost', '→ DynamoDB TTL (tanpa biaya WCU)'],
+            ['delete specific user records in S3 data lake for GDPR', '→ Apache Iceberg DELETE/MERGE (+ expire snapshots)'],
+            ['recover DynamoDB table to any second in last 35 days', '→ DynamoDB Point-in-Time Recovery (PITR)']
+          ],
+          s: ['Amazon Redshift', 'Amazon S3', 'Amazon S3 Glacier', 'Amazon DynamoDB', 'Apache Iceberg', 'AWS Backup', 'Amazon RDS']
+        },
+        {
+          c: '2.4',
+          t: 'Mendesain model data, evolusi skema & vektorisasi',
+          d: 'Skema Redshift/DynamoDB/Lake Formation, schema evolution & conversion (SCT/DMS), data lineage, optimasi partisi/kompresi, serta konsep vektorisasi (Bedrock KB).',
+          p: [
+            '<b>Desain Skema Redshift, DynamoDB &amp; Data Lake</b>: di <b>Amazon Redshift</b>, gunakan <i>star schema</i> dan pilih <b>Distribution Style</b> tepat — <code>AUTO</code> (default cerdas), <code>KEY</code> (kolom join besar ditaruh di slice yang sama agar tanpa network shuffle), <code>ALL</code> (salin tabel dimensi kecil ke semua node), atau <code>EVEN</code> (round-robin); atur <b>Sort Keys</b> (<i>Compound</i> untuk filter prefix/ORDER BY berurutan vs <i>Interleaved</i> untuk filter bobot setara di banyak kolom) serta jalankan <b><code>VACUUM</code></b> (reclaim space &amp; urutkan ulang) dan <b><code>ANALYZE</code></b> (perbarui statistik query planner). Di <b>DynamoDB</b>, desain berdasarkan pola akses (<i>access patterns</i>), pilih <i>partition key</i> ber-kardinalitas tinggi agar tidak <i>hot partition</i>, gunakan <i>sort key</i> untuk range query, serta GSI/LSI. Di <b>S3 / Lake Formation</b>, atur hierarki partisi Hive-style (<code>year=YYYY/month=MM/day=DD</code>) dengan ukuran file optimal (~128 MB–1 GB).',
+            '<b>Evolusi Skema &amp; Konversi Skema</b>: tangani perubahan kolom/tipe data dengan format ramah evolusi seperti <b>Apache Iceberg</b>, <b>Parquet</b>, atau <b>Avro</b> (+ <b>AWS Glue Schema Registry</b> untuk memvalidasi skema streaming Kinesis/MSK), dan pecah JSON bersarang memakai transformasi <code>Relationalize</code> di Glue. Untuk migrasi skema lintas engine (<i>heterogeneous</i>, mis. Oracle/SQL Server/Teradata → Redshift atau Aurora PostgreSQL), pakai <b>AWS Schema Conversion Tool (AWS SCT)</b> atau <b>AWS DMS Schema Conversion</b>.',
+            '<b>Data Lineage &amp; Teknik Optimasi</b>: lacak asal-usul data, dataset pelatihan, dan artefak model ML dengan <b>Amazon SageMaker ML Lineage Tracking</b>, serta lacak alur aset data bisnis lintas pipeline memakai <b>Amazon SageMaker Catalog</b>. Optimalkan penyimpanan dan kecepatan baca dengan kompresi kolumnar (<b>Snappy/Zstd</b> di Parquet, <b>AZ64</b> dan <code>ANALYZE COMPRESSION</code> di Redshift), indeks DB yang selektif, serta hindari <i>over-partitioning</i> yang memicu jutaan file kecil.',
+            '<b>Konsep Vektorisasi (Vectorization &amp; Embeddings)</b>: data tidak terstruktur (PDF, dokumen, teks) dipecah (<i>chunking</i>) lalu diubah menjadi vektor numerik (<i>embeddings</i>) oleh model embedding agar bisa dicari berdasarkan makna semantik. <b>Amazon Bedrock Knowledge Bases</b> mengotomasi seluruh proses ini — mengambil dokumen dari S3, melakukan <i>chunking</i> &amp; <i>embedding</i>, lalu menyinkronkannya ke vector store (seperti OpenSearch Serverless atau Aurora PostgreSQL <code>pgvector</code>).'
+          ],
+          k: [
+            ['avoid network redistribution during large Redshift joins', '→ DISTSTYLE KEY pada kolom join yang sama'],
+            ['small dimension table joined frequently in Redshift', '→ DISTSTYLE ALL (salin ke semua node)'],
+            ['reclaim deleted space & refresh query planner stats in Redshift', '→ VACUUM dan ANALYZE'],
+            ['validate & evolve Kafka/Kinesis record schemas centrally', '→ AWS Glue Schema Registry (+ Avro)'],
+            ['convert Oracle / Teradata schema to Redshift or Aurora', '→ AWS SCT / AWS DMS Schema Conversion'],
+            ['track ML dataset, training job, and model artifact lineage', '→ Amazon SageMaker ML Lineage Tracking'],
+            ['managed chunking, embedding, and syncing S3 docs to vector store', '→ Amazon Bedrock Knowledge Bases']
+          ],
+          s: ['Amazon Redshift', 'Amazon DynamoDB', 'AWS Lake Formation', 'AWS Glue', 'AWS Schema Conversion Tool (AWS SCT)', 'AWS DMS', 'Amazon SageMaker ML Lineage Tracking', 'Amazon SageMaker Catalog', 'Amazon Bedrock']
+        }
+      ]
     }
   ],
   services: [],
