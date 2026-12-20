@@ -231,7 +231,7 @@ window.TRACK_CLF = {
           p: [
             '<b>AWS IAM</b>: <b>Users</b> (identitas individual), <b>Groups</b> (kumpulan user dengan izin sama), <b>Roles</b> (kredensial sementara — wajib dipakai untuk EC2, Lambda, dan akses lintas akun / cross-account), serta <b>Policies</b> (dokumen JSON: AWS managed, customer managed, inline; identity-based vs resource-based; ditambah SCP di Organizations).',
             '<b>Principle of least privilege</b>: beri izin seminimal mungkin yang benar-benar dibutuhkan untuk menyelesaikan pekerjaan.',
-            '<b>Tugas khusus Root User saja</b>: ubah email/password/nama akun root, tutup akun AWS, ubah/batalkan paket AWS Support, pulihkan izin IAM saat terkunci, daftar sebagai penjual di Reserved Instance Marketplace, dan aktifkan MFA Delete di bucket S3.',
+            '<b>Tugas khusus Root User saja</b>: ubah email/password root, tutup akun AWS mandiri, pulihkan izin IAM saat terkunci, daftar sebagai penjual di Reserved Instance Marketplace, dan aktifkan MFA Delete di bucket S3.',
             '<b>Melindungi Root User</b>: wajib aktifkan <b>MFA</b>, jangan buat (atau hapus) root access keys, simpan kredensial rapat-rapat, dan gunakan user IAM atau <b>AWS IAM Identity Center</b> untuk kerja harian.',
             '<b>Autentikasi &amp; federasi</b>: <b>MFA</b>, <b>AWS IAM Identity Center</b> (SSO terpusat lintas akun AWS Organizations &amp; aplikasi cloud), <b>Amazon Cognito</b> (login/signup user untuk aplikasi web &amp; mobile), <b>AWS Directory Service</b> (integrasi Active Directory), serta identitas terfederasi (SAML/OIDC).',
             '<b>Kredensial &amp; rahasia</b>: atur <b>IAM password policy</b>, hindari hardcode access keys, simpan &amp; rotasi otomatis password DB/API key dengan <b>AWS Secrets Manager</b>, atau simpan konfigurasi &amp; parameter terenkripsi di <b>AWS Systems Manager Parameter Store</b>.'
@@ -239,7 +239,7 @@ window.TRACK_CLF = {
           k: [
             ['least privilege', 'izin seminimal mungkin'],
             ['temporary credentials / EC2 access S3', '→ IAM Role'],
-            ['close account / change support plan', '→ Root User only'],
+            ['close account / change root password / S3 MFA Delete', '→ Root User only'],
             ['protect root account', 'MFA, hapus access key, pakai IAM'],
             ['centralized SSO across accounts', '→ IAM Identity Center'],
             ['web/mobile user sign-up & sign-in', '→ Amazon Cognito'],

@@ -1482,12 +1482,12 @@ window.CLF_QUESTIONS = [
       { en: 'Creating new Amazon EC2 instances and VPC subnets', id: 'Membuat instance Amazon EC2 dan subnet VPC baru' },
       { en: 'Viewing monthly spending in AWS Cost Explorer', id: 'Melihat pengeluaran bulanan di AWS Cost Explorer' },
       { en: 'Creating IAM roles and custom managed policies', id: 'Membuat IAM role dan custom managed policy' },
-      { en: 'Closing the AWS account or changing the AWS Support plan', id: 'Menutup akun AWS atau mengubah/membatalkan paket AWS Support' }
+      { en: 'Closing a standalone AWS account or changing the root user password', id: 'Menutup akun AWS mandiri atau mengubah password root user' }
     ],
     answer: 3,
     why: {
-      en: 'Certain sensitive account-level actions require the root user: closing the AWS account, changing or canceling the AWS Support plan, changing root account email/password/name, restoring IAM permissions when locked out, registering as a seller in the RI Marketplace, and enabling S3 MFA Delete.',
-      id: 'Beberapa tindakan sensitif tingkat akun hanya bisa dilakukan root user: menutup akun AWS, mengubah/membatalkan paket AWS Support, mengubah email/password/nama root, memulihkan izin IAM yang terkunci, daftar penjual di RI Marketplace, dan mengaktifkan MFA Delete di S3.'
+      en: 'Certain sensitive account-level actions require the root user: closing a standalone AWS account, changing root user settings (email, password, root access keys), restoring IAM permissions when locked out, registering as a seller in the RI Marketplace, and enabling S3 MFA Delete. Note: changing the AWS Support plan is no longer root-only; since 2022 it can be delegated to IAM users with Support Plans permissions.',
+      id: 'Beberapa tindakan sensitif tingkat akun hanya bisa dilakukan root user: menutup akun AWS mandiri, mengubah pengaturan root (email, password, root access key), memulihkan izin IAM yang terkunci, daftar penjual di RI Marketplace, dan mengaktifkan MFA Delete di S3. Catatan: mengubah paket AWS Support sudah tidak wajib root; sejak 2022 bisa didelegasikan ke IAM user yang punya izin Support Plans.'
     },
     wrong: [
       { en: 'Creating EC2 instances and VPCs is standard daily work that should be done with IAM users or roles.', id: 'Membuat EC2 dan VPC adalah pekerjaan harian standar yang seharusnya dilakukan lewat IAM.' },
@@ -1496,12 +1496,12 @@ window.CLF_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['ONLY be performed by the AWS account root user', 'HANYA bisa oleh root user', 'Tugas khusus root: tutup akun, ubah Support plan, S3 MFA Delete'],
+      ['ONLY be performed by the AWS account root user', 'HANYA bisa oleh root user', 'Tugas khusus root: tutup akun, ubah password root, S3 MFA Delete'],
       ['CANNOT be delegated to an IAM administrator', 'tidak bisa didelegasikan ke admin IAM', 'Membedakan tugas harian IAM vs tindakan khusus root']
     ],
     tip: {
-      en: 'Root-only tasks: close account, change/cancel Support plan, change root settings, S3 MFA Delete',
-      id: 'Tugas khusus Root: tutup akun, ubah paket Support, ubah akun root, aktifkan S3 MFA Delete'
+      en: 'Root-only tasks: close account, change root settings (email/password), restore locked IAM admin, S3 MFA Delete',
+      id: 'Tugas khusus Root: tutup akun, ubah pengaturan root (email/password), pulihkan admin IAM terkunci, aktifkan S3 MFA Delete'
     }
   },
   {
