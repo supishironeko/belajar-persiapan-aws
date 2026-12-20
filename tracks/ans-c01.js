@@ -181,6 +181,123 @@ window.TRACK_ANS = {
           s: ['Amazon VPC', 'VPC Peering', 'AWS Transit Gateway', 'AWS PrivateLink', 'AWS RAM', 'Amazon VPC Lattice', 'NAT Gateways']
         }
       ]
+    },
+    {
+      id: 'ans-d2',
+      n: 2,
+      name: 'Network Implementation',
+      idn: 'Implementasi Jaringan',
+      weight: '26%',
+      one: 'Konfigurasikan koneksi hybrid (DX, VPN, BGP, TGW Connect), hub-and-spoke multi-akun (TGW, PrivateLink, RAM), DNS hybrid kompleks, dan otomasi IaC/event-driven.',
+      to: 'Setelah jaringan hybrid, multi-VPC, dan DNS terpasang otomatis, kelola operasi harian, troubleshooting, dan optimasi di Domain 3.',
+      intro: 'Domain kedua (26%) menguji langkah konkret implementasi: menyiapkan cross-connect & BGP, merangkai route table Transit Gateway dan PrivateLink lintas akun, membangun DNS hybrid terpusat dengan Route 53 Resolver & DNSSEC, serta mengotomatiskan semuanya pakai CloudFormation, CDK, dan EventBridge tanpa hardcode.',
+      from: '<b>Domain 1:</b> desain edge, DNS, LB, hybrid BGP, dan topologi multi-VPC dari Domain 1 diimplementasikan langkah demi langkah di sini.',
+      next: '<b>Domain 3:</b> jaringan yang sudah berjalan ini lalu dipantau, diuji konektivitasnya, di-troubleshoot dari log/rute, dan dioptimalkan performa maupun biayanya.',
+      flows: [
+        {
+          t: 'Segmentasi Transit Gateway Route Domains (Hub-and-Spoke + Inspection)',
+          s: [
+            ['Spoke RT (Prod / Dev)', 'Associate VPC Prod/Dev · Static 0.0.0.0/0 → Inspection VPC (atau isolasi antar env)'],
+            ['Inspection VPC RT', 'TGW attachment aktifkan Appliance Mode · rute → GWLB Endpoint / Network Firewall → TGW'],
+            ['Hybrid / Shared RT', 'Propagate DXGW & VPN attachments · rute balik ke Spoke VPC lewat Inspection bila perlu'],
+            ['Validasi Jalur', 'TGW Network Manager Route Analyzer & VPC Reachability Analyzer sebelum go-live']
+          ],
+          lp: '<b>Best practice implementasi TGW:</b> buat <b>subnet khusus /28 per AZ</b> untuk TGW attachment (dengan route table sendiri) dan aktifkan <b>Appliance Mode</b> di Inspection VPC agar trafik bolak-balik stateful selalu masuk AZ yang sama!'
+        },
+        {
+          t: 'Implementasi DNS hybrid terpusat multi-akun',
+          s: [
+            ['Central Network Acct', 'Buat PHZ + Inbound Endpoint (≥2 AZ) + Outbound Endpoint (≥2 AZ) + Forwarding Rules'],
+            ['Distribusi Multi-Akun', 'Share Forwarding Rules via AWS RAM (atau Route 53 Profiles) · Authorize + Associate PHZ via CLI/API'],
+            ['Pengecualian Rute', 'Tambahkan SYSTEM rule bila subdomain tertentu tetap harus di-resolve lokal di AWS'],
+            ['Keamanan & Audit', 'Aktifkan DNSSEC signing (KSK KMS us-east-1 + DS) · Resolver Query Logging ke CW/S3/Firehose']
+          ],
+          lp: '<b>Aturan pencocokan rule Resolver:</b> <b>most specific domain match menang</b>. Pasang rule tipe <b><code>SYSTEM</code></b> untuk mengecualikan subdomain AWS dari rule forwarding <code>FORWARD</code> induknya.'
+        }
+      ],
+      tasks: [
+        {
+          c: '2.1',
+          t: 'Implementasi routing & konektivitas On-Premises ↔ AWS',
+          d: 'Konfigurasi fisik DX (LOA-CFA, VLAN, optik), BGP/static routing, VPN & Accelerated VPN, TGW Connect (SD-WAN), DNS hybrid, security appliances, RAM, dan validasi.',
+          p: [
+            '<b>Persiapan Fisik &amp; Layer 1/2/3 Direct Connect</b>: pesan port Dedicated atau Hosted connection di lokasi colocation, unduh <b>LOA-CFA</b> dari console AWS lalu serahkan ke operator colocation untuk menarik <i>cross-connect</i> fiber optik single-mode. Konfigurasikan <b>802.1Q VLAN tag</b> unik per VIF, alamat IP peer <code>/30</code> (atau IPv6), nomor <b>ASN BGP</b> (publik untuk Public VIF, privat/publik untuk Private/Transit VIF), <b>BGP Authentication Key (MD5)</b>, serta aktifkan <b>BFD</b> pada router on-prem dan VIF agar failover link terjadi dalam hitungan sub-detik. Gabungkan port identik ke <b>LAG</b> bila butuh agregasi &amp; redundansi port.',
+            '<b>Konfigurasi Routing Statis, BGP &amp; VPN Hybrid</b>: buat <b>Customer Gateway (CGW)</b> (isi IP publik router on-prem &amp; ASN), lalu pasang <b>Site-to-Site VPN</b> ke VGW atau <b>Transit Gateway</b> (aktifkan <b>ECMP</b> di TGW + routing dinamis BGP untuk melampaui 1,25 Gbps, atau aktifkan <b>Accelerated VPN</b> di TGW untuk mengurangi jitter internet). Pastikan route propagation aktif di route table VPC (untuk VGW) atau di TGW route table, dan tambahkan <b>static route di VPC route table menuju TGW</b> (ingat: VPC route table <b>tidak otomatis</b> menerima propagasi BGP dari TGW — wajib tambah rute statis/prefix list ke TGW!).',
+            '<b>Traffic Management, SD-WAN, DNS &amp; Security Appliances</b>: untuk SD-WAN, bangun <b>Transit Gateway Connect</b>: siapkan <i>transport attachment</i> (VPC atau Direct Connect) lalu buat <b>Connect Peer</b> (tunnel <b>GRE</b> + sesi <b>BGP</b> memakai inner CIDR <code>169.254.x.x/29</code>). Integrasikan DNS on-prem dengan conditional forwarder ke Route 53 Resolver Inbound Endpoint, arahkan trafik inspeksi melalui <b>AWS Network Firewall</b> atau appliance pihak ketiga di belakang <b>GWLB</b>, serta pasang load balancer internal/eksternal (ALB/NLB/GWLB/reverse proxy) sesuai lapisan trafik.',
+            '<b>Multi-Akun (Organizations &amp; RAM), Otomasi &amp; Validasi Konektivitas</b>: bagikan TGW, Hosted VIF, subnet VPC, dan Resolver rules lintas akun Organizations menggunakan <b>AWS RAM</b>, dan kelola konfigurasinya lewat IaC (CloudFormation/CDK). Sebelum cutover produksi, uji sesi BGP (status <code>UP</code> &amp; prefix diterima) lalu verifikasi jalur end-to-end memakai <b>TGW Network Manager Route Analyzer</b> (cek tabel rute TGW) dan <b>VPC Reachability Analyzer</b> (cek SG, NACL, dan route table VPC).'
+          ],
+          k: [
+            ['VPC behind Transit Gateway cannot reach on-prem even though TGW learned BGP routes', '→ tambahkan static route ke TGW di VPC Subnet Route Table (TGW tidak auto-propagate ke VPC RT)'],
+            ['order cross-connect at Direct Connect colocation facility', '→ unduh LOA-CFA dari AWS dan kirim ke provider colocation'],
+            ['integrate third-party SD-WAN virtual appliance natively with TGW', '→ Transit Gateway Connect (transport attachment + GRE + BGP)'],
+            ['enable multi-tunnel VPN load sharing (>1.25 Gbps) on TGW', '→ BGP dynamic routing + aktifkan VPN ECMP di TGW'],
+            ['test routing path between DX/VPN and VPC inside Transit Gateway', '→ TGW Network Manager Route Analyzer'],
+            ['validate SG, NACL, and VPC route path end-to-end without sending traffic', '→ VPC Reachability Analyzer']
+          ],
+          s: ['AWS Direct Connect', 'AWS Site-to-Site VPN', 'AWS Transit Gateway', 'Transit Gateway Connect', 'AWS Network Firewall', 'Gateway Load Balancer (GWLB)', 'Amazon Route 53', 'AWS Organizations', 'AWS RAM', 'AWS Transit Gateway Network Manager', 'VPC Reachability Analyzer']
+        },
+        {
+          c: '2.2',
+          t: 'Implementasi konektivitas multi-akun, multi-Region & multi-VPC',
+          d: 'Konfigurasi VPC Peering, hub-and-spoke TGW, PrivateLink, DHCP Option Sets, Cloud Map (vs App Mesh discontinued), autentikasi SAML/AD, keamanan batas jaringan, dan validasi.',
+          p: [
+            '<b>Konfigurasi Single-VPC &amp; Multi-VPC (Peering, TGW, PrivateLink)</b>: untuk <b>VPC Peering</b>, requester mengirim permintaan, accepter menyetujui, tambahkan rute di <b>kedua VPC route table</b>, dan aktifkan opsi <b>DNS resolution over peering</b> agar DNS publik mengembalikan IP privat. Untuk <b>Hub-and-Spoke TGW</b>, bagikan TGW via <b>AWS RAM</b> (aktifkan auto-accept di Organizations), buat VPC attachment pada subnet khusus TGW (<code>/28</code>) di setiap AZ, atur <i>association</i> dan <i>propagation</i> di TGW route tables, serta tambahkan <i>static routes</i> jika memakai <b>TGW Inter-Region Peering</b> (pola hub-and-spoke TGW menggantikan desain legacy <i>transit VPC</i> berbasis EC2 VPN yang rumit). Untuk <b>PrivateLink</b>, buat NLB/GWLB → <b>VPC Endpoint Service</b> → izinkan principal akun konsumen → buat <b>Interface VPC Endpoint</b> di VPC konsumen dan aktifkan <b>Private DNS name</b> (verifikasi kepemilikan domain via TXT record).',
+            '<b>DHCP Option Sets, Prefix Lists &amp; Service Discovery</b>: atur DNS server kustom atau domain name VPC memakai <b>DHCP Option Sets</b> — ingat bahwa DHCP Option Set bersifat <b>immutable</b> (tidak bisa diedit; buat set baru lalu asosiasikan ke VPC, berlaku saat DHCP lease diperbarui/reboot). Kelola daftar CIDR korporat terpusat menggunakan <b>Customer-Managed Prefix Lists</b> (bisa dibagikan via RAM untuk SG dan route table). Untuk service discovery microservice, gunakan <b>AWS Cloud Map</b> (terintegrasi dengan Route 53 &amp; ECS/EKS). <i>Catatan layanan dihentikan:</i> <b>AWS App Mesh sudah dihentikan (discontinued / end of support diumumkan)</b> — jangan pilih App Mesh untuk implementasi baru; gunakan <b>Amazon ECS Service Connect</b> atau <b>Amazon VPC Lattice</b>.',
+            '<b>Hybrid Vendor/MPLS, Autentikasi (SAML/AD) &amp; Keamanan Batas Jaringan</b>: hubungkan jaringan MPLS atau appliance pihak ketiga melalui DX/VPN/TGW Connect. Untuk autentikasi akses jaringan seperti <b>AWS Client VPN</b>, integrasikan dengan <b>SAML 2.0 (IAM Identity Center / IdP)</b>, <b>Active Directory (AWS Managed Microsoft AD / AD Connector)</b>, atau <i>mutual TLS certificates</i> (AWS Private CA). Terapkan kontrol keamanan berlapis di batas jaringan: <b>Security Groups</b> (bisa mereferensikan SG di VPC yang di-peering sesama Region — <i>tidak</i> lintas TGW!), <b>Network ACLs</b>, <b>VPC Endpoint Policies</b>, dan <b>AWS Network Firewall</b> (inspeksi terpusat/terdistribusi).',
+            '<b>Monitoring, Logging &amp; Validasi Konektivitas</b>: aktifkan <b>VPC Flow Logs</b>, <b>TGW Flow Logs</b>, dan <b>CloudWatch Alarms</b> di seluruh akun secara konsisten (mis. via StackSets/Control Tower), lalu verifikasi semua jalur inter-VPC dan multi-akun menggunakan <b>VPC Reachability Analyzer</b> dan <b>TGW Route Analyzer</b>.'
+          ],
+          k: [
+            ['update DNS servers for EC2 instances in a VPC', '→ buat DHCP Option Set baru (immutable) + asosiasikan ke VPC'],
+            ['reference a Security Group in another VPC', '→ hanya bisa lewat VPC Peering sesama Region (TIDAK lewat Transit Gateway)'],
+            ['centralize corporate CIDR lists for SG and route tables across accounts', '→ Customer-Managed Prefix Lists + AWS RAM'],
+            ['expose internal app with friendly DNS over PrivateLink', '→ Private DNS name di VPC Endpoint Service + verifikasi TXT record'],
+            ['service discovery for ECS/EKS microservices', '→ AWS Cloud Map / Amazon ECS Service Connect / VPC Lattice (JANGAN App Mesh — discontinued)'],
+            ['authenticate remote users on AWS Client VPN with corporate SSO', '→ SAML 2.0 / Active Directory (Managed Microsoft AD atau AD Connector)'],
+            ['hub-and-spoke across many VPCs without managing EC2 VPN routers', '→ AWS Transit Gateway + AWS RAM (bukan legacy transit VPC)']
+          ],
+          s: ['Amazon VPC', 'VPC Peering', 'AWS Transit Gateway', 'AWS PrivateLink', 'AWS Organizations', 'AWS RAM', 'AWS Cloud Map', 'Amazon VPC Lattice', 'AWS Client VPN', 'AWS Network Firewall', 'VPC Reachability Analyzer', 'AWS Transit Gateway Network Manager']
+        },
+        {
+          c: '2.3',
+          t: 'Implementasi arsitektur DNS hybrid & multi-akun yang kompleks',
+          d: 'Konfigurasi PHZ/Public HZ, traffic management, delegasi & conditional forwarding, tipe record, DNSSEC, arsitektur terpusat vs terdistribusi, serta logging Route 53.',
+          p: [
+            '<b>Konfigurasi Hosted Zones, Delegasi &amp; Tipe Record</b>: buat <b>Public Hosted Zone</b> untuk domain publik dan <b>Private Hosted Zone (PHZ)</b> untuk resolusi internal (aktifkan <code>enableDnsSupport</code> dan <code>enableDnsHostnames</code> pada VPC). Delegasikan subdomain (mis. <code>dev.example.com</code> di akun lain) dengan membuat Hosted Zone subdomain lalu menyalin 4 record <b><code>NS</code></b>-nya ke Hosted Zone induk. Pilih record tepat: <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>Alias</code> (target AWS &amp; zone apex, gratis), <code>TXT</code> (SPF/DKIM/verifikasi domain), dan <code>PTR</code> (reverse DNS di zona <code>in-addr.arpa</code>).',
+            '<b>Conditional Forwarding, Multi-Akun &amp; Arsitektur Terpusat vs Terdistribusi</b>: pasang <b>Route 53 Resolver Inbound Endpoint</b> (minimal 2 ENI di 2 AZ, SG izinkan UDP/TCP 53 dari DNS on-prem) agar on-prem bisa meresolve PHZ AWS. Pasang <b>Outbound Endpoint</b> + <b>Forwarding Rules (<code>FORWARD</code>)</b> agar VPC bisa meresolve domain on-prem; gunakan rule <b><code>SYSTEM</code></b> untuk mengecualikan subdomain tertentu agar tetap di-resolve di AWS (rule paling spesifik menang!). Dalam pola <b>terpusat (centralized DNS)</b>, satu akun Network memiliki Inbound/Outbound Endpoints dan PHZ, lalu membagikan Forwarding Rules lewat <b>AWS RAM</b> (atau memakai <b>Route 53 Profiles</b> untuk berbagi PHZ, rules, dan DNS Firewall lintas akun) serta mengasosiasikan PHZ ke VPC spoke lewat <b>CLI/API</b> (<code>create-vpc-association-authorization</code> → <code>associate-vpc-with-hosted-zone</code>). Pola <b>terdistribusi</b> menaruh PHZ/endpoint per akun saat isolasi ketat diperlukan namun biaya ENI lebih tinggi.',
+            '<b>Traffic Management, DNSSEC &amp; DNS Logging</b>: implementasikan kebijakan routing (Latency, Geolocation, Geoproximity, Weighted, Failover, IP-based) dengan <b>Route 53 Health Checks</b> untuk failover lintas Region otomatis. Untuk <b>DNSSEC signing</b> di Public Hosted Zone: buat <b>Customer Managed Asymmetric KMS Key (<code>ECC_NIST_P256</code>) di <code>us-east-1</code></b> dengan key policy untuk <code>dnssec-route53.amazonaws.com</code>, daftarkan sebagai <b>KSK</b>, aktifkan signing, lalu pasang <b>DS record</b> di parent zone/registrar; aktifkan juga <b>Resolver DNSSEC validation</b> di VPC. Aktifkan <b>Public DNS query logging</b> (CloudWatch Logs <code>us-east-1</code>) dan <b>Route 53 Resolver query logging</b> (CW Logs, S3, atau Data Firehose) untuk audit dan troubleshooting.'
+          ],
+          k: [
+            ['delegate dev.example.com to a separate AWS account hosted zone', '→ buat hosted zone subdomain + tambah record NS di parent hosted zone'],
+            ['exclude aws.corp.local from forwarding rule for corp.local', '→ buat Route 53 Resolver SYSTEM rule untuk aws.corp.local (most specific wins)'],
+            ['centralize hybrid DNS endpoints to minimize ENI cost across 50 accounts', '→ Shared Services VPC + Inbound/Outbound Endpoints + share rules via AWS RAM'],
+            ['associate Private Hosted Zone across accounts', '→ CLI/API: create-vpc-association-authorization lalu associate-vpc-with-hosted-zone'],
+            ['requirements for Route 53 Inbound/Outbound Resolver endpoints', '→ minimal 2 IP/ENI di 2 AZ berbeda + SG buka UDP & TCP port 53'],
+            ['reverse DNS lookup (IP to hostname) in Route 53', '→ PTR record pada reverse hosted zone (in-addr.arpa)'],
+            ['enable DNSSEC chain of trust on Route 53 public zone', '→ Asymmetric CMK KMS us-east-1 (KSK) + DS record di registrar/parent']
+          ],
+          s: ['Amazon Route 53', 'Route 53 Resolver', 'Route 53 Profiles', 'AWS RAM', 'AWS KMS', 'Amazon CloudWatch', 'Amazon S3', 'Amazon Kinesis']
+        },
+        {
+          c: '2.4',
+          t: 'Otomasi dan konfigurasi infrastruktur jaringan',
+          d: 'IaC (CloudFormation, CDK, CLI/SDK), bahaya hardcode di template, otomasi jaringan berbasis event (EventBridge/Lambda), integrasi hybrid, dan optimasi biaya via IaC.',
+          p: [
+            '<b>Infrastructure as Code (IaC) &amp; Multi-Akun</b>: bangun VPC, subnet, route table, TGW, Network Firewall, dan Route 53 secara repeatable menggunakan <b>AWS CloudFormation</b> (termasuk <b>CloudFormation StackSets</b> untuk deployment otomatis ke seluruh akun/OU &amp; Region di Organizations), <b>AWS CDK</b> (kode Python/TypeScript/Java dengan construct reusable), serta <b>AWS CLI/SDK/API</b>. Simpan template di Git dengan CI/CD agar perubahan jaringan melalui review, drift detection (<b>CloudFormation Drift Detection</b>), dan pengujian otomatis sebelum masuk produksi.',
+            '<b>Bahaya Hardcoding di Template IaC &amp; Cara Menghindarinya</b>: menuliskan langsung CIDR statis, Subnet ID, AZ name (mis. <code>us-east-1a</code> yang pemetaan fisiknya berbeda antar akun!), AMI ID, atau IP statis akan memicu <b>CIDR overlap</b>, gagal deploy di Region/akun lain, dan rawan human error. Solusinya: gunakan <b>Parameters</b>, <b>Mappings</b>, fungsi intrinsik seperti <b><code>Fn::GetAZs</code></b> dan <b><code>Fn::Cidr</code></b>, <b><code>Export</code> / <code>Fn::ImportValue</code></b> (atau simpan ID/CIDR di <b>SSM Parameter Store</b> untuk menghindari tight coupling antar stack), serta <b>Amazon VPC IP Address Manager (IPAM)</b> untuk mengalokasikan CIDR unik non-overlap secara otomatis lintas akun &amp; Region.',
+            '<b>Otomasi Jaringan Berbasis Event (Event-Driven)</b>: padukan <b>Amazon EventBridge</b> (menangkap event CloudTrail, AWS Config, TGW Network Manager, atau Direct Connect/VPN state change) dengan <b>AWS Lambda</b>, <b>Amazon SNS</b>, dan <b>Amazon SQS</b>. Contoh nyata ujian: (1) akun baru dibuat di Control Tower → otomatis buat VPC dengan IPAM, pasang ke TGW, dan asosiasikan PHZ; (2) AWS Config mendeteksi Security Group membuka port 22 ke <code>0.0.0.0/0</code> → EventBridge memicu Lambda/SSM Automation untuk mencabut rule secara instan; (3) tunnel VPN/DX down → kirim alert SNS + jalankan skrip pembaruan konfigurasi router hybrid via API/SSM.',
+            '<b>Efisiensi Biaya &amp; Pengurangan Risiko lewat IaC</b>: otomatis nonaktifkan/hapus resource jaringan menganggur di lingkungan non-prod (NAT Gateway, Interface Endpoint, Elastic IP tak terpakai, TGW attachment yatim), standarisasi <b>Gateway VPC Endpoint (gratis)</b> untuk S3/DynamoDB di setiap template VPC, dan jalankan validasi otomatis <b>VPC Reachability Analyzer</b> di pipeline CI/CD setiap kali route table atau SG berubah.'
+          ],
+          k: [
+            ['avoid CIDR overlap when provisioning VPCs across many accounts via IaC', '→ Amazon VPC IPAM + CloudFormation StackSets'],
+            ['hardcoded Availability Zone names or subnet IDs fail across accounts/Regions', '→ gunakan Fn::GetAZs, Fn::Cidr, Parameters, atau SSM Parameter Store'],
+            ['automatically remediate overly permissive Security Group (0.0.0.0/0)', '→ AWS Config Rule + EventBridge / SSM Automation + AWS Lambda'],
+            ['automatically associate new spoke VPCs with central Private Hosted Zone', '→ EventBridge (CloudTrail CreateVpc) → AWS Lambda (authorize + associate)'],
+            ['deploy baseline VPC/TGW/Flow Logs to all member accounts consistently', '→ AWS CloudFormation StackSets / AWS Control Tower'],
+            ['detect manual out-of-band changes made to CloudFormation network resources', '→ CloudFormation Drift Detection']
+          ],
+          s: ['AWS CloudFormation', 'AWS CDK', 'AWS CLI', 'AWS SDK', 'Amazon EventBridge', 'AWS Lambda', 'Amazon SNS', 'Amazon SQS', 'AWS Config', 'AWS Control Tower', 'Amazon VPC']
+        }
+      ]
     }
   ],
   services: [],
