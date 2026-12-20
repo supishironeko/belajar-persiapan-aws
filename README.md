@@ -1,6 +1,6 @@
 # Belajar Persiapan AWS
 
-Web: **https://supishironeko.github.io/aif-c01-study-map/**
+Web: **https://supishironeko.github.io/belajar-persiapan-aws/**
 
 Persiapan sertifikasi AWS dalam bahasa Indonesia: **AI Practitioner (AIF-C01)** & **Cloud Practitioner (CLF-C02)**.
 
