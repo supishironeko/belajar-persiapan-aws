@@ -3216,6 +3216,142 @@ window.QUESTIONS = [
       id: "Keputusan AI transparan + mekanisme feedback user → Human-centered design"
     }
   },
+  {
+    id: "d4-13",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "A gaming community launches a public generative AI forum helper built on Amazon Bedrock. Moderators worry that abusive users could provoke the model into replying with insults, profanity, or hate speech. Which Responsible AI risk are they targeting, and which Amazon Bedrock Guardrails control directly mitigates it?",
+      id: "Komunitas game meluncurkan asisten forum GenAI publik di Amazon Bedrock. Moderator khawatir pengguna kasar bisa memancing model membalas dengan hinaan, kata-kata kotor, atau ujaran kebencian. Risiko Responsible AI mana yang ditangani, dan kontrol Amazon Bedrock Guardrails mana yang langsung memitigasinya?"
+    },
+    options: [
+      { en: "Toxicity, mitigated using Bedrock Guardrails content filters (and word filters)", id: "Toxicity, dimitigasi memakai content filters (dan word filters) di Bedrock Guardrails" },
+      { en: "Hallucination, mitigated using Bedrock Guardrails contextual grounding checks", id: "Hallucination, dimitigasi memakai contextual grounding check di Bedrock Guardrails" },
+      { en: "Intellectual property infringement, mitigated using Bedrock Prompt Caching", id: "Pelanggaran hak cipta (IP), dimitigasi memakai Bedrock Prompt Caching" },
+      { en: "Overfitting, mitigated using Bedrock Provisioned Throughput", id: "Overfitting, dimitigasi memakai Bedrock Provisioned Throughput" }
+    ],
+    answer: 0,
+    why: {
+      en: "Toxicity refers to rude, disrespectful, abusive, hateful, or profane language in AI inputs or outputs. Amazon Bedrock Guardrails content filters (for hate, insults, sexual, violence, misconduct) and custom word/profanity filters directly block toxic prompts and responses.",
+      id: "Toxicity adalah bahasa kasar, menghina, penuh kebencian, atau tidak pantas di input/output AI. Content filters (hate, insults, violence, dll.) dan word/profanity filters di Amazon Bedrock Guardrails langsung memblokir konten toksik tersebut."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Hallucination involves fabricating false facts not grounded in a source document, rather than generating insults, profanity, or hate speech.", id: "Hallucination adalah mengarang fakta palsu yang tak ada di sumber, bukan menghasilkan hinaan, kata kasar, atau ujaran kebencian." },
+      { en: "Prompt Caching reuses repeated prompt prefixes for lower latency and cost; it does not filter toxic speech or handle copyright infringement.", id: "Prompt Caching hanya menyimpan cache prefix prompt untuk hemat biaya/latensi, tidak memfilter ujaran kasar maupun pelanggaran hak cipta." },
+      { en: "Provisioned Throughput reserves dedicated inference capacity and has nothing to do with overfitting or blocking abusive language.", id: "Provisioned Throughput adalah reservasi kapasitas inference dan tidak terkait dengan overfitting maupun pemblokiran ujaran kasar." }
+    ],
+    keywords: [
+      ["insults, profanity, or hate speech", "hinaan, kata kotor, ujaran kebencian", "Bahasa kasar/kebencian = Toxicity"],
+      ["Amazon Bedrock Guardrails control", "kontrol di Bedrock Guardrails", "Content filters & word filters memblokir toxicity"]
+    ],
+    tip: {
+      en: "Hate speech, insults, profanity → Toxicity (block with Bedrock Guardrails content & word filters)",
+      id: "Ujaran kebencian, hinaan, kata kasar → Toxicity (blokir dengan content & word filters di Guardrails)"
+    }
+  },
+  {
+    id: "d4-14",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "A voice-assistant speech model reports 94% overall accuracy across its test dataset. However, when engineers break down the accuracy separately by age group and regional accent, they discover accuracy plunges to 68% for elderly speakers with non-standard accents who were underrepresented in training data. Which evaluation practice uncovered this fairness gap?",
+      id: "Model pengenalan suara asisten melaporkan akurasi keseluruhan 94% di data uji. Namun saat engineer memecah akurasi secara terpisah menurut kelompok usia dan aksen daerah, mereka menemukan akurasinya anjlok jadi 68% untuk penutur lansia beraksen daerah yang kurang terwakili di data latih. Praktik evaluasi mana yang menemukan celah keadilan ini?"
+    },
+    options: [
+      { en: "Increasing temperature during model evaluation", id: "Menaikkan temperature saat evaluasi model" },
+      { en: "Measuring perplexity on the combined test corpus", id: "Mengukur perplexity pada keseluruhan korpus uji" },
+      { en: "Applying prompt caching to evaluation inputs", id: "Menerapkan prompt caching pada input evaluasi" },
+      { en: "Subgroup analysis (disaggregated performance evaluation across demographic groups)", id: "Subgroup analysis (evaluasi performa terpisah per kelompok demografis)" }
+    ],
+    answer: 3,
+    why: {
+      en: "Overall aggregate metrics can hide severe fairness failures on underrepresented groups. Subgroup analysis evaluates model accuracy and error rates separately across demographic slices (such as age and accent) so teams can detect disparities and improve dataset diversity and inclusivity.",
+      id: "Angka akurasi keseluruhan sering menyembunyikan bias pada kelompok minoritas. Subgroup analysis memecah evaluasi performa per kelompok demografis (misalnya usia dan aksen) agar ketidakadilan terdeteksi dan dataset bisa dibuat lebih beragam serta inklusif."
+    },
+    wrong: [
+      { en: "Temperature controls token sampling randomness in generative LLMs and does not diagnose demographic accuracy gaps in speech models.", id: "Temperature mengatur keacakan pilihan token LLM, bukan metode menganalisis kesenjangan akurasi antar kelompok demografis." },
+      { en: "Measuring a single combined perplexity score across the whole dataset hides subgroup disparities in the exact same way overall accuracy did.", id: "Mengukur satu skor perplexity gabungan tetap menyembunyikan ketimpangan antar kelompok, sama seperti akurasi keseluruhan." },
+      { en: "Prompt caching optimizes LLM latency and token cost for repeated prefixes and does not evaluate demographic fairness.", id: "Prompt caching hanya menghemat latensi/biaya prefix berulang, bukan mengevaluasi keadilan antar kelompok." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["break down the accuracy separately by age group and regional accent", "memecah akurasi per kelompok usia & aksen", "Evaluasi terpisah per irisan demografis = Subgroup analysis"],
+      ["underrepresented in training data", "kurang terwakili di data latih", "Menunjukkan kurangnya dataset diversity / inclusivity"]
+    ],
+    tip: {
+      en: "Check accuracy separately across demographic slices to spot hidden bias → Subgroup analysis",
+      id: "Cek akurasi terpisah per kelompok demografis untuk deteksi bias tersembunyi → Subgroup analysis"
+    }
+  },
+  {
+    id: "d4-15",
+    domain: 4,
+    task: "4.2",
+    q: {
+      en: "During an AI governance workshop, a risk officer asks how 'interpretability' differs from 'explainability' when comparing a simple decision tree against a deep neural network using SHAP values. Which statement accurately describes the distinction?",
+      id: "Dalam workshop tata kelola AI, seorang risk officer bertanya apa bedanya 'interpretability' dan 'explainability' saat membandingkan decision tree sederhana dengan deep neural network yang memakai nilai SHAP. Pernyataan mana yang akurat menjelaskan perbedaannya?"
+    },
+    options: [
+      { en: "Interpretability applies only to generative LLMs, while explainability applies only to tabular regression models", id: "Interpretability hanya berlaku untuk LLM generatif, sedangkan explainability hanya untuk model regresi tabel" },
+      { en: "Interpretability is how directly humans can understand a model's internal cause-and-effect mechanics, while explainability is the ability to explain why a model produced a given output—even for complex black-box models via tools like SHAP", id: "Interpretability adalah seberapa langsung manusia paham cara kerja internal model, sedangkan explainability adalah kemampuan menjelaskan alasan di balik output model—termasuk model black box lewat alat seperti SHAP" },
+      { en: "Interpretability measures prediction speed in milliseconds, while explainability measures dataset demographic balance", id: "Interpretability mengukur kecepatan prediksi dalam milidetik, sedangkan explainability mengukur keseimbangan demografis dataset" },
+      { en: "Interpretability and explainability both require removing all neural network layers before production deployment", id: "Interpretability dan explainability sama-sama mewajibkan penghapusan semua lapisan neural network sebelum deploy" }
+    ],
+    answer: 1,
+    why: {
+      en: "Interpretability describes the intrinsic degree to which a human can directly inspect and understand a model's internal mechanics (high in shallow decision trees or linear regression, low in deep neural networks). Explainability encompasses broader methods—such as post-hoc SHAP attributions in SageMaker Clarify—to clearly communicate why a model reached a specific prediction to humans and auditors.",
+      id: "Interpretability menunjukkan seberapa langsung manusia bisa membaca cara kerja internal model (tinggi di decision tree/linear regression, rendah di deep learning). Explainability lebih luas: kemampuan menjelaskan alasan di balik prediksi model ke manusia/auditor, bahkan untuk model black box dengan metode seperti SHAP di SageMaker Clarify."
+    },
+    wrong: [
+      { en: "It is actually the reverse in practice: simple tabular models like linear regression have high intrinsic interpretability, whereas deep LLMs have low interpretability.", id: "Justru terbalik: model tabular sederhana punya interpretability tinggi, sedangkan LLM besar punya interpretability sangat rendah." },
+      { en: "", id: "" },
+      { en: "Prediction speed is latency and demographic balance relates to fairness/inclusivity—neither defines interpretability or explainability.", id: "Kecepatan prediksi adalah latency dan keseimbangan demografis terkait fairness/inclusivity—bukan definisi interpretability atau explainability." },
+      { en: "You do not have to discard neural networks to achieve explainability; post-hoc explainability tools like SageMaker Clarify (SHAP) explain black-box model predictions.", id: "Neural network tidak harus dibuang demi explainability; alat seperti SageMaker Clarify (SHAP) bisa menjelaskan prediksi model black box." }
+    ],
+    keywords: [
+      ["how 'interpretability' differs from 'explainability'", "beda interpretability vs explainability", "Konsep kunci transparansi Responsible AI"],
+      ["simple decision tree against a deep neural network using SHAP values", "decision tree vs deep neural network dengan SHAP", "Decision tree = interpretable; SHAP = post-hoc explainability"]
+    ],
+    tip: {
+      en: "Interpretability = understand internal mechanics directly; Explainability = explain why an output happened (even for black boxes via SHAP)",
+      id: "Interpretability = paham cara kerja internal langsung; Explainability = jelaskan alasan output (bahkan untuk black box via SHAP)"
+    }
+  },
+  {
+    id: "d4-16",
+    domain: 4,
+    task: "4.2",
+    q: {
+      en: "An enterprise operates 45 production ML models on Amazon SageMaker AI across different business units. Risk leaders want a single centralized governance view in SageMaker showing every deployed model, its associated Model Card risk rating, and any active Model Monitor or Clarify alerts for data drift, model quality, or bias. Which Amazon SageMaker AI feature provides this unified overview?",
+      id: "Sebuah perusahaan mengoperasikan 45 model ML produksi di Amazon SageMaker AI lintas divisi. Pimpinan risiko ingin satu tampilan tata kelola terpusat di SageMaker yang menampilkan semua model aktif, tingkat risiko Model Card-nya, serta alert Model Monitor atau Clarify untuk data drift, kualitas model, maupun bias. Fitur Amazon SageMaker AI mana yang menyediakan ringkasan terpadu ini?"
+    },
+    options: [
+      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
+      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" },
+      { en: "Amazon SageMaker Model Dashboard", id: "Amazon SageMaker Model Dashboard" },
+      { en: "Amazon SageMaker Autopilot", id: "Amazon SageMaker Autopilot" }
+    ],
+    answer: 2,
+    why: {
+      en: "Amazon SageMaker Model Dashboard provides a unified, centralized portal to track all deployed models across an organization—bringing together Model Card risk ratings, endpoint status, and automated monitoring alerts for data quality, model quality, bias, and feature attribution drift.",
+      id: "Amazon SageMaker Model Dashboard adalah portal terpusat untuk memantau semua model ML yang berjalan—menggabungkan informasi risiko dari Model Cards serta alert kualitas data, kualitas model, bias, dan drift di satu tempat."
+    },
+    wrong: [
+      { en: "SageMaker JumpStart is a catalog of pre-trained models and solution templates for quick deployment, not a centralized governance dashboard for live endpoints.", id: "SageMaker JumpStart adalah hub model pre-trained siap deploy, bukan dashboard pemantauan governance model produksi." },
+      { en: "SageMaker Feature Store stores and serves engineered ML features for training and inference, rather than tracking deployed model risk ratings and drift alerts.", id: "SageMaker Feature Store menyimpan fitur ML, bukan tampilan terpusat status alert dan risiko semua model produksi." },
+      { en: "", id: "" },
+      { en: "SageMaker Autopilot automates ML model training and tuning (AutoML), rather than providing an executive governance overview of 45 deployed models.", id: "SageMaker Autopilot adalah alat AutoML untuk melatih model otomatis, bukan dashboard tata kelola 45 model yang sudah di-deploy." }
+    ],
+    keywords: [
+      ["single centralized governance view in SageMaker showing every deployed model", "tampilan terpusat pantau semua model di SageMaker", "Portal pantau semua model = SageMaker Model Dashboard"],
+      ["Model Card risk rating, and any active Model Monitor or Clarify alerts", "gabungkan risiko Model Cards & alert monitoring", "Fungsi inti SageMaker Model Dashboard"]
+    ],
+    tip: {
+      en: "Centralized view of all deployed SageMaker models, risk ratings & drift/bias alerts → SageMaker Model Dashboard",
+      id: "Tampilan terpusat semua model SageMaker, risiko & alert drift/bias → SageMaker Model Dashboard"
+    }
+  },
   // ===================== DOMAIN 5: Security, Compliance, and Governance =====================
   {
     id: "d5-01",
