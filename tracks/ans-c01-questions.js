@@ -1403,5 +1403,1198 @@ window.ANS_QUESTIONS = [
       en: 'Only 2 VPCs + massive monthly data volume + no overlap → Intra-Region VPC Peering (0 hourly/processing fee, 9001 MTU).',
       id: 'Hanya 2 VPC + volume data raksasa + tanpa overlap → Intra-Region VPC Peering (bebas biaya pemrosesan, MTU 9001).'
     }
+  },
+
+  // ===================== DOMAIN 2: Network Implementation (35 questions) =====================
+  {
+    id: 'ans-d2-01',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An engineer attaches a spoke VPC (10.10.0.0/16) and a Direct Connect Gateway (learning on-premises prefix 192.168.0.0/16 via BGP) to an AWS Transit Gateway. The TGW Route Table shows 192.168.0.0/16 propagated and active via the DXGW attachment, and the spoke VPC Security Groups and NACLs allow all traffic. However, EC2 instances in the spoke VPC still time out when pinging 192.168.10.5. Looking at the spoke VPC subnet route table, only 10.10.0.0/16 -> local and 0.0.0.0/0 -> nat-12345 exist. What implementation step was missed?',
+      id: 'Seorang engineer memasang spoke VPC (10.10.0.0/16) dan Direct Connect Gateway (mempelajari prefix on-premises 192.168.0.0/16 via BGP) ke AWS Transit Gateway. TGW Route Table sudah menampilkan 192.168.0.0/16 berstatus active lewat DXGW attachment, dan SG serta NACL spoke VPC mengizinkan semua trafik. Namun EC2 di spoke VPC tetap timeout saat ping 192.168.10.5. Route table subnet spoke VPC hanya berisi 10.10.0.0/16 -> local dan 0.0.0.0/0 -> nat-12345. Langkah implementasi apa yang terlewat?'
+    },
+    options: [
+      { en: 'Enable BGP route propagation directly on the spoke VPC subnet route table so it automatically learns 192.168.0.0/16 from the Transit Gateway.', id: 'Aktifkan propagasi rute BGP langsung pada route table subnet spoke VPC agar otomatis mempelajari 192.168.0.0/16 dari Transit Gateway.' },
+      { en: 'Add a static route in the spoke VPC subnet route table for 192.168.0.0/16 (or a prefix list) targeting the Transit Gateway ID, because VPC route tables do not dynamically learn routes from a Transit Gateway.', id: 'Tambahkan static route di route table subnet spoke VPC untuk 192.168.0.0/16 (atau prefix list) menuju ID Transit Gateway, karena VPC route table tidak otomatis mempelajari rute dari Transit Gateway.' },
+      { en: 'Attach an Internet Gateway to the Transit Gateway so NAT Gateway packets can reach the Direct Connect Gateway.', id: 'Pasang Internet Gateway ke Transit Gateway agar paket dari NAT Gateway dapat mencapai Direct Connect Gateway.' },
+      { en: 'Change the Direct Connect Private VIF into a Public VIF so BGP prefixes propagate into the VPC route table.', id: 'Ubah Direct Connect Private VIF menjadi Public VIF agar prefix BGP terpropagasi ke VPC route table.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Unlike a Virtual Private Gateway (VGW), an AWS Transit Gateway does NOT propagate BGP routes into VPC subnet route tables. You must explicitly add a static route (or customer-managed prefix list route) in the VPC subnet route table pointing 192.168.0.0/16 to the Transit Gateway; otherwise traffic matches 0.0.0.0/0 and goes to the NAT Gateway.',
+      id: 'Berbeda dengan VGW, AWS Transit Gateway TIDAK mempropagasi rute BGP ke route table subnet VPC. Kamu wajib menambahkan static route (atau prefix list) di route table subnet VPC yang mengarahkan 192.168.0.0/16 ke Transit Gateway; jika tidak, trafik jatuh ke rute 0.0.0.0/0 menuju NAT Gateway.'
+    },
+    wrong: [
+      { en: 'VPC route table propagation works only for Virtual Private Gateways (VGW), never for Transit Gateways.', id: 'Route propagation di VPC route table hanya berlaku untuk VGW, tidak pernah untuk Transit Gateway.' },
+      { en: '', id: '' },
+      { en: 'Internet Gateways cannot be attached directly to Transit Gateways, and private DX traffic should never go through a NAT Gateway.', id: 'Internet Gateway tidak bisa dipasang langsung ke Transit Gateway, dan trafik DX privat tidak boleh lewat NAT Gateway.' },
+      { en: 'Transit Gateway uses a Transit VIF via DXGW (not a Public VIF), and Public VIFs do not populate VPC route tables.', id: 'Transit Gateway memakai Transit VIF via DXGW (bukan Public VIF), dan Public VIF tidak mengisi VPC route table.' }
+    ],
+    keywords: [
+      ['only 10.10.0.0/16 -> local and 0.0.0.0/0 -> nat-12345', 'rute subnet VPC belum menunjuk ke TGW', 'Tambahkan static route 192.168.0.0/16 -> tgw-id di VPC RT'],
+      ['Transit Gateway', 'TGW tidak auto-propagate ke VPC route table', 'Wajib static route / prefix list di VPC subnet route table']
+    ],
+    tip: {
+      en: 'VGW supports VPC route table propagation; Transit Gateway does NOT—always add static routes in VPC subnet route tables pointing to the TGW!',
+      id: 'VGW mendukung propagasi ke VPC route table; Transit Gateway TIDAK—selalu tambahkan static route ke TGW di VPC route table!'
+    }
+  },
+  {
+    id: 'ans-d2-02',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A network engineer orders a new 10 Gbps Dedicated AWS Direct Connect connection at a colocation facility. After the AWS console confirms the port order, what document must the engineer download from AWS and provide to the colocation provider to complete the physical Layer 1 fiber cross-connect?',
+      id: 'Seorang engineer jaringan memesan koneksi Dedicated AWS Direct Connect 10 Gbps baru di sebuah fasilitas colocation. Setelah console AWS mengonfirmasi pesanan port, dokumen apa yang harus diunduh dari AWS dan diberikan ke penyedia colocation untuk menyelesaikan penarikan cross-connect fiber Layer 1 fisik?'
+    },
+    options: [
+      { en: 'An AWS Artifact SOC 2 compliance certificate.', id: 'Sertifikat kepatuhan SOC 2 dari AWS Artifact.' },
+      { en: 'A BGP MD5 authentication key manifest.', id: 'Manifes BGP MD5 authentication key.' },
+      { en: 'The Letter of Authorization and Connecting Facility Assignment (LOA-CFA) specifying the exact AWS patch panel and port details.', id: 'Letter of Authorization and Connecting Facility Assignment (LOA-CFA) yang memuat detail patch panel dan port AWS secara tepat.' },
+      { en: 'A Route 53 DNSSEC Delegation Signer (DS) record.', id: 'Record Route 53 DNSSEC Delegation Signer (DS).' }
+    ],
+    answer: 2,
+    why: {
+      en: 'For Dedicated Direct Connect connections, AWS issues an LOA-CFA (Letter of Authorization and Connecting Facility Assignment) identifying the exact colocation cage, patch panel, and port. The customer sends the LOA-CFA to the colocation provider to pull the single-mode fiber cross-connect.',
+      id: 'Untuk Dedicated Direct Connect, AWS menerbitkan dokumen LOA-CFA (Letter of Authorization and Connecting Facility Assignment) yang berisi detail lokasi cage, patch panel, dan port. Pelanggan menyerahkan LOA-CFA ke operator colocation untuk menarik cross-connect fiber single-mode.'
+    },
+    wrong: [
+      { en: 'AWS Artifact provides audit/compliance reports, not physical colocation cabling authorization.', id: 'AWS Artifact menyediakan laporan audit/kepatuhan, bukan otorisasi penarikan kabel fisik colocation.' },
+      { en: 'BGP MD5 authentication keys secure Layer 3/4 BGP peering sessions after the physical Layer 1 fiber is already up.', id: 'BGP MD5 key dipakai mengamankan sesi BGP setelah kabel fiber fisik Layer 1 sudah tersambung.' },
+      { en: '', id: '' },
+      { en: 'DS records are used for DNSSEC chain of trust in DNS, completely unrelated to Direct Connect Layer 1 cabling.', id: 'DS record dipakai untuk chain of trust DNSSEC pada DNS, tidak terkait dengan kabel fisik Direct Connect.' }
+    ],
+    keywords: [
+      ['10 Gbps Dedicated AWS Direct Connect connection', 'pesanan port fisik Dedicated DX', 'Unduh LOA-CFA dari console AWS'],
+      ['physical Layer 1 fiber cross-connect', 'otorisasi penarikan kabel cross-connect di colocation', 'LOA-CFA (Letter of Authorization and Connecting Facility Assignment)']
+    ],
+    tip: {
+      en: 'Dedicated DX physical cross-connect authorization → LOA-CFA.',
+      id: 'Dokumen otorisasi cross-connect fisik Dedicated DX → LOA-CFA.'
+    }
+  },
+  {
+    id: 'ans-d2-03',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An enterprise connects its on-premises router to AWS over a 10 Gbps Dedicated Direct Connect link and notices that when a Layer 2 fiber fault occurs in the colocation provider path, BGP takes up to 90 seconds to detect the dead neighbor and fail over to the secondary link. How can the engineer reduce link failure detection to under one second without redesigning the physical topology?',
+      id: 'Sebuah perusahaan menyambungkan router on-premises ke AWS melalui Dedicated Direct Connect 10 Gbps dan mendapati saat gangguan fiber Layer 2 terjadi di jalur colocation, BGP butuh hingga 90 detik untuk mendeteksi neighbor mati dan failover ke link cadangan. Bagaimana engineer mempercepat deteksi kegagalan link menjadi di bawah satu detik tanpa merombak topologi fisik?'
+    },
+    options: [
+      { en: 'Lower the Route 53 TTL on the Private Hosted Zone to 1 second.', id: 'Turunkan TTL Route 53 pada Private Hosted Zone menjadi 1 detik.' },
+      { en: 'Enable MACsec on the Dedicated Direct Connect port.', id: 'Aktifkan MACsec pada port Dedicated Direct Connect.' },
+      { en: 'Increase the VPC MTU to 9001 bytes on the Private VIF.', id: 'Naikkan MTU VPC menjadi 9001 byte pada Private VIF.' },
+      { en: 'Enable Bidirectional Forwarding Detection (BFD) on the on-premises router BGP session (AWS enables asynchronous BFD automatically on Direct Connect VIFs).', id: 'Aktifkan Bidirectional Forwarding Detection (BFD) pada sesi BGP router on-premises (AWS otomatis mengaktifkan asynchronous BFD pada VIF Direct Connect).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Default BGP hold time is 90 seconds, causing slow convergence if Layer 2 stays up across intermediate gear during a fiber cut. Enabling BFD on the customer router pairs with AWS asynchronous BFD on Direct Connect VIFs (300 ms interval × multiplier 3 ≈ 900 ms) for sub-second failover.',
+      id: 'BGP hold timer default adalah 90 detik sehingga konvergensi lambat saat link Layer 2 tampak aktif meski fiber putus. Mengaktifkan BFD di router on-premises yang berpasangan dengan BFD asinkron di VIF Direct Connect memangkas deteksi failover menjadi sub-detik (~900 ms).'
+    },
+    wrong: [
+      { en: 'Route 53 TTL controls DNS caching, not BGP neighbor liveness on Direct Connect.', id: 'TTL Route 53 hanya mengatur cache DNS, bukan deteksi kegagalan neighbor BGP di Direct Connect.' },
+      { en: 'MACsec provides Layer 2 encryption on Dedicated DX ports, not sub-second routing failover detection.', id: 'MACsec memberi enkripsi Layer 2 di port Dedicated DX, bukan deteksi kegagalan routing sub-detik.' },
+      { en: 'Jumbo frames (MTU 9001) improve packet throughput efficiency and do not accelerate BGP failure detection.', id: 'Jumbo frames (MTU 9001) meningkatkan efisiensi throughput paket dan tidak mempercepat deteksi kegagalan BGP.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['BGP takes up to 90 seconds to detect the dead neighbor', 'BGP hold timer default terlalu lambat', 'Bidirectional Forwarding Detection (BFD)'],
+      ['under one second', 'deteksi kegagalan link sub-detik di DX', 'Aktifkan BFD pada router on-premises']
+    ],
+    tip: {
+      en: 'BGP 90s hold-timer too slow on Direct Connect → enable BFD on customer router for sub-second failover.',
+      id: 'BGP hold-timer 90 detik terlalu lama di Direct Connect → aktifkan BFD di router on-premises untuk failover sub-detik.'
+    }
+  },
+  {
+    id: 'ans-d2-04',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A network engineer is implementing AWS Transit Gateway Connect to integrate two virtual SD-WAN appliances running in an Edge VPC with an AWS Transit Gateway. Which combination of attachment, encapsulation protocol, and routing configuration must be configured on the Transit Gateway and SD-WAN appliances?',
+      id: 'Seorang engineer jaringan sedang mengimplementasikan AWS Transit Gateway Connect untuk mengintegrasikan dua appliance SD-WAN virtual di Edge VPC ke AWS Transit Gateway. Kombinasi attachment, protokol enkapsulasi, dan konfigurasi routing mana yang harus diatur pada Transit Gateway dan appliance SD-WAN?'
+    },
+    options: [
+      { en: 'Create a VPC transport attachment on the TGW, create a TGW Connect attachment over it, configure Connect peers using GRE encapsulation and a /29 inner BGP CIDR (169.254.x.x/29), and establish eBGP peering between the SD-WAN appliance and TGW peer IPs.', id: 'Buat VPC transport attachment di TGW, buat TGW Connect attachment di atasnya, konfigurasikan Connect peers memakai enkapsulasi GRE dan inner BGP CIDR /29 (169.254.x.x/29), lalu bangun eBGP peering antara appliance SD-WAN dan IP peer TGW.' },
+      { en: 'Create a VPN attachment on the TGW, configure GENEVE encapsulation on UDP port 6081, and use static routes without BGP.', id: 'Buat VPN attachment di TGW, konfigurasikan enkapsulasi GENEVE di UDP port 6081, lalu pakai static routes tanpa BGP.' },
+      { en: 'Create a Direct Connect Public VIF directly to the Edge VPC and configure VXLAN on UDP port 4789 to the TGW.', id: 'Buat Direct Connect Public VIF langsung ke Edge VPC lalu konfigurasikan VXLAN di UDP port 4789 ke TGW.' },
+      { en: 'Create a VPC Peering connection between the SD-WAN appliances and the Transit Gateway using OSPF dynamic routing.', id: 'Buat koneksi VPC Peering antara appliance SD-WAN dan Transit Gateway memakai routing dinamis OSPF.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Transit Gateway Connect requires an underlying transport attachment (VPC or Direct Connect), a TGW Connect attachment on top of it, and Connect peers that establish GRE tunnels with dynamic BGP peering over link-local /29 inner CIDR blocks (169.254.x.x/29).',
+      id: 'Transit Gateway Connect membutuhkan transport attachment (VPC atau Direct Connect), TGW Connect attachment di atasnya, dan Connect peers yang membangun tunnel GRE dengan peering BGP dinamis memakai inner CIDR /29 (169.254.x.x/29).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'GENEVE UDP 6081 is for Gateway Load Balancer, and TGW Connect specifically uses GRE + BGP rather than static VPN attachments.', id: 'GENEVE UDP 6081 adalah protokol Gateway Load Balancer, dan TGW Connect khusus memakai GRE + BGP bukan VPN statis.' },
+      { en: 'VXLAN UDP 4789 is for VPC Traffic Mirroring, and Public VIFs do not connect directly to TGW Connect.', id: 'VXLAN UDP 4789 adalah protokol VPC Traffic Mirroring, dan Public VIF tidak terhubung ke TGW Connect.' },
+      { en: 'VPC Peering cannot peer with a Transit Gateway, and AWS Transit Gateway does not support OSPF.', id: 'VPC Peering tidak bisa di-peer ke Transit Gateway, dan AWS Transit Gateway tidak mendukung OSPF.' }
+    ],
+    keywords: [
+      ['AWS Transit Gateway Connect', 'implementasi integrasi SD-WAN native di TGW', 'Transport attachment + GRE + BGP (/29 inner CIDR)'],
+      ['virtual SD-WAN appliances running in an Edge VPC', 'appliance berjalan di VPC', 'VPC transport attachment + Connect peers']
+    ],
+    tip: {
+      en: 'TGW Connect implementation = Transport attachment (VPC or DX) + Connect attachment + Connect peers (GRE + BGP over 169.254.x.x/29).',
+      id: 'Implementasi TGW Connect = Transport attachment (VPC/DX) + Connect attachment + Connect peers (GRE + BGP di 169.254.x.x/29).'
+    }
+  },
+  {
+    id: 'ans-d2-05',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A VPC has a Virtual Private Gateway (VGW) with both an AWS Direct Connect Private VIF and a Site-to-Site VPN backup attached. The on-premises data center owns 10.100.0.0/16. On the Direct Connect Private VIF, the on-premises router advertises the summary prefix 10.100.0.0/16. On the Site-to-Site VPN, a misconfigured router advertises 10.100.10.0/24 and 10.100.20.0/24. Which path will AWS choose for traffic destined to 10.100.10.50?',
+      id: 'Sebuah VPC memiliki Virtual Private Gateway (VGW) yang terpasang ke AWS Direct Connect Private VIF dan backup Site-to-Site VPN. Data center on-premises memiliki 10.100.0.0/16. Di Direct Connect Private VIF, router mengiklankan summary prefix 10.100.0.0/16. Di Site-to-Site VPN, router yang salah konfigurasi mengiklankan 10.100.10.0/24 dan 10.100.20.0/24. Jalur mana yang akan dipilih AWS untuk trafik tujuan 10.100.10.50?'
+    },
+    options: [
+      { en: 'AWS will send the traffic over the Direct Connect Private VIF because AWS always prefers Direct Connect over Site-to-Site VPN regardless of prefix length.', id: 'AWS akan mengirim trafik lewat Direct Connect Private VIF karena AWS selalu memilih Direct Connect di atas Site-to-Site VPN tanpa peduli panjang prefix.' },
+      { en: 'AWS will send the traffic over the Site-to-Site VPN because 10.100.10.0/24 is a more specific match (Longest Prefix Match) than 10.100.0.0/16.', id: 'AWS akan mengirim trafik lewat Site-to-Site VPN karena 10.100.10.0/24 lebih spesifik (Longest Prefix Match) dibandingkan 10.100.0.0/16.' },
+      { en: 'AWS will load-balance traffic 50/50 across Direct Connect and VPN using ECMP on the VGW.', id: 'AWS akan membagi trafik 50/50 di Direct Connect dan VPN memakai ECMP pada VGW.' },
+      { en: 'AWS will drop the packets into a blackhole because overlapping prefixes across DX and VPN are invalid.', id: 'AWS akan menjatuhkan paket ke blackhole karena prefix tumpang tindih antara DX dan VPN tidak valid.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Longest Prefix Match (LPM) ALWAYS takes precedence first in IP routing! AWS only prefers Direct Connect over Site-to-Site VPN when both paths advertise the exact same prefix length. Because /24 is more specific than /16, traffic to 10.100.10.50 routes over the VPN until identical prefixes are advertised.',
+      id: 'Longest Prefix Match (LPM) SELALU menang pertama dalam IP routing! AWS hanya memprioritaskan Direct Connect di atas Site-to-Site VPN jika panjang prefix keduanya sama persis. Karena /24 lebih spesifik daripada /16, trafik ke 10.100.10.50 akan melewati VPN.'
+    },
+    wrong: [
+      { en: 'Direct Connect beats VPN ONLY for identical prefixes; Longest Prefix Match always wins first.', id: 'Direct Connect mengalahkan VPN HANYA untuk prefix yang sama persis; Longest Prefix Match selalu menang pertama.' },
+      { en: '', id: '' },
+      { en: 'VGW does not support ECMP, and ECMP never occurs across unequal prefix lengths or across DX and VPN.', id: 'VGW tidak mendukung ECMP, dan ECMP tidak pernah terjadi pada panjang prefix berbeda atau antar DX dan VPN.' },
+      { en: 'Having a summary /16 and a specific /24 is completely valid in BGP; the router simply picks the most specific /24.', id: 'Memiliki summary /16 dan rute spesifik /24 sah di BGP; router cukup memilih prefix paling spesifik /24.' }
+    ],
+    keywords: [
+      ['10.100.0.0/16', 'summary prefix di Direct Connect', 'Kalah terhadap prefix lebih spesifik /24'],
+      ['10.100.10.0/24', 'prefix lebih spesifik di VPN', 'Longest Prefix Match selalu menang pertama (bahkan mengalahkan DX!)']
+    ],
+    tip: {
+      en: 'Routing rule #1: Longest Prefix Match beats EVERYTHING—even a VPN /24 beats a Direct Connect /16!',
+      id: 'Aturan routing #1: Longest Prefix Match mengalahkan SEGALANYA—bahkan /24 lewat VPN mengalahkan /16 lewat Direct Connect!'
+    }
+  },
+  {
+    id: 'ans-d2-06',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A VPC subnet route table has VGW route propagation enabled and learns the on-premises prefix 10.200.0.0/16 dynamically via BGP from a Direct Connect Private VIF. A security engineer now adds a static route in that exact same VPC subnet route table: 10.200.0.0/16 -> eni-firewall-01 (an inspection appliance). Which route wins in the VPC route table for 10.200.5.10?',
+      id: 'Sebuah route table subnet VPC mengaktifkan propagasi rute VGW dan mempelajari prefix on-premises 10.200.0.0/16 secara dinamis via BGP dari Direct Connect Private VIF. Engineer keamanan kini menambahkan static route di route table subnet VPC yang sama: 10.200.0.0/16 -> eni-firewall-01 (appliance inspeksi). Rute mana yang menang di VPC route table untuk tujuan 10.200.5.10?'
+    },
+    options: [
+      { en: 'The BGP propagated route via Direct Connect wins because dynamic Direct Connect routes always override static VPC routes.', id: 'Rute propagasi BGP lewat Direct Connect menang karena rute dinamis Direct Connect selalu mengalahkan static route VPC.' },
+      { en: 'Both routes are used simultaneously via ECMP across the VGW and the firewall ENI.', id: 'Kedua rute dipakai bersamaan lewat ECMP antara VGW dan ENI firewall.' },
+      { en: 'The static route pointing to eni-firewall-01 wins because in a VPC route table, static routes take precedence over propagated routes for the same prefix.', id: 'Static route menuju eni-firewall-01 menang karena di dalam VPC route table, static route mengalahkan propagated route untuk prefix yang sama.' },
+      { en: 'Adding the static route fails with an API error because a propagated route for 10.200.0.0/16 already exists.', id: 'Penambahan static route gagal dengan error API karena propagated route 10.200.0.0/16 sudah ada.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'In an Amazon VPC route table, when a static route and a VGW-propagated route share the exact same destination prefix (10.200.0.0/16), the static route ALWAYS takes precedence over the propagated route (only the VPC local route cannot be overridden).',
+      id: 'Di dalam VPC route table, jika static route dan VGW propagated route memiliki prefix tujuan yang sama persis (10.200.0.0/16), static route SELALU menang atas propagated route.'
+    },
+    wrong: [
+      { en: 'In VPC route tables, static routes override BGP propagated routes for the same prefix, not the other way around.', id: 'Di VPC route table, justru static route yang mengalahkan BGP propagated route untuk prefix sama.' },
+      { en: 'VPC route tables do not ECMP across a static ENI target and a propagated VGW target.', id: 'VPC route table tidak melakukan ECMP antara target ENI statis dan VGW terpropagasi.' },
+      { en: '', id: '' },
+      { en: 'AWS allows adding a static route matching a propagated prefix specifically so you can steer traffic through firewalls or override propagated paths.', id: 'AWS mengizinkan penambahan static route dengan prefix sama justru agar kita bisa membelokkan trafik lewat firewall atau menimpa rute propagasi.' }
+    ],
+    keywords: [
+      ['static route in that exact same VPC subnet route table', 'static vs propagated dengan prefix sama persis', 'Static route mengalahkan propagated route di VPC RT'],
+      ['10.200.0.0/16', 'prefix identik di VPC route table', 'Static > Propagated (DX > VPN hanya di antara sesama propagated)']
+    ],
+    tip: {
+      en: 'VPC Route Table precedence for identical prefixes: Static route > BGP Propagated route (DX > VPN).',
+      id: 'Prioritas VPC Route Table untuk prefix sama: Static route > BGP Propagated route (DX > VPN).'
+    }
+  },
+  {
+    id: 'ans-d2-07',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An engineer configures a Direct Connect connection with two Virtual Interfaces on the same 10 Gbps Dedicated port: a Private VIF for corporate VPC traffic and a Public VIF for S3 access. What Layer 2 mechanism separates these two VIFs over the single physical fiber cross-connect, and what ASN rule applies to the Public VIF?',
+      id: 'Seorang engineer mengonfigurasi koneksi Direct Connect dengan dua Virtual Interface pada port Dedicated 10 Gbps yang sama: satu Private VIF untuk trafik VPC korporat dan satu Public VIF untuk akses S3. Mekanisme Layer 2 apa yang memisahkan kedua VIF ini di satu kabel fiber fisik yang sama, dan aturan ASN apa yang berlaku untuk Public VIF?'
+    },
+    options: [
+      { en: 'VXLAN tunnel IDs separate the VIFs, and both VIFs can use any private RFC 6996 ASN.', id: 'VXLAN tunnel ID memisahkan kedua VIF, dan kedua VIF boleh memakai ASN privat RFC 6996.' },
+      { en: 'GENEVE header tags separate the VIFs, and the Public VIF requires AWS ASN 7224 on the customer router.', id: 'Tag header GENEVE memisahkan kedua VIF, dan Public VIF mewajibkan ASN AWS 7224 di router pelanggan.' },
+      { en: 'MPLS label stacking separates the VIFs, and no BGP session is needed for the Public VIF.', id: 'MPLS label stacking memisahkan kedua VIF, dan tidak perlu sesi BGP untuk Public VIF.' },
+      { en: 'IEEE 802.1Q VLAN tags (unique VLAN ID per VIF) separate the VIFs over the single fiber, and the Public VIF requires a public BGP ASN (or owned public IP prefixes) rather than unroutable RFC 1918 prefixes.', id: 'IEEE 802.1Q VLAN tags (VLAN ID unik per VIF) memisahkan kedua VIF di satu fiber, dan Public VIF membutuhkan prefix IP publik milik sendiri (dengan ASN BGP publik atau privat yang diizinkan AWS sesuai verifikasi kepemilikan prefix publik).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Multiple Direct Connect VIFs share one physical Dedicated port using distinct IEEE 802.1Q VLAN tags configured as sub-interfaces on the customer router. A Public VIF connects to AWS public endpoints and requires public IP peer/advertised prefixes verified by AWS (whereas Private/Transit VIFs use private RFC 1918 addressing).',
+      id: 'Beberapa VIF Direct Connect berbagi satu port Dedicated fisik memakai IEEE 802.1Q VLAN tag unik per VIF pada sub-interface router pelanggan. Public VIF terhubung ke endpoint publik AWS dan wajib menggunakan prefix IP publik terverifikasi (bukan RFC 1918).'
+    },
+    wrong: [
+      { en: 'Direct Connect uses IEEE 802.1Q VLAN tagging at Layer 2 (not VXLAN), and Public VIFs require public prefixes rather than RFC 1918.', id: 'Direct Connect memakai IEEE 802.1Q VLAN tagging di Layer 2 (bukan VXLAN), dan Public VIF wajib memakai prefix IP publik.' },
+      { en: 'GENEVE is used by Gateway Load Balancer, and ASN 7224 is the Amazon side ASN (customers cannot configure AWS ASN 7224 as their own local ASN).', id: 'GENEVE dipakai oleh GWLB, dan ASN 7224 adalah ASN milik Amazon (bukan ASN lokal router pelanggan).' },
+      { en: 'Direct Connect uses 802.1Q VLANs and strictly requires BGP on all VIF types (Private, Public, and Transit).', id: 'Direct Connect memakai 802.1Q VLAN dan mewajibkan BGP pada seluruh tipe VIF.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['two Virtual Interfaces on the same 10 Gbps Dedicated port', 'banyak VIF pada satu port fiber fisik', 'IEEE 802.1Q VLAN tags unik per VIF'],
+      ['Public VIF for S3 access', 'syarat pengalamatan Public VIF', 'Wajib memakai prefix IP publik (bukan RFC 1918)']
+    ],
+    tip: {
+      en: 'Multiple VIFs on 1 Dedicated DX port → 802.1Q VLAN tags (unique VLAN ID per VIF) + BGP required on every VIF.',
+      id: 'Banyak VIF di 1 port Dedicated DX → IEEE 802.1Q VLAN tags (VLAN ID unik per VIF) + BGP wajib di semua VIF.'
+    }
+  },
+  {
+    id: 'ans-d2-08',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An engineer wants to implement a centralized hybrid architecture where a single Transit Gateway and Direct Connect Gateway owned by the Network account connect to 25 member accounts in AWS Organizations without manually accepting every attachment. How should the engineer share the Transit Gateway and configure attachments?',
+      id: 'Seorang engineer ingin mengimplementasikan arsitektur hybrid terpusat di mana satu Transit Gateway dan Direct Connect Gateway milik akun Network terhubung ke 25 member account di AWS Organizations tanpa harus menyetujui tiap attachment secara manual. Bagaimana cara membagikan Transit Gateway dan mengonfigurasi attachment-nya?'
+    },
+    options: [
+      { en: 'Enable resource sharing with AWS Organizations in AWS RAM, share the Transit Gateway with the Organization/OU, enable Auto-accept shared attachments on the TGW, and attach each member VPC using dedicated /28 TGW subnets in each AZ.', id: 'Aktifkan resource sharing dengan AWS Organizations di AWS RAM, bagikan Transit Gateway ke Organization/OU, aktifkan Auto-accept shared attachments pada TGW, lalu pasang tiap member VPC memakai subnet khusus TGW /28 di setiap AZ.' },
+      { en: 'Create 25 separate Transit Gateways—one in each member account—and peer them all to the Network account Direct Connect Gateway.', id: 'Buat 25 Transit Gateway terpisah di tiap member account lalu hubungkan semuanya ke Direct Connect Gateway akun Network.' },
+      { en: 'Share the Direct Connect physical port directly via IAM cross-account roles and attach every member VPC to the physical port without a TGW.', id: 'Bagikan port fisik Direct Connect langsung lewat IAM cross-account role lalu pasang tiap member VPC ke port fisik tanpa TGW.' },
+      { en: 'Export the Transit Gateway ID using a public S3 bucket policy so member accounts can attach automatically without AWS RAM.', id: 'Ekspor ID Transit Gateway lewat bucket policy S3 publik agar member account bisa attach otomatis tanpa AWS RAM.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS RAM integrated with AWS Organizations shares a single Transit Gateway across member accounts seamlessly; enabling Auto-accept shared attachments eliminates manual approval, and using dedicated /28 subnets per AZ for TGW ENIs follows AWS best practice for clean route table isolation.',
+      id: 'AWS RAM yang terintegrasi dengan AWS Organizations membagikan satu Transit Gateway ke seluruh member account dengan mulus; Auto-accept shared attachments menghilangkan persetujuan manual, dan memakai subnet khusus /28 per AZ untuk ENI TGW memudahkan isolasi route table.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Creating 25 separate TGWs wastes hourly attachment/peering costs and complicates routing instead of using a single shared TGW via RAM.', id: 'Membuat 25 TGW terpisah memboroskan biaya dan merumitkan routing dibandingkan berbagi satu TGW lewat AWS RAM.' },
+      { en: 'IAM roles alone cannot attach member VPCs directly to a physical DX port; DX uses Hosted VIFs or a shared TGW via RAM.', id: 'IAM role saja tidak bisa memasang VPC ke port fisik DX; akses multi-akun memakai shared TGW via RAM atau Hosted VIF.' },
+      { en: 'Member accounts cannot attach VPCs to another account TGW without an explicit AWS RAM resource share.', id: 'Member account tidak dapat menempelkan VPC ke TGW akun lain tanpa share eksplisit di AWS RAM.' }
+    ],
+    keywords: [
+      ['25 member accounts in AWS Organizations', 'berbagi TGW lintas akun terpusat', 'AWS RAM + AWS Organizations'],
+      ['without manually accepting every attachment', 'otomatis terima attachment baru', 'Auto-accept shared attachments + dedicated /28 TGW subnets']
+    ],
+    tip: {
+      en: 'Multi-account TGW best practice: AWS RAM + Organizations + Auto-accept shared attachments + dedicated /28 TGW subnets per AZ.',
+      id: 'Best practice TGW multi-akun: AWS RAM + Organizations + Auto-accept shared attachments + subnet khusus /28 per AZ.'
+    }
+  },
+  {
+    id: 'ans-d2-09',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'Before cutting over production hybrid traffic from an on-premises data center through a Direct Connect Gateway and Transit Gateway to a newly attached Production VPC, the network engineer wants to verify whether the Transit Gateway route tables contain a valid symmetric path (and no unintended blackhole routes) between the DXGW attachment and the Production VPC attachment. Which tool directly validates the TGW routing tables?',
+      id: 'Sebelum memindahkan trafik produksi hybrid dari data center on-premises lewat Direct Connect Gateway dan Transit Gateway ke Production VPC yang baru dipasang, engineer jaringan ingin memastikan TGW route table memiliki jalur simetris yang valid (tanpa blackhole route tak sengaja) antara attachment DXGW dan attachment Production VPC. Alat mana yang langsung memvalidasi tabel rute TGW?'
+    },
+    options: [
+      { en: 'Amazon GuardDuty Network Runtime Monitoring.', id: 'Amazon GuardDuty Network Runtime Monitoring.' },
+      { en: 'AWS Transit Gateway Network Manager Route Analyzer.', id: 'AWS Transit Gateway Network Manager Route Analyzer.' },
+      { en: 'Amazon CloudFront Origin Access Control diagnostics.', id: 'Diagnostik Amazon CloudFront Origin Access Control.' },
+      { en: 'AWS Cost Explorer Data Transfer Analyzer.', id: 'AWS Cost Explorer Data Transfer Analyzer.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Transit Gateway Network Manager Route Analyzer specifically analyzes Transit Gateway route tables across attachments (VPC, DXGW, VPN, Peering, Connect) to verify both forward and return routing symmetry and pinpoint missing or blackhole routes before cutover.',
+      id: 'Route Analyzer di AWS Transit Gateway Network Manager secara khusus menganalisis tabel rute TGW antar attachment (VPC, DXGW, VPN, Peering, Connect) untuk memverifikasi jalur pergi-pulang simetris serta menemukan rute hilang atau blackhole sebelum cutover.'
+    },
+    wrong: [
+      { en: 'GuardDuty detects security threats rather than validating TGW route table symmetry.', id: 'GuardDuty mendeteksi ancaman keamanan, bukan memvalidasi simetri tabel rute TGW.' },
+      { en: '', id: '' },
+      { en: 'CloudFront OAC secures S3 origins and has no connection to Transit Gateway route tables.', id: 'CloudFront OAC mengamankan origin S3 dan tidak berhubungan dengan tabel rute Transit Gateway.' },
+      { en: 'Cost Explorer analyzes billing and spending trends, not live TGW routing paths.', id: 'Cost Explorer menganalisis tagihan dan tren biaya, bukan jalur routing TGW.' }
+    ],
+    keywords: [
+      ['Transit Gateway route tables', 'validasi jalur antar attachment di TGW', 'TGW Network Manager Route Analyzer'],
+      ['valid symmetric path', 'cek rute pergi-pulang & blackhole di TGW', 'Route Analyzer']
+    ],
+    tip: {
+      en: 'Validate TGW route table symmetry & blackholes → TGW Network Manager Route Analyzer (pair with VPC Reachability Analyzer for SG/NACL/VPC RT).',
+      id: 'Validasi simetri tabel rute TGW & blackhole → TGW Network Manager Route Analyzer (padukan dengan VPC Reachability Analyzer untuk SG/NACL/VPC RT).'
+    }
+  },
+  {
+    id: 'ans-d2-10',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An engineer creates an intra-Region VPC Peering connection between VPC-App (10.1.0.0/16) and VPC-DB (10.2.0.0/16) and updates both VPC route tables. Security architects want the RDS Security Group in VPC-DB to reference the App Server Security Group ID in VPC-App instead of hardcoding CIDR ranges, AND want public DNS hostnames of RDS to resolve to private IP addresses across the peering link. Which two requirements apply?',
+      id: 'Seorang engineer membuat koneksi intra-Region VPC Peering antara VPC-App (10.1.0.0/16) dan VPC-DB (10.2.0.0/16) serta memperbarui route table kedua VPC. Arsitek keamanan ingin Security Group RDS di VPC-DB mereferensikan ID Security Group server aplikasi di VPC-App daripada mengetik CIDR, DAN ingin nama DNS publik RDS ter-resolve menjadi IP privat melintasi link peering. Dua syarat mana yang berlaku?'
+    },
+    options: [
+      { en: 'Replace VPC Peering with AWS Transit Gateway because cross-VPC Security Group referencing only works over Transit Gateway.', id: 'Ganti VPC Peering dengan AWS Transit Gateway karena referensi Security Group lintas-VPC hanya bekerja di Transit Gateway.' },
+      { en: 'Cross-VPC Security Group referencing is impossible across any AWS peering link; use Network ACLs instead.', id: 'Referensi Security Group lintas-VPC mustahil dilakukan di link peering AWS mana pun; gunakan Network ACL.' },
+      { en: 'Intra-Region VPC Peering natively supports referencing peer Security Group IDs, and you must enable "DNS resolution from requester/accepter VPC" on the VPC Peering connection (with VPC enableDnsSupport and enableDnsHostnames enabled).', id: 'Intra-Region VPC Peering secara native mendukung referensi ID Security Group peer, dan kamu wajib mengaktifkan opsi "DNS resolution" pada koneksi VPC Peering (beserta enableDnsSupport & enableDnsHostnames di VPC).' },
+      { en: 'Create a Route 53 Public Hosted Zone containing private 10.2.x.x A records so both VPCs can resolve private IPs.', id: 'Buat Route 53 Public Hosted Zone berisi A record privat 10.2.x.x agar kedua VPC bisa meresolve IP privat.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Security Group referencing across VPCs IS supported on intra-Region VPC Peering (note: NOT supported across Transit Gateway or inter-Region VPC Peering). Enabling DNS resolution on the peering connection makes public DNS hostnames resolve to private RFC 1918 IP addresses across the peer.',
+      id: 'Referensi Security Group lintas VPC DIDUKUNG pada intra-Region VPC Peering (catatan: TIDAK didukung lewat Transit Gateway). Mengaktifkan opsi DNS resolution pada peering membuat hostname DNS publik ter-resolve menjadi IP privat di lintas peering.'
+    },
+    wrong: [
+      { en: 'It is the exact opposite: cross-VPC Security Group referencing works over intra-Region VPC Peering, NOT over Transit Gateway.', id: 'Justru kebalikannya: referensi Security Group lintas VPC bekerja di intra-Region VPC Peering, BUKAN di Transit Gateway.' },
+      { en: 'Intra-Region VPC Peering explicitly supports cross-VPC Security Group referencing (even across different AWS accounts).', id: 'Intra-Region VPC Peering secara resmi mendukung referensi Security Group lintas VPC (termasuk lintas akun AWS).' },
+      { en: '', id: '' },
+      { en: 'You should not publish private RDS IPs in a Public Hosted Zone when native peering DNS resolution handles it cleanly.', id: 'Tidak perlu mempublikasikan IP privat RDS di Public Hosted Zone karena fitur DNS resolution di VPC Peering sudah menanganinya.' }
+    ],
+    keywords: [
+      ['reference the App Server Security Group ID in VPC-App', 'referensi SG lintas VPC', 'Hanya didukung pada intra-Region VPC Peering (BUKAN TGW)'],
+      ['public DNS hostnames of RDS to resolve to private IP addresses', 'DNS publik resolve jadi IP privat di peering', 'Aktifkan DNS resolution pada koneksi VPC Peering']
+    ],
+    tip: {
+      en: 'Cross-VPC SG referencing works ONLY on intra-Region VPC Peering (never TGW) · Enable Peering DNS resolution for private IP answers.',
+      id: 'Referensi SG lintas VPC HANYA bekerja di intra-Region VPC Peering (tidak di TGW) · Aktifkan Peering DNS resolution untuk IP privat.'
+    }
+  },
+  {
+    id: 'ans-d2-11',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An engineer needs to change the custom NTP and domain-name settings distributed via DHCP to all EC2 instances inside a production VPC. When opening the existing DHCP Option Set in the console, there is no Edit button. How must the engineer implement this change?',
+      id: 'Seorang engineer perlu mengubah pengaturan NTP dan domain-name kustom yang dibagikan lewat DHCP ke seluruh instance EC2 di dalam VPC produksi. Saat membuka DHCP Option Set yang ada di console, tidak ada tombol Edit. Bagaimana engineer harus mengimplementasikan perubahan ini?'
+    },
+    options: [
+      { en: 'Modify the existing DHCP Option Set using the AWS CLI modify-vpc-dhcp-options command.', id: 'Modifikasi DHCP Option Set yang ada menggunakan perintah AWS CLI modify-vpc-dhcp-options.' },
+      { en: 'Delete the existing VPC and recreate all subnets with the updated DHCP parameters.', id: 'Hapus VPC yang ada lalu buat ulang seluruh subnet dengan parameter DHCP terbaru.' },
+      { en: 'Restart the Amazon VPC Internet Gateway to force a refresh of the DHCP Option Set.', id: 'Restart Internet Gateway VPC untuk memaksa pembaruan DHCP Option Set.' },
+      { en: 'Create a new DHCP Option Set with the updated settings, associate the new set with the VPC, and wait for instances to renew their DHCP leases (or explicitly renew/reboot) because DHCP Option Sets are immutable.', id: 'Buat DHCP Option Set baru dengan konfigurasi terbaru, asosiasikan set baru ke VPC, lalu tunggu instance memperbarui DHCP lease-nya (atau renew/reboot) karena DHCP Option Set bersifat immutable.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS VPC DHCP Option Sets are immutable once created. To change any option, you create a new DHCP Option Set, associate it with the VPC, and existing instances pick up the new settings within hours upon DHCP lease renewal (or immediately after forcing a lease renewal/reboot).',
+      id: 'DHCP Option Set di Amazon VPC bersifat immutable (tidak bisa diedit setelah dibuat). Untuk mengubah pengaturan, buat DHCP Option Set baru lalu asosiasikan ke VPC; instance lama akan menerimanya saat DHCP lease diperbarui (atau setelah renew/reboot).'
+    },
+    wrong: [
+      { en: 'No modify API exists for DHCP Option Sets because they are strictly immutable.', id: 'Tidak ada API modify untuk DHCP Option Set karena sifatnya immutable.' },
+      { en: 'Recreating the entire VPC is unnecessary and destructive when you can simply associate a new DHCP Option Set.', id: 'Membuat ulang seluruh VPC tidak perlu dan merusak karena cukup mengasosiasikan DHCP Option Set baru.' },
+      { en: 'Internet Gateways cannot be restarted by users and do not manage VPC DHCP options.', id: 'Internet Gateway tidak bisa di-restart oleh pengguna dan tidak mengelola opsi DHCP VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['DHCP Option Set', 'konfigurasi DHCP di VPC tidak punya tombol Edit', 'DHCP Option Set bersifat immutable'],
+      ['no Edit button', 'cara mengubah opsi DHCP VPC', 'Buat DHCP Option Set baru + asosiasikan ke VPC + renew lease']
+    ],
+    tip: {
+      en: 'DHCP Option Sets are IMMUTABLE → Create a new one → Associate with VPC → Renew DHCP lease.',
+      id: 'DHCP Option Sets bersifat IMMUTABLE → Buat baru → Asosiasikan ke VPC → Perbarui DHCP lease.'
+    }
+  },
+  {
+    id: 'ans-d2-12',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A SaaS provider exposes its internal analytics API to customer VPCs via AWS PrivateLink (NLB + VPC Endpoint Service). Customers currently have to connect using ugly auto-generated endpoint DNS names like vpce-0123abcd.us-east-1.vpce.amazonaws.com, but want to call analytics.saasvendor.com seamlessly so TLS certificates match without code changes. What must the provider configure?',
+      id: 'Sebuah penyedia SaaS mengekspos API analitik internalnya ke VPC pelanggan via AWS PrivateLink (NLB + VPC Endpoint Service). Pelanggan saat ini harus memakai nama DNS endpoint acak seperti vpce-0123abcd.us-east-1.vpce.amazonaws.com, padahal mereka ingin memanggil analytics.saasvendor.com agar sertifikat TLS cocok tanpa ubah kode. Apa yang harus dikonfigurasi penyedia?'
+    },
+    options: [
+      { en: 'Configure a Private DNS name (analytics.saasvendor.com) on the VPC Endpoint Service, prove domain ownership by adding the AWS-provided TXT record to the public DNS zone, and have customers enable Private DNS on their Interface VPC Endpoint.', id: 'Konfigurasikan Private DNS name (analytics.saasvendor.com) pada VPC Endpoint Service, buktikan kepemilikan domain dengan menambahkan TXT record dari AWS ke zona DNS publik, dan minta pelanggan mengaktifkan Private DNS pada Interface VPC Endpoint mereka.' },
+      { en: 'Create a VPC Peering connection with every customer VPC so customers can share the provider Private Hosted Zone.', id: 'Buat koneksi VPC Peering ke semua VPC pelanggan agar pelanggan bisa berbagi Private Hosted Zone penyedia.' },
+      { en: 'Add a CNAME record in the provider Public Hosted Zone pointing analytics.saasvendor.com to the private RFC 1918 IP of the provider NLB.', id: 'Tambahkan CNAME record di Public Hosted Zone penyedia yang mengarahkan analytics.saasvendor.com ke IP privat RFC 1918 NLB penyedia.' },
+      { en: 'Enable Proxy Protocol v2 on the NLB so the consumer VPC automatically rewrites DNS queries to analytics.saasvendor.com.', id: 'Aktifkan Proxy Protocol v2 pada NLB agar VPC konsumen otomatis menulis ulang query DNS menjadi analytics.saasvendor.com.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS PrivateLink supports custom Private DNS names on a VPC Endpoint Service. Once the provider verifies domain ownership via a DNS TXT record and consumers enable Private DNS on their Interface VPC Endpoint, Route 53 automatically creates a hidden AWS-managed private hosted zone in the consumer VPC resolving analytics.saasvendor.com to the consumer Interface Endpoint ENI IPs.',
+      id: 'AWS PrivateLink mendukung Private DNS name kustom pada VPC Endpoint Service. Setelah penyedia memverifikasi kepemilikan domain lewat TXT record dan konsumen mengaktifkan Private DNS pada Interface VPC Endpoint, AWS otomatis meresolve analytics.saasvendor.com ke IP ENI Interface Endpoint konsumen.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'VPC Peering defeats the isolation and overlap-handling benefits of PrivateLink and does not share Private Hosted Zones automatically.', id: 'VPC Peering menghilangkan manfaat isolasi dan CIDR overlap PrivateLink serta tidak otomatis membagikan PHZ.' },
+      { en: 'Pointing a public record to the provider private NLB IP does not work because consumer traffic must hit the consumer local Interface Endpoint ENI IP.', id: 'Mengarahkan record publik ke IP privat NLB penyedia gagal karena trafik konsumen harus menuju IP ENI Interface Endpoint di VPC konsumen.' },
+      { en: 'Proxy Protocol v2 adds client connection metadata to TCP payloads; it has nothing to do with DNS resolution.', id: 'Proxy Protocol v2 hanya menambahkan metadata koneksi ke payload TCP, bukan mengatur resolusi DNS.' }
+    ],
+    keywords: [
+      ['AWS PrivateLink', 'nama domain ramah di PrivateLink', 'Private DNS name di VPC Endpoint Service'],
+      ['analytics.saasvendor.com seamlessly so TLS certificates match', 'verifikasi kepemilikan domain', 'TXT record di DNS publik + aktifkan Private DNS di Interface Endpoint']
+    ],
+    tip: {
+      en: 'Friendly domain name over PrivateLink → VPC Endpoint Service Private DNS + TXT domain verification + enable Private DNS on consumer Interface Endpoint.',
+      id: 'Nama domain ramah di PrivateLink → Private DNS di Endpoint Service + verifikasi TXT + aktifkan Private DNS di Interface Endpoint konsumen.'
+    }
+  },
+  {
+    id: 'ans-d2-13',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A security team maintains a list of 18 corporate branch office public CIDR blocks that must be allowed in 40 Security Groups and routed across 15 VPC route tables spanning 12 AWS accounts. Whenever a branch office IP changes, engineers currently edit dozens of Security Groups and route tables manually. Which AWS networking feature centralizes and simplifies this across all 12 accounts?',
+      id: 'Tim keamanan memelihara daftar 18 blok CIDR publik kantor cabang yang harus diizinkan di 40 Security Groups dan dirutekan di 15 VPC route table lintas 12 akun AWS. Setiap kali IP cabang berubah, engineer harus mengedit puluhan SG dan route table secara manual. Fitur jaringan AWS mana yang memusatkan dan menyederhanakan ini lintas 12 akun?'
+    },
+    options: [
+      { en: 'AWS-Managed Prefix Lists for Amazon S3 and DynamoDB.', id: 'AWS-Managed Prefix Lists untuk Amazon S3 dan DynamoDB.' },
+      { en: 'A Customer-Managed Prefix List created in a central Network account, shared across the 12 accounts via AWS RAM, and referenced in both Security Groups and VPC route tables.', id: 'Customer-Managed Prefix List yang dibuat di akun Network pusat, dibagikan ke 12 akun lewat AWS RAM, lalu direferensikan di Security Groups dan VPC route tables.' },
+      { en: 'A single shared Network ACL distributed across accounts via AWS RAM.', id: 'Satu Network ACL bersama yang dibagikan lintas akun via AWS RAM.' },
+      { en: 'A Route 53 IP-based routing CIDR collection attached directly to VPC Security Groups.', id: 'CIDR collection Route 53 IP-based routing yang dipasang langsung ke VPC Security Groups.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Customer-Managed Prefix Lists group multiple CIDR blocks into a single versioned object that can be shared across AWS accounts via AWS RAM and referenced directly inside both Security Group rules and VPC route tables—so updating one prefix list updates all 12 accounts at once.',
+      id: 'Customer-Managed Prefix Lists mengelompokkan banyak blok CIDR menjadi satu objek berversi yang dapat dibagikan lintas akun lewat AWS RAM dan direferensikan langsung di Security Group maupun VPC route table—cukup ubah satu tempat, semua akun ikut terbarui.'
+    },
+    wrong: [
+      { en: 'AWS-Managed Prefix Lists only contain AWS service IP ranges (like S3, DynamoDB, CloudFront), not customer corporate branch CIDRs.', id: 'AWS-Managed Prefix Lists hanya berisi rentang IP layanan AWS, bukan CIDR kantor cabang pelanggan.' },
+      { en: '', id: '' },
+      { en: 'Network ACLs cannot be shared independently across accounts via AWS RAM (only subnets in VPC Sharing) and cannot be referenced in route tables.', id: 'Network ACL tidak bisa dibagikan mandiri lewat AWS RAM dan tidak bisa dipakai di route table.' },
+      { en: 'Route 53 CIDR collections are strictly for Route 53 IP-based DNS routing and cannot be attached to Security Groups or VPC route tables.', id: 'CIDR collection Route 53 hanya untuk routing DNS berbasis IP di Route 53, bukan untuk SG atau VPC route table.' }
+    ],
+    keywords: [
+      ['18 corporate branch office public CIDR blocks', 'daftar CIDR korporat kustom', 'Customer-Managed Prefix List'],
+      ['40 Security Groups and routed across 15 VPC route tables spanning 12 AWS accounts', 'referensi di SG & route table lintas akun', 'Share Customer-Managed Prefix List via AWS RAM']
+    ],
+    tip: {
+      en: 'Reusable corporate CIDRs across SG + route tables + multiple accounts → Customer-Managed Prefix List shared via AWS RAM.',
+      id: 'Daftar CIDR korporat reusable di SG + route table + lintas akun → Customer-Managed Prefix List dibagikan via AWS RAM.'
+    }
+  },
+  {
+    id: 'ans-d2-14',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A development team is implementing microservice discovery and service-to-service traffic routing for a new greenfield Amazon ECS on Fargate deployment. A legacy architecture document mentions AWS App Mesh, while a colleague suggests Amazon ECS Service Connect, AWS Cloud Map, or Amazon VPC Lattice. What is the right current AWS recommendation?',
+      id: 'Sebuah tim developer sedang mengimplementasikan service discovery dan routing antar-microservice untuk deployment baru Amazon ECS on Fargate. Dokumen arsitektur lama menyebut AWS App Mesh, sementara rekan kerja menyarankan Amazon ECS Service Connect, AWS Cloud Map, atau Amazon VPC Lattice. Apa rekomendasi AWS terkini yang tepat?'
+    },
+    options: [
+      { en: 'Deploy AWS App Mesh because it is the newest AWS-recommended service mesh for greenfield ECS workloads.', id: 'Deploy AWS App Mesh karena merupakan service mesh terbaru yang direkomendasikan AWS untuk workload ECS baru.' },
+      { en: 'Deploy AWS App Mesh sidecars only on EC2 launch types and disable AWS Cloud Map.', id: 'Deploy sidecar AWS App Mesh hanya pada EC2 launch type lalu nonaktifkan AWS Cloud Map.' },
+      { en: 'Do NOT use AWS App Mesh for new designs because AWS App Mesh is discontinued (end of support announced); use Amazon ECS Service Connect (backed by AWS Cloud Map) or Amazon VPC Lattice instead.', id: 'JANGAN gunakan AWS App Mesh untuk desain baru karena AWS App Mesh sudah dihentikan (end of support diumumkan); gunakan Amazon ECS Service Connect (didukung AWS Cloud Map) atau Amazon VPC Lattice.' },
+      { en: 'Use VPC Flow Logs and DHCP Option Sets to provide L7 service discovery between ECS Fargate tasks.', id: 'Gunakan VPC Flow Logs dan DHCP Option Sets untuk menyediakan service discovery L7 antar task ECS Fargate.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS App Mesh is discontinued (end of support announced) and must never be chosen for new architectures. For modern ECS microservice discovery and networking, use Amazon ECS Service Connect (which integrates with AWS Cloud Map) or Amazon VPC Lattice for cross-VPC/cross-compute L7 networking.',
+      id: 'AWS App Mesh sudah dihentikan (end of support diumumkan) sehingga jangan pernah dipilih untuk desain baru. Gunakan Amazon ECS Service Connect (berbasis AWS Cloud Map) untuk microservice ECS, atau Amazon VPC Lattice untuk networking L7 lintas VPC/compute.'
+    },
+    wrong: [
+      { en: 'AWS App Mesh is discontinued and AWS directs customers to migrate to ECS Service Connect or Amazon VPC Lattice.', id: 'AWS App Mesh sudah dihentikan dan AWS mengarahkan migrasi ke ECS Service Connect atau Amazon VPC Lattice.' },
+      { en: 'Using discontinued App Mesh on EC2 still violates current AWS guidance for new architectures.', id: 'Tetap memakai App Mesh yang sudah dihentikan di EC2 bertentangan dengan panduan AWS terkini.' },
+      { en: '', id: '' },
+      { en: 'VPC Flow Logs are for traffic logging and DHCP Option Sets configure DNS/NTP—neither provides microservice discovery.', id: 'VPC Flow Logs untuk logging trafik dan DHCP Option Sets untuk DNS/NTP—keduanya bukan service discovery.' }
+    ],
+    keywords: [
+      ['new greenfield Amazon ECS on Fargate', 'desain baru microservice ECS', 'Amazon ECS Service Connect (+ Cloud Map) / VPC Lattice'],
+      ['AWS App Mesh', 'layanan lama yang sudah dihentikan', 'App Mesh discontinued — jangan pilih untuk desain baru']
+    ],
+    tip: {
+      en: 'AWS App Mesh is DISCONTINUED → never pick it for new designs; use Amazon ECS Service Connect (with Cloud Map) or Amazon VPC Lattice.',
+      id: 'AWS App Mesh SUDAH DIHENTIKAN → jangan pilih untuk desain baru; gunakan Amazon ECS Service Connect (dengan Cloud Map) atau Amazon VPC Lattice.'
+    }
+  },
+  {
+    id: 'ans-d2-15',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'Remote engineers need encrypted access to private VPC resources and on-premises systems reachable via Transit Gateway. Security requires integrating user login with the company Okta SAML 2.0 Identity Provider and enforcing per-group network authorization rules (so DB admins can reach the DB subnet while developers can only reach the App subnet). Which service and authentication setup should be implemented?',
+      id: 'Engineer remote membutuhkan akses terenkripsi ke resource VPC privat dan sistem on-premises lewat Transit Gateway. Tim keamanan mewajibkan login terintegrasi dengan Identity Provider SAML 2.0 Okta perusahaan serta aturan otorisasi jaringan per grup (admin DB bisa ke subnet DB, developer hanya ke subnet App). Layanan dan pengaturan autentikasi mana yang harus diimplementasikan?'
+    },
+    options: [
+      { en: 'AWS Site-to-Site VPN with static BGP routes per developer laptop.', id: 'AWS Site-to-Site VPN dengan rute BGP statis untuk setiap laptop developer.' },
+      { en: 'Amazon Cognito Identity Pools attached directly to a Network Load Balancer.', id: 'Amazon Cognito Identity Pools yang dipasang langsung ke Network Load Balancer.' },
+      { en: 'AWS Direct Connect Hosted Connection terminated on each remote employee home router.', id: 'AWS Direct Connect Hosted Connection yang dipasang di router rumah setiap karyawan remote.' },
+      { en: 'AWS Client VPN endpoint configured with Federated Authentication (SAML 2.0 with Okta), split-tunnel or full-tunnel routing to VPC/TGW, and Client VPN Authorization Rules scoped by IdP group ID.', id: 'Endpoint AWS Client VPN dengan Federated Authentication (SAML 2.0 dengan Okta), routing ke VPC/TGW, serta Client VPN Authorization Rules berbasis ID grup IdP.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Client VPN is a managed OpenVPN-based remote access service that natively supports SAML 2.0 federated authentication (e.g., Okta or IAM Identity Center), Active Directory, or mutual certificates, and enforces fine-grained Authorization Rules per user group for target VPC and on-premises CIDRs.',
+      id: 'AWS Client VPN adalah layanan VPN remote terkelola berbasis OpenVPN yang mendukung autentikasi federasi SAML 2.0 (Okta/IAM Identity Center), Active Directory, atau mutual certificate, serta menerapkan Authorization Rules per grup user untuk CIDR VPC dan on-premises.'
+    },
+    wrong: [
+      { en: 'Site-to-Site VPN connects fixed corporate network gateways, not roaming individual laptops with SAML login.', id: 'Site-to-Site VPN menghubungkan gateway jaringan kantor tetap, bukan laptop karyawan remote dengan login SAML.' },
+      { en: 'NLB does not support Cognito authentication and is not a remote access VPN solution.', id: 'NLB tidak mendukung autentikasi Cognito dan bukan solusi VPN akses remote.' },
+      { en: 'Direct Connect is for data center/colocation fiber circuits, not home routers of remote employees.', id: 'Direct Connect ditujukan untuk fiber data center/colocation, bukan router rumah karyawan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Remote engineers', 'akses VPN karyawan remote ke VPC & on-prem', 'AWS Client VPN'],
+      ['Okta SAML 2.0 Identity Provider', 'autentikasi federasi SAML 2.0', 'Client VPN Federated Authentication (SAML 2.0)'],
+      ['per-group network authorization rules', 'izin akses subnet berbeda per grup', 'Client VPN Authorization Rules berbasis grup']
+    ],
+    tip: {
+      en: 'Remote users + SAML 2.0 / AD / Mutual Cert + group-based subnet authorization → AWS Client VPN.',
+      id: 'Pengguna remote + SAML 2.0 / AD / Mutual Cert + otorisasi subnet per grup → AWS Client VPN.'
+    }
+  },
+  {
+    id: 'ans-d2-16',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An enterprise replaces a legacy Transit VPC (which ran third-party EC2 virtual routers with IPsec VPNs to every spoke VPC) with an AWS Transit Gateway hub-and-spoke topology. Spoke VPCs belong to three isolation zones (Prod, Staging, Dev) and must inspect all traffic between zones through a central Inspection VPC running stateful firewalls. How should the Transit Gateway route tables be structured?',
+      id: 'Sebuah perusahaan mengganti Transit VPC lama (yang menjalankan router virtual EC2 + VPN IPsec ke tiap spoke VPC) dengan topologi hub-and-spoke AWS Transit Gateway. Spoke VPC terbagi ke tiga zona isolasi (Prod, Staging, Dev) dan semua trafik antar-zona wajib melewati Inspection VPC pusat berfirewall stateful. Bagaimana struktur TGW route tables yang tepat?'
+    },
+    options: [
+      { en: 'Associate Prod, Staging, and Dev VPC attachments with a Spoke TGW Route Table containing a static 0.0.0.0/0 route to the Inspection VPC attachment; associate the Inspection VPC attachment (with Appliance Mode enabled) with an Inspection TGW Route Table that propagates all spoke VPC CIDRs.', id: 'Asosiasikan attachment VPC Prod, Staging, dan Dev ke Spoke TGW Route Table yang berisi static route 0.0.0.0/0 ke attachment Inspection VPC; asosiasikan attachment Inspection VPC (dengan Appliance Mode aktif) ke Inspection TGW Route Table yang mempropagasi semua CIDR spoke VPC.' },
+      { en: 'Put every VPC attachment (Prod, Staging, Dev, and Inspection) into the single default TGW Route Table with full propagation enabled so packets automatically visit the firewall first.', id: 'Masukkan seluruh attachment VPC (Prod, Staging, Dev, Inspection) ke satu default TGW Route Table dengan propagasi penuh agar paket otomatis mampir ke firewall dulu.' },
+      { en: 'Disable Appliance Mode on the Inspection VPC attachment so Transit Gateway sprays return packets across all AZs for better firewall utilization.', id: 'Matikan Appliance Mode pada attachment Inspection VPC agar Transit Gateway menyebar paket balik ke semua AZ demi utilisasi firewall lebih baik.' },
+      { en: 'Create VPC Peering links between Prod, Staging, and Dev so traffic bypasses the Transit Gateway and goes straight to the Inspection VPC.', id: 'Buat VPC Peering antara Prod, Staging, dan Dev agar trafik melewati TGW dan langsung masuk Inspection VPC.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Separating a Spoke TGW Route Table (with 0.0.0.0/0 static → Inspection VPC, no direct spoke-to-spoke propagation) from an Inspection TGW Route Table (which propagates all spoke CIDRs) forces every inter-VPC flow through the Inspection VPC. Enabling Appliance Mode on the Inspection VPC TGW attachment guarantees forward and return flows hit the exact same AZ firewall.',
+      id: 'Memisahkan Spoke TGW Route Table (static 0.0.0.0/0 → Inspection VPC tanpa propagasi antar-spoke) dari Inspection TGW Route Table (mempropagasi semua CIDR spoke) memaksa seluruh trafik antar-VPC melewati Inspection VPC. Appliance Mode pada attachment Inspection VPC memastikan trafik pergi dan pulang selalu masuk firewall di AZ yang sama.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Full propagation in a single default TGW Route Table lets Prod, Staging, and Dev route directly to each other, completely bypassing the Inspection VPC.', id: 'Propagasi penuh di satu TGW Route Table membuat Prod, Staging, dan Dev langsung terhubung satu sama lain dan melewati Inspection VPC.' },
+      { en: 'Disabling Appliance Mode causes cross-AZ asymmetric routing on stateful firewalls, resulting in dropped return packets.', id: 'Mematikan Appliance Mode memicu asymmetric routing lintas AZ pada firewall stateful sehingga paket balik di-drop.' },
+      { en: 'Direct VPC Peering between spokes would bypass the Inspection VPC completely.', id: 'VPC Peering langsung antar spoke justru melewati Inspection VPC sepenuhnya.' }
+    ],
+    keywords: [
+      ['central Inspection VPC running stateful firewalls', 'inspeksi terpusat lewat TGW', 'Spoke RT (0.0.0.0/0 → Inspection) + Inspection RT (propagate spokes)'],
+      ['stateful firewalls', 'mencegah asymmetric drop lintas AZ', 'Wajib aktifkan Appliance Mode di TGW attachment Inspection VPC']
+    ],
+    tip: {
+      en: 'Centralized TGW Inspection: Spoke RT (0.0.0.0/0 → Inspection VPC) + Inspection RT (propagates spokes) + Appliance Mode ON!',
+      id: 'Inspeksi TGW Terpusat: Spoke RT (0.0.0.0/0 → Inspection VPC) + Inspection RT (propagate spokes) + Appliance Mode ON!'
+    }
+  },
+  {
+    id: 'ans-d2-17',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A company integrates its on-premises MPLS WAN with AWS across two Regions (us-east-1 and us-west-2) by connecting MPLS provider edge routers to Direct Connect colocation ports attached to a Direct Connect Gateway, which connects to Transit Gateways in both Regions. A spoke VPC in us-east-1 needs to reach both MPLS branch offices and a spoke VPC in us-west-2. What must be configured to allow us-east-1 and us-west-2 VPCs to communicate?',
+      id: 'Sebuah perusahaan mengintegrasikan WAN MPLS on-premises ke AWS di dua Region (us-east-1 dan us-west-2) lewat port Direct Connect yang terpasang ke Direct Connect Gateway lalu ke Transit Gateway di kedua Region. Spoke VPC di us-east-1 perlu mengakses kantor cabang MPLS sekaligus spoke VPC di us-west-2. Apa yang wajib dikonfigurasi agar VPC us-east-1 dan us-west-2 bisa berkomunikasi?'
+    },
+    options: [
+      { en: 'Nothing extra—the Direct Connect Gateway automatically routes traffic between the us-east-1 Transit Gateway and the us-west-2 Transit Gateway.', id: 'Tidak perlu apa pun—Direct Connect Gateway otomatis merutekan trafik antara Transit Gateway us-east-1 dan us-west-2.' },
+      { en: 'Establish a Transit Gateway Inter-Region Peering attachment between the us-east-1 TGW and us-west-2 TGW and configure static routes on both TGW route tables, because Direct Connect Gateway does not route traffic between two TGWs/VPCs.', id: 'Buat TGW Inter-Region Peering attachment antara TGW us-east-1 dan TGW us-west-2 lalu tambahkan static routes di kedua TGW route table, karena Direct Connect Gateway tidak merutekan trafik antar dua TGW/VPC.' },
+      { en: 'Enable Direct Connect SiteLink on the Transit VIFs so the two Transit Gateways route VPC-to-VPC traffic through the DX Gateway.', id: 'Aktifkan Direct Connect SiteLink pada Transit VIF agar kedua Transit Gateway bisa merutekan trafik VPC-to-VPC lewat DX Gateway.' },
+      { en: 'Enable BGP route propagation between the two Transit Gateways via a Route 53 Private Hosted Zone.', id: 'Aktifkan propagasi rute BGP antara kedua Transit Gateway melalui Route 53 Private Hosted Zone.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'A Direct Connect Gateway NEVER provides VPC-to-VPC or TGW-to-TGW transit (and SiteLink only provides on-prem site-to-site routing). To connect the us-east-1 and us-west-2 Transit Gateways, create a TGW Inter-Region Peering attachment with static routes in both TGW route tables.',
+      id: 'Direct Connect Gateway TIDAK PERNAH menyediakan transit VPC↔VPC atau TGW↔TGW (dan SiteLink hanya untuk site-to-site on-prem). Untuk menghubungkan TGW us-east-1 dan us-west-2, buat TGW Inter-Region Peering beserta static routes di kedua TGW route table.'
+    },
+    wrong: [
+      { en: 'Direct Connect Gateway strictly blocks transit routing between associated VGWs or Transit Gateways.', id: 'Direct Connect Gateway secara ketat tidak menyediakan transit routing antar VGW atau Transit Gateway.' },
+      { en: '', id: '' },
+      { en: 'Direct Connect SiteLink enables site-to-site routing between on-premises DX locations, NOT VPC-to-VPC or TGW-to-TGW routing.', id: 'Direct Connect SiteLink hanya mengaktifkan routing site-to-site antar lokasi on-prem DX, BUKAN antar VPC/TGW.' },
+      { en: 'Route 53 Private Hosted Zones handle DNS name resolution, not IP routing or BGP propagation.', id: 'Route 53 Private Hosted Zone menangani resolusi DNS, bukan IP routing atau propagasi BGP.' }
+    ],
+    keywords: [
+      ['Direct Connect Gateway', 'DXGW tidak mendukung TGW↔TGW / VPC↔VPC', 'Buat TGW Inter-Region Peering + static routes'],
+      ['us-east-1 and us-west-2 VPCs to communicate', 'konektivitas antar-Region TGW', 'TGW Inter-Region Peering (static routes)']
+    ],
+    tip: {
+      en: 'DXGW = on-prem ↔ multi-Region VPCs (never VPC↔VPC/TGW↔TGW). For Region-to-Region TGW traffic → TGW Inter-Region Peering + static routes.',
+      id: 'DXGW = on-prem ↔ VPC multi-Region (tidak pernah VPC↔VPC/TGW↔TGW). Untuk TGW lintas Region → TGW Inter-Region Peering + static routes.'
+    }
+  },
+  {
+    id: 'ans-d2-18',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An enterprise runs containerized workloads in private subnets with no internet access (no NAT Gateway, no IGW) that must pull Docker images from Amazon ECR. After creating Interface VPC Endpoints for com.amazonaws.<region>.ecr.api and com.amazonaws.<region>.ecr.dkr, image pulls still time out while fetching image layers. What missing endpoint must be implemented?',
+      id: 'Sebuah perusahaan menjalankan container di private subnet tanpa akses internet (tanpa NAT Gateway, tanpa IGW) yang harus menarik image Docker dari Amazon ECR. Setelah membuat Interface VPC Endpoints untuk ecr.api dan ecr.dkr, proses pull image tetap timeout saat mengunduh layer image. Endpoint apa yang masih kurang?'
+    },
+    options: [
+      { en: 'An Interface VPC Endpoint for Amazon ECS Telemetry.', id: 'Interface VPC Endpoint untuk Amazon ECS Telemetry.' },
+      { en: 'A Transit Gateway Connect attachment to Docker Hub.', id: 'Transit Gateway Connect attachment menuju Docker Hub.' },
+      { en: 'A Gateway VPC Endpoint (free) for Amazon S3 attached to the private subnet route table, because Amazon ECR stores container image layers in Amazon S3.', id: 'Gateway VPC Endpoint (gratis) untuk Amazon S3 yang dipasang ke route table private subnet, karena Amazon ECR menyimpan layer image container di Amazon S3.' },
+      { en: 'A Route 53 Resolver Outbound Endpoint pointing to public DNS 8.8.8.8.', id: 'Route 53 Resolver Outbound Endpoint yang mengarah ke DNS publik 8.8.8.8.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Private Amazon ECR image pulls require THREE VPC Endpoints: Interface endpoints for ecr.api (authentication/API) and ecr.dkr (Docker registry), PLUS a Gateway VPC Endpoint for Amazon S3 because ECR stores the actual image layers in S3.',
+      id: 'Pull image Amazon ECR di subnet privat murni membutuhkan TIGA VPC Endpoint: Interface endpoint ecr.api dan ecr.dkr, DITAMBAH Gateway VPC Endpoint untuk Amazon S3 karena layer image ECR disimpan di S3.'
+    },
+    wrong: [
+      { en: 'ECS telemetry endpoints do not serve container image layer downloads from S3.', id: 'Endpoint telemetri ECS tidak melayani unduhan layer image container dari S3.' },
+      { en: 'TGW Connect is for SD-WAN GRE+BGP integration and cannot pull private ECR layers from S3.', id: 'TGW Connect untuk integrasi SD-WAN GRE+BGP, bukan untuk mengunduh layer ECR dari S3.' },
+      { en: '', id: '' },
+      { en: 'DNS resolution is not the bottleneck; without an S3 Gateway Endpoint (or NAT), the private subnet has no route to fetch S3 image layer objects.', id: 'Masalahnya bukan DNS; tanpa S3 Gateway Endpoint, private subnet tidak punya rute untuk mengunduh layer image di S3.' }
+    ],
+    keywords: [
+      ['Amazon ECR', 'pull image container di subnet privat tanpa NAT/IGW', 'Butuh ecr.api + ecr.dkr + S3 Gateway VPC Endpoint'],
+      ['fetching image layers', 'layer image ECR disimpan di S3', 'Tambahkan Gateway VPC Endpoint untuk Amazon S3 (gratis)']
+    ],
+    tip: {
+      en: 'Private ECR pulls without NAT/IGW require: ecr.api (Interface) + ecr.dkr (Interface) + S3 (Gateway Endpoint)!',
+      id: 'Pull ECR privat tanpa NAT/IGW wajib punya: ecr.api (Interface) + ecr.dkr (Interface) + S3 (Gateway Endpoint)!'
+    }
+  },
+  {
+    id: 'ans-d2-19',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A company manages its root domain example.com in a central Route 53 Public Hosted Zone (Account A). The Payments team owns Account B and wants full autonomous control to create and update DNS records under payments.example.com without getting IAM access to Account A. How should the engineer implement subdomain delegation?',
+      id: 'Sebuah perusahaan mengelola root domain example.com di Route 53 Public Hosted Zone pusat (Akun A). Tim Payments memiliki Akun B dan ingin kendali mandiri penuh untuk membuat dan memperbarui record DNS di bawah payments.example.com tanpa diberi akses IAM ke Akun A. Bagaimana engineer mengimplementasikan delegasi subdomain?'
+    },
+    options: [
+      { en: 'Create a CNAME record for payments.example.com in Account A pointing to Account B AWS account ID.', id: 'Buat CNAME record untuk payments.example.com di Akun A yang menunjuk ke ID akun AWS Akun B.' },
+      { en: 'Share the example.com Public Hosted Zone to Account B using AWS RAM.', id: 'Bagikan Public Hosted Zone example.com ke Akun B memakai AWS RAM.' },
+      { en: 'Create a PTR record in Account B and link it to Account A using a Route 53 Resolver Inbound Endpoint.', id: 'Buat PTR record di Akun B lalu hubungkan ke Akun A memakai Route 53 Resolver Inbound Endpoint.' },
+      { en: 'Create a Public Hosted Zone for payments.example.com in Account B, copy its four assigned NS (Name Server) values, and create an NS record set for payments.example.com inside the parent example.com hosted zone in Account A.', id: 'Buat Public Hosted Zone untuk payments.example.com di Akun B, salin keempat nilai NS (Name Server)-nya, lalu buat record set NS untuk payments.example.com di dalam parent hosted zone example.com di Akun A.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Standard DNS subdomain delegation across accounts works by creating a dedicated hosted zone for the subdomain (payments.example.com) in Account B and adding an NS record in the parent hosted zone (example.com in Account A) containing Account B four authoritative name servers.',
+      id: 'Delegasi subdomain DNS lintas akun dilakukan dengan membuat hosted zone khusus subdomain (payments.example.com) di Akun B, lalu menambahkan record NS di parent hosted zone (example.com di Akun A) berisi 4 authoritative name servers milik Akun B.'
+    },
+    wrong: [
+      { en: 'CNAME records cannot delegate a zone to another account authoritative name servers.', id: 'CNAME record tidak dapat mendelegasikan zona ke authoritative name server akun lain.' },
+      { en: 'Public Hosted Zones cannot be shared via AWS RAM for delegated record ownership.', id: 'Public Hosted Zone tidak dapat dibagikan lewat AWS RAM untuk kepemilikan record terpisah.' },
+      { en: 'PTR records are for reverse IP-to-hostname lookups, and Resolver Inbound Endpoints are for hybrid private VPC DNS.', id: 'PTR record untuk reverse DNS IP ke hostname, dan Resolver Inbound Endpoint untuk DNS privat hybrid VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['subdomain delegation', 'delegasi subdomain ke akun AWS lain', 'Hosted zone baru + NS record di parent zone'],
+      ['payments.example.com', 'kendali mandiri subdomain tanpa IAM ke Akun A', 'Salin 4 NS record subdomain ke example.com']
+    ],
+    tip: {
+      en: 'Subdomain delegation across accounts = New Hosted Zone in child account + NS record in parent Hosted Zone.',
+      id: 'Delegasi subdomain lintas akun = Hosted Zone baru di akun anak + NS record di Hosted Zone induk.'
+    }
+  },
+  {
+    id: 'ans-d2-20',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A hybrid enterprise creates a Route 53 Resolver Outbound Forwarding Rule (type FORWARD) for corp.example to send queries to on-premises DNS servers. Later, the cloud team builds a Route 53 Private Hosted Zone for cloud.corp.example inside AWS. However, VPC instances querying app.cloud.corp.example are forwarded to on-premises DNS (which returns NXDOMAIN) instead of resolving via the AWS Private Hosted Zone! What is the cleanest fix?',
+      id: 'Sebuah perusahaan hybrid membuat Route 53 Resolver Outbound Forwarding Rule (tipe FORWARD) untuk corp.example agar query diteruskan ke DNS on-premises. Belakangan, tim cloud membuat Route 53 Private Hosted Zone untuk cloud.corp.example di AWS. Namun instance VPC yang melakukan query app.cloud.corp.example malah diteruskan ke DNS on-premises (hasil NXDOMAIN), bukan ke Private Hosted Zone AWS! Apa perbaikan paling bersih?'
+    },
+    options: [
+      { en: 'Create a more specific Route 53 Resolver rule of type SYSTEM for cloud.corp.example and associate it with the VPCs, so the most specific rule match bypasses forwarding and resolves locally against the AWS Private Hosted Zone.', id: 'Buat Route 53 Resolver rule yang lebih spesifik bertipe SYSTEM untuk cloud.corp.example dan asosiasikan ke VPC, sehingga pencocokan rule paling spesifik melewati forwarding dan meresolve lokal ke Private Hosted Zone AWS.' },
+      { en: 'Delete the Outbound Forwarding Rule for corp.example and add static /etc/hosts entries on every EC2 instance.', id: 'Hapus Outbound Forwarding Rule untuk corp.example lalu tambahkan entri /etc/hosts statis di setiap instance EC2.' },
+      { en: 'Change the VPC DHCP Option Set to point directly to the Route 53 Resolver Outbound Endpoint IP addresses.', id: 'Ubah VPC DHCP Option Set agar mengarah langsung ke alamat IP Route 53 Resolver Outbound Endpoint.' },
+      { en: 'Create a second FORWARD rule for cloud.corp.example pointing to the VPC .2 IP address.', id: 'Buat FORWARD rule kedua untuk cloud.corp.example yang menunjuk ke alamat IP .2 VPC.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Route 53 Resolver evaluates rules using most-specific domain match, and a FORWARD rule for a parent domain overrides a Private Hosted Zone unless a more specific SYSTEM rule exists. Adding a SYSTEM rule for cloud.corp.example instructs Resolver to override the parent FORWARD rule and resolve cloud.corp.example natively in AWS (hitting the PHZ).',
+      id: 'Route 53 Resolver mengevaluasi rule berdasarkan kecocokan domain paling spesifik, dan FORWARD rule domain induk menimpa Private Hosted Zone kecuali ada SYSTEM rule yang lebih spesifik. Menambahkan SYSTEM rule untuk cloud.corp.example mengembalikan resolusi subdomain tersebut ke resolver AWS/PHZ.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Deleting the parent forwarding rule breaks on-premises corp.example resolution, and /etc/hosts does not scale.', id: 'Menghapus rule induk merusak resolusi corp.example on-premises, dan /etc/hosts tidak skalabel.' },
+      { en: 'Outbound Endpoints send queries out; you cannot point EC2 DHCP DNS directly to Outbound Endpoint IPs.', id: 'Outbound Endpoint hanya mengirim query keluar, tidak menerima query langsung dari EC2 via DHCP.' },
+      { en: 'You cannot set a VPC .2 resolver IP as the target of an Outbound FORWARD rule; AWS provides the SYSTEM rule type specifically for this override.', id: 'IP resolver .2 VPC tidak boleh dijadikan target FORWARD rule; AWS menyediakan tipe rule SYSTEM khusus untuk pengecualian ini.' }
+    ],
+    keywords: [
+      ['FORWARD) for corp.example', 'rule forwarding induk menimpa subdomain AWS', 'Buat Resolver rule tipe SYSTEM untuk cloud.corp.example'],
+      ['returns NXDOMAIN', 'subdomain AWS malah ikut diteruskan ke on-prem', 'Most specific rule match + tipe SYSTEM']
+    ],
+    tip: {
+      en: 'Need to exempt an AWS subdomain (cloud.corp.example) from a parent FORWARD rule (corp.example) → create a SYSTEM Resolver rule!',
+      id: 'Mengecualikan subdomain AWS dari FORWARD rule domain induk → buat Route 53 Resolver rule tipe SYSTEM!'
+    }
+  },
+  {
+    id: 'ans-d2-21',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An engineer deploys a Route 53 Resolver Inbound Endpoint in a Shared Services VPC so on-premises DNS servers can resolve internal AWS Private Hosted Zones. After configuring conditional forwarders on-premises pointing to the Inbound Endpoint IPs, all DNS queries time out even though BGP routes over Direct Connect are healthy. What two VPC implementation details must be verified on the Inbound Endpoint?',
+      id: 'Seorang engineer men-deploy Route 53 Resolver Inbound Endpoint di Shared Services VPC agar DNS server on-premises bisa meresolve Private Hosted Zone internal AWS. Setelah memasang conditional forwarder on-premises ke IP Inbound Endpoint, semua query DNS timeout padahal rute BGP Direct Connect sehat. Dua detail implementasi VPC apa yang harus diperiksa pada Inbound Endpoint?'
+    },
+    options: [
+      { en: 'Ensure the Inbound Endpoint is placed inside a public subnet with an Elastic IP and has HTTP port 80 open.', id: 'Pastikan Inbound Endpoint ditaruh di public subnet dengan Elastic IP dan membuka HTTP port 80.' },
+      { en: 'Ensure the Inbound Endpoint Security Group allows inbound UDP and TCP port 53 from the on-premises DNS server CIDRs (and NACL allows port 53 + ephemeral return ports), and verify it has at least two ENI IP addresses across two different AZs for HA.', id: 'Pastikan Security Group Inbound Endpoint mengizinkan inbound UDP dan TCP port 53 dari CIDR DNS server on-premises (serta NACL mengizinkan port 53 + ephemeral return ports), dan pastikan memiliki minimal dua alamat IP ENI di dua AZ berbeda untuk HA.' },
+      { en: 'Ensure the Inbound Endpoint is attached to an Internet Gateway and uses DNSSEC KSK in the local Region.', id: 'Pastikan Inbound Endpoint terpasang ke Internet Gateway dan memakai DNSSEC KSK di Region lokal.' },
+      { en: 'Ensure the Shared Services VPC has enableDnsSupport set to false so the Inbound Endpoint takes over port 53.', id: 'Pastikan Shared Services VPC mengatur enableDnsSupport menjadi false agar Inbound Endpoint mengambil alih port 53.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Route 53 Resolver Inbound Endpoints use ENIs inside VPC subnets (requiring at least 2 IP addresses in 2 AZs for high availability) and are protected by Security Groups and subnet NACLs. Both UDP and TCP port 53 must be permitted inbound from on-premises DNS forwarders (TCP 53 is vital for large DNS/DNSSEC responses).',
+      id: 'Route 53 Resolver Inbound Endpoint memakai ENI di subnet VPC (wajib minimal 2 IP di 2 AZ berbeda untuk HA) dan dilindungi Security Group serta NACL. Baik UDP maupun TCP port 53 wajib diizinkan masuk dari DNS forwarder on-premises (TCP 53 penting untuk respons besar/DNSSEC).'
+    },
+    wrong: [
+      { en: 'Inbound Endpoints are private ENIs reachable over DX/VPN, not public Elastic IPs on port 80.', id: 'Inbound Endpoint memakai ENI privat lewat DX/VPN, bukan Elastic IP publik di port 80.' },
+      { en: '', id: '' },
+      { en: 'Inbound Endpoints do not require an IGW, and DNSSEC KSKs for public hosted zones are always in us-east-1.', id: 'Inbound Endpoint tidak butuh IGW, dan KSK DNSSEC untuk public hosted zone selalu di us-east-1.' },
+      { en: 'Disabling enableDnsSupport breaks the Amazon VPC DNS resolver (.2) and prevents Private Hosted Zone resolution.', id: 'Mematikan enableDnsSupport justru merusak VPC DNS resolver (.2) dan mematikan resolusi Private Hosted Zone.' }
+    ],
+    keywords: [
+      ['Route 53 Resolver Inbound Endpoint', 'syarat ENI & firewall Inbound Endpoint', 'Minimal 2 IP di 2 AZ + SG buka UDP & TCP port 53'],
+      ['DNS queries time out even though BGP routes over Direct Connect are healthy', 'rute sehat tapi DNS timeout', 'Cek Security Group (UDP/TCP 53) dan NACL ephemeral ports']
+    ],
+    tip: {
+      en: 'Route 53 Resolver Endpoints: ≥2 IPs in 2 AZs + Security Group allowing BOTH UDP & TCP port 53!',
+      id: 'Route 53 Resolver Endpoints: minimal 2 IP di 2 AZ + Security Group buka UDP DAN TCP port 53!'
+    }
+  },
+  {
+    id: 'ans-d2-22',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A security application running on-premises performs reverse DNS lookups (resolving private IP 10.42.15.8 back to its hostname app01.prod.internal) against AWS Private Hosted Zones. Which DNS record type and reverse zone format must be configured in Amazon Route 53?',
+      id: 'Sebuah aplikasi keamanan di on-premises melakukan reverse DNS lookup (menerjemahkan IP privat 10.42.15.8 kembali menjadi hostname app01.prod.internal) terhadap Route 53 Private Hosted Zone. Tipe DNS record dan format reverse zone mana yang harus dikonfigurasi di Amazon Route 53?'
+    },
+    options: [
+      { en: 'An A record inside the forward zone prod.internal mapping 10.42.15.8 to app01.prod.internal.', id: 'A record di dalam forward zone prod.internal yang memetakan 10.42.15.8 ke app01.prod.internal.' },
+      { en: 'A TXT record inside 10.42.in-addr.arpa containing the hostname.', id: 'TXT record di dalam 10.42.in-addr.arpa yang berisi hostname.' },
+      { en: 'A PTR record (8.15.42.10.in-addr.arpa -> app01.prod.internal) inside a Private Hosted Zone for the reverse domain (such as 42.10.in-addr.arpa).', id: 'PTR record (8.15.42.10.in-addr.arpa -> app01.prod.internal) di dalam Private Hosted Zone untuk reverse domain (seperti 42.10.in-addr.arpa).' },
+      { en: 'A CNAME Alias record mapping 10.42.15.8 directly to app01.prod.internal.', id: 'CNAME Alias record yang memetakan 10.42.15.8 langsung ke app01.prod.internal.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Reverse DNS (IP-to-hostname) uses PTR (Pointer) records placed in a reverse DNS hosted zone with octets reversed under in-addr.arpa (e.g., 8.15.42.10.in-addr.arpa inside 42.10.in-addr.arpa).',
+      id: 'Reverse DNS (IP ke hostname) memakai PTR (Pointer) record di dalam reverse hosted zone dengan urutan oktet IP dibalik di bawah in-addr.arpa (mis. 8.15.42.10.in-addr.arpa di dalam 42.10.in-addr.arpa).'
+    },
+    wrong: [
+      { en: 'A records perform forward DNS (hostname to IPv4), not reverse IP-to-hostname lookups.', id: 'A record hanya untuk forward DNS (hostname ke IPv4), bukan reverse lookup IP ke hostname.' },
+      { en: 'TXT records hold arbitrary text (SPF/DKIM/verification), not standard reverse DNS pointer mappings.', id: 'TXT record untuk teks bebas (SPF/DKIM/verifikasi), bukan pemetaan pointer reverse DNS.' },
+      { en: '', id: '' },
+      { en: 'CNAME/Alias records map hostnames to hostnames/AWS targets, not reverse IPv4 PTR lookups.', id: 'CNAME/Alias memetakan hostname ke hostname/target AWS, bukan reverse lookup IPv4 PTR.' }
+    ],
+    keywords: [
+      ['reverse DNS lookups', 'translasi IP ke hostname', 'PTR (Pointer) record'],
+      ['10.42.15.8', 'format oktet terbalik IPv4', '8.15.42.10.in-addr.arpa pada reverse Private Hosted Zone']
+    ],
+    tip: {
+      en: 'Reverse DNS (IP → hostname) = PTR record with reversed IP octets under in-addr.arpa.',
+      id: 'Reverse DNS (IP → hostname) = PTR record dengan oktet IP dibalik di bawah in-addr.arpa.'
+    }
+  },
+  {
+    id: 'ans-d2-23',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A company needs the exact same domain name (portal.example.com) to resolve to a public CloudFront distribution IP for internet users, while resolving to a private internal ALB IP (10.10.5.20) for employees inside AWS VPCs and on-premises offices. How should the network engineer implement this split-horizon DNS design in Route 53?',
+      id: 'Sebuah perusahaan ingin nama domain yang persis sama (portal.example.com) ter-resolve menjadi IP publik CloudFront untuk pengguna internet, namun ter-resolve menjadi IP internal ALB privat (10.10.5.20) untuk karyawan di dalam VPC AWS dan kantor on-premises. Bagaimana engineer mengimplementasikan split-horizon DNS ini di Route 53?'
+    },
+    options: [
+      { en: 'Use a single Public Hosted Zone with Geolocation routing separating AWS VPCs from internet users.', id: 'Gunakan satu Public Hosted Zone dengan Geolocation routing yang memisahkan VPC AWS dan pengguna internet.' },
+      { en: 'Use a single Private Hosted Zone and attach an Internet Gateway to it for public users.', id: 'Gunakan satu Private Hosted Zone lalu pasangkan Internet Gateway untuk pengguna publik.' },
+      { en: 'Configure Route 53 Failover routing with the internal ALB as Primary and CloudFront as Secondary in one Public Hosted Zone.', id: 'Konfigurasikan Route 53 Failover routing dengan ALB internal sebagai Primary dan CloudFront sebagai Secondary di satu Public Hosted Zone.' },
+      { en: 'Create both a Public Hosted Zone for example.com (pointing portal.example.com to CloudFront) AND a Private Hosted Zone for example.com associated with the VPCs (pointing portal.example.com to the internal ALB, plus an Inbound Resolver Endpoint for on-premises).', id: 'Buat Public Hosted Zone untuk example.com (mengarahkan portal.example.com ke CloudFront) DAN Private Hosted Zone untuk example.com yang diasosiasikan ke VPC (mengarahkan portal.example.com ke ALB internal, plus Inbound Resolver Endpoint untuk on-premises).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Split-horizon (split-view) DNS in Route 53 uses two hosted zones with the exact same domain name: a Public Hosted Zone serving internet queries (CloudFront) and a Private Hosted Zone associated with internal VPCs (and reachable from on-premises via an Inbound Endpoint) serving private answers (internal ALB). Note: ensure any other public records needed internally also exist in the PHZ or use more specific subdomain PHZ to avoid NXDOMAIN.',
+      id: 'Split-horizon DNS di Route 53 menggunakan dua hosted zone bernama sama: Public Hosted Zone untuk pengguna internet (CloudFront) dan Private Hosted Zone yang diasosiasikan ke VPC (plus Inbound Endpoint untuk on-prem) guna mengembalikan IP ALB internal.'
+    },
+    wrong: [
+      { en: 'Geolocation routes by country/continent, not by private VPC vs public internet origin.', id: 'Geolocation merutekan berdasarkan negara/benua, bukan asal VPC privat vs internet publik.' },
+      { en: 'Private Hosted Zones cannot be queried directly from the public internet even if a VPC has an Internet Gateway.', id: 'Private Hosted Zone tidak bisa di-query dari internet publik walaupun VPC punya Internet Gateway.' },
+      { en: 'Failover routing in a Public Hosted Zone would serve a private 10.10.5.20 IP to internet users whenever the primary is healthy.', id: 'Failover di Public Hosted Zone justru mengembalikan IP privat 10.10.5.20 ke pengguna internet saat primary sehat.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['split-horizon DNS', 'domain sama, jawaban beda untuk publik vs internal', 'Public Hosted Zone + Private Hosted Zone bernama sama'],
+      ['on-premises offices', 'on-prem meresolve jawaban internal PHZ', 'Route 53 Resolver Inbound Endpoint']
+    ],
+    tip: {
+      en: 'Split-horizon DNS = Public Hosted Zone (external answers) + Private Hosted Zone with same name (internal answers).',
+      id: 'Split-horizon DNS = Public Hosted Zone (jawaban eksternal) + Private Hosted Zone bernama sama (jawaban internal).'
+    }
+  },
+  {
+    id: 'ans-d2-24',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An enterprise with 80 AWS accounts wants to standardize a bundle of DNS configurations—including Private Hosted Zones, Route 53 Resolver forwarding rules, and Route 53 Resolver DNS Firewall rule groups—and apply that exact DNS bundle consistently to new and existing VPCs across accounts with minimal custom scripting. Which Route 53 capability is designed for sharing a unified DNS configuration across accounts?',
+      id: 'Sebuah perusahaan dengan 80 akun AWS ingin menstandarkan satu paket konfigurasi DNS—meliputi Private Hosted Zones, Route 53 Resolver forwarding rules, dan Route 53 Resolver DNS Firewall rule groups—lalu menerapkannya secara konsisten ke VPC lama maupun baru lintas akun dengan skrip kustom minimal. Fitur Route 53 mana yang dirancang untuk berbagi konfigurasi DNS terpadu lintas akun?'
+    },
+    options: [
+      { en: 'Amazon Route 53 Profiles shared across accounts via AWS RAM and associated with member VPCs.', id: 'Amazon Route 53 Profiles yang dibagikan lintas akun lewat AWS RAM dan diasosiasikan ke VPC member.' },
+      { en: 'Route 53 Traffic Flow policies exported as JSON into every member account S3 bucket.', id: 'Route 53 Traffic Flow policies yang diekspor sebagai JSON ke bucket S3 tiap akun member.' },
+      { en: 'Route 53 Domain Registration transfer locks across all 80 accounts.', id: 'Route 53 Domain Registration transfer locks di seluruh 80 akun.' },
+      { en: 'VPC DHCP Option Sets pointing to 80 separate EC2 BIND servers.', id: 'VPC DHCP Option Sets yang mengarah ke 80 server BIND EC2 terpisah.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Route 53 Profiles lets you bundle standard VPC DNS configurations (such as Private Hosted Zones, Resolver forwarding rules, and DNS Firewall rule groups) into a single profile, share it across accounts using AWS RAM, and associate VPCs cleanly without managing separate individual associations for every component.',
+      id: 'Amazon Route 53 Profiles memungkinkan pengemasan konfigurasi DNS VPC standar (seperti PHZ, Resolver rules, dan DNS Firewall rule groups) ke dalam satu profil, dibagikan lintas akun lewat AWS RAM, lalu diasosiasikan langsung ke VPC.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Route 53 Traffic Flow designs public/private routing record trees, not multi-account VPC DNS bundles (PHZ + Resolver rules + DNS Firewall).', id: 'Route 53 Traffic Flow digunakan untuk pohon routing record DNS, bukan paket berbagi PHZ + Resolver rules + DNS Firewall lintas akun.' },
+      { en: 'Transfer locks prevent unauthorized domain registrar transfers and have nothing to do with VPC DNS configuration.', id: 'Transfer lock hanya mencegah transfer domain registrar ilegal, bukan konfigurasi DNS VPC.' },
+      { en: 'Managing 80 EC2 BIND servers adds massive operational overhead compared to managed Route 53 Profiles.', id: 'Mengelola 80 server BIND di EC2 menambah beban operasional berat dibanding Route 53 Profiles terkelola.' }
+    ],
+    keywords: [
+      ['bundle of DNS configurations', 'paket PHZ + Resolver rules + DNS Firewall lintas akun', 'Amazon Route 53 Profiles'],
+      ['80 AWS accounts', 'berbagi konfigurasi DNS terpusat lintas akun', 'Route 53 Profiles + AWS RAM']
+    ],
+    tip: {
+      en: 'Share unified VPC DNS config (PHZ + Resolver rules + DNS Firewall) across accounts → Route 53 Profiles (+ AWS RAM).',
+      id: 'Berbagi konfigurasi DNS VPC terpadu (PHZ + Resolver rules + DNS Firewall) lintas akun → Route 53 Profiles (+ AWS RAM).'
+    }
+  },
+  {
+    id: 'ans-d2-25',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A network engineer tries to enable DNSSEC signing on a Route 53 Public Hosted Zone in an account whose main workloads live in eu-west-1. The engineer creates an asymmetric ECC_NIST_P256 KMS key in eu-west-1 with a key policy allowing dnssec-route53.amazonaws.com, but Route 53 refuses to accept the key when creating the Key-Signing Key (KSK). Why did this fail?',
+      id: 'Seorang engineer mencoba mengaktifkan DNSSEC signing pada Route 53 Public Hosted Zone di akun yang workload utamanya berada di eu-west-1. Engineer membuat asymmetric KMS key ECC_NIST_P256 di eu-west-1 dengan key policy yang mengizinkan dnssec-route53.amazonaws.com, tetapi Route 53 menolak key tersebut saat membuat Key-Signing Key (KSK). Mengapa gagal?'
+    },
+    options: [
+      { en: 'Route 53 DNSSEC signing only supports symmetric AES-256 KMS keys.', id: 'Route 53 DNSSEC signing hanya mendukung symmetric AES-256 KMS key.' },
+      { en: 'The customer managed asymmetric KMS key used as a Route 53 DNSSEC KSK MUST be created in the us-east-1 Region regardless of where workloads run.', id: 'Customer managed asymmetric KMS key yang dipakai sebagai KSK DNSSEC Route 53 WAJIB dibuat di Region us-east-1 tanpa peduli lokasi Region workload.' },
+      { en: 'DNSSEC signing can only be enabled on Private Hosted Zones, not Public Hosted Zones.', id: 'DNSSEC signing hanya bisa diaktifkan pada Private Hosted Zones, bukan Public Hosted Zones.' },
+      { en: 'The DS record must be deleted from the parent registrar before creating a KSK.', id: 'DS record harus dihapus dari parent registrar sebelum membuat KSK.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Route 53 public DNS is a global service whose control plane and DNSSEC signing require the customer managed asymmetric KMS key (ECC_NIST_P256) for the KSK to reside specifically in us-east-1.',
+      id: 'DNS publik Route 53 adalah layanan global yang mewajibkan customer managed asymmetric KMS key (ECC_NIST_P256) untuk KSK DNSSEC dibuat khusus di Region us-east-1.'
+    },
+    wrong: [
+      { en: 'Route 53 DNSSEC strictly requires an asymmetric ECC_NIST_P256 KMS key, never symmetric AES-256.', id: 'DNSSEC Route 53 mewajibkan asymmetric KMS key (ECC_NIST_P256), bukan symmetric AES-256.' },
+      { en: '', id: '' },
+      { en: 'DNSSEC signing applies to Public Hosted Zones (while VPCs use Resolver DNSSEC validation).', id: 'DNSSEC signing berlaku untuk Public Hosted Zones (sedangkan VPC memakai Resolver DNSSEC validation).' },
+      { en: 'You create the KSK and enable signing first, and then add the DS record to the parent zone/registrar.', id: 'Urutannya adalah buat KSK dan aktifkan signing terlebih dahulu, baru tambahkan DS record di parent/registrar.' }
+    ],
+    keywords: [
+      ['asymmetric ECC_NIST_P256 KMS key in eu-west-1', 'KMS key salah Region untuk DNSSEC KSK', 'KSK KMS key wajib di us-east-1'],
+      ['Key-Signing Key (KSK)', 'persyaratan Region KSK Route 53', 'Harus di us-east-1']
+    ],
+    tip: {
+      en: 'Three Route 53 / Edge things locked to us-east-1: CloudFront ACM certs, Route 53 Public DNS query log groups, and Route 53 DNSSEC KSK KMS keys!',
+      id: 'Tiga hal yang wajib di us-east-1: Sertifikat ACM CloudFront, CW Logs Public DNS query logging, dan KMS Key KSK DNSSEC Route 53!'
+    }
+  },
+  {
+    id: 'ans-d2-26',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An operations team wants to prevent VPC workloads from trusting spoofed or tampered external DNS answers from the public internet while also capturing every VPC DNS query into an Amazon S3 bucket in ap-southeast-2 for security analytics. Which two Route 53 Resolver features should be enabled on the VPCs?',
+      id: 'Tim operasional ingin mencegah workload VPC memercayai jawaban DNS eksternal yang dipalsukan dari internet publik sekaligus menyimpan seluruh query DNS VPC ke bucket Amazon S3 di ap-southeast-2 untuk analitik keamanan. Dua fitur Route 53 Resolver mana yang harus diaktifkan pada VPC?'
+    },
+    options: [
+      { en: 'Route 53 Public Hosted Zone DNSSEC signing and Public DNS query logging in us-east-1.', id: 'DNSSEC signing Public Hosted Zone Route 53 dan Public DNS query logging di us-east-1.' },
+      { en: 'VPC Flow Logs to S3 and Route 53 Alias Evaluate Target Health.', id: 'VPC Flow Logs ke S3 dan Route 53 Alias Evaluate Target Health.' },
+      { en: 'Route 53 Resolver DNSSEC validation (to cryptographically validate external DNS responses) and Route 53 Resolver Query Logging configured with an Amazon S3 destination in ap-southeast-2.', id: 'Route 53 Resolver DNSSEC validation (memvalidasi respons DNS eksternal secara kriptografis) dan Route 53 Resolver Query Logging dengan tujuan bucket Amazon S3 di ap-southeast-2.' },
+      { en: 'Route 53 Traffic Flow and Route 53 Health Checks.', id: 'Route 53 Traffic Flow dan Route 53 Health Checks.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Route 53 Resolver DNSSEC validation instructs the VPC .2 resolver to verify DNSSEC signatures on outbound responses (returning SERVFAIL for invalid/spoofed signatures), and Route 53 Resolver Query Logging records all VPC DNS queries directly to S3, CloudWatch Logs, or Data Firehose in the local Region.',
+      id: 'Route 53 Resolver DNSSEC validation memerintahkan resolver .2 VPC memvalidasi tanda tangan DNSSEC untuk respons keluar, dan Route 53 Resolver Query Logging mengirim seluruh catatan query DNS VPC ke S3, CloudWatch Logs, atau Data Firehose di Region lokal.'
+    },
+    wrong: [
+      { en: 'Public Hosted Zone signing signs YOUR outgoing domain answers; it does not validate external domains queried by VPC EC2 instances.', id: 'DNSSEC signing Public Hosted Zone hanya menandatangani domain milikmu sendiri, bukan memvalidasi domain eksternal yang di-query oleh VPC.' },
+      { en: 'VPC Flow Logs explicitly exclude Amazon DNS .2 resolver traffic.', id: 'VPC Flow Logs secara eksplisit tidak merekam trafik ke Amazon DNS resolver (.2).' },
+      { en: '', id: '' },
+      { en: 'Traffic Flow and Health Checks manage routing decisions, not DNSSEC validation or VPC query logging.', id: 'Traffic Flow dan Health Checks mengatur kebijakan routing, bukan validasi DNSSEC atau logging query VPC.' }
+    ],
+    keywords: [
+      ['prevent VPC workloads from trusting spoofed or tampered external DNS answers', 'validasi kriptografis query keluar dari VPC', 'Route 53 Resolver DNSSEC validation'],
+      ['capturing every VPC DNS query into an Amazon S3 bucket', 'log semua query DNS VPC ke S3', 'Route 53 Resolver Query Logging']
+    ],
+    tip: {
+      en: 'Protect VPC clients from spoofed external DNS → Resolver DNSSEC validation · Log VPC DNS queries to S3/CW/Firehose → Resolver Query Logging.',
+      id: 'Lindungi klien VPC dari spoofing DNS eksternal → Resolver DNSSEC validation · Log query DNS VPC → Resolver Query Logging.'
+    }
+  },
+  {
+    id: 'ans-d2-27',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An architect sets up a Route 53 Public Hosted Zone with Weighted routing across two Regions (80% us-east-1, 20% us-west-2) and associates a Route 53 Health Check with each record. If the us-east-1 endpoint fails its health check, what happens to user traffic?',
+      id: 'Seorang arsitek mengatur Route 53 Public Hosted Zone dengan Weighted routing lintas dua Region (80% us-east-1, 20% us-west-2) dan memasang Route 53 Health Check pada masing-masing record. Jika endpoint us-east-1 gagal health check, apa yang terjadi pada trafik pengguna?'
+    },
+    options: [
+      { en: '80% of users receive NXDOMAIN errors while 20% reach us-west-2.', id: '80% pengguna menerima error NXDOMAIN sementara 20% menuju us-west-2.' },
+      { en: 'Route 53 continues returning us-east-1 80% of the time because Weighted routing ignores Health Checks.', id: 'Route 53 tetap mengembalikan us-east-1 80% karena Weighted routing mengabaikan Health Checks.' },
+      { en: 'Route 53 pauses DNS resolution for the entire domain until an operator manually sets the us-east-1 weight to 0.', id: 'Route 53 menghentikan resolusi DNS seluruh domain sampai operator mengubah bobot us-east-1 ke 0 secara manual.' },
+      { en: 'Route 53 automatically excludes the unhealthy us-east-1 record from DNS responses and directs 100% of new DNS queries to the healthy us-west-2 record.', id: 'Route 53 otomatis mengeluarkan record us-east-1 yang tidak sehat dari respons DNS dan mengarahkan 100% query DNS baru ke record us-west-2 yang sehat.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'When Route 53 Health Checks are attached to Weighted (or Latency/Geolocation) records, Route 53 stops returning any unhealthy record and redistributes 100% of queries among the remaining healthy records automatically (and if ALL records are unhealthy, Route 53 fails open and returns all records as a last resort).',
+      id: 'Saat Health Check dipasang pada record Weighted, Route 53 otomatis mengecualikan record yang tidak sehat sehingga 100% query DNS baru langsung diarahkan ke record sehat yang tersisa (us-west-2).'
+    },
+    wrong: [
+      { en: 'Route 53 removes unhealthy weighted records rather than serving NXDOMAIN for their weight slice.', id: 'Route 53 mengecualikan record tak sehat dari jawaban, bukan mengembalikan NXDOMAIN.' },
+      { en: 'Weighted routing fully honors attached Route 53 Health Checks (and Alias Evaluate Target Health).', id: 'Weighted routing sepenuhnya menghormati Health Check yang dipasang (maupun Evaluate Target Health pada Alias).' },
+      { en: 'No manual weight change is required when Health Checks are attached.', id: 'Tidak perlu ubah bobot manual selama Health Check terpasang pada record.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Weighted routing', 'pembagian trafik 80/20 + Health Check', 'Record tak sehat dikeluarkan otomatis → 100% ke yang sehat'],
+      ['fails its health check', 'failover otomatis di Weighted routing', 'Route 53 mengarahkan 100% ke us-west-2']
+    ],
+    tip: {
+      en: 'Weighted/Latency/Geolocation + Health Check → unhealthy endpoints are automatically excluded so healthy endpoints receive 100%.',
+      id: 'Weighted/Latency/Geolocation + Health Check → endpoint tak sehat otomatis dikeluarkan sehingga yang sehat menerima 100%.'
+    }
+  },
+  {
+    id: 'ans-d2-28',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'An infrastructure team reuses the same AWS CloudFormation VPC template across 35 AWS accounts in AWS Organizations. Currently the template hardcodes `CidrBlock: 10.0.0.0/16` and `AvailabilityZone: us-east-1a`, causing severe IP address overlaps when attaching VPCs to a central Transit Gateway and failing deployments in other Regions. Which IaC improvements eliminate these hardcoding flaws?',
+      id: 'Sebuah tim infrastruktur memakai template AWS CloudFormation VPC yang sama di 35 akun AWS dalam AWS Organizations. Saat ini template meng-hardcode `CidrBlock: 10.0.0.0/16` dan `AvailabilityZone: us-east-1a`, memicu tabrakan IP parah saat dipasang ke Transit Gateway pusat dan gagal deploy di Region lain. Perbaikan IaC mana yang menghilangkan kelemahan hardcode ini?'
+    },
+    options: [
+      { en: 'Allocate non-overlapping VPC CIDRs dynamically from an Amazon VPC IPAM pool (or CloudFormation Parameters), calculate subnet CIDRs with Fn::Cidr, select AZs dynamically with Fn::GetAZs, and deploy consistently via CloudFormation StackSets.', id: 'Alokasikan CIDR VPC non-overlap secara dinamis dari pool Amazon VPC IPAM (atau Parameters), hitung subnet CIDR memakai Fn::Cidr, pilih AZ secara dinamis dengan Fn::GetAZs, lalu deploy konsisten via CloudFormation StackSets.' },
+      { en: 'Keep 10.0.0.0/16 hardcoded in every account and enable AWS Config Drift Detection to automatically re-IP all VPCs after creation.', id: 'Pertahankan hardcode 10.0.0.0/16 di tiap akun lalu aktifkan AWS Config Drift Detection agar otomatis mengganti IP semua VPC setelah dibuat.' },
+      { en: 'Hardcode all 35 separate CIDR blocks inside a single giant Mappings section and manually run aws cloudformation create-stack in each account.', id: 'Hardcode seluruh 35 blok CIDR terpisah di satu bagian Mappings raksasa lalu jalankan aws cloudformation create-stack manual di tiap akun.' },
+      { en: 'Replace AvailabilityZone names with hardcoded Subnet IDs from Account 1 so every account uses identical IDs.', id: 'Ganti nama AvailabilityZone dengan Subnet ID yang di-hardcode dari Akun 1 agar semua akun memakai ID sama.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Hardcoding CIDRs and AZ names breaks multi-account/multi-Region portability and causes IP overlap. Using Amazon VPC IPAM pools (automatically handing out non-overlapping CIDRs via CloudFormation Ipv4IpamPoolId), Fn::Cidr for dynamic subnet slicing, Fn::GetAZs for Region-agnostic AZ selection, and CloudFormation StackSets solves every flaw cleanly.',
+      id: 'Hardcode CIDR dan nama AZ merusak portabilitas multi-akun/Region serta memicu CIDR overlap. Menggunakan Amazon VPC IPAM pool untuk alokasi CIDR unik otomatis, Fn::Cidr untuk memecah subnet, Fn::GetAZs untuk memilih AZ secara dinamis, dan CloudFormation StackSets menyelesaikan seluruh masalah.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Drift Detection only detects out-of-band changes; it cannot re-IP an existing VPC CIDR.', id: 'Drift Detection hanya mendeteksi perubahan di luar template dan tidak bisa mengganti CIDR utama VPC.' },
+      { en: 'Hardcoding 35 CIDRs in Mappings and running manual CLI commands does not scale for new accounts and stays error-prone.', id: 'Hardcode 35 CIDR di Mappings dan eksekusi CLI manual tidak skalabel dan rawan kesalahan.' },
+      { en: 'Subnet IDs are globally unique per VPC/account and cannot be reused across accounts.', id: 'Subnet ID bersifat unik per VPC/akun dan tidak bisa dipakai ulang di akun lain.' }
+    ],
+    keywords: [
+      ['hardcodes `CidrBlock: 10.0.0.0/16` and `AvailabilityZone: us-east-1a`', 'bahaya hardcoding CIDR & nama AZ di IaC', 'VPC IPAM + Fn::Cidr + Fn::GetAZs'],
+      ['35 AWS accounts in AWS Organizations', 'deployment IaC konsisten lintas akun', 'AWS CloudFormation StackSets']
+    ],
+    tip: {
+      en: 'Never hardcode CIDRs or AZ names in network IaC → VPC IPAM + Fn::Cidr + Fn::GetAZs + CloudFormation StackSets.',
+      id: 'Jangan hardcode CIDR atau nama AZ di IaC jaringan → VPC IPAM + Fn::Cidr + Fn::GetAZs + CloudFormation StackSets.'
+    }
+  },
+  {
+    id: 'ans-d2-29',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'Whenever a developer launches a new spoke VPC in any member account, the Networking team wants it to be automatically associated with the central Route 53 Private Hosted Zone (owned by the Network account) within seconds, without manual CLI commands. Which event-driven automation architecture achieves this?',
+      id: 'Setiap kali developer membuat spoke VPC baru di member account mana pun, tim Networking ingin VPC tersebut otomatis diasosiasikan ke Route 53 Private Hosted Zone pusat (milik akun Network) dalam hitungan detik tanpa perintah CLI manual. Arsitektur otomasi event-driven mana yang mewujudkan hal ini?'
+    },
+    options: [
+      { en: 'Run a daily AWS Cost Explorer report to discover new VPCs and email the network admin.', id: 'Jalankan laporan AWS Cost Explorer harian untuk menemukan VPC baru lalu kirim email ke admin jaringan.' },
+      { en: 'Capture the CreateVpc API event via AWS CloudTrail and Amazon EventBridge (forwarded to the Network account event bus), triggering an AWS Lambda function that calls CreateVPCAssociationAuthorization and assumes a member role to run AssociateVPCWithHostedZone.', id: 'Tangkap event API CreateVpc lewat AWS CloudTrail dan Amazon EventBridge (diteruskan ke event bus akun Network), lalu picu AWS Lambda yang memanggil CreateVPCAssociationAuthorization dan meng-assume role member untuk menjalankan AssociateVPCWithHostedZone.' },
+      { en: 'Configure a VPC Flow Log metric filter that invokes Route 53 directly whenever a new subnet is created.', id: 'Konfigurasikan metric filter VPC Flow Logs yang langsung memanggil Route 53 setiap subnet baru dibuat.' },
+      { en: 'Enable AWS Direct Connect BFD to automatically associate new VPCs with Private Hosted Zones.', id: 'Aktifkan AWS Direct Connect BFD agar otomatis mengasosiasikan VPC baru dengan Private Hosted Zone.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Combining CloudTrail API events with Amazon EventBridge cross-account event buses and an AWS Lambda function automates the two-step cross-account PHZ API workflow (CreateVPCAssociationAuthorization in the Network account + AssociateVPCWithHostedZone via STS AssumeRole in the member account) in near real time.',
+      id: 'Memadukan event API CloudTrail dengan Amazon EventBridge lintas akun dan AWS Lambda mengotomatiskan dua langkah API asosiasi PHZ lintas akun (authorize di akun Network + associate lewat AssumeRole di akun member) dalam hitungan detik.'
+    },
+    wrong: [
+      { en: 'Cost Explorer is delayed by hours/days and does not automate DNS associations.', id: 'Cost Explorer tertunda berjam-jam dan tidak menjalankan otomasi asosiasi DNS.' },
+      { en: '', id: '' },
+      { en: 'VPC Flow Logs capture IP packet flow metadata, not control-plane CreateVpc API events.', id: 'VPC Flow Logs hanya menangkap metadata paket IP, bukan event API control-plane CreateVpc.' },
+      { en: 'Direct Connect BFD detects physical/link failures on DX, completely unrelated to Route 53 PHZ associations.', id: 'BFD Direct Connect mendeteksi kegagalan link DX, tidak terkait dengan asosiasi PHZ Route 53.' }
+    ],
+    keywords: [
+      ['automatically associated with the central Route 53 Private Hosted Zone', 'otomasi event-driven asosiasi PHZ lintas akun', 'CloudTrail + EventBridge + Lambda'],
+      ['within seconds', 'reaksi near real-time saat CreateVpc', 'EventBridge → Lambda (Authorize + Associate)']
+    ],
+    tip: {
+      en: 'Event-driven network provisioning (auto-PHZ, auto-TGW, auto-SG fix) → CloudTrail / Config → Amazon EventBridge → AWS Lambda.',
+      id: 'Otomasi jaringan berbasis event (auto-PHZ, auto-TGW, auto-remediate SG) → CloudTrail / Config → EventBridge → Lambda.'
+    }
+  },
+  {
+    id: 'ans-d2-30',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A security policy strictly forbids any VPC Security Group from allowing inbound TCP port 22 (SSH) from 0.0.0.0/0. If an engineer accidentally adds such a rule in the console, it must be detected and revoked automatically within minutes while notifying the security team. Which event-driven remediation pipeline meets this requirement?',
+      id: 'Kebijakan keamanan melarang keras Security Group VPC mana pun membuka inbound TCP port 22 (SSH) dari 0.0.0.0/0. Jika seorang engineer tak sengaja menambahkan aturan tersebut di console, pelanggaran harus terdeteksi dan dicabut otomatis dalam beberapa menit sekaligus mengirim notifikasi ke tim keamanan. Pipeline remediasi event-driven mana yang memenuhi kebutuhan ini?'
+    },
+    options: [
+      { en: 'Enable AWS Trusted Advisor weekly email digests so engineers manually remove open SSH rules each Monday.', id: 'Aktifkan ringkasan email mingguan AWS Trusted Advisor agar engineer menghapus rule SSH terbuka secara manual tiap Senin.' },
+      { en: 'Use VPC Traffic Mirroring to inspect SSH packets and block them at the VXLAN target.', id: 'Gunakan VPC Traffic Mirroring untuk menginspeksi paket SSH dan memblokirnya di target VXLAN.' },
+      { en: 'Configure the AWS Config managed rule restricted-ssh (or EventBridge matching AuthorizeSecurityGroupIngress in CloudTrail) to trigger automatic remediation via AWS Systems Manager Automation / AWS Lambda to revoke the 0.0.0.0/0 rule and publish an alert to Amazon SNS.', id: 'Konfigurasikan AWS Config managed rule restricted-ssh (atau EventBridge menangkap AuthorizeSecurityGroupIngress di CloudTrail) untuk memicu remediasi otomatis lewat SSM Automation / AWS Lambda guna mencabut rule 0.0.0.0/0 serta mengirim alert ke Amazon SNS.' },
+      { en: 'Attach an AWS WAF Web ACL to the VPC route table to drop inbound SSH connections on port 22.', id: 'Pasang AWS WAF Web ACL ke VPC route table untuk membuang koneksi SSH masuk di port 22.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Config (managed rule restricted-ssh with auto-remediation via SSM Automation) or EventBridge capturing CloudTrail AuthorizeSecurityGroupIngress → Lambda + SNS automatically detects and revokes non-compliant 0.0.0.0/0 SSH rules within seconds to minutes.',
+      id: 'AWS Config (rule restricted-ssh dengan auto-remediation SSM Automation) atau EventBridge menangkap event CloudTrail AuthorizeSecurityGroupIngress → Lambda + SNS otomatis mendeteksi dan mencabut rule SSH 0.0.0.0/0 dalam hitungan detik/menit serta mengirim alert SNS.'
+    },
+    wrong: [
+      { en: 'Weekly manual email digests do not automatically revoke non-compliant rules within minutes.', id: 'Ringkasan email mingguan manual tidak mencabut rule melanggar secara otomatis dalam hitungan menit.' },
+      { en: 'VPC Traffic Mirroring is passive out-of-band copying and cannot block traffic or revoke Security Group rules.', id: 'VPC Traffic Mirroring hanya menyalin paket pasif out-of-band dan tidak bisa memblokir trafik atau mengubah SG.' },
+      { en: '', id: '' },
+      { en: 'AWS WAF inspects Layer 7 HTTP/HTTPS traffic on CloudFront/ALB/API GW—it cannot attach to VPC route tables or filter TCP port 22.', id: 'AWS WAF hanya menginspeksi Layer 7 HTTP/HTTPS di CloudFront/ALB/API GW, tidak bisa dipasang ke VPC route table atau port 22.' }
+    ],
+    keywords: [
+      ['inbound TCP port 22 (SSH) from 0.0.0.0/0', 'deteksi & cabut otomatis SG terbuka', 'AWS Config (restricted-ssh) / EventBridge + Lambda/SSM'],
+      ['notifying the security team', 'notifikasi alert instan', 'Amazon SNS']
+    ],
+    tip: {
+      en: 'Auto-remediate open Security Groups (0.0.0.0/0) → AWS Config (restricted-ssh) + SSM Automation OR CloudTrail + EventBridge → Lambda + SNS.',
+      id: 'Auto-remediate SG terbuka (0.0.0.0/0) → AWS Config (restricted-ssh) + SSM Automation ATAU CloudTrail + EventBridge → Lambda + SNS.'
+    }
+  },
+  {
+    id: 'ans-d2-31',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A network engineering team builds reusable VPC, Transit Gateway, and Network Firewall patterns in TypeScript so application teams can instantiate compliant, standardized networks using strongly typed constructs and automated unit tests before synthesizing CloudFormation templates. Which AWS IaC tool best matches this workflow?',
+      id: 'Tim engineering jaringan membangun pola reusable VPC, Transit Gateway, dan Network Firewall dalam TypeScript agar tim aplikasi bisa membuat jaringan yang patuh standar memakai construct bertipe ketat serta unit test otomatis sebelum di-synthesize menjadi template CloudFormation. Alat IaC AWS mana yang paling cocok?'
+    },
+    options: [
+      { en: 'AWS Management Console click-ops wizards.', id: 'Wizard klik manual di AWS Management Console.' },
+      { en: 'Amazon VPC Reachability Analyzer.', id: 'Amazon VPC Reachability Analyzer.' },
+      { en: 'AWS Direct Connect SiteLink.', id: 'AWS Direct Connect SiteLink.' },
+      { en: 'AWS Cloud Development Kit (AWS CDK).', id: 'AWS Cloud Development Kit (AWS CDK).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS CDK lets teams define cloud network infrastructure in familiar programming languages (TypeScript, Python, Java, Go, C#), package compliant reusable Constructs, run unit assertions on generated resources, and synthesize standard AWS CloudFormation templates.',
+      id: 'AWS CDK memungkinkan tim mendefinisikan infrastruktur jaringan memakai bahasa pemrograman (TypeScript, Python, Java, Go), membungkus Construct reusable yang patuh standar, menjalankan unit test, lalu melakukan synthesize menjadi template CloudFormation.'
+    },
+    wrong: [
+      { en: 'Manual console wizards are neither repeatable IaC nor unit-testable in TypeScript.', id: 'Wizard console manual bukan IaC yang repeatable dan tidak bisa diuji dengan unit test TypeScript.' },
+      { en: 'Reachability Analyzer verifies connectivity paths rather than defining IaC in TypeScript.', id: 'Reachability Analyzer hanya memverifikasi jalur konektivitas, bukan alat pembuat IaC.' },
+      { en: 'Direct Connect SiteLink is a hybrid routing feature, not an IaC framework.', id: 'Direct Connect SiteLink adalah fitur routing hybrid, bukan framework IaC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['TypeScript', 'IaC memakai bahasa pemrograman & construct reusable', 'AWS CDK (Cloud Development Kit)'],
+      ['synthesizing CloudFormation templates', 'menghasilkan template CloudFormation dari kode', 'AWS CDK']
+    ],
+    tip: {
+      en: 'Reusable network IaC constructs in TypeScript/Python + unit tests → synthesize to CloudFormation = AWS CDK.',
+      id: 'Construct IaC jaringan reusable dalam TypeScript/Python + unit test → synthesize ke CloudFormation = AWS CDK.'
+    }
+  },
+  {
+    id: 'ans-d2-32',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'During an incident, an on-call engineer manually edits a VPC route table and Security Group in the AWS Management Console, bypassing the CloudFormation CI/CD pipeline. Weeks later, the network architect wants to identify every network resource whose live AWS configuration no longer matches its CloudFormation stack template. Which native capability detects this?',
+      id: 'Saat insiden, seorang engineer on-call mengedit VPC route table dan Security Group secara manual di AWS Management Console tanpa melewati pipeline CI/CD CloudFormation. Beberapa minggu kemudian, arsitek jaringan ingin mengidentifikasi semua resource jaringan yang konfigurasi live-nya tidak lagi cocok dengan template stack CloudFormation. Fitur native mana yang mendeteksi ini?'
+    },
+    options: [
+      { en: 'AWS CloudFormation Drift Detection.', id: 'AWS CloudFormation Drift Detection.' },
+      { en: 'Amazon CloudWatch Logs Insights.', id: 'Amazon CloudWatch Logs Insights.' },
+      { en: 'Route 53 Resolver Query Logging.', id: 'Route 53 Resolver Query Logging.' },
+      { en: 'AWS Transit Gateway Multicast.', id: 'AWS Transit Gateway Multicast.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS CloudFormation Drift Detection compares the current live state of stack-managed resources (such as VPC route tables, Security Groups, and subnets) against the expected template definitions and flags exact property-level deviations.',
+      id: 'AWS CloudFormation Drift Detection membandingkan kondisi live resource yang dikelola stack (seperti route table, Security Group, subnet) dengan definisi template aslinya lalu melaporkan perbedaan hingga tingkat properti.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CloudWatch Logs Insights queries log files and does not compare live resource states against CloudFormation templates.', id: 'CloudWatch Logs Insights melakukan query pada file log, bukan membandingkan state live dengan template CloudFormation.' },
+      { en: 'Resolver Query Logging logs VPC DNS queries and does not detect IaC drift.', id: 'Resolver Query Logging hanya mencatat query DNS VPC dan tidak mendeteksi drift IaC.' },
+      { en: 'TGW Multicast distributes 1-to-many network streams and has nothing to do with CloudFormation drift.', id: 'TGW Multicast untuk distribusi stream 1-ke-banyak, tidak terkait dengan CloudFormation drift.' }
+    ],
+    keywords: [
+      ['manually edits a VPC route table and Security Group', 'perubahan manual di luar pipeline IaC (out-of-band)', 'AWS CloudFormation Drift Detection'],
+      ['no longer matches its CloudFormation stack template', 'deteksi penyimpangan konfigurasi stack', 'CloudFormation Drift Detection']
+    ],
+    tip: {
+      en: 'Detect manual out-of-band console edits vs CloudFormation template → CloudFormation Drift Detection.',
+      id: 'Deteksi perubahan manual di luar template CloudFormation → CloudFormation Drift Detection.'
+    }
+  },
+  {
+    id: 'ans-d2-33',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A network team maintains a shared CloudFormation BaseNetwork stack exporting a VPC ID and Subnet IDs using CloudFormation `Outputs`/`Export`, and 20 application stacks reference them via `Fn::ImportValue`. When the network team tries to replace a subnet in BaseNetwork, CloudFormation blocks the update because another stack imports that value. How can the team decouple network IaC updates while keeping zero hardcoded IDs?',
+      id: 'Tim jaringan memelihara stack CloudFormation BaseNetwork yang mengekspor VPC ID dan Subnet ID memakai `Outputs`/`Export`, dan 20 stack aplikasi mereferensikannya lewat `Fn::ImportValue`. Saat tim jaringan ingin mengganti subnet di BaseNetwork, CloudFormation memblokir update karena stack lain mengimpor nilai tersebut. Bagaimana cara melepaskan ketergantungan ketat ini tanpa kembali ke hardcode ID?'
+    },
+    options: [
+      { en: 'Hardcode the Subnet IDs as plain text inside all 20 application templates.', id: 'Hardcode Subnet ID sebagai teks biasa di seluruh 20 template aplikasi.' },
+      { en: 'Publish the VPC ID, Subnet IDs, and TGW ID to AWS Systems Manager (SSM) Parameter Store from the BaseNetwork stack and have application stacks resolve dynamic SSM parameter references.', id: 'Publikasikan VPC ID, Subnet ID, dan TGW ID ke AWS Systems Manager (SSM) Parameter Store dari stack BaseNetwork lalu biarkan stack aplikasi membaca referensi parameter SSM secara dinamis.' },
+      { en: 'Disable IAM permissions on the 20 application stacks so BaseNetwork ignores their imports.', id: 'Matikan izin IAM pada 20 stack aplikasi agar BaseNetwork mengabaikan impor mereka.' },
+      { en: 'Use AWS PrivateLink to synchronize CloudFormation stack exports across accounts.', id: 'Gunakan AWS PrivateLink untuk menyinkronkan ekspor stack CloudFormation lintas akun.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'CloudFormation Export/Fn::ImportValue creates a hard lock preventing modification or deletion of exported values while any consumer stack references them. Writing network identifiers to SSM Parameter Store (and reading them via dynamic references) decouples stack lifecycles cleanly while avoiding hardcoded IDs.',
+      id: 'CloudFormation Export/Fn::ImportValue menciptakan kunci keras yang memblokir perubahan nilai selama masih diimpor stack lain. Menyimpan ID jaringan ke SSM Parameter Store melepaskan ketergantungan antar-stack tanpa hardcode ID.'
+    },
+    wrong: [
+      { en: 'Hardcoding Subnet IDs reintroduces brittle manual edits and violates IaC best practices.', id: 'Hardcode Subnet ID mengembalikan kesalahan manual dan melanggar best practice IaC.' },
+      { en: '', id: '' },
+      { en: 'Changing IAM permissions does not remove CloudFormation cross-stack export locks.', id: 'Mengubah izin IAM tidak menghapus kunci cross-stack export CloudFormation.' },
+      { en: 'PrivateLink is a data-plane networking service and does not manage CloudFormation stack parameters.', id: 'PrivateLink adalah layanan jaringan data-plane, bukan pengelola parameter CloudFormation.' }
+    ],
+    keywords: [
+      ['CloudFormation blocks the update because another stack imports that value', 'tight coupling Export / Fn::ImportValue', 'Pindahkan ke AWS SSM Parameter Store'],
+      ['decouple network IaC updates while keeping zero hardcoded IDs', 'lepas ketergantungan antar-stack tanpa hardcode', 'SSM Parameter Store dynamic references']
+    ],
+    tip: {
+      en: 'CloudFormation Export/ImportValue lock blocking network updates → decouple with AWS SSM Parameter Store!',
+      id: 'Kunci CloudFormation Export/ImportValue memblokir update jaringan → lepaskan ketergantungan dengan AWS SSM Parameter Store!'
+    }
+  },
+  {
+    id: 'ans-d2-34',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A company wants to automate hybrid failover notifications and trigger on-premises SD-WAN router configuration updates whenever a Site-to-Site VPN tunnel or Direct Connect BGP session goes DOWN, while ensuring bursts of transient events are buffered reliably without losing automation jobs. Which AWS automation combination fits best?',
+      id: 'Sebuah perusahaan ingin mengotomatiskan notifikasi failover hybrid dan memicu pembaruan konfigurasi router SD-WAN on-premises setiap kali tunnel Site-to-Site VPN atau sesi BGP Direct Connect berstatus DOWN, sekaligus memastikan lonjakan event sementara tertampung andal tanpa ada pekerjaan otomasi yang hilang. Kombinasi otomasi AWS mana yang paling cocok?'
+    },
+    options: [
+      { en: 'Amazon S3 Lifecycle rules invoking an EC2 Auto Scaling group.', id: 'Aturan S3 Lifecycle yang memicu EC2 Auto Scaling group.' },
+      { en: 'Route 53 Domain Registration notifications forwarded to AWS Trusted Advisor.', id: 'Notifikasi Route 53 Domain Registration yang diteruskan ke AWS Trusted Advisor.' },
+      { en: 'Transit Gateway Network Manager / Direct Connect / CloudWatch events routed through Amazon EventBridge to Amazon SNS (for alerts) and an Amazon SQS queue consumed by AWS Lambda (for reliable decoupled hybrid router API automation).', id: 'Event Transit Gateway Network Manager / Direct Connect / CloudWatch diarahkan lewat Amazon EventBridge ke Amazon SNS (untuk alert) dan antrean Amazon SQS yang diproses AWS Lambda (untuk otomasi API router hybrid yang andal dan decoupled).' },
+      { en: 'AWS WAF rate-based rules sending HTTP redirects to the on-premises router.', id: 'Aturan rate-based AWS WAF yang mengirim HTTP redirect ke router on-premises.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Direct Connect, TGW Network Manager, and CloudWatch publish state-change events natively to Amazon EventBridge. Routing EventBridge rules to Amazon SNS provides immediate operator alerts, while buffering automation tasks through Amazon SQS → AWS Lambda guarantees reliable, decoupled execution even during event bursts.',
+      id: 'AWS Direct Connect, TGW Network Manager, dan CloudWatch menerbitkan event perubahan status secara native ke Amazon EventBridge. Menyalurkan EventBridge ke SNS memberi alert instan, sementara antrean SQS → Lambda menjamin eksekusi otomasi router hybrid tetap andal dan decoupled saat lonjakan event.'
+    },
+    wrong: [
+      { en: 'S3 Lifecycle manages storage tiering/expiration, not live VPN/BGP state-change automation.', id: 'S3 Lifecycle mengatur tiering/penghapusan objek S3, bukan otomasi status VPN/BGP.' },
+      { en: 'Domain registration notifications and Trusted Advisor do not handle live BGP/VPN outage automation.', id: 'Notifikasi registrasi domain dan Trusted Advisor tidak menangani otomasi gangguan BGP/VPN.' },
+      { en: '', id: '' },
+      { en: 'AWS WAF filters Layer 7 web requests and cannot respond to BGP/VPN tunnel state changes.', id: 'AWS WAF hanya memfilter request web Layer 7, bukan event status tunnel BGP/VPN.' }
+    ],
+    keywords: [
+      ['Site-to-Site VPN tunnel or Direct Connect BGP session goes DOWN', 'event status jaringan hybrid real-time', 'Amazon EventBridge (dari DX / TGW Network Manager / CloudWatch)'],
+      ['buffered reliably without losing automation jobs', 'decouple & antrekan tugas otomasi', 'Amazon SQS → AWS Lambda (+ Amazon SNS untuk alert)']
+    ],
+    tip: {
+      en: 'Hybrid outage automation with reliable buffering → EventBridge → SNS (alerts) + SQS → Lambda (buffered automation).',
+      id: 'Otomasi gangguan hybrid dengan buffering andal → EventBridge → SNS (alert) + SQS → Lambda (otomasi terantre).'
+    }
+  },
+  {
+    id: 'ans-d2-35',
+    domain: 2,
+    task: '2.4',
+    q: {
+      en: 'A FinOps review reveals that 40 non-production VPCs each deploy 3 NAT Gateways and 12 Interface VPC Endpoints 24/7, generating high idle hourly charges while developer accounts also accidentally leave unattached Elastic IPs behind. How can the network team automate cost optimization in IaC without sacrificing production resilience?',
+      id: 'Tinjauan FinOps menemukan bahwa 40 VPC non-produksi masing-masing menjalankan 3 NAT Gateway dan 12 Interface VPC Endpoint 24/7 sehingga menimbulkan biaya per jam yang tinggi, sementara akun developer juga sering meninggalkan Elastic IP tak terpakai. Bagaimana tim jaringan mengotomatiskan optimasi biaya di IaC tanpa mengorbankan ketahanan produksi?'
+    },
+    options: [
+      { en: 'Remove all NAT Gateways and Interface Endpoints from production VPCs first to maximize savings.', id: 'Hapus seluruh NAT Gateway dan Interface Endpoint dari VPC produksi terlebih dahulu agar penghematan maksimal.' },
+      { en: 'Replace all Gateway VPC Endpoints for S3 with Interface VPC Endpoints across every VPC.', id: 'Ganti seluruh Gateway VPC Endpoint untuk S3 menjadi Interface VPC Endpoint di semua VPC.' },
+      { en: 'Disable CloudFormation StackSets and let developers click-configure VPCs manually.', id: 'Matikan CloudFormation StackSets dan biarkan developer membuat VPC secara manual.' },
+      { en: 'Use CloudFormation Conditions/Parameters by environment (deploying multi-AZ NAT/endpoints in prod, centralized shared egress/Interface Endpoints via TGW + free Gateway Endpoints for S3/DynamoDB in non-prod) and run an EventBridge-scheduled Lambda cleanup for unassociated Elastic IPs.', id: 'Gunakan Conditions/Parameters CloudFormation berbasis environment (NAT/endpoint multi-AZ di prod, shared egress & Interface Endpoints terpusat via TGW + Gateway Endpoints gratis untuk S3/DynamoDB di non-prod) serta Lambda terjadwal EventBridge untuk membersihkan Elastic IP tak terpakai.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Environment-aware IaC (CloudFormation Conditions/Parameters) lets production keep full multi-AZ redundancy while non-prod centralizes Interface Endpoints and NAT Gateways in a shared egress VPC (eliminating 40× duplicate hourly fees) and uses free Gateway Endpoints for S3/DynamoDB. Scheduled EventBridge + Lambda automatically reclaims idle unassociated Elastic IPs.',
+      id: 'IaC berbasis environment (Conditions/Parameters CloudFormation) mempertahankan redundansi multi-AZ penuh di produksi sembari memusatkan Interface Endpoints dan NAT Gateway untuk non-prod di shared VPC (+ Gateway Endpoint gratis untuk S3/DynamoDB). EventBridge + Lambda otomatis membersihkan Elastic IP menganggur.'
+    },
+    wrong: [
+      { en: 'Removing NAT Gateways and endpoints from production breaks resilience and application connectivity.', id: 'Menghapus NAT Gateway dan endpoint di produksi merusak ketahanan dan konektivitas aplikasi.' },
+      { en: 'Gateway VPC Endpoints for S3 are FREE, whereas Interface Endpoints charge hourly + per-GB fees, so replacing them increases cost.', id: 'Gateway VPC Endpoint S3 GRATIS sedangkan Interface Endpoint berbayar per jam + per GB, jadi justru menaikkan biaya.' },
+      { en: 'Disabling StackSets destroys standardization and governance across the 40 accounts.', id: 'Mematikan StackSets menghancurkan standarisasi dan tata kelola lintas 40 akun.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['40 non-production VPCs each deploy 3 NAT Gateways and 12 Interface VPC Endpoints', 'biaya per jam duplikat di non-prod', 'Conditions IaC + shared egress/endpoints via TGW + Gateway Endpoint gratis'],
+      ['unattached Elastic IPs', 'pembersihan resource jaringan menganggur', 'EventBridge scheduled Lambda cleanup']
+    ],
+    tip: {
+      en: 'Network IaC cost optimization: Environment Conditions + centralized Interface Endpoints/NAT for spokes + free S3/DDB Gateway Endpoints + automated EIP cleanup.',
+      id: 'Optimasi biaya IaC jaringan: Environment Conditions + sentralisasi Interface Endpoints/NAT + Gateway Endpoint S3/DDB gratis + cleanup EIP otomatis.'
+    }
   }
 ];
