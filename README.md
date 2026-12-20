@@ -8,58 +8,68 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 
 ## Ujian yang tersedia
 
-| Ujian | Status | Isi |
-|---|---|---|
-| **AWS Certified AI Practitioner (AIF-C01)** | ✅ Tersedia | Peta 5 domain, latihan soal, mind map, kamus layanan |
-| **AWS Certified Cloud Practitioner (CLF-C02)** | ✅ Tersedia | Peta 4 domain, latihan soal, mind map, kamus layanan |
+| Ujian | Level | Status | Isi |
+|---|---|---|---|
+| **AWS Certified AI Practitioner (AIF-C01)** | Foundational | ✅ Tersedia | Peta 5 domain, 114 latihan soal EN/ID, mind map, kamus layanan |
+| **AWS Certified Cloud Practitioner (CLF-C02)** | Foundational | ✅ Tersedia | Peta 4 domain, 108 latihan soal EN/ID, mind map, kamus layanan |
+| **AWS Certified CloudOps Engineer - Associate (SOA-C03)** | Associate | ✅ Tersedia | Peta 5 domain, 124 latihan soal EN/ID, mind map, kamus layanan |
 
-Ujian lain akan ditambahkan bertahap.
+Ujian lain (SAA-C03, DEA-C01) akan ditambahkan bertahap.
 
 ## Fitur
 
-- **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang mau dipelajari. Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**.
+- **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (114 soal untuk AIF-C01, 108 soal untuk CLF-C02). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (114 soal AIF-C01, 108 soal CLF-C02, 124 soal SOA-C03). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
 - **Login (opsional)**: daftar/masuk dengan email. Data akun disimpan di Google Sheet pribadi pemilik situs, dan password hanya disimpan dalam bentuk hash.
 
-Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages, tanpa server atau API berbayar.
+Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages maupun langsung lewat `file://`, tanpa build step, server, atau API berbayar.
 
 ## Struktur folder
 
 ```
-index.html                  Halaman utama (semua track + data peta & kamus AIF-C01)
-app.js                      Tema, renderer generik (peta, domain, kuis, mind map, kamus)
-auth.js                     Layar pembuka, login, pemilih materi, perpindahan track
-config.js                   URL backend login, mode tamu, lama sesi
-questions.js                Bank soal AIF-C01 (window.QUESTIONS)
-mindmap.js                  Data mind map AIF-C01 (window.MINDMAP)
-tracks/clf-c02.js           Data domain & kamus layanan CLF-C02 (window.TRACK_CLF)
-tracks/clf-c02-questions.js Bank soal CLF-C02 (window.CLF_QUESTIONS)
-tracks/clf-c02-mindmap.js   Data mind map CLF-C02 (window.CLF_MINDMAP)
-assets/                     Logo situs, logo per ujian, favicon
-backend/                    Google Apps Script untuk login + panduan setup
-tools/check-questions.js    Skrip pengecek bank soal AIF-C01
-tools/check-clf-questions.js Skrip pengecek bank soal CLF-C02
-exam-topics.md              Daftar topik resmi AIF-C01
-exam-topics-clf-c02.md      Daftar topik resmi CLF-C02
+index.html                      Halaman utama (shell, tema, data peta & kamus AIF-C01)
+app.js                          Tema, renderer generik, lazy loader & retry UI per track
+auth.js                         Layar pembuka, login, pemilih materi berbasis registry, pindah track
+config.js                       URL backend login, mode tamu, lama sesi
+questions.js                    Bank soal AIF-C01 (window.QUESTIONS)
+mindmap.js                      Data mind map AIF-C01 (window.MINDMAP)
+tracks/registry.js              Registry terpusat seluruh ujian (metadata, level, file, localStorage keys)
+tracks/clf-c02.js               Data domain & kamus layanan CLF-C02 (window.TRACK_CLF)
+tracks/clf-c02-questions.js     Bank soal CLF-C02 (window.CLF_QUESTIONS)
+tracks/clf-c02-mindmap.js       Data mind map CLF-C02 (window.CLF_MINDMAP)
+tracks/soa-c03.js               Data domain & kamus layanan SOA-C03 (window.TRACK_SOA)
+tracks/soa-c03-questions.js     Bank soal SOA-C03 (window.SOA_QUESTIONS)
+tracks/soa-c03-mindmap.js       Data mind map SOA-C03 (window.SOA_MINDMAP)
+assets/                         Logo situs, logo per ujian (logo-aif/clf/soa.svg), favicon
+backend/                        Google Apps Script untuk login + panduan setup
+tools/check-track-questions.js  Skrip pengecek bank soal generik untuk semua track
+tools/check-questions.js        Skrip pengecek bank soal AIF-C01
+tools/check-clf-questions.js    Skrip pengecek bank soal CLF-C02
+exam-topics*.md                 Daftar topik resmi tiap ujian (AIF, CLF, SOA, SAA, DEA)
 ```
 
-Hanya satu track yang tampil dalam satu waktu, diatur lewat `document.body.dataset.track` (`"aif"` atau `"clf"`). Pilihan pengunjung disimpan di `localStorage` (`aws_prep_track`).
+Hanya satu track yang tampil dalam satu waktu, diatur lewat `document.body.dataset.track` (`"aif"`, `"clf"`, `"soa"`, dst.). Pilihan pengunjung disimpan di `localStorage` (`aws_prep_track`), dan skor serta bahasa kuis tersimpan terpisah per track (`scoresKey` dan `langKey` di registry).
 
 ## Menambah ujian baru
 
-1. Buat file data di `tracks/` mengikuti pola `tracks/clf-c02.js`, `tracks/clf-c02-questions.js`, dan `tracks/clf-c02-mindmap.js`.
-2. Tambahkan logonya di `assets/`, kontainer `#track-<kode>` + `<div class="nav-links scroll" id="<kode>-nav">` di `index.html`, satu kartu di layar pemilih materi, lalu sambungkan ke renderer generik di `app.js`.
+Berkat registry terpusat di `tracks/registry.js`, menambah ujian baru tidak perlu mengedit `index.html`, `auth.js`, atau `app.js`:
+
+1. Buat tiga file data di `tracks/` mengikuti pola `tracks/soa-c03.js`, `tracks/soa-c03-questions.js`, dan `tracks/soa-c03-mindmap.js`.
+2. Tambahkan logo SVG ujian di `assets/logo-<key>.svg` (mengikuti gaya `logo-aif.svg` / `logo-soa.svg`).
+3. Tambahkan satu entri objek ke array `TRACKS` di `tracks/registry.js` (isi `key`, `code`, `name`, `shortName`, `level`, `logo`, `desc`, `scoresKey`, `langKey`, `scripts`, dan `globals`).
+4. Validasi bank soal memakai `tools/check-track-questions.js` (tambahkan preset atau jalankan dengan argumen `--file`, `--global`, `--min-total`, `--min-domain`, `--tasks`).
 
 ## Cek sebelum push
 
 ```
-node tools/check-questions.js      # validasi bank soal AIF-C01
-node tools/check-clf-questions.js  # validasi bank soal CLF-C02
-node backend/test/mock-test.js     # tes backend login (pakai mock, tanpa internet)
+node tools/check-questions.js                 # validasi bank soal AIF-C01
+node tools/check-clf-questions.js             # validasi bank soal CLF-C02
+node tools/check-track-questions.js --track soa  # validasi bank soal SOA-C03 (bisa juga aif / clf / custom)
+node backend/test/mock-test.js                # tes backend login (pakai mock, tanpa internet)
 ```
 
 ## Login
