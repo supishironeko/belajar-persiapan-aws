@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const questionsPath = path.resolve(__dirname, '..', 'questions.js');
+const code = fs.readFileSync(questionsPath, 'utf8');
+
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+vm.runInContext(code, sandbox, { filename: 'questions.js' });
+
+const questions = sandbox.window.QUESTIONS;
+if (!Array.isArray(questions)) {
+  console.error('FAIL: window.QUESTIONS is not an array');
+  process.exit(1);
+}
+
+const errors = [];
+const DOMAIN_MINS = { 1: 15, 2: 17, 3: 21, 4: 11, 5: 11 };
+const ALL_TASKS = [
+  '1.1', '1.2', '1.3',
+  '2.1', '2.2', '2.3',
+  '3.1', '3.2', '3.3', '3.4',
+  '4.1', '4.2',
+  '5.1', '5.2'
+];
+
+const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+const taskCounts = Object.fromEntries(ALL_TASKS.map(t => [t, 0]));
+const answerCounts = [0, 0, 0, 0];
+const seenIds = new Set();
+const seenEn = new Set();
+const seenIdText = new Set();
+
+function isNonEmptyStr(v) {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+questions.forEach((item, idx) => {
+  const tag = `[#${idx} id=${item && item.id}]`;
+
+  if (!item || typeof item !== 'object') {
+    errors.push(`${tag} Entry is not an object`);
+    return;
+  }
+
+  if (!isNonEmptyStr(item.id)) {
+    errors.push(`${tag} Missing or empty id`);
+  } else if (seenIds.has(item.id)) {
+    errors.push(`${tag} Duplicate id: ${item.id}`);
+  } else {
+    seenIds.add(item.id);
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(DOMAIN_MINS, item.domain)) {
+    errors.push(`${tag} Invalid domain: ${item.domain}`);
+  } else {
+    domainCounts[item.domain]++;
+  }
+
+  if (!ALL_TASKS.includes(item.task)) {
+    errors.push(`${tag} Invalid task code: ${item.task}`);
+  } else {
+    taskCounts[item.task]++;
+    const expectedDomain = Number(item.task.split('.')[0]);
+    if (expectedDomain !== item.domain) {
+      errors.push(`${tag} Task ${item.task} does not match domain ${item.domain}`);
+    }
+  }
+
+  if (!item.q || !isNonEmptyStr(item.q.en) || !isNonEmptyStr(item.q.id)) {
+    errors.push(`${tag} q.en and q.id must both be non-empty strings`);
+  } else {
+    const normEn = item.q.en.trim().toLowerCase().replace(/\s+/g, ' ');
+    const normId = item.q.id.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (seenEn.has(normEn)) errors.push(`${tag} Duplicate q.en text`);
+    if (seenIdText.has(normId)) errors.push(`${tag} Duplicate q.id text`);
+    seenEn.add(normEn);
+    seenIdText.add(normId);
+  }
+
+  if (!Array.isArray(item.options) || item.options.length !== 4) {
+    errors.push(`${tag} options must have exactly 4 entries`);
+  } else {
+    item.options.forEach((opt, oi) => {
+      if (!opt || !isNonEmptyStr(opt.en) || !isNonEmptyStr(opt.id)) {
+        errors.push(`${tag} options[${oi}] must have non-empty en and id`);
+      }
+    });
+  }
+
+  if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer > 3) {
+    errors.push(`${tag} answer must be an integer in 0..3`);
+  } else {
+    answerCounts[item.answer]++;
+  }
+
+  if (!item.why || !isNonEmptyStr(item.why.en) || !isNonEmptyStr(item.why.id)) {
+    errors.push(`${tag} why.en and why.id must both be non-empty strings`);
+  }
+
+  if (!Array.isArray(item.wrong) || item.wrong.length !== 4) {
+    errors.push(`${tag} wrong must have exactly 4 entries`);
+  } else {
+    item.wrong.forEach((w, wi) => {
+      if (!w || typeof w.en !== 'string' || typeof w.id !== 'string') {
+        errors.push(`${tag} wrong[${wi}] must have string en and id`);
+        return;
+      }
+      if (wi === item.answer) {
+        if (w.en !== '' || w.id !== '') {
+          errors.push(`${tag} wrong[${wi}] (answer index) must have empty en and id strings`);
+        }
+      } else {
+        if (!isNonEmptyStr(w.en) || !isNonEmptyStr(w.id)) {
+          errors.push(`${tag} wrong[${wi}] (non-answer index) must have non-empty en and id`);
+        }
+      }
+    });
+  }
+
+  if (!Array.isArray(item.keywords) || item.keywords.length < 2 || item.keywords.length > 4) {
+    errors.push(`${tag} keywords must be an array of 2..4 tuples`);
+  } else {
+    item.keywords.forEach((kw, ki) => {
+      if (!Array.isArray(kw) || kw.length !== 3 || !kw.every(isNonEmptyStr)) {
+        errors.push(`${tag} keywords[${ki}] must be [enPhrase, idMeaning, idLink] of non-empty strings`);
+      } else if (item.q && typeof item.q.en === 'string') {
+        if (!item.q.en.toLowerCase().includes(kw[0].toLowerCase())) {
+          errors.push(`${tag} keywords[${ki}][0] ("${kw[0]}") not found in q.en`);
+        }
+      }
+    });
+  }
+
+  if (!item.tip || !isNonEmptyStr(item.tip.en) || !isNonEmptyStr(item.tip.id)) {
+    errors.push(`${tag} tip.en and tip.id must both be non-empty strings`);
+  }
+});
+
+if (questions.length < 75) {
+  errors.push(`Total questions (${questions.length}) is below minimum 75`);
+}
+
+for (const [dom, min] of Object.entries(DOMAIN_MINS)) {
+  if (domainCounts[dom] < min) {
+    errors.push(`Domain ${dom} has ${domainCounts[dom]} questions (minimum ${min})`);
+  }
+}
+
+for (const task of ALL_TASKS) {
+  if (taskCounts[task] < 2) {
+    errors.push(`Task ${task} has ${taskCounts[task]} questions (minimum 2)`);
+  }
+}
+
+console.log(`Total questions: ${questions.length}`);
+console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${c} (min ${DOMAIN_MINS[d]})`).join(', '));
+console.log('By task:', ALL_TASKS.map(t => `${t}=${taskCounts[t]}`).join(', '));
+console.log('Answer index distribution (0..3):', answerCounts.join(', '));
+
+if (errors.length > 0) {
+  console.error(`\nFAIL: ${errors.length} error(s) found:`);
+  errors.forEach(e => console.error(' - ' + e));
+  process.exit(1);
+}
+
+console.log('\nPASS: All question bank checks passed.');
