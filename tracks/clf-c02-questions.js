@@ -496,8 +496,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Rehost (also called "lift-and-shift") moves applications to the cloud without code changes, making it the fastest way to meet urgent data center exit deadlines (often automated with AWS Application Migration Service).',
-      id: 'Rehost ("lift-and-shift") memindahkan aplikasi langsung ke cloud tanpa ubah kode, sehingga paling cepat untuk mengejar tenggat penutupan data center (sering memakai AWS Application Migration Service).'
+      en: 'Rehost (also called "lift-and-shift") moves applications to the cloud without code changes, making it the fastest way to meet urgent data center exit deadlines (often automated with AWS Transform MGN, formerly AWS Application Migration Service).',
+      id: 'Rehost ("lift-and-shift") memindahkan aplikasi langsung ke cloud tanpa ubah kode, sehingga paling cepat untuk mengejar tenggat penutupan data center (sering memakai AWS Transform MGN, dulu AWS Application Migration Service).'
     },
     wrong: [
       { en: 'Refactor (re-architect) redesigns applications using cloud-native features, which requires significant time and code changes.', id: 'Refactor mendesain ulang aplikasi jadi cloud-native sehingga butuh perubahan kode dan waktu lama.' },
@@ -587,34 +587,33 @@ window.CLF_QUESTIONS = [
     domain: 1,
     task: '1.3',
     q: {
-      en: 'A company needs to migrate an on-premises Oracle database to Amazon Aurora PostgreSQL with minimal downtime while keeping data continuously synchronized during the cutover. Which combination of AWS services should the company use?',
-      id: 'Sebuah perusahaan perlu memigrasikan database Oracle on-premises ke Amazon Aurora PostgreSQL dengan downtime minimal sambil menyinkronkan data terus-menerus selama transisi. Kombinasi layanan AWS mana yang harus digunakan?'
+      en: 'After converting its database schema, a company needs to copy existing tables and continuously replicate ongoing changes from an on-premises database to Amazon Aurora PostgreSQL with minimal downtime during cutover. Which AWS service performs this continuous database replication?',
+      id: 'Setelah skema database dikonversi, sebuah perusahaan perlu menyalin tabel yang ada dan mereplikasi perubahan berkelanjutan dari database on-premises ke Amazon Aurora PostgreSQL dengan downtime minimal saat cutover. Layanan AWS mana yang melakukan replikasi database berkelanjutan ini?'
     },
     options: [
-      { en: 'AWS Snowball Edge and Amazon S3', id: 'AWS Snowball Edge dan Amazon S3' },
-      { en: 'AWS Database Migration Service (AWS DMS) and AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Database Migration Service (AWS DMS) dan AWS Schema Conversion Tool (AWS SCT)' },
-      { en: 'AWS Application Migration Service (MGN) and Amazon EFS', id: 'AWS Application Migration Service (MGN) dan Amazon EFS' },
-      { en: 'AWS Storage Gateway and AWS Backup', id: 'AWS Storage Gateway dan AWS Backup' }
+      { en: 'AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Schema Conversion Tool (AWS SCT)' },
+      { en: 'AWS Database Migration Service (AWS DMS)', id: 'AWS Database Migration Service (AWS DMS)' },
+      { en: 'AWS Transform MGN (formerly AWS Application Migration Service)', id: 'AWS Transform MGN (dulu AWS Application Migration Service)' },
+      { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' }
     ],
     answer: 1,
     why: {
-      en: 'Because Oracle to Aurora PostgreSQL is a heterogeneous migration (different database engines), AWS SCT converts the database schema and code first, and AWS DMS replicates the data continuously with minimal downtime.',
-      id: 'Karena Oracle ke Aurora PostgreSQL adalah migrasi heterogen (engine berbeda), AWS SCT mengonversi skema database lebih dulu, lalu AWS DMS mereplikasi datanya terus-menerus dengan downtime minimal.'
+      en: 'AWS Database Migration Service (AWS DMS) copies database data and supports ongoing change data capture (CDC) replication so the source database stays operational with minimal downtime during cutover. (Schema conversion between different engines is handled separately by AWS SCT or DMS schema conversion.)',
+      id: 'AWS Database Migration Service (AWS DMS) menyalin data dan mendukung replikasi perubahan berkelanjutan agar database sumber tetap beroperasi dengan downtime minimal saat cutover. (Konversi struktur skema antar engine berbeda adalah tahap terpisah, misalnya dengan AWS SCT.)'
     },
     wrong: [
-      { en: 'AWS Snowball Edge moves large offline files to S3, but cannot convert Oracle schemas or perform live database replication.', id: 'AWS Snowball Edge memindahkan file besar secara offline ke S3, tidak mengonversi skema Oracle atau replikasi DB langsung.' },
+      { en: 'AWS SCT is a desktop tool that converts database schemas and stored procedure code between different engines; it does not continuously replicate live table changes.', id: 'AWS SCT adalah alat desktop untuk mengonversi skema dan kode database antar engine berbeda, bukan mereplikasi perubahan data secara berkelanjutan.' },
       { en: '', id: '' },
-      { en: 'AWS MGN rehosts entire servers onto EC2 rather than converting and migrating schemas between different database engines.', id: 'AWS MGN melakukan rehost server utuh ke EC2, bukan konversi skema antar engine database berbeda.' },
-      { en: 'Storage Gateway and AWS Backup provide hybrid file access and centralized backups, not heterogeneous DB conversion.', id: 'Storage Gateway dan AWS Backup untuk penyimpanan hybrid dan backup, bukan konversi database heterogen.' }
+      { en: 'AWS Transform MGN (formerly AWS Application Migration Service) rehosts entire physical or virtual servers to Amazon EC2 rather than performing live logical database replication to Aurora.', id: 'AWS Transform MGN (dulu Application Migration Service) merehost server fisik/VM utuh ke EC2, bukan replikasi database logis ke Aurora.' },
+      { en: 'AWS Storage Gateway connects on-premises apps to cloud file, volume, or tape storage rather than replicating live relational databases.', id: 'AWS Storage Gateway adalah jembatan storage hybrid on-premises ke cloud, bukan layanan replikasi database.' }
     ],
     keywords: [
-      ['Oracle database to Amazon Aurora PostgreSQL', 'Oracle ke Aurora PostgreSQL', 'Engine berbeda (heterogen) butuh AWS SCT'],
-      ['minimal downtime', 'downtime minimal', 'Replikasi live → AWS DMS'],
-      ['continuously synchronized', 'sinkronisasi terus-menerus', 'Fitur continuous data replication di AWS DMS']
+      ['continuously replicate ongoing changes', 'replikasi perubahan berkelanjutan', 'Replikasi data DB live → AWS DMS'],
+      ['minimal downtime during cutover', 'downtime minimal saat cutover', 'Konversi skema terpisah (SCT), penyalinan & replikasi = AWS DMS']
     ],
     tip: {
-      en: 'Different DB engines + live replication with minimal downtime → AWS SCT + AWS DMS',
-      id: 'Engine DB berbeda + replikasi live downtime minimal → AWS SCT + AWS DMS'
+      en: 'Copy & continuously replicate database changes with minimal downtime → AWS DMS (Convert heterogeneous schema → AWS SCT)',
+      id: 'Salin & replikasi perubahan database dengan downtime minimal → AWS DMS (Konversi skema heterogen → AWS SCT)'
     }
   },
   {
@@ -622,33 +621,33 @@ window.CLF_QUESTIONS = [
     domain: 1,
     task: '1.3',
     q: {
-      en: 'A research laboratory has 60 TB of archived satellite imagery at a remote site with slow internet connectivity and wants to move the data to Amazon S3 quickly and securely. Which AWS service is BEST suited for this transfer?',
-      id: 'Sebuah laboratorium riset memiliki 60 TB citra satelit arsip di lokasi terpencil dengan koneksi internet lambat dan ingin memindahkannya ke Amazon S3 secara cepat dan aman. Layanan AWS mana yang PALING cocok?'
+      en: 'An enterprise wants to automate lift-and-shift rehosting of 40 on-premises Linux and Windows servers onto Amazon EC2 with minimal cutover downtime using AWS current server-migration service. Which service is designed for this?',
+      id: 'Sebuah perusahaan ingin mengotomatiskan migrasi lift-and-shift (rehost) 40 server Linux dan Windows on-premises ke Amazon EC2 dengan downtime cutover minimal memakai layanan migrasi server AWS saat ini. Layanan mana yang dirancang untuk ini?'
     },
     options: [
       { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
       { en: 'AWS Database Migration Service (DMS)', id: 'AWS Database Migration Service (DMS)' },
-      { en: 'AWS Snow Family (Snowball Edge)', id: 'AWS Snow Family (Snowball Edge)' },
-      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' }
+      { en: 'AWS Transform MGN (formerly AWS Application Migration Service)', id: 'AWS Transform MGN (dulu AWS Application Migration Service)' },
+      { en: 'AWS Data Transfer Terminal', id: 'AWS Data Transfer Terminal' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Snow Family devices (such as Snowball Edge) are rugged, tamper-resistant physical devices shipped to your site to copy tens of terabytes offline and ship back to AWS for loading into Amazon S3.',
-      id: 'Perangkat AWS Snow Family (seperti Snowball Edge) adalah perangkat fisik tangguh yang dikirim ke lokasimu untuk menyalin puluhan terabyte secara offline lalu dikirim balik ke AWS untuk dimasukkan ke S3.'
+      en: 'AWS Transform MGN (formerly AWS Application Migration Service) automates lift-and-shift rehosting by continuously replicating physical or virtual servers to Amazon EC2 with minimal cutover downtime. Note: Migration Hub and Application Discovery Service are closed to new customers (shutdown 31 Jan 2027), and Snowball Edge is closed to new customers (commercial-Region support ends 31 Dec 2026); AWS DataSync or Data Transfer Terminal handle large file transfers.',
+      id: 'AWS Transform MGN (dulu AWS Application Migration Service) mengotomatiskan rehost lift-and-shift dengan mereplikasi server fisik/VM ke Amazon EC2 secara berkelanjutan. Catatan: Migration Hub & Application Discovery Service ditutup bagi pelanggan baru (berakhir 31 Jan 2027), dan Snowball Edge ditutup bagi pelanggan baru (dukungan Region komersial berakhir 31 Des 2026); transfer data besar kini memakai DataSync atau Data Transfer Terminal.'
     },
     wrong: [
-      { en: 'AWS Direct Connect requires installing a dedicated physical fiber circuit, which takes weeks/months and is impractical for a one-time transfer from a remote site.', id: 'AWS Direct Connect butuh pemasangan jalur fiber khusus yang lama dan tidak praktis untuk transfer sekali jalan di lokasi terpencil.' },
-      { en: 'AWS DMS migrates relational and NoSQL databases, not 60 TB of raw satellite imagery files.', id: 'AWS DMS untuk migrasi database, bukan 60 TB file citra satelit.' },
+      { en: 'AWS Direct Connect provides a dedicated private fiber network link to AWS, not automated server replication and EC2 cutover.', id: 'AWS Direct Connect adalah koneksi jaringan fiber privat ke AWS, bukan layanan replikasi server dan cutover ke EC2.' },
+      { en: 'AWS DMS migrates and replicates databases rather than rehosting full Linux and Windows operating systems to EC2.', id: 'AWS DMS untuk migrasi dan replikasi database, bukan rehost server Linux/Windows utuh ke EC2.' },
       { en: '', id: '' },
-      { en: 'Amazon CloudFront delivers cached content out to viewers globally rather than bulk-uploading offline datasets.', id: 'Amazon CloudFront adalah CDN untuk mengirim konten ke pengguna, bukan memindahkan arsip offline.' }
+      { en: 'AWS Data Transfer Terminal lets customers bring physical storage media to an AWS facility for high-speed data upload to AWS, rather than replicating live servers to EC2.', id: 'AWS Data Transfer Terminal digunakan dengan membawa media penyimpanan fisik ke fasilitas AWS untuk unggah data cepat, bukan mereplikasi server aktif ke EC2.' }
     ],
     keywords: [
-      ['60 TB of archived satellite imagery', '60 TB data arsip besar', 'Volume data besar cocok untuk transfer fisik'],
-      ['slow internet connectivity', 'koneksi internet lambat', 'Transfer offline → AWS Snow Family']
+      ['automate lift-and-shift rehosting', 'otomatisasi rehost lift-and-shift', 'Rehost server ke EC2 → AWS Transform MGN (dulu Application Migration Service)'],
+      ['on-premises Linux and Windows servers onto Amazon EC2', 'server fisik/VM ke EC2', 'Berbeda dari DMS (database) dan Data Transfer Terminal (bawa media fisik)']
     ],
     tip: {
-      en: 'Large terabyte/petabyte transfer + slow/limited internet → AWS Snow Family',
-      id: 'Transfer data puluhan TB + internet lambat → AWS Snow Family'
+      en: 'Automated server rehosting to EC2 → AWS Transform MGN (formerly Application Migration Service); Snowball Edge is closed to new customers',
+      id: 'Rehost server otomatis ke EC2 → AWS Transform MGN (dulu Application Migration Service); Snowball Edge tutup pelanggan baru'
     }
   },
   {
@@ -965,19 +964,19 @@ window.CLF_QUESTIONS = [
     domain: 2,
     task: '2.1',
     q: {
-      en: 'A development team migrates its self-managed PostgreSQL database from Amazon EC2 to Amazon RDS. How does responsibility shift under the AWS Shared Responsibility Model?',
-      id: 'Sebuah tim pengembang memindahkan database PostgreSQL yang tadinya dikelola sendiri di EC2 ke Amazon RDS. Bagaimana pergeseran tanggung jawab menurut AWS Shared Responsibility Model?'
+      en: 'A development team migrates its self-managed PostgreSQL database from Amazon EC2 to a standard managed Amazon RDS DB instance. How does responsibility shift under the AWS Shared Responsibility Model?',
+      id: 'Sebuah tim pengembang memindahkan database PostgreSQL yang tadinya dikelola sendiri di EC2 ke instance Amazon RDS terkelola standar. Bagaimana pergeseran tanggung jawab menurut AWS Shared Responsibility Model?'
     },
     options: [
-      { en: 'AWS takes over patching the underlying OS and database engine, while the customer still manages schema, access control, and encryption settings', id: 'AWS mengambil alih patching OS dasar dan database engine, sementara pelanggan tetap mengelola skema, kontrol akses, dan pengaturan enkripsi' },
+      { en: 'AWS takes over patching the underlying OS and minor database engine patches, while the customer still plans major upgrades, chooses availability options, and manages schema, access, and encryption', id: 'AWS mengambil alih patching OS dasar dan minor patch engine DB, sementara pelanggan tetap merencanakan major upgrade, memilih opsi ketersediaan, serta mengelola skema, akses, dan enkripsi' },
       { en: 'AWS takes over all customer data classification and IAM user permissions', id: 'AWS mengambil alih seluruh klasifikasi data pelanggan dan izin user IAM' },
       { en: 'The customer must still manually patch the RDS underlying Linux operating system', id: 'Pelanggan tetap harus mem-patch sistem operasi Linux di bawah RDS secara manual' },
       { en: 'There is no shift in responsibility between EC2 and Amazon RDS', id: 'Tidak ada pergeseran tanggung jawab antara EC2 dan Amazon RDS' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon RDS is a managed database service: AWS handles underlying OS patching, database engine patching, and automated backups, while the customer remains responsible for database schema, query optimization, firewall/SG access, and choosing encryption.',
-      id: 'Amazon RDS adalah layanan database terkelola: AWS mengurus patching OS dasar, patching database engine, dan backup otomatis, sedangkan pelanggan tetap mengatur skema, akses/firewall, dan opsi enkripsi.'
+      en: 'On a standard managed Amazon RDS DB instance, AWS handles underlying OS patching, minor database engine patches, and hardware maintenance, while the customer still plans major version upgrades, selects availability deployments (such as Multi-AZ for failover), and owns database schema, firewall/SG rules, and encryption choices.',
+      id: 'Pada instance Amazon RDS terkelola standar, AWS mengurus patching OS dasar, minor patch engine DB, dan hardware, sedangkan pelanggan tetap merencanakan major version upgrade, memilih opsi ketersediaan (seperti Multi-AZ), serta mengatur skema, akses/firewall, dan enkripsi.'
     },
     wrong: [
       { en: '', id: '' },
@@ -986,8 +985,8 @@ window.CLF_QUESTIONS = [
       { en: 'Moving from IaaS (EC2) to a managed service (RDS) shifts OS and DB engine maintenance from the customer to AWS.', id: 'Pindah dari IaaS (EC2) ke layanan terkelola (RDS) jelas menggeser tugas patch OS & DB engine ke AWS.' }
     ],
     keywords: [
-      ['Amazon EC2 to Amazon RDS', 'pindah dari EC2 ke RDS', 'Pergeseran tanggung jawab IaaS → Managed Service'],
-      ['responsibility shift', 'pergeseran tanggung jawab', 'Di RDS, AWS patch OS & DB engine; pelanggan urus data & akses']
+      ['Amazon EC2 to a standard managed Amazon RDS', 'pindah dari EC2 ke RDS standar', 'Pergeseran tanggung jawab IaaS → Managed Service'],
+      ['responsibility shift', 'pergeseran tanggung jawab', 'Di RDS standar, AWS patch OS & minor engine; pelanggan rencana major upgrade & akses']
     ],
     tip: {
       en: 'Amazon RDS → AWS patches OS & DB engine; customer owns schema, access, encryption',
@@ -999,8 +998,8 @@ window.CLF_QUESTIONS = [
     domain: 2,
     task: '2.1',
     q: {
-      en: 'An engineering team builds a serverless API using AWS Lambda. Which items remain the customer responsibility for AWS Lambda?',
-      id: 'Sebuah tim engineering membangun API serverless memakai AWS Lambda. Hal mana saja yang tetap menjadi tanggung jawab pelanggan pada AWS Lambda?'
+      en: 'An engineering team builds a serverless API using AWS Lambda with a managed Python runtime. Which items remain the customer responsibility for AWS Lambda?',
+      id: 'Sebuah tim engineering membangun API serverless memakai AWS Lambda dengan managed Python runtime. Hal mana saja yang tetap menjadi tanggung jawab pelanggan pada AWS Lambda?'
     },
     options: [
       { en: 'Patching the Lambda execution environment OS and underlying server hardware', id: 'Mem-patch OS lingkungan eksekusi Lambda dan hardware server di bawahnya' },
@@ -1010,14 +1009,14 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'With AWS Lambda, AWS manages the underlying infrastructure, OS, and managed language runtimes. The customer remains responsible for the security of their function code, third-party dependencies, IAM roles/permissions, and data.',
-      id: 'Pada AWS Lambda, AWS mengelola infrastruktur, OS, dan runtime bahasa terkelola. Pelanggan tetap bertanggung jawab atas keamanan kode fungsi, library pihak ketiga, IAM role/izin, dan data aplikasi.'
+      en: 'With AWS Lambda managed runtimes, AWS manages the underlying host, OS, and managed language runtime patches. The customer remains responsible for function code, dependencies, IAM roles, and data—and if a team packages Lambda as a container image instead, the customer must rebuild and redeploy updated images to consume runtime fixes.',
+      id: 'Pada AWS Lambda dengan managed runtime, AWS mengelola host, OS, dan patch runtime terkelola. Pelanggan tetap bertanggung jawab atas kode fungsi, library, IAM role, dan data—serta wajib membangun ulang dan men-deploy ulang image bila memakai Lambda container image.'
     },
     wrong: [
       { en: 'AWS manages and patches the underlying OS and hardware for Lambda execution environments.', id: 'AWS yang mengelola dan mem-patch OS dasar serta hardware lingkungan eksekusi Lambda.' },
       { en: '', id: '' },
       { en: 'Physical data center security and HVAC are inherited controls managed solely by AWS.', id: 'Keamanan fisik dan pendingin data center adalah kontrol bawaan yang sepenuhnya dikelola AWS.' },
-      { en: 'AWS maintains and patches the managed Lambda runtimes.', id: 'AWS merawat dan mem-patch runtime terkelola di Lambda.' }
+      { en: 'AWS maintains and patches AWS-managed Lambda runtimes (whereas container image owners must rebuild and redeploy their own images).', id: 'AWS merawat dan mem-patch managed runtime Lambda (sedangkan pemilik Lambda container image harus rebuild & redeploy image sendiri).' }
     ],
     keywords: [
       ['AWS Lambda', 'layanan serverless Lambda', 'AWS urus infra/OS/runtime; pelanggan urus kode, IAM, data'],
@@ -1377,15 +1376,15 @@ window.CLF_QUESTIONS = [
       id: 'Sebuah pusat operasi keamanan ingin satu dasbor terpusat yang menggabungkan temuan dari Amazon GuardDuty, Amazon Inspector, dan Amazon Macie sekaligus menjalankan cek kepatuhan otomatis terhadap standar CIS. Layanan AWS mana yang menyediakannya?'
     },
     options: [
-      { en: 'AWS Security Hub', id: 'AWS Security Hub' },
+      { en: 'AWS Security Hub CSPM (AWS Security Hub)', id: 'AWS Security Hub CSPM (AWS Security Hub)' },
       { en: 'Amazon CloudWatch', id: 'Amazon CloudWatch' },
       { en: 'AWS Artifact', id: 'AWS Artifact' },
       { en: 'AWS Directory Service', id: 'AWS Directory Service' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Security Hub gives a comprehensive view of your security posture across accounts by aggregating findings from GuardDuty, Inspector, Macie, and partners, and running automated security standard checks (CIS, PCI DSS, AWS Foundational Security Best Practices).',
-      id: 'AWS Security Hub menyajikan gambaran terpusat postur keamanan dengan menggabungkan temuan dari GuardDuty, Inspector, Macie, serta menjalankan pemeriksaan standar keamanan otomatis (CIS, PCI DSS).'
+      en: 'AWS Security Hub CSPM (within the AWS Security Hub family) aggregates findings from services like GuardDuty, Inspector, and Macie and runs automated security standards checks such as CIS Benchmarks, PCI DSS, and AWS Foundational Security Best Practices.',
+      id: 'AWS Security Hub CSPM (dalam keluarga AWS Security Hub) menggabungkan temuan dari GuardDuty, Inspector, dan Macie serta menjalankan pemeriksaan standar keamanan otomatis seperti CIS Benchmarks dan PCI DSS.'
     },
     wrong: [
       { en: '', id: '' },
@@ -1394,12 +1393,12 @@ window.CLF_QUESTIONS = [
       { en: 'AWS Directory Service provides managed Microsoft Active Directory rather than security finding aggregation.', id: 'AWS Directory Service adalah layanan Active Directory terkelola, bukan dasbor agregasi temuan keamanan.' }
     ],
     keywords: [
-      ['single dashboard that aggregates findings', 'satu dasbor penggabung temuan', 'Ciri utama AWS Security Hub'],
-      ['CIS Benchmarks', 'standar kepatuhan CIS', 'Cek standar keamanan otomatis di Security Hub']
+      ['single dashboard that aggregates findings', 'satu dasbor penggabung temuan', 'Ciri utama AWS Security Hub CSPM'],
+      ['CIS Benchmarks', 'standar kepatuhan CIS', 'Cek standar keamanan otomatis di Security Hub CSPM']
     ],
     tip: {
-      en: 'Aggregate GuardDuty/Inspector/Macie findings + CIS/PCI posture checks → AWS Security Hub',
-      id: 'Gabungkan temuan GuardDuty/Inspector/Macie + cek standar CIS → AWS Security Hub'
+      en: 'Aggregate GuardDuty/Inspector/Macie findings + CIS/PCI standards checks → AWS Security Hub CSPM',
+      id: 'Gabungkan temuan GuardDuty/Inspector/Macie + cek standar CIS → AWS Security Hub CSPM'
     }
   },
   {
@@ -1486,8 +1485,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Certain sensitive account-level actions require the root user: closing a standalone AWS account, changing root user settings (email, password, root access keys), restoring IAM permissions when locked out, registering as a seller in the RI Marketplace, and enabling S3 MFA Delete. Note: changing the AWS Support plan is no longer root-only; since 2022 it can be delegated to IAM users with Support Plans permissions.',
-      id: 'Beberapa tindakan sensitif tingkat akun hanya bisa dilakukan root user: menutup akun AWS mandiri, mengubah pengaturan root (email, password, root access key), memulihkan izin IAM yang terkunci, daftar penjual di RI Marketplace, dan mengaktifkan MFA Delete di S3. Catatan: mengubah paket AWS Support sudah tidak wajib root; sejak 2022 bisa didelegasikan ke IAM user yang punya izin Support Plans.'
+      en: 'Certain sensitive account-level actions require the root user: closing a standalone AWS account (note: member accounts inside AWS Organizations can be closed centrally from the management account), changing root user settings (email, password), restoring IAM permissions when locked out, registering as a seller in the RI Marketplace, and enabling S3 MFA Delete. Changing the AWS Support plan can be delegated to IAM.',
+      id: 'Beberapa tindakan sensitif tingkat akun wajib root user: menutup akun AWS mandiri/standalone (akun anggota AWS Organizations bisa ditutup terpusat dari management account), mengubah email/password root, memulihkan izin IAM yang terkunci, daftar penjual RI Marketplace, dan mengaktifkan S3 MFA Delete. Mengubah paket AWS Support bisa didelegasikan lewat IAM.'
     },
     wrong: [
       { en: 'Creating EC2 instances and VPCs is standard daily work that should be done with IAM users or roles.', id: 'Membuat EC2 dan VPC adalah pekerjaan harian standar yang seharusnya dilakukan lewat IAM.' },
@@ -1520,8 +1519,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'AWS best practices for protecting the root user are: enable MFA, never create (or delete any existing) root access keys, use a strong unique password locked away safely, and perform everyday work using IAM / IAM Identity Center identities.',
-      id: 'Praktik terbaik melindungi root user: aktifkan MFA, jangan membuat (atau hapus) root access keys, simpan password kuat di tempat aman, dan pakai IAM / IAM Identity Center untuk aktivitas harian.'
+      en: 'AWS best practices for protecting the root user are: enable MFA, never create root access keys, delete any existing root access keys and move processes to temporary IAM roles, lock away the strong root password, and use IAM Identity Center or IAM roles for daily tasks.',
+      id: 'Praktik terbaik melindungi root user: aktifkan MFA, jangan buat access key root, hapus kunci root yang sudah ada dan alihkan proses ke role sementara, simpan password kuat di tempat aman, serta pakai IAM Identity Center atau role IAM untuk tugas harian.'
     },
     wrong: [
       { en: '', id: '' },
@@ -1927,8 +1926,8 @@ window.CLF_QUESTIONS = [
     options: [
       { en: 'AWS Security Center, AWS Security Blog, and AWS Knowledge Center', id: 'AWS Security Center, AWS Security Blog, dan AWS Knowledge Center' },
       { en: 'AWS Pricing Calculator and AWS Cost Explorer', id: 'AWS Pricing Calculator dan AWS Cost Explorer' },
-      { en: 'Amazon QuickSight and Amazon Athena', id: 'Amazon QuickSight dan Amazon Athena' },
-      { en: 'AWS Snow Family and AWS Storage Gateway', id: 'AWS Snow Family dan AWS Storage Gateway' }
+      { en: 'AWS Quick Sight (formerly Amazon QuickSight) and Amazon Athena', id: 'AWS Quick Sight (dulu Amazon QuickSight) dan Amazon Athena' },
+      { en: 'AWS DataSync and AWS Storage Gateway', id: 'AWS DataSync dan AWS Storage Gateway' }
     ],
     answer: 0,
     why: {
@@ -1938,8 +1937,8 @@ window.CLF_QUESTIONS = [
     wrong: [
       { en: '', id: '' },
       { en: 'Pricing Calculator and Cost Explorer are cost estimation and billing analysis tools, not security information portals.', id: 'Pricing Calculator dan Cost Explorer adalah alat estimasi & analisis biaya, bukan portal informasi keamanan.' },
-      { en: 'QuickSight and Athena are BI and SQL analytics services, not security documentation resources.', id: 'QuickSight dan Athena adalah layanan BI dan analitik SQL, bukan dokumentasi keamanan.' },
-      { en: 'Snow Family and Storage Gateway are data transfer and hybrid storage services, not security blogs or FAQs.', id: 'Snow Family dan Storage Gateway adalah layanan transfer data dan storage hybrid, bukan sumber dokumentasi keamanan.' }
+      { en: 'AWS Quick Sight (formerly QuickSight) and Athena are BI and SQL analytics services, not security documentation resources.', id: 'AWS Quick Sight (dulu QuickSight) dan Athena adalah layanan BI dan analitik SQL, bukan dokumentasi keamanan.' },
+      { en: 'DataSync and Storage Gateway are data transfer and hybrid storage services, not security blogs or FAQs.', id: 'DataSync dan Storage Gateway adalah layanan transfer data dan storage hybrid, bukan sumber dokumentasi keamanan.' }
     ],
     keywords: [
       ['official AWS security announcements', 'pengumuman keamanan resmi AWS', 'AWS Security Center & AWS Security Blog'],
@@ -2099,7 +2098,7 @@ window.CLF_QUESTIONS = [
     options: [
       { en: 'AWS Control Tower', id: 'AWS Control Tower' },
       { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' },
-      { en: 'Amazon AppStream 2.0', id: 'Amazon AppStream 2.0' },
+      { en: 'Amazon WorkSpaces Applications (formerly AppStream 2.0)', id: 'Amazon WorkSpaces Applications (dulu AppStream 2.0)' },
       { en: 'AWS CodeBuild', id: 'AWS CodeBuild' }
     ],
     answer: 0,
@@ -2110,7 +2109,7 @@ window.CLF_QUESTIONS = [
     wrong: [
       { en: '', id: '' },
       { en: 'AWS Elastic Beanstalk deploys individual web applications (PaaS), not multi-account enterprise landing zones.', id: 'AWS Elastic Beanstalk untuk deploy aplikasi web (PaaS), bukan landing zone multi-akun.' },
-      { en: 'Amazon AppStream 2.0 streams desktop applications to user browsers, not governing AWS accounts.', id: 'Amazon AppStream 2.0 untuk streaming aplikasi desktop ke browser, bukan tata kelola akun AWS.' },
+      { en: 'Amazon WorkSpaces Applications (formerly AppStream 2.0) streams desktop applications to user browsers, not governing AWS accounts.', id: 'Amazon WorkSpaces Applications (dulu AppStream 2.0) untuk streaming aplikasi desktop ke browser, bukan tata kelola akun AWS.' },
       { en: 'AWS CodeBuild compiles source code and runs unit tests rather than provisioning governed AWS accounts.', id: 'AWS CodeBuild untuk compile kode dan unit test, bukan membuat landing zone multi-akun.' }
     ],
     keywords: [
@@ -2934,7 +2933,7 @@ window.CLF_QUESTIONS = [
       { en: '', id: '' },
       { en: 'AWS Backup centrally schedules and automates backups across AWS services rather than providing an on-premises local cache gateway.', id: 'AWS Backup mengelola jadwal backup terpusat antar layanan AWS, bukan menyediakan cache lokal on-premises.' },
       { en: 'Amazon EFS is a cloud-native NFS file system for Linux workloads rather than an on-premises cached hybrid gateway to S3.', id: 'Amazon EFS adalah file system NFS di cloud, bukan gateway cache lokal on-premises ke S3.' },
-      { en: 'AWS Snowball Edge is a physical device for offline bulk migration/edge compute rather than a continuous cached file gateway.', id: 'AWS Snowball Edge untuk transfer massal offline/edge, bukan gateway file cache berkelanjutan.' }
+      { en: 'AWS Snowball Edge (closed to new customers) was a physical device for offline bulk migration rather than a continuous cached file gateway.', id: 'AWS Snowball Edge (ditutup bagi pelanggan baru) adalah perangkat transfer massal offline, bukan gateway file cache berkelanjutan.' }
     ],
     keywords: [
       ['on-premises medical imaging application', 'aplikasi on-premises', 'Kebutuhan storage hybrid'],
@@ -3019,34 +3018,33 @@ window.CLF_QUESTIONS = [
     domain: 3,
     task: '3.7',
     q: {
-      en: 'A ride-hailing platform wants to ingest millions of real-time GPS location events per second from drivers, clean and transform raw datasets via serverless ETL, and visualize business KPIs in interactive BI dashboards. Which trio of AWS services matches these three steps?',
-      id: 'Sebuah platform transportasi online ingin menangkap jutaan event lokasi GPS real-time per detik dari pengemudi, membersihkan dan mengubah dataset mentah via ETL serverless, lalu menampilkan KPI bisnis di dashboard BI interaktif. Tiga layanan AWS mana yang sesuai untuk ketiga langkah ini?'
+      en: 'After ingesting and transforming ride-hailing trip records in AWS, a business team wants a serverless AWS business intelligence (BI) service to build interactive KPI dashboards and visual reports for executives without managing BI servers. Which AWS service fits BEST?',
+      id: 'Setelah menangkap dan mengolah data perjalanan transportasi online di AWS, tim bisnis ingin layanan business intelligence (BI) serverless di AWS untuk membuat dashboard KPI interaktif dan laporan visual bagi eksekutif tanpa mengelola server BI. Layanan AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'Amazon S3, Amazon EBS, and Amazon EFS', id: 'Amazon S3, Amazon EBS, dan Amazon EFS' },
-      { en: 'AWS DMS, AWS SCT, and Amazon RDS', id: 'AWS DMS, AWS SCT, dan Amazon RDS' },
-      { en: 'Amazon Lex, Amazon Polly, and Amazon Textract', id: 'Amazon Lex, Amazon Polly, dan Amazon Textract' },
-      { en: 'Amazon Kinesis, AWS Glue, and Amazon Quick (QuickSight)', id: 'Amazon Kinesis, AWS Glue, dan Amazon Quick (QuickSight)' }
+      { en: 'Amazon Kinesis', id: 'Amazon Kinesis' },
+      { en: 'AWS Glue', id: 'AWS Glue' },
+      { en: 'Amazon Athena', id: 'Amazon Athena' },
+      { en: 'AWS Quick Sight (formerly Amazon QuickSight, part of AWS Quick)', id: 'AWS Quick Sight (dulu Amazon QuickSight, bagian dari AWS Quick)' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon Kinesis ingests real-time streaming telemetry at scale, AWS Glue provides serverless ETL and a Data Catalog to clean/transform data, and Amazon Quick (including Amazon QuickSight) builds interactive BI dashboards.',
-      id: 'Amazon Kinesis menangkap data streaming real-time berskala besar, AWS Glue melakukan ETL serverless dan Data Catalog, serta Amazon Quick (termasuk QuickSight) membangun dashboard BI interaktif.'
+      en: 'AWS Quick Sight (formerly Amazon QuickSight, within the AWS Quick workspace—listed as Amazon Quick / QuickSight in the exam guide) is a serverless BI service for building interactive dashboards and business visualizations without managing servers.',
+      id: 'AWS Quick Sight (dulu Amazon QuickSight, bagian dari ruang kerja AWS Quick; di exam guide tertulis Amazon Quick / QuickSight) adalah layanan BI serverless untuk membuat dashboard interaktif dan visualisasi bisnis tanpa mengelola server.'
     },
     wrong: [
-      { en: 'S3, EBS, and EFS are storage services, not streaming ingestion, serverless ETL, and BI visualization tools.', id: 'S3, EBS, dan EFS adalah layanan storage, bukan streaming, ETL serverless, dan dashboard BI.' },
-      { en: 'DMS, SCT, and RDS handle database migration and relational storage rather than real-time streaming and BI dashboards.', id: 'DMS, SCT, dan RDS untuk migrasi dan database relasional, bukan streaming real-time dan BI.' },
-      { en: 'Lex, Polly, and Textract are AI APIs for chatbots, voice synthesis, and OCR rather than streaming/ETL/BI.', id: 'Lex, Polly, dan Textract adalah API AI untuk chatbot, suara, dan OCR, bukan streaming/ETL/BI.' },
+      { en: 'Amazon Kinesis ingests and processes real-time streaming data rather than serving interactive BI dashboards.', id: 'Amazon Kinesis untuk menangkap dan memproses data streaming real-time, bukan dashboard BI interaktif.' },
+      { en: 'AWS Glue provides serverless ETL and a Data Catalog to clean and transform data rather than visualizing executive BI dashboards.', id: 'AWS Glue adalah layanan ETL serverless dan Data Catalog untuk menyiapkan data, bukan membuat dashboard BI.' },
+      { en: 'Amazon Athena runs serverless ad-hoc SQL queries on S3 files rather than providing a visual BI dashboarding tool.', id: 'Amazon Athena untuk query SQL ad-hoc di S3, bukan alat visualisasi dashboard BI.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['real-time GPS location events', 'event lokasi real-time', 'Real-time streaming → Amazon Kinesis'],
-      ['serverless ETL', 'ETL serverless', 'Transformasi data → AWS Glue'],
-      ['interactive BI dashboards', 'dashboard BI interaktif', 'Visualisasi bisnis → Amazon Quick / QuickSight']
+      ['serverless AWS business intelligence (BI) service', 'layanan BI serverless AWS', 'Dashboard BI = AWS Quick Sight (dulu Amazon QuickSight)'],
+      ['interactive KPI dashboards', 'dashboard KPI interaktif', 'Bagian dari ruang kerja AWS Quick (Amazon Quick)']
     ],
     tip: {
-      en: 'Real-time streaming = Kinesis | Serverless ETL = Glue | BI dashboards = Quick / QuickSight',
-      id: 'Streaming real-time = Kinesis | ETL serverless = Glue | Dashboard BI = Quick / QuickSight'
+      en: 'Serverless BI dashboards → AWS Quick Sight (formerly Amazon QuickSight) inside AWS Quick (formerly Amazon Quick)',
+      id: 'Dashboard BI serverless → AWS Quick Sight (dulu Amazon QuickSight) di dalam AWS Quick (dulu Amazon Quick)'
     }
   },
   {
@@ -3088,34 +3086,33 @@ window.CLF_QUESTIONS = [
     domain: 3,
     task: '3.8',
     q: {
-      en: 'An order-processing web frontend needs to decouple itself from a slower fulfillment backend so that sudden order spikes are buffered safely without losing orders. Separately, the team wants to send instant SMS and email alerts to multiple subscribers whenever a high-value order arrives. Which pair of services fits BEST?',
-      id: 'Frontend pemrosesan pesanan ingin dipisahkan (decouple) dari backend pemenuhan yang lebih lambat agar lonjakan pesanan tertampung aman tanpa hilang. Secara terpisah, tim ingin mengirim peringatan SMS dan email seketika ke banyak pelanggan setiap ada pesanan bernilai besar. Pasangan layanan mana yang PALING cocok?'
+      en: 'An order-processing web frontend needs to decouple itself from a slower fulfillment backend so sudden order spikes are safely buffered in a message queue until backend workers pull and process them without losing orders. Which AWS service fits BEST?',
+      id: 'Frontend pemrosesan pesanan perlu dipisahkan (decouple) dari backend pemenuhan yang lebih lambat agar lonjakan pesanan tertampung aman dalam antrean pesan sampai worker backend mengambil dan memprosesnya tanpa kehilangan pesanan. Layanan AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'Amazon SES and Amazon Connect', id: 'Amazon SES dan Amazon Connect' },
-      { en: 'Amazon SQS and Amazon SNS', id: 'Amazon SQS dan Amazon SNS' },
-      { en: 'AWS CodeBuild and AWS X-Ray', id: 'AWS CodeBuild dan AWS X-Ray' },
-      { en: 'AWS Amplify and AWS AppSync', id: 'AWS Amplify dan AWS AppSync' }
+      { en: 'Amazon SNS', id: 'Amazon SNS' },
+      { en: 'Amazon SQS', id: 'Amazon SQS' },
+      { en: 'Amazon EventBridge', id: 'Amazon EventBridge' },
+      { en: 'Amazon SES', id: 'Amazon SES' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon SQS (Simple Queue Service) decouples and buffers messages between microservices (pull model), while Amazon SNS (Simple Notification Service) provides pub/sub push notifications via SMS, email, mobile push, or fan-out.',
-      id: 'Amazon SQS (antrean pesan) memisahkan dan menampung pesan antar microservices agar aman saat lonjakan, sedangkan Amazon SNS (pub/sub) mengirim notifikasi instan lewat SMS, email, atau fan-out ke banyak subscriber.'
+      en: 'Amazon SQS (Simple Queue Service) is a fully managed message queue that decouples producers from consumers and buffers traffic spikes safely until backend workers pull and process messages.',
+      id: 'Amazon SQS (Simple Queue Service) adalah antrean pesan terkelola yang memisahkan (decouple) produsen dan konsumen serta menampung lonjakan pesanan dengan aman sampai worker backend mengambil dan memprosesnya.'
     },
     wrong: [
-      { en: 'Amazon SES sends transactional/bulk email and Connect is a cloud contact center; neither decouples microservices with queues.', id: 'Amazon SES untuk kirim email massal/transaksional dan Connect adalah call center, bukan antrean decoupling microservices.' },
+      { en: 'Amazon SNS provides push-based pub/sub fan-out to subscribers (SMS, email, HTTP, or SQS queues), rather than buffering messages in a pull-based queue for workers.', id: 'Amazon SNS menyebarkan notifikasi pub/sub (fan-out) secara push ke banyak subscriber, bukan antrean buffer pull untuk worker.' },
       { en: '', id: '' },
-      { en: 'CodeBuild compiles code and X-Ray traces microservice latency rather than queuing orders or sending SMS alerts.', id: 'CodeBuild untuk compile kode dan X-Ray untuk tracing, bukan antrean pesan atau notifikasi SMS.' },
-      { en: 'Amplify and AppSync build frontend web/mobile apps and GraphQL APIs rather than backend queuing and pub/sub SMS alerts.', id: 'Amplify dan AppSync untuk frontend web/mobile dan GraphQL, bukan antrean pesan dan pub/sub SMS.' }
+      { en: 'Amazon EventBridge is a serverless event bus that routes events to targets based on content-matching rules rather than serving as a durable work-buffering queue.', id: 'Amazon EventBridge adalah event bus untuk merutekan event berdasarkan aturan pencocokan isi, bukan antrean buffer pekerjaan.' },
+      { en: 'Amazon SES sends transactional and marketing emails rather than buffering backend microservice orders.', id: 'Amazon SES digunakan untuk mengirim email aplikasi, bukan menampung antrean pesanan antar microservices.' }
     ],
     keywords: [
-      ['decouple itself', 'memisahkan komponen (decouple)', 'Antrean pesan → Amazon SQS'],
-      ['buffered safely without losing orders', 'tampung aman tanpa hilang', 'Message queue → Amazon SQS'],
-      ['instant SMS and email alerts to multiple subscribers', 'peringatan SMS/email ke banyak subscriber', 'Pub/sub push → Amazon SNS']
+      ['decouple itself', 'memisahkan komponen (decouple)', 'Antrean pesan pull → Amazon SQS'],
+      ['buffered in a message queue', 'tampung dalam antrean pesan', 'Buffer lonjakan beban = Amazon SQS (fan-out = SNS; routing = EventBridge)']
     ],
     tip: {
-      en: 'Decouple / buffer queue = Amazon SQS | Pub/sub alerts (SMS, email, fan-out) = Amazon SNS',
-      id: 'Antrean decouple / buffer = Amazon SQS | Notifikasi pub/sub (SMS, email) = Amazon SNS'
+      en: 'Buffer work / decouple with a queue = Amazon SQS | Fan-out notifications = SNS | Content-based routing = EventBridge',
+      id: 'Antrean buffer / decouple = Amazon SQS | Sebarkan ke banyak subscriber = SNS | Routing aturan isi = EventBridge'
     }
   },
   {
@@ -3123,33 +3120,33 @@ window.CLF_QUESTIONS = [
     domain: 3,
     task: '3.8',
     q: {
-      en: 'A distributed engineering team wants to automate its CI/CD release workflow (build, test, deploy) and also trace requests across microservices to diagnose latency bottlenecks. Which combination of AWS developer tools should they adopt?',
-      id: 'Sebuah tim engineering terdistribusi ingin mengotomatisasi alur rilis CI/CD (build, test, deploy) sekaligus melacak permintaan lintas microservices untuk menemukan sumber bottleneck latensi. Kombinasi alat developer AWS mana yang harus mereka pakai?'
+      en: 'A distributed engineering team needs distributed tracing to follow requests end-to-end across multiple microservices and pinpoint latency bottlenecks. Which AWS developer tool analyzes and visualizes these service traces?',
+      id: 'Sebuah tim engineering terdistribusi membutuhkan distributed tracing untuk melacak permintaan ujung-ke-ujung lintas beberapa microservices dan menemukan sumber bottleneck latensi. Alat developer AWS mana yang menganalisis dan memvisualisasikan trace layanan tersebut?'
     },
     options: [
-      { en: 'AWS Step Functions and Amazon EventBridge', id: 'AWS Step Functions dan Amazon EventBridge' },
-      { en: 'Amazon WorkSpaces and Amazon AppStream 2.0', id: 'Amazon WorkSpaces dan Amazon AppStream 2.0' },
-      { en: 'AWS CodePipeline, AWS CodeBuild, and AWS X-Ray', id: 'AWS CodePipeline, AWS CodeBuild, dan AWS X-Ray' },
-      { en: 'Amazon Connect and Amazon SES', id: 'Amazon Connect dan Amazon SES' }
+      { en: 'AWS CodeBuild', id: 'AWS CodeBuild' },
+      { en: 'AWS CodePipeline', id: 'AWS CodePipeline' },
+      { en: 'AWS X-Ray', id: 'AWS X-Ray' },
+      { en: 'Amazon WorkSpaces Applications (formerly AppStream 2.0)', id: 'Amazon WorkSpaces Applications (dulu AppStream 2.0)' }
     ],
     answer: 2,
     why: {
-      en: 'AWS CodePipeline orchestrates continuous integration and delivery (CI/CD) release stages, AWS CodeBuild compiles source code and runs unit tests, and AWS X-Ray provides distributed tracing to analyze and debug microservice latency.',
-      id: 'AWS CodePipeline mengotomatisasi alur CI/CD, AWS CodeBuild mengompilasi kode dan menjalankan unit test, serta AWS X-Ray menyediakan distributed tracing untuk mendiagnosis bottleneck microservices.'
+      en: 'AWS X-Ray provides distributed tracing and service maps to analyze requests and debug latency bottlenecks across microservices. Note: X-Ray itself remains active, while X-Ray SDKs and daemon entered maintenance on 25 February 2026—so use OpenTelemetry for new application instrumentation.',
+      id: 'AWS X-Ray menyediakan distributed tracing dan peta layanan untuk melacak permintaan dan mendiagnosis bottleneck microservices. Catatan: layanan X-Ray tetap aktif, sementara X-Ray SDK dan daemon masuk maintenance sejak 25 Feb 2026—gunakan OpenTelemetry untuk instrumentasi aplikasi baru.'
     },
     wrong: [
-      { en: 'Step Functions and EventBridge are application integration services for runtime workflows and events, not CI/CD build pipelines and code tracing.', id: 'Step Functions dan EventBridge adalah layanan integrasi aplikasi, bukan pipeline CI/CD dan distributed tracing.' },
-      { en: 'WorkSpaces and AppStream 2.0 are end-user computing services for virtual desktops and app streaming.', id: 'WorkSpaces dan AppStream 2.0 adalah layanan end-user computing (desktop virtual & streaming aplikasi).' },
+      { en: 'AWS CodeBuild compiles source code and runs unit tests rather than tracing live microservice requests.', id: 'AWS CodeBuild untuk compile kode dan menjalankan unit test, bukan melacak request microservices.' },
+      { en: 'AWS CodePipeline automates CI/CD build, test, and deploy stages rather than visualizing distributed request traces.', id: 'AWS CodePipeline mengotomatisasi alur rilis CI/CD, bukan memvisualisasikan distributed tracing.' },
       { en: '', id: '' },
-      { en: 'Connect and SES are business application services for contact centers and email sending.', id: 'Connect dan SES adalah layanan aplikasi bisnis untuk call center dan pengiriman email.' }
+      { en: 'Amazon WorkSpaces Applications (formerly AppStream 2.0) streams desktop applications to browsers rather than tracing backend microservices.', id: 'Amazon WorkSpaces Applications (dulu AppStream 2.0) untuk streaming aplikasi desktop ke browser, bukan tracing microservices.' }
     ],
     keywords: [
-      ['automate its CI/CD release workflow (build, test, deploy)', 'otomatisasi CI/CD build/test/deploy', 'AWS CodePipeline + AWS CodeBuild'],
-      ['trace requests across microservices', 'lacak request lintas microservices', 'Distributed tracing → AWS X-Ray']
+      ['distributed tracing', 'pelacakan terdistribusi', 'Tracing microservices → AWS X-Ray (instrumentasi baru via OpenTelemetry)'],
+      ['pinpoint latency bottlenecks', 'temukan sumber bottleneck latensi', 'Peta layanan & trace = AWS X-Ray']
     ],
     tip: {
-      en: 'CI/CD release = CodePipeline | Compile & test = CodeBuild | Trace microservices = AWS X-Ray',
-      id: 'Alur CI/CD = CodePipeline | Compile & test = CodeBuild | Tracing microservices = AWS X-Ray'
+      en: 'Distributed tracing across microservices → AWS X-Ray (use OpenTelemetry for new instrumentation; X-Ray SDK/daemon in maintenance)',
+      id: 'Distributed tracing lintas microservices → AWS X-Ray (instrumentasi baru pakai OpenTelemetry; SDK/daemon X-Ray maintenance)'
     }
   },
   {
@@ -3157,33 +3154,33 @@ window.CLF_QUESTIONS = [
     domain: 3,
     task: '3.8',
     q: {
-      en: 'A company hires remote contractors who need full persistent Windows virtual desktops in the cloud, while another department only needs to stream a single CAD desktop application into a web browser without local installation. Which pair of AWS End-User Computing services fits these two use cases?',
-      id: 'Sebuah perusahaan merekrut kontraktor remote yang butuh desktop virtual Windows penuh di cloud, sementara departemen lain hanya perlu melakukan streaming satu aplikasi desktop CAD ke browser web tanpa instalasi lokal. Pasangan layanan End-User Computing AWS mana yang cocok?'
+      en: 'An engineering department wants contractors to stream a single CAD desktop application directly into a web browser without installing software locally or provisioning full persistent virtual desktops. Which AWS End-User Computing service fits BEST?',
+      id: 'Sebuah departemen engineering ingin kontraktor menjalankan streaming satu aplikasi desktop CAD langsung di browser web tanpa instalasi lokal maupun desktop virtual penuh. Layanan End-User Computing AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'Amazon EC2 and AWS Lambda', id: 'Amazon EC2 dan AWS Lambda' },
-      { en: 'AWS Amplify and AWS IoT Core', id: 'AWS Amplify dan AWS IoT Core' },
-      { en: 'Amazon Connect and Amazon Cognito', id: 'Amazon Connect dan Amazon Cognito' },
-      { en: 'Amazon WorkSpaces and Amazon AppStream 2.0', id: 'Amazon WorkSpaces dan Amazon AppStream 2.0' }
+      { en: 'Amazon WorkSpaces', id: 'Amazon WorkSpaces' },
+      { en: 'Amazon WorkSpaces Secure Browser', id: 'Amazon WorkSpaces Secure Browser' },
+      { en: 'Amazon Connect (Connect Customer)', id: 'Amazon Connect (Connect Customer)' },
+      { en: 'Amazon WorkSpaces Applications (formerly Amazon AppStream 2.0)', id: 'Amazon WorkSpaces Applications (dulu Amazon AppStream 2.0)' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon WorkSpaces delivers managed virtual desktops (DaaS) for Windows or Linux, whereas Amazon AppStream 2.0 streams individual desktop applications directly to a browser without local installation. (For secure browser-only access to internal web apps, AWS offers Amazon WorkSpaces Secure Browser.)',
-      id: 'Amazon WorkSpaces menyediakan desktop virtual terkelola (Windows/Linux), sedangkan Amazon AppStream 2.0 men-streaming aplikasi desktop tertentu langsung ke browser tanpa install lokal.'
+      en: 'Amazon WorkSpaces Applications (renamed from Amazon AppStream 2.0; keep both names in mind for the exam) streams individual desktop applications directly into a user browser without local installation.',
+      id: 'Amazon WorkSpaces Applications (nama baru dari Amazon AppStream 2.0; ingat kedua nama untuk ujian) men-streaming aplikasi desktop tertentu langsung ke browser pengguna tanpa instalasi lokal.'
     },
     wrong: [
-      { en: 'EC2 and Lambda are general compute services rather than managed virtual desktop and application streaming services.', id: 'EC2 dan Lambda adalah compute umum, bukan layanan desktop virtual dan streaming aplikasi terkelola.' },
-      { en: 'Amplify hosts frontend web/mobile apps and IoT Core connects IoT devices, not end-user desktops.', id: 'Amplify untuk web/mobile dan IoT Core untuk perangkat IoT, bukan desktop virtual.' },
-      { en: 'Connect is a cloud contact center and Cognito handles app user authentication.', id: 'Connect adalah cloud contact center dan Cognito untuk autentikasi pengguna aplikasi.' },
+      { en: 'Amazon WorkSpaces provides full persistent Windows or Linux virtual desktops (DaaS) rather than streaming only a single desktop app.', id: 'Amazon WorkSpaces menyediakan desktop virtual Windows/Linux penuh, bukan streaming satu aplikasi desktop saja.' },
+      { en: 'Amazon WorkSpaces Secure Browser (in maintenance for existing customers) provides managed browser access to internal web applications rather than streaming heavy desktop CAD binaries.', id: 'Amazon WorkSpaces Secure Browser (khusus pelanggan lama) untuk akses browser aman ke aplikasi web internal, bukan streaming aplikasi desktop CAD.' },
+      { en: 'Amazon Connect (Connect Customer) is a cloud contact center service, not an application streaming service.', id: 'Amazon Connect (Connect Customer) adalah layanan cloud contact center, bukan streaming aplikasi desktop.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['full persistent Windows virtual desktops', 'desktop virtual Windows penuh', 'DaaS → Amazon WorkSpaces'],
-      ['stream a single CAD desktop application into a web browser', 'streaming aplikasi desktop ke browser', 'App streaming → Amazon AppStream 2.0']
+      ['stream a single CAD desktop application directly into a web browser', 'streaming aplikasi desktop ke browser', 'App streaming → Amazon WorkSpaces Applications (dulu AppStream 2.0)'],
+      ['without installing software locally', 'tanpa instalasi lokal', 'Berbeda dari WorkSpaces (desktop penuh)']
     ],
     tip: {
-      en: 'Virtual desktop = WorkSpaces | Stream desktop app = AppStream 2.0 | Secure browser for internal web = WorkSpaces Secure Browser',
-      id: 'Desktop virtual = WorkSpaces | Stream aplikasi desktop = AppStream 2.0 | Browser aman web internal = WorkSpaces Secure Browser'
+      en: 'Stream desktop apps to browser → Amazon WorkSpaces Applications (formerly AppStream 2.0) | Full virtual desktop → WorkSpaces',
+      id: 'Stream aplikasi desktop ke browser → WorkSpaces Applications (dulu AppStream 2.0) | Desktop virtual penuh → WorkSpaces'
     }
   },
   {
@@ -3335,29 +3332,29 @@ window.CLF_QUESTIONS = [
       id: 'Pernyataan mana yang secara akurat menggambarkan aturan biaya data transfer di AWS?'
     },
     options: [
-      { en: 'Data transfer IN from the internet is billed at the highest rate, while outbound data transfer to the internet is free', id: 'Data transfer MASUK dari internet bertarif tertinggi, sedangkan keluar ke internet gratis' },
-      { en: 'Data transfer IN from the internet and within the same AZ via private IP are generally free, while outbound to the internet, inter-Region, and cross-AZ transfers are charged', id: 'Data transfer MASUK dari internet dan di dalam AZ yang sama via private IP umumnya gratis, sedangkan keluar ke internet, antar-Region, dan antar-AZ berbayar' },
+      { en: 'Data transfer IN from the internet is billed at the highest rate, while outbound data transfer to the internet is always free', id: 'Data transfer MASUK dari internet bertarif tertinggi, sedangkan keluar ke internet selalu gratis' },
+      { en: 'Data transfer IN from the internet and within the same AZ via private IP are generally free, while outbound to the internet, inter-Region, and cross-AZ transfers are often charged depending on the service and path', id: 'Data transfer MASUK dari internet dan di dalam AZ yang sama via private IP umumnya gratis, sedangkan keluar ke internet, antar-Region, dan antar-AZ sering berbayar bergantung layanan dan jalurnya' },
       { en: 'All data transfer across Regions and Availability Zones is always free of charge', id: 'Semua transfer data antar-Region dan antar-AZ selalu gratis' },
       { en: 'AWS charges a flat monthly data transfer fee regardless of volume or destination', id: 'AWS mengenakan biaya transfer data bulanan tetap tanpa memandang volume atau tujuan' }
     ],
     answer: 1,
     why: {
-      en: 'In AWS, inbound data transfer from the internet is generally free, and data transfer within the same Availability Zone over private IPs is generally free. Outbound data transfer to the internet, inter-Region data transfer, and cross-AZ data transfer within a Region incur charges.',
-      id: 'Di AWS, data transfer masuk (inbound) dari internet dan di dalam AZ yang sama lewat private IP umumnya gratis. Sebaliknya, data keluar ke internet (outbound), antar-Region, dan antar-AZ dikenakan biaya.'
+      en: 'In AWS, inbound data transfer from the internet and same-AZ transfers over private IPs are generally free. Outbound data transfer to the internet, inter-Region transfer, and cross-AZ transfer are often charged depending on the service and path (for example, eligible services include a monthly internet egress allowance, and inter-AZ replication inside Amazon RDS Multi-AZ is free).',
+      id: 'Di AWS, data transfer masuk (inbound) dari internet dan di dalam AZ yang sama lewat private IP umumnya gratis. Data keluar ke internet (outbound), antar-Region, dan antar-AZ sering berbayar bergantung layanan dan jalurnya (misalnya ada kuota gratis egress bulanan untuk layanan tertentu, dan replikasi antar-AZ di RDS Multi-AZ gratis).'
     },
     wrong: [
-      { en: 'This is reversed: inbound from the internet is generally free, whereas outbound data transfer to the internet is charged.', id: 'Ini terbalik: masuk dari internet umumnya gratis, sedangkan keluar ke internet berbayar.' },
+      { en: 'This is reversed: inbound from the internet is generally free, whereas outbound data transfer to the internet is often charged beyond free allowances.', id: 'Ini terbalik: masuk dari internet umumnya gratis, sedangkan keluar ke internet sering berbayar di luar kuota gratis.' },
       { en: '', id: '' },
-      { en: 'Both inter-Region and cross-AZ transfers within a Region incur per-GB data transfer charges.', id: 'Transfer antar-Region maupun antar-AZ dalam Region yang sama dikenakan biaya per GB.' },
-      { en: 'AWS data transfer pricing is metered per GB based on direction and destination, not a single flat monthly fee.', id: 'Biaya data transfer AWS dihitung per GB sesuai arah dan tujuan, bukan tarif flat bulanan.' }
+      { en: 'Inter-Region and cross-AZ transfers are often charged per GB depending on the service and path (not always free).', id: 'Transfer antar-Region maupun antar-AZ sering dikenakan biaya per GB bergantung layanan dan jalurnya (tidak selalu gratis).' },
+      { en: 'AWS data transfer pricing is metered per GB based on service, direction, and destination, not a single flat monthly fee.', id: 'Biaya data transfer AWS dihitung per GB sesuai layanan, arah, dan tujuan, bukan tarif flat bulanan.' }
     ],
     keywords: [
-      ['AWS data transfer pricing', 'biaya data transfer AWS', 'Inbound internet & same-AZ private IP = gratis; outbound, cross-AZ, inter-Region = berbayar'],
-      ['accurately describes', 'menggambarkan secara akurat', 'Ingat pola dasar tarif transfer data AWS']
+      ['AWS data transfer pricing', 'biaya data transfer AWS', 'Inbound & same-AZ private IP umumnya gratis; outbound/cross-AZ/inter-Region sering berbayar, cek layanan & jalur'],
+      ['accurately describes', 'menggambarkan secara akurat', 'Perhatikan pengecualian seperti kuota egress & replikasi RDS Multi-AZ']
     ],
     tip: {
-      en: 'Free: Inbound from internet & same-AZ private IP | Charged: Outbound to internet, cross-AZ, inter-Region',
-      id: 'Gratis: Inbound internet & same-AZ private IP | Berbayar: Outbound internet, cross-AZ, inter-Region'
+      en: 'Inbound internet & same-AZ private IP: generally free | Outbound, cross-AZ, inter-Region: often charged, check service & path',
+      id: 'Inbound internet & same-AZ private IP: umumnya gratis | Outbound, cross-AZ, inter-Region: sering berbayar, cek layanan & jalur'
     }
   },
   {
@@ -3372,7 +3369,7 @@ window.CLF_QUESTIONS = [
       { en: 'Spot Instances', id: 'Spot Instances' },
       { en: 'Regional Reserved Instances', id: 'Regional Reserved Instances' },
       { en: 'On-Demand Capacity Reservations', id: 'On-Demand Capacity Reservations' },
-      { en: 'AWS Free Tier 12 Months Free', id: 'AWS Free Tier 12 Months Free' }
+      { en: 'AWS Free Tier (new-customer Free plan)', id: 'AWS Free Tier (paket Free pelanggan baru)' }
     ],
     answer: 2,
     why: {
@@ -3383,7 +3380,7 @@ window.CLF_QUESTIONS = [
       { en: 'Spot Instances offer no capacity guarantee and can be reclaimed by AWS whenever capacity is needed.', id: 'Spot Instances tidak menjamin ketersediaan kapasitas dan bisa dihentikan AWS sewaktu-waktu.' },
       { en: 'Regional Reserved Instances require a 1- or 3-year term and do not provide a capacity reservation in a specific AZ.', id: 'Regional Reserved Instances butuh kontrak 1–3 tahun dan tidak mencadangkan kapasitas di satu AZ spesifik.' },
       { en: '', id: '' },
-      { en: 'The 12 Months Free Tier only covers small eligible usage (like micro instances) and does not reserve guaranteed multi-instance AZ capacity.', id: 'Free Tier 12 bulan hanya mencakup kuota kecil (seperti instance micro) dan tidak mencadangkan kapasitas khusus.' }
+      { en: 'The current new-customer AWS Free plan runs for up to 6 months or until credits (up to USD 200, including conditional credits) are exhausted, and it never reserves dedicated AZ capacity.', id: 'Paket AWS Free Tier pelanggan baru berlaku hingga 6 bulan atau sampai kredit (s.d. USD 200 termasuk kredit bersyarat) habis, dan tidak pernah mencadangkan kapasitas AZ.' }
     ],
     keywords: [
       ['guarantee that 10 specific EC2 instances are immediately available in us-east-1a', 'jamin kapasitas di AZ spesifik', 'Butuh reservasi kapasitas AZ'],
@@ -3444,8 +3441,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'AWS Budgets sends automated email/SNS alerts when actual or forecasted costs cross custom thresholds (like $5,000), while AWS Cost Explorer provides interactive graphs of historical spending (up to 13 months) and 12-month forecasts by service.',
-      id: 'AWS Budgets mengirim notifikasi otomatis saat biaya aktual atau proyeksi melewati batas ($5.000), sedangkan AWS Cost Explorer menampilkan grafik visual tren pengeluaran historis (s.d. 13 bulan) dan proyeksi per layanan.'
+      en: 'AWS Budgets sends automated email/SNS alerts when actual or forecasted costs cross custom thresholds (like $5,000), while AWS Cost Explorer provides interactive graphs of historical spending (default up to 13 months, optional monthly history up to 38 months) and forecasts up to 18 months by service.',
+      id: 'AWS Budgets mengirim notifikasi otomatis saat biaya aktual atau proyeksi melewati batas ($5.000), sedangkan AWS Cost Explorer menampilkan grafik tren pengeluaran historis (bawaan hingga 13 bulan, opsional bulanan hingga 38 bulan) dan proyeksi hingga 18 bulan per layanan.'
     },
     wrong: [
       { en: '', id: '' },
@@ -3478,8 +3475,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'The AWS Cost and Usage Report (CUR) is the most granular billing dataset available (delivered to S3 in CSV/Parquet for Athena/QuickSight). To split costs by custom Department/Project labels, you apply user-defined tags to resources AND activate them as Cost Allocation Tags in the Billing console.',
-      id: 'AWS Cost and Usage Report (CUR) adalah laporan tagihan paling rinci per baris item (dikirim ke S3 untuk Athena/QuickSight). Agar label custom Department/Project muncul di laporan, user-defined cost allocation tags wajib diaktifkan dulu di Billing console.'
+      en: 'The AWS Cost and Usage Report (CUR) is the most granular billing dataset available (delivered to S3 in CSV/Parquet for Athena or AWS Quick Sight / formerly QuickSight). To split costs by custom Department/Project labels, apply user-defined tags to resources AND activate them as Cost Allocation Tags in the Billing console.',
+      id: 'AWS Cost and Usage Report (CUR) adalah laporan tagihan paling rinci per baris item (dikirim ke S3 untuk Athena atau AWS Quick Sight / dulu QuickSight). Agar label custom Department/Project muncul di laporan, user-defined cost allocation tags wajib diaktifkan dulu di Billing console.'
     },
     wrong: [
       { en: 'Pricing Calculator only estimates hypothetical future costs, and IAM groups manage user permissions rather than resource billing tags.', id: 'Pricing Calculator hanya estimasi sebelum deploy, dan IAM group mengatur izin user, bukan tag tagihan.' },
@@ -3535,8 +3532,8 @@ window.CLF_QUESTIONS = [
     domain: 4,
     task: '4.3',
     q: {
-      en: 'A global airline runs mission-critical booking systems on AWS and requires a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM) for peak holiday launches, Well-Architected reviews, and a 15-minute response time for business-critical system-down cases. Which AWS Support plan fits BEST?',
-      id: 'Sebuah maskapai global menjalankan sistem pemesanan mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus, Infrastructure Event Management (IEM) untuk musim liburan puncak, review Well-Architected, dan respons 15 menit untuk kasus sistem bisnis-kritis yang down. Paket AWS Support mana yang PALING cocok?'
+      en: 'A global airline runs mission-critical booking systems on AWS and requires a designated Technical Account Manager (TAM), proactive architecture guidance, and an initial human response target under 15 minutes for business-critical system-down cases. Which AWS Support plan is the minimum tier that fits?',
+      id: 'Sebuah maskapai global menjalankan sistem pemesanan mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus, panduan arsitektur proaktif, serta target respons manusia awal di bawah 15 menit untuk kasus sistem bisnis-kritis yang down. Paket AWS Support minimum mana yang cocok?'
     },
     options: [
       { en: 'Basic Support', id: 'Basic Support' },
@@ -3546,23 +3543,22 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS Enterprise Support is built for business- and mission-critical workloads, providing a designated Technical Account Manager (TAM), Infrastructure Event Management (IEM), proactive guidance, and a 15-minute response for business-critical system-down cases. (AWS Unified Operations is even higher, with 5-minute critical response, but it is not an option here.)',
-      id: 'AWS Enterprise Support dirancang untuk beban kerja mission-critical dengan Technical Account Manager (TAM), Infrastructure Event Management (IEM), panduan proaktif, dan respons 15 menit untuk kasus bisnis-kritis. (AWS Unified Operations lebih tinggi lagi, respons kritis 5 menit, tapi tidak ada di pilihan.)'
+      en: 'AWS Enterprise Support is the minimum tier with a designated Technical Account Manager (TAM) and an initial human response target under 15 minutes for business/mission-critical system down (compared with <30 min for Business Support+ and <5 min for Unified Operations). Note: AWS Countdown Premium has separate terms; legacy Developer, old Business, and Enterprise On-Ramp end 1 Jan 2027 in commercial Regions.',
+      id: 'AWS Enterprise Support adalah tingkat minimum yang menyertakan designated Technical Account Manager (TAM) dan target respons manusia awal di bawah 15 menit untuk sistem bisnis-kritis down (dibanding <30 menit di Business Support+ dan <5 menit di Unified Operations). Catatan: Countdown Premium memiliki ketentuan terpisah; paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir 1 Jan 2027 di Region komersial.'
     },
     wrong: [
       { en: 'Basic Support is free and covers only account/billing inquiries, documentation, and core Trusted Advisor checks—no TAM or technical support cases.', id: 'Basic Support gratis hanya mencakup dukungan akun/tagihan dan dokumentasi, tanpa TAM atau tiket teknis.' },
-      { en: 'AWS Business Support+ provides 24/7 technical support and Health API access for production workloads, but does not include a designated TAM or Enterprise-level IEM.', id: 'AWS Business Support+ memberi dukungan teknis 24/7 dan Health API untuk produksi, tetapi tidak menyertakan TAM khusus.' },
+      { en: 'AWS Business Support+ provides 24/7 technical support (<30 min critical target) and Health API access, but does not include a designated TAM or <15 min critical response.', id: 'AWS Business Support+ memberi dukungan teknis 24/7 (target kritis <30 menit) dan Health API, tetapi tidak menyertakan TAM khusus atau respons <15 menit.' },
       { en: 'AWS re:Post is a free community Q&A forum, not a mission-critical support plan with a TAM.', id: 'AWS re:Post adalah forum tanya-jawab komunitas gratis, bukan paket support dengan TAM.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['mission-critical booking systems', 'sistem mission-critical', 'Target utama AWS Enterprise Support'],
-      ['Technical Account Manager (TAM)', 'TAM khusus', 'Ciri khas AWS Enterprise Support'],
-      ['Infrastructure Event Management (IEM)', 'manajemen acara puncak (IEM)', 'Termasuk dalam AWS Enterprise Support']
+      ['designated Technical Account Manager (TAM)', 'TAM khusus', 'Petunjuk utama AWS Enterprise Support'],
+      ['under 15 minutes for business-critical system-down', 'target respons kritis <15 menit', 'Target kritis: Business+ <30m | Enterprise <15m | Unified Ops <5m']
     ],
     tip: {
-      en: 'Mission-critical + TAM + IEM + 15-min critical response → AWS Enterprise Support',
-      id: 'Mission-critical + TAM + IEM + respons 15 menit → AWS Enterprise Support'
+      en: 'Designated TAM + <15-min critical system-down target → AWS Enterprise Support (Business+ <30m; Unified Ops <5m)',
+      id: 'Designated TAM + target kritis <15 menit → AWS Enterprise Support (Business+ <30m; Unified Ops <5m)'
     }
   },
   {
@@ -3581,8 +3577,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'In the current CLF-C02 support lineup (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ is the most cost-effective tier that unlocks 24/7 technical support, full Trusted Advisor checks, and the AWS Health API for production workloads.',
-      id: 'Dalam jajaran paket dukungan CLF-C02 terbaru (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ adalah paket paling hemat yang menyediakan dukungan teknis 24/7, cek penuh Trusted Advisor, dan AWS Health API untuk beban kerja produksi.'
+      en: 'In the current CLF-C02 support lineup (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ is the most cost-effective tier that adds 24/7 technical support (under-30-minute critical system-down target, distinct from production down), full Trusted Advisor checks, and the AWS Health API. Legacy Developer, old Business, and Enterprise On-Ramp plans end 1 Jan 2027 in commercial Regions (with a GovCloud US exception).',
+      id: 'Dalam jajaran paket dukungan CLF-C02 terbaru (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ adalah tingkat paling hemat yang menambah dukungan teknis 24/7 (target kritis <30 menit, dibedakan dari production down), cek penuh Trusted Advisor, dan AWS Health API. Paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir 1 Jan 2027 di Region komersial (pengecualian GovCloud US).'
     },
     wrong: [
       { en: '', id: '' },
