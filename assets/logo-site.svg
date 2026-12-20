@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" width="320" height="68" role="img" aria-label="Belajar Persiapan AWS">
+  <defs>
+    <linearGradient id="site-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2228"/>
+      <stop offset="100%" stop-color="#0b0c0d"/>
+    </linearGradient>
+    <linearGradient id="site-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4b3e"/>
+      <stop offset="100%" stop-color="#e8251a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Original stepped study roadmap mark (no AWS trademarks) -->
+  <g transform="translate(2,4)">
+    <rect x="0" y="0" width="60" height="60" rx="14" fill="url(#site-tile)" stroke="#2f363c" stroke-width="1.5"/>
+    <!-- Subtle top red accent bar -->
+    <rect x="16" y="0" width="28" height="3" rx="1.5" fill="#e8251a"/>
+    <!-- Subtle roadmap guide lines -->
+    <g stroke="#6b7783" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6">
+      <line x1="42" y1="21" x2="42" y2="45"/>
+      <line x1="20" y1="21" x2="42" y2="21"/>
+    </g>
+    <!-- Ascending study track bars -->
+    <rect x="12" y="18" width="16" height="6" rx="3" fill="#eef1f3"/>
+    <rect x="12" y="30" width="24" height="6" rx="3" fill="#eef1f3"/>
+    <rect x="12" y="42" width="36" height="6" rx="3" fill="#6b7783"/>
+    <!-- Red milestone beacon -->
+    <circle cx="42" cy="21" r="7" fill="url(#site-red)"/>
+    <circle cx="42" cy="21" r="2.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Inter Tight', Inter, system-ui, -apple-system, sans-serif">
+    <text x="76" y="34" fill="#ffffff" font-size="21" font-weight="700" letter-spacing="-0.3">Belajar Persiapan <tspan fill="#e8251a">AWS</tspan></text>
+    <text x="77" y="53" fill="#b9c3cc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.1">PANDUAN SERTIFIKASI</text>
+  </g>
+</svg>
