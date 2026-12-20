@@ -349,6 +349,125 @@ window.TRACK_SAA = {
           s: ['Amazon Kinesis', 'Amazon Data Firehose', 'Amazon MSK', 'AWS Glue', 'Amazon EMR', 'AWS Lake Formation', 'Amazon Athena', 'Amazon Quick (QuickSight)', 'Amazon OpenSearch Service', 'Amazon Redshift', 'AWS DataSync', 'AWS Storage Gateway']
         }
       ]
+    },
+    {
+      id: 'saa-d4',
+      n: 4,
+      name: 'Design Cost-Optimized Architectures',
+      idn: 'Arsitektur Hemat Biaya',
+      weight: '20%',
+      one: 'Pilih tier storage & lifecycle tepat, model harga compute (Savings Plans/RI/Spot), database efisien, dan tekan biaya NAT/transfer data.',
+      to: 'Audit biaya & penyederhanaan jalur privat dari sini kembali memperkuat keamanan arsitektur di Domain 1.',
+      intro: 'Di soal SAA-C03, frasa "MOST cost-effective" muncul sangat sering. Kuncinya bukan sekadar memilih yang paling murah, melainkan memilih solusi termurah yang tetap memenuhi semua syarat performa, retensi, dan ketersediaan di skenario soal.',
+      from: '<b>Domain 3:</b> setelah tahu layanan apa yang paling pas untuk performa, di sini kamu menyetel tier, kapasitas, lisensi, dan jalur jaringan agar tagihan tetap ramping.',
+      next: '<b>↺ Kembali ke Domain 1:</b> hasil Cost Explorer, CUR, dan penghapusan resource menganggur atau jalur NAT berlebih ikut merapikan arsitektur dan memperkecil permukaan serangan.',
+      flows: [
+        {
+          t: 'Pilar kendali biaya di AWS (ukur → pilih → optimasi)',
+          s: [
+            ['Visibilitas', 'Cost Allocation Tags · Consolidated Billing · CUR'],
+            ['Pantau & Batasi', 'AWS Cost Explorer · AWS Budgets (alert otomatis)'],
+            ['Rightsizing', 'Compute Optimizer · Trusted Advisor · Graviton'],
+            ['Komitmen', 'Savings Plans · Reserved Instances · Spot · Lifecycle'],
+            ['Hemat Transfer', 'Gateway Endpoint (gratis) · CloudFront · Same-AZ']
+          ],
+          lp: '<b>Aturan data transfer AWS:</b> <b>data masuk (inbound) GRATIS</b>; transfer <b>lintas AZ (cross-AZ)</b> dan <b>lintas Region (inter-Region)</b> berbayar.'
+        },
+        {
+          t: 'Urutan hemat kelas penyimpanan Amazon S3 (akses sering → arsip)',
+          s: [
+            ['Standard / Int-Tier', 'Akses sering / pola tak terduga (Intelligent-Tiering)'],
+            ['Standard-IA / 1Z-IA', 'Jarang diakses (≥30 hari); One Zone-IA untuk data bisa dibuat ulang'],
+            ['Glacier Instant', 'Arsip jarang diakses tapi butuh ambil dalam milidetik'],
+            ['Glacier Flexible', 'Arsip jangka panjang, retrieval menit–jam'],
+            ['Glacier Deep Archive', 'Termurah di AWS; arsip 7–10 tahun, retrieval 12–48 jam']
+          ],
+          lp: 'Jangan lupa tambahkan aturan Lifecycle untuk <b>abort incomplete multipart uploads</b> agar pecahan file gagal tidak menumpuk diam-diam.'
+        }
+      ],
+      tasks: [
+        {
+          c: '4.1',
+          t: 'Desain solusi storage yang hemat biaya',
+          d: 'Memilih kelas storage & lifecycle S3/EFS, tipe EBS efisien, Requester Pays, batch upload, dan pelacakan biaya.',
+          p: [
+            '<b>Visibilitas &amp; Manajemen Biaya</b>: aktifkan <b>Cost Allocation Tags</b> dan <b>Consolidated Billing</b> (AWS Organizations, diskon volume gabungan), pantau tren dengan <b>AWS Cost Explorer</b>, pasang alarm anggaran di <b>AWS Budgets</b>, dan ekspor rincian tagihan paling detail lewat <b>AWS Cost and Usage Report (CUR)</b> ke S3 untuk dianalisis dengan Athena/Quick (QuickSight).',
+            '<b>S3 Tiering, Lifecycle &amp; Akses Hemat</b>: gunakan <b>S3 Lifecycle policies</b> untuk otomatis memindahkan objek lama ke tier lebih murah dan menghapus objek kedaluwarsa atau multipart upload tak selesai. Pilih <b>S3 Intelligent-Tiering</b> bila pola akses tidak diketahui/berubah-ubah (tanpa biaya retrieval). Aktifkan <b>S3 Requester Pays</b> agar pihak pengunduh (bukan pemilik bucket) yang membayar biaya transfer &amp; request data. Gabungkan file kecil dalam <b>batch upload</b> (alih-alih jutaan PUT individual) untuk menekan biaya request API S3.',
+            '<b>EBS, EFS &amp; Storage Auto Scaling</b>: di EBS, pindah dari <code>gp2</code> ke <b>gp3</b> (umumnya ~20% lebih murah dengan performa lebih konsisten), pakai <b>st1/sc1</b> untuk data sekuensial/cold non-boot, dan hapus volume unattached/snapshot usang. Di <b>EFS</b>, aktifkan <b>EFS Lifecycle Management</b> ke kelas <i>Infrequent Access (IA)</i> atau <i>Archive</i>. Di RDS, aktifkan <b>Storage Auto Scaling</b> agar tidak perlu membayar kapasitas disk berlebih sejak awal. Ingat: transfer data masuk ke AWS gratis; gunakan <b>AWS DataSync</b> atau <b>Storage Gateway</b> sesuai pola migrasi/hybrid paling hemat.',
+            '<b>Tabel Keputusan Kelas Penyimpanan Amazon S3:</b><div class="scroll"><table class="stack"><thead><tr><th>Kelas S3</th><th>Ketersediaan &amp; Retensi Min</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Kelas S3">S3 Standard</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · tanpa minimum</td><td data-l="Kapan Dipilih">Data aktif yang sering diakses dengan latensi milidetik</td></tr><tr><td data-l="Kelas S3">S3 Intelligent-Tiering</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · fee monitoring kecil</td><td data-l="Kapan Dipilih">Pola akses tidak diketahui atau sering berubah tanpa biaya retrieval</td></tr><tr><td data-l="Kelas S3">S3 Standard-IA / One Zone-IA</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ / 1 AZ · min 30 hari</td><td data-l="Kapan Dipilih">Akses jarang tapi butuh instan; One Zone-IA (~20% lebih murah) untuk data bisa dibuat ulang</td></tr><tr><td data-l="Kelas S3">Glacier Instant Retrieval</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 hari</td><td data-l="Kapan Dipilih">Data arsip diakses 1x/kuartal tapi tetap butuh retrieval milidetik</td></tr><tr><td data-l="Kelas S3">Glacier Flexible / Deep Archive</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 / 180 hari</td><td data-l="Kapan Dipilih">Arsip patuh regulasi: Flexible (menit–jam) vs Deep Archive (termurah, 12–48 jam)</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['unknown or changing S3 access patterns', '→ S3 Intelligent-Tiering'],
+            ['infrequently accessed recreatable thumbnails', '→ S3 One Zone-IA'],
+            ['archive accessed once a quarter with millisecond retrieval', '→ S3 Glacier Instant Retrieval'],
+            ['lowest-cost 7-year compliance archive (12h retrieval OK)', '→ S3 Glacier Deep Archive'],
+            ['charge data consumers for S3 downloads', '→ S3 Requester Pays'],
+            ['avoid paying for unused RDS disk upfront', '→ RDS Storage Auto Scaling'],
+            ['granular line-item billing export to S3', '→ AWS Cost and Usage Report (CUR)']
+          ],
+          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'AWS Backup', 'AWS Cost Explorer', 'AWS Budgets', 'AWS Cost and Usage Report', 'AWS DataSync']
+        },
+        {
+          c: '4.2',
+          t: 'Desain solusi compute yang hemat biaya',
+          d: 'Memilih model pembelian EC2/compute, rightsizing famili & ukuran, serverless vs container, EC2 hibernation, dan konsolidasi LB.',
+          p: [
+            '<b>Rightsizing, Serverless &amp; Jadwal Non-Produksi</b>: pakai <b>AWS Compute Optimizer</b> untuk mendeteksi instance over-provisioned dan pertimbangkan prosesor <b>AWS Graviton (ARM)</b> untuk rasio harga-performa lebih baik. Untuk workload sporadis/event-driven, <b>AWS Lambda</b> atau <b>Fargate</b> menghilangkan biaya server menganggur. Untuk environment dev/test (non-produksi), jadwalkan stop/start otomatis di luar jam kerja dan gunakan konfigurasi single-AZ.',
+            '<b>EC2 Hibernation &amp; Konsolidasi Load Balancer</b>: aktifkan <b>EC2 Hibernation</b> untuk aplikasi yang butuh waktu pemanasan (boot/preload RAM) lama tapi tidak jalan 24/7 — isi memori RAM disimpan ke root EBS terenkripsi sehingga saat start kembali aplikasi langsung siap tanpa membayar biaya compute saat hibernate. Untuk hemat biaya <b>ELB</b>, konsolidasikan banyak layanan web/API ke <b>satu ALB</b> memakai host-based atau path-based routing alih-alih membuat banyak ALB terpisah.',
+            '<b>Tabel Keputusan Model Pembelian Compute (Purchasing Options):</b><div class="scroll"><table class="stack"><thead><tr><th>Opsi Pembelian</th><th>Komitmen &amp; Diskon</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Opsi Pembelian">On-Demand</td><td data-l="Komitmen &amp; Diskon">Tanpa komitmen · bayar per detik/jam</td><td data-l="Kapan Dipilih">Workload jangka pendek, spike tak terduga, tidak boleh diinterupsi</td></tr><tr><td data-l="Opsi Pembelian">Compute Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · fleksibel lintas famili, Region, EC2/Fargate/Lambda</td><td data-l="Kapan Dipilih">Pilihan paling fleksibel untuk baseline stabil yang arsitekturnya mungkin berevolusi</td></tr><tr><td data-l="Opsi Pembelian">EC2 Instance Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · terikat 1 famili &amp; 1 Region, diskon lebih besar</td><td data-l="Kapan Dipilih">Baseline stabil pada satu famili EC2 dan satu Region tertentu</td></tr><tr><td data-l="Opsi Pembelian">Reserved Instances (Std / Conv)</td><td data-l="Komitmen &amp; Diskon">1/3 thn · Standard (diskon tertinggi) vs Convertible (bisa tukar famili)</td><td data-l="Kapan Dipilih">Kapasitas EC2/RDS jangka panjang yang sangat pasti (atau butuh capacity reservation Zonal RI)</td></tr><tr><td data-l="Opsi Pembelian">Spot Instances</td><td data-l="Komitmen &amp; Diskon">Diskon hingga ~90% · bisa ditarik AWS (notifikasi 2 menit)</td><td data-l="Kapan Dipilih">Stateless, fault-tolerant, batch, rendering, CI/CD, EMR task nodes</td></tr><tr><td data-l="Opsi Pembelian">Dedicated Hosts / Capacity Res.</td><td data-l="Komitmen &amp; Diskon">Server fisik khusus (BYOL) / pesan kapasitas di AZ tanpa diskon</td><td data-l="Kapan Dipilih">Lisensi per-socket/per-core (BYOL, compliance) / jaminan ketersediaan kapasitas AZ</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['fault-tolerant batch / stateless job at lowest cost', '→ EC2 Spot Instances'],
+            ['steady baseline shifting from EC2 to Fargate/Lambda', '→ Compute Savings Plans'],
+            ['steady baseline locked to one EC2 family & Region', '→ EC2 Instance Savings Plans / Standard RI'],
+            ['BYOL per-socket / per-core software license', '→ EC2 Dedicated Hosts (+ AWS License Manager)'],
+            ['guarantee AZ capacity without 1-year commitment', '→ On-Demand Capacity Reservations'],
+            ['preserve in-memory state for fast resume after pause', '→ EC2 Hibernation'],
+            ['reduce multiple ALB hourly costs across microservices', '→ konsolidasi ke 1 ALB dengan host/path-based routing']
+          ],
+          s: ['Amazon EC2', 'Savings Plans', 'AWS Compute Optimizer', 'AWS Lambda', 'AWS Fargate', 'Elastic Load Balancing (ELB)', 'AWS License Manager', 'AWS Outposts', 'AWS Cost Explorer']
+        },
+        {
+          c: '4.3',
+          t: 'Desain solusi database yang hemat biaya',
+          d: 'Memilih layanan DB & mode kapasitas paling efisien, mengurangi biaya lisensi lewat migrasi engine, caching, dan retensi backup.',
+          p: [
+            '<b>Serverless &amp; Capacity Planning</b>: untuk beban relasional yang sporadis, dev/test, atau punya puncak singkat, <b>Amazon Aurora Serverless v2</b> menaik-turunkan ACU otomatis daripada membayar instance besar 24/7. Di <b>DynamoDB</b>, pakai <b>On-Demand</b> untuk traffic tak terduga/rendah dan beralih ke <b>Provisioned + Auto Scaling (+ Reserved Capacity)</b> begitu polanya stabil agar jauh lebih murah. Untuk RDS yang berjalan konstan 24/7, beli <b>RDS Reserved Instances</b>.',
+            '<b>Pangkas Biaya Lisensi &amp; Pilih Tipe DB Tepat</b>: hindari biaya lisensi komersial mahal (Oracle/SQL Server) dengan <b>heterogeneous migration</b> ke engine open-source (<b>Amazon Aurora PostgreSQL/MySQL</b> atau RDS PostgreSQL/MySQL) memakai <b>AWS SCT + AWS DMS</b>. Gunakan tipe database sesuai pola: data analitik/kolumnar historis simpan sebagai <b>Parquet di S3 + Athena</b> alih-alih menyimpannya di cluster RDS/Redshift mahal; pakai <b>DynamoDB</b> untuk key-value sederhana.',
+            '<b>Caching, Proxy &amp; Kebijakan Backup</b>: tambah <b>ElastiCache</b> atau <b>DynamoDB DAX</b> untuk menyerap query baca berulang sehingga kamu tidak perlu melakukan scale-up instance database utama yang mahal. Gunakan <b>RDS Proxy</b> untuk menekan kebutuhan RAM/CPU akibat koneksi serverless yang boros. Atur frekuensi snapshot dan masa retensi backup sesuai kebutuhan RPO (hapus manual snapshot yang sudah tak terpakai karena manual snapshot tidak terhapus otomatis).'
+          ],
+          k: [
+            ['intermittent / unpredictable SQL workload cost-effectively', '→ Amazon Aurora Serverless v2'],
+            ['steady predictable DynamoDB workload', '→ DynamoDB Provisioned + Auto Scaling (+ Reserved Capacity)'],
+            ['eliminate commercial Oracle/SQL Server license costs', '→ migrasi ke Aurora/RDS PostgreSQL/MySQL (SCT + DMS)'],
+            ['avoid scaling up primary DB for repetitive reads', '→ ElastiCache / RDS Read Replica'],
+            ['manual RDS snapshots driving up backup bill', '→ audit & hapus manual snapshot lama; atur retensi'],
+            ['cost-effective analytics on historical columnar data', '→ Parquet di Amazon S3 + Amazon Athena']
+          ],
+          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon RDS Proxy', 'AWS DMS', 'Amazon Athena', 'AWS Cost Explorer', 'AWS Budgets']
+        },
+        {
+          c: '4.4',
+          t: 'Desain arsitektur jaringan yang hemat biaya',
+          d: 'Menekan biaya NAT Gateway, data transfer lintas AZ/Region, memilih VPC Endpoints, VPN vs Direct Connect, CDN, dan throttling.',
+          p: [
+            '<b>Aturan Emas Biaya Data Transfer AWS</b>: data masuk (<b>inbound</b>) dari internet ke AWS selalu <b>GRATIS</b>; transfer dalam AZ yang sama memakai IP privat umumnya gratis; sebaliknya transfer <b>lintas AZ (cross-AZ)</b>, <b>lintas Region (inter-Region)</b>, dan <b>keluar ke internet (outbound/egress)</b> dikenakan biaya per GB.',
+            '<b>Pangkas Biaya NAT Gateway &amp; VPC Endpoints</b>: <b>NAT Gateway</b> mengenakan biaya per jam DAN biaya data processing per GB. Segera pasang <b>Gateway VPC Endpoint (GRATIS)</b> untuk traffic ke <b>Amazon S3 dan DynamoDB</b> agar tidak pernah melewati NAT Gateway! Untuk layanan AWS lain dengan volume besar, bandingkan biaya <i>Interface Endpoint</i> vs NAT Gateway. Di environment <b>non-produksi</b> dengan traffic kecil, <b>1 NAT Gateway bersama</b> (atau NAT instance yang dikelola sendiri) lebih murah dibanding 1 per AZ; namun di <b>produksi multi-AZ</b> bervolume besar, pasang <b>NAT Gateway per AZ</b> demi HA sekaligus menghindari biaya <i>cross-AZ transfer</i>.',
+            '<b>Konektivitas Hybrid &amp; Routing Hemat</b>: <b>Site-to-Site VPN</b> jauh lebih murah untuk bandwidth kecil/sementara dibanding <b>AWS Direct Connect</b>, tetapi pada volume transfer keluar yang besar dan konstan, tarif egress per GB <b>Direct Connect</b> jauh lebih rendah daripada internet publik. Bandingkan <b>VPC Peering</b> (tanpa biaya per jam, hanya biaya transfer) vs <b>Transit Gateway</b> (lebih rapi untuk banyak VPC, tapi ada biaya per attachment + data processing per GB).',
+            '<b>CDN, Edge Caching &amp; Throttling</b>: sajikan aset statis/media lewat <b>Amazon CloudFront</b> — selain lebih cepat, tarif transfer keluar CloudFront ke internet umumnya lebih hemat (termasuk paket data transfer gratis bulanan) dibanding keluar langsung dari S3/EC2, dan cache hit memangkas beban origin. Terapkan <b>API Gateway throttling / usage plans</b> dan <b>AWS WAF rate-based rules</b> agar lonjakan bot atau penyalahgunaan API tidak memicu tagihan compute &amp; transfer membengkak.'
+          ],
+          k: [
+            ['high NAT Gateway bill accessing S3 / DynamoDB', '→ pasang Gateway VPC Endpoint (GRATIS)'],
+            ['data transfer inbound vs cross-AZ vs inter-Region', '→ inbound gratis; cross-AZ & inter-Region berbayar'],
+            ['save NAT costs in dev/test vs HA & cross-AZ in prod', '→ single NAT GW (dev) vs NAT GW per AZ (prod)'],
+            ['lower internet egress cost for global static files', '→ Amazon CloudFront'],
+            ['prevent runaway API/Lambda costs from abusive traffic', '→ API Gateway throttling / Usage Plans + WAF rate-based rule'],
+            ['cheaper per-GB egress for steady high-volume hybrid link', '→ AWS Direct Connect (vs internet egress)'],
+            ['2 VPCs only with lowest networking cost', '→ VPC Peering (hindari biaya per-jam/proses Transit Gateway)']
+          ],
+          s: ['NAT Gateways', 'VPC Endpoints', 'AWS PrivateLink', 'VPC Peering', 'AWS Transit Gateway', 'Amazon CloudFront', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon API Gateway', 'AWS WAF', 'AWS Cost Explorer', 'AWS Cost and Usage Report']
+        }
+      ]
     }
   ],
   services: [],
