@@ -10,8 +10,8 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 
 | Ujian | Level | Status | Isi |
 |---|---|---|---|
-| **AWS Certified AI Practitioner (AIF-C01)** | Foundational | ✅ Tersedia | Peta 5 domain, 114 latihan soal EN/ID, mind map, kamus layanan |
-| **AWS Certified Cloud Practitioner (CLF-C02)** | Foundational | ✅ Tersedia | Peta 4 domain, 108 latihan soal EN/ID, mind map, kamus layanan |
+| **AWS Certified AI Practitioner (AIF-C01)** | Foundational | ✅ Tersedia | Peta 5 domain, 134 latihan soal EN/ID, mind map, kamus layanan, sumber belajar gratis |
+| **AWS Certified Cloud Practitioner (CLF-C02)** | Foundational | ✅ Tersedia | Peta 4 domain, 128 latihan soal EN/ID, mind map, kamus layanan, sumber belajar gratis |
 | **AWS Certified CloudOps Engineer - Associate (SOA-C03)** | Associate | ✅ Tersedia | Peta 5 domain, 124 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Solutions Architect - Associate (SAA-C03)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Data Engineer - Associate (DEA-C01)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
@@ -25,7 +25,7 @@ Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 - **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, **Specialty**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (114 soal AIF-C01, 108 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (134 soal AIF-C01, 128 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
@@ -37,8 +37,11 @@ Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages maupun langsu
 
 Jalur **AIF-C01** dan **CLF-C02** memakai tampilan buku catatan belajar (`layout: 'study'` di `tracks/registry.js`, seluruh aturan CSS di `study.css` terisolasi di bawah `body[data-layout="study"]`):
 
-- **Navigasi satu tampilan per halaman** lewat hash routing (`#ringkasan`, `#bab-1`…`#bab-N`, `#bab-2/2.3`, `#latihan`, `#layanan`), dengan daftar isi (*sidebar*) menempel di kiri pada desktop dan laci *Daftar isi* di bawah 1024px.
+- **Navigasi satu tampilan per halaman** lewat hash routing (`#ringkasan`, `#bab-1`…`#bab-N`, `#bab-2/2.3`, `#latihan`, `#layanan`, `#sumber`), dengan daftar isi (*sidebar*) menempel di kiri pada desktop dan laci *Daftar isi* di bawah 1024px.
 - **Ringkasan ujian** menampilkan fakta ujian (`examFacts`), batang proporsi bobot tiap bab yang bisa diklik, ringkasan alur antar-bab, dan progres belajar.
+- **Jebakan ujian** di setiap topik menyajikan poin jebakan umum ujian (kalimat singkat bahasa Indonesia, petunjuk bahasa Inggris, dan tautan sumber resmi AWS) agar konsep beda tipis lebih mudah diingat.
+- **Status siklus hidup layanan** (*lifecycle badges*) tampil ringkas di kamus layanan dan daftar layanan terkait pada pelajaran untuk menandai layanan yang tidak menerima pelanggan baru, akan berakhir, sudah dihentikan, atau berganti nama beserta tautan resminya.
+- **Sumber belajar gratis (`#sumber`)** menghimpun bacaan gratis resmi AWS (exam guide, dokumentasi, whitepaper) yang dikelompokkan berdasarkan jenis, lengkap dengan alasan kegunaan dan bab/topik terkait.
 - **Tandai sudah paham** pada tiap topik disimpan di `localStorage` (`aif_c01_progress` / `clf_c02_progress`), otomatis memperbarui centang dan hitungan `x/y` di daftar isi serta target tombol **Lanjutkan belajar**.
 - **Tautan layanan terkait** di tiap topik langsung membuka `#layanan` dengan kotak pencarian sudah terisi nama layanan tersebut.
 - Track lain (SOA, SAA, DEA, DVA, AIB, ANS) tetap memakai tampilan lama tanpa perubahan; mengaktifkan tampilan baru untuk track lain cukup menambahkan `layout: 'study'` dan `progressKey` di `tracks/registry.js`.
