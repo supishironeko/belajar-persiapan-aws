@@ -979,6 +979,31 @@ const S=[
 ["Model invocation logging","Pencatatan opsional isi permintaan dan jawaban model yang didukung di Bedrock (terpisah dari jejak API CloudTrail)","capture model inputs and outputs, prompt response logs, Bedrock logging","5",{url:"https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"}]
 ];
 
+const R=[
+{id:"aif-res-01",type:"Resmi",title:"AIF-C01 exam guide",tasks:"Semua bab",why:"Mulai dari format soal, pembobotan skor, dan batasan materi resmi.",url:"https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"},
+{id:"aif-res-02",type:"Resmi",title:"AIF in-scope services",tasks:"Semua bab",why:"Cocokkan nama layanan resmi dengan cetak biru ujian sebelum menghafal daftar produk.",url:"https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"},
+{id:"aif-res-03",type:"Dokumentasi",title:"What is unsupervised learning?",tasks:"Bab 1 (Topik 1.1–1.2)",why:"Hubungkan data tanpa label dengan clustering dan segmentasi.",url:"https://aws.amazon.com/what-is/unsupervised-learning/"},
+{id:"aif-res-04",type:"Dokumentasi",title:"Deploy models for inference",tasks:"Bab 1 (Topik 1.1, 1.3)",why:"Bandingkan pilihan endpoint inference berdasarkan latensi dan pola trafik.",url:"https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"},
+{id:"aif-res-05",type:"Dokumentasi",title:"Metrics and validation",tasks:"Bab 1 (Topik 1.3)",why:"Pahami definisi precision, recall, F1, dan ROC AUC secara ringkas.",url:"https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"},
+{id:"aif-res-06",type:"Dokumentasi",title:"What is MLOps?",tasks:"Bab 1 (Topik 1.3)",why:"Ikuti alur pelatihan, deployment, dan pemantauan model yang berulang.",url:"https://aws.amazon.com/what-is/mlops/"},
+{id:"aif-res-07",type:"Dokumentasi",title:"Choosing a generative AI service",tasks:"Bab 2–3 (Topik 2.1–2.3, 3.3)",why:"Bandingkan metode kustomisasi dan batas tanggung jawab tiap layanan GenAI.",url:"https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"},
+{id:"aif-res-08",type:"Dokumentasi",title:"AgentCore Memory",tasks:"Bab 2 (Topik 2.1)",why:"Lihat perbandingan memori riwayat sesi dan pengetahuan lintas sesi.",url:"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"},
+{id:"aif-res-09",type:"Dokumentasi",title:"Bedrock Agents Classic maintenance mode",tasks:"Bab 2–3 (Topik 2.3, 3.1)",why:"Pahami istilah agent lama dan alternatif agent terkelola terbaru di AgentCore.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"},
+{id:"aif-res-10",type:"Dokumentasi",title:"Influence response generation",tasks:"Bab 3 (Topik 3.1)",why:"Baca contoh sampling token (temperature, top-p, top-k) sebelum latihan soal parameter.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"},
+{id:"aif-res-11",type:"Dokumentasi",title:"How Bedrock knowledge bases work",tasks:"Bab 3 (Topik 3.1)",why:"Lacak proses ingestion, retrieval, dan generation secara terpisah.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"},
+{id:"aif-res-12",type:"Dokumentasi",title:"What is prompt engineering?",tasks:"Bab 3 (Topik 3.2)",why:"Bandingkan teknik pemberian contoh (few-shot) dan instruksi prompt.",url:"https://aws.amazon.com/what-is/prompt-engineering/"},
+{id:"aif-res-13",type:"Dokumentasi",title:"Reusable prompts in Bedrock",tasks:"Bab 3 (Topik 3.2)",why:"Bedakan fungsi template, varian, dan versi prompt di Prompt Management.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"},
+{id:"aif-res-14",type:"Dokumentasi",title:"Customize your model",tasks:"Bab 3 (Topik 3.3)",why:"Kenali kebutuhan data dan tujuan di balik fine-tuning, pre-training, dan distilasi.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"},
+{id:"aif-res-15",type:"Dokumentasi",title:"Evaluating quality and reliability in generated outputs",tasks:"Bab 3 (Topik 3.4)",why:"Ringkasan perbandingan metrik teks seperti ROUGE, BLEU, BERTScore, dan batasannya.",url:"https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"},
+{id:"aif-res-16",type:"Dokumentasi",title:"Evaluate Bedrock resources",tasks:"Bab 3 (Topik 3.4)",why:"Bandingkan evaluasi manusia, LLM-as-a-judge, dan evaluasi retrieval RAG.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"},
+{id:"aif-res-17",type:"Dokumentasi",title:"Bedrock Guardrails",tasks:"Bab 4–5 (Topik 4.1, 5.1)",why:"Cocokkan jenis jawaban yang tidak diinginkan dengan filter Guardrails yang tepat.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"},
+{id:"aif-res-18",type:"Dokumentasi",title:"Building AI responsibly",tasks:"Bab 4 (Topik 4.1–4.2)",why:"Hubungkan dimensi Responsible AI AWS dengan risiko nyata bagi pengguna.",url:"https://aws.amazon.com/ai/responsible-ai/"},
+{id:"aif-res-19",type:"Dokumentasi",title:"SageMaker Model Cards",tasks:"Bab 4–5 (Topik 4.2, 5.2)",why:"Lihat informasi apa saja yang perlu dicatat dalam dokumentasi model.",url:"https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"},
+{id:"aif-res-20",type:"Dokumentasi",title:"Bedrock model invocation logging",tasks:"Bab 5 (Topik 5.1–5.2)",why:"Cek isi interaksi apa yang bisa dicatat dan kenapa akses log perlu dibatasi.",url:"https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"},
+{id:"aif-res-21",type:"Dokumentasi",title:"Generative AI Security Scoping Matrix",tasks:"Bab 5 (Topik 5.1–5.2)",why:"Bandingkan pembagian tanggung jawab saat memakai, menyesuaikan, dan melatih model.",url:"https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"},
+{id:"aif-res-22",type:"Dokumentasi",title:"Policy in AgentCore",tasks:"Bab 5 (Topik 5.1)",why:"Pisahkan pemeriksaan izin aksi agent di gateway dari instruksi percakapan.",url:"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"}
+];
+
 window.TRACK_AIF={
   code:'AIF-C01',
   name:'AWS Certified AI Practitioner',
@@ -991,7 +1016,8 @@ window.TRACK_AIF={
   ],
   story:'Kelima bab ini mengikuti urutan kerja nyata: pahami dulu istilah dasar AI dan siklus ML, lanjut ke cara kerja Generative AI, lalu bangun aplikasi dengan Foundation Model, pastikan hasilnya adil dan aman, sampai mengunci keamanan serta kepatuhan. Hasil pemantauan dan audit di Bab 5 kembali masuk ke tahap perbaikan data dan model di Bab 1.',
   domains:D,
-  services:S
+  services:S,
+  resources:R
 };
 }
 </script>

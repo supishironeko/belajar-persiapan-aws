@@ -1071,7 +1071,7 @@
   let aifInitialized = false;
   let lastActiveTrackKey = null;
 
-  function renderStudyTopNav(el, domains, hasQuestions, hasServices) {
+  function renderStudyTopNav(el, domains, hasQuestions, hasServices, hasResources) {
     if (!el || !Array.isArray(domains)) return;
     let html = '<a href="#ringkasan" data-study-nav="ringkasan">Ringkasan</a>';
     domains.forEach(function (d) {
@@ -1079,6 +1079,7 @@
     });
     if (hasQuestions) html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
+    if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
     el.innerHTML = html;
   }
 
@@ -1142,6 +1143,9 @@
     }
     if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
       return { view: 'layanan', babNum: null, taskCode: null, query: query };
+    }
+    if (/^(?:[a-z]+-)?sumber$/i.test(base)) {
+      return { view: 'sumber', babNum: null, taskCode: null, query: '' };
     }
     return { view: 'ringkasan', babNum: null, taskCode: null, query: '' };
   }
@@ -1413,10 +1417,63 @@
     '</div>';
   }
 
+  const STUDY_RESOURCE_GROUPS = [
+    'Resmi',
+    'Kursus gratis',
+    'Dokumentasi',
+    'Whitepaper',
+    'Video',
+    'Latihan soal resmi'
+  ];
+
+  function renderStudyResourcesView(data, resources) {
+    if (!Array.isArray(resources) || !resources.length) return '';
+    const grouped = Object.create(null);
+    resources.forEach(function (item) {
+      if (!item || !item.title || !item.url) return;
+      const g = item.type || 'Dokumentasi';
+      if (!grouped[g]) grouped[g] = [];
+      grouped[g].push(item);
+    });
+    const order = STUDY_RESOURCE_GROUPS.slice();
+    Object.keys(grouped).forEach(function (k) {
+      if (order.indexOf(k) === -1) order.push(k);
+    });
+    const groupsHtml = order.map(function (groupName) {
+      const list = grouped[groupName];
+      if (!list || !list.length) return '';
+      const itemsHtml = list.map(function (item) {
+        return '<li class="study-res-item" data-res-id="' + esc(item.id || '') + '">' +
+          '<div class="study-res-top">' +
+            '<a class="study-res-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>' +
+            (item.tasks ? '<span class="study-res-tasks">' + esc(item.tasks) + '</span>' : '') +
+          '</div>' +
+          (item.why ? '<p class="study-res-why">' + esc(item.why) + '</p>' : '') +
+        '</li>';
+      }).join('');
+      return '<section class="study-res-group">' +
+        '<h2 class="study-res-group-title">' + esc(groupName) + ' <span class="study-res-count">(' + list.length + ')</span></h2>' +
+        '<ul class="study-res-list">' + itemsHtml + '</ul>' +
+      '</section>';
+    }).join('');
+
+    return '<section class="study-view study-resources-view" data-view="sumber" hidden>' +
+      '<div class="study-content">' +
+        '<header class="study-res-head">' +
+          '<p class="study-kicker">Sumber · ' + esc(data.code) + '</p>' +
+          '<h1>Sumber belajar gratis</h1>' +
+          '<p class="study-res-note">Semua sumber di sini gratis dan bisa dibuka langsung tanpa login.</p>' +
+        '</header>' +
+        groupsHtml +
+      '</div>' +
+    '</section>';
+  }
+
   function renderStudyTrack(track, container, data, questions, services, mindmapData) {
     if (!container || !data || !Array.isArray(data.domains)) return false;
     const prefix = track.key + '-';
     const domains = data.domains;
+    const resources = Array.isArray(data.resources) ? data.resources : [];
     if (mindMapMgr && mindmapData) {
       mindMapMgr.registerMap(track.key, mindmapData);
     }
@@ -1540,6 +1597,8 @@
         '</section>';
     }
 
+    const resourcesViewHtml = renderStudyResourcesView(data, resources);
+
     container.innerHTML =
       '<div class="study-shell">' +
         '<div class="study-mobile-bar">' +
@@ -1558,6 +1617,7 @@
             '<hr class="study-toc-sep">' +
             (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
+            (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
             (hasMindMap ? '<button type="button" class="study-toc-action" data-open-mindmap>Mind map</button>' : '') +
           '</nav>' +
         '</aside>' +
@@ -1568,6 +1628,7 @@
           babViewsHtml +
           quizViewHtml +
           dictViewHtml +
+          resourcesViewHtml +
           '<div class="study-track-footer">' +
             '<p>Materi ' + esc(data.code) + ' disusun dari daftar topik resmi ujian ' + esc(data.name) + ' (exam guide). Cek dokumentasi AWS untuk detail terbaru.</p>' +
           '</div>' +
@@ -1696,6 +1757,7 @@
       if (parsed.view === 'ringkasan') return 'Ringkasan ujian';
       if (parsed.view === 'latihan') return 'Latihan soal';
       if (parsed.view === 'layanan') return 'Kamus layanan';
+      if (parsed.view === 'sumber') return 'Sumber belajar gratis';
       if (parsed.babNum) {
         const dom = domains.find(function (d) { return d.n === parsed.babNum; });
         return 'Bab ' + parsed.babNum + (dom ? ' · ' + dom.idn : '');
@@ -1907,6 +1969,7 @@
       hasRichContent: true,
       hasQuestions: questions.length > 0,
       hasServices: services.length > 0,
+      hasResources: resources.length > 0,
       prefix: prefix,
       isStudy: true
     };
@@ -1955,7 +2018,7 @@
     const meta = trackMeta[track.key];
     if (isStudyTrack(track) && meta && meta.isStudy && Array.isArray(meta.domains) && meta.domains.length > 0) {
       if (navLinksEl) {
-        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices);
+        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices, meta.hasResources);
         navLinksEl.hidden = false;
       }
       if (navFallbackEl) {
@@ -2424,7 +2487,7 @@
     setActivePanel(track.key);
 
     if (changed && !isStudyTrack(track)) {
-      if (/^#(?:ringkasan|bab-|latihan|layanan)/i.test(window.location.hash)) {
+      if (/^#(?:ringkasan|bab-|latihan|layanan|sumber)/i.test(window.location.hash)) {
         safeSetHash('', true);
       }
     }

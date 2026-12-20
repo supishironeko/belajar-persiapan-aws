@@ -1892,6 +1892,93 @@ body[data-layout="study"] .study-status-inline.is-renamed {
 }
 
 /* =========================================================
+   Free resources view (#sumber)
+   ========================================================= */
+body[data-layout="study"] .study-res-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-layout="study"] .study-res-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-res-group {
+  margin-top: 28px;
+}
+
+body[data-layout="study"] .study-res-group-title {
+  font-size: 20px;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .study-res-count {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-res-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+body[data-layout="study"] .study-res-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-layout="study"] .study-res-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+
+body[data-layout="study"] .study-res-link {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+body[data-layout="study"] .study-res-link:hover,
+body[data-layout="study"] .study-res-link:focus-visible {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+body[data-layout="study"] .study-res-link::after {
+  content: " ↗";
+  font-size: 13px;
+  color: var(--mute);
+  text-decoration: none;
+}
+
+body[data-layout="study"] .study-res-tasks {
+  font-size: 13px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .study-res-why {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* =========================================================
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */
 @media (max-width: 900px) {
