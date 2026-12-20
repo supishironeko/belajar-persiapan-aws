@@ -3897,5 +3897,706 @@ window.QUESTIONS = [
       en: "Least-privilege IAM roles for ML personas in existing SageMaker workflows → Role Manager (maintenance; core rule: least-privilege IAM)",
       id: "Role IAM least-privilege per persona ML di alur SageMaker lama → Role Manager (khusus pelanggan lama)"
     }
+  },
+  // ===================== ADDITIONAL VERIFIED SCENARIOS (AQ01–AQ20) =====================
+  {
+    id: "aq-01",
+    domain: 1,
+    task: "1.1",
+    q: {
+      en: "A factory collects a structured table of machine sensor readings with timestamps and temperature measurements, but there is no target failure column anywhere in the dataset. Which description BEST characterizes this dataset?",
+      id: "Sebuah pabrik mengumpulkan tabel terstruktur berisi pembacaan sensor mesin dengan timestamp dan pengukuran suhu, tetapi sama sekali tidak ada kolom target kegagalan di dataset tersebut. Deskripsi mana yang PALING tepat menggambarkan dataset ini?"
+    },
+    options: [
+      { en: "Structured time-series data that is unlabeled", id: "Data time-series terstruktur yang tidak berlabel (unlabeled)" },
+      { en: "Supervised labeled tabular data because it has rows and columns", id: "Data tabel berlabel (labeled) karena sudah berbentuk baris dan kolom" },
+      { en: "Unstructured image data for computer vision", id: "Data gambar tidak terstruktur untuk computer vision" },
+      { en: "Reinforcement learning reward signals", id: "Sinyal reward untuk reinforcement learning" }
+    ],
+    answer: 0,
+    why: {
+      en: "Rows and columns make a table structured, and ordered timestamps make it time-series data—but without a target outcome column it is still unlabeled data, suitable for unsupervised techniques rather than supervised learning.",
+      id: "Baris dan kolom membuat data terstruktur, dan urutan waktu menjadikannya time-series—tetapi tanpa kolom target hasil, data tersebut tetap tidak berlabel (unlabeled) sehingga tidak bisa langsung dipakai untuk supervised learning."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Having structured rows and columns does not automatically supply target labels; a target column is required for supervised learning.", id: "Memiliki baris dan kolom tidak otomatis berarti data berlabel; supervised learning membutuhkan kolom target." },
+      { en: "Sensor timestamps and numeric temperature readings are tabular time-series values, not unstructured image files.", id: "Timestamp dan angka suhu sensor adalah data tabel time-series, bukan file gambar tidak terstruktur." },
+      { en: "Reinforcement learning relies on interactive environment actions and reward/penalty signals rather than static unlabeled sensor tables.", id: "Reinforcement learning memakai interaksi agen dengan sinyal reward/penalty, bukan tabel sensor statis tanpa label." }
+    ],
+    keywords: [
+      ["timestamps and temperature measurements", "urutan waktu dan angka sensor", "Data terurut waktu = time-series"],
+      ["no target failure column", "tidak ada kolom target", "Tabel terstruktur tanpa kolom target tetap unlabeled"]
+    ],
+    tip: {
+      en: "Structured rows and columns ≠ labeled data; supervised learning requires a target column",
+      id: "Tabel terstruktur belum tentu berlabel; tanpa kolom target tetap unlabeled"
+    },
+    source: "https://aws.amazon.com/what-is/unsupervised-learning/"
+  },
+  {
+    id: "aq-02",
+    domain: 1,
+    task: "1.2",
+    q: {
+      en: "A retailer wants to discover natural customer groups from unlabeled purchase history before deciding what to name each marketing segment. Which ML approach fits BEST?",
+      id: "Sebuah peritel ingin menemukan kelompok alami pelanggan dari riwayat belanja tanpa label sebelum memutuskan nama tiap segmen pemasaran. Pendekatan ML mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Supervised classification", id: "Supervised classification" },
+      { en: "Unsupervised clustering", id: "Unsupervised clustering" },
+      { en: "Supervised regression", id: "Supervised regression" },
+      { en: "Reinforcement learning", id: "Reinforcement learning" }
+    ],
+    answer: 1,
+    why: {
+      en: "Unsupervised clustering discovers natural groupings in unlabeled data without predefined class labels, making it ideal for exploratory customer segmentation.",
+      id: "Unsupervised clustering menemukan kelompok alami di dalam data tanpa label tanpa membutuhkan nama kelas sebelumnya, sangat cocok untuk segmentasi pelanggan."
+    },
+    wrong: [
+      { en: "Supervised classification predicts predefined known classes from labeled training examples, which the retailer does not have yet.", id: "Supervised classification menebak kategori yang sudah didefinisikan dari data berlabel, padahal segmennya belum ditentukan." },
+      { en: "", id: "" },
+      { en: "Supervised regression predicts a continuous numerical quantity rather than grouping unlabeled customers into segments.", id: "Supervised regression memprediksi angka kontinu, bukan mengelompokkan pelanggan tanpa label." },
+      { en: "Reinforcement learning optimizes sequential actions through trial-and-error rewards rather than grouping static customer records.", id: "Reinforcement learning melatih agen lewat reward dan penalty, bukan mengelompokkan data pelanggan." }
+    ],
+    keywords: [
+      ["discover natural customer groups", "temukan kelompok alami pelanggan", "Cari kelompok alami = clustering"],
+      ["unlabeled purchase history", "riwayat belanja tanpa label", "Tanpa label = unsupervised learning"]
+    ],
+    tip: {
+      en: "Discover natural groups without predefined labels → Unsupervised clustering",
+      id: "Cari kelompok alami tanpa label kategori → Unsupervised clustering"
+    },
+    source: "https://aws.amazon.com/what-is/unsupervised-learning/"
+  },
+  {
+    id: "aq-03",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "A fraud operations team has capacity to investigate only 10 flagged alerts per day, so wasting investigator time on false alarms is costly. Which evaluation metric measures what proportion of flagged cases are genuinely positive?",
+      id: "Tim operasi penipuan hanya sanggup menyelidiki 10 alarm per hari, sehingga membuang waktu pada alarm palsu sangat merugikan. Metrik evaluasi mana yang mengukur berapa proporsi kasus yang ditandai benar-benar positif asli?"
+    },
+    options: [
+      { en: "Recall", id: "Recall" },
+      { en: "ROC AUC", id: "ROC AUC" },
+      { en: "Precision", id: "Precision" },
+      { en: "RMSE", id: "RMSE" }
+    ],
+    answer: 2,
+    why: {
+      en: "Precision (TP / (TP + FP)) measures how many predicted positive alerts are genuinely positive. When investigation capacity is limited and false positives are costly, high precision keeps alerts accurate.",
+      id: "Precision mengukur berapa banyak kasus yang ditandai positif ternyata benar-benar positif asli. Saat kapasitas penyelidikan terbatas dan alarm palsu (false positive) mahal, precision menjadi metrik kunci."
+    },
+    wrong: [
+      { en: "Recall measures how many of all actual positives were caught (minimizing false negatives), rather than how clean the flagged alert list is.", id: "Recall mengukur berapa banyak positif asli yang berhasil ditangkap, bukan ketepatan daftar 10 alarm yang ditandai." },
+      { en: "ROC AUC summarizes discrimination across all probability thresholds rather than specifically measuring the accuracy of flagged positive alerts.", id: "ROC AUC merangkum daya pembeda lintas semua ambang, bukan khusus proporsi alarm yang benar-benar positif." },
+      { en: "", id: "" },
+      { en: "RMSE (Root Mean Squared Error) is a regression metric for continuous numeric predictions, not a binary alert classification metric.", id: "RMSE adalah metrik regresi untuk prediksi angka kontinu, bukan metrik klasifikasi alarm." }
+    ],
+    keywords: [
+      ["false alarms is costly", "alarm palsu mahal", "False positive mahal → prioritaskan Precision"],
+      ["proportion of flagged cases are genuinely positive", "berapa bagian alarm yang benar", "Definisi persis Precision"]
+    ],
+    tip: {
+      en: "False alarms costly / how many flagged cases are real → Precision; Missed positives costly → Recall",
+      id: "Alarm palsu mahal / ketepatan kasus yang ditandai → Precision; Kasus lolos mahal → Recall"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+  },
+  {
+    id: "aq-04",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "An MLOps team wants to ensure that only explicitly approved model artifact versions are eligible for production deployment, while keeping a separate risk summary for governance reviewers. Which Amazon SageMaker AI feature manages model artifact versioning and approval status?",
+      id: "Tim MLOps ingin memastikan hanya versi artefak model yang sudah disetujui secara eksplisit yang boleh di-deploy ke produksi, sementara ringkasan risiko disimpan terpisah untuk peninjau tata kelola. Fitur Amazon SageMaker AI mana yang mengatur versi dan status persetujuan artefak model?"
+    },
+    options: [
+      { en: "Amazon SageMaker Data Wrangler", id: "Amazon SageMaker Data Wrangler" },
+      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
+      { en: "Amazon SageMaker Asynchronous Inference", id: "Amazon SageMaker Asynchronous Inference" },
+      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" }
+    ],
+    answer: 3,
+    why: {
+      en: "Amazon SageMaker Model Registry catalogs model versions and manages explicit approval gates (Pending, Approved, Rejected) before production deployment. (Intended use, test results, and risk summaries are documented separately in SageMaker Model Cards.)",
+      id: "Amazon SageMaker Model Registry mengelola katalog versi artefak model dan status persetujuannya sebelum deploy ke produksi. (Ringkasan risiko dan batas pemakaian dicatat terpisah di SageMaker Model Cards.)"
+    },
+    wrong: [
+      { en: "SageMaker Data Wrangler (in Canvas) prepares and transforms datasets visually rather than managing model artifact approval gates.", id: "Data Wrangler (di Canvas) untuk persiapan data visual, bukan mengatur persetujuan versi artefak model." },
+      { en: "SageMaker JumpStart provides pre-trained models and solution templates rather than governing approval workflows for your trained model versions.", id: "JumpStart adalah katalog model pre-trained siap pakai, bukan pengelola status persetujuan versi model produksimu." },
+      { en: "Asynchronous Inference is an endpoint hosting mode for queued long-running payloads, not a model versioning and approval registry.", id: "Asynchronous Inference adalah mode endpoint antrean untuk payload besar, bukan registry versi dan persetujuan model." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["only explicitly approved model artifact versions", "persetujuan versi artefak model", "Versi & approval artefak = SageMaker Model Registry"],
+      ["risk summary for governance reviewers", "ringkasan risiko terpisah", "Registry atur versi/approval; Model Cards jelaskan risiko"]
+    ],
+    tip: {
+      en: "Version & approve model artifacts → Model Registry; Document intended use & risks → Model Cards",
+      id: "Atur versi & persetujuan artefak → Model Registry; Catat tujuan & risiko → Model Cards"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+  },
+  {
+    id: "aq-05",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "A customer-service AI agent built on Amazon Bedrock AgentCore already tracks turns within the current chat session, and now needs to extract and recall each user's preferred language and contact style when they return next month. Which AgentCore Memory capability addresses cross-session persistence?",
+      id: "AI agent layanan pelanggan di Amazon Bedrock AgentCore sudah mencatat giliran percakapan di sesi saat ini, dan sekarang perlu mengekstrak serta mengingat bahasa dan gaya kontak pilihan pengguna saat mereka kembali bulan depan. Kemampuan AgentCore Memory mana yang menangani penyimpanan lintas sesi ini?"
+    },
+    options: [
+      { en: "AgentCore long-term memory", id: "AgentCore long-term memory" },
+      { en: "Prompt caching alone", id: "Prompt caching saja" },
+      { en: "Increasing top-k during token sampling", id: "Menaikkan top-k saat sampling token" },
+      { en: "Model distillation", id: "Model distillation" }
+    ],
+    answer: 0,
+    why: {
+      en: "In Amazon Bedrock AgentCore Memory, short-term memory records turns within a single session, while long-term memory extracts structured insights and user preferences reusable across future sessions—requiring explicit decisions on what may persist.",
+      id: "Di Amazon Bedrock AgentCore Memory, short-term memory mencatat riwayat dalam satu sesi, sedangkan long-term memory mengekstrak wawasan dan preferensi pengguna agar bisa dipakai ulang lintas sesi di masa mendatang."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Prompt caching temporarily caches repeated prompt prefixes for latency and cost savings and expires quickly; it is not cross-session user preference memory.", id: "Prompt caching hanya menyimpan sementara prefix prompt berulang demi efisiensi dan cepat kedaluwarsa, bukan memori preferensi pengguna lintas bulan." },
+      { en: "Top-k changes how many candidate tokens are sampled at inference time and has nothing to do with remembering user preferences across sessions.", id: "Top-k hanya membatasi jumlah kandidat token saat generasi teks, tidak menyimpan memori pengguna lintas sesi." },
+      { en: "Model distillation compresses a large teacher model into a smaller student model rather than storing per-user session preferences.", id: "Model distillation melatih model kecil dari model besar, bukan menyimpan preferensi tiap pengguna." }
+    ],
+    keywords: [
+      ["recall each user's preferred language and contact style when they return next month", "ingat preferensi pengguna lintas sesi", "Lintas sesi = AgentCore long-term memory (sesi ini = short-term)"],
+      ["Amazon Bedrock AgentCore", "AgentCore Memory", "Pisahkan riwayat sesi dari memori jangka panjang"]
+    ],
+    tip: {
+      en: "Current session turns → AgentCore short-term memory; Reusable insights across sessions → AgentCore long-term memory",
+      id: "Riwayat sesi saat ini → short-term memory; Preferensi tersimpan lintas sesi → long-term memory"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+  },
+  {
+    id: "aq-06",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "An AI agent needs to invoke an existing internal AWS Lambda function through a standardized Model Context Protocol (MCP) tool interface, while Policy in AgentCore enforces which actions are permitted. Which AgentCore component exposes the Lambda function as an MCP tool?",
+      id: "Sebuah AI agent perlu memanggil fungsi AWS Lambda internal yang sudah ada melalui antarmuka tool Model Context Protocol (MCP) standar, sementara Policy in AgentCore membatasi aksi apa saja yang diizinkan. Komponen AgentCore mana yang mengekspos fungsi Lambda sebagai tool MCP?"
+    },
+    options: [
+      { en: "AgentCore Memory", id: "AgentCore Memory" },
+      { en: "AgentCore Gateway", id: "AgentCore Gateway" },
+      { en: "Amazon Bedrock Model Evaluation", id: "Amazon Bedrock Model Evaluation" },
+      { en: "Amazon Bedrock Prompt Management", id: "Amazon Bedrock Prompt Management" }
+    ],
+    answer: 1,
+    why: {
+      en: "Amazon Bedrock AgentCore Gateway exposes existing APIs and AWS Lambda functions as standardized MCP-compatible tools that agents can discover and call, while AgentCore Identity supplies credentials and Policy in AgentCore separately enforces action authorization.",
+      id: "Amazon Bedrock AgentCore Gateway mengekspos API dan fungsi AWS Lambda yang sudah ada sebagai tool berstandar MCP agar bisa dipanggil agent, sementara Identity mengelola kredensial dan Policy membatasi izin aksinya secara terpisah."
+    },
+    wrong: [
+      { en: "AgentCore Memory manages short-term session history and long-term cross-session insights rather than exposing Lambda functions as MCP tools.", id: "AgentCore Memory mengelola memori sesi dan jangka panjang, bukan mengekspos fungsi Lambda sebagai tool MCP." },
+      { en: "", id: "" },
+      { en: "Bedrock Model Evaluation assesses foundation model response quality rather than exposing internal Lambda functions to agents.", id: "Bedrock Model Evaluation dipakai untuk mengevaluasi kualitas jawaban FM, bukan membuka tool API untuk agent." },
+      { en: "Bedrock Prompt Management stores and versions reusable prompt templates rather than serving as an MCP tool gateway.", id: "Bedrock Prompt Management untuk menyimpan dan memberi versi templat prompt, bukan gerbang tool MCP." }
+    ],
+    keywords: [
+      ["existing internal AWS Lambda function", "fungsi Lambda internal sebagai alat", "Diekspos menjadi tool agent via AgentCore Gateway"],
+      ["standardized Model Context Protocol (MCP) tool interface", "antarmuka tool MCP", "Gateway menghubungkan tool; Policy membatasi izin aksi"]
+    ],
+    tip: {
+      en: "Expose APIs/Lambda as MCP tools → AgentCore Gateway; Authorize actions → Policy in AgentCore",
+      id: "Ekspos API/Lambda sebagai tool MCP → AgentCore Gateway; Batasi izin aksi → Policy in AgentCore"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+  },
+  {
+    id: "aq-07",
+    domain: 2,
+    task: "2.2",
+    q: {
+      en: "A regional e-commerce team tests a cheaper LLM that raises average global order value across English shoppers, yet fails most Indonesian customer support requests. Which evaluation approach BEST verifies launch readiness across all markets?",
+      id: "Tim e-commerce regional menguji LLM lebih murah yang menaikkan rata-rata penjualan global untuk pembeli berbahasa Inggris, tetapi gagal pada sebagian besar permintaan pelanggan berbahasa Indonesia. Pendekatan evaluasi mana yang PALING tepat untuk memeriksa kesiapan rilis lintas pasar?"
+    },
+    options: [
+      { en: "Compare only the parameter count of both models", id: "Bandingkan hanya jumlah parameter kedua model" },
+      { en: "Track only total global token consumption per day", id: "Lacak hanya total konsumsi token global per hari" },
+      { en: "Measure task completion per language alongside cost per completed order", id: "Ukur tingkat penyelesaian tugas per bahasa bersamaan dengan biaya per pesanan tuntas" },
+      { en: "Compare only average prompt character length", id: "Bandingkan hanya rata-rata panjang karakter prompt" }
+    ],
+    answer: 2,
+    why: {
+      en: "High aggregate averages can mask severe failures in a specific language or market segment. Measuring per-language task completion together with business economics (cost per completed order) reveals whether the cheaper model truly succeeds across every required market.",
+      id: "Angka rata-rata global yang tinggi bisa menyembunyikan kegagalan parah di satu bahasa atau segmen. Mengukur keberhasilan per bahasa bersama biaya per kasus tuntas memastikan model benar-benar siap di seluruh pasar."
+    },
+    wrong: [
+      { en: "Parameter count says nothing about whether the model completes Indonesian support orders accurately.", id: "Jumlah parameter tidak menunjukkan apakah model mampu menyelesaikan pesanan berbahasa Indonesia dengan baik." },
+      { en: "Global token count alone ignores whether requests in Indonesian actually succeeded.", id: "Total token global saja tidak mengukur apakah permintaan berbahasa Indonesia berhasil tuntas." },
+      { en: "", id: "" },
+      { en: "Average prompt length measures input verbosity rather than cross-language quality or business outcome.", id: "Rata-rata panjang prompt hanya mengukur panjang input, bukan kualitas lintas bahasa atau hasil bisnis." }
+    ],
+    keywords: [
+      ["raises average global order value", "rata-rata global tinggi", "Rata-rata gabungan bisa menyembunyikan kegagalan segmen"],
+      ["fails most Indonesian customer support requests", "gagal di permintaan bahasa Indonesia", "Wajib ukur per bahasa & biaya per kasus tuntas"]
+    ],
+    tip: {
+      en: "Check performance by language/segment + cost per resolved task (never trust a single global average)",
+      id: "Nilai keberhasilan per bahasa/segmen + biaya per kasus tuntas (jangan tertipu rata-rata global)"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+  },
+  {
+    id: "aq-08",
+    domain: 2,
+    task: "2.2",
+    q: {
+      en: "A subscription streaming company introduces a GenAI retention assistant and wants a business KPI that measures the total expected revenue generated over each customer's entire multi-year relationship with the company. Which metric should leadership track?",
+      id: "Perusahaan streaming berlangganan memperkenalkan asisten retensi GenAI dan ingin KPI bisnis yang mengukur total perkiraan pendapatan sepanjang seluruh hubungan multi-tahun tiap pelanggan dengan perusahaan. Metrik mana yang harus dipantau pimpinan?"
+    },
+    options: [
+      { en: "One-session conversion rate", id: "Conversion rate satu sesi" },
+      { en: "Response latency in milliseconds", id: "Latensi respons dalam milidetik" },
+      { en: "Monthly average revenue per user (ARPU)", id: "Pendapatan rata-rata bulanan per pengguna (ARPU)" },
+      { en: "Customer lifetime value (CLV)", id: "Customer lifetime value (CLV)" }
+    ],
+    answer: 3,
+    why: {
+      en: "Customer lifetime value (CLV) measures the total expected revenue or value across a customer's entire relationship horizon, making it the right KPI for long-term retention initiatives.",
+      id: "Customer lifetime value (CLV) mengukur perkiraan nilai pendapatan sepanjang seluruh hubungan pelanggan, sehingga paling tepat untuk mengevaluasi strategi retensi jangka panjang."
+    },
+    wrong: [
+      { en: "Conversion rate measures an immediate single action (such as clicking buy) rather than multi-year relationship value.", id: "Conversion rate hanya mengukur tindakan langsung sesaat, bukan nilai hubungan pelanggan jangka panjang." },
+      { en: "Response latency is a technical performance metric, not a multi-year customer revenue KPI.", id: "Response latency adalah metrik performa teknis, bukan KPI pendapatan pelanggan." },
+      { en: "Monthly ARPU measures average revenue per user in a single month rather than cumulative value over the entire customer relationship.", id: "ARPU bulanan hanya melihat rata-rata pendapatan satu bulan, bukan nilai akumulasi sepanjang hubungan pelanggan." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["total expected revenue generated over each customer's entire multi-year relationship", "nilai sepanjang hubungan pelanggan", "Nilai jangka panjang pelanggan = Customer lifetime value (CLV)"],
+      ["business KPI", "KPI bisnis jangka panjang", "Bedakan conversion sesaat, ARPU bulanan, dan CLV"]
+    ],
+    tip: {
+      en: "Immediate action → Conversion | Period average → ARPU | Entire relationship value → Customer lifetime value (CLV)",
+      id: "Aksi langsung → Conversion | Rata-rata periode → ARPU | Nilai sepanjang hubungan → CLV"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+  },
+  {
+    id: "aq-09",
+    domain: 2,
+    task: "2.3",
+    q: {
+      en: "A regulated European bank requires that all Amazon Bedrock inference processing stays strictly inside one approved AWS Region with no cross-Region routing. Which invocation choice respects this residency constraint?",
+      id: "Sebuah bank Eropa teregulasi mewajibkan seluruh pemrosesan inference Amazon Bedrock tetap berada ketat di dalam satu AWS Region yang disetujui tanpa perutean lintas Region. Pilihan pemanggilan mana yang mematuhi batasan residensi ini?"
+    },
+    options: [
+      { en: "Use a supported in-Region invocation verified for that single approved Region", id: "Gunakan pemanggilan in-Region yang didukung dan diverifikasi khusus untuk satu Region tersebut" },
+      { en: "Use a global inference profile so requests route worldwide", id: "Gunakan global inference profile agar permintaan dirutekan ke seluruh dunia" },
+      { en: "Use a broad geographic inference profile without checking destination Regions", id: "Gunakan profil geografis luas tanpa memeriksa daftar Region tujuannya" },
+      { en: "Switch to batch inference without reviewing where processing occurs", id: "Beralih ke batch inference tanpa memeriksa lokasi pemrosesannya" }
+    ],
+    answer: 0,
+    why: {
+      en: "Even a geographic inference profile (such as EU or US) can route requests across multiple AWS Regions within that geography. When a strict single-Region residency rule applies, you must verify and use a supported in-Region invocation in that specific Region.",
+      id: "Profil geografis sekalipun (misalnya EU atau US) tetap dapat memproses permintaan di beberapa AWS Region dalam geografi tersebut. Jika aturan mewajibkan satu Region saja, verifikasi dan gunakan pemanggilan in-Region yang didukung pada Region tersebut."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "A global inference profile can route requests across Regions worldwide, violating the single-Region residency requirement.", id: "Global inference profile merutekan permintaan lintas Region global sehingga melanggar syarat satu Region." },
+      { en: "Geographic inference profiles still span multiple Regions within a geography, so every destination Region must be checked before accepting a single-Region mandate.", id: "Satu profil geografis tetap mencakup beberapa Region sehingga bisa melanggar syarat ketat satu Region." },
+      { en: "Batch mode changes scheduling and pricing, not single-Region processing verification.", id: "Mode batch hanya mengubah penjadwalan dan harga, tidak otomatis menjamin verifikasi satu Region." }
+    ],
+    keywords: [
+      ["strictly inside one approved AWS Region", "pemrosesan wajib satu Region saja", "Cek semua Region tujuan; profil geografis bisa lintas beberapa Region"],
+      ["no cross-Region routing", "tanpa perutean lintas Region", "Pakai in-Region invocation terverifikasi"]
+    ],
+    tip: {
+      en: "Strict single-Region residency → Verify in-Region invocation (a geographic inference profile can still process in multiple Regions)",
+      id: "Syarat ketat satu Region → Verifikasi pemanggilan in-Region (satu profil geografis bisa mencakup beberapa Region)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+  },
+  {
+    id: "aq-10",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "An ML engineer wants an LLM to sample next tokens from a dynamically sized pool—selecting the smallest set of highest-probability tokens whose combined cumulative probability reaches 0.90. Which inference parameter controls this behavior?",
+      id: "Seorang ML engineer ingin LLM memilih token berikutnya dari kumpulan kandidat berukuran dinamis—memilih kelompok terkecil token berpeluang tertinggi yang total probabilitas kumulatifnya mencapai 0,90. Parameter inference mana yang mengatur perilaku ini?"
+    },
+    options: [
+      { en: "Top-k", id: "Top-k" },
+      { en: "Top-p", id: "Top-p" },
+      { en: "Temperature", id: "Temperature" },
+      { en: "Max output tokens", id: "Max output tokens" }
+    ],
+    answer: 1,
+    why: {
+      en: "Top-p (nucleus sampling) keeps a variable number of candidate tokens whose cumulative probability mass reaches the configured threshold p (here 0.90), adapting automatically to confident versus uncertain steps.",
+      id: "Top-p (nucleus sampling) mengambil jumlah kandidat token yang berubah-ubah sampai total probabilitas kumulatifnya mencapai ambang p (di sini 0,90)."
+    },
+    wrong: [
+      { en: "Top-k always caps sampling at a fixed integer count of k candidates regardless of cumulative probability mass.", id: "Top-k selalu membatasi jumlah tetap sebanyak k kandidat, bukan berdasarkan massa probabilitas kumulatif." },
+      { en: "", id: "" },
+      { en: "Temperature rescales the probability distribution to adjust overall randomness rather than cutting off candidates at a cumulative probability threshold.", id: "Temperature mengatur keacakan distribusi probabilitas secara keseluruhan, bukan memotong kandidat pada ambang probabilitas kumulatif." },
+      { en: "Max output tokens caps total generated response length rather than token candidate selection per step.", id: "Max output tokens hanya membatasi panjang total jawaban, bukan pemilihan kandidat token." }
+    ],
+    keywords: [
+      ["dynamically sized pool", "jumlah kandidat dinamis", "Jumlah kandidat berubah sesuai probabilitas = Top-p"],
+      ["combined cumulative probability reaches 0.90", "massa probabilitas kumulatif", "Definisi langsung Top-p (nucleus sampling)"]
+    ],
+    tip: {
+      en: "Cumulative probability mass (variable token count) → Top-p; Fixed candidate count → Top-k",
+      id: "Massa probabilitas kumulatif (jumlah token variabel) → Top-p; Jumlah kandidat tetap → Top-k"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+  },
+  {
+    id: "aq-11",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A company updated its return policy PDF in Amazon S3, but its Amazon Bedrock Knowledge Bases chatbot still gives answers missing the new clause. What should the team check FIRST before considering model customization?",
+      id: "Sebuah perusahaan memperbarui PDF kebijakan pengembalian di Amazon S3, tetapi chatbot Amazon Bedrock Knowledge Bases-nya masih menjawab tanpa mencantumkan pasal baru tersebut. Apa yang harus diperiksa tim PERTAMA KALI sebelum mempertimbangkan kustomisasi model?"
+    },
+    options: [
+      { en: "Raise the temperature parameter to make answers more varied", id: "Naikkan parameter temperature agar jawaban lebih bervariasi" },
+      { en: "Fine-tune the foundation model weights immediately on the PDF", id: "Langsung lakukan fine-tuning bobot foundation model pada PDF tersebut" },
+      { en: "Verify data-source ingestion of the revision and inspect the retrieved chunks", id: "Verifikasi sinkronisasi/ingestion revisi dokumen dan periksa potongan (chunks) yang diambil" },
+      { en: "Increase the max tokens output ceiling", id: "Naikkan batas atas max tokens output" }
+    ],
+    answer: 2,
+    why: {
+      en: "In RAG, a missing passage cannot support a citation. Always verify that the updated source document was ingested/synced into the vector store and test retrieval to inspect returned chunks before blaming or changing the generator model.",
+      id: "Di RAG, potongan yang tidak ditemukan tidak bisa menghasilkan sitasi yang benar. Selalu cek apakah revisi dokumen sudah di-ingest ke vector store dan periksa potongan (chunks) hasil retrieval sebelum mengganti atau melatih ulang model."
+    },
+    wrong: [
+      { en: "Raising temperature increases sampling randomness and cannot retrieve a policy clause that is missing from the prompt context.", id: "Menaikkan temperature hanya menambah keacakan dan tidak bisa memunculkan pasal baru yang belum terambil." },
+      { en: "Retraining weights is slow and expensive for changing policy facts; checking the RAG ingestion and retrieval pipeline comes first.", id: "Melatih ulang model mahal dan lambat untuk dokumen kebijakan yang berubah; jalur ingestion dan retrieval RAG harus dicek lebih dulu." },
+      { en: "", id: "" },
+      { en: "Increasing max tokens allows longer output, but does not fix missing or stale retrieved context.", id: "Menaikkan max tokens hanya memperpanjang batas output, tidak memperbaiki dokumen yang belum ter-ingest." }
+    ],
+    keywords: [
+      ["updated its return policy PDF", "dokumen kebijakan baru diperbarui", "Cek apakah revisi sudah masuk ke tahap ingestion"],
+      ["missing the new clause", "pasal baru tidak muncul di jawaban RAG", "Inspeksi hasil retrieval chunks dulu sebelum ubah model"]
+    ],
+    tip: {
+      en: "RAG answer misses updated facts → Check ingestion & retrieved chunks FIRST before changing the model",
+      id: "Jawaban RAG melewatkan fakta baru → Cek ingestion & potongan yang ditemukan DULU sebelum ganti model"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+  },
+  {
+    id: "aq-12",
+    domain: 3,
+    task: "3.2",
+    q: {
+      en: "A support team uses a reusable customer-response prompt with dynamic customer-name variables in Amazon Bedrock Prompt Management, and now needs to reproduce the exact prompt snapshot deployed last week so they can compare variants or roll back cleanly. Which feature preserves that immutable snapshot?",
+      id: "Tim support memakai templat prompt balasan pelanggan dengan variabel nama dinamis di Amazon Bedrock Prompt Management, dan sekarang perlu mereproduksi persis snapshot prompt yang dipakai minggu lalu untuk membandingkan varian atau rollback dengan rapi. Fitur mana yang menjaga snapshot tetap tersebut?"
+    },
+    options: [
+      { en: "AgentCore long-term user memory", id: "AgentCore long-term user memory" },
+      { en: "Raising top-p to 1.0", id: "Menaikkan top-p ke 1,0" },
+      { en: "Vector embedding similarity search", id: "Pencarian kemiripan vektor embedding" },
+      { en: "Saved immutable prompt versions in Bedrock Prompt Management", id: "Versi prompt tetap (saved prompt version) di Bedrock Prompt Management" }
+    ],
+    answer: 3,
+    why: {
+      en: "In Amazon Bedrock Prompt Management, variables reuse one template across changing inputs, while saved versions preserve an immutable snapshot for reproducible comparisons, auditing, and rollback.",
+      id: "Di Bedrock Prompt Management, variabel dipakai untuk mengganti input dinamis pada templat yang sama, sedangkan versi prompt tersimpan (versions) menjaga snapshot tetap agar mudah dibandingkan dan di-rollback."
+    },
+    wrong: [
+      { en: "AgentCore long-term memory stores reusable user insights across chat sessions, not versioned developer prompt templates.", id: "AgentCore long-term memory menyimpan wawasan pengguna lintas sesi, bukan versi templat prompt developer." },
+      { en: "Top-p is a token sampling parameter and does not store or reproduce past prompt definitions.", id: "Top-p adalah parameter sampling token, tidak menyimpan riwayat versi prompt." },
+      { en: "Embedding similarity search retrieves semantically related documents for RAG rather than tracking prompt template versions.", id: "Pencarian embedding dipakai mengambil dokumen RAG, bukan melacak versi templat prompt." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["reproduce the exact prompt snapshot deployed last week", "reproduksi templat prompt minggu lalu", "Snapshot tetap untuk perbandingan/rollback = saved prompt versions"],
+      ["Amazon Bedrock Prompt Management", "Bedrock Prompt Management", "Variables = input dinamis; Versions = snapshot tetap"]
+    ],
+    tip: {
+      en: "Prompt Management: Variables = reuse template for changing input; Versions = immutable snapshot for comparison & rollback",
+      id: "Prompt Management: Variabel = pakai ulang templat; Versi = simpan snapshot tetap untuk uji & rollback"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+  },
+  {
+    id: "aq-13",
+    domain: 3,
+    task: "3.3",
+    q: {
+      en: "A retail assistant must answer questions using daily changing product prices while also following a strict internal response format demonstrated by labeled examples. Which pairing matches the two requirements accurately when the format must be baked into model weights?",
+      id: "Sebuah asisten ritel harus menjawab pertanyaan memakai harga produk yang berubah setiap hari sekaligus mengikuti format balasan internal ketat dari contoh berlabel. Pasangan pendekatan mana yang tepat bila format tersebut perlu dilatih ke dalam bobot model?"
+    },
+    options: [
+      { en: "RAG for changing product facts, combined with supervised fine-tuning for the labeled format", id: "RAG untuk fakta harga yang berubah, dipadukan dengan supervised fine-tuning untuk format berlabel" },
+      { en: "Continued pre-training on daily prices, combined with higher max tokens to learn style", id: "Continued pre-training untuk harga harian, dipadukan dengan menaikkan max tokens agar belajar gaya" },
+      { en: "Prompt caching to update model weights on live inventory", id: "Prompt caching untuk memperbarui bobot model pada stok langsung" },
+      { en: "Pre-training a new model from scratch every morning for updated prices", id: "Pre-training model baru dari nol setiap pagi demi harga terbaru" }
+    ],
+    answer: 0,
+    why: {
+      en: "Use RAG to supply frequently changing external facts (like daily prices) without retraining, and use supervised fine-tuning on labeled examples when consistent behavior or formatting needs to be baked into model weights.",
+      id: "Gunakan RAG untuk fakta yang sering berubah (seperti harga harian) tanpa latih ulang, dan gunakan supervised fine-tuning pada contoh berlabel jika perilaku/format konsisten perlu ditanamkan ke bobot model."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Continued pre-training adapts a model to unlabeled domain vocabulary (not live daily prices), and max tokens only caps output length rather than teaching style.", id: "Continued pre-training untuk kosakata domain tak berlabel (bukan harga harian), dan max tokens hanya membatasi panjang output." },
+      { en: "Prompt caching caches repeated prompt prefixes for latency/cost savings; it never updates model weights.", id: "Prompt caching hanya menyimpan cache prefix prompt dan tidak pernah mengubah bobot model." },
+      { en: "Pre-training from scratch every morning is prohibitively expensive and slow for daily price changes.", id: "Pre-training dari nol tiap pagi sangat mahal dan lambat untuk data harga harian." }
+    ],
+    keywords: [
+      ["daily changing product prices", "fakta harga berubah setiap hari", "Fakta dinamis → RAG"],
+      ["strict internal response format demonstrated by labeled examples", "format dilatih dari contoh berlabel", "Perilaku/format dari data berlabel → supervised fine-tuning"]
+    ],
+    tip: {
+      en: "Changing facts → RAG | Consistent format from labeled examples → Supervised fine-tuning | Unlabeled domain language → Continued pre-training",
+      id: "Fakta berubah → RAG | Format dari data berlabel → Supervised fine-tuning | Bahasa domain tak berlabel → Continued pre-training"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+    id: "aq-14",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "An evaluation team tests a paraphrasing assistant whose rewritten summaries preserve the exact meaning of human reference summaries but share very few identical words, causing n-gram metrics like BLEU to score poorly. Which automatic metric compares contextual embeddings to evaluate semantic match?",
+      id: "Tim evaluasi menguji asisten parafrase yang ringkasannya mempertahankan makna persis referensi manusia tetapi hanya berbagi sedikit kata yang sama persis, sehingga metrik n-gram seperti BLEU memberi skor rendah. Metrik otomatis mana yang membandingkan contextual embeddings untuk menilai kemiripan makna?"
+    },
+    options: [
+      { en: "BLEU alone", id: "BLEU saja" },
+      { en: "BERTScore", id: "BERTScore" },
+      { en: "Output token count", id: "Jumlah output token" },
+      { en: "Inference latency", id: "Latensi inference" }
+    ],
+    answer: 1,
+    why: {
+      en: "BERTScore compares contextual embeddings between generated and reference tokens, making it effective for paraphrases with low literal word overlap. (To verify factual support against a source document, pair semantic checks with grounding evaluation.)",
+      id: "BERTScore membandingkan representasi kontekstual (embeddings) antar token output dan referensi, sehingga akurat menilai parafrase yang sedikit berbagi kata persis. (Untuk memeriksa bukti fakta terhadap sumber, lengkapi dengan pengecekan grounding.)"
+    },
+    wrong: [
+      { en: "BLEU relies on literal n-gram precision overlap and unfairly penalizes valid paraphrases that use different wording.", id: "BLEU mengandalkan kecocokan persis n-gram sehingga memberi skor buruk pada parafrase yang berbeda pilihan kata." },
+      { en: "", id: "" },
+      { en: "Token count measures text length rather than semantic similarity to a reference summary.", id: "Jumlah token hanya mengukur panjang teks, bukan kemiripan makna terhadap referensi." },
+      { en: "Inference latency measures response speed rather than semantic quality.", id: "Latensi inference mengukur kecepatan respons, bukan kualitas makna teks." }
+    ],
+    keywords: [
+      ["preserve the exact meaning", "mempertahankan makna yang sama", "Kemiripan makna semantik → BERTScore"],
+      ["share very few identical words", "sedikit kata yang sama (parafrase)", "BLEU/n-gram lemah di parafrase; BERTScore pakai contextual embeddings"]
+    ],
+    tip: {
+      en: "Paraphrase with low word overlap → BERTScore (contextual embeddings); Literal n-gram precision → BLEU; Reference coverage → ROUGE",
+      id: "Parafrase sedikit kata sama → BERTScore (kemiripan makna); Presisi n-gram → BLEU; Cakupan referensi → ROUGE"
+    },
+    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+  },
+  {
+    id: "aq-15",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "A customer-service RAG chatbot receives a question about international shipping times, but replies by accurately quoting the company's 30-day refund policy from the retrieved handbook. Under Amazon Bedrock Guardrails contextual grounding checks, which score should suffer?",
+      id: "Chatbot RAG layanan pelanggan menerima pertanyaan tentang lama pengiriman internasional, tetapi membalas dengan mengutip akurat kebijakan pengembalian 30 hari dari buku panduan yang diambil. Pada contextual grounding check Amazon Bedrock Guardrails, skor mana yang seharusnya turun?"
+    },
+    options: [
+      { en: "Model throughput", id: "Throughput model" },
+      { en: "Training label balance", id: "Keseimbangan label training" },
+      { en: "Relevance", id: "Relevance" },
+      { en: "Grounding solely because the answer is off topic", id: "Grounding semata-mata karena jawabannya melenceng" }
+    ],
+    answer: 2,
+    why: {
+      en: "Contextual grounding in Bedrock Guardrails evaluates two separate dimensions: Grounding checks whether claims are supported by the supplied source, while Relevance checks whether the answer actually addresses the user's question. Here the refund quote is supported by the source (grounded) but fails to answer the shipping-time question (low relevance).",
+      id: "Contextual grounding di Bedrock Guardrails menilai dua hal terpisah: Grounding memeriksa dukungan bukti di sumber, sedangkan Relevance memeriksa apakah jawaban benar-benar menjawab pertanyaan pengguna. Kutipan refund didukung sumber, tetapi melenceng dari pertanyaan pengiriman sehingga skor Relevance yang turun."
+    },
+    wrong: [
+      { en: "Model throughput measures token processing capacity, not whether an answer addresses the user's question.", id: "Throughput mengukur kapasitas pemrosesan token, bukan kesesuaian jawaban dengan pertanyaan." },
+      { en: "Training label balance is a dataset preparation property, not a Bedrock Guardrails contextual grounding check score.", id: "Keseimbangan label adalah sifat dataset latih, bukan skor pemeriksaan contextual grounding." },
+      { en: "", id: "" },
+      { en: "Grounding specifically checks factual support in the provided source passage—here the quote accurately reflects the handbook, so Relevance (not grounding) flags the off-topic reply.", id: "Grounding khusus memeriksa apakah isi jawaban didukung sumber—kutipan di sini akurat sesuai buku panduan, jadi yang menangkap jawaban melenceng adalah Relevance." }
+    ],
+    keywords: [
+      ["accurately quoting the company's 30-day refund policy", "kutipan didukung sumber", "Didukung sumber = Grounding tinggi"],
+      ["question about international shipping times", "pertanyaan tentang lama pengiriman", "Tidak menjawab pertanyaan = skor Relevance turun"]
+    ],
+    tip: {
+      en: "Supported by source → Grounding | Actually answers the user's question → Relevance (a grounded answer can still be off topic)",
+      id: "Didukung sumber → Grounding | Menjawab pertanyaan user → Relevance (didukung sumber belum tentu relevan)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+  },
+  {
+    id: "aq-16",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "Human annotators repeatedly disagree when labeling audio samples from speakers with one regional accent, and the speech model's performance for that group is weak. What should the ML team do FIRST?",
+      id: "Para pelabel manusia berulang kali tidak sepakat saat melabeli sampel audio dari penutur beraksen daerah tertentu, dan performa model suara pada kelompok itu lemah. Apa yang harus dilakukan tim ML PERTAMA KALI?"
+    },
+    options: [
+      { en: "Immediately switch to a much larger model without inspecting the data", id: "Langsung ganti ke model jauh lebih besar tanpa memeriksa data" },
+      { en: "Drop all audio samples from that regional accent from the dataset", id: "Hapus semua sampel audio dari aksen daerah tersebut dari dataset" },
+      { en: "Report only overall aggregate accuracy across all accents combined", id: "Laporkan hanya akurasi keseluruhan gabungan lintas semua aksen" },
+      { en: "Perform a human label quality audit and compare subgroup error rates", id: "Lakukan audit kualitas label manusia dan bandingkan tingkat galat per kelompok (subgroup)" }
+    ],
+    answer: 3,
+    why: {
+      en: "When annotators disagree on a subgroup, inconsistent ground-truth labels directly degrade fairness and accuracy. Inspecting label quality and comparing subgroup error rates diagnoses the root cause before changing model architecture or size.",
+      id: "Saat pelabel tidak konsisten pada satu kelompok, kualitas label yang buruk langsung menurunkan keadilan dan akurasi. Audit kualitas label dan perbandingan galat per subkelompok menemukan akar masalah sebelum menyalahkan ukuran model."
+    },
+    wrong: [
+      { en: "Scaling up model size cannot fix inconsistent or noisy ground-truth training labels.", id: "Memperbesar model tidak memperbaiki label data latih yang tidak konsisten." },
+      { en: "Dropping the affected subgroup excludes real users and worsens dataset inclusivity and fairness.", id: "Membuang sampel kelompok tersebut justru mengurangi inklusivitas dan memperburuk keadilan bagi pengguna nyata." },
+      { en: "Reporting only overall accuracy hides the subgroup failure rather than fixing it.", id: "Melaporkan akurasi keseluruhan saja hanya menyembunyikan kegagalan pada subkelompok tersebut." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["annotators repeatedly disagree when labeling", "pelabel tidak sepakat", "Perlu audit kualitas label terlebih dulu"],
+      ["one regional accent", "satu kelompok aksen daerah", "Bandingkan galat per subkelompok (subgroup error analysis)"]
+    ],
+    tip: {
+      en: "Label disagreement or weak subgroup performance → Audit label quality & subgroup error rates before blaming model size",
+      id: "Label tak konsisten / kelompok lemah → Audit kualitas label & galat per kelompok dulu sebelum ganti ukuran model"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+  },
+  {
+    id: "aq-17",
+    domain: 4,
+    task: "4.2",
+    q: {
+      en: "A product team downloads a popular open-weight foundation model that has no documented intended use, unclear training data sources, and an unverified commercial license. What is the MOST responsible step before deploying it in a customer product?",
+      id: "Tim produk mengunduh foundation model open-weight populer yang belum memiliki dokumentasi intended use, asal data latihnya tidak jelas, dan lisensi komersialnya belum diverifikasi. Langkah paling bertanggung jawab apa yang harus dilakukan sebelum men-deploy-nya ke produk pelanggan?"
+    },
+    options: [
+      { en: "Verify the model license and data provenance, and document intended uses and limitations in a Model Card", id: "Verifikasi lisensi model serta asal data latih, lalu dokumentasikan tujuan pemakaian dan batasannya di Model Card" },
+      { en: "Assume commercial use is permitted simply because the weights are downloadable", id: "Anggap penggunaan komersial otomatis diizinkan karena bobot model bisa diunduh" },
+      { en: "Assume open weights guarantee fairness and zero bias", id: "Anggap bobot terbuka otomatis menjamin keadilan dan bebas bias" },
+      { en: "Publish only the model parameter count as governance documentation", id: "Publikasikan hanya jumlah parameter model sebagai dokumentasi tata kelola" }
+    ],
+    answer: 0,
+    why: {
+      en: "Open weights alone do not establish acceptable commercial licensing, data provenance, or fairness. Responsible governance requires reviewing the license and training sources, documenting limitations in a Model Card (e.g., SageMaker Model Cards), and giving users a path to challenge outputs.",
+      id: "Bobot terbuka saja tidak otomatis berarti lisensi komersial aman atau data latihnya jelas. Tim harus memeriksa lisensi dan asal data, mencatat batas serta risikonya di Model Card, dan menyiapkan jalur koreksi bagi pengguna."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Downloadable weights can still carry non-commercial or restrictive license terms that prohibit production product use.", id: "Bobot yang bisa diunduh tetap bisa terikat lisensi non-komersial atau syarat ketat." },
+      { en: "Open-weight models can still reflect training-data bias and safety risks just like proprietary models.", id: "Model open-weight tetap bisa mengandung bias dan risiko keamanan dari data latihnya." },
+      { en: "Parameter count alone does not communicate intended use, evaluation performance, provenance, or ethical limitations.", id: "Jumlah parameter saja tidak menjelaskan tujuan pemakaian, asal data, hasil uji, atau batasan risiko." }
+    ],
+    keywords: [
+      ["open-weight foundation model", "model open-weight", "Bobot terbuka belum tentu bebas lisensi atau bebas bias"],
+      ["no documented intended use, unclear training data sources, and an unverified commercial license", "lisensi & asal data belum jelas", "Periksa lisensi, provenance data, dan catat batas di Model Card"]
+    ],
+    tip: {
+      en: "Open weights ≠ commercial permission or fairness; always verify license, data provenance, and record limits in a Model Card",
+      id: "Open weights ≠ bebas pakai komersial/adil; periksa lisensi, asal data, dan catat batasan di Model Card"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+  },
+  {
+    id: "aq-18",
+    domain: 5,
+    task: "5.1",
+    q: {
+      en: "A security team already uses AWS CloudTrail to see which IAM principal called the Amazon Bedrock Converse API, but auditors now require capturing the actual supported prompt inputs and generated responses going forward with strict read restrictions. What should the team configure?",
+      id: "Tim keamanan sudah memakai AWS CloudTrail untuk melihat principal IAM mana yang memanggil API Converse di Amazon Bedrock, tetapi auditor kini mewajibkan pencatatan isi permintaan (prompt) dan jawaban model yang didukung ke depannya dengan pembatasan akses baca yang ketat. Apa yang harus dikonfigurasi tim?"
+    },
+    options: [
+      { en: "Rely on AWS CloudTrail event history alone", id: "Andalkan riwayat event AWS CloudTrail saja" },
+      { en: "Enable Amazon Bedrock model invocation logging and restrict access to the destination logs", id: "Aktifkan Amazon Bedrock model invocation logging dan batasi izin akses ke log tujuannya" },
+      { en: "Enable AWS Config configuration snapshots", id: "Aktifkan snapshot konfigurasi AWS Config" },
+      { en: "Download reports from AWS Artifact", id: "Unduh laporan dari AWS Artifact" }
+    ],
+    answer: 1,
+    why: {
+      en: "AWS CloudTrail records API control/call metadata (who called Converse and when), whereas Amazon Bedrock model invocation logging separately captures supported model request and response payloads to S3 or CloudWatch Logs—and those logs must be strictly access-controlled because they may contain sensitive user inputs.",
+      id: "AWS CloudTrail mencatat metadata panggilan API (siapa memanggil API dan kapan), sedangkan Amazon Bedrock model invocation logging secara terpisah merekam isi prompt dan jawaban model ke S3/CloudWatch—dan akses ke log ini wajib dibatasi ketat karena bisa memuat data sensitif."
+    },
+    wrong: [
+      { en: "CloudTrail event history records API metadata (caller identity, timestamp, API name) rather than full model prompt and response content.", id: "CloudTrail hanya mencatat jejak panggilan API (siapa & kapan), bukan isi percakapan prompt dan jawaban model." },
+      { en: "", id: "" },
+      { en: "AWS Config tracks AWS resource configuration changes over time, not model invocation prompt/response payloads.", id: "AWS Config melacak perubahan konfigurasi resource AWS, bukan isi prompt dan jawaban model." },
+      { en: "AWS Artifact provides AWS's own third-party compliance reports rather than logging your application's Bedrock prompts and outputs.", id: "AWS Artifact berisi laporan kepatuhan resmi AWS, bukan pencatat interaksi prompt/jawaban aplikasimu." }
+    ],
+    keywords: [
+      ["already uses AWS CloudTrail to see which IAM principal called", "CloudTrail hanya catat siapa memanggil API", "Jejak API berbeda dari isi interaksi"],
+      ["capturing the actual supported prompt inputs and generated responses", "merekam isi prompt dan jawaban model", "Aktifkan Bedrock model invocation logging + batasi akses"]
+    ],
+    tip: {
+      en: "Who called Bedrock API → CloudTrail | Capture prompt & response content → Bedrock model invocation logging (restrict access!)",
+      id: "Siapa panggil API → CloudTrail | Rekam isi prompt & jawaban → Bedrock model invocation logging (batasi akses!)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+  },
+  {
+    id: "aq-19",
+    domain: 5,
+    task: "5.2",
+    q: {
+      en: "A company transitions its generative AI application from invoking an existing pre-trained third-party foundation model via API to fine-tuning that model on proprietary company datasets. Under the AWS Generative AI Security Scoping Matrix, which scope transition applies?",
+      id: "Sebuah perusahaan memindahkan aplikasi GenAI-nya dari sekadar memanggil foundation model pihak ketiga pre-trained lewat API menjadi melakukan fine-tuning model tersebut dengan dataset internal perusahaan. Dalam AWS Generative AI Security Scoping Matrix, perpindahan scope mana yang terjadi?"
+    },
+    options: [
+      { en: "Scope 1 to Scope 2", id: "Scope 1 ke Scope 2" },
+      { en: "Scope 3 to Scope 5", id: "Scope 3 ke Scope 5" },
+      { en: "Scope 3 to Scope 4", id: "Scope 3 ke Scope 4" },
+      { en: "Scope 4 to Scope 5", id: "Scope 4 ke Scope 5" }
+    ],
+    answer: 2,
+    why: {
+      en: "In the Generative AI Security Scoping Matrix, Scope 3 covers building an application that invokes an existing pre-trained model, Scope 4 covers customizing/fine-tuning a model with your own data, and Scope 5 covers training a model from scratch—so moving from invoking to fine-tuning is Scope 3 to Scope 4, requiring a security responsibility reassessment.",
+      id: "Dalam Generative AI Security Scoping Matrix, Scope 3 adalah memakai model pre-trained di aplikasimu, Scope 4 adalah mengkustomisasi/fine-tuning model dengan data sendiri, dan Scope 5 adalah melatih dari nol—jadi peralihan ke fine-tuning adalah Scope 3 ke Scope 4."
+    },
+    wrong: [
+      { en: "Scope 1 (consumer app) to Scope 2 (enterprise app) involves off-the-shelf SaaS/enterprise apps rather than building and fine-tuning models.", id: "Scope 1 (consumer app) ke Scope 2 (enterprise app) adalah aplikasi siap pakai, bukan memanggil lalu fine-tuning model." },
+      { en: "Scope 5 applies to training a foundation model from scratch, not fine-tuning an existing third-party model.", id: "Scope 5 berlaku untuk melatih model dari nol (self-trained), bukan fine-tuning model yang sudah ada." },
+      { en: "", id: "" },
+      { en: "The company started at Scope 3 (using an existing pre-trained model) and moved to Scope 4 (fine-tuning), not from Scope 4 to Scope 5.", id: "Perusahaan berangkat dari Scope 3 (memakai model pre-trained) menuju Scope 4 (fine-tuning), bukan dari 4 ke 5." }
+    ],
+    keywords: [
+      ["invoking an existing pre-trained third-party foundation model", "memakai model pre-trained yang sudah ada", "Scope 3 pada Scoping Matrix"],
+      ["fine-tuning that model on proprietary company datasets", "fine-tuning dengan data sendiri", "Scope 4 → peralihan Scope 3 ke Scope 4"]
+    ],
+    tip: {
+      en: "Scoping Matrix: Scope 3 = consume pre-trained FM → Scope 4 = fine-tune/customize FM → Scope 5 = train from scratch",
+      id: "Scoping Matrix: Scope 3 = pakai model jadi → Scope 4 = fine-tune → Scope 5 = latih dari nol"
+    },
+    source: "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+  },
+  {
+    id: "aq-20",
+    domain: 5,
+    task: "5.2",
+    q: {
+      en: "An organization published a written AI data governance policy, but scheduled compliance reviews are routinely missed and reviewers apply inconsistent judgment because they were never trained. Which governance action BEST turns the policy into a reliable routine?",
+      id: "Sebuah organisasi sudah menerbitkan dokumen kebijakan data governance AI, tetapi tinjauan kepatuhan berkala sering terlewat dan para peninjau menerapkan standar berbeda-beda karena belum pernah dilatih. Tindakan tata kelola mana yang PALING tepat mengubah kebijakan itu menjadi rutinitas yang andal?"
+    },
+    options: [
+      { en: "Increase the LLM context window length", id: "Perbesar panjang context window LLM" },
+      { en: "Enable global cross-Region inference routing", id: "Aktifkan perutean global cross-Region inference" },
+      { en: "Switch to a foundation model with more parameters", id: "Ganti ke foundation model dengan jumlah parameter lebih besar" },
+      { en: "Assign a review owner with a fixed cadence, train reviewers, and record completions and exceptions", id: "Tetapkan penanggung jawab review beserta jadwal rutin, latih para peninjau, serta catat penyelesaian dan pengecualian" }
+    ],
+    answer: 3,
+    why: {
+      en: "Written policies alone do not ensure governance compliance. Naming a clear review owner, enforcing a review cadence, training reviewers on consistent standards, and recording completions and exceptions turns policy into operational practice.",
+      id: "Dokumen kebijakan saja tidak menjamin kepatuhan berjalan. Menetapkan penanggung jawab review, jadwal tinjauan berkala, pelatihan reviewer, dan pencatatan penyelesaian serta pengecualian mengubah kebijakan menjadi rutinitas nyata."
+    },
+    wrong: [
+      { en: "A longer context window changes model input capacity and does not fix missed human governance reviews or reviewer training.", id: "Context window lebih panjang tidak menyelesaikan jadwal review yang terlewat atau kurangnya pelatihan peninjau." },
+      { en: "Global inference routing manages request throughput across Regions and can even complicate residency rules; it does not operationalize governance reviews.", id: "Perutean global hanya mengelola kapasitas lintas Region dan tidak membenahi jadwal review maupun pelatihan tim." },
+      { en: "More model parameters do not substitute for organizational governance ownership, review schedules, and staff training.", id: "Model dengan parameter lebih banyak tidak menggantikan penanggung jawab review dan pelatihan staf." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["scheduled compliance reviews are routinely missed", "tinjauan berkala sering terlewat", "Butuh penanggung jawab (review owner) & jadwal rutin (cadence)"],
+      ["reviewers apply inconsistent judgment because they were never trained", "peninjau belum dilatih", "Latih reviewer & catat penyelesaian/pengecualian"]
+    ],
+    tip: {
+      en: "Turn AI governance policy into routine checks → Name a review owner, set a review cadence, train reviewers, record exceptions",
+      id: "Ubah kebijakan tata kelola jadi rutinitas → Tetapkan penanggung jawab, jadwal rutin, latih reviewer, catat pengecualian"
+    },
+    source: "https://aws.amazon.com/what-is/data-governance/"
   }
 ];

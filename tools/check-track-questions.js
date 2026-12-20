@@ -10,10 +10,10 @@ const PRESETS = {
     label: 'AIF-C01',
     file: 'questions.js',
     global: 'QUESTIONS',
-    minTotal: 100,
+    minTotal: 130,
     minTask: 3,
     maxAnswerDiff: 2,
-    domainMins: { 1: 15, 2: 17, 3: 21, 4: 11, 5: 11 },
+    domainMins: { 1: 25, 2: 30, 3: 35, 4: 18, 5: 18 },
     tasks: [
       '1.1', '1.2', '1.3',
       '2.1', '2.2', '2.3',
@@ -372,6 +372,12 @@ questions.forEach((item, idx) => {
   } else {
     checkNoLetterRef(tag, 'tip.en', item.tip.en);
     checkNoLetterRef(tag, 'tip.id', item.tip.id);
+  }
+
+  if (item.source !== undefined) {
+    if (!isNonEmptyStr(item.source) || !/^https:\/\/\S+$/i.test(item.source.trim())) {
+      errors.push(`${tag} optional source must be a valid https:// URL string`);
+    }
   }
 });
 

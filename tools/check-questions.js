@@ -19,7 +19,7 @@ if (!Array.isArray(questions)) {
 }
 
 const errors = [];
-const DOMAIN_MINS = { 1: 15, 2: 17, 3: 21, 4: 11, 5: 11 };
+const DOMAIN_MINS = { 1: 25, 2: 30, 3: 35, 4: 18, 5: 18 };
 const ALL_TASKS = [
   '1.1', '1.2', '1.3',
   '2.1', '2.2', '2.3',
@@ -139,10 +139,16 @@ questions.forEach((item, idx) => {
   if (!item.tip || !isNonEmptyStr(item.tip.en) || !isNonEmptyStr(item.tip.id)) {
     errors.push(`${tag} tip.en and tip.id must both be non-empty strings`);
   }
+
+  if (item.source !== undefined) {
+    if (!isNonEmptyStr(item.source) || !/^https:\/\/\S+$/i.test(item.source.trim())) {
+      errors.push(`${tag} optional source must be a valid https:// URL string`);
+    }
+  }
 });
 
-if (questions.length < 100) {
-  errors.push(`Total questions (${questions.length}) is below minimum 100`);
+if (questions.length < 130) {
+  errors.push(`Total questions (${questions.length}) is below minimum 130`);
 }
 
 for (const [dom, min] of Object.entries(DOMAIN_MINS)) {
