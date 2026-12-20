@@ -1360,5 +1360,1197 @@ window.SAA_QUESTIONS = [
       en: 'Download AWS compliance docs/BAA → AWS Artifact; Automate ongoing audit evidence → AWS Audit Manager.',
       id: 'Unduh laporan compliance/BAA AWS → AWS Artifact; Kumpulkan bukti audit otomatis → AWS Audit Manager.'
     }
+  },
+
+  // ===================== DOMAIN 2: Design Resilient Architectures (35 questions) =====================
+  {
+    id: 'saa-d2-01',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An online ticket platform experiences unpredictable 20x surges in booking requests during concert launches. Currently, the web tier calls the order-processing EC2 backend synchronously, causing timeouts and dropped orders whenever the backend cannot keep up. How should a solutions architect decouple these tiers for maximum resilience with the LEAST operational overhead?',
+      id: 'Sebuah platform tiket online mengalami lonjakan request pemesanan 20x lipat tak terduga saat peluncuran konser. Saat ini web tier memanggil backend pemroses pesanan EC2 secara sinkron, menyebabkan timeout dan pesanan hilang saat backend kewalahan. Bagaimana cara memisahkan (decouple) kedua tier ini agar paling tangguh dengan beban operasional PALING kecil?'
+    },
+    options: [
+      { en: 'Place an Amazon SQS queue between the web tier and the order-processing Auto Scaling group, and scale worker instances based on queue depth.', id: 'Letakkan antrean Amazon SQS di antara web tier dan Auto Scaling group pemroses pesanan, lalu scale instance worker berdasarkan panjang antrean.' },
+      { en: 'Double the instance size of the web servers and increase the HTTP request timeout on the Application Load Balancer to 10 minutes.', id: 'Gandakan ukuran instance web server dan perpanjang HTTP request timeout di Application Load Balancer menjadi 10 menit.' },
+      { en: 'Install a self-managed message broker on a single large EC2 instance between the two tiers.', id: 'Pasang message broker yang dikelola sendiri di satu instance EC2 besar di antara kedua tier.' },
+      { en: 'Write orders to local EBS volumes on the web servers and copy them every 15 minutes using rsync.', id: 'Tulis pesanan ke volume EBS lokal di web server lalu salin setiap 15 menit memakai rsync.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon SQS is a fully managed queue that buffers sudden traffic spikes, decouples producers from consumers so no orders are dropped, and provides queue-depth metrics to scale backend workers independently.',
+      id: 'Amazon SQS adalah antrean terkelola penuh yang meredam lonjakan traffic mendadak, memisahkan produser dari konsumer agar tidak ada pesanan hilang, serta menyediakan metrik panjang antrean untuk scaling worker secara independen.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Vertical scaling and long synchronous timeouts still leave the tiers tightly coupled and vulnerable to dropped connections during 20x spikes.', id: 'Vertical scaling dan timeout sinkron yang panjang tetap membuat kedua tier terikat erat dan rentan timeout saat lonjakan 20x.' },
+      { en: 'A single self-managed EC2 broker introduces a single point of failure and unnecessary operational overhead.', id: 'Broker mandiri di satu EC2 menciptakan single point of failure dan beban perawatan tambahan.' },
+      { en: 'Storing orders on local EBS volumes risks data loss if a web server terminates and fails to decouple reliably.', id: 'Menyimpan pesanan di EBS lokal web server berisiko kehilangan data bila server mati.' }
+    ],
+    keywords: [
+      ['unpredictable 20x surges', 'lonjakan traffic mendadak', 'Butuh buffer antrean Amazon SQS'],
+      ['decouple these tiers', 'pisahkan web tier & worker', 'SQS + Auto Scaling berdasarkan panjang antrean']
+    ],
+    tip: {
+      en: 'Buffer spikes & decouple web tier from async workers → Amazon SQS + Auto Scaling.',
+      id: 'Redam lonjakan & pisahkan web tier dari worker asinkron → Amazon SQS + Auto Scaling.'
+    }
+  },
+  {
+    id: 'saa-d2-02',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A financial ledger microservice processes account debits and credits where events for the same account must be processed strictly in exact arrival order and never duplicated. Peak throughput reaches 5,000 transactions per second. Which Amazon SQS configuration should the architect select?',
+      id: 'Sebuah microservice buku besar keuangan memproses debit dan kredit akun di mana event untuk akun yang sama wajib diproses tepat sesuai urutan kedatangan dan tidak boleh terduplikasi. Puncak throughput mencapai 5.000 transaksi per detik. Konfigurasi Amazon SQS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'An SQS Standard queue with message timestamps sorted inside the consumer application.', id: 'SQS Standard queue dengan pengurutan timestamp pesan di dalam aplikasi konsumer.' },
+      { en: 'An SQS FIFO queue using AccountId as the MessageGroupId, with High Throughput for FIFO queues enabled.', id: 'SQS FIFO queue yang memakai AccountId sebagai MessageGroupId, dengan fitur High Throughput for FIFO queues aktif.' },
+      { en: 'A default SQS FIFO queue without batching or high throughput mode, because FIFO queues always provide unlimited throughput.', id: 'SQS FIFO queue default tanpa batching atau high throughput mode, karena FIFO queue selalu memiliki throughput tak terbatas.' },
+      { en: 'An Amazon SNS Standard topic delivering directly to EC2 workers.', id: 'Topik Amazon SNS Standard yang mengirim langsung ke worker EC2.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'SQS FIFO guarantees strict first-in-first-out ordering per MessageGroupId and exactly-once processing. Standard FIFO queues have default throughput limits (300 API calls/s, or 3,000/s with batching), so enabling High Throughput for FIFO queues is required to handle 5,000 TPS.',
+      id: 'SQS FIFO menjamin urutan ketat per MessageGroupId dan pemrosesan exactly-once. FIFO standar punya batas throughput default (300 panggilan API/dtk, atau 3.000/dtk dengan batching), sehingga wajib mengaktifkan High Throughput for FIFO queues untuk 5.000 TPS.'
+    },
+    wrong: [
+      { en: 'SQS Standard provides best-effort ordering and at-least-once delivery, which can reorder or duplicate financial transactions.', id: 'SQS Standard hanya memberi urutan best-effort dan at-least-once sehingga transaksi bisa tertukar atau ganda.' },
+      { en: '', id: '' },
+      { en: 'Default SQS FIFO queues do NOT have unlimited throughput; without high throughput mode they are limited to 300 messages/s (3,000/s batched).', id: 'SQS FIFO default TIDAK memiliki throughput tak terbatas; tanpa high throughput mode batasnya 300 pesan/dtk (3.000/dtk batched).' },
+      { en: 'SNS Standard does not guarantee strict ordering, deduplication, or durable queuing.', id: 'SNS Standard tidak menjamin urutan ketat, deduplikasi, maupun antrean persisten.' }
+    ],
+    keywords: [
+      ['strictly in exact arrival order and never duplicated', 'urutan ketat & exactly-once', 'Pilih SQS FIFO queue'],
+      ['5,000 transactions per second', 'melebihi batas default FIFO', 'Aktifkan High Throughput for FIFO queues']
+    ],
+    tip: {
+      en: 'Strict ordering + exactly-once → SQS FIFO (enable High Throughput mode when exceeding default FIFO TPS limits).',
+      id: 'Urutan ketat + exactly-once → SQS FIFO (aktifkan High Throughput mode jika melebihi batas TPS default).'
+    }
+  },
+  {
+    id: 'saa-d2-03',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An image-processing worker polls an Amazon SQS queue. Each large image takes up to 90 seconds to process, while the queue Visibility Timeout is still at the default 30 seconds. As a result, images are processed multiple times concurrently, and malformed files loop endlessly blocking workers. Which two changes fix both issues?',
+      id: 'Sebuah worker pemroses gambar mengambil pesan dari antrean Amazon SQS. Setiap gambar besar butuh hingga 90 detik untuk diproses, sedangkan Visibility Timeout antrean masih di default 30 detik. Akibatnya gambar diproses berulang kali bersamaan, dan file rusak terus berputar tanpa henti. Dua perubahan mana yang memperbaiki kedua masalah ini?'
+    },
+    options: [
+      { en: 'Decrease the Visibility Timeout to 10 seconds and enable Short Polling.', id: 'Turunkan Visibility Timeout menjadi 10 detik dan aktifkan Short Polling.' },
+      { en: 'Switch from SQS to Amazon SNS so messages are deleted immediately on delivery.', id: 'Pindah dari SQS ke Amazon SNS agar pesan langsung terhapus saat dikirim.' },
+      { en: 'Increase the SQS Visibility Timeout above 90 seconds (for example, 120–180 seconds) and configure a Dead-Letter Queue (DLQ) with a redrive policy (maxReceiveCount).', id: 'Naikkan SQS Visibility Timeout di atas 90 detik (misalnya 120–180 detik) dan konfigurasikan Dead-Letter Queue (DLQ) dengan redrive policy (maxReceiveCount).' },
+      { en: 'Increase the SQS Message Retention Period to 14 days and disable message deletion.', id: 'Perpanjang SQS Message Retention Period menjadi 14 hari dan matikan penghapusan pesan.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'When processing exceeds the Visibility Timeout, SQS makes the message visible to other workers again, causing duplicate processing. Setting Visibility Timeout longer than max processing time stops premature redelivery, and a DLQ isolates malformed messages after maxReceiveCount failures.',
+      id: 'Saat pemrosesan lebih lama dari Visibility Timeout, pesan muncul lagi di antrean dan diambil worker lain sehingga diproses ganda. Menaikkan Visibility Timeout di atas waktu proses mencegah pemrosesan ganda, dan DLQ mengisolasi pesan rusak setelah gagal sebanyak maxReceiveCount.'
+    },
+    wrong: [
+      { en: 'Lowering Visibility Timeout makes duplicate processing even worse, and short polling increases empty receive calls.', id: 'Menurunkan Visibility Timeout justru memperparah pemrosesan ganda, dan short polling menambah biaya request kosong.' },
+      { en: 'SNS is pub/sub without durable pull-based worker queuing or DLQ inspection for worker retry cycles.', id: 'SNS bukan pull-based queue yang cocok untuk antrean worker gambar berdurasi panjang.' },
+      { en: '', id: '' },
+      { en: 'Message Retention Period controls how long unprocessed messages live in the queue, not duplicate in-flight processing or poison-pill isolation.', id: 'Message Retention Period hanya mengatur lama simpan pesan, bukan mencegah pemrosesan ganda atau pesan rusak.' }
+    ],
+    keywords: [
+      ['takes up to 90 seconds to process, while the queue Visibility Timeout is still at the default 30 seconds', 'waktu proses > visibility timeout', 'Naikkan Visibility Timeout di atas waktu proses'],
+      ['malformed files loop endlessly', 'pesan rusak berulang terus', 'Pasang Dead-Letter Queue (DLQ) + maxReceiveCount']
+    ],
+    tip: {
+      en: 'SQS duplicate processing → Raise Visibility Timeout (> worker duration); Poison messages → Attach SQS DLQ.',
+      id: 'Pesan SQS diproses ganda → Naikkan Visibility Timeout (> lama proses); Pesan rusak → Pasang SQS DLQ.'
+    }
+  },
+  {
+    id: 'saa-d2-04',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'When a customer places an order on an e-commerce site, three independent microservices—Billing, Inventory, and Shipping Analytics—must each receive a copy of the order event and process it asynchronously at their own pace without losing messages if one service is temporarily down. Which messaging pattern should the architect implement?',
+      id: 'Saat pelanggan memesan di situs e-commerce, tiga microservice independen—Billing, Inventory, dan Shipping Analytics—masing-masing harus menerima salinan event pesanan dan memprosesnya secara asinkron sesuai kecepatan sendiri tanpa kehilangan pesan jika satu layanan sempat mati. Pola messaging mana yang harus diterapkan?'
+    },
+    options: [
+      { en: 'Have all three microservices poll the exact same single Amazon SQS queue.', id: 'Buat ketiga microservice mengambil pesan dari satu antrean Amazon SQS yang sama.' },
+      { en: 'Have the checkout service make three sequential synchronous HTTP POST calls to each microservice.', id: 'Buat layanan checkout melakukan tiga panggilan HTTP POST sinkron berurutan ke tiap microservice.' },
+      { en: 'Store orders in an Amazon ElastiCache Memcached cluster and have each microservice scan the cache.', id: 'Simpan pesanan di cluster Amazon ElastiCache Memcached lalu biarkan tiap microservice memindai cache.' },
+      { en: 'Publish each order event to an Amazon SNS topic that fans out to three dedicated Amazon SQS queues, one per microservice.', id: 'Publikasikan setiap event pesanan ke satu topik Amazon SNS yang melakukan fan-out ke tiga antrean Amazon SQS terpisah, satu untuk tiap microservice.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'The SNS fan-out to SQS pattern delivers a copy of each published message to multiple independent SQS queues simultaneously. Each microservice consumes and scales at its own pace and retains messages durably in its queue during outages.',
+      id: 'Pola SNS fan-out ke SQS mengirimkan salinan setiap pesan ke beberapa antrean SQS terpisah secara bersamaan. Tiap microservice memproses dan melakukan scaling sendiri-sendiri serta pesan tetap aman di antrean saat ada gangguan.'
+    },
+    wrong: [
+      { en: 'In a single SQS queue, once one microservice reads and deletes a message, the other two microservices will never receive it.', id: 'Pada satu antrean SQS yang sama, begitu satu microservice memproses dan menghapus pesan, dua layanan lain tidak akan menerimanya.' },
+      { en: 'Synchronous sequential HTTP calls tightly couple checkout to all three services and drop updates if any service is down.', id: 'Panggilan HTTP sinkron mengikat erat checkout dengan ketiga layanan dan gagal bila salah satu mati.' },
+      { en: 'Memcached is a volatile cache, not a durable event delivery or queuing mechanism.', id: 'Memcached adalah cache sementara di memori, bukan mekanisme pengiriman event yang tahan lama.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['three independent microservices', 'satu event ke banyak konsumer', 'Pola SNS fan-out ke beberapa SQS queue'],
+      ['process it asynchronously at their own pace without losing messages', 'asinkron + tahan gangguan tiap service', 'Masing-masing service punya SQS queue sendiri']
+    ],
+    tip: {
+      en: 'One event → multiple independent async microservices → SNS fan-out to dedicated SQS queues.',
+      id: 'Satu event → banyak microservice asinkron independen → SNS fan-out ke masing-masing SQS queue.'
+    }
+  },
+  {
+    id: 'saa-d2-05',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A company wants to trigger different downstream workflows whenever support tickets are updated in Zendesk (a third-party SaaS partner) and whenever specific custom application events occur, routing messages based on JSON attributes without writing custom webhook polling servers. Which AWS service is BEST suited for this?',
+      id: 'Sebuah perusahaan ingin memicu workflow hilir berbeda setiap kali tiket dukungan diperbarui di Zendesk (mitra SaaS pihak ketiga) serta saat muncul event aplikasi kustom tertentu, dengan merutekan pesan berdasarkan atribut JSON tanpa menulis server webhook polling sendiri. Layanan AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon EventBridge with a partner event bus and content-based event rules.', id: 'Amazon EventBridge dengan partner event bus dan aturan event berbasis konten.' },
+      { en: 'Amazon SQS FIFO queue polling Zendesk via Long Polling.', id: 'Amazon SQS FIFO queue yang mem-poll Zendesk memakai Long Polling.' },
+      { en: 'Amazon Kinesis Video Streams.', id: 'Amazon Kinesis Video Streams.' },
+      { en: 'Amazon EC2 Auto Scaling scheduled actions.', id: 'Amazon EC2 Auto Scaling scheduled actions.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon EventBridge natively integrates with supported SaaS partners (including Zendesk, Datadog, Shopify, and others) via partner event buses and routes AWS, SaaS, and custom events using rich JSON content-filtering rules.',
+      id: 'Amazon EventBridge terintegrasi langsung dengan mitra SaaS (seperti Zendesk, Datadog, Shopify) lewat partner event bus dan merutekan event AWS, SaaS, serta aplikasi kustom memakai aturan filter isi JSON.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'SQS cannot natively ingest partner SaaS webhook streams or perform rich multi-target content-based event bus routing.', id: 'SQS tidak memiliki integrasi partner event bus SaaS maupun routing multi-target berbasis isi JSON seperti EventBridge.' },
+      { en: 'Kinesis Video Streams ingests live video feeds from cameras, not SaaS ticket events.', id: 'Kinesis Video Streams untuk streaming video kamera, bukan event tiket SaaS.' },
+      { en: 'Auto Scaling scheduled actions scale EC2 capacity on a timer, not event-driven SaaS routing.', id: 'Scheduled actions Auto Scaling hanya mengatur kapasitas EC2 terjadwal, bukan event routing SaaS.' }
+    ],
+    keywords: [
+      ['Zendesk (a third-party SaaS partner)', 'integrasi event SaaS pihak ketiga', 'Keunggulan utama Amazon EventBridge'],
+      ['routing messages based on JSON attributes', 'routing berbasis pola JSON', 'Amazon EventBridge event rules']
+    ],
+    tip: {
+      en: 'SaaS partner events + JSON content-based event routing → Amazon EventBridge.',
+      id: 'Event mitra SaaS + routing berbasis atribut JSON → Amazon EventBridge.'
+    }
+  },
+  {
+    id: 'saa-d2-06',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An enterprise is migrating a legacy Java logistics application to AWS under a tight deadline. The application communicates between modules using standard JMS and AMQP protocols via an on-premises ActiveMQ broker, and the codebase cannot be rewritten to use proprietary AWS SDK APIs. Which managed AWS service should replace the self-managed broker?',
+      id: 'Sebuah perusahaan memigrasikan aplikasi logistik Java legacy ke AWS dengan tenggat ketat. Aplikasi berkomunikasi antar modul memakai protokol standar JMS dan AMQP lewat broker ActiveMQ on-premises, dan kode tidak bisa ditulis ulang untuk memakai API SDK AWS. Layanan terkelola AWS mana yang harus menggantikan broker tersebut?'
+    },
+    options: [
+      { en: 'Amazon SQS Standard', id: 'Amazon SQS Standard' },
+      { en: 'Amazon MQ', id: 'Amazon MQ' },
+      { en: 'Amazon EventBridge', id: 'Amazon EventBridge' },
+      { en: 'Amazon SNS', id: 'Amazon SNS' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon MQ is a managed message broker for Apache ActiveMQ and RabbitMQ that supports industry-standard protocols (JMS, AMQP, MQTT, STOMP, OpenWire), letting legacy apps migrate with minimal or zero code changes.',
+      id: 'Amazon MQ adalah message broker terkelola untuk Apache ActiveMQ dan RabbitMQ yang mendukung protokol standar (JMS, AMQP, MQTT, STOMP, OpenWire), sehingga aplikasi legacy bisa migrasi tanpa menulis ulang kode.'
+    },
+    wrong: [
+      { en: 'Amazon SQS uses proprietary AWS HTTPS APIs and requires rewriting AMQP/JMS broker integration code.', id: 'Amazon SQS memakai API AWS tersendiri sehingga memaksa penulisan ulang kode broker JMS/AMQP.' },
+      { en: '', id: '' },
+      { en: 'EventBridge is a serverless JSON event bus, not a JMS/AMQP broker.', id: 'EventBridge adalah event bus JSON serverless, bukan broker JMS/AMQP.' },
+      { en: 'SNS does not speak native AMQP/JMS broker protocols.', id: 'SNS tidak mendukung protokol broker native AMQP/JMS.' }
+    ],
+    keywords: [
+      ['standard JMS and AMQP protocols via an on-premises ActiveMQ broker', 'protokol standar JMS/AMQP/ActiveMQ', 'Pilih Amazon MQ'],
+      ['codebase cannot be rewritten', 'migrasi tanpa ubah kode', 'Amazon MQ menggantikan broker on-premises langsung']
+    ],
+    tip: {
+      en: 'Legacy app using JMS, AMQP, MQTT, ActiveMQ/RabbitMQ without code rewrite → Amazon MQ (not SQS/SNS).',
+      id: 'Aplikasi legacy pakai JMS, AMQP, MQTT, ActiveMQ/RabbitMQ tanpa ubah kode → Amazon MQ (bukan SQS/SNS).'
+    }
+  },
+  {
+    id: 'saa-d2-07',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An insurance claims workflow involves document extraction, fraud scoring, a manual adjuster approval pause that can wait up to 14 days for human sign-off, and automated payout with exact audit history and guaranteed single execution. Which AWS orchestration option should the architect select?',
+      id: 'Sebuah alur klaim asuransi melibatkan ekstraksi dokumen, penilaian fraud, jeda persetujuan manual penilai yang bisa menunggu hingga 14 hari untuk tanda tangan manusia, serta pembayaran otomatis dengan riwayat audit lengkap dan jaminan eksekusi tepat sekali. Opsi orkestrasi AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'A single AWS Lambda function that sleeps while polling for human approval.', id: 'Satu fungsi AWS Lambda yang tidur sambil mem-poll persetujuan manusia.' },
+      { en: 'AWS Step Functions Express Workflows.', id: 'AWS Step Functions Express Workflows.' },
+      { en: 'AWS Step Functions Standard Workflows with a wait-for-callback task token.', id: 'AWS Step Functions Standard Workflows dengan task token wait-for-callback.' },
+      { en: 'Amazon SQS delay queue with a 14-day visibility timeout.', id: 'Antrean delay Amazon SQS dengan visibility timeout 14 hari.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Step Functions Standard Workflows run for up to 1 year, support pause-and-resume human approval via callback task tokens, maintain complete execution audit history, and provide exactly-once execution semantics.',
+      id: 'Step Functions Standard Workflows dapat berjalan hingga 1 tahun, mendukung jeda persetujuan manusia lewat callback task token, menyimpan riwayat audit lengkap, dan menjamin eksekusi exactly-once.'
+    },
+    wrong: [
+      { en: 'AWS Lambda has a hard maximum execution timeout of 15 minutes and cannot sleep for 14 days.', id: 'AWS Lambda punya batas eksekusi maksimum 15 menit sehingga tidak bisa menunggu 14 hari.' },
+      { en: 'Step Functions Express Workflows have a maximum duration of 5 minutes and at-least-once semantics.', id: 'Step Functions Express Workflows maksimal hanya 5 menit dan bersifat at-least-once.' },
+      { en: '', id: '' },
+      { en: 'SQS maximum Visibility Timeout is 12 hours (not 14 days) and does not provide state-machine workflow orchestration.', id: 'Batas maksimum Visibility Timeout SQS adalah 12 jam (bukan 14 hari) dan SQS bukan orkestrator state machine.' }
+    ],
+    keywords: [
+      ['wait up to 14 days for human sign-off', 'workflow panjang & tunggu persetujuan manusia', 'Step Functions Standard Workflows (maks 1 tahun)'],
+      ['exact audit history and guaranteed single execution', 'audit penuh & exactly-once', 'Standard Workflows (bukan Express)']
+    ],
+    tip: {
+      en: 'Step Functions: Standard = up to 1 year, exactly-once, audit history; Express = up to 5 min, high volume, at-least-once.',
+      id: 'Step Functions: Standard = hingga 1 tahun, exactly-once, riwayat audit; Express = hingga 5 mnt, volume tinggi, at-least-once.'
+    }
+  },
+  {
+    id: 'saa-d2-08',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An IoT telemetry pipeline must run a short 3-second multi-step enrichment and validation workflow at a rate of 40,000 executions per second. The steps are idempotent, and cost efficiency is a primary concern. Which Step Functions workflow type should the architect use?',
+      id: 'Sebuah pipeline telemetri IoT harus menjalankan workflow pengayaan dan validasi multi-langkah singkat berdurasi 3 detik pada laju 40.000 eksekusi per detik. Setiap langkah bersifat idempotent, dan efisiensi biaya menjadi prioritas utama. Tipe workflow Step Functions mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'AWS Step Functions Standard Workflows', id: 'AWS Step Functions Standard Workflows' },
+      { en: 'Amazon SWF (Simple Workflow Service)', id: 'Amazon SWF (Simple Workflow Service)' },
+      { en: 'A fleet of EC2 instances running custom cron jobs', id: 'Armada instance EC2 yang menjalankan cron job kustom' },
+      { en: 'AWS Step Functions Express Workflows', id: 'AWS Step Functions Express Workflows' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Step Functions Express Workflows are built for high-volume, short-duration (< 5 minutes) event-processing workloads (over 100,000 events/sec), billed by number of executions and duration rather than per state transition—making them dramatically cheaper than Standard Workflows at 40,000/sec.',
+      id: 'Step Functions Express Workflows dirancang untuk beban volume tinggi berdurasi pendek (< 5 menit) hingga >100.000 event/detik, ditagih berdasarkan jumlah eksekusi dan durasi (bukan per transisi state), sehingga jauh lebih hemat dibanding Standard Workflows.'
+    },
+    wrong: [
+      { en: 'Standard Workflows are billed per state transition and have lower start-rate quotas, making them far more expensive for 40,000 short executions/sec.', id: 'Standard Workflows ditagih per transisi state dan punya batas laju start lebih rendah sehingga jauh lebih mahal untuk 40.000 eksekusi/detik.' },
+      { en: 'Amazon SWF is a legacy service with higher operational effort; Step Functions is the recommended modern orchestrator.', id: 'Amazon SWF adalah layanan lama dengan beban pengelolaan lebih tinggi; Step Functions adalah pilihan modern.' },
+      { en: 'Custom EC2 cron fleets add heavy operational overhead and cannot gracefully handle 40,000 event-driven workflows/sec.', id: 'Cron job di EC2 menambah beban operasional tinggi dan tidak cocok untuk 40.000 event/detik.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['short 3-second multi-step', 'durasi < 5 menit', 'Cocok dengan Step Functions Express'],
+      ['40,000 executions per second', 'volume tinggi & idempotent', 'Step Functions Express Workflows jauh lebih murah']
+    ],
+    tip: {
+      en: 'High-volume (>thousands/sec), short (<5 min), idempotent workflows → Step Functions Express Workflows.',
+      id: 'Workflow volume tinggi, singkat (<5 menit), idempotent → Step Functions Express Workflows.'
+    }
+  },
+  {
+    id: 'saa-d2-09',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A data team runs a containerized Python ETL job every hour that processes large genomics files and takes 40 minutes to complete. They want a serverless compute option with the LEAST operational overhead and no EC2 instances to patch or manage. Which service should they choose?',
+      id: 'Sebuah tim data menjalankan job ETL Python berbasis container setiap jam untuk memproses file genomik besar yang butuh waktu 40 menit. Mereka menginginkan opsi komputasi serverless dengan beban operasional PALING kecil tanpa instance EC2 untuk di-patch atau dikelola. Layanan mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon ECS scheduled task running on AWS Fargate triggered by Amazon EventBridge.', id: 'Tugas terjadwal Amazon ECS yang berjalan di AWS Fargate dan dipicu oleh Amazon EventBridge.' },
+      { en: 'A single AWS Lambda function configured with 10,240 MB of memory.', id: 'Satu fungsi AWS Lambda yang dikonfigurasi dengan memori 10.240 MB.' },
+      { en: 'Amazon ECS running on the EC2 launch type with manually patched instances.', id: 'Amazon ECS pada EC2 launch type dengan instance yang di-patch manual.' },
+      { en: 'AWS Elastic Beanstalk running in a single-instance environment.', id: 'AWS Elastic Beanstalk dalam environment single-instance.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Lambda has a strict maximum execution duration of 15 minutes, so a 40-minute containerized task cannot run in a single Lambda invocation. ECS on AWS Fargate runs containers serverlessly with no duration limit and zero EC2 management.',
+      id: 'AWS Lambda memiliki batas eksekusi maksimum 15 menit sehingga tugas 40 menit tidak dapat berjalan di satu eksekusi Lambda. ECS di AWS Fargate menjalankan container secara serverless tanpa batas waktu 15 menit dan tanpa mengelola EC2.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Even at maximum memory (10,240 MB), AWS Lambda cannot exceed its 15-minute execution timeout.', id: 'Meskipun memorinya maksimal (10.240 MB), AWS Lambda tetap tidak bisa melebihi batas timeout 15 menit.' },
+      { en: 'ECS on EC2 requires managing and patching the underlying EC2 host instances, violating the least-overhead requirement.', id: 'ECS dengan EC2 launch type mengharuskan tim mengelola dan melakukan patching host EC2.' },
+      { en: 'Elastic Beanstalk manages long-running EC2 web servers rather than serverless scheduled container jobs.', id: 'Elastic Beanstalk menjalankan server EC2 untuk web app, bukan job container serverless terjadwal.' }
+    ],
+    keywords: [
+      ['takes 40 minutes to complete', 'melebihi batas 15 menit Lambda', 'Tidak bisa di satu Lambda; pilih Fargate/ECS'],
+      ['serverless compute option with the LEAST operational overhead', 'container serverless tanpa urus EC2', 'ECS on AWS Fargate + EventBridge']
+    ],
+    tip: {
+      en: 'Lambda max timeout = 15 minutes → Longer serverless container jobs use ECS/EKS on AWS Fargate (or AWS Batch).',
+      id: 'Timeout maks Lambda = 15 menit → Job container serverless lebih lama pakai ECS/EKS di AWS Fargate (atau AWS Batch).'
+    }
+  },
+  {
+    id: 'saa-d2-10',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A checkout API built with Amazon API Gateway and AWS Lambda (Java runtime) normally responds in 80 ms, but experiences 2.5-second latency spikes whenever traffic scales up after quiet periods. Business stakeholders require consistent sub-200 ms response times even during sudden morning traffic surges. Which Lambda feature directly solves this?',
+      id: 'Sebuah API checkout yang dibangun memakai Amazon API Gateway dan AWS Lambda (runtime Java) biasanya merespons dalam 80 ms, namun mengalami lonjakan latensi 2,5 detik setiap kali traffic naik setelah periode sepi. Pemangku kepentingan mewajibkan respons konsisten di bawah 200 ms bahkan saat lonjakan pagi mendadak. Fitur Lambda mana yang langsung menyelesaikan ini?'
+    },
+    options: [
+      { en: 'Increase Lambda Reserved Concurrency to 500.', id: 'Naikkan Lambda Reserved Concurrency menjadi 500.' },
+      { en: 'Configure Lambda Provisioned Concurrency (with Application Auto Scaling schedule for morning surges).', id: 'Konfigurasikan Lambda Provisioned Concurrency (dengan jadwal Application Auto Scaling untuk lonjakan pagi).' },
+      { en: 'Increase the Lambda ephemeral /tmp storage from 512 MB to 10 GB.', id: 'Naikkan penyimpanan sementara /tmp Lambda dari 512 MB menjadi 10 GB.' },
+      { en: 'Attach a Dead-Letter Queue (DLQ) to the Lambda function.', id: 'Pasang Dead-Letter Queue (DLQ) pada fungsi Lambda.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Provisioned Concurrency keeps a specified number of Lambda execution environments pre-initialized and warm, eliminating cold-start latency spikes (especially noticeable on JVM/Java runtimes).',
+      id: 'Provisioned Concurrency menjaga sejumlah environment eksekusi Lambda tetap siap dan hangat (pre-initialized), sehingga menghilangkan lonjakan latensi cold start (terutama di runtime Java).'
+    },
+    wrong: [
+      { en: 'Reserved Concurrency reserves capacity from the account pool and caps maximum concurrency, but does NOT keep execution environments pre-warmed against cold starts.', id: 'Reserved Concurrency hanya memesan kuota dan membatasi konkurensi maksimum, TIDAK membuat environment tetap hangat untuk mencegah cold start.' },
+      { en: '', id: '' },
+      { en: 'Increasing /tmp scratch space does not eliminate runtime initialization cold starts.', id: 'Menambah ruang disk /tmp tidak menghilangkan cold start inisialisasi runtime.' },
+      { en: 'A DLQ captures failed asynchronous invocations and does not reduce synchronous API latency.', id: 'DLQ hanya menangkap kegagalan eksekusi asinkron, bukan menurunkan latensi API sinkron.' }
+    ],
+    keywords: [
+      ['2.5-second latency spikes whenever traffic scales up', 'latensi cold start Lambda', 'Gunakan Lambda Provisioned Concurrency'],
+      ['consistent sub-200 ms response times', 'hindari cold start di API', 'Provisioned Concurrency (bukan Reserved Concurrency)']
+    ],
+    tip: {
+      en: 'Lambda: Provisioned Concurrency = pre-warmed (no cold starts); Reserved Concurrency = cap & reserve quota.',
+      id: 'Lambda: Provisioned Concurrency = hangat siap pakai (tanpa cold start); Reserved Concurrency = batas & reservasi kuota.'
+    }
+  },
+  {
+    id: 'saa-d2-11',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A non-critical batch AWS Lambda function runs in the same AWS Region as mission-critical checkout Lambda functions. When a large S3 upload burst triggers thousands of concurrent invocations of the batch function, it consumes the entire account regional concurrency limit and throttles the checkout API. How can the architect isolate and cap the batch function?',
+      id: 'Sebuah fungsi AWS Lambda batch non-kritis berjalan di Region AWS yang sama dengan fungsi Lambda checkout yang kritis. Saat lonjakan upload S3 memicu ribuan eksekusi bersamaan pada fungsi batch, kuota konkurensi regional akun habis dan menyebabkan API checkout terkena throttling. Bagaimana cara mengisolasi dan membatasi fungsi batch tersebut?'
+    },
+    options: [
+      { en: 'Enable Lambda Provisioned Concurrency on the batch function.', id: 'Aktifkan Lambda Provisioned Concurrency pada fungsi batch.' },
+      { en: 'Increase the batch function memory to 10,240 MB.', id: 'Naikkan memori fungsi batch menjadi 10.240 MB.' },
+      { en: 'Set Lambda Reserved Concurrency on the batch function to a strict cap (and optionally reserve guaranteed concurrency for the checkout function).', id: 'Atur Lambda Reserved Concurrency pada fungsi batch dengan batas ketat (dan secara opsional pesan konkurensi terjamin untuk fungsi checkout).' },
+      { en: 'Move the S3 bucket to S3 Intelligent-Tiering.', id: 'Pindahkan bucket S3 ke S3 Intelligent-Tiering.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Reserved Concurrency acts both as a maximum concurrency limit for a function (preventing a noisy batch job from starving other functions or overwhelming downstream databases) and as a guaranteed slice of the account regional concurrency pool.',
+      id: 'Reserved Concurrency berfungsi sekaligus sebagai batas maksimum konkurensi (mencegah fungsi batch menyedot habis kuota fungsi lain) dan jaminan kuota khusus dari pool regional akun.'
+    },
+    wrong: [
+      { en: 'Provisioned Concurrency pre-warms instances for low latency; it does not stop a function from scaling beyond that number and starving other functions.', id: 'Provisioned Concurrency hanya menghangatkan instance, tidak membatasi fungsi agar tidak melebihi kuota.' },
+      { en: 'Increasing memory gives more CPU per invocation but does not cap how many concurrent executions the batch function can launch.', id: 'Menaikkan memori hanya menambah CPU per eksekusi, bukan membatasi jumlah eksekusi bersamaan.' },
+      { en: '', id: '' },
+      { en: 'S3 storage classes have no effect on Lambda concurrency quotas.', id: 'Kelas penyimpanan S3 tidak memengaruhi kuota konkurensi Lambda.' }
+    ],
+    keywords: [
+      ['consumes the entire account regional concurrency limit', 'satu fungsi habiskan kuota akun', 'Batasi dengan Lambda Reserved Concurrency'],
+      ['isolate and cap the batch function', 'tetapkan batas maksimum konkurensi', 'Reserved Concurrency = cap + guaranteed pool']
+    ],
+    tip: {
+      en: 'Cap a noisy Lambda function or protect critical functions / downstream DBs → Lambda Reserved Concurrency.',
+      id: 'Batasi fungsi Lambda berisik atau lindungi fungsi kritis / DB hilir → Lambda Reserved Concurrency.'
+    }
+  },
+  {
+    id: 'saa-d2-12',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A small startup is containerizing its Node.js microservices and wants to deploy them behind an Application Load Balancer with automatic scaling, task-level IAM roles, and ZERO EC2 host management, patching, or cluster capacity planning. Which container architecture is the MOST operationally efficient?',
+      id: 'Sebuah startup kecil mengemas microservice Node.js ke container dan ingin men-deploy-nya di belakang Application Load Balancer dengan scaling otomatis, IAM role per task, dan NOL pengelolaan host EC2, patching, atau perencanaan kapasitas cluster. Arsitektur container mana yang PALING efisien secara operasional?'
+    },
+    options: [
+      { en: 'Self-managed Kubernetes installed on Amazon EC2 instances across two Availability Zones.', id: 'Kubernetes yang dikelola sendiri pada instance Amazon EC2 di dua Availability Zone.' },
+      { en: 'Amazon ECS with the EC2 launch type using manually managed Auto Scaling groups.', id: 'Amazon ECS dengan EC2 launch type memakai Auto Scaling group yang dikelola manual.' },
+      { en: 'Amazon EKS running self-managed GPU worker nodes.', id: 'Amazon EKS yang menjalankan worker node GPU yang dikelola sendiri.' },
+      { en: 'Amazon ECS with the AWS Fargate launch type, ECS Service Auto Scaling, and IAM roles for tasks.', id: 'Amazon ECS dengan AWS Fargate launch type, ECS Service Auto Scaling, dan IAM roles for tasks.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon ECS on AWS Fargate is AWS-native and completely serverless for containers: AWS manages the underlying compute infrastructure, patching, and capacity while supporting ALB integration, Service Auto Scaling, and per-task IAM roles.',
+      id: 'Amazon ECS dengan AWS Fargate bersifat native AWS dan sepenuhnya serverless untuk container: AWS mengelola seluruh server dasar, patching, dan kapasitas sembari mendukung integrasi ALB, Service Auto Scaling, dan IAM role per task.'
+    },
+    wrong: [
+      { en: 'Self-managed Kubernetes on EC2 has the highest operational burden.', id: 'Kubernetes mandiri di EC2 memiliki beban operasional paling berat.' },
+      { en: 'ECS on EC2 launch type still requires patching AMIs and managing cluster EC2 capacity.', id: 'ECS dengan EC2 launch type tetap menuntut patching AMI dan pengelolaan kapasitas EC2.' },
+      { en: 'EKS with self-managed GPU nodes adds Kubernetes complexity and unneeded hardware management.', id: 'EKS dengan worker node GPU mandiri menambah kerumitan Kubernetes dan pengelolaan server yang tak perlu.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['ZERO EC2 host management, patching', 'tanpa kelola host EC2', 'Gunakan AWS Fargate launch type'],
+      ['MOST operationally efficient', 'beban ops paling kecil untuk container', 'Amazon ECS on AWS Fargate']
+    ],
+    tip: {
+      en: 'Run containers with LEAST operational overhead → Amazon ECS with AWS Fargate launch type.',
+      id: 'Jalankan container dengan beban operasional PALING kecil → Amazon ECS dengan AWS Fargate launch type.'
+    }
+  },
+  {
+    id: 'saa-d2-13',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An online store runs a fleet of web servers in an EC2 Auto Scaling group behind an Application Load Balancer. Currently, shopping cart sessions are stored in local server memory, so whenever Auto Scaling scales in or replaces an unhealthy instance, shoppers lose their carts. How should a solutions architect redesign session management?',
+      id: 'Sebuah toko online menjalankan armada web server dalam EC2 Auto Scaling group di belakang Application Load Balancer. Saat ini sesi keranjang belanja disimpan di memori lokal server, sehingga setiap kali Auto Scaling melakukan scale-in atau mengganti instance rusak, isi keranjang pembeli hilang. Bagaimana cara mendesain ulang manajemen sesi?'
+    },
+    options: [
+      { en: 'Externalize session state to Amazon ElastiCache (Valkey/Redis OSS) or Amazon DynamoDB so the EC2 web tier becomes completely stateless.', id: 'Pindahkan state sesi ke luar menuju Amazon ElastiCache (Valkey/Redis OSS) atau Amazon DynamoDB agar web tier EC2 menjadi sepenuhnya stateless.' },
+      { en: 'Enable ALB Sticky Sessions so users always hit the same EC2 instance even after it is terminated.', id: 'Aktifkan ALB Sticky Sessions agar pengguna selalu diarahkan ke instance EC2 yang sama bahkan setelah instance di-terminate.' },
+      { en: 'Disable Auto Scaling scale-in actions permanently so EC2 instances are never terminated.', id: 'Matikan aksi scale-in Auto Scaling selamanya agar instance EC2 tidak pernah di-terminate.' },
+      { en: 'Store session files on EC2 Instance Store volumes so they survive instance replacement.', id: 'Simpan file sesi pada volume EC2 Instance Store agar bertahan saat instance diganti.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Decoupling session state from compute instances into a fast shared store like Amazon ElastiCache or DynamoDB makes the web tier stateless, enabling seamless horizontal scaling and fault tolerance without losing user carts.',
+      id: 'Memisahkan state sesi dari server compute ke penyimpanan bersama cepat seperti Amazon ElastiCache atau DynamoDB membuat web tier menjadi stateless, sehingga scaling horizontal dan penggantian server berjalan mulus tanpa menghilangkan keranjang pengguna.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Sticky sessions only pin traffic while an instance is alive; once Auto Scaling terminates or replaces that instance, the local session is still lost.', id: 'Sticky sessions hanya mengarahkan ke server yang sama selama hidup; begitu instance di-terminate, sesi lokal tetap hilang.' },
+      { en: 'Disabling scale-in wastes money and still fails when hardware issues or crashes replace an instance.', id: 'Mematikan scale-in memboroskan biaya dan tetap tidak menyelamatkan sesi bila server crash.' },
+      { en: 'EC2 Instance Store is ephemeral local storage tied to one host and is wiped when an instance stops or terminates.', id: 'EC2 Instance Store adalah penyimpanan sementara yang ikut terhapus saat instance berhenti atau diganti.' }
+    ],
+    keywords: [
+      ['shopping cart sessions are stored in local server memory', 'web tier stateful', 'Jadikan stateless dengan external session store'],
+      ['Auto Scaling scales in or replaces an unhealthy instance', 'sesi hilang saat scale-in/failover', 'Simpan session di ElastiCache atau DynamoDB']
+    ],
+    tip: {
+      en: 'Make Auto Scaling web tier stateless → Move session state to ElastiCache or DynamoDB (sticky sessions do NOT survive termination).',
+      id: 'Jadikan web tier Auto Scaling stateless → Pindahkan sesi ke ElastiCache atau DynamoDB (sticky session tidak selamat saat terminate).'
+    }
+  },
+  {
+    id: 'saa-d2-14',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A weather data company exposes a public REST API backed by AWS Lambda that serves hourly forecasts to thousands of mobile apps. The company needs per-client API key throttling, usage plans for paid tiers, and response caching for 5 minutes to reduce redundant Lambda invocations. Which AWS service should sit in front of Lambda?',
+      id: 'Sebuah perusahaan data cuaca mengekspos REST API publik di depan AWS Lambda yang menyajikan prakiraan per jam ke ribuan aplikasi mobile. Perusahaan membutuhkan pembatasan (throttling) API key per klien, usage plans untuk paket berbayar, serta caching respons selama 5 menit untuk menekan pemanggilan Lambda berulang. Layanan AWS mana yang harus dipasang di depan Lambda?'
+    },
+    options: [
+      { en: 'Network Load Balancer (NLB)', id: 'Network Load Balancer (NLB)' },
+      { en: 'Amazon API Gateway (REST API) with Usage Plans, API Keys, and stage caching enabled.', id: 'Amazon API Gateway (REST API) dengan Usage Plans, API Keys, dan stage caching aktif.' },
+      { en: 'AWS Global Accelerator', id: 'AWS Global Accelerator' },
+      { en: 'Amazon SQS', id: 'Amazon SQS' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon API Gateway REST APIs natively provide API keys, tiered Usage Plans with per-client rate/burst throttling, and built-in stage caching to serve repeated forecast queries without invoking Lambda.',
+      id: 'Amazon API Gateway REST API menyediakan fitur bawaan API keys, Usage Plans berjenjang dengan throttling per klien, serta stage caching untuk melayani permintaan berulang tanpa memanggil Lambda.'
+    },
+    wrong: [
+      { en: 'NLB operates at Layer 4 TCP/UDP and does not support Lambda targets, API keys, usage plans, or HTTP response caching.', id: 'NLB bekerja di Layer 4 TCP/UDP dan tidak mendukung target Lambda, API key, usage plan, maupun HTTP caching.' },
+      { en: '', id: '' },
+      { en: 'Global Accelerator accelerates network routing but does not provide API management, usage plans, or HTTP response caching.', id: 'Global Accelerator mempercepat routing jaringan, bukan manajemen API, usage plan, atau caching HTTP.' },
+      { en: 'SQS is an asynchronous message queue, not a synchronous REST API front end.', id: 'SQS adalah antrean asinkron, bukan gerbang REST API sinkron.' }
+    ],
+    keywords: [
+      ['per-client API key throttling, usage plans', 'API keys & usage plans', 'Fitur khusus Amazon API Gateway REST API'],
+      ['response caching for 5 minutes', 'caching API untuk hemat Lambda', 'API Gateway stage caching']
+    ],
+    tip: {
+      en: 'REST API management + API keys + Usage Plans + stage caching → Amazon API Gateway (REST API).',
+      id: 'Manajemen REST API + API keys + Usage Plans + caching → Amazon API Gateway (REST API).'
+    }
+  },
+  {
+    id: 'saa-d2-15',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A collaborative field-service mobile app needs to combine data from Amazon DynamoDB and Amazon Aurora into a single GraphQL endpoint, push real-time job updates to connected devices, and support automatic offline data synchronization when technicians enter areas without cellular coverage. Which AWS service fits best?',
+      id: 'Sebuah aplikasi mobile kolaboratif petugas lapangan perlu menggabungkan data dari Amazon DynamoDB dan Amazon Aurora ke dalam satu endpoint GraphQL, mendorong pembaruan tugas secara real-time ke perangkat terhubung, dan mendukung sinkronisasi offline otomatis saat teknisi masuk area tanpa sinyal seluler. Layanan AWS mana yang paling cocok?'
+    },
+    options: [
+      { en: 'Amazon API Gateway REST API', id: 'Amazon API Gateway REST API' },
+      { en: 'Application Load Balancer with WebSockets', id: 'Application Load Balancer dengan WebSockets' },
+      { en: 'AWS AppSync', id: 'AWS AppSync' },
+      { en: 'Amazon AppFlow', id: 'Amazon AppFlow' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS AppSync is a fully managed serverless GraphQL API service that resolves queries across multiple data sources (DynamoDB, Aurora, Lambda, OpenSearch), delivers real-time pub/sub subscriptions, and provides built-in offline data sync.',
+      id: 'AWS AppSync adalah layanan API GraphQL serverless terkelola yang menggabungkan banyak sumber data (DynamoDB, Aurora, Lambda, OpenSearch), mengirim langganan real-time, serta mendukung sinkronisasi offline bawaan.'
+    },
+    wrong: [
+      { en: 'API Gateway does not natively provide a managed GraphQL engine or built-in offline mobile sync.', id: 'API Gateway tidak menyediakan mesin GraphQL terkelola atau sinkronisasi offline bawaan.' },
+      { en: 'An ALB only forwards traffic and does not provide GraphQL schema resolution or offline sync.', id: 'ALB hanya meneruskan trafik tanpa mesin GraphQL atau sinkronisasi offline.' },
+      { en: '', id: '' },
+      { en: 'Amazon AppFlow transfers data between SaaS apps (like Salesforce) and AWS services, not mobile GraphQL APIs.', id: 'Amazon AppFlow mentransfer data antara aplikasi SaaS dan layanan AWS, bukan API GraphQL mobile.' }
+    ],
+    keywords: [
+      ['single GraphQL endpoint', 'API GraphQL terkelola', 'Ciri khas AWS AppSync'],
+      ['real-time job updates to connected devices, and support automatic offline data synchronization', 'real-time + offline mobile sync', 'Pilih AWS AppSync']
+    ],
+    tip: {
+      en: 'Managed GraphQL + real-time subscriptions + offline mobile sync → AWS AppSync.',
+      id: 'GraphQL terkelola + update real-time + sinkronisasi offline → AWS AppSync.'
+    }
+  },
+  {
+    id: 'saa-d2-16',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'External retail partners upload daily inventory CSV files using legacy SFTP clients that cannot be updated to use the S3 API. Currently, the company maintains two EC2 SFTP servers manually. The company wants a highly available, fully managed SFTP solution that stores uploaded files directly in Amazon S3 with the LEAST operational overhead. What should the architect recommend?',
+      id: 'Mitra ritel eksternal mengunggah file CSV inventaris harian memakai klien SFTP lama yang tidak bisa diubah untuk memakai API S3. Saat ini perusahaan merawat dua server SFTP di EC2 secara manual. Perusahaan menginginkan solusi SFTP terkelola penuh dan highly available yang langsung menyimpan file ke Amazon S3 dengan beban operasional PALING kecil. Apa yang harus direkomendasikan?'
+    },
+    options: [
+      { en: 'Deploy an SFTP container on Amazon EKS backed by EBS.', id: 'Deploy container SFTP di Amazon EKS dengan backend EBS.' },
+      { en: 'Use AWS DataSync agents installed on each partner server.', id: 'Gunakan agen AWS DataSync yang dipasang di setiap server mitra.' },
+      { en: 'Enable S3 Transfer Acceleration and ask partners to switch to HTTP PUT.', id: 'Aktifkan S3 Transfer Acceleration dan minta mitra beralih ke HTTP PUT.' },
+      { en: 'Configure AWS Transfer Family with an SFTP endpoint backed directly by Amazon S3.', id: 'Konfigurasikan AWS Transfer Family dengan endpoint SFTP yang langsung menyimpan ke Amazon S3.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Transfer Family provides fully managed, highly available SFTP, FTPS, FTP, and AS2 endpoints directly over Amazon S3 or Amazon EFS, eliminating EC2 SFTP server maintenance while keeping partner clients unchanged.',
+      id: 'AWS Transfer Family menyediakan endpoint SFTP, FTPS, FTP, dan AS2 yang terkelola penuh dan highly available langsung di atas Amazon S3 atau EFS, menghapus perawatan server SFTP di EC2 tanpa mengubah klien mitra.'
+    },
+    wrong: [
+      { en: 'Running SFTP containers on EKS still adds cluster operational overhead and EBS is single-AZ.', id: 'Menjalankan SFTP di EKS tetap menambah beban pengelolaan cluster dan EBS hanya single-AZ.' },
+      { en: 'DataSync requires installing agents on source infrastructure and is for bulk sync rather than external partner SFTP endpoints.', id: 'DataSync butuh pemasangan agen di sisi sumber dan bukan pengganti endpoint SFTP untuk mitra eksternal.' },
+      { en: 'Partners cannot change their legacy SFTP clients to HTTP PUT.', id: 'Klien SFTP legacy milik mitra tidak dapat diubah ke HTTP PUT.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['legacy SFTP clients', 'mitra pakai SFTP', 'Gunakan AWS Transfer Family'],
+      ['fully managed SFTP solution that stores uploaded files directly in Amazon S3', 'SFTP terkelola langsung ke S3', 'AWS Transfer Family + S3']
+    ],
+    tip: {
+      en: 'Managed SFTP / FTPS / FTP directly to S3 or EFS → AWS Transfer Family.',
+      id: 'SFTP / FTPS / FTP terkelola langsung ke S3 atau EFS → AWS Transfer Family.'
+    }
+  },
+  {
+    id: 'saa-d2-17',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An online media platform allows users to upload raw 4K videos to an Amazon S3 bucket. Whenever a new video arrives, the platform must automatically transcode it into multiple mobile- and web-friendly streaming formats with the LEAST operational overhead and using a current, supported AWS media service. Which architecture should the architect design?',
+      id: 'Sebuah platform media online mengizinkan pengguna mengunggah video mentah 4K ke bucket Amazon S3. Setiap kali video baru masuk, platform harus otomatis melakukan transcoding ke berbagai format streaming ramah mobile dan web dengan beban operasional PALING kecil memakai layanan media AWS yang aktif dan didukung saat ini. Arsitektur mana yang harus dirancang?'
+    },
+    options: [
+      { en: 'Configure S3 Event Notifications to trigger an AWS Lambda function that submits transcoding jobs to AWS Elemental MediaConvert, outputting converted files to a destination S3 bucket.', id: 'Konfigurasikan S3 Event Notifications untuk memicu AWS Lambda yang mengirim job transcoding ke AWS Elemental MediaConvert, lalu menyimpan hasilnya ke bucket S3 tujuan.' },
+      { en: 'Configure S3 Event Notifications to invoke Amazon Elastic Transcoder directly.', id: 'Konfigurasikan S3 Event Notifications untuk memanggil Amazon Elastic Transcoder secara langsung.' },
+      { en: 'Run FFmpeg inside a single AWS Lambda function to transcode 4K videos inline.', id: 'Jalankan FFmpeg di dalam satu fungsi AWS Lambda untuk melakukan transcoding video 4K secara langsung.' },
+      { en: 'Maintain an always-on fleet of GPU EC2 instances polling S3 every second with custom shell scripts.', id: 'Kelola armada instance EC2 GPU yang menyala terus untuk mem-poll S3 tiap detik memakai skrip shell kustom.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'S3 Event Notifications → AWS Lambda → AWS Elemental MediaConvert is the current serverless, event-driven AWS architecture for file-based video transcoding (replacing the discontinued Amazon Elastic Transcoder).',
+      id: 'S3 Event Notifications → AWS Lambda → AWS Elemental MediaConvert adalah arsitektur serverless event-driven terkini di AWS untuk transcoding video berbasis file (menggantikan Amazon Elastic Transcoder yang sudah dihentikan).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon Elastic Transcoder has been discontinued (November 2025) and must not be chosen for new designs; AWS Elemental MediaConvert is its replacement.', id: 'Amazon Elastic Transcoder sudah dihentikan (November 2025) dan tidak boleh dipilih untuk desain baru; gantinya AWS Elemental MediaConvert.' },
+      { en: 'Transcoding large 4K videos easily exceeds Lambda 15-minute timeout and 10 GB /tmp limits.', id: 'Transcoding video 4K besar mudah melampaui batas timeout 15 menit dan disk /tmp 10 GB Lambda.' },
+      { en: 'Self-managed always-on GPU EC2 fleets incur high cost and operational overhead.', id: 'Armada EC2 GPU yang menyala terus jauh lebih mahal dan merepotkan secara operasional.' }
+    ],
+    keywords: [
+      ['automatically transcode it into multiple mobile- and web-friendly streaming formats', 'transcoding video event-driven', 'S3 Events → Lambda → AWS Elemental MediaConvert'],
+      ['current, supported AWS media service', 'layanan aktif terkini', 'MediaConvert (bukan Elastic Transcoder yang sudah dihentikan)']
+    ],
+    tip: {
+      en: 'Managed video transcoding → AWS Elemental MediaConvert (NEVER Elastic Transcoder — discontinued Nov 2025).',
+      id: 'Transcoding video terkelola → AWS Elemental MediaConvert (JANGAN Elastic Transcoder — dihentikan Nov 2025).'
+    }
+  },
+  {
+    id: 'saa-d2-18',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A SaaS CRM runs on Amazon RDS for PostgreSQL. Every morning at 09:00, finance teams execute complex read-only reporting queries that slow down live customer transactions on the primary database. The architect needs to isolate reporting reads from production writes with minimal application changes. What is the BEST solution?',
+      id: 'Sebuah SaaS CRM berjalan di Amazon RDS for PostgreSQL. Setiap pagi pukul 09:00, tim keuangan menjalankan query laporan read-only yang berat hingga memperlambat transaksi pelanggan aktif di database utama. Arsitek perlu memisahkan beban baca laporan dari transaksi tulis produksi dengan perubahan aplikasi minimal. Apa solusi TERBAIK?'
+    },
+    options: [
+      { en: 'Enable RDS Multi-AZ and point the reporting tool at the standby instance.', id: 'Aktifkan RDS Multi-AZ lalu arahkan alat pelaporan ke instance standby.' },
+      { en: 'Create an Amazon RDS Read Replica and point the reporting queries to the Read Replica endpoint.', id: 'Buat Amazon RDS Read Replica lalu arahkan query pelaporan ke endpoint Read Replica.' },
+      { en: 'Enable RDS automated backups every hour to absorb read traffic.', id: 'Aktifkan backup otomatis RDS setiap jam untuk menyerap trafik baca.' },
+      { en: 'Move the entire CRM database to Amazon S3 Glacier Instant Retrieval.', id: 'Pindahkan seluruh database CRM ke Amazon S3 Glacier Instant Retrieval.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'RDS Read Replicas replicate data asynchronously from the primary DB and provide a dedicated read-only endpoint, offloading heavy reporting queries without impacting production OLTP writes.',
+      id: 'RDS Read Replica mereplikasi data secara asinkron dari DB utama dan menyediakan endpoint baca khusus, sehingga query laporan berat tidak mengganggu transaksi tulis produksi.'
+    },
+    wrong: [
+      { en: 'An RDS Multi-AZ DB instance standby is strictly for automatic failover (HA) and cannot accept read queries.', id: 'Standby pada RDS Multi-AZ DB instance khusus untuk failover otomatis (HA) dan tidak bisa menerima query baca.' },
+      { en: '', id: '' },
+      { en: 'Automated backups do not serve SQL read traffic.', id: 'Backup otomatis tidak melayani trafik query baca SQL.' },
+      { en: 'S3 Glacier Instant Retrieval is archival object storage, not a transactional PostgreSQL database.', id: 'S3 Glacier Instant Retrieval adalah arsip objek, bukan database relasional PostgreSQL.' }
+    ],
+    keywords: [
+      ['complex read-only reporting queries that slow down live customer transactions', 'beban baca berat ganggu primary', 'Pisahkan ke RDS Read Replica'],
+      ['isolate reporting reads', 'offload beban baca', 'Read Replica (bukan Multi-AZ standby)']
+    ],
+    tip: {
+      en: 'Offload read queries on RDS → Read Replicas (async); High availability failover → Multi-AZ (sync, standby not readable).',
+      id: 'Offload query baca RDS → Read Replicas (asinkron); Failover HA → Multi-AZ (sinkron, standby tidak bisa dibaca).'
+    }
+  },
+  {
+    id: 'saa-d2-19',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An order-entry web application uses an Amazon RDS for MySQL database in a single Availability Zone. During a recent AZ power event, the database became unavailable for 30 minutes while engineers restored a snapshot. Management mandates automatic failover with zero data loss (synchronous replication) if an AZ fails, without changing application connection strings. Which change meets this requirement?',
+      id: 'Sebuah aplikasi input pesanan memakai database Amazon RDS for MySQL di satu Availability Zone. Saat terjadi gangguan listrik AZ baru-baru ini, database mati 30 menit saat engineer melakukan restore snapshot. Manajemen mewajibkan failover otomatis tanpa kehilangan data (replikasi sinkron) jika satu AZ gagal, tanpa mengubah connection string aplikasi. Perubahan mana yang memenuhi syarat ini?'
+    },
+    options: [
+      { en: 'Create a Read Replica in another Availability Zone and manually promote it during outages.', id: 'Buat Read Replica di Availability Zone lain lalu promosikan secara manual saat gangguan.' },
+      { en: 'Increase the RDS automated backup retention period to 35 days.', id: 'Naikkan masa retensi backup otomatis RDS menjadi 35 hari.' },
+      { en: 'Enable Amazon RDS Multi-AZ deployment, which synchronously replicates data to a standby in another AZ and automatically updates the DNS endpoint on failover.', id: 'Aktifkan deployment Amazon RDS Multi-AZ yang mereplikasi data secara sinkron ke standby di AZ lain dan otomatis memperbarui endpoint DNS saat failover.' },
+      { en: 'Add an Amazon ElastiCache Memcached cluster in front of the single-AZ RDS instance.', id: 'Tambahkan cluster Amazon ElastiCache Memcached di depan instance RDS single-AZ.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'RDS Multi-AZ maintains a synchronously replicated standby in another AZ. If the primary fails, RDS automatically fails over and flips the same DNS CNAME endpoint to the standby without requiring application connection string changes.',
+      id: 'RDS Multi-AZ menjaga standby dengan replikasi sinkron di AZ berbeda. Saat primary gagal, RDS otomatis failover dan mengarahkan endpoint DNS yang sama ke standby tanpa perlu mengubah connection string aplikasi.'
+    },
+    wrong: [
+      { en: 'Read Replicas use asynchronous replication (risking data loss) and require manual promotion plus endpoint updates.', id: 'Read Replica memakai replikasi asinkron (berisiko hilang data) dan perlu promosi serta ubah endpoint manual.' },
+      { en: 'Longer backup retention helps historical recovery, not automatic zero-data-loss AZ failover.', id: 'Masa retensi backup lebih lama tidak memberi failover otomatis saat AZ mati.' },
+      { en: '', id: '' },
+      { en: 'ElastiCache Memcached caches reads and cannot accept database writes during a primary RDS outage.', id: 'ElastiCache Memcached hanya cache baca dan tidak menggantikan database tulis saat RDS utama mati.' }
+    ],
+    keywords: [
+      ['automatic failover with zero data loss (synchronous replication)', 'failover otomatis sinkron antar AZ', 'Aktifkan Amazon RDS Multi-AZ'],
+      ['without changing application connection strings', 'endpoint DNS tetap sama', 'RDS Multi-AZ otomatis update CNAME']
+    ],
+    tip: {
+      en: 'RDS synchronous HA + automatic failover + same DNS endpoint → RDS Multi-AZ.',
+      id: 'HA sinkron RDS + failover otomatis + endpoint DNS sama → RDS Multi-AZ.'
+    }
+  },
+  {
+    id: 'saa-d2-20',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A mission-critical payment system requires a MySQL-compatible relational database with automatic storage self-healing across three Availability Zones, the ability to survive the loss of an entire AZ plus one additional storage node without losing write availability, and up to 15 low-latency read replicas. Which database service natively provides this storage architecture?',
+      id: 'Sebuah sistem pembayaran mission-critical membutuhkan database relasional kompatibel MySQL dengan storage self-healing otomatis di tiga Availability Zone, tahan terhadap hilangnya satu AZ penuh plus satu node storage tambahan tanpa kehilangan ketersediaan tulis, dan mendukung hingga 15 read replica berlatensi rendah. Layanan database mana yang secara native menyediakan arsitektur ini?'
+    },
+    options: [
+      { en: 'Amazon RDS for MySQL Single-AZ', id: 'Amazon RDS for MySQL Single-AZ' },
+      { en: 'Self-managed MySQL on Amazon EC2 with gp3 EBS volumes', id: 'MySQL dikelola sendiri di Amazon EC2 dengan volume EBS gp3' },
+      { en: 'Amazon Redshift single-node cluster', id: 'Cluster single-node Amazon Redshift' },
+      { en: 'Amazon Aurora (MySQL-Compatible Edition)', id: 'Amazon Aurora (MySQL-Compatible Edition)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Aurora automatically maintains 6 copies of data across 3 Availability Zones (2 copies per AZ), tolerating loss of up to 2 copies without affecting write availability (and 3 copies for reads), with continuous self-healing storage and up to 15 Aurora Replicas.',
+      id: 'Amazon Aurora secara otomatis menyimpan 6 salinan data di 3 Availability Zone (2 per AZ), tahan kehilangan hingga 2 salinan tanpa mengganggu tulis (dan 3 salinan untuk baca), dengan storage self-healing otomatis serta hingga 15 Aurora Replicas.'
+    },
+    wrong: [
+      { en: 'RDS for MySQL Single-AZ has no multi-AZ storage redundancy and supports at most 5 read replicas.', id: 'RDS MySQL Single-AZ tidak punya redundansi multi-AZ dan maksimal hanya 5 read replica.' },
+      { en: 'EBS volumes are single-AZ and do not natively replicate 6 copies across 3 AZs.', id: 'Volume EBS hanya single-AZ dan tidak otomatis mereplikasi 6 salinan di 3 AZ.' },
+      { en: 'Redshift is an OLAP data warehouse, not a MySQL-compatible OLTP database.', id: 'Redshift adalah data warehouse OLAP, bukan database OLTP kompatibel MySQL.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['MySQL-compatible relational database with automatic storage self-healing across three Availability Zones', '6 salinan di 3 AZ', 'Arsitektur khas Amazon Aurora'],
+      ['up to 15 low-latency read replicas', 'hingga 15 read replica', 'Amazon Aurora (vs maks 5 di RDS standar)']
+    ],
+    tip: {
+      en: 'Amazon Aurora storage = 6 copies across 3 AZs, self-healing, up to 15 low-latency replicas.',
+      id: 'Storage Amazon Aurora = 6 salinan di 3 AZ, self-healing, hingga 15 replica latensi rendah.'
+    }
+  },
+  {
+    id: 'saa-d2-21',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A serverless backend uses AWS Lambda functions that scale rapidly to thousands of concurrent executions during flash sales, all connecting to an Amazon RDS for PostgreSQL Multi-AZ database. During surges, the database runs out of available connections and takes nearly 60 seconds to recover during failover. Which managed component should the architect insert between Lambda and RDS?',
+      id: 'Sebuah backend serverless memakai fungsi AWS Lambda yang naik cepat hingga ribuan eksekusi bersamaan saat flash sale, semuanya terhubung ke database Amazon RDS for PostgreSQL Multi-AZ. Saat lonjakan, database kehabisan koneksi dan butuh hampir 60 detik pulih saat failover. Komponen terkelola mana yang harus disisipkan di antara Lambda dan RDS?'
+    },
+    options: [
+      { en: 'Amazon RDS Proxy', id: 'Amazon RDS Proxy' },
+      { en: 'Amazon DynamoDB Accelerator (DAX)', id: 'Amazon DynamoDB Accelerator (DAX)' },
+      { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
+      { en: 'Application Load Balancer', id: 'Application Load Balancer' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon RDS Proxy pools and shares database connections across thousands of Lambda invocations to prevent connection exhaustion and reduces RDS/Aurora failover times (often by up to 66%) while keeping application connections intact.',
+      id: 'Amazon RDS Proxy melakukan connection pooling untuk berbagi koneksi database lintas ribuan eksekusi Lambda guna mencegah kehabisan koneksi sekaligus memangkas waktu failover RDS/Aurora secara signifikan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DAX is an in-memory cache exclusively for Amazon DynamoDB, not PostgreSQL/RDS.', id: 'DAX adalah cache in-memory khusus Amazon DynamoDB, bukan PostgreSQL/RDS.' },
+      { en: 'Direct Connect provides hybrid fiber connectivity from on-premises, not database connection pooling.', id: 'Direct Connect untuk koneksi fiber hybrid on-premises, bukan connection pooling database.' },
+      { en: 'ALB routes HTTP/HTTPS traffic, not PostgreSQL TCP connection pools.', id: 'ALB merutekan trafik HTTP/HTTPS, bukan pool koneksi PostgreSQL.' }
+    ],
+    keywords: [
+      ['AWS Lambda functions that scale rapidly', 'banyak koneksi Lambda ke RDS', 'Gunakan Amazon RDS Proxy'],
+      ['runs out of available connections and takes nearly 60 seconds to recover during failover', 'pooling koneksi + percepat failover', 'Amazon RDS Proxy']
+    ],
+    tip: {
+      en: 'Lambda + RDS/Aurora connection exhaustion & faster failover → Amazon RDS Proxy.',
+      id: 'Kehabisan koneksi Lambda ke RDS/Aurora & percepat failover → Amazon RDS Proxy.'
+    }
+  },
+  {
+    id: 'saa-d2-22',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A global SaaS application uses Amazon Aurora PostgreSQL in us-east-1 and serves users in both North America and Europe. Management mandates a Disaster Recovery RPO under 1 second, ability to promote the European Region in under 1 minute during a Regional outage, and low-latency local reads for European users. Which Aurora feature meets all three goals?',
+      id: 'Sebuah aplikasi SaaS global memakai Amazon Aurora PostgreSQL di us-east-1 dan melayani pengguna di Amerika Utara serta Eropa. Manajemen mewajibkan RPO Disaster Recovery di bawah 1 detik, kemampuan promosi Region Eropa di bawah 1 menit saat gangguan Region, serta akses baca lokal berlatensi rendah bagi pengguna Eropa. Fitur Aurora mana yang memenuhi ketiganya?'
+    },
+    options: [
+      { en: 'Automated cross-Region Aurora snapshots copied every hour.', id: 'Snapshot Aurora lintas Region otomatis yang disalin setiap jam.' },
+      { en: 'Amazon Aurora Global Database spanning us-east-1 (primary) and eu-west-1 (secondary).', id: 'Amazon Aurora Global Database yang membentang di us-east-1 (primer) dan eu-west-1 (sekunder).' },
+      { en: 'RDS Multi-AZ inside us-east-1 only.', id: 'RDS Multi-AZ di dalam us-east-1 saja.' },
+      { en: 'AWS DMS nightly batch sync to an RDS instance in eu-west-1.', id: 'Sinkronisasi batch malam AWS DMS ke instance RDS di eu-west-1.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Aurora Global Database uses dedicated storage-level cross-Region replication with typical lag under 1 second (RPO < 1s), supports fast local reads in secondary Regions, and promotes a secondary Region to full read/write in under 1 minute.',
+      id: 'Amazon Aurora Global Database memakai replikasi lintas Region di level storage dengan lag khas di bawah 1 detik (RPO < 1 dtk), mendukung baca lokal cepat di Region sekunder, dan mempromosikan Region sekunder dalam waktu < 1 menit.'
+    },
+    wrong: [
+      { en: 'Hourly snapshots have an RPO of up to 1 hour and take many minutes to restore, plus do not serve local reads.', id: 'Snapshot per jam punya RPO hingga 1 jam, butuh waktu lama untuk restore, dan tidak melayani baca lokal.' },
+      { en: '', id: '' },
+      { en: 'Multi-AZ protects against single-AZ outages inside one Region, not a Regional outage or European read latency.', id: 'Multi-AZ hanya melindungi dari gangguan 1 AZ di dalam satu Region, bukan gangguan Region atau latensi Eropa.' },
+      { en: 'Nightly batch sync has a 24-hour RPO.', id: 'Sinkronisasi batch malam memiliki RPO 24 jam.' }
+    ],
+    keywords: [
+      ['RPO under 1 second, ability to promote the European Region in under 1 minute', 'RPO < 1 dtk & failover Region < 1 mnt', 'Pilih Amazon Aurora Global Database'],
+      ['low-latency local reads for European users', 'baca lokal cepat lintas Region', 'Secondary Region pada Aurora Global Database']
+    ],
+    tip: {
+      en: 'SQL cross-Region RPO < 1s + RTO < 1 min + local global reads → Amazon Aurora Global Database.',
+      id: 'SQL lintas Region RPO < 1 dtk + RTO < 1 mnt + baca lokal global → Amazon Aurora Global Database.'
+    }
+  },
+  {
+    id: 'saa-d2-23',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A multiplayer mobile game stores player profiles and active session states in Amazon DynamoDB. Players in North America, Europe, and Asia all require single-digit millisecond local reads AND local writes with automatic active-active replication across all three AWS Regions. Which DynamoDB feature should the architect enable?',
+      id: 'Sebuah game mobile multiplayer menyimpan profil pemain dan state sesi aktif di Amazon DynamoDB. Pemain di Amerika Utara, Eropa, dan Asia semuanya membutuhkan baca lokal DAN tulis lokal berlatensi milidetik tunggal dengan replikasi active-active otomatis di ketiga AWS Region. Fitur DynamoDB mana yang harus diaktifkan?'
+    },
+    options: [
+      { en: 'DynamoDB Accelerator (DAX) in a single Region.', id: 'DynamoDB Accelerator (DAX) di satu Region.' },
+      { en: 'DynamoDB Point-in-Time Recovery (PITR) with S3 export.', id: 'DynamoDB Point-in-Time Recovery (PITR) dengan ekspor S3.' },
+      { en: 'Amazon DynamoDB Global Tables across the three AWS Regions.', id: 'Amazon DynamoDB Global Tables di ketiga AWS Region.' },
+      { en: 'DynamoDB On-Demand backups copied via AWS Backup.', id: 'Backup On-Demand DynamoDB yang disalin lewat AWS Backup.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'DynamoDB Global Tables provide fully managed multi-Region, active-active replication so users in every Region get local single-digit millisecond reads and writes with automatic conflict resolution (last writer wins).',
+      id: 'DynamoDB Global Tables menyediakan replikasi multi-Region active-active yang terkelola penuh sehingga pengguna di tiap Region mendapat baca dan tulis lokal berlatensi milidetik tunggal secara otomatis.'
+    },
+    wrong: [
+      { en: 'DAX is a regional in-memory read cache and does not provide multi-Region active-active writes.', id: 'DAX adalah cache baca regional dan tidak menyediakan replikasi tulis active-active lintas Region.' },
+      { en: 'PITR provides continuous regional backups for recovery, not active-active multi-Region writes.', id: 'PITR untuk pemulihan backup regional, bukan tulis active-active lintas Region.' },
+      { en: '', id: '' },
+      { en: 'Copied backups are for cold disaster recovery, not live active-active multi-Region access.', id: 'Salinan backup hanya untuk pemulihan bencana, bukan akses tulis aktif multi-Region.' }
+    ],
+    keywords: [
+      ['local reads AND local writes with automatic active-active replication across all three AWS Regions', 'active-active multi-Region NoSQL', 'Pilih Amazon DynamoDB Global Tables'],
+      ['Amazon DynamoDB', 'database NoSQL global', 'DynamoDB Global Tables']
+    ],
+    tip: {
+      en: 'Multi-Region active-active NoSQL reads & writes → Amazon DynamoDB Global Tables.',
+      id: 'Baca & tulis NoSQL active-active multi-Region → Amazon DynamoDB Global Tables.'
+    }
+  },
+  {
+    id: 'saa-d2-24',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A legal firm stores signed contracts in an Amazon S3 bucket in us-east-1. Compliance requires that every newly uploaded contract be automatically copied asynchronously to a secondary S3 bucket in us-west-2 owned by a separate disaster-recovery AWS account. What must be configured to enable this?',
+      id: 'Sebuah firma hukum menyimpan kontrak bertanda tangan di bucket Amazon S3 di us-east-1. Kepatuhan mewajibkan setiap kontrak baru yang diunggah otomatis disalin secara asinkron ke bucket S3 sekunder di us-west-2 milik akun AWS disaster-recovery terpisah. Apa yang harus dikonfigurasi untuk mengaktifkannya?'
+    },
+    options: [
+      { en: 'Enable S3 Transfer Acceleration on the source bucket.', id: 'Aktifkan S3 Transfer Acceleration pada bucket sumber.' },
+      { en: 'Configure an S3 Lifecycle rule transitioning objects to us-west-2.', id: 'Konfigurasikan aturan S3 Lifecycle yang memindahkan objek ke us-west-2.' },
+      { en: 'Configure S3 Same-Region Replication (SRR) with Versioning disabled.', id: 'Konfigurasikan S3 Same-Region Replication (SRR) dengan Versioning dimatikan.' },
+      { en: 'Enable S3 Versioning on both the source and destination buckets, configure S3 Cross-Region Replication (CRR) with an IAM role, and grant cross-account permissions on the destination bucket policy.', id: 'Aktifkan S3 Versioning pada bucket sumber dan tujuan, konfigurasikan S3 Cross-Region Replication (CRR) dengan IAM role, serta beri izin lintas akun pada bucket policy tujuan.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'S3 Cross-Region Replication (CRR) asynchronously copies new objects across Regions (and across accounts when granted in the destination bucket policy), and requires S3 Versioning to be enabled on both source and destination buckets.',
+      id: 'S3 Cross-Region Replication (CRR) menyalin objek baru secara asinkron lintas Region (dan lintas akun bila diizinkan di bucket policy tujuan), dengan syarat wajib S3 Versioning aktif di bucket sumber maupun tujuan.'
+    },
+    wrong: [
+      { en: 'Transfer Acceleration speeds up client uploads via CloudFront edges; it does not replicate objects between buckets.', id: 'Transfer Acceleration mempercepat upload klien lewat Edge, bukan mereplikasi antar bucket.' },
+      { en: 'S3 Lifecycle transitions storage classes within the same bucket and Region; it does not replicate across Regions.', id: 'S3 Lifecycle hanya memindahkan kelas penyimpanan di bucket yang sama, bukan mereplikasi lintas Region.' },
+      { en: 'SRR only replicates within the same AWS Region, and S3 Replication strictly requires Versioning to be enabled.', id: 'SRR hanya untuk Region yang sama, dan S3 Replication wajib mengaktifkan Versioning.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['copied asynchronously to a secondary S3 bucket in us-west-2', 'replikasi S3 lintas Region', 'Gunakan S3 Cross-Region Replication (CRR)'],
+      ['separate disaster-recovery AWS account', 'lintas akun & syarat versioning', 'Versioning wajib aktif di kedua bucket + bucket policy tujuan']
+    ],
+    tip: {
+      en: 'S3 CRR / SRR ALWAYS requires S3 Versioning enabled on BOTH source and destination buckets.',
+      id: 'S3 CRR / SRR SELALU mewajibkan S3 Versioning aktif di bucket sumber MAUPUN tujuan.'
+    }
+  },
+  {
+    id: 'saa-d2-25',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A company hosts its primary website behind an Application Load Balancer in us-east-1 and maintains a static maintenance fallback page hosted in Amazon S3 in us-west-2. If the primary ALB becomes unhealthy, DNS must automatically direct all users to the fallback page until the primary recovers. Which Amazon Route 53 configuration should be used?',
+      id: 'Sebuah perusahaan menghosting situs utama di belakang Application Load Balancer di us-east-1 dan menyiapkan halaman fallback statis di Amazon S3 di us-west-2. Jika ALB utama menjadi tidak sehat, DNS harus otomatis mengarahkan seluruh pengguna ke halaman fallback sampai sistem utama pulih. Konfigurasi Amazon Route 53 mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Route 53 Failover routing policy with a Primary record pointing to the ALB (with health check / Evaluate Target Health) and a Secondary record pointing to the S3 fallback.', id: 'Kebijakan Route 53 Failover routing dengan record Primary ke ALB (dengan health check / Evaluate Target Health) dan record Secondary ke fallback S3.' },
+      { en: 'Route 53 Simple routing policy with both the ALB and S3 endpoints listed.', id: 'Kebijakan Route 53 Simple routing yang mencantumkan kedua endpoint ALB dan S3.' },
+      { en: 'Route 53 Geolocation routing policy sending all continents to S3.', id: 'Kebijakan Route 53 Geolocation routing yang mengirim semua benua ke S3.' },
+      { en: 'Route 53 Weighted routing policy with equal 50/50 weights and no health checks.', id: 'Kebijakan Route 53 Weighted routing dengan bobot 50/50 tanpa health checks.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Route 53 Failover routing implements Active-Passive failover: traffic goes exclusively to the Primary record while healthy and automatically fails over to the Secondary fallback endpoint when the health check fails.',
+      id: 'Route 53 Failover routing menerapkan failover Active-Passive: trafik hanya pergi ke Primary selama sehat dan otomatis beralih ke Secondary fallback saat health check gagal.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Simple routing does not support health checks or active-passive failover.', id: 'Simple routing tidak mendukung health checks atau failover active-passive.' },
+      { en: 'Geolocation routes by user geographic location rather than active-passive health failover.', id: 'Geolocation merutekan berdasarkan lokasi negara/benua pengguna, bukan failover active-passive.' },
+      { en: 'Weighted 50/50 without health checks sends half of live users to the maintenance page even when primary is healthy.', id: 'Weighted 50/50 tanpa health check mengirim separuh pengguna ke halaman maintenance walau situs utama sehat.' }
+    ],
+    keywords: [
+      ['primary website', 'active-passive dengan fallback', 'Gunakan Route 53 Failover routing'],
+      ['automatically direct all users to the fallback page', 'beralih otomatis saat unhealthy', 'Failover routing + Health Check']
+    ],
+    tip: {
+      en: 'Active-Passive DNS failover to backup site / static S3 page → Route 53 Failover routing + Health Check.',
+      id: 'Failover DNS Active-Passive ke situs cadangan / S3 statis → Route 53 Failover routing + Health Check.'
+    }
+  },
+  {
+    id: 'saa-d2-26',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A global SaaS application runs active-active full stacks in us-east-1, eu-central-1, and ap-northeast-1. Users must always be routed to whichever healthy Region offers the lowest network round-trip time, and traffic must automatically bypass any Region experiencing an outage. Which Route 53 policy should be configured?',
+      id: 'Sebuah aplikasi SaaS global menjalankan stack aktif penuh (active-active) di us-east-1, eu-central-1, dan ap-northeast-1. Pengguna harus selalu diarahkan ke Region sehat mana pun yang menawarkan waktu tempuh jaringan terendah, dan trafik harus otomatis melewati Region yang sedang gangguan. Kebijakan Route 53 mana yang harus dikonfigurasi?'
+    },
+    options: [
+      { en: 'Failover routing policy', id: 'Failover routing policy' },
+      { en: 'Latency-based routing policy with Route 53 Health Checks attached to each Regional record.', id: 'Latency-based routing policy dengan Route 53 Health Checks yang dipasang di setiap record Regional.' },
+      { en: 'Geolocation routing policy without health checks.', id: 'Geolocation routing policy tanpa health checks.' },
+      { en: 'Multivalue answer routing policy returning all Regions randomly.', id: 'Multivalue answer routing policy yang mengembalikan semua Region secara acak.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Route 53 Latency-based routing directs users to the AWS Region providing the lowest network latency, and attaching health checks ensures unhealthy Regions are automatically removed from DNS answers.',
+      id: 'Route 53 Latency-based routing mengarahkan pengguna ke AWS Region dengan latensi jaringan terendah, dan pemasangan health checks memastikan Region yang tidak sehat otomatis dilewati.'
+    },
+    wrong: [
+      { en: 'Failover routing is for active-passive (Primary/Secondary), not active-active multi-Region lowest latency.', id: 'Failover routing untuk active-passive, bukan active-active multi-Region berdasarkan latensi.' },
+      { en: '', id: '' },
+      { en: 'Geolocation routes strictly by country/continent for localization/compliance and without health checks will not bypass outages.', id: 'Geolocation merutekan berdasarkan negara untuk lokalisasi, bukan latensi terendah, dan tanpa health check tidak bisa failover.' },
+      { en: 'Multivalue answer returns multiple healthy IPs randomly rather than optimizing for lowest latency.', id: 'Multivalue answer mengembalikan beberapa IP sehat acak, bukan memilih latensi terendah.' }
+    ],
+    keywords: [
+      ['lowest network round-trip time', 'latensi terendah antar Region', 'Gunakan Route 53 Latency-based routing'],
+      ['automatically bypass any Region experiencing an outage', 'lewati Region yang gangguan', 'Pasang Route 53 Health Checks']
+    ],
+    tip: {
+      en: 'Active-Active multi-Region lowest latency + failover → Route 53 Latency routing + Health Checks.',
+      id: 'Active-Active multi-Region latensi terendah + failover → Route 53 Latency routing + Health Checks.'
+    }
+  },
+  {
+    id: 'saa-d2-27',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A global banking API runs behind ALBs in two AWS Regions. Corporate banking clients enforce strict firewall IP allowlists and also complain that DNS-based failover takes several minutes due to sticky client DNS TTL caching. Which AWS service provides static global IP addresses AND near-instantaneous Regional failover independent of DNS TTLs?',
+      id: 'Sebuah API perbankan global berjalan di belakang ALB di dua AWS Region. Klien perbankan korporat mewajibkan firewall IP allowlist statis dan juga mengeluhkan failover berbasis DNS memakan waktu beberapa menit akibat caching DNS TTL klien. Layanan AWS mana yang menyediakan alamat IP statis global SEKALIGUS failover Regional hampir instan tanpa tergantung DNS TTL?'
+    },
+    options: [
+      { en: 'Amazon Route 53 Alias records with a 300-second TTL.', id: 'Amazon Route 53 Alias records dengan TTL 300 detik.' },
+      { en: 'Amazon CloudFront with a custom origin group.', id: 'Amazon CloudFront dengan custom origin group.' },
+      { en: 'AWS Global Accelerator with endpoint groups in both Regions.', id: 'AWS Global Accelerator dengan endpoint groups di kedua Region.' },
+      { en: 'VPC Peering between the two Regional VPCs.', id: 'VPC Peering antara kedua VPC Regional.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Global Accelerator assigns two static global Anycast IP addresses (ideal for client firewall allowlists) and continuously health-checks Regional endpoints, shifting traffic across the AWS global backbone in seconds without waiting for client DNS caches to expire.',
+      id: 'AWS Global Accelerator menyediakan dua alamat IP Anycast statis global (ideal untuk allowlist firewall klien) dan memantau kesehatan endpoint terus-menerus, sehingga failover lintas Region terjadi dalam hitungan detik lewat backbone AWS tanpa menunggu TTL DNS.'
+    },
+    wrong: [
+      { en: 'Route 53 still relies on DNS resolution/TTLs and ALB endpoints do not provide two static global Anycast IPs.', id: 'Route 53 tetap bergantung pada cache TTL DNS dan ALB tidak memiliki dua IP Anycast statis global.' },
+      { en: 'CloudFront uses dynamic IP ranges (not 2 fixed Anycast IPs) and is primarily for HTTP caching.', id: 'CloudFront memakai rentang IP dinamis yang besar, bukan 2 IP statis tetap untuk firewall allowlist.' },
+      { en: '', id: '' },
+      { en: 'VPC Peering connects internal VPCs and does not provide global static entry IPs or external Regional failover.', id: 'VPC Peering menghubungkan VPC internal, bukan IP global statis atau failover klien eksternal.' }
+    ],
+    keywords: [
+      ['strict firewall IP allowlists', 'butuh 2 IP statis global', 'AWS Global Accelerator (2 static Anycast IPs)'],
+      ['independent of DNS TTLs', 'failover instan tanpa tunggu DNS TTL', 'AWS Global Accelerator']
+    ],
+    tip: {
+      en: 'Static global IPs (allowlist) + instant multi-Region failover (no DNS TTL lag) → AWS Global Accelerator.',
+      id: 'IP statis global (allowlist) + failover multi-Region instan (tanpa lag DNS TTL) → AWS Global Accelerator.'
+    }
+  },
+  {
+    id: 'saa-d2-28',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An internal HR portal is non-critical and can tolerate up to 12 hours of downtime (RTO) and up to 4 hours of data loss (RPO) during a Regional disaster. Management wants the MOST cost-effective Disaster Recovery strategy in a secondary AWS Region. Which DR pattern should the architect design?',
+      id: 'Sebuah portal HR internal bersifat non-kritis dan dapat mentoleransi downtime hingga 12 jam (RTO) serta kehilangan data hingga 4 jam (RPO) saat terjadi bencana Regional. Manajemen menginginkan strategi Disaster Recovery yang PALING hemat biaya di AWS Region sekunder. Pola DR mana yang harus dirancang?'
+    },
+    options: [
+      { en: 'Multi-Site Active-Active', id: 'Multi-Site Active-Active' },
+      { en: 'Warm Standby', id: 'Warm Standby' },
+      { en: 'Pilot Light', id: 'Pilot Light' },
+      { en: 'Backup and Restore (scheduled cross-Region backups via AWS Backup + CloudFormation templates to rebuild infrastructure on demand)', id: 'Backup and Restore (backup terjadwal lintas Region via AWS Backup + template CloudFormation untuk membangun ulang infrastruktur saat dibutuhkan)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Backup and Restore is the lowest-cost DR strategy because no compute or live database runs continuously in the DR Region; you pay only for backup storage and rebuild infrastructure via CloudFormation when disaster strikes—matching hours-level RTO/RPO.',
+      id: 'Backup and Restore adalah strategi DR termurah karena tidak ada compute maupun database aktif yang terus berjalan di Region DR; kamu hanya membayar penyimpanan backup dan membangun ulang infra lewat CloudFormation saat bencana—pas untuk RTO/RPO berdurasi jam.'
+    },
+    wrong: [
+      { en: 'Multi-Site Active-Active runs full production capacity in both Regions and is the most expensive DR option.', id: 'Multi-Site Active-Active menjalankan kapasitas produksi penuh di kedua Region dan paling mahal.' },
+      { en: 'Warm Standby keeps a scaled-down copy of the entire stack running 24/7, costing far more than needed for a 12-hour RTO.', id: 'Warm Standby menyalakan versi kecil seluruh stack 24/7 sehingga jauh lebih mahal dari kebutuhan RTO 12 jam.' },
+      { en: 'Pilot Light keeps a live replicated database running continuously in the DR Region, incurring unnecessary DB compute cost for a 4-hour RPO.', id: 'Pilot Light menyalakan database replikasi terus-menerus sehingga lebih mahal dibanding backup terjadwal untuk RPO 4 jam.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['12 hours of downtime (RTO) and up to 4 hours of data loss (RPO)', 'RTO & RPO dalam hitungan jam', 'Cocok dengan Backup and Restore'],
+      ['MOST cost-effective Disaster Recovery strategy', 'strategi DR termurah', 'Backup and Restore']
+    ],
+    tip: {
+      en: 'DR RTO/RPO in hours + lowest cost → Backup and Restore.',
+      id: 'DR RTO/RPO dalam jam + biaya termurah → Backup and Restore.'
+    }
+  },
+  {
+    id: 'saa-d2-29',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An order management system requires a Disaster Recovery RPO of under 5 minutes and an RTO of 20 minutes while keeping standby Region compute costs as low as possible. The architect replicates the database continuously to the DR Region and keeps AMIs and CloudFormation templates ready, leaving all application EC2 instances turned off until a failover occurs. Which DR strategy is this?',
+      id: 'Sebuah sistem manajemen pesanan mewajibkan RPO Disaster Recovery di bawah 5 menit dan RTO 20 menit sembari menekan biaya compute di Region standby serendah mungkin. Arsitek mereplikasi database terus-menerus ke Region DR dan menyiapkan AMI serta template CloudFormation, sementara seluruh instance EC2 aplikasi dibiarkan mati sampai failover terjadi. Strategi DR apakah ini?'
+    },
+    options: [
+      { en: 'Pilot Light', id: 'Pilot Light' },
+      { en: 'Backup and Restore', id: 'Backup and Restore' },
+      { en: 'Warm Standby', id: 'Warm Standby' },
+      { en: 'Multi-Site Active-Active', id: 'Multi-Site Active-Active' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In Pilot Light DR, core data/databases are continuously replicated to the DR Region (giving low RPO), while application/web compute servers remain switched off (zero idle compute cost) and are provisioned/started only upon failover (tens of minutes RTO).',
+      id: 'Pada DR Pilot Light, data/database inti terus direplikasi ke Region DR (RPO kecil), sedangkan server compute aplikasi dibiarkan mati (nol biaya compute menganggur) dan baru dinyalakan saat failover (RTO puluhan menit).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Backup and Restore does not run continuous live database replication and has much higher RTO/RPO.', id: 'Backup and Restore tidak menjalankan replikasi DB langsung dan punya RTO/RPO berjam-jam.' },
+      { en: 'Warm Standby keeps a scaled-down version of the application compute servers continuously running in the DR Region.', id: 'Warm Standby tetap menyalakan versi kecil server aplikasi terus-menerus di Region DR.' },
+      { en: 'Active-Active runs full-scale compute serving live production traffic in both Regions simultaneously.', id: 'Active-Active menjalankan compute skala penuh yang melayani trafik produksi di kedua Region.' }
+    ],
+    keywords: [
+      ['replicates the database continuously to the DR Region', 'data/DB replikasi aktif', 'Ciri Pilot Light'],
+      ['all application EC2 instances turned off until a failover occurs', 'compute mati sampai bencana', 'Pilot Light (vs Warm Standby yang compute-nya menyala kecil)']
+    ],
+    tip: {
+      en: 'Live data replication ON + compute OFF until disaster → Pilot Light.',
+      id: 'Replikasi data AKTIF + compute MATI sampai bencana → Pilot Light.'
+    }
+  },
+  {
+    id: 'saa-d2-30',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A logistics platform requires Regional Disaster Recovery with an RTO of under 5 minutes and RPO of seconds, without paying for 100% full-scale production compute in the DR Region during normal operations. The architect deploys a continuously running, scaled-down copy of the entire application stack (ALB, minimal ASG, live replicated DB) in the DR Region that scales out rapidly on failover. Which DR strategy is this?',
+      id: 'Sebuah platform logistik mewajibkan Disaster Recovery Regional dengan RTO di bawah 5 menit dan RPO dalam hitungan detik, tanpa membayar 100% kapasitas compute produksi penuh di Region DR pada kondisi normal. Arsitek men-deploy salinan skala kecil dari seluruh stack aplikasi (ALB, ASG minimal, DB replikasi aktif) yang selalu menyala di Region DR dan langsung scale-out saat failover. Strategi DR apakah ini?'
+    },
+    options: [
+      { en: 'Backup and Restore', id: 'Backup and Restore' },
+      { en: 'Warm Standby', id: 'Warm Standby' },
+      { en: 'Pilot Light', id: 'Pilot Light' },
+      { en: 'Multi-Site Active-Active', id: 'Multi-Site Active-Active' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Warm Standby keeps a scaled-down, always-running version of the full environment active in the DR Region so it can immediately accept traffic and scale up to full production capacity within minutes.',
+      id: 'Warm Standby menjaga versi skala kecil dari seluruh environment tetap menyala di Region DR sehingga bisa langsung menerima trafik dan melakukan scale-up ke kapasitas penuh dalam hitungan menit.'
+    },
+    wrong: [
+      { en: 'Backup and Restore has hours-level RTO and no running stack in the DR Region.', id: 'Backup and Restore punya RTO berjam-jam dan tidak ada stack yang menyala di Region DR.' },
+      { en: '', id: '' },
+      { en: 'Pilot Light keeps application servers completely off until failover, resulting in slower RTO than Warm Standby.', id: 'Pilot Light mematikan seluruh server aplikasi sampai failover sehingga RTO lebih lambat dari Warm Standby.' },
+      { en: 'Multi-Site Active-Active runs full production capacity actively serving users in both Regions at all times.', id: 'Multi-Site Active-Active menjalankan kapasitas penuh yang aktif melayani pengguna di kedua Region sepanjang waktu.' }
+    ],
+    keywords: [
+      ['continuously running, scaled-down copy of the entire application stack', 'versi skala kecil stack penuh selalu menyala', 'Definisi tepat Warm Standby'],
+      ['RTO of under 5 minutes', 'pemulihan hitungan menit', 'Warm Standby']
+    ],
+    tip: {
+      en: 'Scaled-down full stack always running in DR Region, scale out on failover → Warm Standby.',
+      id: 'Versi skala kecil dari seluruh stack selalu menyala di Region DR, scale out saat failover → Warm Standby.'
+    }
+  },
+  {
+    id: 'saa-d2-31',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A global emergency dispatch platform cannot tolerate any noticeable downtime (near-zero RTO and RPO) even if an entire AWS Region goes offline. Budget is approved for full redundancy. Which Disaster Recovery architecture meets this strict availability requirement?',
+      id: 'Sebuah platform layanan darurat global tidak boleh mengalami downtime berarti (RTO dan RPO mendekati nol) bahkan jika seluruh satu AWS Region mati. Anggaran disetujui untuk redundansi penuh. Arsitektur Disaster Recovery mana yang memenuhi syarat ketersediaan ketat ini?'
+    },
+    options: [
+      { en: 'Backup and Restore with S3 Glacier Deep Archive.', id: 'Backup and Restore dengan S3 Glacier Deep Archive.' },
+      { en: 'Pilot Light with daily RDS manual snapshots.', id: 'Pilot Light dengan snapshot manual RDS harian.' },
+      { en: 'Multi-Site Active-Active across two Regions using Route 53 Latency routing with health checks, full-scale Auto Scaling compute, and DynamoDB Global Tables (or Aurora Global Database).', id: 'Multi-Site Active-Active di dua Region memakai Route 53 Latency routing dengan health checks, compute Auto Scaling skala penuh, dan DynamoDB Global Tables (atau Aurora Global Database).' },
+      { en: 'Single-Region Multi-AZ deployment with AWS Backup.', id: 'Deployment Multi-AZ di satu Region dengan AWS Backup.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Multi-Site Active-Active serves live production traffic from multiple Regions simultaneously at full scale, providing near-zero RTO and RPO when an entire Region fails.',
+      id: 'Multi-Site Active-Active melayani trafik produksi secara bersamaan dari beberapa Region pada skala penuh, memberikan RTO dan RPO mendekati nol saat satu Region mati total.'
+    },
+    wrong: [
+      { en: 'Backup and Restore with Deep Archive takes 12+ hours just to retrieve data.', id: 'Backup and Restore dengan Deep Archive butuh 12+ jam hanya untuk mengambil data.' },
+      { en: 'Daily snapshots give a 24-hour RPO and Pilot Light takes tens of minutes to start compute.', id: 'Snapshot harian punya RPO 24 jam dan Pilot Light butuh puluhan menit menyalakan compute.' },
+      { en: '', id: '' },
+      { en: 'Single-Region Multi-AZ does not survive an entire AWS Region outage.', id: 'Multi-AZ dalam satu Region tidak bertahan bila seluruh AWS Region tersebut mati.' }
+    ],
+    keywords: [
+      ['near-zero RTO and RPO', 'RTO & RPO mendekati nol', 'Wajib Multi-Site Active-Active'],
+      ['entire AWS Region goes offline', 'tahan gangguan satu Region penuh', 'Active-Active multi-Region']
+    ],
+    tip: {
+      en: 'Near-zero RTO & RPO across Region failure → Multi-Site Active-Active.',
+      id: 'RTO & RPO mendekati nol saat satu Region mati → Multi-Site Active-Active.'
+    }
+  },
+  {
+    id: 'saa-d2-32',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'During a scheduled Disaster Recovery failover drill in a Warm Standby Region (us-west-2), the Auto Scaling group tries to scale from 4 to 80 c6i.4xlarge EC2 instances, but launches fail with a vCPU limit error after only 12 instances start. How should the solutions architect prevent this in future DR events?',
+      id: 'Saat latihan failover Disaster Recovery terjadwal di Region Warm Standby (us-west-2), Auto Scaling group mencoba naik dari 4 ke 80 instance EC2 c6i.4xlarge, namun peluncuran gagal karena error batas vCPU setelah baru 12 instance menyala. Bagaimana cara mencegah hal ini pada kejadian DR mendatang?'
+    },
+    options: [
+      { en: 'Enable AWS CloudTrail in us-west-2 so EC2 limits raise automatically during failover.', id: 'Aktifkan AWS CloudTrail di us-west-2 agar batas EC2 otomatis naik saat failover.' },
+      { en: 'Attach an IAM AdministratorAccess policy to the Auto Scaling service-linked role.', id: 'Pasang policy IAM AdministratorAccess ke service-linked role Auto Scaling.' },
+      { en: 'Replace the Application Load Balancer with a Network Load Balancer in us-west-2.', id: 'Ganti Application Load Balancer dengan Network Load Balancer di us-west-2.' },
+      { en: 'Proactively audit and request increased AWS Service Quotas (such as Running On-Demand Standard vCPUs and Elastic IPs) in the standby DR Region and monitor quota utilization via CloudWatch / Trusted Advisor.', id: 'Audit dan ajukan kenaikan AWS Service Quotas (seperti Running On-Demand Standard vCPUs dan Elastic IPs) secara proaktif di Region standby DR serta pantau pemakaian kuota lewat CloudWatch / Trusted Advisor.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Service Quotas are enforced per Region independently. A standby DR Region that normally runs little capacity often has default low quotas; architects must proactively request quota increases in DR Regions ahead of time and test them.',
+      id: 'AWS Service Quotas berlaku terpisah di tiap Region. Region standby DR yang sehari-hari sepi sering masih memakai kuota default rendah; arsitek wajib mengajukan kenaikan kuota di Region DR jauh sebelum bencana dan mengujinya.'
+    },
+    wrong: [
+      { en: 'CloudTrail records API audit logs and never raises service quotas.', id: 'CloudTrail hanya mencatat log audit API dan tidak pernah menaikkan service quota.' },
+      { en: 'IAM policies cannot bypass AWS account/Region Service Quotas.', id: 'IAM policy tidak bisa melewati batas Service Quotas akun/Region AWS.' },
+      { en: 'Changing load balancer types has no effect on EC2 vCPU limits.', id: 'Mengganti jenis load balancer tidak berpengaruh pada batas vCPU EC2.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['vCPU limit error', 'mentok kuota Region standby', 'Ajukan kenaikan AWS Service Quotas di Region DR'],
+      ['Warm Standby Region', 'kuota tiap Region terpisah', 'Audit & naikkan Service Quotas secara proaktif']
+    ],
+    tip: {
+      en: 'DR Region scale-out hits limits → Service Quotas are per-Region; proactively raise quotas in standby Regions!',
+      id: 'Scale-out Region DR mentok limit → Service Quotas berlaku per Region; naikkan kuota di Region standby secara proaktif!'
+    }
+  },
+  {
+    id: 'saa-d2-33',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A checkout transaction flows asynchronously through Amazon API Gateway, three AWS Lambda functions, Amazon SQS, and Amazon DynamoDB. Users occasionally report 6-second delays, and engineers cannot tell which microservice or downstream call causes the bottleneck. Which AWS service provides end-to-end distributed tracing and a visual service map across these components?',
+      id: 'Sebuah transaksi checkout mengalir melewati Amazon API Gateway, tiga fungsi AWS Lambda, Amazon SQS, dan Amazon DynamoDB. Pengguna sesekali melaporkan kelambatan 6 detik, dan engineer tidak tahu microservice atau panggilan hilir mana yang jadi bottleneck. Layanan AWS mana yang menyediakan distributed tracing end-to-end dan service map visual lintas komponen ini?'
+    },
+    options: [
+      { en: 'AWS X-Ray', id: 'AWS X-Ray' },
+      { en: 'AWS CloudTrail', id: 'AWS CloudTrail' },
+      { en: 'VPC Flow Logs', id: 'VPC Flow Logs' },
+      { en: 'AWS Config', id: 'AWS Config' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS X-Ray traces individual requests end-to-end across distributed microservices (API Gateway, Lambda, SQS, SNS, DynamoDB, ECS) and builds a visual service map highlighting latency and error hotspots.',
+      id: 'AWS X-Ray melacak setiap permintaan secara end-to-end lintas microservice terdistribusi (API Gateway, Lambda, SQS, SNS, DynamoDB, ECS) serta membuat service map visual untuk menyorot sumber latensi dan error.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CloudTrail audits AWS management/control-plane API calls, not application-level request latency traces.', id: 'CloudTrail mencatat audit API kontrol AWS, bukan trace latensi request aplikasi.' },
+      { en: 'VPC Flow Logs capture IP packet metadata inside a VPC and cannot trace serverless Lambda/API Gateway segments.', id: 'VPC Flow Logs hanya mencatat metadata IP VPC dan tidak melacak segmen serverless Lambda/API Gateway.' },
+      { en: 'AWS Config tracks resource configuration compliance over time, not live distributed request traces.', id: 'AWS Config melacak perubahan konfigurasi resource, bukan distributed tracing request.' }
+    ],
+    keywords: [
+      ['flows asynchronously through Amazon API Gateway, three AWS Lambda functions, Amazon SQS, and Amazon DynamoDB', 'request lintas banyak microservice', 'Gunakan AWS X-Ray'],
+      ['end-to-end distributed tracing and a visual service map', 'distributed tracing & service map', 'Fitur inti AWS X-Ray']
+    ],
+    tip: {
+      en: 'Trace latency/errors across distributed microservices + service map → AWS X-Ray.',
+      id: 'Lacak latensi/error lintas microservice terdistribusi + service map → AWS X-Ray.'
+    }
+  },
+  {
+    id: 'saa-d2-34',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An operations team manually SSHes into running EC2 web servers to apply OS patches and deploy code updates. Over time, servers drift in configuration and fail unpredictably during scale-out. The architect wants to adopt immutable infrastructure so every deployment is repeatable, consistent, and quickly reversible. Which AWS pattern should they implement?',
+      id: 'Sebuah tim operasi biasa SSH manual ke web server EC2 yang sedang berjalan untuk memasang patch OS dan update kode. Lama-kelamaan konfigurasi antar server melenceng (drift) dan gagal tak terduga saat scale-out. Arsitek ingin menerapkan immutable infrastructure agar setiap deployment konsisten, repeatable, dan cepat di-rollback. Pola AWS mana yang harus diterapkan?'
+    },
+    options: [
+      { en: 'Keep SSHing into live servers but maintain a shared spreadsheet of manual commands.', id: 'Tetap SSH ke server aktif tetapi catat perintah manual di spreadsheet bersama.' },
+      { en: 'Automate hardened Golden AMI builds with EC2 Image Builder, manage infrastructure via AWS CloudFormation, and roll out updates by creating a new Launch Template version and running an Auto Scaling Instance Refresh.', id: 'Otomatiskan pembuatan Golden AMI yang di-hardening dengan EC2 Image Builder, kelola infrastruktur lewat AWS CloudFormation, dan rilis pembaruan lewat versi Launch Template baru + Auto Scaling Instance Refresh.' },
+      { en: 'Disable Auto Scaling and run one large vertical EC2 instance so all configurations stay identical.', id: 'Matikan Auto Scaling dan jalankan satu instance EC2 besar secara vertikal agar konfigurasi selalu sama.' },
+      { en: 'Take manual EBS snapshots once a year and copy files over FTP during outages.', id: 'Ambil snapshot EBS manual setahun sekali lalu salin file lewat FTP saat gangguan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Immutable infrastructure never mutates live servers in place; instead, EC2 Image Builder produces versioned Golden AMIs deployed declaratively via CloudFormation and Launch Templates + ASG Instance Refresh, eliminating configuration drift and making rollback trivial.',
+      id: 'Immutable infrastructure tidak mengubah server aktif di tempat; sebaliknya EC2 Image Builder membangun Golden AMI berversi yang di-deploy via CloudFormation dan Launch Template + ASG Instance Refresh sehingga tidak ada configuration drift dan rollback sangat mudah.'
+    },
+    wrong: [
+      { en: 'Manual SSH changes cause configuration drift and human error.', id: 'Perubahan SSH manual justru memicu configuration drift dan human error.' },
+      { en: '', id: '' },
+      { en: 'Running a single vertical EC2 instance creates a single point of failure and breaks fault tolerance.', id: 'Menjalankan satu EC2 vertikal menciptakan single point of failure.' },
+      { en: 'Annual snapshots and manual FTP copies are slow, error-prone, and not immutable infrastructure.', id: 'Snapshot tahunan dan salin FTP manual lambat, rawan salah, dan bukan immutable infrastructure.' }
+    ],
+    keywords: [
+      ['servers drift in configuration', 'cegah configuration drift', 'Terapkan immutable infrastructure'],
+      ['immutable infrastructure', 'ganti instance baru alih-alih patch in-place', 'EC2 Image Builder + CloudFormation + Launch Template / Instance Refresh']
+    ],
+    tip: {
+      en: 'Immutable infrastructure → EC2 Image Builder (Golden AMI) + CloudFormation + ASG Launch Template / Instance Refresh.',
+      id: 'Immutable infrastructure → EC2 Image Builder (Golden AMI) + CloudFormation + ASG Launch Template / Instance Refresh.'
+    }
+  },
+  {
+    id: 'saa-d2-35',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A company lifts and shifts a legacy commercial licensing application to Amazon EC2. Because of vendor licensing restrictions, only ONE instance can run at any given time and the application code cannot be modified, yet it reads shared config files on a POSIX file system and must automatically recover in another Availability Zone if the current AZ fails. Which architecture satisfies this?',
+      id: 'Sebuah perusahaan memigrasikan aplikasi lisensi komersial legacy ke Amazon EC2. Karena pembatasan lisensi vendor, hanya SATU instance yang boleh berjalan dalam satu waktu dan kode aplikasi tidak bisa diubah, namun aplikasi membaca file konfigurasi di file system POSIX dan harus pulih otomatis di Availability Zone lain jika AZ saat ini gagal. Arsitektur mana yang memenuhi syarat ini?'
+    },
+    options: [
+      { en: 'Store config files on an EBS gp3 volume and run the single EC2 instance without Auto Scaling.', id: 'Simpan file konfigurasi pada volume EBS gp3 lalu jalankan satu instance EC2 tanpa Auto Scaling.' },
+      { en: 'Refactor the application into AWS Lambda functions and Amazon DynamoDB.', id: 'Tulis ulang aplikasi menjadi fungsi AWS Lambda dan Amazon DynamoDB.' },
+      { en: 'Place the EC2 instance in an Auto Scaling group spanning multiple Availability Zones with Min=1, Desired=1, and Max=1, and store the shared POSIX config files on Amazon EFS.', id: 'Letakkan instance EC2 dalam Auto Scaling group lintas beberapa Availability Zone dengan Min=1, Desired=1, dan Max=1, serta simpan file konfigurasi POSIX bersama di Amazon EFS.' },
+      { en: 'Run 4 active EC2 instances simultaneously across 2 AZs behind an ALB.', id: 'Jalankan 4 instance EC2 aktif bersamaan di 2 AZ di belakang ALB.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'An Auto Scaling group configured with Min=1/Desired=1/Max=1 across multiple AZs guarantees only one instance runs at a time (honoring the license) while automatically launching a replacement in a healthy AZ if failure occurs. Amazon EFS is multi-AZ POSIX storage so the replacement instance immediately mounts the same files.',
+      id: 'Auto Scaling group dengan Min=1/Desired=1/Max=1 lintas beberapa AZ menjamin hanya satu instance berjalan sekaligus (mematuhi lisensi) sambil otomatis menyalakan pengganti di AZ sehat saat terjadi kegagalan. Amazon EFS adalah storage POSIX multi-AZ sehingga instance pengganti langsung bisa membaca file yang sama.'
+    },
+    wrong: [
+      { en: 'EBS is tied to a single AZ and without an ASG the instance will not automatically relaunch in another AZ.', id: 'EBS hanya terikat di satu AZ dan tanpa ASG instance tidak otomatis menyala ulang di AZ lain.' },
+      { en: 'The question states the legacy application code cannot be modified.', id: 'Soal menyatakan kode aplikasi legacy tidak dapat dimodifikasi.' },
+      { en: '', id: '' },
+      { en: 'Running 4 simultaneous instances violates the single-instance vendor license constraint.', id: 'Menjalankan 4 instance bersamaan melanggar batasan lisensi vendor yang hanya mengizinkan 1 instance.' }
+    ],
+    keywords: [
+      ['only ONE instance can run at any given time', 'hanya 1 instance boleh aktif', 'ASG dengan Min=1, Desired=1, Max=1 lintas multi-AZ'],
+      ['reads shared config files on a POSIX file system', 'storage POSIX lintas AZ', 'Gunakan Amazon EFS (EBS hanya single-AZ)']
+    ],
+    tip: {
+      en: 'Legacy single-instance app needing Multi-AZ auto-recovery without code changes → ASG (Min/Max=1) across AZs + Amazon EFS.',
+      id: 'Aplikasi legacy 1-instance butuh auto-recovery Multi-AZ tanpa ubah kode → ASG (Min/Max=1) lintas AZ + Amazon EFS.'
+    }
   }
 ];
