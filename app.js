@@ -1063,12 +1063,68 @@
     return { view: 'ringkasan', babNum: null, taskCode: null, query: '' };
   }
 
+  function countAllTasks(domains) {
+    let total = 0;
+    if (!Array.isArray(domains)) return 0;
+    domains.forEach(function (d) {
+      if (Array.isArray(d.tasks)) total += d.tasks.length;
+    });
+    return total;
+  }
+
   function renderStudyRingkasan(track, data) {
+    const domains = Array.isArray(data.domains) ? data.domains : [];
+    const totalTasks = countAllTasks(domains);
+    const facts = Array.isArray(data.examFacts) && data.examFacts.length
+      ? data.examFacts.join(' · ')
+      : '';
+
+    const weightSegs = domains.map(function (d, idx) {
+      const num = parseInt(String(d.weight || '20'), 10) || 20;
+      return '<a class="study-weight-seg" href="#bab-' + d.n + '" style="flex:' + num + ' 1 0%" data-seg-idx="' + (idx % 5) + '" aria-label="Bab ' + d.n + ': ' + esc(d.idn) + ', bobot ' + esc(d.weight || '') + '">' +
+        '<span class="study-w-bab">Bab ' + d.n + '</span>' +
+        '<span class="study-w-pct">' + esc(d.weight || '') + '</span>' +
+      '</a>';
+    }).join('');
+
+    const babIndexRows = domains.map(function (d) {
+      const tCount = Array.isArray(d.tasks) ? d.tasks.length : 0;
+      return '<li>' +
+        '<a class="study-index-link" href="#bab-' + d.n + '">' +
+          '<span class="study-index-num">Bab ' + d.n + '</span>' +
+          '<span class="study-index-title">' + esc(d.idn) + '</span>' +
+          '<span class="study-index-meta">' +
+            '<span class="study-index-weight">' + esc(d.weight || '') + '</span>' +
+            '<span class="study-index-prog" data-index-count="' + d.n + '">0/' + tCount + '</span>' +
+          '</span>' +
+        '</a>' +
+      '</li>';
+    }).join('');
+
+    const firstTaskHref = (domains[0] && Array.isArray(domains[0].tasks) && domains[0].tasks[0])
+      ? '#bab-' + domains[0].n + '/' + esc(domains[0].tasks[0].c)
+      : '#bab-1';
+
     return '<div class="study-content">' +
-      '<p class="study-kicker">' + esc(track.level || '') + (track.level ? ' · ' : '') + esc(data.code || track.code) + '</p>' +
+      '<p class="study-crumb">' + esc(track.level || 'Ujian') + ' / <span>' + esc(data.code || track.code) + '</span></p>' +
       '<h1>' + esc(data.name || track.name) + '</h1>' +
       (data.audience ? '<p class="study-lead">' + esc(data.audience) + '</p>' : '') +
-      '</div>';
+      (facts ? '<p class="study-facts">' + esc(facts) + '</p>' : '') +
+      '<section class="study-weight-section" aria-labelledby="study-weight-heading-' + esc(track.key) + '">' +
+        '<h2 class="study-section-label" id="study-weight-heading-' + esc(track.key) + '">Porsi bab dalam ujian</h2>' +
+        '<div class="study-weight-bar" role="group" aria-label="Proporsi bobot tiap bab">' + weightSegs + '</div>' +
+        '<ol class="study-bab-index">' + babIndexRows + '</ol>' +
+        (data.story ? '<p class="study-story">' + esc(data.story) + '</p>' : '') +
+      '</section>' +
+      '<section class="study-progress-section" aria-label="Progres belajar">' +
+        '<p class="study-progress-text" data-study-progress-text>0 dari ' + totalTasks + ' topik sudah ditandai paham</p>' +
+        '<div class="study-progress-track" aria-hidden="true"><div class="study-progress-fill" data-study-progress-fill style="width:0%"></div></div>' +
+        '<div class="study-actions">' +
+          '<a class="study-btn primary" data-study-continue href="' + firstTaskHref + '">Lanjutkan belajar</a>' +
+          '<a class="study-btn" href="#latihan">Latihan soal</a>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
   }
 
   function renderStudyBab(track, data, d, idx) {
