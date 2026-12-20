@@ -2552,5 +2552,1129 @@ window.SAA_QUESTIONS = [
       en: 'Legacy single-instance app needing Multi-AZ auto-recovery without code changes → ASG (Min/Max=1) across AZs + Amazon EFS.',
       id: 'Aplikasi legacy 1-instance butuh auto-recovery Multi-AZ tanpa ubah kode → ASG (Min/Max=1) lintas AZ + Amazon EFS.'
     }
+  },
+
+  // ===================== DOMAIN 3: Design High-Performing Architectures (33 questions) =====================
+  {
+    id: 'saa-d3-01',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A company runs a high-transaction SAP HANA database on an Amazon EC2 instance and requires sustained 120,000 IOPS and sub-millisecond latency on persistent block storage. Which Amazon EBS volume type meets this performance requirement?',
+      id: 'Sebuah perusahaan menjalankan database SAP HANA bertransaksi tinggi pada instance Amazon EC2 dan membutuhkan 120.000 IOPS berkelanjutan serta latensi sub-milidetik pada block storage persisten. Tipe volume Amazon EBS mana yang memenuhi syarat performa ini?'
+    },
+    options: [
+      { en: 'Amazon EBS gp3 (General Purpose SSD)', id: 'Amazon EBS gp3 (General Purpose SSD)' },
+      { en: 'Amazon EBS st1 (Throughput Optimized HDD)', id: 'Amazon EBS st1 (Throughput Optimized HDD)' },
+      { en: 'Amazon EBS sc1 (Cold HDD)', id: 'Amazon EBS sc1 (Cold HDD)' },
+      { en: 'Amazon EBS io2 Block Express (Provisioned IOPS SSD)', id: 'Amazon EBS io2 Block Express (Provisioned IOPS SSD)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon EBS io2 Block Express delivers up to 256,000 IOPS, up to 4,000 MiB/s throughput, sub-millisecond latency, and 99.999% durability—built specifically for I/O-intensive mission-critical databases like SAP HANA and Oracle.',
+      id: 'Amazon EBS io2 Block Express mendukung hingga 256.000 IOPS, throughput hingga 4.000 MiB/s, latensi sub-milidetik, dan durabilitas 99,999%—dirancang khusus untuk database kritis ber-IOPS ekstrem seperti SAP HANA dan Oracle.'
+    },
+    wrong: [
+      { en: 'EBS gp3 tops out at 16,000 IOPS per volume, far below the 120,000 IOPS requirement.', id: 'EBS gp3 maksimal hanya 16.000 IOPS per volume, jauh di bawah kebutuhan 120.000 IOPS.' },
+      { en: 'EBS st1 is magnetic HDD optimized for large sequential throughput (max 500 IOPS), not high random IOPS.', id: 'EBS st1 adalah HDD untuk throughput sekuensial (maks 500 IOPS), bukan IOPS acak tinggi.' },
+      { en: 'EBS sc1 is the lowest-cost cold HDD (max 250 IOPS), completely unsuitable for high-IOPS databases.', id: 'EBS sc1 adalah cold HDD termurah (maks 250 IOPS), tidak cocok untuk database ber-IOPS tinggi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['120,000 IOPS and sub-millisecond latency', 'IOPS ekstrem & latensi sub-ms', 'Hanya EBS io2 Block Express (maks 256.000 IOPS)'],
+      ['persistent block storage', 'block storage persisten', 'Amazon EBS io2 Block Express']
+    ],
+    tip: {
+      en: 'EBS IOPS limits: gp3 up to 16,000 IOPS; io2 Block Express up to 256,000 IOPS (sub-ms latency).',
+      id: 'Batas IOPS EBS: gp3 maks 16.000 IOPS; io2 Block Express maks 256.000 IOPS (latensi sub-ms).'
+    }
+  },
+  {
+    id: 'saa-d3-02',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An analytics cluster on Amazon EC2 sequentially writes large streaming log batches (up to 400 MiB/s per node) to attached data volumes while keeping storage costs low, and also needs a reliable boot volume for the Linux OS. Which combination of Amazon EBS volume types should the architect choose?',
+      id: 'Sebuah cluster analitik di Amazon EC2 menulis batch log streaming besar secara sekuensial (hingga 400 MiB/s per node) ke volume data terpasang sambil menjaga biaya storage tetap rendah, sekaligus butuh volume boot andal untuk OS Linux. Kombinasi tipe volume Amazon EBS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Use EBS gp3 for the Linux OS boot volume and EBS st1 (Throughput Optimized HDD) for the sequential streaming log data volume.', id: 'Gunakan EBS gp3 untuk volume boot OS Linux dan EBS st1 (Throughput Optimized HDD) untuk volume data log streaming sekuensial.' },
+      { en: 'Use EBS st1 for both the Linux OS boot volume and the log data volume.', id: 'Gunakan EBS st1 untuk volume boot OS Linux maupun volume data log.' },
+      { en: 'Use EBS sc1 for the Linux OS boot volume and EBS io2 for the sequential log volume.', id: 'Gunakan EBS sc1 untuk volume boot OS Linux dan EBS io2 untuk volume log sekuensial.' },
+      { en: 'Use Amazon S3 Glacier Flexible Retrieval mounted as the OS root volume.', id: 'Gunakan Amazon S3 Glacier Flexible Retrieval yang di-mount sebagai root volume OS.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'EBS HDD volumes (st1 and sc1) cannot be used as boot volumes; gp3 is ideal for the OS boot disk, while st1 delivers up to 500 MiB/s sequential throughput at much lower cost per GB than SSDs for big data and log processing.',
+      id: 'Volume HDD EBS (st1 dan sc1) tidak dapat dipakai sebagai boot volume; gp3 ideal untuk disk boot OS, sedangkan st1 menyediakan throughput sekuensial hingga 500 MiB/s dengan biaya per GB jauh lebih murah daripada SSD untuk big data/log.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'EBS st1 cannot be used as a root/boot volume.', id: 'EBS st1 tidak didukung sebagai volume boot/root.' },
+      { en: 'EBS sc1 cannot be used as a boot volume, and io2 is far more expensive than needed for sequential log throughput.', id: 'EBS sc1 tidak bisa dipakai boot, dan io2 terlalu mahal untuk throughput log sekuensial.' },
+      { en: 'Amazon S3 Glacier is archival object storage and cannot serve as an EC2 OS boot volume.', id: 'S3 Glacier adalah arsip object storage dan tidak dapat menjadi disk boot OS EC2.' }
+    ],
+    keywords: [
+      ['sequentially writes large streaming log batches', 'throughput sekuensial besar & hemat', 'EBS st1 (Throughput Optimized HDD)'],
+      ['boot volume for the Linux OS', 'st1/sc1 tidak bisa boot', 'Pakai gp3 untuk boot volume']
+    ],
+    tip: {
+      en: 'Sequential big data/logs → EBS st1 (up to 500 MiB/s); remember st1 & sc1 CANNOT be boot volumes (use gp3).',
+      id: 'Big data/log sekuensial → EBS st1 (maks 500 MiB/s); ingat st1 & sc1 TIDAK bisa boot (pakai gp3).'
+    }
+  },
+  {
+    id: 'saa-d3-03',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A content management system runs on Linux EC2 instances across three Availability Zones plus AWS Lambda functions that occasionally generate thumbnails. Both the EC2 fleet and Lambda functions must concurrently read and write to the exact same POSIX-compliant shared file system that grows and shrinks automatically without provisioning capacity upfront. Which AWS storage service fits best?',
+      id: 'Sebuah sistem manajemen konten berjalan di instance EC2 Linux di tiga Availability Zone plus fungsi AWS Lambda yang sesekali membuat thumbnail. Baik armada EC2 maupun fungsi Lambda harus dapat membaca dan menulis bersamaan ke file system bersama kompatibel POSIX yang membesar dan mengecil otomatis tanpa provisioning kapasitas di awal. Layanan storage AWS mana yang paling pas?'
+    },
+    options: [
+      { en: 'Amazon EBS gp3 with Multi-Attach enabled.', id: 'Amazon EBS gp3 dengan Multi-Attach aktif.' },
+      { en: 'Amazon EFS (Elastic File System) with Elastic Throughput mode.', id: 'Amazon EFS (Elastic File System) dengan mode Elastic Throughput.' },
+      { en: 'EC2 Instance Store.', id: 'EC2 Instance Store.' },
+      { en: 'Amazon FSx for Windows File Server.', id: 'Amazon FSx for Windows File Server.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon EFS provides an elastic, multi-AZ NFS/POSIX shared file system that scales capacity and throughput automatically (Elastic Throughput) and can be mounted concurrently by EC2, ECS/Fargate, and AWS Lambda across multiple AZs.',
+      id: 'Amazon EFS menyediakan file system NFS/POSIX multi-AZ elastis yang otomatis menyesuaikan kapasitas dan throughput (Elastic Throughput) serta bisa di-mount serentak oleh EC2, ECS/Fargate, dan AWS Lambda lintas AZ.'
+    },
+    wrong: [
+      { en: 'EBS gp3 does not support Multi-Attach (only io1/io2 do), EBS is single-AZ only, and Lambda cannot mount EBS volumes directly.', id: 'EBS gp3 tidak mendukung Multi-Attach, EBS hanya single-AZ, dan Lambda tidak bisa me-mount EBS.' },
+      { en: '', id: '' },
+      { en: 'EC2 Instance Store is local ephemeral storage tied to a single physical host and cannot be shared across instances or AZs.', id: 'EC2 Instance Store bersifat lokal sementara pada satu host fisik, tidak bisa dibagikan lintas instance/AZ.' },
+      { en: 'FSx for Windows File Server uses SMB for Windows workloads rather than native Linux/Lambda NFS mounts.', id: 'FSx for Windows memakai protokol SMB untuk Windows, bukan mount NFS elastis untuk Linux/Lambda.' }
+    ],
+    keywords: [
+      ['Linux EC2 instances across three Availability Zones plus AWS Lambda', 'shared file system lintas AZ + Lambda', 'Pilih Amazon EFS'],
+      ['grows and shrinks automatically without provisioning capacity', 'elastis tanpa provisioning kapasitas', 'Amazon EFS (Elastic Throughput)']
+    ],
+    tip: {
+      en: 'Multi-AZ shared Linux NFS storage for EC2 + ECS + Lambda → Amazon EFS.',
+      id: 'Shared Linux NFS multi-AZ untuk EC2 + ECS + Lambda → Amazon EFS.'
+    }
+  },
+  {
+    id: 'saa-d3-04',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A corporate engineering division migrates 50 Windows Server EC2 instances to AWS. The Windows applications require a fully managed, Multi-AZ shared file system supporting native SMB protocol, Windows NTFS ACL permissions, Shadow Copies, and Microsoft Active Directory integration. Which storage service should the solutions architect select?',
+      id: 'Sebuah divisi engineering korporat memigrasikan 50 instance Windows Server EC2 ke AWS. Aplikasi Windows membutuhkan file system bersama Multi-AZ terkelola penuh yang mendukung protokol SMB native, izin NTFS ACL Windows, Shadow Copies, dan integrasi Microsoft Active Directory. Layanan storage mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon EFS', id: 'Amazon EFS' },
+      { en: 'Amazon S3 with S3 Access Points', id: 'Amazon S3 dengan S3 Access Points' },
+      { en: 'Amazon FSx for Windows File Server (Multi-AZ deployment)', id: 'Amazon FSx for Windows File Server (deployment Multi-AZ)' },
+      { en: 'Amazon EBS io2 Multi-Attach', id: 'Amazon EBS io2 Multi-Attach' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon FSx for Windows File Server is built on Windows Server and natively supports SMB, Windows NTFS ACLs, DFS, Volume Shadow Copies, Multi-AZ failover, and Microsoft Active Directory integration.',
+      id: 'Amazon FSx for Windows File Server dibangun di atas Windows Server dan mendukung secara native SMB, Windows NTFS ACL, DFS, Volume Shadow Copies, Multi-AZ, serta integrasi Microsoft Active Directory.'
+    },
+    wrong: [
+      { en: 'Amazon EFS supports NFS for Linux only and does not support SMB, NTFS ACLs, or Windows EC2 instances.', id: 'Amazon EFS hanya mendukung NFS untuk Linux, tidak mendukung SMB, NTFS ACL, atau Windows.' },
+      { en: 'Amazon S3 is object storage accessed over HTTP APIs, not a native SMB/NTFS Windows file share.', id: 'Amazon S3 adalah object storage via HTTP API, bukan shared file system SMB/NTFS.' },
+      { en: '', id: '' },
+      { en: 'EBS io2 Multi-Attach is single-AZ block storage and requires a cluster-aware file system rather than managed SMB/AD file sharing.', id: 'EBS io2 Multi-Attach hanya single-AZ dan bukan file share SMB/AD terkelola.' }
+    ],
+    keywords: [
+      ['native SMB protocol, Windows NTFS ACL permissions', 'SMB + NTFS + AD untuk Windows', 'Pilih Amazon FSx for Windows File Server'],
+      ['Multi-AZ shared file system', 'file share Windows Multi-AZ', 'Amazon FSx for Windows File Server']
+    ],
+    tip: {
+      en: 'Windows shared file system (SMB + NTFS + Active Directory) → Amazon FSx for Windows File Server.',
+      id: 'Shared file system Windows (SMB + NTFS + Active Directory) → Amazon FSx for Windows File Server.'
+    }
+  },
+  {
+    id: 'saa-d3-05',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An autonomous vehicle research team trains deep learning models on hundreds of GPU EC2 instances that must read petabytes of training images stored in Amazon S3 at hundreds of gigabytes per second with sub-millisecond POSIX file system latency, and write final model checkpoints back to S3 seamlessly. Which storage service delivers this HPC performance?',
+      id: 'Sebuah tim riset kendaraan otonom melatih model deep learning di ratusan instance EC2 GPU yang harus membaca petabyte gambar latih di Amazon S3 pada kecepatan ratusan gigabyte per detik dengan latensi file system POSIX sub-milidetik, lalu menulis checkpoint model kembali ke S3 dengan mulus. Layanan storage mana yang memberikan performa HPC ini?'
+    },
+    options: [
+      { en: 'Amazon EFS Standard with Bursting Throughput.', id: 'Amazon EFS Standard dengan Bursting Throughput.' },
+      { en: 'AWS Storage Gateway S3 File Gateway.', id: 'AWS Storage Gateway S3 File Gateway.' },
+      { en: 'Amazon EBS st1 attached to each GPU instance.', id: 'Amazon EBS st1 yang dipasang di setiap instance GPU.' },
+      { en: 'Amazon FSx for Lustre linked directly to the Amazon S3 data repository.', id: 'Amazon FSx for Lustre yang ditautkan langsung ke repositori data Amazon S3.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon FSx for Lustre is a high-performance parallel POSIX file system built for HPC and ML training, scaling to hundreds of GB/s and millions of IOPS with native transparent S3 data repository integration.',
+      id: 'Amazon FSx for Lustre adalah file system POSIX paralel berperforma ekstrem untuk HPC dan training ML, mendukung ratusan GB/s serta jutaan IOPS dengan integrasi repositori data Amazon S3 secara native.'
+    },
+    wrong: [
+      { en: 'EFS does not deliver hundreds of GB/s parallel HPC throughput or native transparent S3 repository syncing like FSx for Lustre.', id: 'EFS tidak mencapai throughput HPC paralel ratusan GB/s atau sinkronisasi S3 native seperti FSx for Lustre.' },
+      { en: 'Storage Gateway is designed for on-premises hybrid caching, not hundred-GB/s cloud GPU training clusters.', id: 'Storage Gateway untuk cache hybrid on-premises, bukan cluster training GPU ratusan GB/s.' },
+      { en: 'EBS st1 is magnetic HDD (max 500 MiB/s) and cannot be shared across hundreds of GPU instances.', id: 'EBS st1 adalah HDD (maks 500 MiB/s) dan tidak bisa dibagi ke ratusan instance GPU.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['trains deep learning models on hundreds of GPU EC2 instances', 'HPC / ML training throughput ekstrem', 'Pilih Amazon FSx for Lustre'],
+      ['hundreds of gigabytes per second with sub-millisecond POSIX file system latency, and write final model checkpoints back to S3', 'POSIX paralel super cepat terintegrasi S3', 'Amazon FSx for Lustre + S3 link']
+    ],
+    tip: {
+      en: 'HPC / ML training + hundreds of GB/s POSIX + native S3 integration → Amazon FSx for Lustre.',
+      id: 'Training HPC/ML + ratusan GB/s POSIX + integrasi S3 native → Amazon FSx for Lustre.'
+    }
+  },
+  {
+    id: 'saa-d3-06',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An enterprise runs mixed Linux, Windows, and VMware workloads on premises backed by NetApp arrays and relies on simultaneous NFS, SMB, and iSCSI multiprotocol access, instant storage cloning, and SnapMirror replication. They want to migrate this shared storage layer to AWS with minimal re-architecture. Which AWS storage service should they choose?',
+      id: 'Sebuah perusahaan menjalankan workload campuran Linux, Windows, dan VMware di on-premises memakai array NetApp dan mengandalkan akses multiprotokol NFS, SMB, dan iSCSI bersamaan, instant cloning, serta replikasi SnapMirror. Mereka ingin memigrasikan lapisan storage bersama ini ke AWS dengan perubahan arsitektur minimal. Layanan storage AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon FSx for NetApp ONTAP', id: 'Amazon FSx for NetApp ONTAP' },
+      { en: 'Amazon EFS', id: 'Amazon EFS' },
+      { en: 'Amazon FSx for OpenZFS', id: 'Amazon FSx for OpenZFS' },
+      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon FSx for NetApp ONTAP is the only AWS file service supporting simultaneous multiprotocol NFS, SMB, and iSCSI access along with native NetApp features like SnapMirror replication, deduplication, and instant FlexClone.',
+      id: 'Amazon FSx for NetApp ONTAP adalah satu-satunya layanan file AWS yang mendukung akses multiprotokol NFS, SMB, dan iSCSI bersamaan lengkap dengan fitur native NetApp seperti SnapMirror, deduplikasi, dan FlexClone.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon EFS only supports Linux NFS, not SMB, iSCSI, or SnapMirror.', id: 'Amazon EFS hanya mendukung Linux NFS, bukan SMB, iSCSI, atau SnapMirror.' },
+      { en: 'FSx for OpenZFS supports NFS for Linux ZFS workloads, not SMB/iSCSI multiprotocol or NetApp SnapMirror.', id: 'FSx for OpenZFS mendukung NFS Linux ZFS, bukan multiprotokol SMB/iSCSI atau NetApp SnapMirror.' },
+      { en: 'S3 is object storage and does not expose NFS, SMB, or iSCSI block/file protocols.', id: 'S3 adalah object storage dan tidak menyediakan protokol file/block NFS, SMB, atau iSCSI.' }
+    ],
+    keywords: [
+      ['simultaneous NFS, SMB, and iSCSI multiprotocol access', 'multiprotokol NFS + SMB + iSCSI', 'Ciri khas Amazon FSx for NetApp ONTAP'],
+      ['SnapMirror replication', 'ekosistem NetApp', 'Pilih Amazon FSx for NetApp ONTAP']
+    ],
+    tip: {
+      en: 'Multiprotocol (NFS + SMB + iSCSI) or NetApp migration → Amazon FSx for NetApp ONTAP.',
+      id: 'Multiprotokol (NFS + SMB + iSCSI) atau migrasi NetApp → Amazon FSx for NetApp ONTAP.'
+    }
+  },
+  {
+    id: 'saa-d3-07',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A film post-production studio keeps 500 TB of video archives in Amazon S3, while local on-premises editing workstations need low-latency SMB/NFS access to the most recently edited 20 TB of footage without storing all 500 TB on premises. Which hybrid AWS storage service meets this need?',
+      id: 'Sebuah studio pascaproduksi film menyimpan 500 TB arsip video di Amazon S3, sementara workstation editing lokal di on-premises membutuhkan akses SMB/NFS berlatensi rendah ke 20 TB rekaman terbaru tanpa harus menyimpan seluruh 500 TB di on-premises. Layanan storage hybrid AWS mana yang memenuhi kebutuhan ini?'
+    },
+    options: [
+      { en: 'AWS DataSync', id: 'AWS DataSync' },
+      { en: 'AWS Storage Gateway (Amazon S3 File Gateway)', id: 'AWS Storage Gateway (Amazon S3 File Gateway)' },
+      { en: 'AWS Transfer Family', id: 'AWS Transfer Family' },
+      { en: 'Amazon S3 Transfer Acceleration', id: 'Amazon S3 Transfer Acceleration' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Storage Gateway (Amazon S3 File Gateway) presents S3 buckets as local SMB/NFS file shares to on-premises workstations while caching frequently accessed files (the hot 20 TB) locally for low-latency editing.',
+      id: 'AWS Storage Gateway (Amazon S3 File Gateway) menyajikan bucket S3 sebagai file share SMB/NFS lokal ke workstation on-premises sekaligus meng-cache file yang sering diakses (20 TB terbaru) secara lokal untuk latensi rendah.'
+    },
+    wrong: [
+      { en: 'DataSync performs scheduled/bulk online transfers between storage systems rather than acting as a live local caching SMB/NFS file gateway.', id: 'DataSync melakukan transfer data massal online, bukan bertindak sebagai gateway cache SMB/NFS lokal.' },
+      { en: '', id: '' },
+      { en: 'Transfer Family provides SFTP/FTPS/FTP endpoints, not low-latency local SMB/NFS caching.', id: 'Transfer Family menyediakan endpoint SFTP/FTPS/FTP, bukan cache lokal SMB/NFS.' },
+      { en: 'S3 Transfer Acceleration speeds up internet uploads/downloads to S3 via CloudFront edges, not local SMB/NFS caching.', id: 'S3 Transfer Acceleration mempercepat upload/download jarak jauh, bukan cache file lokal SMB/NFS.' }
+    ],
+    keywords: [
+      ['on-premises editing workstations need low-latency SMB/NFS access', 'cache lokal on-prem via SMB/NFS', 'AWS Storage Gateway (S3 File Gateway)'],
+      ['without storing all 500 TB on premises', 'data utama di S3, cache hot data di lokal', 'S3 File Gateway']
+    ],
+    tip: {
+      en: 'On-prem low-latency local file cache backed by Amazon S3 → AWS Storage Gateway (S3 File Gateway).',
+      id: 'Cache file lokal on-premises berlatensi rendah dengan backend S3 → AWS Storage Gateway (S3 File Gateway).'
+    }
+  },
+  {
+    id: 'saa-d3-08',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A CPU-intensive AWS Lambda function converts large PDF reports uploaded to S3 and currently runs with 512 MB of memory, taking 45 seconds per file and occasionally running out of scratch space when processing 2 GB PDFs. The team wants to dramatically reduce execution time and handle 2 GB temporary files without changing languages or moving off Lambda. What should the architect configure?',
+      id: 'Sebuah fungsi AWS Lambda yang berat di CPU mengonversi laporan PDF besar dari S3 dan saat ini memakai memori 512 MB, butuh 45 detik per file serta sesekali kehabisan ruang disk sementara saat memproses PDF 2 GB. Tim ingin memangkas waktu eksekusi secara drastis dan menangani file sementara 2 GB tanpa pindah dari Lambda. Apa yang harus dikonfigurasi?'
+    },
+    options: [
+      { en: 'Attach an Amazon EBS gp3 volume to the Lambda function and keep memory at 512 MB.', id: 'Pasang volume Amazon EBS gp3 ke fungsi Lambda dan biarkan memori tetap 512 MB.' },
+      { en: 'Increase Lambda Reserved Concurrency to allocate more CPU cores to each single invocation.', id: 'Naikkan Lambda Reserved Concurrency untuk memberi lebih banyak core CPU pada setiap eksekusi tunggal.' },
+      { en: 'Increase the Lambda memory allocation (up to 10,240 MB, which scales CPU and network power proportionally) and increase ephemeral /tmp storage (up to 10 GB).', id: 'Naikkan alokasi memori Lambda (hingga 10.240 MB, yang menaikkan tenaga CPU dan jaringan secara proporsional) serta perbesar penyimpanan sementara /tmp (hingga 10 GB).' },
+      { en: 'Change the Lambda timeout to 60 minutes.', id: 'Ubah timeout Lambda menjadi 60 menit.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'In AWS Lambda, CPU power and network bandwidth scale linearly with configured memory (up to 10,240 MB, ~6 vCPUs), so increasing memory speeds up CPU-bound tasks—often at similar or lower cost. Ephemeral /tmp storage can be configured independently up to 10 GB.',
+      id: 'Di AWS Lambda, tenaga CPU dan bandwidth jaringan naik proporsional mengikuti memori yang dialokasikan (hingga 10.240 MB), sehingga menaikkan memori mempercepat tugas CPU-bound. Penyimpanan sementara /tmp bisa dinaikkan terpisah hingga 10 GB.'
+    },
+    wrong: [
+      { en: 'AWS Lambda functions cannot attach Amazon EBS volumes directly.', id: 'Fungsi AWS Lambda tidak bisa dipasangi volume Amazon EBS.' },
+      { en: 'Reserved Concurrency controls how many invocations run in parallel, not the CPU speed of a single invocation.', id: 'Reserved Concurrency mengatur jumlah eksekusi paralel, bukan tenaga CPU per eksekusi.' },
+      { en: '', id: '' },
+      { en: 'Lambda maximum timeout is strictly 15 minutes (900 seconds), not 60 minutes.', id: 'Batas timeout maksimum Lambda adalah 15 menit (900 detik), bukan 60 menit.' }
+    ],
+    keywords: [
+      ['CPU-intensive AWS Lambda function', 'percepat CPU di Lambda', 'Naikkan memori Lambda (CPU naik proporsional, maks 10.240 MB)'],
+      ['running out of scratch space when processing 2 GB PDFs', 'ruang disk sementara /tmp kurang', 'Perbesar /tmp Lambda (maks 10 GB)']
+    ],
+    tip: {
+      en: 'Lambda limits: max 15 min, memory up to 10,240 MB (CPU scales with RAM!), /tmp up to 10 GB.',
+      id: 'Batas Lambda: maks 15 mnt, memori hingga 10.240 MB (CPU naik bersama RAM!), /tmp hingga 10 GB.'
+    }
+  },
+  {
+    id: 'saa-d3-09',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'An asynchronous document-processing tier runs on Amazon EC2 instances in an Auto Scaling group that polls an Amazon SQS queue. Currently, the ASG scales on average CPU utilization, which stays low while I/O waits occur—causing thousands of messages to back up in the queue before scaling triggers. Which scaling metric should the architect use instead?',
+      id: 'Sebuah tier pemroses dokumen asinkron berjalan di instance Amazon EC2 dalam Auto Scaling group yang mem-poll antrean Amazon SQS. Saat ini ASG melakukan scaling berdasarkan rata-rata CPU, yang tetap rendah saat menunggu I/O—menyebabkan ribuan pesan menumpuk di antrean sebelum scaling terpicu. Metrik scaling mana yang sebaiknya dipakai?'
+    },
+    options: [
+      { en: 'Scale based on EC2 NetworkIn bytes per minute.', id: 'Scale berdasarkan EC2 NetworkIn bytes per menit.' },
+      { en: 'Scale based on EBS VolumeReadOps.', id: 'Scale berdasarkan EBS VolumeReadOps.' },
+      { en: 'Replace Auto Scaling with a fixed schedule that adds instances only at midnight.', id: 'Ganti Auto Scaling dengan jadwal tetap yang menambah instance hanya saat tengah malam.' },
+      { en: 'Publish a custom CloudWatch metric for BacklogPerInstance (SQS ApproximateNumberOfMessagesVisible divided by active ASG instances) and attach a Target Tracking scaling policy.', id: 'Publikasikan metrik kustom CloudWatch BacklogPerInstance (SQS ApproximateNumberOfMessagesVisible dibagi jumlah instance ASG aktif) lalu pasang kebijakan Target Tracking scaling.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'For SQS-driven worker fleets, scaling on backlog per instance (ApproximateNumberOfMessagesVisible / InServiceInstances) directly tracks real work waiting in the queue and scales workers proportionally to maintain a target processing latency.',
+      id: 'Untuk armada worker berbasis SQS, scaling berdasarkan backlog per instance (ApproximateNumberOfMessagesVisible / InServiceInstances) langsung mencerminkan antrean pekerjaan nyata dan menjaga waktu proses tetap sesuai target.'
+    },
+    wrong: [
+      { en: 'NetworkIn does not accurately measure unprocessed queue backlog.', id: 'NetworkIn tidak mencerminkan panjang antrean pesan yang belum diproses.' },
+      { en: 'EBS VolumeReadOps does not reflect waiting SQS messages.', id: 'EBS VolumeReadOps tidak mencerminkan pesan yang menumpuk di SQS.' },
+      { en: 'Fixed midnight schedules fail when unpredictable daytime document bursts occur.', id: 'Jadwal tetap tengah malam gagal saat lonjakan dokumen terjadi di siang hari.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['polls an Amazon SQS queue', 'worker membaca antrean SQS', 'Scale berdasarkan backlog SQS per instance'],
+      ['thousands of messages to back up in the queue', 'CPU tidak akurat untuk antrean', 'ApproximateNumberOfMessagesVisible / InServiceInstances + Target Tracking']
+    ],
+    tip: {
+      en: 'Auto Scaling EC2 workers consuming SQS → Target Tracking on BacklogPerInstance (ApproximateNumberOfMessagesVisible / instances).',
+      id: 'Auto Scaling worker EC2 pembaca SQS → Target Tracking pada BacklogPerInstance (ApproximateNumberOfMessagesVisible / jumlah instance).'
+    }
+  },
+  {
+    id: 'saa-d3-10',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A pharmaceutical research lab runs nightly molecular docking simulations packaged as Docker containers. Each run queues 5,000 dependent and independent jobs lasting 30–90 minutes each, and requires dynamic provisioning of compute-optimized and Spot instances that scale to zero when idle. Which AWS service is purpose-built for this workload?',
+      id: 'Sebuah lab riset farmasi menjalankan simulasi molekuler malam hari yang dikemas sebagai container Docker. Setiap proses mengantrekan 5.000 job dependen maupun independen berdurasi 30–90 menit masing-masing, serta butuh provisioning dinamis instance compute-optimized dan Spot yang turun ke nol saat menganggur. Layanan AWS mana yang dirancang khusus untuk workload ini?'
+    },
+    options: [
+      { en: 'AWS Batch with managed EC2 Spot/On-Demand compute environments and job queues.', id: 'AWS Batch dengan managed EC2 Spot/On-Demand compute environments dan job queues.' },
+      { en: 'AWS Lambda with SQS event source mapping.', id: 'AWS Lambda dengan SQS event source mapping.' },
+      { en: 'Amazon Elastic Beanstalk worker environment.', id: 'Amazon Elastic Beanstalk worker environment.' },
+      { en: 'Amazon API Gateway with Step Functions Express Workflows.', id: 'Amazon API Gateway dengan Step Functions Express Workflows.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Batch is purpose-built for running thousands of containerized batch/HPC jobs with job dependencies, queues, and automated provisioning of optimal EC2/Spot/Fargate compute environments that scale to zero when idle.',
+      id: 'AWS Batch dirancang khusus untuk menjalankan ribuan job batch/HPC berbasis container lengkap dengan dependensi antar job, antrean, serta provisioning otomatis EC2/Spot/Fargate yang turun ke nol saat selesai.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Lambda times out at 15 minutes and cannot run 30–90 minute simulations.', id: 'AWS Lambda punya batas maksimal 15 menit sehingga tidak bisa menjalankan simulasi 30–90 menit.' },
+      { en: 'Elastic Beanstalk is designed for web applications rather than complex dependent batch job queues scaling to zero.', id: 'Elastic Beanstalk dirancang untuk aplikasi web, bukan antrean 5.000 job batch dengan dependensi.' },
+      { en: 'Step Functions Express Workflows max out at 5 minutes.', id: 'Step Functions Express Workflows maksimal hanya 5 menit.' }
+    ],
+    keywords: [
+      ['5,000 dependent and independent jobs lasting 30–90 minutes', 'job batch paralel > 15 mnt dengan dependensi', 'Pilih AWS Batch'],
+      ['scale to zero when idle', 'provisioning compute otomatis & Spot', 'AWS Batch managed compute environment']
+    ],
+    tip: {
+      en: 'Thousands of containerized batch jobs (>15 min) + job dependencies + Spot/scale-to-zero → AWS Batch.',
+      id: 'Ribuan job batch container (>15 menit) + dependensi job + Spot/scale-to-zero → AWS Batch.'
+    }
+  },
+  {
+    id: 'saa-d3-11',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'An aerospace company runs a tightly coupled MPI computational fluid dynamics (CFD) simulation across 32 compute-optimized EC2 instances. The simulation requires the lowest possible inter-node network latency and maximum single-stream network throughput up to 100 Gbps. Which EC2 placement and networking configuration should be used?',
+      id: 'Sebuah perusahaan kedirgantaraan menjalankan simulasi computational fluid dynamics (CFD) berbasis MPI yang saling terikat erat di 32 instance EC2 compute-optimized. Simulasi membutuhkan latensi jaringan antar-node serendah mungkin dan throughput jaringan maksimum hingga 100 Gbps. Konfigurasi penempatan dan jaringan EC2 mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Spread Placement Group across three Availability Zones with standard networking.', id: 'Spread Placement Group di tiga Availability Zone dengan jaringan standar.' },
+      { en: 'Cluster Placement Group within a single Availability Zone with Enhanced Networking (ENA) and Elastic Fabric Adapter (EFA).', id: 'Cluster Placement Group di dalam satu Availability Zone dengan Enhanced Networking (ENA) dan Elastic Fabric Adapter (EFA).' },
+      { en: 'Partition Placement Group across two AWS Regions with VPC Peering.', id: 'Partition Placement Group di dua AWS Region dengan VPC Peering.' },
+      { en: 'Dedicated Hosts spread across different VPCs connected via AWS Transit Gateway.', id: 'Dedicated Hosts yang tersebar di VPC berbeda terhubung lewat AWS Transit Gateway.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'A Cluster Placement Group packs instances physically close together inside a single AZ for lowest latency and highest non-blocking network bandwidth, and ENA + EFA provide OS-bypass HPC networking for MPI workloads.',
+      id: 'Cluster Placement Group menempatkan instance berdekatan secara fisik di dalam satu AZ demi latensi jaringan terendah dan bandwidth tertinggi, sementara ENA + EFA memberi jaringan HPC khusus untuk workload MPI.'
+    },
+    wrong: [
+      { en: 'Spread Placement Groups separate instances across distinct racks (max 7/AZ) for fault isolation, increasing latency.', id: 'Spread Placement Group justru memisahkan instance ke rak berbeda (maks 7/AZ) demi isolasi kegagalan, bukan HPC.' },
+      { en: '', id: '' },
+      { en: 'Cross-Region placement adds huge latency and Partition Placement Groups are for large distributed stores like HDFS/Cassandra, not tightly coupled MPI.', id: 'Penempatan lintas Region menambah latensi besar dan Partition untuk Hadoop/Cassandra, bukan MPI super cepat.' },
+      { en: 'Routing between VPCs over Transit Gateway introduces extra hops and higher latency than a single-AZ Cluster Placement Group.', id: 'Routing antar VPC lewat Transit Gateway menambah hop dan latensi dibanding Cluster Placement Group dalam 1 AZ.' }
+    ],
+    keywords: [
+      ['tightly coupled MPI', 'HPC / MPI antar-node', 'Gunakan Cluster Placement Group + EFA'],
+      ['lowest possible inter-node network latency', 'latensi jaringan antar-EC2 terendah', 'Cluster Placement Group (1 AZ) + ENA/EFA']
+    ],
+    tip: {
+      en: 'Tightly coupled HPC / MPI lowest inter-node latency → Cluster Placement Group (single AZ) + ENA / EFA.',
+      id: 'HPC / MPI latensi antar-node terendah → Cluster Placement Group (1 AZ) + ENA / EFA.'
+    }
+  },
+  {
+    id: 'saa-d3-12',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A critical financial clearing application runs on 6 EC2 instances across two Availability Zones (3 per AZ). To minimize the risk of correlated hardware rack failures taking down multiple instances simultaneously, each instance in an AZ must run on completely separate underlying hardware racks. Which EC2 Placement Group strategy fits?',
+      id: 'Sebuah aplikasi kliring keuangan kritis berjalan di 6 instance EC2 di dua Availability Zone (3 per AZ). Untuk meminimalkan risiko kegagalan rak hardware bersamaan yang menjatuhkan banyak instance sekaligus, setiap instance dalam satu AZ harus berjalan di rak hardware terpisah. Strategi EC2 Placement Group mana yang cocok?'
+    },
+    options: [
+      { en: 'Cluster Placement Group', id: 'Cluster Placement Group' },
+      { en: 'Auto Scaling Warm Pool', id: 'Auto Scaling Warm Pool' },
+      { en: 'Spread Placement Group', id: 'Spread Placement Group' },
+      { en: 'Dedicated Tenancy only', id: 'Dedicated Tenancy saja' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Spread Placement Groups place each individual EC2 instance on distinct underlying rack hardware with independent power and networking, supporting up to 7 running instances per AZ per group—ideal for small sets of critical instances.',
+      id: 'Spread Placement Group menempatkan setiap instance EC2 pada rak hardware fisik terpisah dengan daya dan jaringan independen, mendukung hingga 7 instance aktif per AZ per grup—ideal untuk sejumlah kecil instance kritis.'
+    },
+    wrong: [
+      { en: 'Cluster Placement Groups pack instances close together in one AZ, increasing correlated failure risk.', id: 'Cluster Placement Group menumpuk instance berdekatan di satu AZ sehingga risiko kegagalan serempak lebih tinggi.' },
+      { en: 'Warm Pools pre-initialize stopped instances for faster scale-out; they do not control physical rack isolation.', id: 'Warm Pool hanya mempercepat booting saat scale-out, bukan mengatur pemisahan rak fisik.' },
+      { en: '', id: '' },
+      { en: 'Dedicated tenancy isolates hardware from other AWS customers, not necessarily separating your own instances across distinct racks.', id: 'Dedicated tenancy mengisolasi dari pelanggan lain, bukan menjamin pemisahan rak antar instance milikmu sendiri.' }
+    ],
+    keywords: [
+      ['6 EC2 instances across two Availability Zones (3 per AZ)', '≤ 7 instance per AZ', 'Memenuhi batas Spread Placement Group'],
+      ['completely separate underlying hardware racks', 'rak fisik terpisah untuk tiap instance kritis', 'Pilih Spread Placement Group']
+    ],
+    tip: {
+      en: 'Placement Groups: Cluster = HPC low latency (1 AZ); Spread = distinct racks (max 7/AZ); Partition = large HDFS/Kafka clusters.',
+      id: 'Placement Groups: Cluster = HPC latensi rendah (1 AZ); Spread = rak terpisah (maks 7/AZ); Partition = cluster besar HDFS/Kafka.'
+    }
+  },
+  {
+    id: 'saa-d3-13',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A global news site serves 10 million requests per minute through Amazon CloudFront. The team needs to normalize URL query strings and add HTTP security headers on every viewer request with sub-millisecond execution time and the LOWEST cost at the edge. Which edge compute feature should they choose?',
+      id: 'Sebuah situs berita global melayani 10 juta request per menit lewat Amazon CloudFront. Tim perlu menormalisasi URL query string dan menambahkan HTTP security headers pada setiap viewer request dengan waktu eksekusi sub-milidetik dan biaya PALING rendah di edge. Fitur komputasi edge mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'AWS Lambda@Edge on Origin Response.', id: 'AWS Lambda@Edge pada Origin Response.' },
+      { en: 'A regional AWS Lambda function behind an Application Load Balancer.', id: 'Fungsi AWS Lambda regional di belakang Application Load Balancer.' },
+      { en: 'Amazon ECS on AWS Fargate in every AWS Region.', id: 'Amazon ECS di AWS Fargate di setiap AWS Region.' },
+      { en: 'Amazon CloudFront Functions on Viewer Request/Response.', id: 'Amazon CloudFront Functions pada Viewer Request/Response.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'CloudFront Functions run lightweight JavaScript at all 600+ CloudFront edge locations with sub-millisecond startup/execution, scale to millions of requests per second, and cost a fraction of Lambda@Edge—purpose-built for header manipulation, URL rewrites, and cache-key normalization.',
+      id: 'CloudFront Functions menjalankan JavaScript ringan di seluruh Edge Location CloudFront dengan waktu eksekusi sub-milidetik, skala jutaan request/detik, dan biaya jauh lebih murah dari Lambda@Edge—dirancang khusus untuk manipulasi header, rewrite URL, dan normalisasi cache key.'
+    },
+    wrong: [
+      { en: 'Lambda@Edge runs at Regional Edge Caches with higher latency and ~6x higher cost, better suited for heavier network/SDK logic.', id: 'Lambda@Edge berjalan di Regional Edge Cache dengan biaya lebih mahal, lebih cocok untuk logika berat/akses jaringan.' },
+      { en: 'Sending every request back to a regional ALB and Lambda defeats edge caching and increases latency.', id: 'Mengembalikan setiap request ke ALB/Lambda regional merusak manfaat edge caching dan menaikkan latensi.' },
+      { en: 'Deploying ECS Fargate across every Region is massive operational and cost overkill for header/URL rewrites.', id: 'Men-deploy ECS Fargate di semua Region terlalu mahal dan rumit hanya untuk ubah header/URL.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['normalize URL query strings and add HTTP security headers', 'manipulasi URL/header ringan di edge', 'Cocok dengan CloudFront Functions'],
+      ['sub-millisecond execution time and the LOWEST cost at the edge', 'eksekusi sub-ms & termurah', 'CloudFront Functions (vs Lambda@Edge)']
+    ],
+    tip: {
+      en: 'Lightweight sub-ms URL/header edits at millions req/s → CloudFront Functions; heavier edge logic/network calls → Lambda@Edge.',
+      id: 'Ubah URL/header ringan sub-ms skala jutaan req/dtk → CloudFront Functions; logika berat/panggilan jaringan → Lambda@Edge.'
+    }
+  },
+  {
+    id: 'saa-d3-14',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'An augmented reality (AR) gaming startup requires single-digit millisecond latency between mobile players connected over 5G carrier networks and real-time game rendering compute nodes, without traffic traversing multiple internet hops to a distant AWS Region. Which AWS edge infrastructure service should the architect deploy to?',
+      id: 'Sebuah startup game augmented reality (AR) membutuhkan latensi milidetik tunggal antara pemain mobile yang terhubung lewat jaringan operator 5G dan node compute rendering game real-time, tanpa trafik melewati banyak hop internet menuju AWS Region yang jauh. Layanan infrastruktur edge AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'AWS Wavelength', id: 'AWS Wavelength' },
+      { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
+      { en: 'Amazon S3 Transfer Acceleration', id: 'Amazon S3 Transfer Acceleration' },
+      { en: 'AWS Outposts installed in the company headquarters', id: 'AWS Outposts yang dipasang di kantor pusat perusahaan' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Wavelength embeds AWS compute and storage directly inside telecommunications providers 5G networks, delivering ultra-low single-digit millisecond latency to 5G mobile devices without leaving the carrier network.',
+      id: 'AWS Wavelength menanamkan layanan compute dan storage AWS langsung di dalam jaringan 5G operator telekomunikasi, memberikan latensi ultra-rendah milidetik tunggal ke perangkat mobile 5G tanpa keluar jaringan operator.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Direct Connect connects private on-premises data centers to AWS, not mobile 5G consumer handsets.', id: 'Direct Connect menghubungkan data center on-premises ke AWS, bukan perangkat mobile 5G pengguna.' },
+      { en: 'S3 Transfer Acceleration speeds up object uploads to S3, not real-time AR game rendering compute.', id: 'S3 Transfer Acceleration mempercepat upload objek S3, bukan komputasi rendering game AR real-time.' },
+      { en: 'AWS Outposts brings AWS hardware into a private customer data center, not across public 5G telecom edge networks.', id: 'AWS Outposts menaruh hardware AWS di data center perusahaan sendiri, bukan di jaringan 5G operator seluler.' }
+    ],
+    keywords: [
+      ['single-digit millisecond latency between mobile players connected over 5G carrier networks', 'latensi ultra-rendah di jaringan 5G operator', 'Ciri khas AWS Wavelength'],
+      ['real-time game rendering compute nodes', 'compute di tepi 5G', 'Pilih AWS Wavelength']
+    ],
+    tip: {
+      en: 'Ultra-low latency on 5G mobile carrier networks → AWS Wavelength (vs metro cities = Local Zones; on-prem DC = Outposts).',
+      id: 'Latensi ultra-rendah di jaringan 5G operator → AWS Wavelength (kota metro = Local Zones; data center sendiri = Outposts).'
+    }
+  },
+  {
+    id: 'saa-d3-15',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A competitive mobile game displays a live global top-100 player leaderboard that updates thousands of times per second. The database layer must maintain automatically sorted rankings in memory with sub-millisecond response times, Multi-AZ automatic failover, and snapshot persistence. Which AWS service and engine should the architect select?',
+      id: 'Sebuah game mobile kompetitif menampilkan papan peringkat (leaderboard) top-100 global real-time yang diperbarui ribuan kali per detik. Lapisan database harus menjaga peringkat terurut otomatis di memori dengan respons sub-milidetik, failover otomatis Multi-AZ, dan persistensi snapshot. Layanan dan engine AWS mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon ElastiCache for Memcached.', id: 'Amazon ElastiCache for Memcached.' },
+      { en: 'Amazon ElastiCache for Valkey / Redis OSS using Sorted Sets with Multi-AZ replication enabled.', id: 'Amazon ElastiCache for Valkey / Redis OSS memakai Sorted Sets dengan replikasi Multi-AZ aktif.' },
+      { en: 'Amazon Redshift Serverless.', id: 'Amazon Redshift Serverless.' },
+      { en: 'Amazon Athena querying Amazon S3.', id: 'Amazon Athena yang melakukan query ke Amazon S3.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'ElastiCache for Valkey / Redis OSS natively supports Sorted Sets (ideal for live leaderboards with O(log N) updates and instant top-N queries), sub-millisecond latency, Multi-AZ automatic failover, and snapshot persistence.',
+      id: 'ElastiCache for Valkey / Redis OSS mendukung Sorted Sets secara native (ideal untuk leaderboard real-time), latensi sub-milidetik, failover otomatis Multi-AZ, dan persistensi snapshot.'
+    },
+    wrong: [
+      { en: 'Memcached does not support complex data structures like Sorted Sets, Multi-AZ failover, or persistence snapshots.', id: 'Memcached tidak mendukung struktur data Sorted Sets, failover Multi-AZ, maupun persistensi snapshot.' },
+      { en: '', id: '' },
+      { en: 'Redshift is a columnar OLAP analytics warehouse, not a sub-millisecond live gaming leaderboard store.', id: 'Redshift adalah data warehouse analitik OLAP, bukan penyimpanan leaderboard game sub-milidetik.' },
+      { en: 'Athena runs serverless batch SQL queries in seconds, far too slow for real-time sub-millisecond leaderboards.', id: 'Athena menjalankan query SQL dalam hitungan detik, jauh terlalu lambat untuk leaderboard sub-milidetik.' }
+    ],
+    keywords: [
+      ['live global top-100 player leaderboard', 'leaderboard real-time (Sorted Sets)', 'Pilih ElastiCache Valkey / Redis OSS'],
+      ['Multi-AZ automatic failover, and snapshot persistence', 'Multi-AZ + persistensi', 'Valkey/Redis OSS (bukan Memcached)']
+    ],
+    tip: {
+      en: 'Leaderboard (Sorted Sets), persistence, pub/sub, Multi-AZ failover → ElastiCache Valkey/Redis OSS (not Memcached).',
+      id: 'Leaderboard (Sorted Sets), persistensi, pub/sub, failover Multi-AZ → ElastiCache Valkey/Redis OSS (bukan Memcached).'
+    }
+  },
+  {
+    id: 'saa-d3-16',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An engineering team wants a simple, horizontally scalable, multi-threaded in-memory object cache in front of Amazon RDS to cache rendered HTML fragments. They do NOT need data persistence, complex data types, or Multi-AZ replication because any cache miss safely rebuilds from the database. Which caching engine is specifically designed for this simple multi-threaded architecture?',
+      id: 'Sebuah tim engineering menginginkan cache objek in-memory sederhana yang multi-threaded dan mudah di-scale secara horizontal di depan Amazon RDS untuk meng-cache fragmen HTML. Mereka TIDAK membutuhkan persistensi data, tipe data kompleks, atau replikasi Multi-AZ karena cache miss aman dibangun ulang dari database. Engine caching mana yang dirancang khusus untuk pola sederhana multi-threaded ini?'
+    },
+    options: [
+      { en: 'Amazon DynamoDB Accelerator (DAX)', id: 'Amazon DynamoDB Accelerator (DAX)' },
+      { en: 'Amazon Aurora Global Database', id: 'Amazon Aurora Global Database' },
+      { en: 'Amazon ElastiCache for Memcached', id: 'Amazon ElastiCache for Memcached' },
+      { en: 'Amazon OpenSearch Service', id: 'Amazon OpenSearch Service' }
+    ],
+    answer: 2,
+    why: {
+      en: 'ElastiCache for Memcached is a simple, multi-threaded, volatile key-value cache designed for easy horizontal node partitioning when persistence, complex structures, and replication are not required.',
+      id: 'ElastiCache for Memcached adalah cache key-value volatil yang sederhana dan multi-threaded, dirancang untuk partisi horizontal mudah saat persistensi, struktur data kompleks, dan replikasi tidak dibutuhkan.'
+    },
+    wrong: [
+      { en: 'DAX works exclusively in front of Amazon DynamoDB, not Amazon RDS.', id: 'DAX hanya bekerja di depan Amazon DynamoDB, bukan Amazon RDS.' },
+      { en: 'Aurora Global Database is a relational database engine, not an ephemeral multi-threaded object cache.', id: 'Aurora Global Database adalah database relasional, bukan cache objek volatil multi-threaded.' },
+      { en: '', id: '' },
+      { en: 'OpenSearch is a full-text search and log analytics engine, not a sub-millisecond HTML fragment cache.', id: 'OpenSearch adalah mesin pencarian teks dan analitik log, bukan cache fragmen HTML sub-milidetik.' }
+    ],
+    keywords: [
+      ['simple, horizontally scalable, multi-threaded in-memory object cache', 'cache sederhana multi-threaded', 'Ciri khas ElastiCache for Memcached'],
+      ['do NOT need data persistence, complex data types, or Multi-AZ replication', 'tanpa persistensi/replikasi/struktur kompleks', 'Memcached']
+    ],
+    tip: {
+      en: 'Simple multi-threaded volatile object cache (no persistence/replication) → ElastiCache for Memcached.',
+      id: 'Cache objek volatil sederhana multi-threaded (tanpa persistensi/replikasi) → ElastiCache for Memcached.'
+    }
+  },
+  {
+    id: 'saa-d3-17',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An e-commerce product catalog stored in Amazon DynamoDB serves 95% reads and 5% writes. During holiday flash sales, product detail lookups must drop from single-digit milliseconds to microseconds without rewriting existing DynamoDB API application code or managing cache invalidation logic manually. Which AWS service should be added?',
+      id: 'Sebuah katalog produk e-commerce yang disimpan di Amazon DynamoDB melayani 95% baca dan 5% tulis. Saat flash sale liburan, pencarian detail produk harus turun dari milidetik ke mikrodetik tanpa menulis ulang kode API DynamoDB aplikasi maupun mengelola logika invalidasi cache manual. Layanan AWS mana yang harus ditambahkan?'
+    },
+    options: [
+      { en: 'Amazon RDS Proxy', id: 'Amazon RDS Proxy' },
+      { en: 'Amazon ElastiCache for Memcached', id: 'Amazon ElastiCache for Memcached' },
+      { en: 'Amazon DynamoDB Streams with AWS Lambda', id: 'Amazon DynamoDB Streams dengan AWS Lambda' },
+      { en: 'Amazon DynamoDB Accelerator (DAX)', id: 'Amazon DynamoDB Accelerator (DAX)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon DynamoDB Accelerator (DAX) is a fully managed, API-compatible in-memory cache built specifically for DynamoDB, cutting read latency from milliseconds to microseconds for read-heavy workloads with minimal client SDK endpoint change.',
+      id: 'Amazon DynamoDB Accelerator (DAX) adalah cache in-memory terkelola penuh yang kompatibel dengan API DynamoDB, menurunkan latensi baca dari milidetik ke mikrodetik untuk beban read-heavy hanya dengan mengarahkan endpoint klien SDK.'
+    },
+    wrong: [
+      { en: 'RDS Proxy is for relational Amazon RDS and Aurora databases, not DynamoDB.', id: 'RDS Proxy khusus untuk database relasional RDS dan Aurora, bukan DynamoDB.' },
+      { en: 'ElastiCache for Memcached is not DynamoDB API-compatible and requires rewriting application caching logic.', id: 'ElastiCache for Memcached tidak kompatibel dengan API DynamoDB dan menuntut penulisan ulang kode cache.' },
+      { en: 'DynamoDB Streams captures item-level write changes for triggers rather than providing microsecond read caching.', id: 'DynamoDB Streams menangkap perubahan tulis untuk pemicu event, bukan cache baca mikrodetik.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Amazon DynamoDB serves 95% reads', 'beban baca berat di DynamoDB', 'Pilih DynamoDB Accelerator (DAX)'],
+      ['drop from single-digit milliseconds to microseconds without rewriting existing DynamoDB API', 'latensi mikrodetik + API kompatibel', 'Amazon DynamoDB Accelerator (DAX)']
+    ],
+    tip: {
+      en: 'Read-heavy DynamoDB + microsecond latency + API-compatible cache → DynamoDB Accelerator (DAX).',
+      id: 'DynamoDB read-heavy + latensi mikrodetik + cache kompatibel API → DynamoDB Accelerator (DAX).'
+    }
+  },
+  {
+    id: 'saa-d3-18',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A ticketing and event startup runs a PostgreSQL database whose traffic is nearly zero overnight, spikes 30x within seconds whenever an influencer shares a link, and drops back down 10 minutes later. Manually resizing RDS instances causes brief downtime and slow reactions. Which relational database option scales capacity smoothly in seconds to match sudden demand?',
+      id: 'Sebuah startup tiket acara menjalankan database PostgreSQL yang trafiknya hampir nol di malam hari, melonjak 30x dalam hitungan detik setiap kali influencer membagikan tautan, lalu turun kembali 10 menit kemudian. Mengubah ukuran instance RDS secara manual menimbulkan downtime singkat dan lambat bereaksi. Opsi database relasional mana yang menaik-turunkan kapasitas secara halus dalam hitungan detik?'
+    },
+    options: [
+      { en: 'Amazon Aurora PostgreSQL Serverless v2', id: 'Amazon Aurora PostgreSQL Serverless v2' },
+      { en: 'Amazon RDS for PostgreSQL with manual vertical scaling', id: 'Amazon RDS for PostgreSQL dengan vertical scaling manual' },
+      { en: 'Self-managed PostgreSQL on a fixed EC2 Reserved Instance', id: 'PostgreSQL mandiri di satu EC2 Reserved Instance tetap' },
+      { en: 'Amazon Redshift Provisioned cluster', id: 'Cluster Amazon Redshift Provisioned' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Aurora Serverless v2 automatically scales fine-grained compute capacity (Aurora Capacity Units) up and down in fractions of a second without disrupting active connections—ideal for highly variable, spiky SQL workloads.',
+      id: 'Amazon Aurora Serverless v2 menaik-turunkan kapasitas komputasi secara halus (ACU) dalam sepersekian detik tanpa memutus koneksi aktif—sangat ideal untuk beban SQL yang sangat fluktuatif dan melonjak mendadak.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Manual vertical scaling on standard RDS causes brief failover/downtime and cannot react within seconds.', id: 'Vertical scaling manual di RDS standar memicu downtime singkat dan terlalu lambat merespons lonjakan detik.' },
+      { en: 'A fixed EC2 instance must either be massively over-provisioned 24/7 or crash during 30x spikes.', id: 'Satu EC2 tetap memaksa over-provisioning mahal 24/7 atau tumbang saat lonjakan 30x.' },
+      { en: 'Redshift is an OLAP analytics warehouse, not a transactional PostgreSQL OLTP database.', id: 'Redshift adalah data warehouse OLAP, bukan database transaksi PostgreSQL OLTP.' }
+    ],
+    keywords: [
+      ['PostgreSQL database whose traffic is nearly zero overnight, spikes 30x within seconds', 'beban SQL sangat fluktuatif / lonjakan tiba-tiba', 'Pilih Amazon Aurora Serverless v2'],
+      ['scales capacity smoothly in seconds', 'scaling halus instan tanpa putus koneksi', 'Aurora PostgreSQL Serverless v2']
+    ],
+    tip: {
+      en: 'Spiky, unpredictable relational SQL load needing instant fine-grained scaling → Amazon Aurora Serverless v2.',
+      id: 'Beban SQL tak terduga/melonjak mendadak butuh scaling instan halus → Amazon Aurora Serverless v2.'
+    }
+  },
+  {
+    id: 'saa-d3-19',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A logistics enterprise wants to migrate a 4 TB on-premises Oracle database (including tables, views, and PL/SQL stored procedures) to Amazon Aurora PostgreSQL with minimal production downtime during the cutover. Which AWS migration tool combination is required for this heterogeneous migration?',
+      id: 'Sebuah perusahaan logistik ingin memigrasikan database Oracle on-premises berukuran 4 TB (termasuk tabel, view, dan stored procedure PL/SQL) ke Amazon Aurora PostgreSQL dengan downtime produksi minimal saat cutover. Kombinasi alat migrasi AWS mana yang dibutuhkan untuk migrasi heterogen ini?'
+    },
+    options: [
+      { en: 'AWS DataSync and Amazon S3 Transfer Acceleration.', id: 'AWS DataSync dan Amazon S3 Transfer Acceleration.' },
+      { en: 'AWS Schema Conversion Tool (AWS SCT) to convert the Oracle schema and PL/SQL code to PostgreSQL, plus AWS DMS with Change Data Capture (CDC) for continuous minimal-downtime data replication.', id: 'AWS Schema Conversion Tool (AWS SCT) untuk mengonversi skema Oracle dan kode PL/SQL ke PostgreSQL, plus AWS DMS dengan Change Data Capture (CDC) untuk replikasi data berlanjut dengan downtime minimal.' },
+      { en: 'AWS DMS alone, because AWS DMS automatically translates all PL/SQL stored procedures without schema conversion.', id: 'AWS DMS saja, karena AWS DMS otomatis menerjemahkan seluruh stored procedure PL/SQL tanpa konversi skema.' },
+      { en: 'AWS Application Migration Service (MGN) to replicate the Oracle database directly into Aurora storage.', id: 'AWS Application Migration Service (MGN) untuk mereplikasi database Oracle langsung ke storage Aurora.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Migrating between different database engines (Oracle → Aurora PostgreSQL) is a heterogeneous migration: AWS SCT converts database schemas, views, and PL/SQL code first, and AWS DMS migrates existing data plus ongoing changes (CDC) for minimal cutover downtime.',
+      id: 'Migrasi antar engine database berbeda (Oracle → Aurora PostgreSQL) adalah migrasi heterogen: AWS SCT mengonversi skema, view, dan PL/SQL terlebih dahulu, lalu AWS DMS memindahkan data awal plus perubahan berlanjut (CDC) demi downtime minimal.'
+    },
+    wrong: [
+      { en: 'DataSync transfers files/objects between file systems and S3, not relational database schemas and CDC transactions.', id: 'DataSync untuk transfer file/objek ke S3/EFS/FSx, bukan konversi skema database dan CDC.' },
+      { en: '', id: '' },
+      { en: 'AWS DMS handles data movement and basic table structures, but heterogeneous engine migrations with views/stored procedures require AWS SCT.', id: 'AWS DMS memindahkan data, tetapi konversi skema/view/PL-SQL lintas engine berbeda tetap memerlukan AWS SCT.' },
+      { en: 'MGN lift-and-shifts entire virtual machines to EC2; it cannot migrate Oracle into managed Amazon Aurora PostgreSQL.', id: 'MGN memindahkan seluruh VM ke EC2 (rehost), bukan migrasi Oracle ke Aurora PostgreSQL.' }
+    ],
+    keywords: [
+      ['Oracle database (including tables, views, and PL/SQL stored procedures) to Amazon Aurora PostgreSQL', 'migrasi heterogen lintas engine', 'Wajib AWS SCT + AWS DMS'],
+      ['minimal production downtime', 'replikasi berlanjut (CDC)', 'AWS DMS dengan CDC']
+    ],
+    tip: {
+      en: 'Heterogeneous DB migration (e.g. Oracle/SQL Server → Aurora PostgreSQL/MySQL) → AWS SCT + AWS DMS (CDC).',
+      id: 'Migrasi DB heterogen (mis. Oracle/SQL Server → Aurora PostgreSQL/MySQL) → AWS SCT + AWS DMS (CDC).'
+    }
+  },
+  {
+    id: 'saa-d3-20',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A fraud analytics team needs to detect hidden rings of linked accounts, shared device fingerprints, shared credit cards, and multi-hop payment relationships in real time using Gremlin or openCypher traversal queries. Traditional SQL joins across billions of edges have become too slow. Which purpose-built AWS database should they adopt?',
+      id: 'Sebuah tim analitik fraud perlu mendeteksi jaringan tersembunyi dari akun yang saling terkait, sidik jari perangkat bersama, kartu kredit bersama, dan relasi pembayaran multi-hop secara real-time memakai query traversal Gremlin atau openCypher. SQL join tradisional pada miliaran relasi sudah terlalu lambat. Database AWS purpose-built mana yang harus diadopsi?'
+    },
+    options: [
+      { en: 'Amazon RDS for MySQL', id: 'Amazon RDS for MySQL' },
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' },
+      { en: 'Amazon Keyspaces', id: 'Amazon Keyspaces' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Neptune is a fully managed graph database optimized for storing billions of highly connected relationships and executing millisecond multi-hop graph traversals via Apache TinkerPop Gremlin, openCypher, and SPARQL.',
+      id: 'Amazon Neptune adalah graph database terkelola penuh yang dioptimalkan untuk menyimpan miliaran relasi saling terhubung dan menjalankan query traversal multi-hop dalam milidetik lewat Gremlin, openCypher, dan SPARQL.'
+    },
+    wrong: [
+      { en: 'Relational SQL databases degrade rapidly on deep multi-hop recursive joins across billions of edges.', id: 'Database SQL relasional melambat drastis saat menjalankan join rekursif multi-hop pada miliaran relasi.' },
+      { en: 'DynamoDB is a key-value/document store and does not natively execute Gremlin/openCypher graph traversals.', id: 'DynamoDB adalah key-value/document store dan tidak mendukung traversal graf Gremlin/openCypher.' },
+      { en: '', id: '' },
+      { en: 'Amazon Keyspaces is a managed Apache Cassandra wide-column database, not a graph database.', id: 'Amazon Keyspaces adalah wide-column database kompatibel Cassandra, bukan graph database.' }
+    ],
+    keywords: [
+      ['multi-hop payment relationships', 'relasi terhubung kompleks / fraud ring', 'Pilih graph database Amazon Neptune'],
+      ['Gremlin or openCypher traversal queries', 'bahasa query graf', 'Amazon Neptune']
+    ],
+    tip: {
+      en: 'Highly connected data, fraud rings, social graphs, Gremlin/openCypher/SPARQL → Amazon Neptune.',
+      id: 'Data relasi kompleks, fraud ring, social graph, Gremlin/openCypher/SPARQL → Amazon Neptune.'
+    }
+  },
+  {
+    id: 'saa-d3-21',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A retail engineering team is migrating an existing product catalog service built on MongoDB to AWS. They want to keep using their existing MongoDB drivers and JSON document queries while offloading patching, backups, and high-availability scaling to a fully managed AWS database. Which service should they select?',
+      id: 'Sebuah tim engineering ritel memigrasikan layanan katalog produk yang dibangun di atas MongoDB ke AWS. Mereka ingin tetap memakai driver MongoDB dan query dokumen JSON yang ada sambil menyerahkan patching, backup, dan scaling High Availability ke database terkelola AWS. Layanan mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Amazon Keyspaces (for Apache Cassandra)', id: 'Amazon Keyspaces (for Apache Cassandra)' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'Amazon ElastiCache for Memcached', id: 'Amazon ElastiCache for Memcached' },
+      { en: 'Amazon DocumentDB (with MongoDB compatibility)', id: 'Amazon DocumentDB (with MongoDB compatibility)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon DocumentDB is a fully managed, scalable JSON document database built with MongoDB API compatibility so teams can migrate MongoDB workloads with existing drivers and tools.',
+      id: 'Amazon DocumentDB adalah database dokumen JSON terkelola penuh yang kompatibel dengan API MongoDB sehingga tim bisa memigrasikan workload MongoDB sambil tetap memakai driver dan alat yang ada.'
+    },
+    wrong: [
+      { en: 'Amazon Keyspaces is compatible with Apache Cassandra (CQL), not MongoDB.', id: 'Amazon Keyspaces kompatibel dengan Apache Cassandra (CQL), bukan MongoDB.' },
+      { en: 'Redshift is a relational SQL OLAP data warehouse, not a MongoDB-compatible document database.', id: 'Redshift adalah data warehouse SQL OLAP, bukan database dokumen kompatibel MongoDB.' },
+      { en: 'ElastiCache for Memcached is a volatile key-value cache, not a durable MongoDB-compatible database.', id: 'ElastiCache for Memcached adalah cache volatil, bukan database persisten kompatibel MongoDB.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['existing MongoDB drivers and JSON document queries', 'kompatibel MongoDB & dokumen JSON', 'Pilih Amazon DocumentDB'],
+      ['fully managed AWS database', 'database dokumen terkelola', 'Amazon DocumentDB (with MongoDB compatibility)']
+    ],
+    tip: {
+      en: 'Managed MongoDB-compatible JSON document DB → Amazon DocumentDB; Managed Cassandra → Amazon Keyspaces.',
+      id: 'Database dokumen JSON kompatibel MongoDB → Amazon DocumentDB; Cassandra terkelola → Amazon Keyspaces.'
+    }
+  },
+  {
+    id: 'saa-d3-22',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A SaaS company runs three containerized HTTP microservices on Amazon ECS: /orders, /billing, and /inventory. They want a single HTTPS entry point that routes requests to the appropriate ECS target group based on URL path and hostname, terminates TLS with ACM, and integrates directly with AWS WAF. Which load balancer should they deploy?',
+      id: 'Sebuah perusahaan SaaS menjalankan tiga microservice HTTP berbasis container di Amazon ECS: /orders, /billing, dan /inventory. Mereka ingin satu pintu masuk HTTPS yang merutekan request ke target group ECS yang tepat berdasarkan URL path dan hostname, melakukan terminasi TLS dengan ACM, serta terintegrasi langsung dengan AWS WAF. Load balancer mana yang harus di-deploy?'
+    },
+    options: [
+      { en: 'Application Load Balancer (ALB)', id: 'Application Load Balancer (ALB)' },
+      { en: 'Network Load Balancer (NLB)', id: 'Network Load Balancer (NLB)' },
+      { en: 'Gateway Load Balancer (GWLB)', id: 'Gateway Load Balancer (GWLB)' },
+      { en: 'AWS Transit Gateway', id: 'AWS Transit Gateway' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Application Load Balancer operates at Layer 7 (HTTP/HTTPS), natively supporting path-based (/orders, /billing) and host-based routing to ECS target groups, ACM TLS termination, and direct AWS WAF integration.',
+      id: 'Application Load Balancer bekerja di Layer 7 (HTTP/HTTPS), mendukung path-based (/orders, /billing) dan host-based routing ke target group ECS, terminasi TLS ACM, serta integrasi langsung AWS WAF.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'NLB operates at Layer 4 (TCP/UDP) and cannot inspect URL paths/hostnames or attach AWS WAF directly.', id: 'NLB bekerja di Layer 4 (TCP/UDP) sehingga tidak bisa melihat URL path/hostname maupun dipasang AWS WAF langsung.' },
+      { en: 'GWLB routes Layer 3/4 IP traffic to third-party security appliances, not HTTP path-based microservice routing.', id: 'GWLB merutekan trafik Layer 3/4 ke appliance firewall pihak ketiga, bukan routing HTTP path microservice.' },
+      { en: 'Transit Gateway is a regional VPC/network router, not a Layer 7 HTTP load balancer.', id: 'Transit Gateway adalah router jaringan antar-VPC, bukan load balancer HTTP Layer 7.' }
+    ],
+    keywords: [
+      ['based on URL path and hostname', 'path-based & host-based routing (L7)', 'Pilih Application Load Balancer (ALB)'],
+      ['integrates directly with AWS WAF', 'HTTP/S + WAF', 'Application Load Balancer (ALB)']
+    ],
+    tip: {
+      en: 'HTTP/HTTPS Layer 7 + path/host routing + AWS WAF + Lambda/ECS targets → Application Load Balancer (ALB).',
+      id: 'HTTP/HTTPS Layer 7 + path/host routing + AWS WAF + target Lambda/ECS → Application Load Balancer (ALB).'
+    }
+  },
+  {
+    id: 'saa-d3-23',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A financial market-data feed distributes real-time FIX protocol messages over raw TCP and UDP to institutional subscribers. The front-end load balancer must handle millions of requests per second with ultra-low latency, preserve original client source IP addresses, and expose static Elastic IP addresses per Availability Zone for subscriber firewalls. Which load balancer should be chosen?',
+      id: 'Sebuah feed data pasar keuangan mendistribusikan pesan protokol FIX real-time lewat TCP dan UDP mentah ke pelanggan institusi. Load balancer depan harus menangani jutaan request per detik dengan latensi ultra-rendah, mempertahankan alamat IP asli klien, dan menyediakan Elastic IP statis per Availability Zone untuk firewall pelanggan. Load balancer mana yang harus dipilih?'
+    },
+    options: [
+      { en: 'Application Load Balancer (ALB)', id: 'Application Load Balancer (ALB)' },
+      { en: 'Network Load Balancer (NLB)', id: 'Network Load Balancer (NLB)' },
+      { en: 'Gateway Load Balancer (GWLB)', id: 'Gateway Load Balancer (GWLB)' },
+      { en: 'Amazon API Gateway REST API', id: 'Amazon API Gateway REST API' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Network Load Balancer operates at Layer 4 (TCP, UDP, TLS), handles millions of requests per second at ultra-low latency, natively preserves client source IP addresses, and supports static Elastic IPs per AZ.',
+      id: 'Network Load Balancer bekerja di Layer 4 (TCP, UDP, TLS), menangani jutaan request per detik berlatensi ultra-rendah, mempertahankan IP sumber klien, serta mendukung Elastic IP statis per AZ.'
+    },
+    wrong: [
+      { en: 'ALB only supports Layer 7 HTTP/HTTPS/gRPC (no raw TCP/UDP) and does not provide static Elastic IPs natively.', id: 'ALB hanya mendukung Layer 7 HTTP/HTTPS/gRPC (bukan TCP/UDP mentah) dan tidak punya Elastic IP statis bawaan.' },
+      { en: '', id: '' },
+      { en: 'GWLB is specifically for transparent routing to inline network security appliances using GENEVE encapsulation.', id: 'GWLB khusus untuk inspeksi appliance keamanan jaringan inline lewat GENEVE.' },
+      { en: 'API Gateway is for HTTP/REST/WebSocket APIs, not raw TCP/UDP FIX feeds with static IPs.', id: 'API Gateway untuk API HTTP/REST/WebSocket, bukan protokol TCP/UDP mentah ber-IP statis.' }
+    ],
+    keywords: [
+      ['raw TCP and UDP', 'protokol Layer 4 TCP/UDP', 'Pilih Network Load Balancer (NLB)'],
+      ['millions of requests per second with ultra-low latency', 'performa ekstrem + static IP', 'Network Load Balancer (NLB)']
+    ],
+    tip: {
+      en: 'TCP/UDP Layer 4 + millions req/s + ultra-low latency + static Elastic IP → Network Load Balancer (NLB).',
+      id: 'TCP/UDP Layer 4 + jutaan req/dtk + latensi ultra-rendah + IP statis → Network Load Balancer (NLB).'
+    }
+  },
+  {
+    id: 'saa-d3-24',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A security team deploys an Auto Scaling fleet of third-party virtual firewall and intrusion detection appliances in a dedicated inspection VPC. All traffic entering and leaving 10 application VPCs must transparently flow through these appliances for Layer 3/4 inspection while automatically scaling and replacing unhealthy appliances. Which load balancer is built for this?',
+      id: 'Sebuah tim keamanan men-deploy armada Auto Scaling appliance firewall virtual dan IDS pihak ketiga di inspection VPC khusus. Seluruh trafik masuk dan keluar dari 10 VPC aplikasi harus mengalir transparan melewati appliance tersebut untuk inspeksi Layer 3/4 sambil otomatis scaling dan mengganti appliance rusak. Load balancer mana yang dibuat untuk ini?'
+    },
+    options: [
+      { en: 'Application Load Balancer (ALB)', id: 'Application Load Balancer (ALB)' },
+      { en: 'Network Load Balancer (NLB)', id: 'Network Load Balancer (NLB)' },
+      { en: 'Gateway Load Balancer (GWLB)', id: 'Gateway Load Balancer (GWLB)' },
+      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Gateway Load Balancer (GWLB) combines a transparent network gateway and Layer 3/4 load balancer (using GENEVE protocol on port 6081) specifically designed to deploy, scale, and health-check third-party virtual firewall/IDS/IPS appliances.',
+      id: 'Gateway Load Balancer (GWLB) memadukan gateway jaringan transparan dan load balancer Layer 3/4 (protokol GENEVE) yang dirancang khusus untuk men-deploy, scaling, dan health-check appliance firewall/IDS/IPS virtual pihak ketiga.'
+    },
+    wrong: [
+      { en: 'ALB only handles Layer 7 HTTP/HTTPS web traffic, not transparent Layer 3/4 security appliance inspection.', id: 'ALB hanya menangani trafik web HTTP/HTTPS Layer 7, bukan inspeksi appliance keamanan Layer 3/4.' },
+      { en: 'NLB load-balances TCP/UDP application servers rather than acting as a bump-in-the-wire GENEVE appliance gateway.', id: 'NLB untuk server aplikasi TCP/UDP, bukan gateway transparan GENEVE untuk appliance keamanan.' },
+      { en: '', id: '' },
+      { en: 'CloudFront is a global HTTP CDN, not a VPC virtual appliance load balancer.', id: 'CloudFront adalah CDN HTTP global, bukan load balancer appliance jaringan VPC.' }
+    ],
+    keywords: [
+      ['third-party virtual firewall and intrusion detection appliances', 'appliance firewall/IDS pihak ketiga', 'Ciri khas Gateway Load Balancer (GWLB)'],
+      ['transparently flow through these appliances', 'inspeksi transparan L3/L4', 'Gateway Load Balancer (GWLB)']
+    ],
+    tip: {
+      en: 'Inline third-party firewall / IDS / IPS virtual appliances → Gateway Load Balancer (GWLB).',
+      id: 'Appliance virtual firewall / IDS / IPS pihak ketiga secara inline → Gateway Load Balancer (GWLB).'
+    }
+  },
+  {
+    id: 'saa-d3-25',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A large enterprise currently has 45 VPCs in us-east-1 plus two on-premises data centers connected via Site-to-Site VPN and Direct Connect. Managing a full mesh of VPC Peering connections has become unmanageable because VPC Peering is non-transitive. Which AWS networking service provides a scalable central hub-and-spoke topology?',
+      id: 'Sebuah perusahaan besar saat ini memiliki 45 VPC di us-east-1 plus dua data center on-premises yang terhubung lewat Site-to-Site VPN dan Direct Connect. Mengelola full mesh koneksi VPC Peering sudah tidak terkendali karena VPC Peering bersifat non-transitif. Layanan jaringan AWS mana yang menyediakan topologi hub-and-spoke terpusat yang skalabel?'
+    },
+    options: [
+      { en: 'AWS PrivateLink', id: 'AWS PrivateLink' },
+      { en: 'NAT Gateways deployed in every VPC', id: 'NAT Gateways yang di-deploy di setiap VPC' },
+      { en: 'Amazon Route 53 Private Hosted Zones', id: 'Amazon Route 53 Private Hosted Zones' },
+      { en: 'AWS Transit Gateway', id: 'AWS Transit Gateway' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Because VPC Peering is non-transitive (45 VPCs would require 990 peering connections), AWS Transit Gateway acts as a regional cloud router / hub connecting thousands of VPCs, Site-to-Site VPNs, and Direct Connect gateways with transitive routing and centralized route tables.',
+      id: 'Karena VPC Peering bersifat non-transitif (45 VPC butuh 990 koneksi peering), AWS Transit Gateway bertindak sebagai router/hub regional yang menyambungkan ribuan VPC, Site-to-Site VPN, dan Direct Connect dengan routing transitif terpusat.'
+    },
+    wrong: [
+      { en: 'AWS PrivateLink exposes specific individual services uni-directionally; it is not a full transitive VPC-to-VPC and on-prem hub router.', id: 'PrivateLink mengekspos layanan individual searah, bukan router hub transitif untuk banyak VPC dan on-premises.' },
+      { en: 'NAT Gateways provide outbound internet access for private subnets, not inter-VPC hub routing.', id: 'NAT Gateway untuk akses internet keluar private subnet, bukan routing hub antar-VPC.' },
+      { en: 'Route 53 Private Hosted Zones resolve internal DNS names but do not route network packets between VPCs.', id: 'Route 53 Private Hosted Zone hanya me-resolve DNS internal, bukan merutekan paket jaringan antar VPC.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['45 VPCs', 'banyak VPC + on-prem', 'Jangan pakai full-mesh Peering; pakai Transit Gateway'],
+      ['VPC Peering is non-transitive', 'butuh hub transitif terpusat', 'AWS Transit Gateway']
+    ],
+    tip: {
+      en: 'VPC Peering is non-transitive → For many VPCs + VPN/DX hub-and-spoke, use AWS Transit Gateway.',
+      id: 'VPC Peering non-transitif → Untuk banyak VPC + VPN/DX pola hub-and-spoke, gunakan AWS Transit Gateway.'
+    }
+  },
+  {
+    id: 'saa-d3-26',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A real-time multiplayer shooter game uses a custom UDP protocol to communicate with game server fleets in us-east-1, eu-west-1, and ap-southeast-1. Players in South America and Africa experience high jitter and packet loss traversing the public internet. Which AWS networking service routes UDP traffic onto the AWS global backbone at the nearest edge location with minimal jitter?',
+      id: 'Sebuah game shooter multiplayer real-time memakai protokol UDP kustom untuk berkomunikasi dengan armada server game di us-east-1, eu-west-1, dan ap-southeast-1. Pemain di Amerika Selatan dan Afrika mengalami jitter tinggi dan packet loss di internet publik. Layanan jaringan AWS mana yang merutekan trafik UDP ke backbone global AWS sejak lokasi edge terdekat dengan jitter minimal?'
+    },
+    options: [
+      { en: 'AWS Global Accelerator routing to Regional Network Load Balancers or EC2 endpoints.', id: 'AWS Global Accelerator yang merutekan ke Network Load Balancer Regional atau endpoint EC2.' },
+      { en: 'Amazon CloudFront with an S3 origin.', id: 'Amazon CloudFront dengan origin S3.' },
+      { en: 'Amazon Route 53 Geolocation routing alone.', id: 'Amazon Route 53 Geolocation routing saja.' },
+      { en: 'AWS Site-to-Site VPN from each player device.', id: 'AWS Site-to-Site VPN dari setiap perangkat pemain.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Global Accelerator advertises two static Anycast IPs from AWS edge locations worldwide, onboarding TCP and UDP player traffic immediately onto the congestion-free AWS private global backbone to cut jitter and latency.',
+      id: 'AWS Global Accelerator menyiarkan dua IP Anycast statis dari Edge Location AWS di seluruh dunia, langsung membawa trafik TCP dan UDP pemain ke jaringan backbone privat AWS bebas macet guna menekan jitter dan latensi.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CloudFront accelerates HTTP/HTTPS web content and does not proxy arbitrary custom UDP gaming protocols.', id: 'CloudFront hanya mempercepat konten HTTP/HTTPS dan tidak mem-proxy protokol UDP gaming kustom.' },
+      { en: 'Route 53 returns a Regional IP, after which player packets still travel across congested public internet paths.', id: 'Route 53 hanya mengembalikan IP Region, sehingga paket pemain tetap melewati rute internet publik yang padat.' },
+      { en: 'Site-to-Site VPN connects corporate data centers to AWS, not consumer gaming devices.', id: 'Site-to-Site VPN untuk data center korporat ke AWS, bukan perangkat game konsumen.' }
+    ],
+    keywords: [
+      ['custom UDP protocol', 'trafik non-HTTP (TCP/UDP) global', 'CloudFront tidak mendukung; pilih Global Accelerator'],
+      ['onto the AWS global backbone at the nearest edge location', 'backbone AWS + IP Anycast statis', 'AWS Global Accelerator']
+    ],
+    tip: {
+      en: 'Global performance for TCP/UDP (gaming, VoIP, IoT) over AWS backbone → AWS Global Accelerator.',
+      id: 'Performa global TCP/UDP (gaming, VoIP, IoT) lewat backbone AWS → AWS Global Accelerator.'
+    }
+  },
+  {
+    id: 'saa-d3-27',
+    domain: 3,
+    task: '3.4',
+    q: {
+      en: 'A media conglomerate has an on-premises studio in London that transfers terabytes of live production data daily to VPCs in three different AWS Regions (eu-west-2, us-east-1, and ap-southeast-1). They require consistent, dedicated 10 Gbps private network performance without purchasing separate physical fiber circuits for each Region. What should the architect deploy?',
+      id: 'Sebuah konglomerat media punya studio on-premises di London yang mentransfer terabyte data produksi harian ke VPC di tiga AWS Region berbeda (eu-west-2, us-east-1, dan ap-southeast-1). Mereka butuh performa jaringan privat dedicated 10 Gbps yang konsisten tanpa membeli sirkuit fiber fisik terpisah untuk setiap Region. Apa yang harus di-deploy?'
+    },
+    options: [
+      { en: 'A single AWS Site-to-Site VPN connection over the public internet.', id: 'Satu koneksi AWS Site-to-Site VPN lewat internet publik.' },
+      { en: 'AWS Direct Connect (redundant connections for HA) paired with an AWS Direct Connect Gateway connected to Virtual Private Gateways or Transit Gateways in all three Regions.', id: 'AWS Direct Connect (koneksi redundan untuk HA) dipadukan dengan AWS Direct Connect Gateway yang terhubung ke Virtual Private Gateway atau Transit Gateway di ketiga Region.' },
+      { en: 'Three separate Internet Gateways with Elastic IPs.', id: 'Tiga Internet Gateway terpisah dengan Elastic IP.' },
+      { en: 'AWS Client VPN installed on studio servers.', id: 'AWS Client VPN yang dipasang di server studio.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Direct Connect provides dedicated, consistent 10 Gbps private fiber connectivity, and Direct Connect Gateway is a global resource that lets a single Direct Connect link reach VPCs across multiple AWS Regions privately.',
+      id: 'AWS Direct Connect menyediakan jalur fiber privat dedicated 10 Gbps yang konsisten, dan Direct Connect Gateway adalah resource global agar satu jalur Direct Connect bisa menjangkau VPC di banyak AWS Region secara privat.'
+    },
+    wrong: [
+      { en: 'A single Site-to-Site VPN runs over the public internet (inconsistent bandwidth/latency) and maxes out at ~1.25 Gbps per tunnel.', id: 'Satu Site-to-Site VPN berjalan lewat internet publik (tidak konsisten) dan maksimal ~1,25 Gbps per tunnel.' },
+      { en: '', id: '' },
+      { en: 'Internet Gateways route over the public internet with no dedicated private 10 Gbps guarantee.', id: 'Internet Gateway lewat internet publik tanpa jaminan jalur privat dedicated 10 Gbps.' },
+      { en: 'Client VPN is designed for individual remote employees, not 10 Gbps studio data-center transfers.', id: 'Client VPN dirancang untuk karyawan remote individu, bukan transfer 10 Gbps antar data center.' }
+    ],
+    keywords: [
+      ['consistent, dedicated 10 Gbps private network performance', 'jalur fiber privat konsisten 10 Gbps', 'AWS Direct Connect'],
+      ['VPCs in three different AWS Regions', 'satu DX ke banyak Region', 'Tambahkan AWS Direct Connect Gateway']
+    ],
+    tip: {
+      en: 'Consistent dedicated private hybrid link to VPCs in multiple Regions → AWS Direct Connect + Direct Connect Gateway.',
+      id: 'Koneksi hybrid privat dedicated konsisten ke banyak Region → AWS Direct Connect + Direct Connect Gateway.'
+    }
+  },
+  {
+    id: 'saa-d3-28',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'A ride-hailing platform ingests 50,000 GPS location events per second from driver phones. Three separate custom real-time applications must independently read the exact same stream with sub-second latency, preserve event order per driver ID, and be able to replay the last 48 hours of events if a consumer bug occurs. Which streaming service meets these requirements?',
+      id: 'Sebuah platform transportasi online menelan 50.000 event lokasi GPS per detik dari ponsel pengemudi. Tiga aplikasi real-time kustom terpisah harus membaca aliran data yang sama secara independen dengan latensi sub-detik, menjaga urutan event per ID pengemudi, serta bisa memutar ulang (replay) data 48 jam terakhir bila terjadi bug di konsumer. Layanan streaming mana yang memenuhi syarat ini?'
+    },
+    options: [
+      { en: 'Amazon Data Firehose', id: 'Amazon Data Firehose' },
+      { en: 'Amazon SQS Standard', id: 'Amazon SQS Standard' },
+      { en: 'Amazon Kinesis Data Streams (with DriverId as the partition key and 48+ hour retention)', id: 'Amazon Kinesis Data Streams (dengan DriverId sebagai partition key dan retensi 48+ jam)' },
+      { en: 'AWS DataSync', id: 'AWS DataSync' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Kinesis Data Streams delivers true sub-second real-time streaming, orders records per partition key, supports multiple independent custom consumers (including Enhanced Fan-Out), and retains records for 1–365 days for replay.',
+      id: 'Amazon Kinesis Data Streams menyediakan streaming real-time sub-detik, menjaga urutan per partition key, mendukung banyak konsumer independen (termasuk Enhanced Fan-Out), dan menyimpan data 1–365 hari untuk replay.'
+    },
+    wrong: [
+      { en: 'Amazon Data Firehose is near real-time (buffered delivery to destinations like S3/Redshift/OpenSearch) and does not provide data retention/replay or multiple custom streaming consumers.', id: 'Amazon Data Firehose bersifat near real-time ke tujuan seperti S3/Redshift/OpenSearch dan tidak punya retensi replay atau banyak konsumer kustom.' },
+      { en: 'SQS Standard deletes messages once consumed (no replay), does not guarantee ordering, and does not let three consumers independently read the same queue.', id: 'SQS Standard menghapus pesan setelah diproses (tidak bisa replay), tidak menjaga urutan, dan tidak bisa dibaca 3 konsumer sekaligus.' },
+      { en: '', id: '' },
+      { en: 'DataSync transfers files between storage systems, not real-time GPS event streams.', id: 'DataSync untuk transfer file antar storage, bukan streaming GPS real-time.' }
+    ],
+    keywords: [
+      ['Three separate custom real-time applications must independently read the exact same stream with sub-second latency', 'real-time sub-detik + banyak konsumer kustom', 'Amazon Kinesis Data Streams'],
+      ['replay the last 48 hours of events', 'retensi & replay stream (1–365 hari)', 'Kinesis Data Streams (bukan Data Firehose)']
+    ],
+    tip: {
+      en: 'Sub-second real-time + multiple custom consumers + ordering + replay → Kinesis Data Streams (not Data Firehose).',
+      id: 'Real-time sub-detik + banyak konsumer kustom + urutan + replay → Kinesis Data Streams (bukan Data Firehose).'
+    }
+  },
+  {
+    id: 'saa-d3-29',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'An ad-tech company receives continuous JSON clickstream events and wants to deliver them into an Amazon S3 data lake within 60 seconds, automatically converting the incoming JSON records into compressed Apache Parquet format with zero shard management or custom consumer servers. Which AWS service achieves this with the LEAST operational overhead?',
+      id: 'Sebuah perusahaan ad-tech menerima event clickstream JSON berkelanjutan dan ingin mengirimnya ke data lake Amazon S3 dalam 60 detik, sekaligus otomatis mengonversi JSON masuk menjadi format Apache Parquet terkompresi tanpa mengelola shard atau server konsumer kustom. Layanan AWS mana yang mencapainya dengan beban operasional PALING kecil?'
+    },
+    options: [
+      { en: 'Amazon Kinesis Data Streams with self-managed EC2 consumers running custom Parquet scripts.', id: 'Amazon Kinesis Data Streams dengan konsumer EC2 mandiri yang menjalankan skrip Parquet kustom.' },
+      { en: 'Amazon MSK (Managed Streaming for Apache Kafka) provisioned cluster.', id: 'Cluster Amazon MSK (Managed Streaming for Apache Kafka) provisioned.' },
+      { en: 'Amazon SQS polled by an EC2 Auto Scaling group.', id: 'Amazon SQS yang di-poll oleh EC2 Auto Scaling group.' },
+      { en: 'Amazon Data Firehose configured to deliver to Amazon S3 with built-in record format conversion to Apache Parquet (using an AWS Glue table schema).', id: 'Amazon Data Firehose yang dikonfigurasi mengirim ke Amazon S3 dengan konversi format bawaan ke Apache Parquet (memakai skema tabel AWS Glue).' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Data Firehose (formerly Kinesis Data Firehose) is completely serverless with zero shard management, delivers streaming data near real-time directly to S3, and natively converts JSON to Apache Parquet or ORC before writing to S3.',
+      id: 'Amazon Data Firehose (dulu Kinesis Data Firehose) sepenuhnya serverless tanpa urus shard, mengirim data streaming near real-time langsung ke S3, dan punya fitur bawaan mengubah JSON ke Apache Parquet/ORC otomatis.'
+    },
+    wrong: [
+      { en: 'Managing EC2 consumers and shards on Kinesis Data Streams adds heavy operational overhead when near real-time S3 delivery is all that is needed.', id: 'Mengelola konsumer EC2 dan shard pada Kinesis Data Streams jauh lebih repot untuk sekadar kirim near real-time ke S3.' },
+      { en: 'MSK provisioned clusters require managing Kafka brokers and consumers, violating the least-overhead requirement.', id: 'Cluster MSK provisioned mengharuskan pengelolaan broker Kafka dan konsumer.' },
+      { en: 'SQS + EC2 requires custom buffering, batching, and Parquet conversion code.', id: 'SQS + EC2 butuh kode buffering, batching, dan konversi Parquet buatan sendiri.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['deliver them into an Amazon S3 data lake within 60 seconds', 'pengiriman near real-time serverless ke S3', 'Pilih Amazon Data Firehose'],
+      ['automatically converting the incoming JSON records into compressed Apache Parquet format with zero shard management', 'konversi otomatis ke Parquet tanpa kelola shard', 'Amazon Data Firehose']
+    ],
+    tip: {
+      en: 'Serverless near real-time stream delivery to S3/Redshift/OpenSearch + auto Parquet → Amazon Data Firehose.',
+      id: 'Kirim stream near real-time serverless ke S3/Redshift/OpenSearch + auto Parquet → Amazon Data Firehose.'
+    }
+  },
+  {
+    id: 'saa-d3-30',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'Data analysts run ad-hoc SQL queries using Amazon Athena over 20 TB of raw, uncompressed daily CSV files stored in Amazon S3. Queries currently take several minutes and scan the entire dataset even when filtering on a single month and three columns. Which transformation architecture will make Athena queries dramatically faster and cheaper with the LEAST operational overhead?',
+      id: 'Analis data menjalankan query SQL ad-hoc memakai Amazon Athena pada 20 TB file CSV harian mentah tak terkompresi di Amazon S3. Query saat ini memakan beberapa menit dan memindai seluruh dataset walau hanya memfilter satu bulan dan tiga kolom. Arsitektur transformasi mana yang membuat query Athena jauh lebih cepat dan murah dengan beban operasional PALING kecil?'
+    },
+    options: [
+      { en: 'Use AWS Glue serverless ETL jobs and Glue Crawlers to convert the CSV files into compressed columnar Apache Parquet format partitioned by year/month in S3.', id: 'Gunakan job ETL serverless AWS Glue dan Glue Crawlers untuk mengonversi file CSV menjadi format kolumnar Apache Parquet terkompresi yang dipartisi berdasarkan tahun/bulan di S3.' },
+      { en: 'Load all 20 TB of CSV files into Amazon DynamoDB and query them with Athena.', id: 'Muat seluruh 20 TB file CSV ke Amazon DynamoDB lalu query dengan Athena.' },
+      { en: 'Enable S3 Transfer Acceleration on the bucket hosting the raw CSV files.', id: 'Aktifkan S3 Transfer Acceleration pada bucket yang menyimpan file CSV mentah.' },
+      { en: 'Use AWS Data Pipeline to copy the uncompressed CSV files into a second S3 bucket.', id: 'Gunakan AWS Data Pipeline untuk menyalin file CSV tak terkompresi ke bucket S3 kedua.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Converting row-based CSV into compressed columnar Apache Parquet (using serverless AWS Glue) and partitioning by date lets Amazon Athena skip unneeded partitions and read only the 3 queried columns—slashing scan time and per-TB query cost by 90%+.',
+      id: 'Mengubah CSV berbasis baris menjadi format kolumnar Apache Parquet terkompresi (lewat AWS Glue serverless) dan mempartisi berdasarkan tanggal membuat Athena melewati partisi tak relevan dan hanya membaca 3 kolom yang diminta—memangkas waktu dan biaya scan hingga >90%.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'DynamoDB is an OLTP key-value store, not a cost-effective 20 TB analytical SQL scan engine.', id: 'DynamoDB adalah key-value store OLTP, bukan mesin query analitik SQL hemat untuk 20 TB.' },
+      { en: 'S3 Transfer Acceleration speeds up internet uploads/downloads from remote clients, not internal Athena scans.', id: 'S3 Transfer Acceleration hanya mempercepat upload/download klien jarak jauh, bukan pemindaian internal Athena.' },
+      { en: 'AWS Data Pipeline is in maintenance mode (closed to new customers since July 2024), and copying uncompressed CSV does not solve Athena scan performance.', id: 'AWS Data Pipeline sudah dalam maintenance mode (ditutup sejak Juli 2024) dan menyalin CSV mentah tidak mempercepat Athena.' }
+    ],
+    keywords: [
+      ['Amazon Athena over 20 TB of raw, uncompressed daily CSV files', 'optimasi query Athena di S3', 'Konversi ke Parquet + partisi + kompresi'],
+      ['filtering on a single month and three columns', 'format kolumnar + partisi tanggal', 'AWS Glue ETL (.csv → .parquet)']
+    ],
+    tip: {
+      en: 'Speed up & cut cost of Amazon Athena queries → AWS Glue ETL: CSV/JSON → compressed Apache Parquet + partitions.',
+      id: 'Percepat & hemat biaya query Amazon Athena → AWS Glue ETL: CSV/JSON → Apache Parquet terkompresi + partisi.'
+    }
+  },
+  {
+    id: 'saa-d3-31',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'An enterprise builds a central Amazon S3 data lake queried via Amazon Athena, Amazon Redshift Spectrum, and Amazon EMR across multiple departments. Compliance requires centralized, fine-grained table, column, and row-level access control (for example, hiding salary columns from marketing analysts) without duplicating S3 buckets per team. Which AWS service provides this?',
+      id: 'Sebuah perusahaan membangun data lake Amazon S3 terpusat yang di-query lewat Amazon Athena, Amazon Redshift Spectrum, dan Amazon EMR lintas departemen. Kepatuhan mewajibkan kontrol akses terpusat yang halus hingga level tabel, kolom, dan baris (misalnya menyembunyikan kolom gaji dari analis marketing) tanpa menduplikasi bucket S3 per tim. Layanan AWS mana yang menyediakan ini?'
+    },
+    options: [
+      { en: 'S3 Access Points alone', id: 'S3 Access Points saja' },
+      { en: 'AWS Lake Formation', id: 'AWS Lake Formation' },
+      { en: 'AWS IAM Permissions Boundaries', id: 'AWS IAM Permissions Boundaries' },
+      { en: 'Amazon S3 Bucket Policies', id: 'Amazon S3 Bucket Policies' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Lake Formation provides centralized data lake governance on top of S3 and the Glue Data Catalog, enforcing fine-grained table-, column-, row-, and cell-level permissions consistently across Athena, Redshift Spectrum, EMR, and Glue.',
+      id: 'AWS Lake Formation menyediakan tata kelola data lake terpusat di atas S3 dan Glue Data Catalog, menegakkan izin halus hingga level tabel, kolom, baris, dan sel secara konsisten di Athena, Redshift Spectrum, EMR, dan Glue.'
+    },
+    wrong: [
+      { en: 'S3 Access Points control access at the bucket/prefix level, not SQL column- and row-level permissions inside Parquet files.', id: 'S3 Access Points hanya mengatur akses di level bucket/prefix, bukan izin kolom dan baris di dalam tabel.' },
+      { en: '', id: '' },
+      { en: 'IAM Permissions Boundaries cap IAM actions, not table/column/row data lake filtering.', id: 'IAM Permissions Boundaries membatasi aksi IAM, bukan menyaring kolom/baris di data lake.' },
+      { en: 'S3 bucket policies work at the object/prefix level and cannot hide individual columns or rows inside an object.', id: 'S3 bucket policy hanya bekerja di level objek/prefix dan tidak bisa menyembunyikan kolom atau baris tertentu.' }
+    ],
+    keywords: [
+      ['central Amazon S3 data lake', 'tata kelola keamanan data lake S3', 'Pilih AWS Lake Formation'],
+      ['fine-grained table, column, and row-level access control', 'izin level tabel, kolom, dan baris', 'AWS Lake Formation']
+    ],
+    tip: {
+      en: 'Centralized table / column / row-level security for an S3 data lake → AWS Lake Formation.',
+      id: 'Keamanan terpusat level tabel / kolom / baris untuk data lake S3 → AWS Lake Formation.'
+    }
+  },
+  {
+    id: 'saa-d3-32',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'Executive leadership wants interactive business intelligence dashboards visualizing petabyte-scale analytical tables stored in Amazon Redshift and Amazon S3, with sub-second dashboard filtering for 5,000 concurrent viewers and zero BI server management. Which AWS analytics and visualization service should the architect recommend?',
+      id: 'Jajaran eksekutif menginginkan dasbor business intelligence (BI) interaktif yang memvisualisasikan tabel analitik skala petabyte di Amazon Redshift dan Amazon S3, dengan filter dasbor sub-detik untuk 5.000 penonton serentak dan tanpa mengelola server BI. Layanan analitik dan visualisasi AWS mana yang harus direkomendasikan?'
+    },
+    options: [
+      { en: 'Amazon CloudWatch Dashboards', id: 'Amazon CloudWatch Dashboards' },
+      { en: 'Self-hosted open-source BI software on a single EC2 instance', id: 'Software BI open-source yang di-host sendiri di satu instance EC2' },
+      { en: 'Amazon Quick (QuickSight) with its in-memory SPICE engine.', id: 'Amazon Quick (QuickSight) dengan mesin in-memory SPICE.' },
+      { en: 'Amazon Managed Service for Prometheus (AMP)', id: 'Amazon Managed Service for Prometheus (AMP)' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Quick (QuickSight) is AWS serverless BI service that connects directly to Redshift, Athena, S3, and RDS, scaling automatically to thousands of users while its SPICE in-memory calculation engine delivers sub-second interactive dashboard filtering.',
+      id: 'Amazon Quick (QuickSight) adalah layanan BI serverless AWS yang terhubung langsung ke Redshift, Athena, S3, dan RDS, otomatis melakukan scaling untuk ribuan pengguna sembari mesin in-memory SPICE memberi filter dasbor sub-detik.'
+    },
+    wrong: [
+      { en: 'CloudWatch Dashboards visualize operational AWS infrastructure metrics, not petabyte Redshift business intelligence datasets.', id: 'CloudWatch Dashboards untuk metrik operasional infrastruktur AWS, bukan BI analitik bisnis skala petabyte.' },
+      { en: 'A single self-hosted EC2 BI server fails the zero-server-management and 5,000-concurrent-viewer requirements.', id: 'Satu server BI di EC2 gagal memenuhi syarat tanpa kelola server dan tidak kuat menampung 5.000 pengguna serentak.' },
+      { en: '', id: '' },
+      { en: 'AMP stores container/Kubernetes Prometheus time-series metrics, not executive BI dashboards.', id: 'AMP menyimpan metrik Prometheus container, bukan dasbor BI eksekutif.' }
+    ],
+    keywords: [
+      ['interactive business intelligence dashboards', 'visualisasi BI serverless', 'Pilih Amazon Quick (QuickSight)'],
+      ['sub-second dashboard filtering for 5,000 concurrent viewers', 'performa cepat ribuan pengguna', 'Mesin in-memory SPICE di Amazon Quick (QuickSight)']
+    ],
+    tip: {
+      en: 'Serverless BI dashboards at scale with in-memory acceleration → Amazon Quick (QuickSight) + SPICE.',
+      id: 'Dasbor BI serverless skala besar dengan akselerasi in-memory → Amazon Quick (QuickSight) + SPICE.'
+    }
+  },
+  {
+    id: 'saa-d3-33',
+    domain: 3,
+    task: '3.5',
+    q: {
+      en: 'A genomics research center needs to migrate 80 TB of existing files from an on-premises NFS server to Amazon EFS over an existing 10 Gbps AWS Direct Connect link, and then keep new daily datasets synchronized automatically with built-in integrity verification and bandwidth throttling. Which AWS transfer service is BEST suited?',
+      id: 'Sebuah pusat riset genomik perlu memigrasikan 80 TB file dari server NFS on-premises ke Amazon EFS melalui koneksi AWS Direct Connect 10 Gbps yang sudah ada, lalu menjaga sinkronisasi otomatis dataset harian baru lengkap dengan verifikasi integritas bawaan dan pembatasan bandwidth. Layanan transfer AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'AWS Snowball Edge physical appliances', id: 'Perangkat fisik AWS Snowball Edge' },
+      { en: 'Manual aws s3 sync scripts running over SSH', id: 'Skrip manual aws s3 sync yang dijalankan lewat SSH' },
+      { en: 'AWS Transfer Family', id: 'AWS Transfer Family' },
+      { en: 'AWS DataSync with an on-premises agent scheduled for incremental syncs.', id: 'AWS DataSync dengan agen on-premises yang dijadwalkan untuk sinkronisasi inkremental.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS DataSync uses a purpose-built accelerated online protocol over Direct Connect/VPN to transfer tens of terabytes rapidly between NFS/SMB/HDFS and EFS/S3/FSx, with automated scheduling, end-to-end integrity checks, and bandwidth throttling.',
+      id: 'AWS DataSync memakai protokol transfer online khusus berkecepatan tinggi di atas Direct Connect/VPN untuk memindahkan puluhan TB secara cepat antara NFS/SMB/HDFS dan EFS/S3/FSx, lengkap dengan penjadwalan otomatis, cek integritas, dan bandwidth throttling.'
+    },
+    wrong: [
+      { en: 'A 10 Gbps Direct Connect link already exists for online transfer and daily sync, and most Snow Family devices are no longer offered to new customers.', id: 'Jalur Direct Connect 10 Gbps sudah tersedia untuk transfer online dan sinkronisasi harian, serta sebagian besar perangkat Snow Family tidak lagi ditawarkan ke pelanggan baru.' },
+      { en: 'Manual aws s3 sync targets S3 (not EFS directly) and lacks DataSync built-in acceleration, scheduling, and POSIX metadata preservation.', id: 'aws s3 sync ditujukan ke S3 (bukan EFS langsung) serta tidak punya akselerasi, jadwal, dan preservasi metadata POSIX bawaan DataSync.' },
+      { en: 'Transfer Family provides SFTP/FTPS/FTP endpoints for external partner file drops, not high-speed 80 TB NFS-to-EFS bulk synchronization.', id: 'Transfer Family menyediakan endpoint SFTP/FTPS untuk mitra eksternal, bukan sinkronisasi massal NFS ke EFS 80 TB.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['80 TB of existing files from an on-premises NFS server to Amazon EFS over an existing 10 Gbps AWS Direct Connect link', 'migrasi massal online NFS ke EFS lewat DX', 'Pilih AWS DataSync'],
+      ['synchronized automatically with built-in integrity verification and bandwidth throttling', 'sinkronisasi terjadwal + cek integritas', 'Fitur inti AWS DataSync']
+    ],
+    tip: {
+      en: 'Fast automated online bulk transfer/sync between on-prem NFS/SMB and S3/EFS/FSx → AWS DataSync.',
+      id: 'Transfer/sinkronisasi massal online cepat on-prem NFS/SMB ke S3/EFS/FSx → AWS DataSync.'
+    }
   }
 ];
