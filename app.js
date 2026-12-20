@@ -727,4 +727,78 @@
       if (e.target === dialog) closeMindMap();
     });
   })();
+
+  /* =========================================================
+     4. CLF-C02 TRACK SHELL (#track-clf, rendered from tracks/clf-c02.js)
+     ========================================================= */
+  (function initClfTrack() {
+    const container = document.getElementById('track-clf');
+    const data = window.TRACK_CLF;
+    if (!container || !data || !Array.isArray(data.domains)) return;
+
+    const noteText = data.note || 'Materi sedang disiapkan, nanti kita update bareng.';
+    const cardsHtml = data.domains.map(function (dom) {
+      const hasTasks = Array.isArray(dom.tasks) && dom.tasks.length > 0;
+      let bodyHtml = '';
+      if (hasTasks) {
+        bodyHtml = '<ul class="clf-tasks">' + dom.tasks.map(function (t) {
+          const label = typeof t === 'string' ? t : ((t.c ? t.c + ' — ' : '') + (t.t || t.title || ''));
+          return '<li>' + esc(label) + '</li>';
+        }).join('') + '</ul>';
+      } else {
+        bodyHtml = '<div class="clf-status-row"><span class="clf-soon">Segera hadir</span></div>';
+      }
+      return (
+        '<article class="clf-card">' +
+          '<div class="clf-card-top">' +
+            '<span class="clf-dom-num">Domain ' + esc(dom.n) + '</span>' +
+            '<span class="clf-weight">' + esc(dom.weight) + '</span>' +
+          '</div>' +
+          '<h3>' + esc(dom.name) + '</h3>' +
+          '<p class="clf-idn">' + esc(dom.idn) + '</p>' +
+          bodyHtml +
+        '</article>'
+      );
+    }).join('');
+
+    // TODO(CLF-C02 quiz): Saat window.TRACK_CLF.questions sudah terisi,
+    // ekstrak initQuiz(opts) menjadi factory reusable dengan parameter
+    // { bank, domainLabels, storageKey, rootEl } lalu render section latihan
+    // di dalam #track-clf menggunakan TRACK_CLF.questions & key 'clf_c02_scores'.
+    container.innerHTML =
+      '<header class="band hero clf-hero">' +
+        '<div class="wrap">' +
+          '<p class="pre">' + esc(data.name) + ' · ' + esc(data.code) + '</p>' +
+          '<h1>' + esc(data.name) + ' (' + esc(data.code) + ')</h1>' +
+          '<p class="lead">' + esc(noteText) + '</p>' +
+          '<div class="hero-actions">' +
+            '<button type="button" class="hero-btn ghost" id="clf-switch-track">Ganti materi</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      '<main class="band clf-main">' +
+        '<div class="wrap">' +
+          '<div class="clf-head">' +
+            '<p class="tag">Cakupan ujian · ' + esc(data.code) + '</p>' +
+            '<h2>Empat domain resmi ujian</h2>' +
+            '<p class="clf-sub">Ringkasan bobot tiap domain berdasarkan exam guide AWS Certified Cloud Practitioner terbaru.</p>' +
+          '</div>' +
+          '<div class="clf-grid">' + cardsHtml + '</div>' +
+        '</div>' +
+      '</main>' +
+      '<div class="band track-footer">' +
+        '<div class="wrap">' +
+          '<p>Cakupan domain ' + esc(data.code) + ' mengacu pada exam guide resmi ' + esc(data.name) + '. Cek dokumentasi AWS untuk detail terbaru.</p>' +
+        '</div>' +
+      '</div>';
+
+    const switchBtn = document.getElementById('clf-switch-track');
+    if (switchBtn) {
+      switchBtn.addEventListener('click', function () {
+        if (window.AWSPrep && typeof window.AWSPrep.openChooser === 'function') {
+          window.AWSPrep.openChooser();
+        }
+      });
+    }
+  })();
 })();

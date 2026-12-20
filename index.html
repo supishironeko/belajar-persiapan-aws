@@ -78,6 +78,24 @@ body:not([data-track="clf"]) .clf-only{display:none!important}
 .track-footer{font-size:14px;color:var(--mute);padding-block:clamp(20px,3vw,32px) 0}
 .track-footer p{margin:0}
 
+/* CLF-C02 track shell */
+.clf-hero h1{max-width:22ch}
+.clf-head{margin-bottom:24px}
+.clf-head h2{font-size:clamp(28px,4vw,40px)}
+.clf-head p.clf-sub{margin:10px 0 0;color:var(--mute);max-width:60ch;font-size:16px}
+.clf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.clf-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.clf-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clf-dom-num{color:var(--red);font-weight:700;font-size:14px}
+.clf-weight{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--ink)}
+.clf-card h3{font-size:22px;line-height:1.2}
+.clf-idn{margin:0;color:var(--mute);font-size:15px}
+.clf-tasks{margin:4px 0 0;padding-left:18px;font-size:15px}
+.clf-tasks li{margin-bottom:6px}
+.clf-status-row{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clf-soon{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--warn-bg);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink)}
+@media(max-width:680px){.clf-grid{grid-template-columns:minmax(0,1fr)}}
+
 .dom:nth-child(even){background:var(--soft)}
 .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-bottom:28px}
 @media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
@@ -936,6 +954,7 @@ q.addEventListener('input',()=>{
 <script src="auth.js"></script>
 <script src="questions.js"></script>
 <script src="mindmap.js"></script>
+<script src="tracks/clf-c02.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
