@@ -375,7 +375,8 @@
       if (!scoresEl) return;
       const scores = loadScores();
       const keys = scoreKeysOrder.filter(function (k) {
-        return scores[k] && typeof scores[k].total === 'number' && scores[k].total > 0 && typeof scores[k].correct === 'number';
+        const s = scores[k];
+        return s && Number.isFinite(s.total) && s.total > 0 && Number.isFinite(s.correct) && s.correct >= 0 && s.correct <= s.total;
       });
       if (!keys.length) {
         scoresEl.hidden = true;
@@ -387,7 +388,7 @@
         '<span class="q-scores-lbl">Skor terakhir:</span>' +
         keys.map(function (k) {
           const s = scores[k];
-          const pct = typeof s.pct === 'number' ? s.pct : Math.round((s.correct / s.total) * 100);
+          const pct = Math.round((s.correct / s.total) * 100);
           return '<span class="chip"><b>' + esc(domainShort[k]) + '</b> <i>' + s.correct + '/' + s.total + ' (' + pct + '%)</i></span>';
         }).join('');
     }
@@ -902,7 +903,13 @@
 
     function handleCloseCleanup() {
       document.documentElement.classList.remove('mm-open');
-      if (!document.documentElement.classList.contains('splash-open') && lastTrigger && typeof lastTrigger.focus === 'function') {
+      if (
+        !document.documentElement.classList.contains('splash-open') &&
+        lastTrigger &&
+        lastTrigger.isConnected &&
+        lastTrigger.offsetParent !== null &&
+        typeof lastTrigger.focus === 'function'
+      ) {
         lastTrigger.focus();
       }
     }
