@@ -12,6 +12,28 @@ Semua berjalan sebagai file statis (HTML, CSS, JS), tanpa server atau API berbay
 
 Belajar Persiapan AWS adalah materi belajar independen, bukan situs resmi AWS.
 
+## Struktur
+
+Situs ini mendukung beberapa jalur sertifikasi (*track*) dalam satu halaman statis. Hanya satu track yang tampil pada satu waktu, dikendalikan oleh atribut `document.body.dataset.track` (`"aif"` atau `"clf"`). Pilihan terakhir pengunjung disimpan di `localStorage` (`aws_prep_track`) dan selalu bisa diubah kapan saja lewat tombol **Ganti materi** di navigasi atas.
+
+- **AIF-C01 (`#track-aif`)**
+  - Peta 5 domain (`D`) dan kamus layanan AWS (`S`): berada di script inline `index.html`.
+  - Bank latihan soal dwibahasa (EN/ID): `questions.js` (`window.QUESTIONS`).
+  - Data mind map interaktif: `mindmap.js` (`window.MINDMAP`).
+  - Logo track: `assets/logo-aif.svg`.
+- **CLF-C02 (`#track-clf`)**
+  - Data track & 4 domain resmi: `tracks/clf-c02.js` (`window.TRACK_CLF`), dirender otomatis ke `#track-clf` oleh `app.js`.
+  - Logo track: `assets/logo-clf.svg`.
+- **Komponen bersama**
+  - `assets/logo-site.svg` & `assets/favicon.svg`: logo situs dan favicon.
+  - `auth.js` & `config.js`: splash screen, autentikasi opsional, pemilih materi (*track chooser*), dan perpindahan track (`window.AWSPrep`).
+  - `app.js`: tema (Sistem/Terang/Gelap), generator latihan soal, dialog mind map, dan renderer shell CLF-C02.
+
+### Cara menambah konten CLF-C02 nanti
+
+1. Buka `tracks/clf-c02.js` dan isi array `tasks` pada tiap objek di `window.TRACK_CLF.domains` (tanpa perlu mengubah `index.html`).
+2. Untuk mengaktifkan latihan soal CLF-C02, isi array `window.TRACK_CLF.questions` mengikuti format soal di `questions.js`, lalu gunakan ulang UI kuis di `app.js` (lihat komentar `TODO(CLF-C02 quiz)` di `app.js`).
+
 ## Cek bank soal
 
 ```
