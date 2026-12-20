@@ -3698,6 +3698,706 @@ window.CLF_QUESTIONS = [
       en: 'ISV software + cost/governance/entitlement = AWS Marketplace | ISVs & System Integrators = AWS Partner Network (APN)',
       id: 'Software ISV + cost/governance/entitlement = AWS Marketplace | ISV & System Integrator = APN'
     }
+  },
+  {
+    id: 'cq-01',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
+    q: {
+      en: 'A product engineering team creates new test environments in minutes to run short experiments and discards them immediately afterward without waiting for hardware procurement. Which advantage of cloud computing does this illustrate BEST?',
+      id: 'Sebuah tim produk membuat environment pengujian baru dalam hitungan menit untuk eksperimen singkat lalu langsung menghapusnya tanpa menunggu proses pengadaan hardware. Keunggulan cloud computing mana yang PALING tepat digambarkan?'
+    },
+    options: [
+      { en: 'Increased speed and agility', id: 'Increased speed and agility (kecepatan dan kelincahan)' },
+      { en: 'High availability', id: 'High availability (ketersediaan tinggi)' },
+      { en: 'Fault tolerance', id: 'Fault tolerance (toleransi kegagalan)' },
+      { en: 'Data sovereignty', id: 'Data sovereignty (kedaulatan data)' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Agility (increased speed and agility) means teams can provision IT resources in minutes instead of waiting weeks for hardware procurement, making experimentation fast and low-cost.',
+      id: 'Agility berarti tim bisa menyiapkan resource IT dalam hitungan menit tanpa menunggu berminggu-minggu untuk pengadaan hardware, sehingga eksperimen jauh lebih cepat dan murah.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'High availability keeps production workloads online with minimal downtime rather than speeding up experiment provisioning.', id: 'High availability fokus menjaga aplikasi tetap aktif dengan downtime minimal, bukan kecepatan mencoba eksperimen.' },
+      { en: 'Fault tolerance keeps a system operating uninterrupted even when components fail, not spinning up disposable test environments.', id: 'Fault tolerance menjaga sistem tetap jalan saat komponen rusak, bukan soal cepat membuat dan membuang environment tes.' },
+      { en: 'Data sovereignty governs where data is stored under local laws rather than provisioning speed.', id: 'Data sovereignty mengatur lokasi penyimpanan data sesuai hukum setempat, bukan kecepatan eksperimen.' }
+    ],
+    keywords: [
+      ['creates new test environments in minutes', 'buat environment tes dalam hitungan menit', 'Cepat mencoba eksperimen = Agility'],
+      ['without waiting for hardware procurement', 'tanpa menunggu pengadaan hardware', 'Keunggulan cloud: speed and agility']
+    ],
+    tip: {
+      en: 'Provision and discard test environments in minutes without procurement wait -> Agility',
+      id: 'Buat dan hapus environment tes dalam menit tanpa tunggu beli server -> Agility'
+    }
+  },
+  {
+    id: 'cq-02',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html',
+    q: {
+      en: 'An operations team reduces deployment risk by shipping small, reversible changes regularly and updating its operational runbooks after every review. Which AWS Well-Architected Framework pillar aligns BEST with these practices?',
+      id: 'Sebuah tim operasional menurunkan risiko deployment dengan merilis perubahan kecil yang mudah dibatalkan secara rutin serta memperbarui runbook operasional setelah tiap evaluasi. Pilar AWS Well-Architected Framework mana yang PALING sesuai?'
+    },
+    options: [
+      { en: 'Sustainability', id: 'Sustainability' },
+      { en: 'Operational Excellence', id: 'Operational Excellence' },
+      { en: 'Cost Optimization', id: 'Cost Optimization' },
+      { en: 'Performance Efficiency', id: 'Performance Efficiency' }
+    ],
+    answer: 1,
+    why: {
+      en: 'The Operational Excellence pillar includes making frequent, small, reversible changes and refining operations procedures (runbooks) frequently so teams learn and lower release risk.',
+      id: 'Pilar Operational Excellence mencakup prinsip perubahan kecil yang rutin dan mudah dibatalkan (small, reversible changes) serta rutin menyempurnakan runbook operasional.'
+    },
+    wrong: [
+      { en: 'Sustainability focuses on minimizing environmental impact and energy usage of cloud workloads.', id: 'Sustainability fokus mengurangi dampak lingkungan dan konsumsi energi workload cloud.' },
+      { en: '', id: '' },
+      { en: 'Cost Optimization focuses on avoiding unnecessary spend and matching capacity to business value.', id: 'Cost Optimization fokus menghindari pemborosan biaya, bukan cara aman merilis perubahan dan runbook.' },
+      { en: 'Performance Efficiency focuses on selecting the right compute, storage, and database resources for speed.', id: 'Performance Efficiency fokus memilih resource yang tepat demi kinerja optimal.' }
+    ],
+    keywords: [
+      ['small, reversible changes', 'perubahan kecil mudah dibatalkan', 'Prinsip utama Operational Excellence'],
+      ['operational runbooks', 'runbook operasional', 'Menyempurnakan prosedur operasi = Operational Excellence']
+    ],
+    tip: {
+      en: 'Frequent small reversible changes + continually refined runbooks -> Operational Excellence',
+      id: 'Perubahan kecil mudah dibatalkan + perbaikan runbook rutin -> Operational Excellence'
+    }
+  },
+  {
+    id: 'cq-03',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html',
+    q: {
+      en: 'During a cloud migration guided by the AWS Cloud Adoption Framework (AWS CAF), one workstream closes staff cloud skills gaps through training while another builds a standardized multi-account landing environment and CI/CD pipelines. Which pair of AWS CAF perspectives covers these two workstreams?',
+      id: 'Dalam migrasi cloud memakai AWS Cloud Adoption Framework (AWS CAF), satu tim menutup kesenjangan keahlian staf lewat pelatihan sementara tim lain membangun landing environment multi-akun standar dan pipeline CI/CD. Pasangan perspektif AWS CAF mana yang mencakup kedua tim ini?'
+    },
+    options: [
+      { en: 'Business and Governance', id: 'Business dan Governance' },
+      { en: 'Governance and Operations', id: 'Governance dan Operations' },
+      { en: 'People and Platform', id: 'People dan Platform' },
+      { en: 'Business and Operations', id: 'Business dan Operations' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The People perspective focuses on workforce readiness, culture, and closing skills gaps, while the Platform perspective builds the enterprise-grade technical foundation such as multi-account landing zones and delivery pipelines.',
+      id: 'Perspektif People fokus pada kesiapan SDM, budaya, dan pelatihan, sedangkan perspektif Platform membangun fondasi teknis seperti landing environment dan pipeline delivery.'
+    },
+    wrong: [
+      { en: 'Business aligns cloud investments with business value and Governance orchestrates compliance, risk, and financial controls.', id: 'Business menyelaraskan nilai bisnis dan Governance mengatur tata kelola, risiko, serta kontrol keuangan.' },
+      { en: 'Operations focuses on day-to-day workload health and observability rather than closing staff training gaps or building the landing platform.', id: 'Operations fokus menjaga kesehatan operasional harian, bukan pelatihan SDM dan arsitektur fondasi teknis.' },
+      { en: '', id: '' },
+      { en: 'Business and Operations do not cover workforce skills development or platform architecture foundations.', id: 'Business dan Operations tidak mencakup pengembangan keahlian SDM maupun pembangunan fondasi teknis.' }
+    ],
+    keywords: [
+      ['closes staff cloud skills gaps', 'menutup kesenjangan keahlian staf', 'Pelatihan dan SDM = People perspective'],
+      ['standardized multi-account landing environment', 'landing environment standar', 'Fondasi teknis = Platform perspective']
+    ],
+    tip: {
+      en: 'CAF skills/training -> People | Technical landing foundation -> Platform',
+      id: 'CAF pelatihan SDM -> People | Fondasi teknis landing zone -> Platform'
+    }
+  },
+  {
+    id: 'cq-04',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
+    q: {
+      en: 'During portfolio discovery, a migration team finds an obsolete internal application with zero active users and a second legacy application that must remain on premises until its vendor license expires next year. Which 7 Rs migration strategy pairing applies to these two applications?',
+      id: 'Saat inventarisasi aplikasi, tim migrasi menemukan satu aplikasi lama yang sudah tidak punya pengguna aktif, dan aplikasi legacy kedua yang harus tetap di on-premises sampai lisensi vendor habis tahun depan. Pasangan strategi migrasi 7 Rs mana yang tepat untuk kedua aplikasi itu?'
+    },
+    options: [
+      { en: 'Unused app -> Rehost; license-constrained app -> Repurchase immediately', id: 'Aplikasi mati -> Rehost; aplikasi terikat lisensi -> Repurchase sekarang' },
+      { en: 'Unused app -> Refactor; license-constrained app -> Retire immediately', id: 'Aplikasi mati -> Refactor; aplikasi terikat lisensi -> Retire sekarang' },
+      { en: 'Unused app -> Retain; license-constrained app -> Replatform', id: 'Aplikasi mati -> Retain; aplikasi terikat lisensi -> Replatform' },
+      { en: 'Unused app -> Retire; license-constrained app -> Retain', id: 'Aplikasi mati -> Retire; aplikasi terikat lisensi -> Retain' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Retire decommissions applications that are no longer needed, saving cost and reducing surface area. Retain keeps an application in its source environment for now when constraints such as licensing make migration premature.',
+      id: 'Retire menonaktifkan aplikasi yang tidak dipakai lagi, sedangkan Retain menunda migrasi dan mempertahankan aplikasi di tempat asal sementara waktu misalnya karena kendala lisensi.'
+    },
+    wrong: [
+      { en: 'Rehosting an unused application wastes money migrating dead workloads, and repurchasing now violates the active license constraint.', id: 'Me-rehost aplikasi tanpa pengguna hanya membuang biaya, dan langsung repurchase menabrak kendala lisensi.' },
+      { en: 'Refactoring a dead app wastes engineering effort, and retiring an active app before its license expires breaks business continuity.', id: 'Me-refactor aplikasi mati buang waktu, dan langsung mematikan aplikasi yang masih terikat lisensi merusak operasi.' },
+      { en: 'Retaining an unused app keeps unnecessary maintenance costs instead of decommissioning it.', id: 'Menahan aplikasi tanpa pengguna tetap menimbulkan biaya perawatan, padahal seharusnya di-retire.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['zero active users', 'tidak punya pengguna aktif', 'Aplikasi tidak terpakai -> Retire'],
+      ['remain on premises until its vendor license expires', 'tetap on-premises sampai lisensi habis', 'Migrasi ditunda -> Retain']
+    ],
+    tip: {
+      en: 'Unused app -> Retire (decommission) | Wait for license/constraint -> Retain (revisit later)',
+      id: 'Aplikasi mati -> Retire | Tunda migrasi karena lisensi/kendala -> Retain'
+    }
+  },
+  {
+    id: 'cq-05',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
+    q: {
+      en: 'An enterprise moves an entire on-premises virtualization platform and its hosted virtual machines to AWS at the hypervisor level without rewriting the guest applications or buying new hardware. Which of the 7 Rs migration strategies is this?',
+      id: 'Sebuah perusahaan memindahkan seluruh platform virtualisasi on-premises beserta VM di dalamnya ke AWS di level hypervisor tanpa menulis ulang aplikasi guest atau membeli hardware baru. Strategi migrasi 7 Rs mana yang dimaksud?'
+    },
+    options: [
+      { en: 'Relocate', id: 'Relocate' },
+      { en: 'Refactor', id: 'Refactor' },
+      { en: 'Repurchase', id: 'Repurchase' },
+      { en: 'Retire', id: 'Retire' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Relocate (hypervisor-level lift and shift) moves infrastructure or a virtualization platform to the cloud without rewriting applications, modifying existing operations, or purchasing new hardware.',
+      id: 'Relocate memindahkan seluruh platform virtualisasi di level hypervisor ke cloud sekaligus tanpa menulis ulang aplikasi guest atau membeli hardware baru.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Refactor re-architects and rewrites application code using cloud-native features.', id: 'Refactor merancang dan menulis ulang kode aplikasi memakai fitur cloud-native.' },
+      { en: 'Repurchase replaces an existing application with a different commercial or SaaS product.', id: 'Repurchase mengganti aplikasi lama dengan produk komersial atau SaaS baru.' },
+      { en: 'Retire turns off applications that are no longer useful instead of migrating them.', id: 'Retire mematikan aplikasi yang tidak dibutuhkan lagi, bukan memindahkannya.' }
+    ],
+    keywords: [
+      ['entire on-premises virtualization platform', 'seluruh platform virtualisasi on-premises', 'Pindah platform virtualisasi sekaligus = Relocate'],
+      ['without rewriting the guest applications', 'tanpa menulis ulang aplikasi guest', 'Ciri khas Relocate di level hypervisor']
+    ],
+    tip: {
+      en: 'Move an entire virtualization platform at hypervisor level without rewriting apps -> Relocate',
+      id: 'Pindahkan platform virtualisasi sekaligus tanpa ubah kode aplikasi -> Relocate'
+    }
+  },
+  {
+    id: 'cq-06',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html',
+    q: {
+      en: 'A company deploys an AWS Lambda function packaged as a container image. A security fix is released for the language runtime inside the container base image. Under the AWS Shared Responsibility Model, what must the customer do?',
+      id: 'Sebuah perusahaan men-deploy fungsi AWS Lambda yang dikemas sebagai container image. Perbaikan keamanan baru dirilis untuk runtime bahasa di dalam base image container tersebut. Sesuai AWS Shared Responsibility Model, apa yang harus dilakukan pelanggan?'
+    },
+    options: [
+      { en: 'Wait for AWS to automatically rebuild and redeploy the customer container image', id: 'Menunggu AWS otomatis membangun ulang dan men-deploy ulang container image pelanggan' },
+      { en: 'Rebuild the container image with the updated base image and redeploy the Lambda function', id: 'Membangun ulang container image dengan base image terbaru lalu men-deploy ulang fungsi Lambda' },
+      { en: 'Patch the underlying AWS Lambda host operating system directly', id: 'Menambal sistem operasi host fisik AWS Lambda secara langsung' },
+      { en: 'Replace physical servers inside the AWS Availability Zone', id: 'Mengganti server fisik di dalam Availability Zone AWS' }
+    ],
+    answer: 1,
+    why: {
+      en: 'While AWS patches managed Lambda runtimes for .zip deployments, customers who package Lambda functions as container images are responsible for rebuilding with the updated base image and redeploying the function image.',
+      id: 'Untuk fungsi Lambda berbasis container image, pelanggan bertanggung jawab memperbarui base image (rebuild) dan men-deploy ulang image fungsi tersebut, tidak otomatis ditambal AWS seperti managed .zip runtime.'
+    },
+    wrong: [
+      { en: 'AWS automatically patches managed runtimes for .zip archives, not customer-built container images.', id: 'AWS menambal otomatis managed runtime untuk arsip .zip, bukan container image buatan pelanggan.' },
+      { en: '', id: '' },
+      { en: 'AWS manages and patches the underlying Lambda execution host infrastructure; customers do not have host OS access.', id: 'AWS mengelola dan menambal OS host di bawah Lambda; pelanggan tidak mengakses host tersebut.' },
+      { en: 'Physical server hardware is strictly AWS responsibility (security of the cloud).', id: 'Hardware server fisik sepenuhnya tanggung jawab AWS (security of the cloud).' }
+    ],
+    keywords: [
+      ['Lambda function packaged as a container image', 'Lambda dikemas sebagai container image', 'Tanggung jawab pelanggan atas runtime dalam image'],
+      ['security fix is released for the language runtime', 'perbaikan keamanan untuk runtime bahasa', 'Pelanggan harus rebuild + redeploy image']
+    ],
+    tip: {
+      en: 'Lambda container image runtime patch -> Customer rebuilds with updated base image and redeploys',
+      id: 'Patch runtime pada container image Lambda -> Pelanggan rebuild dari base image baru lalu redeploy'
+    }
+  },
+  {
+    id: 'cq-07',
+    domain: 2,
+    task: '2.2',
+    source: 'https://aws.amazon.com/compliance/services-in-scope/',
+    q: {
+      en: 'An external compliance auditor asks for AWS third-party assurance reports (such as SOC or ISO) and verification that a specific AWS service is covered under that compliance program. Which two AWS resources provide this evidence?',
+      id: 'Seorang auditor kepatuhan eksternal meminta laporan jaminan pihak ketiga AWS (seperti SOC atau ISO) beserta bukti apakah layanan AWS tertentu tercakup dalam program kepatuhan tersebut. Dua sumber AWS mana yang menyediakan bukti ini?'
+    },
+    options: [
+      { en: 'AWS Cost Explorer and AWS Pricing Calculator', id: 'AWS Cost Explorer dan AWS Pricing Calculator' },
+      { en: 'VPC Flow Logs and Amazon CloudWatch', id: 'VPC Flow Logs dan Amazon CloudWatch' },
+      { en: 'AWS Artifact reports and AWS Services in Scope by Compliance Program', id: 'Laporan AWS Artifact dan AWS Services in Scope by Compliance Program' },
+      { en: 'AWS Budgets and AWS Compute Optimizer', id: 'AWS Budgets dan AWS Compute Optimizer' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Artifact provides on-demand access to AWS security and compliance assurance reports, and the AWS Services in Scope by Compliance Program page verifies which specific services fall under each compliance program.',
+      id: 'AWS Artifact menyediakan dokumen laporan kepatuhan AWS secara on-demand, sedangkan AWS Services in Scope by Compliance Program memastikan layanan mana saja yang tercakup dalam program kepatuhan itu.'
+    },
+    wrong: [
+      { en: 'Cost Explorer and Pricing Calculator are billing and cost estimation tools, not compliance audit evidence.', id: 'Cost Explorer dan Pricing Calculator adalah alat biaya dan estimasi, bukan bukti kepatuhan.' },
+      { en: 'VPC Flow Logs and CloudWatch monitor network flows and metrics rather than supplying AWS compliance certificates.', id: 'VPC Flow Logs dan CloudWatch memantau jaringan dan metrik, bukan dokumen sertifikasi kepatuhan AWS.' },
+      { en: '', id: '' },
+      { en: 'AWS Budgets and Compute Optimizer manage spending alerts and rightsizing rather than compliance scope.', id: 'AWS Budgets dan Compute Optimizer untuk anggaran dan ukuran resource, bukan cakupan kepatuhan.' }
+    ],
+    keywords: [
+      ['third-party assurance reports', 'laporan jaminan pihak ketiga', 'Dokumen audit = AWS Artifact'],
+      ['specific AWS service is covered under that compliance program', 'layanan tercakup dalam program kepatuhan', 'Cek daftar Services in Scope by Compliance Program']
+    ],
+    tip: {
+      en: 'Compliance reports -> AWS Artifact | Check service coverage -> Services in Scope by Compliance Program',
+      id: 'Laporan kepatuhan -> AWS Artifact | Cek cakupan layanan -> Services in Scope by Compliance Program'
+    }
+  },
+  {
+    id: 'cq-08',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html',
+    q: {
+      en: 'During a security investigation, an auditor needs IP network traffic accept/reject metadata for VPC network interfaces as well as records of who called AWS API actions in the account. Which two AWS features satisfy both requirements?',
+      id: 'Saat investigasi keamanan, auditor membutuhkan metadata lalu lintas IP (diterima/ditolak) untuk network interface VPC sekaligus catatan siapa yang memanggil API AWS di akun tersebut. Dua fitur AWS mana yang memenuhi keduanya?'
+    },
+    options: [
+      { en: 'AWS Budgets and AWS Artifact', id: 'AWS Budgets dan AWS Artifact' },
+      { en: 'AWS Config snapshots and AWS Pricing Calculator', id: 'Snapshot AWS Config dan AWS Pricing Calculator' },
+      { en: 'AWS Artifact and AWS Trusted Advisor', id: 'AWS Artifact dan AWS Trusted Advisor' },
+      { en: 'VPC Flow Logs and AWS CloudTrail', id: 'VPC Flow Logs dan AWS CloudTrail' }
+    ],
+    answer: 3,
+    why: {
+      en: 'VPC Flow Logs capture metadata about IP traffic accepted or rejected at VPC, subnet, or network interface level, while AWS CloudTrail logs API call history including caller identity and timestamp.',
+      id: 'VPC Flow Logs mencatat metadata arus lalu lintas IP (accept/reject) di interface jaringan VPC, sedangkan AWS CloudTrail mencatat riwayat panggilan API beserta identitas pemanggilnya.'
+    },
+    wrong: [
+      { en: 'AWS Budgets tracks spend thresholds and AWS Artifact stores compliance reports; neither logs network flows or API calls.', id: 'AWS Budgets memantau anggaran dan AWS Artifact menyimpan laporan kepatuhan; keduanya tidak mencatat arus IP atau API.' },
+      { en: 'AWS Config records resource configuration changes rather than IP flow metadata, and Pricing Calculator only estimates cost.', id: 'AWS Config mencatat perubahan konfigurasi resource bukan arus IP, dan Pricing Calculator hanya estimasi biaya.' },
+      { en: 'Artifact and Trusted Advisor do not record per-interface IP accept/reject flows or API caller audit trails.', id: 'Artifact dan Trusted Advisor tidak mencatat lalu lintas IP maupun jejak panggilan API.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['IP network traffic accept/reject metadata', 'metadata lalu lintas IP diterima/ditolak', 'Jejak jaringan = VPC Flow Logs'],
+      ['who called AWS API actions', 'siapa yang memanggil API AWS', 'Identitas pemanggil API = AWS CloudTrail']
+    ],
+    tip: {
+      en: 'VPC IP accept/reject traffic metadata -> VPC Flow Logs | API caller identity -> AWS CloudTrail',
+      id: 'Metadata arus IP accept/reject -> VPC Flow Logs | Identitas pemanggil API -> AWS CloudTrail'
+    }
+  },
+  {
+    id: 'cq-09',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html',
+    q: {
+      en: 'An administrator broadens a Service Control Policy (SCP) in AWS Organizations to allow Amazon S3 actions for a member account, yet a newly created IAM user in that account still receives Access Denied on S3. Why?',
+      id: 'Seorang admin melonggarkan Service Control Policy (SCP) di AWS Organizations agar akun anggota boleh memakai aksi Amazon S3, tetapi IAM user baru di akun tersebut tetap mendapat Access Denied saat mengakses S3. Mengapa?'
+    },
+    options: [
+      { en: 'An SCP only sets the maximum permissions boundary and does not grant permissions by itself', id: 'SCP hanya menentukan batas izin maksimum (guardrail) dan tidak pernah memberikan izin secara langsung' },
+      { en: 'SCPs automatically grant permissions only after 24 hours', id: 'SCP otomatis memberikan izin baru setelah 24 jam' },
+      { en: 'Enabling MFA on the IAM user is what grants Amazon S3 permissions', id: 'Mengaktifkan MFA pada IAM user adalah cara memberikan izin Amazon S3' },
+      { en: 'SCPs only filter billing reports and have no effect on IAM access', id: 'SCP hanya menyaring laporan tagihan dan tidak berpengaruh pada akses IAM' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In AWS Organizations, an SCP defines the maximum available permissions (a ceiling/guardrail) for member accounts. It never grants permissions—you must still attach an IAM identity-based or resource-based policy that explicitly allows the action.',
+      id: 'Di AWS Organizations, SCP hanya memasang batas atas izin (pagar/guardrail) untuk akun anggota dan tidak memberi izin apa pun. Pengguna tetap butuh IAM policy atau resource policy yang secara eksplisit mengizinkan aksi tersebut.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'SCPs never grant permissions regardless of how long you wait; an explicit IAM allow policy is still required.', id: 'SCP tidak pernah memberi izin sampai kapan pun; tetap perlu policy IAM yang mengizinkan.' },
+      { en: 'MFA adds an authentication factor rather than granting IAM authorization to S3.', id: 'MFA menambah faktor autentikasi, bukan memberikan izin akses ke S3.' },
+      { en: 'SCPs govern maximum IAM permissions across accounts, not billing report filtering.', id: 'SCP mengatur batas maksimum izin akses lintas akun, bukan menyaring laporan tagihan.' }
+    ],
+    keywords: [
+      ['broadens a Service Control Policy (SCP)', 'melonggarkan SCP', 'SCP hanya pagar batas atas, tidak memberi izin'],
+      ['newly created IAM user in that account still receives Access Denied', 'IAM user baru tetap Access Denied', 'Tetap perlu IAM/resource policy untuk memberi izin']
+    ],
+    tip: {
+      en: 'SCP = permission ceiling (guardrail) only; it NEVER grants permissions without an IAM/resource policy',
+      id: 'SCP = pagar batas izin saja; TIDAK PERNAH memberi izin tanpa IAM/resource policy'
+    }
+  },
+  {
+    id: 'cq-10',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html',
+    q: {
+      en: 'A security analyst wants a single downloadable CSV file listing all local IAM users in an AWS account along with their password age, access key rotation dates, and MFA enrollment status. Which AWS IAM feature provides this?',
+      id: 'Seorang analis keamanan menginginkan satu file CSV yang bisa diunduh berisi daftar seluruh IAM user lokal di satu akun AWS lengkap dengan umur password, tanggal rotasi access key, dan status aktivasi MFA. Fitur AWS IAM mana yang menyediakannya?'
+    },
+    options: [
+      { en: 'AWS Artifact compliance bundle', id: 'Bundel kepatuhan AWS Artifact' },
+      { en: 'IAM credential report', id: 'IAM credential report' },
+      { en: 'AWS Cost and Usage Report', id: 'AWS Cost and Usage Report' },
+      { en: 'Amazon CloudWatch metrics', id: 'Metrik Amazon CloudWatch' }
+    ],
+    answer: 1,
+    why: {
+      en: 'An IAM credential report is an account-level downloadable CSV listing every IAM user and the status of their passwords, access keys, and MFA devices for quick credential hygiene audits.',
+      id: 'IAM credential report menghasilkan satu file CSV tingkat akun yang memuat semua IAM user beserta status password, umur access key, dan MFA untuk audit keamanan kredensial.'
+    },
+    wrong: [
+      { en: 'AWS Artifact downloads AWS third-party compliance reports rather than your account IAM user credentials.', id: 'AWS Artifact menyediakan dokumen kepatuhan pihak ketiga milik AWS, bukan daftar kredensial IAM user akun Anda.' },
+      { en: '', id: '' },
+      { en: 'AWS Cost and Usage Report details billing line items rather than IAM password age or MFA status.', id: 'AWS Cost and Usage Report berisi rincian tagihan, bukan umur password atau status MFA IAM.' },
+      { en: 'CloudWatch collects operational metrics and logs rather than generating an IAM credential CSV audit.', id: 'CloudWatch mengumpulkan metrik dan log operasional, bukan laporan CSV kredensial IAM.' }
+    ],
+    keywords: [
+      ['single downloadable CSV file', 'satu file CSV yang bisa diunduh', 'Format khas IAM credential report'],
+      ['password age, access key rotation dates, and MFA enrollment status', 'umur password, rotasi kunci, dan status MFA', 'Audit kredensial pengguna = IAM credential report']
+    ],
+    tip: {
+      en: 'Single downloadable CSV auditing IAM user passwords, access keys & MFA -> IAM credential report',
+      id: 'Satu CSV untuk audit password, umur access key & MFA semua IAM user -> IAM credential report'
+    }
+  },
+  {
+    id: 'cq-11',
+    domain: 2,
+    task: '2.4',
+    source: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html',
+    q: {
+      en: 'A cloud governance team needs automated security standards checks (such as CIS AWS Foundations Benchmark) alongside a separate service that recommends best practices and alerts on AWS service quota utilization. Which two AWS services fit BEST?',
+      id: 'Sebuah tim tata kelola cloud memerlukan pengecekan otomatis standar keamanan (seperti CIS AWS Foundations Benchmark) sekaligus layanan terpisah yang memberi rekomendasi best practice dan peringatan batas kuota layanan (service limits). Dua layanan AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'AWS Shield Standard and AWS WAF', id: 'AWS Shield Standard dan AWS WAF' },
+      { en: 'Amazon Route 53 and AWS WAF', id: 'Amazon Route 53 dan AWS WAF' },
+      { en: 'AWS Security Hub CSPM and AWS Trusted Advisor', id: 'AWS Security Hub CSPM dan AWS Trusted Advisor' },
+      { en: 'AWS Shield Standard and Amazon Route 53', id: 'AWS Shield Standard dan Amazon Route 53' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Security Hub CSPM runs automated security posture checks against standards like CIS benchmarks and aggregates findings, while AWS Trusted Advisor provides best-practice checks including service quota utilization.',
+      id: 'AWS Security Hub CSPM menjalankan cek standar keamanan otomatis (seperti CIS) dan menggabungkan temuan, sedangkan AWS Trusted Advisor memberi rekomendasi best practice termasuk pemantauan batas kuota layanan.'
+    },
+    wrong: [
+      { en: 'AWS Shield Standard mitigates DDoS attacks and AWS WAF filters HTTP/HTTPS web requests; neither runs CIS posture checks or quota advice.', id: 'Shield Standard menahan DDoS dan AWS WAF menyaring trafik HTTP/HTTPS; keduanya bukan cek standar CIS atau kuota layanan.' },
+      { en: 'Route 53 is a DNS service and WAF filters web traffic; neither audits CIS controls or service quotas.', id: 'Route 53 adalah layanan DNS dan WAF menyaring trafik web; bukan audit CIS atau batas layanan.' },
+      { en: '', id: '' },
+      { en: 'Shield Standard and Route 53 handle DDoS protection and DNS routing rather than security benchmarks and quota checks.', id: 'Shield Standard dan Route 53 untuk DDoS dan DNS, bukan benchmark keamanan atau rekomendasi batas layanan.' }
+    ],
+    keywords: [
+      ['CIS AWS Foundations Benchmark', 'standar CIS', 'Cek standar keamanan = AWS Security Hub CSPM'],
+      ['AWS service quota utilization', 'batas kuota layanan', 'Rekomendasi best practice & kuota = AWS Trusted Advisor']
+    ],
+    tip: {
+      en: 'CIS security standards checks -> AWS Security Hub CSPM | Best practices & service quotas -> AWS Trusted Advisor',
+      id: 'Cek standar keamanan CIS -> AWS Security Hub CSPM | Best practice & batas kuota -> AWS Trusted Advisor'
+    }
+  },
+  {
+    id: 'cq-12',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html',
+    q: {
+      en: 'Due to regulatory requirements, a web application must remain inside a single AWS Region while surviving a localized power or facility disruption at one data center. Which architectural approach meets this goal?',
+      id: 'Karena aturan regulasi, sebuah aplikasi web harus tetap berada di dalam satu AWS Region namun tetap bertahan jika terjadi gangguan listrik atau fasilitas lokal di satu data center. Pendekatan arsitektur mana yang memenuhi tujuan ini?'
+    },
+    options: [
+      { en: 'Run all application servers inside a single Availability Zone', id: 'Menjalankan semua server aplikasi di dalam satu Availability Zone saja' },
+      { en: 'Replicate all application servers and data to a foreign AWS Region', id: 'Mereplikasi semua server aplikasi dan data ke AWS Region di negara lain' },
+      { en: 'Replace all compute instances with CloudFront edge caches only', id: 'Mengganti semua instance compute hanya dengan cache edge CloudFront' },
+      { en: 'Deploy serving capacity across multiple independent Availability Zones in that Region and distribute traffic across them', id: 'Men-deploy kapasitas aplikasi di beberapa Availability Zone independen dalam Region itu dan mendistribusikan trafik ke semuanya' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Availability Zones within a single Region have independent power, cooling, and physical security. Spreading instances across multiple AZs behind a load balancer keeps the workload in one Region while surviving a localized AZ outage.',
+      id: 'Availability Zone dalam satu Region punya listrik, pendingin, dan lokasi fisik terpisah. Menyebar instance ke beberapa AZ lalu membagi trafik lewat load balancer menjaga aplikasi tetap di satu Region sekaligus tahan gangguan lokal.'
+    },
+    wrong: [
+      { en: 'Using a single AZ leaves the application with a single point of failure if that facility experiences an outage.', id: 'Memakai satu AZ saja membuat aplikasi tumbang total jika fasilitas AZ itu terganggu.' },
+      { en: 'Copying data to a foreign Region violates the requirement to keep the application inside a single Region.', id: 'Menyalin ke Region negara lain melanggar aturan agar aplikasi tetap di dalam satu Region.' },
+      { en: 'Edge caches speed up static delivery but cannot replace backend application compute.', id: 'Cache edge hanya mempercepat konten statis, tidak bisa menggantikan seluruh compute backend.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['remain inside a single AWS Region', 'tetap berada di dalam satu AWS Region', 'Gunakan beberapa AZ dalam Region yang sama'],
+      ['surviving a localized power or facility disruption', 'bertahan dari gangguan listrik/fasilitas lokal', 'Isolasi kegagalan lokal = multi-AZ + load balancing']
+    ],
+    tip: {
+      en: 'Stay in one Region + survive localized data-center failure -> Deploy across multiple AZs and distribute traffic',
+      id: 'Tetap satu Region + tahan gangguan satu data center -> Sebar di beberapa AZ independen + bagi trafik'
+    }
+  },
+  {
+    id: 'cq-13',
+    domain: 3,
+    task: '3.3',
+    source: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html',
+    q: {
+      en: 'A platform team needs a private AWS registry to store and scan Docker container images, and a managed Kubernetes control plane to orchestrate those containers in production. Which pair of AWS services should they choose?',
+      id: 'Sebuah tim platform membutuhkan registry privat AWS untuk menyimpan dan memindai image container Docker, serta control plane Kubernetes terkelola untuk mengorkestrasi container tersebut di produksi. Pasangan layanan AWS mana yang tepat?'
+    },
+    options: [
+      { en: 'Amazon ECR and Amazon EKS', id: 'Amazon ECR dan Amazon EKS' },
+      { en: 'Amazon S3 and Amazon ECS', id: 'Amazon S3 dan Amazon ECS' },
+      { en: 'Amazon S3 and AWS Lambda', id: 'Amazon S3 dan AWS Lambda' },
+      { en: 'Amazon ECR and AWS Lambda', id: 'Amazon ECR dan AWS Lambda' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon ECR (Elastic Container Registry) is AWS managed container image registry, and Amazon EKS (Elastic Kubernetes Service) provides a managed Kubernetes control plane for orchestrating containers.',
+      id: 'Amazon ECR (Elastic Container Registry) adalah registry penyimpanan image container privat terkelola, dan Amazon EKS (Elastic Kubernetes Service) mengelola control plane Kubernetes.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon S3 is general object storage rather than a Docker container registry, and ECS is AWS-native orchestration rather than Kubernetes.', id: 'Amazon S3 adalah penyimpanan objek bukan registry Docker, dan ECS adalah orkestrasi native AWS bukan Kubernetes.' },
+      { en: 'S3 is not a container registry and Lambda runs serverless functions rather than managing a Kubernetes cluster.', id: 'S3 bukan registry container dan Lambda menjalankan fungsi serverless, bukan cluster Kubernetes.' },
+      { en: 'AWS Lambda executes event-driven serverless functions rather than providing a managed Kubernetes control plane.', id: 'AWS Lambda menjalankan fungsi berbasis event, bukan control plane Kubernetes terkelola.' }
+    ],
+    keywords: [
+      ['private AWS registry to store and scan Docker container images', 'registry privat untuk image container', 'Simpan image container = Amazon ECR'],
+      ['managed Kubernetes control plane', 'control plane Kubernetes terkelola', 'Kelola Kubernetes = Amazon EKS']
+    ],
+    tip: {
+      en: 'Store private container images -> Amazon ECR | Managed Kubernetes -> Amazon EKS',
+      id: 'Simpan image container privat -> Amazon ECR | Kubernetes terkelola -> Amazon EKS'
+    }
+  },
+  {
+    id: 'cq-14',
+    domain: 3,
+    task: '3.4',
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html',
+    q: {
+      en: 'An Amazon RDS Multi-AZ DB instance with a single standby handles heavy reporting queries that slow down primary database writes. The team needs extra read capacity without sending read queries to the failover standby. What should they do?',
+      id: 'Sebuah Amazon RDS Multi-AZ DB instance (single standby) menanggung banyak kueri laporan sehingga memperlambat transaksi tulis di database utama. Tim butuh kapasitas baca tambahan tanpa mengirim kueri ke standby failover. Apa yang harus dilakukan?'
+    },
+    options: [
+      { en: 'Point reporting queries directly at the Multi-AZ standby instance', id: 'Mengarahkan kueri laporan langsung ke instance standby Multi-AZ' },
+      { en: 'Create an Amazon RDS read replica for the reporting workload', id: 'Membuat Amazon RDS read replica untuk beban kueri laporan' },
+      { en: 'Run AWS Schema Conversion Tool (AWS SCT) against the database', id: 'Menjalankan AWS Schema Conversion Tool (AWS SCT) pada database' },
+      { en: 'Increase the automated backup retention period', id: 'Memperpanjang masa retensi backup otomatis' }
+    ],
+    answer: 1,
+    why: {
+      en: 'A single-standby RDS Multi-AZ deployment uses the standby strictly for high-availability failover and does not serve read traffic. Adding a read replica scales read throughput asynchronously and offloads reporting queries from the primary.',
+      id: 'Standby pada RDS Multi-AZ (single standby) hanya untuk failover high availability dan tidak melayani trafik baca. Menambahkan read replica menambah kapasitas baca secara asinkron sehingga beban laporan terpisah dari database utama.'
+    },
+    wrong: [
+      { en: 'A standard Multi-AZ single-standby instance cannot serve read queries directly; it exists for automatic failover.', id: 'Instance standby pada Multi-AZ standar tidak bisa menerima kueri baca langsung; fungsinya untuk failover otomatis.' },
+      { en: '', id: '' },
+      { en: 'AWS SCT converts database schemas during heterogeneous migrations rather than scaling live read traffic.', id: 'AWS SCT dipakai mengonversi skema antar-engine database saat migrasi, bukan menambah kapasitas baca.' },
+      { en: 'Longer backup retention helps recovery history but does not increase database read throughput.', id: 'Retensi backup lebih lama hanya menyimpan cadangan lebih lama, tidak menambah kapasitas baca.' }
+    ],
+    keywords: [
+      ['RDS Multi-AZ DB instance with a single standby', 'RDS Multi-AZ dengan satu standby', 'Standby hanya untuk HA failover, bukan untuk baca'],
+      ['extra read capacity', 'kapasitas baca tambahan', 'Skala baca = Read replica']
+    ],
+    tip: {
+      en: 'RDS Multi-AZ single standby = failover HA (no reads) | Scale read queries = Read replica',
+      id: 'RDS Multi-AZ single standby = failover HA (bukan baca) | Tambah kapasitas baca = Read replica'
+    }
+  },
+  {
+    id: 'cq-15',
+    domain: 3,
+    task: '3.5',
+    source: 'https://aws.amazon.com/global-accelerator/faqs/',
+    q: {
+      en: 'A gaming company hosts a global multiplayer UDP game across multiple AWS Regions and needs two static public IP addresses with health-based routing over the AWS global network to the nearest healthy Region. Which AWS service should they use?',
+      id: 'Sebuah perusahaan game menjalankan game multiplayer UDP global di beberapa AWS Region dan membutuhkan dua alamat IP publik tetap (static) dengan routing berbasis health check lewat jaringan global AWS ke Region sehat terdekat. Layanan AWS mana yang tepat?'
+    },
+    options: [
+      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' },
+      { en: 'NAT Gateway', id: 'NAT Gateway' },
+      { en: 'AWS Global Accelerator', id: 'AWS Global Accelerator' },
+      { en: 'AWS PrivateLink', id: 'AWS PrivateLink' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Global Accelerator provides static anycast IP addresses and routes both TCP and UDP traffic over the AWS global network with continuous endpoint health checks and fast regional failover.',
+      id: 'AWS Global Accelerator menyediakan alamat IP statis (anycast) dan merutekan trafik TCP maupun UDP lewat jaringan global AWS lengkap dengan health check dan failover antar-Region.'
+    },
+    wrong: [
+      { en: 'Amazon CloudFront is a CDN optimized for caching HTTP/HTTPS web content rather than routing raw UDP game traffic over static IPs.', id: 'Amazon CloudFront adalah CDN untuk caching konten web HTTP/HTTPS, bukan routing UDP game dengan IP statis.' },
+      { en: 'NAT Gateway enables outbound internet access from private subnets within a single VPC, not global multi-Region routing.', id: 'NAT Gateway untuk akses internet keluar dari private subnet dalam satu VPC, bukan routing global lintas Region.' },
+      { en: '', id: '' },
+      { en: 'AWS PrivateLink provides private VPC endpoint connectivity without exposing public static IPs to global internet players.', id: 'AWS PrivateLink untuk koneksi privat antar-VPC/layanan tanpa IP publik internet.' }
+    ],
+    keywords: [
+      ['global multiplayer UDP game', 'game multiplayer UDP global', 'TCP/UDP non-HTTP lintas Region = AWS Global Accelerator'],
+      ['two static public IP addresses with health-based routing', 'IP publik tetap dengan routing berbasis health check', 'Ciri khas AWS Global Accelerator']
+    ],
+    tip: {
+      en: 'Static public IPs + TCP/UDP global health-based routing -> AWS Global Accelerator (not CloudFront)',
+      id: 'IP publik tetap + routing global TCP/UDP berbasis kesehatan -> AWS Global Accelerator'
+    }
+  },
+  {
+    id: 'cq-16',
+    domain: 3,
+    task: '3.6',
+    source: 'https://aws.amazon.com/fsx/windows/',
+    q: {
+      en: 'A Windows engineering team needs fully managed native SMB file shares integrated with Active Directory, plus a single centralized AWS service to define and audit backup policies across those shares and other AWS storage resources. Which pair of services fits BEST?',
+      id: 'Sebuah tim Windows membutuhkan file share SMB native yang terkelola penuh dan terintegrasi Active Directory, ditambah satu layanan AWS terpusat untuk mengatur dan mengaudit kebijakan backup untuk file share itu dan resource penyimpanan lainnya. Pasangan layanan mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon EFS and S3 Lifecycle', id: 'Amazon EFS dan S3 Lifecycle' },
+      { en: 'EC2 instance store and AWS Backup', id: 'EC2 instance store dan AWS Backup' },
+      { en: 'Amazon EFS and AWS Backup', id: 'Amazon EFS dan AWS Backup' },
+      { en: 'Amazon FSx for Windows File Server and AWS Backup', id: 'Amazon FSx for Windows File Server dan AWS Backup' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon FSx for Windows File Server provides fully managed native Windows file shares over SMB with Active Directory support, and AWS Backup centrally manages and audits backup policies across AWS storage and database services.',
+      id: 'Amazon FSx for Windows File Server menyediakan file share Windows SMB native terkelola dengan integrasi Active Directory, dan AWS Backup mengelola kebijakan cadangan secara terpusat lintas layanan.'
+    },
+    wrong: [
+      { en: 'Amazon EFS is a Linux NFS file system rather than native Windows SMB, and S3 Lifecycle only transitions/expires S3 objects.', id: 'Amazon EFS memakai protokol NFS untuk Linux bukan SMB Windows, dan S3 Lifecycle hanya untuk objek S3.' },
+      { en: 'EC2 instance store is ephemeral local disk storage that loses data on stop/termination, not a shared SMB file server.', id: 'EC2 instance store bersifat sementara (ephemeral) dan lokal di satu instance, bukan file share SMB.' },
+      { en: 'Amazon EFS uses the NFS protocol for Linux workloads rather than native Windows SMB shares.', id: 'Amazon EFS menggunakan NFS untuk Linux, bukan file share SMB native Windows.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['native SMB file shares integrated with Active Directory', 'file share SMB native terintegrasi Active Directory', 'Windows SMB = Amazon FSx for Windows File Server'],
+      ['centralized AWS service to define and audit backup policies', 'layanan terpusat untuk kebijakan backup', 'Kelola cadangan terpusat = AWS Backup']
+    ],
+    tip: {
+      en: 'Windows native SMB shares -> FSx for Windows File Server | Central backup policies -> AWS Backup',
+      id: 'File share SMB Windows -> FSx for Windows File Server | Kebijakan cadangan terpusat -> AWS Backup'
+    }
+  },
+  {
+    id: 'cq-17',
+    domain: 3,
+    task: '3.6',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html',
+    q: {
+      en: 'An analytics archive in Amazon S3 must automatically move objects to a cheaper storage class after 90 days and permanently delete them after 365 days. Which two Amazon S3 Lifecycle rule actions accomplish this?',
+      id: 'Arsip analitik di Amazon S3 harus otomatis memindahkan objek ke kelas penyimpanan yang lebih murah setelah 90 hari dan menghapusnya secara permanen setelah 365 hari. Dua aksi aturan Amazon S3 Lifecycle mana yang menjalankan ini?'
+    },
+    options: [
+      { en: 'Transition actions and expiration actions', id: 'Aksi transition dan aksi expiration' },
+      { en: 'S3 Transfer Acceleration and S3 Versioning', id: 'S3 Transfer Acceleration dan S3 Versioning' },
+      { en: 'Read replicas and cross-Region replication', id: 'Read replica dan cross-Region replication' },
+      { en: 'S3 Versioning alone without lifecycle rules', id: 'S3 Versioning saja tanpa aturan lifecycle' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon S3 Lifecycle rules use transition actions to move objects to lower-cost storage classes (such as S3 Standard-IA or S3 Glacier) and expiration actions to automatically delete objects after a defined age.',
+      id: 'Aturan Amazon S3 Lifecycle memakai aksi transition untuk menurunkan objek ke kelas penyimpanan lebih murah, dan aksi expiration untuk menghapus objek otomatis saat melewati batas umur.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Transfer Acceleration speeds up uploads over CloudFront edge locations, and Versioning keeps multiple object versions rather than tiering or deleting by age.', id: 'Transfer Acceleration mempercepat upload dan Versioning menyimpan riwayat versi, bukan menurunkan kelas atau menghapus berdasarkan umur.' },
+      { en: 'Read replicas apply to databases and CRR copies objects to another Region rather than transitioning tiers or expiring old files.', id: 'Read replica untuk database dan CRR menyalin ke Region lain, bukan menurunkan kelas atau kedaluwarsakan objek.' },
+      { en: 'Versioning preserves old versions instead of moving or expiring objects after 90 and 365 days.', id: 'Versioning justru mempertahankan versi lama, bukan memindahkan kelas atau menghapus otomatis.' }
+    ],
+    keywords: [
+      ['move objects to a cheaper storage class after 90 days', 'pindah ke kelas penyimpanan lebih murah', 'Turunkan kelas = Transition action'],
+      ['permanently delete them after 365 days', 'hapus permanen setelah 365 hari', 'Kedaluwarsakan objek = Expiration action']
+    ],
+    tip: {
+      en: 'S3 Lifecycle: move to cheaper storage class = Transition | auto-delete after age = Expiration',
+      id: 'S3 Lifecycle: turunkan kelas penyimpanan = Transition | hapus otomatis = Expiration'
+    }
+  },
+  {
+    id: 'cq-18',
+    domain: 3,
+    task: '3.8',
+    source: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html',
+    q: {
+      en: 'An e-commerce platform publishes order events onto a central event bus and wants only events whose JSON attributes match a specific high-value order pattern to trigger a downstream workflow. Which AWS feature should be used?',
+      id: 'Sebuah platform e-commerce mengirim event pesanan ke sebuah event bus pusat dan ingin hanya event yang atribut JSON-nya cocok dengan pola pesanan bernilai tinggi saja yang memicu workflow hilir. Fitur AWS mana yang harus dipakai?'
+    },
+    options: [
+      { en: 'Amazon SQS visibility timeout', id: 'Amazon SQS visibility timeout' },
+      { en: 'Amazon EventBridge rule', id: 'Aturan Amazon EventBridge (EventBridge rule)' },
+      { en: 'Amazon SES', id: 'Amazon SES' },
+      { en: 'Amazon SNS broadcast without filters', id: 'Siaran Amazon SNS tanpa filter' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon EventBridge evaluates incoming events on an event bus against content-based JSON event patterns in rules and routes only matching events to target workflows.',
+      id: 'Amazon EventBridge mencocokkan isi atribut JSON pada event yang masuk ke event bus dengan pola di dalam rule, lalu merutekan hanya event yang cocok ke target workflow.'
+    },
+    wrong: [
+      { en: 'SQS visibility timeout prevents other consumers from seeing a message while it is being processed; it does not filter JSON events on an event bus.', id: 'Visibility timeout di SQS mencegah pesan diambil dua worker bersamaan, bukan memfilter isi JSON pada event bus.' },
+      { en: '', id: '' },
+      { en: 'Amazon SES sends and receives email rather than routing JSON application events to workflows.', id: 'Amazon SES untuk kirim/terima email, bukan routing event JSON ke workflow.' },
+      { en: 'An unfiltered SNS broadcast pushes every published message to all subscribers instead of matching specific JSON event attributes on an event bus.', id: 'Siaran SNS tanpa filter mengirim semua pesan ke semua pelanggan tanpa mencocokkan pola JSON di event bus.' }
+    ],
+    keywords: [
+      ['central event bus', 'event bus pusat', 'Event bus = Amazon EventBridge'],
+      ['JSON attributes match a specific high-value order pattern', 'atribut JSON cocok dengan pola', 'Filter event berdasarkan isi = EventBridge rule']
+    ],
+    tip: {
+      en: 'Match JSON event attributes on an event bus to route to targets -> Amazon EventBridge rule',
+      id: 'Filter event berdasarkan isi atribut JSON di event bus -> Amazon EventBridge rule'
+    }
+  },
+  {
+    id: 'cq-19',
+    domain: 4,
+    task: '4.1',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html',
+    q: {
+      en: 'A buyer wants both an Amazon EC2 Reserved Instance billing discount and a guaranteed capacity reservation in one specific Availability Zone. Which purchasing option provides both?',
+      id: 'Seorang pembeli ingin mendapatkan diskon tagihan Amazon EC2 Reserved Instance sekaligus reservasi kapasitas terjamin di satu Availability Zone tertentu. Opsi pembelian mana yang menyediakan keduanya?'
+    },
+    options: [
+      { en: 'Regional Reserved Instance', id: 'Regional Reserved Instance' },
+      { en: 'Compute Savings Plans', id: 'Compute Savings Plans' },
+      { en: 'Matching Zonal Reserved Instance', id: 'Matching Zonal Reserved Instance (Zonal RI)' },
+      { en: 'EC2 Spot Instance request', id: 'Permintaan EC2 Spot Instance' }
+    ],
+    answer: 2,
+    why: {
+      en: 'A Zonal Reserved Instance (Zonal RI) applies the billing discount to matching instances in a specific Availability Zone AND reserves EC2 capacity in that AZ. Regional RIs and Savings Plans provide discounts without capacity reservation.',
+      id: 'Zonal Reserved Instance (Zonal RI) memberi diskon tagihan sekaligus reservasi kapasitas di satu Availability Zone spesifik. Regional RI dan Savings Plans hanya memberi diskon tanpa reservasi kapasitas.'
+    },
+    wrong: [
+      { en: 'A Regional RI offers AZ flexibility and instance size flexibility within the Region, but it does NOT reserve capacity in an AZ.', id: 'Regional RI memberi fleksibilitas AZ dan ukuran instance, tetapi TIDAK mereservasi kapasitas di AZ.' },
+      { en: 'Compute Savings Plans offer flexible hourly spend discounts across compute services, but they do not include capacity reservations.', id: 'Compute Savings Plans memberi diskon komitmen per jam yang fleksibel, tetapi tidak menyertakan reservasi kapasitas.' },
+      { en: '', id: '' },
+      { en: 'Spot Instances use spare EC2 capacity that can be interrupted by AWS and never guarantee reserved capacity.', id: 'Spot Instance memakai kapasitas sisa yang bisa diinterupsi AWS, tidak menjamin kapasitas.' }
+    ],
+    keywords: [
+      ['EC2 Reserved Instance billing discount', 'diskon EC2 Reserved Instance', 'Bandingkan Regional RI vs Zonal RI'],
+      ['guaranteed capacity reservation in one specific Availability Zone', 'reservasi kapasitas di satu AZ spesifik', 'Diskon + kapasitas satu AZ = Zonal RI']
+    ],
+    tip: {
+      en: 'RI discount + capacity reservation in one specific AZ -> Zonal RI (Regional RI & Savings Plans do not reserve capacity)',
+      id: 'Diskon RI + kapasitas di satu AZ -> Zonal RI (Regional RI & Savings Plans tidak mereservasi kapasitas)'
+    }
+  },
+  {
+    id: 'cq-20',
+    domain: 4,
+    task: '4.2',
+    source: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html',
+    q: {
+      en: 'A finance team notices that engineers have already attached a Project tag to every AWS resource, yet Cost Explorer still cannot group monthly spending by Project. What must the team do next?',
+      id: 'Tim keuangan melihat para engineer sudah menempelkan tag Project pada setiap resource AWS, tetapi Cost Explorer tetap belum bisa mengelompokkan pengeluaran bulanan berdasarkan Project. Apa yang harus dilakukan tim selanjutnya?'
+    },
+    options: [
+      { en: 'Create a new Service Control Policy (SCP) in AWS Organizations', id: 'Membuat Service Control Policy (SCP) baru di AWS Organizations' },
+      { en: 'Enable AWS CloudTrail data events on all buckets', id: 'Mengaktifkan AWS CloudTrail data events di semua bucket' },
+      { en: 'Purchase Reserved Instances for the tagged resources', id: 'Membeli Reserved Instances untuk resource yang sudah diberi tag' },
+      { en: 'Activate the Project key as a cost allocation tag in Billing, then group by the active tag in Cost Explorer', id: 'Mengaktifkan kunci tag Project sebagai cost allocation tag di Billing, lalu mengelompokkan biaya berdasarkan tag aktif itu di Cost Explorer' }
+    ],
+    answer: 3,
+    why: {
+      en: 'User-defined resource tags do not appear in billing reports until you explicitly activate them as cost allocation tags in the Billing and Cost Management console. Once active, Cost Explorer can filter and group spend by that tag going forward.',
+      id: 'Tag buatan pengguna belum muncul di laporan biaya sebelum diaktifkan secara eksplisit sebagai cost allocation tag di konsol Billing. Setelah aktif, barulah Cost Explorer bisa mengelompokkan biaya berdasarkan tag tersebut.'
+    },
+    wrong: [
+      { en: 'An SCP sets permission guardrails across accounts and does not activate tags for billing attribution.', id: 'SCP mengatur batas izin akses antar-akun, bukan mengaktifkan tag untuk laporan biaya.' },
+      { en: 'CloudTrail data events log object-level API calls rather than enabling cost allocation tag grouping.', id: 'CloudTrail data events mencatat panggilan API level objek, bukan mengelompokkan tag biaya.' },
+      { en: 'Purchasing Reserved Instances reduces hourly rates but does not make inactive tags visible in Cost Explorer.', id: 'Membeli Reserved Instance menurunkan tarif, tetapi tidak membuat tag yang belum aktif muncul di Cost Explorer.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['already attached a Project tag', 'sudah menempelkan tag Project', 'Tag ada tapi belum aktif di Billing'],
+      ['Cost Explorer still cannot group monthly spending by Project', 'Cost Explorer belum bisa mengelompokkan biaya', 'Harus aktifkan cost allocation tag dulu']
+    ],
+    tip: {
+      en: 'Tags exist but missing from Cost Explorer -> Activate the cost allocation tag in Billing first',
+      id: 'Tag sudah dipasang tapi belum muncul di Cost Explorer -> Aktifkan dulu cost allocation tag di Billing'
+    }
   }
 ];
 if (window.TRACK_CLF) {

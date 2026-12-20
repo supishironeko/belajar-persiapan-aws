@@ -26,10 +26,10 @@ const PRESETS = {
     label: 'CLF-C02',
     file: 'tracks/clf-c02-questions.js',
     global: 'CLF_QUESTIONS',
-    minTotal: 100,
+    minTotal: 125,
     minTask: 3,
     maxAnswerDiff: 2,
-    domainMins: { 1: 24, 2: 30, 3: 34, 4: 12 },
+    domainMins: { 1: 29, 2: 36, 3: 41, 4: 14 },
     tasks: [
       '1.1', '1.2', '1.3', '1.4',
       '2.1', '2.2', '2.3', '2.4',

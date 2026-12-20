@@ -19,7 +19,7 @@ if (!Array.isArray(questions)) {
 }
 
 const errors = [];
-const DOMAIN_MINS = { 1: 24, 2: 30, 3: 34, 4: 12 };
+const DOMAIN_MINS = { 1: 29, 2: 36, 3: 41, 4: 14 };
 const ALL_TASKS = [
   '1.1', '1.2', '1.3', '1.4',
   '2.1', '2.2', '2.3', '2.4',
@@ -138,10 +138,22 @@ questions.forEach((item, idx) => {
   if (!item.tip || !isNonEmptyStr(item.tip.en) || !isNonEmptyStr(item.tip.id)) {
     errors.push(`${tag} tip.en and tip.id must both be non-empty strings`);
   }
+
+  if (item.source !== undefined) {
+    if (!isNonEmptyStr(item.source) || !/^https:\/\//.test(item.source.trim())) {
+      errors.push(`${tag} optional source must be a non-empty https:// URL`);
+    }
+  }
 });
 
-if (questions.length < 100) {
-  errors.push(`Total questions (${questions.length}) is below minimum 100`);
+if (questions.length < 125) {
+  errors.push(`Total questions (${questions.length}) is below minimum 125`);
+}
+
+const maxAns = Math.max(...answerCounts);
+const minAns = Math.min(...answerCounts);
+if (maxAns - minAns > 2) {
+  errors.push(`Answer index distribution is imbalanced (${answerCounts.join(', ')}; max diff ${maxAns - minAns} > 2)`);
 }
 
 for (const [dom, min] of Object.entries(DOMAIN_MINS)) {
