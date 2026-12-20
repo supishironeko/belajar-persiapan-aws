@@ -204,6 +204,151 @@ window.TRACK_SAA = {
           s: ['Amazon Route 53', 'Elastic Load Balancing (ELB)', 'Amazon EC2 Auto Scaling', 'Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon DynamoDB', 'AWS Backup', 'AWS X-Ray', 'AWS CloudFormation', 'Amazon Comprehend', 'Amazon Polly']
         }
       ]
+    },
+    {
+      id: 'saa-d3',
+      n: 3,
+      name: 'Design High-Performing Architectures',
+      idn: 'Arsitektur Berperforma Tinggi',
+      weight: '24%',
+      one: 'Pilih tipe storage, compute elastis, database & cache, jaringan/LB cepat, serta pipeline streaming & analitik data yang tepat.',
+      to: 'Setelah performanya kencang, pangkas pemborosan storage, compute, DB, dan transfer data di Domain 4.',
+      intro: 'Performa tinggi bukan berarti selalu memilih mesin termahal — tapi memilih layanan yang dirancang khusus (purpose-built) untuk pola akses workload-mu: block vs file vs object, serverless vs container vs batch, relational vs NoSQL vs cache, ALB vs NLB, hingga streaming vs ETL.',
+      from: '<b>Domain 2:</b> arsitektur yang sudah terpisah (decoupled) dan multi-AZ memungkinkan setiap lapisan di-tuning dan di-scale sesuai kebutuhan performanya.',
+      next: '<b>Domain 4:</b> pilihan storage, compute, database, dan jaringan di sini menjadi dasar untuk menerapkan lifecycle, Savings Plans, rightsizing, dan penghematan data transfer.',
+      flows: [
+        {
+          t: 'Memilih lapisan performa dari Edge sampai Storage',
+          s: [
+            ['Edge & LB', 'CloudFront / Global Accelerator → ALB (L7) / NLB (L4)'],
+            ['Compute', 'Lambda (RAM=CPU) · Fargate/ECS/EKS · EC2 (C/M/R/I/G) · Batch'],
+            ['Cache', 'ElastiCache (Valkey/Redis/Memcached) · DynamoDB DAX'],
+            ['Database', 'RDS/Aurora (Read Replicas) · DynamoDB · Redshift'],
+            ['Storage', 'EBS (gp3/io2) · EFS (NFS) · FSx (SMB/Lustre/ONTAP/ZFS) · S3']
+          ],
+          lp: '<b>Prinsip performa:</b> serap beban baca di lapisan paling depan (<b>CloudFront → Cache → Read Replica</b>) sebelum membesarkan database utama.'
+        },
+        {
+          t: 'Pipeline ingest, transformasi, dan analitik data',
+          s: [
+            ['Ingest', 'Kinesis Data Streams / Data Firehose / MSK / DataSync'],
+            ['Data Lake', 'Amazon S3 + AWS Lake Formation (izin granular)'],
+            ['Transformasi', 'AWS Glue (ETL → Parquet) · Amazon EMR (Spark/Hadoop)'],
+            ['Query & BI', 'Amazon Athena (SQL serverless) · Redshift · Amazon Quick (QuickSight)']
+          ],
+          lp: '<b>Tips cepat Athena:</b> konversi file mentah <code>.csv</code>/<code>.json</code> ke format kolumnar <b>Apache Parquet</b> + partisi + kompresi untuk memangkas waktu scan dan biaya.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Menentukan solusi storage berperforma tinggi & skalabel',
+          d: 'Memilih antara object (S3), block (EBS/Instance Store), file (EFS/FSx), dan storage hybrid sesuai IOPS, throughput, dan skalabilitas.',
+          p: [
+            '<b>Amazon EBS (Block Storage)</b>: terikat pada <b>satu Availability Zone (single-AZ)</b> — untuk pindah AZ buat snapshot lalu restore di AZ lain. Pilih tipe volume tepat: <b>gp3</b> (SSD serbaguna, baseline 3.000 IOPS / 125 MiB/s independen dari ukuran), <b>io2 / io2 Block Express</b> (Provisioned IOPS tinggi untuk DB latensi rendah, mendukung Multi-Attach dalam 1 AZ), <b>st1</b> (HDD throughput-optimized untuk big data/log sekuensial, tidak bisa boot), dan <b>sc1</b> (cold HDD termurah, tidak bisa boot). Untuk scratch disk sementara super cepat (data hilang saat instance stop/terminate), gunakan <b>EC2 Instance Store</b>.',
+            '<b>Amazon EFS vs Amazon FSx (File Storage)</b>: <b>Amazon EFS</b> adalah file system <b>Linux NFS multi-AZ</b> yang elastis otomatis (mendukung ribuan EC2/Lambda/ECS sekaligus, mode <i>Elastic</i> atau <i>Provisioned Throughput</i>). <b>Amazon FSx</b> punya 4 jenis khusus: <b>FSx for Windows File Server</b> (protokol SMB + Active Directory), <b>FSx for Lustre</b> (komputasi HPC/ML throughput ratusan GB/s, terintegrasi langsung ke S3), <b>FSx for NetApp ONTAP</b> (multiprotokol NFS/SMB/iSCSI + snapshot/kompresi), dan <b>FSx for OpenZFS</b> (Linux ZFS latensi sub-milidetik).',
+            '<b>Amazon S3 &amp; Hybrid Storage</b>: optimalkan throughput S3 dengan <b>Multipart Upload</b> (wajib untuk objek &gt; 5 GB, disarankan &gt; 100 MB), <b>S3 Transfer Acceleration</b> (upload global lewat Edge Locations), dan penyebaran prefix. Untuk hybrid on-premises: <b>AWS Storage Gateway</b> (<b>S3 File Gateway</b> cache file lokal ke S3, <b>FSx File Gateway</b> cache FSx Windows, <b>Volume Gateway</b> iSCSI Cached/Stored, <b>Tape Gateway</b> VTL) vs <b>AWS DataSync</b> (transfer massal online cepat &amp; terjadwal ke S3/EFS/FSx) vs <b>AWS Transfer Family</b> (SFTP/FTPS/FTP terkelola).',
+            '<b>Tabel Keputusan Storage AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Tipe &amp; Cakupan</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon S3</td><td data-l="Tipe &amp; Cakupan">Object · Regional (11 9s durability)</td><td data-l="Kapan Dipilih">Aset statis, data lake, backup, media, kapasitas tak terbatas via HTTP/API</td></tr><tr><td data-l="Layanan">Amazon EBS</td><td data-l="Tipe &amp; Cakupan">Block · Single-AZ (gp3, io2, st1, sc1)</td><td data-l="Kapan Dipilih">Disk OS/database pada EC2; io2 untuk IOPS tinggi, st1 untuk log/big data sekuensial</td></tr><tr><td data-l="Layanan">Amazon EFS</td><td data-l="Tipe &amp; Cakupan">File (NFS) · Multi-AZ elastis</td><td data-l="Kapan Dipilih">Shared Linux file system serentak untuk banyak EC2, ECS/Fargate, atau Lambda</td></tr><tr><td data-l="Layanan">Amazon FSx</td><td data-l="Tipe &amp; Cakupan">File · 4 varian khusus</td><td data-l="Kapan Dipilih">Windows SMB (Windows), HPC/ML + S3 (Lustre), multiprotokol (ONTAP), ZFS cepat (OpenZFS)</td></tr><tr><td data-l="Layanan">Storage Gateway</td><td data-l="Tipe &amp; Cakupan">Hybrid · Cache lokal on-prem</td><td data-l="Kapan Dipilih">Aplikasi on-prem butuh akses latensi rendah ke data di S3/FSx/iSCSI/Tape</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['high IOPS database block storage (single-AZ)', '→ EBS io2 / io2 Block Express'],
+            ['shared Linux NFS storage across multiple AZs', '→ Amazon EFS'],
+            ['shared Windows SMB file share with AD', '→ Amazon FSx for Windows File Server'],
+            ['HPC / ML high-throughput POSIX file system linked to S3', '→ Amazon FSx for Lustre'],
+            ['multiprotocol NFS + SMB + iSCSI migration', '→ Amazon FSx for NetApp ONTAP'],
+            ['on-prem low-latency cache backed by S3', '→ AWS Storage Gateway (S3 File Gateway)'],
+            ['fast long-distance uploads to S3', '→ S3 Transfer Acceleration + Multipart Upload']
+          ],
+          s: ['Amazon S3', 'Amazon EBS', 'EC2 Instance Store', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS DataSync', 'AWS Transfer Family']
+        },
+        {
+          c: '3.2',
+          t: 'Desain solusi compute berperforma tinggi & elastis',
+          d: 'Memilih layanan compute, famili EC2, konfigurasi Lambda/container, strategi scaling, dan komputasi edge/terdistribusi.',
+          p: [
+            '<b>Pemilihan layanan Compute</b>: <b>Amazon EC2</b> untuk kontrol penuh OS &amp; famili khusus (<b>C</b> = Compute Optimized, <b>M</b> = General Purpose, <b>R</b> = Memory Optimized, <b>I</b> = Storage/NVMe I/O Optimized, <b>P/G</b> = GPU/ML, <b>T</b> = Burstable). <b>AWS Lambda</b> untuk event-driven jangka pendek (maks <b>15 menit</b>, memori hingga <b>10.240 MB</b> di mana <b>CPU ikut bertambah proporsional dengan memori</b>, ruang <code>/tmp</code> hingga <b>10 GB</b>). <b>ECS/EKS on Fargate</b> untuk container serverless tanpa urus node vs <b>EC2 launch type</b> untuk kontrol penuh. <b>AWS Batch</b> untuk antrean job batch paralel skala besar (otomatis kelola EC2/Spot/Fargate) dan <b>Amazon EMR</b> untuk pemrosesan big data (Spark/Hadoop).',
+            '<b>Auto Scaling &amp; Decoupling</b>: gunakan <b>EC2 Auto Scaling</b> (Target Tracking, Step, Scheduled, Predictive) dan <b>AWS Auto Scaling</b> untuk koordinasi lintas layanan. Pilih metrik scaling yang mencerminkan beban nyata — contoh klasik ujian: scale worker EC2 berdasarkan panjang antrean SQS (<code>ApproximateNumberOfMessagesVisible</code> atau <i>backlog per instance</i>), bukan CPU saja, agar komponen bisa scale independen.',
+            '<b>Distributed &amp; Edge Computing</b>: untuk HPC latensi jaringan mikrodetik di dalam 1 AZ, gunakan <b>Cluster Placement Group</b> + <b>Enhanced Networking (ENA)</b> / <b>Elastic Fabric Adapter (EFA)</b>. Untuk memproses logika dekat pengguna global: <b>CloudFront Functions</b> (sub-ms, ringan untuk manipulasi header/URL) vs <b>Lambda@Edge</b> (logika lebih berat di Regional Edge Cache). Untuk latensi ultra-rendah dekat kota tertentu / jaringan 5G / data center lokal: <b>AWS Local Zones</b>, <b>AWS Wavelength</b>, dan <b>AWS Outposts</b>.'
+          ],
+          k: [
+            ['speed up CPU-bound AWS Lambda function', '→ naikkan Lambda memory (CPU ikut naik, maks 10.240 MB)'],
+            ['batch processing jobs > 15 minutes', '→ AWS Batch (bukan Lambda)'],
+            ['scale EC2 workers based on queue depth', '→ Auto Scaling dengan metrik SQS backlog per instance'],
+            ['HPC ultra-low network latency between EC2s', '→ Cluster Placement Group + ENA / EFA'],
+            ['sub-millisecond URL rewrite at CloudFront edge', '→ CloudFront Functions (vs Lambda@Edge untuk logika kompleks)'],
+            ['single-digit ms latency on 5G mobile network', '→ AWS Wavelength'],
+            ['extend AWS compute to on-prem data center', '→ AWS Outposts']
+          ],
+          s: ['Amazon EC2', 'Amazon EC2 Auto Scaling', 'AWS Auto Scaling', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'AWS Batch', 'Amazon EMR', 'AWS Outposts', 'AWS Wavelength', 'Amazon CloudFront']
+        },
+        {
+          c: '3.3',
+          t: 'Menentukan solusi database berperforma tinggi',
+          d: 'Memilih engine & tipe database yang tepat (SQL, NoSQL, in-memory, analytics), replikasi baca, caching, connection pooling, dan migrasi.',
+          p: [
+            '<b>Relational (RDS vs Aurora) &amp; Replikasi</b>: bedakan tegas <b>RDS Multi-AZ</b> (replikasi <b>sinkron</b> ke standby untuk High Availability &amp; failover, standby tidak menerima query baca) vs <b>RDS Read Replicas</b> (replikasi <b>asinkron</b> untuk offload beban baca berat, bisa lintas Region). <b>Amazon Aurora</b> menyimpan <b>6 salinan data di 3 AZ</b> otomatis, mendukung hingga <b>15 Aurora Replicas</b> dengan lag milidetik, <b>Aurora Global Database</b> (baca lokal cepat lintas Region &amp; DR &lt; 1 menit), dan <b>Aurora Serverless v2</b> (skala otomatis halus dalam detik). Pasang <b>Amazon RDS Proxy</b> untuk pooling koneksi dari aplikasi serverless (Lambda) agar DB tidak kehabisan koneksi.',
+            '<b>NoSQL &amp; Purpose-Built Databases</b>: <b>Amazon DynamoDB</b> (key-value/document latensi milidetik tunggal di skala apa pun; mode <b>On-Demand</b> untuk lonjakan tak terduga vs <b>Provisioned + Auto Scaling</b> untuk beban stabil; mendukung <b>Global Tables</b> multi-Region active-active dan <b>PITR</b>). Layanan khusus lainnya: <b>Amazon DocumentDB</b> (MongoDB-compatible JSON), <b>Amazon Neptune</b> (graph/relasi kompleks), <b>Amazon Keyspaces</b> (Apache Cassandra), dan <b>Amazon Redshift</b> (data warehouse kolumnar OLAP).',
+            '<b>Caching (ElastiCache vs DAX)</b>: gunakan <b>Amazon ElastiCache</b> untuk offload baca DB &amp; session store — pilih <b>Valkey / Redis OSS</b> bila butuh struktur data kompleks (sorted sets/leaderboard), persistensi, replikasi Multi-AZ, atau pub/sub; pilih <b>Memcached</b> bila hanya butuh cache key-value sederhana multithreaded tanpa persistensi. Untuk cache baca khusus DynamoDB dengan latensi <b>mikrodetik</b> tanpa ubah logika cache aplikasi, pakai <b>DynamoDB Accelerator (DAX)</b>.',
+            '<b>Migrasi Database</b>: migrasi <b>homogeneous</b> (mis. MySQL → RDS MySQL) bisa langsung memakai <b>AWS DMS</b> atau alat native engine; migrasi <b>heterogeneous</b> (mis. Oracle → Aurora PostgreSQL) memakai <b>AWS Schema Conversion Tool (AWS SCT)</b> untuk konversi skema + <b>AWS DMS</b> untuk replikasi data berlanjut (CDC) dengan downtime minimal.',
+            '<b>Tabel Keputusan Database AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Model &amp; Kekuatan</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon RDS</td><td data-l="Model &amp; Kekuatan">Relasional (MySQL, PG, Oracle, SQL Server, MariaDB)</td><td data-l="Kapan Dipilih">Workload SQL standar/komersial dengan Multi-AZ HA &amp; Read Replicas</td></tr><tr><td data-l="Layanan">Amazon Aurora</td><td data-l="Model &amp; Kekuatan">Relasional MySQL/PG cloud-native (6 salinan 3 AZ, ≤15 replica)</td><td data-l="Kapan Dipilih">Performa SQL tinggi, failover cepat, Global Database, atau Serverless v2</td></tr><tr><td data-l="Layanan">Amazon DynamoDB</td><td data-l="Model &amp; Kekuatan">NoSQL key-value serverless · Global Tables · DAX</td><td data-l="Kapan Dipilih">Skala masif, latensi ms tunggal, skema fleksibel, traffic sangat fluktuatif</td></tr><tr><td data-l="Layanan">Amazon ElastiCache</td><td data-l="Model &amp; Kekuatan">In-memory (Valkey/Redis OSS vs Memcached)</td><td data-l="Kapan Dipilih">Offload query DB berulang, session store, leaderboard (Redis/Valkey)</td></tr><tr><td data-l="Layanan">Redshift / DocDB / Neptune</td><td data-l="Model &amp; Kekuatan">OLAP Kolumnar / Dokumen JSON / Graph</td><td data-l="Kapan Dipilih">Data warehouse BI (Redshift), MongoDB workload (DocDB), jejaring sosial/fraud graph (Neptune)</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['offload heavy read traffic from RDS primary', '→ RDS Read Replicas (async) / ElastiCache'],
+            ['up to 15 low-latency read replicas & 6 copies across 3 AZs', '→ Amazon Aurora'],
+            ['too many database connections from AWS Lambda', '→ Amazon RDS Proxy'],
+            ['microsecond read latency for DynamoDB', '→ DynamoDB Accelerator (DAX)'],
+            ['leaderboard / sorted sets / Multi-AZ cache', '→ ElastiCache (Valkey / Redis OSS)'],
+            ['simple multithreaded in-memory cache', '→ ElastiCache (Memcached)'],
+            ['migrate Oracle / SQL Server to Aurora PostgreSQL', '→ AWS SCT + AWS DMS (heterogeneous migration)'],
+            ['graph relationships / fraud rings / social network', '→ Amazon Neptune']
+          ],
+          s: ['Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'Amazon Keyspaces', 'Amazon Redshift', 'AWS DMS']
+        },
+        {
+          c: '3.4',
+          t: 'Menentukan arsitektur jaringan berperforma tinggi & skalabel',
+          d: 'Merancang topologi VPC global/hybrid/multi-tier, konektivitas privat berkecepatan tinggi, akselerasi edge, dan pemilihan load balancer.',
+          p: [
+            '<b>Topologi Jaringan &amp; Konektivitas</b>: rencanakan CIDR VPC agar tidak bertabrakan (non-overlapping) untuk kebutuhan peering/hybrid di masa depan. <b>VPC Peering</b> cocok untuk koneksi 1-ke-1 berlatensi rendah, tetapi <b>bersifat non-transitif</b> (VPC A↔B dan B↔C tidak membuat A↔C tersambung). Saat menghubungkan puluhan VPC, VPN, dan Direct Connect dalam pola hub-and-spoke, gunakan <b>AWS Transit Gateway</b>. Untuk akses layanan privat lintas VPC tanpa khawatir CIDR overlap, gunakan <b>AWS PrivateLink</b>.',
+            '<b>Koneksi Hybrid</b>: <b>AWS Site-to-Site VPN</b> cepat dibuat lewat internet (IPsec, dapat memakai ECMP di Transit Gateway untuk agregasi bandwidth), sedangkan <b>AWS Direct Connect</b> menyediakan jalur fiber optik privat dengan bandwidth konsisten &amp; latensi rendah (gunakan <b>Direct Connect Gateway</b> untuk menjangkau banyak VPC di berbagai Region).',
+            '<b>Edge Networking: CloudFront vs Global Accelerator</b>: pakai <b>Amazon CloudFront</b> untuk meng-cache konten HTTP/HTTPS (statis &amp; dinamis) di Edge Locations. Pakai <b>AWS Global Accelerator</b> untuk <b>2 IP Anycast statis global</b> yang merutekan trafik <b>TCP/UDP</b> (non-HTTP seperti gaming, VoIP, IoT, atau app yang butuh IP allowlist) melalui jaringan backbone AWS dengan failover lintas Region instan.',
+            '<b>Tabel Keputusan Elastic Load Balancing (ELB):</b><div class="scroll"><table class="stack"><thead><tr><th>Load Balancer</th><th>Layer &amp; Protokol</th><th>Fitur Kunci</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Load Balancer">ALB (Application)</td><td data-l="Layer &amp; Protokol">Layer 7 · HTTP/HTTPS, gRPC, WebSocket</td><td data-l="Fitur Kunci">Path-based &amp; host-based routing, integrasi WAF/Cognito, target Lambda/ECS/EC2</td><td data-l="Kapan Dipilih">Web app, REST API, microservices berbasis HTTP/HTTPS</td></tr><tr><td data-l="Load Balancer">NLB (Network)</td><td data-l="Layer &amp; Protokol">Layer 4 · TCP, UDP, TLS</td><td data-l="Fitur Kunci">Jutaan req/detik, latensi ultra-rendah, <b>Static IP / Elastic IP</b> per AZ, preserve client IP</td><td data-l="Kapan Dipilih">Trafik TCP/UDP non-HTTP, performa ekstrem, atau klien butuh IP statis / PrivateLink</td></tr><tr><td data-l="Load Balancer">GWLB (Gateway)</td><td data-l="Layer &amp; Protokol">Layer 3/4 · IP (GENEVE)</td><td data-l="Fitur Kunci">Merutekan trafik transparan ke armada virtual network appliance pihak ketiga</td><td data-l="Kapan Dipilih">Inspeksi firewall, IDS/IPS, dan deep packet inspection terpusat di VPC</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['connect many VPCs + on-prem centrally (transitive hub)', '→ AWS Transit Gateway'],
+            ['VPC peering between A-B and B-C', '→ non-transitive (A tidak otomatis konek ke C)'],
+            ['consistent high-bandwidth private hybrid link', '→ AWS Direct Connect (+ DX Gateway untuk multi-Region)'],
+            ['path-based or host-based HTTP routing', '→ Application Load Balancer (ALB, L7)'],
+            ['static IP / UDP / millions of requests per second', '→ Network Load Balancer (NLB, L4)'],
+            ['inline third-party firewall / IDS appliances', '→ Gateway Load Balancer (GWLB)'],
+            ['static anycast IPs + global TCP/UDP acceleration', '→ AWS Global Accelerator'],
+            ['global caching of static/dynamic HTTP content', '→ Amazon CloudFront']
+          ],
+          s: ['Amazon VPC', 'Elastic Load Balancing (ELB)', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Transit Gateway', 'VPC Peering', 'AWS PrivateLink', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon Route 53']
+        },
+        {
+          c: '3.5',
+          t: 'Menentukan solusi ingest & transformasi data berperforma tinggi',
+          d: 'Membangun data lake aman, pipeline streaming real-time, transfer data massal, transformasi ETL ke Parquet, dan visualisasi BI.',
+          p: [
+            '<b>Streaming Data: Kinesis Data Streams vs Amazon Data Firehose vs MSK</b>: gunakan <b>Amazon Kinesis Data Streams</b> bila butuh pemrosesan <b>real-time sub-detik</b>, beberapa konsumer kustom paralel, retensi/replay data (1–365 hari), dan kontrol urutan per partition key. Gunakan <b>Amazon Data Firehose</b> (nama baru Kinesis Data Firehose) bila butuh pengiriman <b>near real-time sepenuhnya serverless</b> langsung ke S3, Redshift, atau OpenSearch tanpa mengelola shard, termasuk konversi format otomatis ke <b>Apache Parquet/ORC</b>. Gunakan <b>Amazon MSK</b> bila tim sudah memakai Apache Kafka.',
+            '<b>Data Transfer &amp; Ingest Massal</b>: gunakan <b>AWS DataSync</b> untuk migrasi/sinkronisasi data massal online cepat antar storage on-premises (NFS/SMB/HDFS) dan S3/EFS/FSx; <b>AWS Storage Gateway</b> untuk akses file hybrid dengan cache lokal; serta <b>AWS Transfer Family</b> untuk SFTP/FTPS/FTP. Untuk perangkat fisik offline, sebagian besar perangkat <i>AWS Snow Family</i> tidak lagi ditawarkan ke pelanggan baru — secara umum pertimbangkan <b>DataSync</b> atau opsi transfer berkecepatan tinggi AWS seperti <b>Data Transfer Terminal</b> bila jaringan memadai.',
+            '<b>Transformasi ETL &amp; Format Data</b>: gunakan <b>AWS Glue</b> (ETL serverless berbasis Spark, Glue Crawlers + Data Catalog) untuk membersihkan dan mengubah file <code>.csv</code>/<code>.json</code> menjadi format kolumnar terkompresi <b><code>.parquet</code></b> (mempercepat query dan mengurangi data yang dipindai). Gunakan <b>Amazon EMR</b> bila butuh kontrol penuh cluster Spark, Hadoop, Hive, atau Presto untuk beban big data sangat besar.',
+            '<b>Data Lake Aman, Analitik &amp; Visualisasi</b>: bangun data lake di atas <b>Amazon S3</b> dan atur izin akses granular hingga level tabel/kolom/baris lintas akun dengan <b>AWS Lake Formation</b>. Jalankan query SQL ad-hoc serverless langsung ke S3 memakai <b>Amazon Athena</b>, pencarian teks/log cepat dengan <b>Amazon OpenSearch Service</b>, dan buat dashboard BI interaktif di <b>Amazon Quick (QuickSight)</b> (termasuk akselerator in-memory SPICE).'
+          ],
+          k: [
+            ['real-time custom stream consumers + replay capability', '→ Amazon Kinesis Data Streams'],
+            ['serverless near real-time delivery to S3/Redshift + convert to Parquet', '→ Amazon Data Firehose'],
+            ['managed Apache Kafka streaming', '→ Amazon MSK'],
+            ['serverless ETL + convert CSV to Parquet + Data Catalog', '→ AWS Glue'],
+            ['custom Spark/Hadoop cluster for massive big data', '→ Amazon EMR'],
+            ['centralized fine-grained column/row permissions on S3 data lake', '→ AWS Lake Formation'],
+            ['serverless ad-hoc SQL queries directly on S3', '→ Amazon Athena'],
+            ['serverless BI dashboards & visualizations', '→ Amazon Quick (QuickSight)']
+          ],
+          s: ['Amazon Kinesis', 'Amazon Data Firehose', 'Amazon MSK', 'AWS Glue', 'Amazon EMR', 'AWS Lake Formation', 'Amazon Athena', 'Amazon Quick (QuickSight)', 'Amazon OpenSearch Service', 'Amazon Redshift', 'AWS DataSync', 'AWS Storage Gateway']
+        }
+      ]
     }
   ],
   services: [],
