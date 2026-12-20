@@ -1647,11 +1647,9 @@
       });
 
       // Expand active bab automatically and collapse others so current bab stays focused
-      if (parsed.babNum) {
-        domains.forEach(function (d) {
-          setBabExpanded(d.n, d.n === parsed.babNum);
-        });
-      }
+      domains.forEach(function (d) {
+        setBabExpanded(d.n, Boolean(parsed.babNum && d.n === parsed.babNum));
+      });
 
       if (mobileLocEl) {
         mobileLocEl.textContent = getRouteLabel(parsed);

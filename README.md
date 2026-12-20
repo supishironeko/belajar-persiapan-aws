@@ -33,11 +33,22 @@ Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages maupun langsung lewat `file://`, tanpa build step, server, atau API berbayar.
 
+## Tampilan belajar (AIF & CLF)
+
+Jalur **AIF-C01** dan **CLF-C02** memakai tampilan buku catatan belajar (`layout: 'study'` di `tracks/registry.js`, seluruh aturan CSS di `study.css` terisolasi di bawah `body[data-layout="study"]`):
+
+- **Navigasi satu tampilan per halaman** lewat hash routing (`#ringkasan`, `#bab-1`…`#bab-N`, `#bab-2/2.3`, `#latihan`, `#layanan`), dengan daftar isi (*sidebar*) menempel di kiri pada desktop dan laci *Daftar isi* di bawah 1024px.
+- **Ringkasan ujian** menampilkan fakta ujian (`examFacts`), batang proporsi bobot tiap bab yang bisa diklik, ringkasan alur antar-bab, dan progres belajar.
+- **Tandai sudah paham** pada tiap topik disimpan di `localStorage` (`aif_c01_progress` / `clf_c02_progress`), otomatis memperbarui centang dan hitungan `x/y` di daftar isi serta target tombol **Lanjutkan belajar**.
+- **Tautan layanan terkait** di tiap topik langsung membuka `#layanan` dengan kotak pencarian sudah terisi nama layanan tersebut.
+- Track lain (SOA, SAA, DEA, DVA, AIB, ANS) tetap memakai tampilan lama tanpa perubahan; mengaktifkan tampilan baru untuk track lain cukup menambahkan `layout: 'study'` dan `progressKey` di `tracks/registry.js`.
+
 ## Struktur folder
 
 ```
 index.html                      Halaman utama (shell, tema, data peta & kamus AIF-C01)
-app.js                          Tema, renderer generik, lazy loader & retry UI per track
+study.css                       Gaya tampilan belajar (scoped di bawah body[data-layout="study"])
+app.js                          Tema, renderer generik & tampilan belajar, lazy loader & retry UI per track
 auth.js                         Layar pembuka, login, pemilih materi berbasis registry, pindah track
 config.js                       URL backend login, mode tamu, lama sesi
 questions.js                    Bank soal AIF-C01 (window.QUESTIONS)

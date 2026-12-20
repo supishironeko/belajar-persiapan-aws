@@ -568,8 +568,8 @@ body[data-layout="study"] .study-crumb span {
 }
 
 body[data-layout="study"] .study-facts {
-  margin: 0 0 32px;
-  padding-bottom: 24px;
+  margin: 0 0 24px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
   color: var(--mute);
@@ -580,12 +580,12 @@ body[data-layout="study"] .study-section-label {
   font-family: var(--font-serif);
   font-size: 19px;
   font-weight: 600;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--ink);
 }
 
 body[data-layout="study"] .study-weight-section {
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 
 body[data-layout="study"] .study-weight-bar {
@@ -737,7 +737,7 @@ body[data-layout="study"] .study-story {
 }
 
 body[data-layout="study"] .study-progress-section {
-  padding-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
@@ -894,6 +894,7 @@ body[data-layout="study"] .study-outline-desc {
 /* Flow numbered step list: horizontal line on desktop, vertical line on mobile */
 body[data-layout="study"] .study-flow {
   max-width: 820px;
+  overflow-x: clip;
 }
 
 body[data-layout="study"] .study-steps {
@@ -1346,6 +1347,8 @@ body[data-layout="study"] .study-quiz-view .q-lang-group {
   border-radius: 6px;
   border-color: var(--line);
   background: var(--bg);
+  width: fit-content;
+  align-self: flex-start;
 }
 
 body[data-layout="study"] .study-quiz-view .q-lang-btn.is-active {
