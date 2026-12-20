@@ -3304,5 +3304,1060 @@ window.AIB_QUESTIONS = [
       en: 'Enterprise AI risk categories: Reliability (hallucinations/drift/data decay) + Bias + Privacy/Shadow AI + Harmful content/IP + Regulatory compliance.',
       id: 'Kategori risiko AI: Keandalan (halusinasi/drift/data rusak) + Bias + Privasi/Shadow AI + Konten berbahaya/IP + Kepatuhan.'
     }
+  },
+  // ===================== DOMAIN 4: Business Readiness, Leadership, and AI Transformation (31 questions) =====================
+  {
+    id: 'aib-d4-01',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A mid-sized manufacturer wants to invest heavily in AI across all plants next quarter. Before approving major spending, what dimensions should an AI Business Strategist evaluate in a comprehensive business readiness assessment?',
+      id: 'Sebuah perusahaan manufaktur menengah ingin berinvestasi besar di AI di seluruh pabrik kuartal depan. Sebelum menyetujui belanja besar, dimensi apa saja yang harus dievaluasi AI Business Strategist dalam penilaian kesiapan bisnis (business readiness assessment) yang menyeluruh?'
+    },
+    options: [
+      { en: 'Leadership alignment, data quality, cultural preparedness, technical infrastructure, and governance frameworks', id: 'Keselarasan kepemimpinan (leadership alignment), kualitas data, kesiapan budaya, infrastruktur teknis, dan kerangka tata kelola' },
+      { en: 'Only whether the IT team knows how to provision cloud virtual machines', id: 'Hanya apakah tim IT tahu cara membuat mesin virtual di cloud' },
+      { en: 'Only the total number of employees who follow AI news on social media', id: 'Hanya jumlah karyawan yang mengikuti berita AI di media sosial' },
+      { en: 'Only competitor press releases from the past 30 days', id: 'Hanya siaran pers pesaing dalam 30 hari terakhir' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AI readiness is multi-dimensional—requiring executive alignment, trustworthy data quality, cultural readiness for new workflows, scalable technical infrastructure, and clear governance frameworks before major capital outlays.',
+      id: 'Kesiapan AI bersifat multi-dimensi—membutuhkan keselarasan eksekutif, kualitas data andal, kesiapan budaya menerima cara kerja baru, infrastruktur teknis yang mampu diskalakan, dan kerangka tata kelola sebelum belanja besar.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Infrastructure alone cannot compensate for weak data quality, misaligned leadership, or missing governance.', id: 'Infrastruktur saja tidak bisa menutupi kualitas data buruk, pimpinan tak selaras, atau tata kelola yang kosong.' },
+      { en: 'Informal social media interest does not measure organizational readiness across data, process, or governance.', id: 'Minat di media sosial tidak mengukur kesiapan organisasi pada data, proses, maupun tata kelola.' },
+      { en: 'Competitor press releases provide market context but do not measure internal readiness.', id: 'Siaran pers pesaing memberi konteks pasar, bukan ukuran kesiapan internal perusahaan.' }
+    ],
+    keywords: [
+      ['business readiness assessment', 'penilaian kesiapan organisasi', '5 dimensi kunci kesiapan AI'],
+      ['Before approving major spending', 'cek fondasi sebelum belanja besar', 'Leadership, data, culture, infrastructure, governance']
+    ],
+    tip: {
+      en: 'AI readiness checks 5 dimensions: leadership alignment, data quality, cultural preparedness, technical infrastructure, and governance.',
+      id: 'Cek kesiapan AI di 5 dimensi: leadership alignment, data quality, cultural preparedness, technical infrastructure, dan governance.'
+    }
+  },
+  {
+    id: 'aib-d4-02',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An enterprise readiness audit discovers that employees informally experiment with unapproved public chatbots, no AI policy exists, and departmental data sits in disconnected spreadsheets. Using an AI maturity model, what stage is the organization currently in, and what should come next?',
+      id: 'Audit kesiapan perusahaan menemukan karyawan bereksperimen informal dengan chatbot publik tak resmi, belum ada kebijakan AI, dan data departemen terpisah di spreadsheet masing-masing. Memakai model kematangan AI, di tahap mana organisasi saat ini, dan apa langkah berikutnya?'
+    },
+    options: [
+      { en: 'Enterprise-scale transformative stage; deploy autonomous AI agents across finance immediately.', id: 'Tahap enterprise-scale transformatif; langsung terapkan AI agents otonom di seluruh divisi keuangan.' },
+      { en: 'Operationalizing stage; eliminate all employee training because maturity is already complete.', id: 'Tahap operasionalisasi; hentikan seluruh pelatihan karyawan karena kematangan sudah tuntas.' },
+      { en: 'Exploratory / initial stage; align leadership, establish baseline AI governance and tool classification, fix foundational data quality, and select small controlled pilots before scaling.', id: 'Tahap eksplorasi / awal (exploratory/initial); selaraskan pimpinan, tetapkan tata kelola dasar & klasifikasi alat AI, benahi kualitas data inti, dan pilih pilot kecil terkontrol sebelum scaling.' },
+      { en: 'Retired stage; terminate all cloud accounts permanently.', id: 'Tahap pensiun; tutup semua akun cloud secara permanen.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Ad-hoc Shadow AI with no governance policy and fragmented spreadsheets signals the early Exploratory/Initial maturity stage. Progression requires foundational governance, leadership alignment, data cleanup, and disciplined initial pilots.',
+      id: 'Shadow AI ad-hoc tanpa kebijakan tata kelola dan spreadsheet terpisah menandakan tahap kematangan awal (Exploratory/Initial). Jalur progresinya dimulai dari tata kelola dasar, keselarasan pimpinan, pembenahan data, dan pilot awal terkontrol.'
+    },
+    wrong: [
+      { en: 'Jumping straight to autonomous financial agents at initial maturity invites severe operational and compliance failures.', id: 'Langsung melompat ke agent keuangan otonom pada kematangan awal mengundang kegagalan operasional dan kepatuhan berat.' },
+      { en: 'An organization without policies or integrated data is far from operationalized maturity.', id: 'Organisasi tanpa kebijakan dan data terintegrasi masih jauh dari tahap kematangan operasional.' },
+      { en: '', id: '' },
+      { en: 'Low initial maturity is a starting point for structured progression, not a reason to abandon cloud capabilities.', id: 'Kematangan awal adalah titik berangkat untuk jalur progresi terstruktur, bukan alasan menutup cloud.' }
+    ],
+    keywords: [
+      ['informally experiment with unapproved public chatbots, no AI policy exists', 'ciri tahap awal (Exploratory/Initial)', 'Belum siap autonomous enterprise scale'],
+      ['AI maturity model', 'pemetaan tahapan kematangan', 'Bangun fondasi tata kelola, data & pilot terkontrol dulu']
+    ],
+    tip: {
+      en: 'Match next investments to current AI maturity stage: Exploratory → policies + data basics + small controlled pilots.',
+      id: 'Sesuaikan investasi dengan tahap kematangan AI: Exploratory → kebijakan + fondasi data + pilot kecil terkontrol.'
+    }
+  },
+  {
+    id: 'aib-d4-03',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A retail company has modern cloud infrastructure and clean customer data, yet its AI projects repeatedly stall after demos because store managers do not understand how to integrate outputs into daily staffing workflows and no risk owner approves production launches. Across the four capability-gap pillars (people, process, technology, governance), where are the primary gaps?',
+      id: 'Sebuah perusahaan ritel memiliki infrastruktur cloud modern dan data pelanggan bersih, namun proyek AI-nya berulang kali macet setelah demo karena manajer toko tidak paham cara mengintegrasikan output ke alur jadwal kerja harian dan tidak ada pemilik risiko yang menyetujui peluncuran produksi. Di antara empat pilar gap kapabilitas (people, process, technology, governance), di mana letak gap utamanya?'
+    },
+    options: [
+      { en: 'Exclusively in technology infrastructure', id: 'Eksklusif di infrastruktur teknologi' },
+      { en: 'Exclusively in cloud compute pricing', id: 'Eksklusif di harga komputasi cloud' },
+      { en: 'There are no capability gaps because the cloud architecture is modern.', id: 'Tidak ada gap kapabilitas karena arsitektur cloud sudah modern.' },
+      { en: 'People (AI literacy and enablement), Process (daily workflow integration), and Governance (clear launch accountability and risk ownership)', id: 'People (literasi & pelatihan AI), Process (integrasi alur kerja harian), dan Governance (akuntabilitas persetujuan rilis & pemilik risiko yang jelas)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Technology readiness alone cannot deliver AI transformation. Here the blockers clearly sit in People (store manager enablement), Process (workflow redesign), and Governance (risk ownership for production sign-off).',
+      id: 'Kesiapan teknologi saja tidak cukup mewujudkan transformasi AI. Di sini hambatannya jelas berada pada People (pelatihan manajer toko), Process (penyesuaian alur kerja), dan Governance (pemilik risiko untuk persetujuan produksi).'
+    },
+    wrong: [
+      { en: 'The scenario explicitly notes that cloud infrastructure and data are already strong.', id: 'Skenario secara eksplisit menyebutkan infrastruktur cloud dan data sudah kuat.' },
+      { en: 'Pricing is not causing store managers to reject workflow adoption or halting risk approvals.', id: 'Harga cloud bukan penyebab manajer toko bingung mengintegrasikan alur kerja atau tertahannya persetujuan risiko.' },
+      { en: 'Modern technology without people, process, and governance readiness still leads to stalled pilots.', id: 'Teknologi modern tanpa kesiapan people, process, dan governance tetap membuat pilot macet.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['store managers do not understand how to integrate outputs into daily staffing workflows', 'gap People & Process', 'Butuh literasi SDM & desain ulang alur kerja'],
+      ['no risk owner approves production launches', 'gap Governance', 'Butuh akuntabilitas & pemilik risiko jelas']
+    ],
+    tip: {
+      en: 'Diagnose capability gaps across all 4 pillars: People, Process, Technology, and Governance—not technology alone.',
+      id: 'Diagnosis gap kapabilitas di 4 pilar: People, Process, Technology, dan Governance—bukan teknologi saja.'
+    }
+  },
+  {
+    id: 'aib-d4-04',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A healthcare network currently sits at the "Experimenting / Pilot" maturity stage with three isolated departmental POCs and uneven governance. Leadership wants to create a practical progression pathway toward enterprise-wide AI value. Which investment priority makes the most strategic sense next?',
+      id: 'Sebuah jaringan kesehatan saat ini berada di tahap kematangan "Experimenting / Pilot" dengan tiga POC departemen yang terpisah dan tata kelola yang belum seragam. Pimpinan ingin membuat jalur progresi praktis menuju nilai AI skala perusahaan. Prioritas investasi mana yang paling masuk akal berikutnya?'
+    },
+    options: [
+      { en: 'Launch 30 more uncoordinated departmental POCs without defining shared standards.', id: 'Meluncurkan 30 POC departemen tambahan tanpa koordinasi dan tanpa standar bersama.' },
+      { en: 'Standardize core AI governance, establish shared data foundations, prove ROI on 1–2 high-value pilots in production, and lay groundwork for an AI Center of Excellence.', id: 'Menstandarkan tata kelola AI inti, membangun fondasi data bersama, membuktikan ROI pada 1–2 pilot bernilai tinggi di produksi, serta menyiapkan fondasi AI Center of Excellence.' },
+      { en: 'Eliminate all pilot metrics and declare enterprise maturity complete immediately.', id: 'Menghapus semua metrik pilot dan langsung mendeklarasikan kematangan enterprise selesai.' },
+      { en: 'Spend the entire annual budget training a proprietary foundation model from scratch.', id: 'Menghabiskan seluruh anggaran tahunan untuk melatih foundation model proprietari dari nol.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Moving from isolated pilots to operationalized production requires standardizing governance, connecting shared data foundations, turning 1–2 proven pilots into production wins, and preparing reusable COE practices.',
+      id: 'Naik dari pilot terpisah menuju produksi operasional membutuhkan standarisasi tata kelola, fondasi data bersama, membawa 1–2 pilot teruji ke produksi nyata, dan menyiapkan praktik standar AI COE.'
+    },
+    wrong: [
+      { en: 'Multiplying uncoordinated POCs creates "pilot purgatory" and deepens fragmentation.', id: 'Memperbanyak POC tanpa koordinasi menciptakan jebakan pilot tanpa akhir dan memperparah fragmentasi.' },
+      { en: '', id: '' },
+      { en: 'Maturity is earned through measurable production capabilities and governance, not declarations.', id: 'Kematangan dicapai lewat kapabilitas produksi dan tata kelola terukur, bukan sekadar deklarasi.' },
+      { en: 'Pre-training from scratch drains capital without fixing governance, data, or operational readiness.', id: 'Pre-training dari nol menguras anggaran tanpa membereskan tata kelola, data, atau kesiapan operasional.' }
+    ],
+    keywords: [
+      ['three isolated departmental POCs and uneven governance', 'tahap Experimenting/Pilot', 'Risiko pilot terfragmentasi'],
+      ['progression pathway', 'jalur naik kematangan bertahap', 'Standar tata kelola + data bersama + 1–2 produksi + AI COE']
+    ],
+    tip: {
+      en: 'Escape "pilot purgatory" by standardizing governance, unifying key data, launching 1–2 proven wins to production, and forming a COE.',
+      id: 'Keluar dari tumpukan POC terpisah → standarkan tata kelola, rapikan data inti, bawa 1–2 pilot ke produksi, lalu siapkan COE.'
+    }
+  },
+  {
+    id: 'aib-d4-05',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A Chief Transformation Officer uses the AWS Cloud Adoption Framework for AI (AWS CAF for AI) to guide organizational readiness across business and technical perspectives. What is the primary purpose of using a structured readiness framework like AWS CAF for AI?',
+      id: 'Seorang Chief Transformation Officer memakai AWS Cloud Adoption Framework for AI (AWS CAF for AI) untuk memandu kesiapan organisasi di perspektif bisnis dan teknis. Apa tujuan utama memakai kerangka kesiapan terstruktur seperti AWS CAF for AI?'
+    },
+    options: [
+      { en: 'Systematically assess organizational readiness, uncover capability gaps across business, people, governance, and technology, and build an actionable roadmap to accelerate AI value while lowering transformation risk.', id: 'Menilai kesiapan organisasi secara sistematis, mengungkap gap kapabilitas lintas bisnis, SDM, tata kelola, dan teknologi, serta menyusun roadmap konkret untuk mempercepat nilai AI sekaligus menekan risiko transformasi.' },
+      { en: 'Replace the company legal department with automated cloud billing scripts.', id: 'Menggantikan departemen legal perusahaan dengan skrip penagihan cloud otomatis.' },
+      { en: 'Force every company to build identical custom deep learning architectures.', id: 'Memaksa setiap perusahaan membangun arsitektur deep learning kustom yang sama persis.' },
+      { en: 'Guarantee 100% zero-hallucination outputs without needing any guardrails.', id: 'Menjamin output bebas halusinasi 100% tanpa perlu guardrails apa pun.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS CAF for AI provides a structured way to assess readiness across business, people, governance, and technical dimensions, close capability gaps, and execute phased AI transformation with lower risk.',
+      id: 'AWS CAF for AI memberi cara terstruktur menilai kesiapan di dimensi bisnis, SDM, tata kelola, dan teknis, menutup gap kapabilitas, serta menjalankan transformasi AI bertahap dengan risiko lebih rendah.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS CAF for AI emphasizes cross-functional governance involving legal rather than replacing legal teams.', id: 'AWS CAF for AI menekankan tata kelola lintas fungsi yang melibatkan legal, bukan menggantikannya.' },
+      { en: 'CAF adapts to each enterprise strategy and maturity rather than mandating one custom architecture.', id: 'CAF menyesuaikan strategi dan kematangan masing-masing organisasi, bukan memaksakan satu arsitektur kustom.' },
+      { en: 'Readiness frameworks guide organizational transformation; runtime hallucination controls still require RAG, guardrails, and review.', id: 'Kerangka kesiapan memandu transformasi organisasi; kontrol halusinasi runtime tetap butuh RAG, guardrails, dan tinjauan.' }
+    ],
+    keywords: [
+      ['AWS Cloud Adoption Framework for AI (AWS CAF for AI)', 'kerangka kesiapan & transformasi AI AWS', 'Evaluasi sistematis gap lintas perspektif'],
+      ['organizational readiness', 'kesiapan bisnis, SDM, tata kelola & teknis', 'Roadmap terarah untuk menekan risiko transformasi']
+    ],
+    tip: {
+      en: 'AWS CAF for AI = structured blueprint to assess readiness, spot capability gaps, and guide phased AI transformation.',
+      id: 'AWS CAF for AI = cetak biru terstruktur untuk ukur kesiapan, temukan gap kapabilitas, dan pandu transformasi AI bertahap.'
+    }
+  },
+  {
+    id: 'aib-d4-06',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'Two business units propose AI initiatives: Unit 1 has aligned executive sponsorship, eager staff, and clean governed data; Unit 2 has skeptical leadership, heavy cultural resistance, and unverified fragmented records. If leadership wants an early lighthouse project to build momentum, which readiness insight should guide the decision?',
+      id: 'Dua unit bisnis mengajukan inisiatif AI: Unit 1 punya dukungan eksekutif solid, staf antusias, dan data bersih terkelola; Unit 2 punya pimpinan skeptis, resistensi budaya tinggi, dan catatan terpecah yang belum terverifikasi. Jika pimpinan menginginkan proyek percontohan awal untuk membangun momentum, insight kesiapan mana yang harus memandu keputusan?'
+    },
+    options: [
+      { en: 'Force Unit 2 to launch first without change management so skeptical leaders have no choice.', id: 'Paksa Unit 2 meluncur duluan tanpa change management agar pimpinan skeptis tidak punya pilihan.' },
+      { en: 'Avoid launching in either unit until every department across the globe reaches 100% maturity.', id: 'Tunda peluncuran di kedua unit sampai seluruh departemen di dunia mencapai kematangan 100%.' },
+      { en: 'Start the initial lighthouse deployment in Unit 1 where readiness is high to demonstrate credible business value, while investing in leadership alignment, data cleanup, and change management to prepare Unit 2 for a later wave.', id: 'Mulai proyek percontohan awal di Unit 1 yang kesiapannya tinggi untuk membuktikan nilai bisnis kredibel, sambil berinvestasi pada penyelarasan pimpinan, pembenahan data, dan change management guna menyiapkan Unit 2 untuk gelombang berikutnya.' },
+      { en: 'Eliminate data governance in Unit 1 so both units share the same low baseline.', id: 'Hapus tata kelola data di Unit 1 agar kedua unit memiliki kondisi dasar rendah yang sama.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Sequencing AI rollouts based on readiness puts early lighthouse projects where leadership, culture, and data support success—creating proof points that help unlock change management and data remediation in less-ready units.',
+      id: 'Mengurutkan peluncuran AI berdasar kesiapan menempatkan proyek percontohan awal di unit yang siap secara pimpinan, budaya, dan data—menciptakan bukti nyata yang membantu mendorong change management dan pembenahan data di unit lain.'
+    },
+    wrong: [
+      { en: 'Forcing an unready, resistant unit with messy data to go first virtually guarantees a visible failure that hurts enterprise-wide AI momentum.', id: 'Memaksa unit yang belum siap dengan data kotor meluncur pertama hampir pasti memicu kegagalan yang merusak momentum AI seluruh perusahaan.' },
+      { en: 'Waiting for 100% enterprise-wide maturity before starting any pilot causes paralysis and forfeits quick-win learning.', id: 'Menunggu kematangan 100% di seluruh perusahaan sebelum mulai pilot membuat organisasi lumpuh.' },
+      { en: '', id: '' },
+      { en: 'Weakening Unit 1 governance destroys its key advantage.', id: 'Melemahkan tata kelola Unit 1 justru menghancurkan keunggulannya.' }
+    ],
+    keywords: [
+      ['aligned executive sponsorship, eager staff, and clean governed data', 'unit berkesiapan tinggi', 'Ideal untuk lighthouse / quick-win awal'],
+      ['skeptical leadership, heavy cultural resistance, and unverified fragmented records', 'unit belum siap', 'Siapkan lewat alignment, data cleanup & change management untuk gelombang berikut']
+    ],
+    tip: {
+      en: 'Launch first where readiness is high (leadership + culture + clean data) while preparing less-ready units for later waves.',
+      id: 'Luncurkan awal di unit berkesiapan tinggi (pimpinan + budaya + data bersih), siapkan unit lain untuk gelombang berikutnya.'
+    }
+  },
+  {
+    id: 'aib-d4-07',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A company board wants to evaluate whether its AI capabilities have truly reached enterprise-scale maturity rather than remaining stuck in pilot mode. Which indicator best confirms mature enterprise-scale AI readiness?',
+      id: 'Dewan perusahaan ingin mengevaluasi apakah kapabilitas AI-nya benar-benar telah mencapai kematangan skala enterprise alih-alih terjebak di mode pilot. Indikator mana yang paling tepat mengonfirmasi kematangan AI skala enterprise?'
+    },
+    options: [
+      { en: 'Three engineers running occasional prototypes on local laptops with no KPIs', id: 'Tiga engineer sesekali menjalankan prototipe di laptop lokal tanpa KPI' },
+      { en: 'A high volume of unmonitored shadow AI subscriptions on employee credit cards', id: 'Tingginya jumlah langganan shadow AI tak terpantau di kartu kredit karyawan' },
+      { en: 'An annual keynote speech mentioning AI with zero production workloads', id: 'Pidato tahunan yang menyebut AI tanpa satu pun workload produksi' },
+      { en: 'AI is embedded in core workflows across business units with unified data governance, standardized Responsible AI controls, an active AI COE, continuous monitoring, and tracked business KPIs.', id: 'AI tertanam dalam alur kerja inti lintas unit bisnis dengan tata kelola data terpadu, kontrol Responsible AI terstandar, AI COE aktif, monitoring berkelanjutan, dan KPI bisnis terukur.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Enterprise-scale AI maturity is characterized by repeatable production workflows across units, strong data and Responsible AI governance, COE enablement, ongoing monitoring, and measurable business outcomes.',
+      id: 'Kematangan AI skala enterprise ditandai oleh alur produksi berulang lintas unit, tata kelola data dan Responsible AI yang kuat, dukungan AI COE, monitoring berkelanjutan, dan hasil bisnis terukur.'
+    },
+    wrong: [
+      { en: 'Isolated laptop prototypes without KPIs indicate early experimentation, not enterprise scale.', id: 'Prototipe laptop terpisah tanpa KPI mencerminkan eksperimen awal, bukan skala enterprise.' },
+      { en: 'Unmonitored Shadow AI indicates low governance maturity.', id: 'Shadow AI tak terpantau menandakan kematangan tata kelola yang rendah.' },
+      { en: 'Speeches without production outcomes do not represent maturity.', id: 'Pidato tanpa hasil produksi bukan tanda kematangan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['enterprise-scale maturity', 'tahap kematangan AI tertinggi', 'Tertanam di proses inti + tata kelola + COE + KPI terukur'],
+      ['stuck in pilot mode', 'lawan dari skala enterprise', 'Bukan sekadar prototipe terpisah']
+    ],
+    tip: {
+      en: 'Enterprise-scale AI maturity = AI embedded across core units + unified governance + AI COE + ongoing monitoring + tracked business KPIs.',
+      id: 'Kematangan enterprise = AI tertanam lintas unit inti + tata kelola terpadu + AI COE + monitoring rutin + KPI bisnis terukur.'
+    }
+  },
+  {
+    id: 'aib-d4-08',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A global consumer bank tries to build an AI personalized cross-sell assistant, but mortgage, credit card, and retail checking divisions each store customer profiles in isolated databases with conflicting customer IDs and no sharing rules. What data challenge is blocking this initiative, and what is the strategic impact?',
+      id: 'Sebuah bank konsumen global mencoba membangun asisten cross-sell AI personal, tetapi divisi KPR, kartu kredit, dan tabungan ritel masing-masing menyimpan profil nasabah di database terpisah dengan ID nasabah bertentangan dan tanpa aturan berbagi. Tantangan data apa yang menghambat inisiatif ini, dan apa dampak strategisnya?'
+    },
+    options: [
+      { en: 'Data silos—preventing a unified customer view, degrading AI recommendation accuracy, and blocking cross-unit scaling until data integration and sharing frameworks are established.', id: 'Data silos—mencegah pandangan nasabah yang utuh, menurunkan akurasi rekomendasi AI, dan menghambat scaling lintas unit sampai integrasi data dan kerangka berbagi data dibangun.' },
+      { en: 'Excessive context window length—forcing the bank to delete mortgage records.', id: 'Panjang context window berlebihan—memaksa bank menghapus catatan KPR.' },
+      { en: 'Positive data diversification—isolated conflicting IDs automatically improve AI accuracy.', id: 'Diversifikasi data positif—ID terpisah yang bertentangan otomatis meningkatkan akurasi AI.' },
+      { en: 'Completed data readiness—no further data work is needed before scaling.', id: 'Kesiapan data sudah tuntas—tidak perlu pembenahan data sebelum scaling.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Data silos isolate departmental datasets with inconsistent identifiers and access barriers, preventing holistic AI insights and stalling enterprise-wide scaling until governed data sharing frameworks are put in place.',
+      id: 'Data silos mengisolasi dataset departemen dengan pengenal tak konsisten dan hambatan akses, mencegah insight AI yang utuh serta menghambat scaling sampai kerangka berbagi data terkelola dibangun.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Conflicting departmental databases are a data silo problem, not an LLM context window issue.', id: 'Database departemen yang saling bertentangan adalah masalah data silo, bukan context window LLM.' },
+      { en: 'Conflicting customer IDs across silos degrade accuracy and can cause embarrassing customer recommendations.', id: 'ID nasabah yang bertentangan antar silo menurunkan akurasi dan bisa memicu rekomendasi yang memalukan.' },
+      { en: 'Fragmented silos directly indicate low data readiness.', id: 'Silo terpecah justru menandakan kesiapan data masih rendah.' }
+    ],
+    keywords: [
+      ['isolated databases with conflicting customer IDs and no sharing rules', 'data terkunci antar departemen', 'Data silos'],
+      ['cross-sell assistant', 'butuh pandangan utuh lintas divisi', 'Perlu integrasi & data sharing frameworks']
+    ],
+    tip: {
+      en: 'Departmental isolated databases + conflicting IDs = Data silos → breaks unified AI insights and blocks scaling.',
+      id: 'Database departemen terisolasi + ID bertentangan = Data silos → merusak insight utuh & menghambat scaling.'
+    }
+  },
+  {
+    id: 'aib-d4-09',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An enterprise launches three data-intensive AI projects, but whenever duplicate or outdated customer records appear, IT blames sales, sales blames finance, and nobody fixes the source tables. Which foundational element is missing?',
+      id: 'Sebuah perusahaan meluncurkan tiga proyek AI padat data, tetapi setiap kali muncul catatan pelanggan duplikat atau usang, IT menyalahkan sales, sales menyalahkan finance, dan tak seorang pun memperbaiki tabel sumber. Elemen fondasi mana yang hilang?'
+    },
+    options: [
+      { en: 'Provisioned Throughput for batch inference', id: 'Provisioned Throughput untuk batch inference' },
+      { en: 'Clear data ownership (data stewardship) and accountability within an enterprise data strategy', id: 'Kepemilikan data (data ownership / stewardship) dan akuntabilitas yang jelas dalam strategi data perusahaan' },
+      { en: 'A larger slide template for board meetings', id: 'Template slide yang lebih besar untuk rapat dewan' },
+      { en: 'Disabling access controls so anyone can edit financial tables anonymously', id: 'Menonaktifkan kontrol akses agar siapa saja bisa mengedit tabel keuangan secara anonim' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Without explicit data ownership (assigned stewards accountable for quality, definitions, freshness, and compliance of each domain dataset), quality defects fall through the cracks and undermine every AI system.',
+      id: 'Tanpa kepemilikan data yang tegas (steward yang bertanggung jawab atas kualitas, definisi, kemutakhiran, dan kepatuhan tiap dataset domain), cacat data dibiarkan saling lempar dan merusak setiap sistem AI.'
+    },
+    wrong: [
+      { en: 'Compute throughput reservations cannot resolve organizational confusion over who owns data quality.', id: 'Reservasi kapasitas komputasi tidak menyelesaikan kebingungan organisasi soal siapa pemilik kualitas data.' },
+      { en: '', id: '' },
+      { en: 'Presentation templates have no impact on data accountability.', id: 'Template presentasi tidak berpengaruh pada akuntabilitas data.' },
+      { en: 'Anonymous unrestricted editing worsens data corruption and violates security governance.', id: 'Pengeditan anonim tanpa batas memperparah kerusakan data dan melanggar tata kelola keamanan.' }
+    ],
+    keywords: [
+      ['IT blames sales, sales blames finance, and nobody fixes the source tables', 'tidak ada penanggung jawab kualitas data', 'Hilangnya data ownership / stewardship'],
+      ['foundational element', 'fondasi data untuk AI', 'Data strategy + clear data ownership']
+    ],
+    tip: {
+      en: 'Everyone blaming someone else for bad data = missing Data Ownership (stewardship & accountability).',
+      id: 'Saling lempar tanggung jawab atas data kotor = kurangnya Data Ownership (stewardship & akuntabilitas jelas).'
+    }
+  },
+  {
+    id: 'aib-d4-10',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'Two divisions of a healthcare group want to share anonymized operational metrics so an AI staffing model can optimize nurse schedules across hospitals without violating patient privacy. What foundational mechanism enables safe, repeatable cross-unit data access?',
+      id: 'Dua divisi dalam grup rumah sakit ingin berbagi metrik operasional teranonimkan agar model AI penjadwalan bisa mengoptimalkan jadwal perawat lintas rumah sakit tanpa melanggar privasi pasien. Mekanisme fondasi apa yang memungkinkan akses data lintas unit yang aman dan berulang?'
+    },
+    options: [
+      { en: 'Emailing raw unencrypted patient spreadsheets between hospital managers each Friday', id: 'Mengirim email spreadsheet pasien mentah tanpa enkripsi antar manajer rumah sakit tiap Jumat' },
+      { en: 'Forbidding any data sharing between divisions permanently', id: 'Melarang seluruh berbagi data antar divisi secara permanen' },
+      { en: 'Establishing a governed data sharing framework with clear privacy rules, anonymization standards, access permissions, and data ownership', id: 'Membangun data sharing framework terkelola dengan aturan privasi jelas, standar anonimisasi, izin akses, dan kepemilikan data' },
+      { en: 'Posting hospital staffing files on a public file-sharing link', id: 'Mengunggah file penjadwalan rumah sakit ke tautan berbagi file publik' }
+    ],
+    answer: 2,
+    why: {
+      en: 'A formal data sharing framework replaces risky ad-hoc file transfers and rigid silos with governed, compliant, repeatable access controls and privacy standards across business units.',
+      id: 'Data sharing framework resmi menggantikan pengiriman file ad-hoc yang berisiko maupun silo kaku dengan kontrol akses dan standar privasi yang patuh serta dapat diulang lintas unit bisnis.'
+    },
+    wrong: [
+      { en: 'Emailing unencrypted raw spreadsheets creates severe privacy, version-control, and compliance risks.', id: 'Mengirim spreadsheet mentah tanpa enkripsi lewat email memicu risiko privasi, versi ganda, dan kepatuhan berat.' },
+      { en: 'Permanent prohibition preserves data silos and blocks legitimate operational value.', id: 'Larangan permanen melanggengkan data silos dan menghambat nilai operasional yang sah.' },
+      { en: '', id: '' },
+      { en: 'Public links expose internal operational data without access control.', id: 'Tautan publik mengekspos data operasional internal tanpa kontrol akses.' }
+    ],
+    keywords: [
+      ['share anonymized operational metrics', 'berbagi data lintas unit secara aman', 'Data sharing framework'],
+      ['without violating patient privacy', 'patuh aturan privasi & izin akses', 'Tata kelola akses + anonimisasi + data ownership']
+    ],
+    tip: {
+      en: 'Break data silos safely with a governed Data Sharing Framework (privacy rules + permissions + ownership).',
+      id: 'Pecahkan data silos secara aman memakai Data Sharing Framework terkelola (privasi + izin akses + ownership).'
+    }
+  },
+  {
+    id: 'aib-d4-11',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A retail COO asks what foundational technology and infrastructure requirements matter most from a business perspective when preparing to support enterprise AI initiatives on AWS. Which set of criteria is most relevant?',
+      id: 'Seorang COO ritel menanyakan persyaratan teknologi dan infrastruktur dasar apa yang paling penting dari perspektif bisnis saat bersiap mendukung inisiatif AI perusahaan di AWS. Kumpulan kriteria mana yang paling relevan?'
+    },
+    options: [
+      { en: 'Buying physical servers for every branch office basement so teams avoid cloud scalability', id: 'Membeli server fisik untuk setiap ruang bawah tanah cabang agar tim menghindari skalabilitas cloud' },
+      { en: 'Requiring every store manager to compile custom GPU drivers by hand', id: 'Mewajibkan setiap manajer toko mengompilasi driver GPU kustom secara manual' },
+      { en: 'Removing all integrations with existing ERP and CRM systems so AI stays isolated', id: 'Memutus semua integrasi dengan sistem ERP dan CRM yang ada agar AI tetap terisolasi' },
+      { en: 'Elastic scalability for growing AI demand, built-in security and compliance controls, smooth integration with existing business systems, and access to managed AI services (such as Amazon Bedrock, Amazon SageMaker AI, and Amazon Quick)', id: 'Skalabilitas elastis untuk pertumbuhan beban AI, kontrol keamanan dan kepatuhan bawaan, integrasi mulus dengan sistem bisnis yang ada, serta akses ke layanan AI terkelola (seperti Amazon Bedrock, Amazon SageMaker AI, dan Amazon Quick)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'From a business readiness standpoint, foundational AI infrastructure must scale elastically, enforce security/compliance, integrate smoothly with existing ERP/CRM data flows, and leverage managed cloud AI services to speed time-to-value.',
+      id: 'Dari sisi kesiapan bisnis, infrastruktur fondasi AI harus elastis mengikuti beban, menyediakan kontrol keamanan/kepatuhan, mudah terintegrasi dengan alur data ERP/CRM yang sudah ada, dan memanfaatkan layanan AI cloud terkelola untuk mempercepat time-to-value.'
+    },
+    wrong: [
+      { en: 'On-premises basement servers per branch create high capital cost, slow scaling, and operational overhead.', id: 'Server fisik di tiap cabang menciptakan belanja modal tinggi, scaling lambat, dan beban operasional berat.' },
+      { en: 'Non-technical business leaders should rely on managed cloud services, not manual GPU driver compilation.', id: 'Pemimpin bisnis non-teknis seharusnya memanfaatkan layanan cloud terkelola, bukan mengompilasi driver GPU manual.' },
+      { en: 'Isolating AI from ERP and CRM blocks real workflow value and creates new silos.', id: 'Mengisolasi AI dari ERP dan CRM menghambat nilai alur kerja nyata dan menciptakan silo baru.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['foundational technology and infrastructure requirements', 'persyaratan fondasi teknologi bisnis', 'Skalabilitas, keamanan, integrasi & managed AI services'],
+      ['business perspective', 'fokus strategis non-teknis', 'Bedrock, SageMaker AI, Quick + integrasi sistem bisnis']
+    ],
+    tip: {
+      en: 'Business-level AI infrastructure foundations = elastic scalability + security/compliance + ERP/CRM integration + managed AI services.',
+      id: 'Fondasi infrastruktur AI level bisnis = skalabilitas elastis + keamanan/kepatuhan + integrasi ERP/CRM + layanan AI terkelola.'
+    }
+  },
+  {
+    id: 'aib-d4-12',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A company data strategy document focuses solely on collecting as much raw data as possible into cloud storage without defining data quality standards, accessibility rules, or alignment with business AI use cases. What is the main flaw in this data strategy?',
+      id: 'Dokumen strategi data sebuah perusahaan hanya berfokus mengumpulkan data mentah sebanyak mungkin ke cloud storage tanpa menentukan standar kualitas data, aturan aksesibilitas, maupun keselarasan dengan use case AI bisnis. Apa kelemahan utama strategi data ini?'
+    },
+    options: [
+      { en: 'Hoarding ungoverned raw data without quality, accessibility, ownership, and business alignment turns a data lake into an unusable swamp that cannot reliably fuel AI initiatives.', id: 'Menimbun data mentah tanpa tata kelola, kualitas, aksesibilitas, kepemilikan, dan keselarasan bisnis mengubah penyimpanan data menjadi tumpukan kacau yang tidak dapat menopang inisiatif AI secara andal.' },
+      { en: 'Cloud storage cannot hold large volumes of data.', id: 'Cloud storage tidak mampu menampung volume data besar.' },
+      { en: 'AI models perform better when data is unorganized and lacks quality rules.', id: 'Model AI bekerja lebih baik saat data tidak teratur dan tanpa aturan kualitas.' },
+      { en: 'Data strategy should never align with business objectives.', id: 'Strategi data tidak seharusnya diselaraskan dengan tujuan bisnis.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'An effective AI data strategy goes beyond storage volume—it aligns datasets to priority business use cases and enforces data quality, discoverability/accessibility, security, and ownership.',
+      id: 'Strategi data AI yang efektif melampaui sekadar volume penyimpanan—ia menyelaraskan dataset dengan use case bisnis prioritas serta menegakkan kualitas data, aksesibilitas, keamanan, dan kepemilikan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Cloud storage scales easily to massive volumes; the problem is ungoverned, unusable data quality.', id: 'Cloud storage mudah menampung volume raksasa; masalahnya adalah data tidak terkelola dan kualitasnya buruk.' },
+      { en: 'Unorganized, low-quality data degrades AI accuracy and trustworthiness.', id: 'Data tidak teratur dan berkualitas rendah menurunkan akurasi serta kepercayaan terhadap AI.' },
+      { en: 'Aligning data investments to business outcomes is the core purpose of a data strategy.', id: 'Menyelaraskan investasi data dengan hasil bisnis justru tujuan inti sebuah strategi data.' }
+    ],
+    keywords: [
+      ['collecting as much raw data as possible', 'menimbun data mentah tanpa tata kelola', 'Bukan data readiness yang efektif'],
+      ['data strategy', 'strategi data untuk AI', 'Wajib kualitas + aksesibilitas + kepemilikan + selaras bisnis']
+    ],
+    tip: {
+      en: 'Good AI data strategy ≠ hoarding raw data; it demands quality, accessibility, ownership, and business alignment.',
+      id: 'Strategi data AI bagus ≠ menimbun data mentah; wajib kualitas, aksesibilitas, kepemilikan & selaras tujuan bisnis.'
+    }
+  },
+  {
+    id: 'aib-d4-13',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A marketing analytics team wants to deploy a customer-insights AI model, but analysts must wait three weeks for manual IT ticket approvals every time they need read-only access to cleaned, non-sensitive campaign metrics. Which dimension of data readiness is hurting AI agility here?',
+      id: 'Tim analitik marketing ingin menerapkan model AI insight pelanggan, tetapi analis harus menunggu tiga minggu untuk persetujuan tiket IT manual setiap kali membutuhkan akses baca ke metrik kampanye bersih yang tidak sensitif. Dimensi kesiapan data mana yang menghambat kelincahan AI di sini?'
+    },
+    options: [
+      { en: 'Data volume—there is too much campaign data.', id: 'Volume data—data kampanye terlalu banyak.' },
+      { en: 'Excessive AI literacy among analysts.', id: 'Literasi AI analis yang terlalu tinggi.' },
+      { en: 'Data accessibility—authorized business teams lack timely, governed self-service access to clean data.', id: 'Aksesibilitas data (data accessibility)—tim bisnis yang berwenang tidak memiliki akses mandiri terkelola yang tepat waktu ke data bersih.' },
+      { en: 'Absence of visual branding guidelines.', id: 'Tidak adanya panduan branding visual.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Data readiness requires both data quality AND governed accessibility: even clean data delivers little AI value if authorized teams face multi-week bottlenecks to reach it.',
+      id: 'Kesiapan data membutuhkan kualitas data SEKALIGUS aksesibilitas terkelola: data sebersih apa pun memberi nilai minim jika tim berwenang terhambat berminggu-minggu untuk mengaksesnya.'
+    },
+    wrong: [
+      { en: 'The bottleneck is the three-week manual approval delay, not excessive data size.', id: 'Hambatannya adalah penundaan persetujuan manual tiga minggu, bukan ukuran data.' },
+      { en: 'Higher AI literacy accelerates value; bureaucratic access delays are the real blocker.', id: 'Literasi AI yang tinggi justru mempercepat nilai; hambatan birokrasi akseslah masalah sebenarnya.' },
+      { en: '', id: '' },
+      { en: 'Branding guidelines have no bearing on dataset access bottlenecks.', id: 'Panduan branding tidak berkaitan dengan hambatan akses dataset.' }
+    ],
+    keywords: [
+      ['wait three weeks for manual IT ticket approvals', 'hambatan akses data berwenang', 'Masalah data accessibility'],
+      ['cleaned, non-sensitive campaign metrics', 'data sudah bersih namun sulit dijangkau', 'Kesiapan data = quality + accessibility + bebas silos']
+    ],
+    tip: {
+      en: 'Data readiness = Quality + Governed Accessibility + Breaking Data Silos.',
+      id: 'Kesiapan data = Kualitas + Aksesibilitas terkelola + Memecahkan Data Silos.'
+    }
+  },
+  {
+    id: 'aib-d4-14',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An AI transformation program has enthusiastic engineers, yet department heads refuse to free up staff time or budget for adoption because senior executives never publicly backed the initiative. What leadership element is most urgently needed?',
+      id: 'Sebuah program transformasi AI memiliki engineer yang antusias, namun para kepala departemen enggan meluangkan waktu staf atau anggaran adopsi karena eksekutif senior tidak pernah mendukung inisiatif tersebut secara terbuka. Elemen kepemimpinan apa yang paling mendesak dibutuhkan?'
+    },
+    options: [
+      { en: 'Switching from structured data to unstructured audio files', id: 'Berpindah dari structured data ke file audio tidak terstruktur' },
+      { en: 'Hiding the AI project from department heads until after launch', id: 'Menyembunyikan proyek AI dari kepala departemen sampai setelah peluncuran' },
+      { en: 'Replacing all department heads with automated chatbots', id: 'Mengganti semua kepala departemen dengan chatbot otomatis' },
+      { en: 'Active executive sponsorship and leadership alignment, paired with empowered AI champions inside business units to sustain adoption momentum', id: 'Executive sponsorship aktif dan keselarasan kepemimpinan, dipadukan dengan pemberdayaan AI champions di tiap unit bisnis untuk menjaga momentum adopsi' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Without visible executive sponsorship and aligned leadership, cross-departmental priorities clash and adoption stalls. Empowering respected AI champions inside each unit translates executive alignment into everyday engagement.',
+      id: 'Tanpa executive sponsorship nyata dan keselarasan pimpinan, prioritas antar-departemen saling berbenturan dan adopsi mandek. Memberdayakan AI champions di tiap unit menerjemahkan dukungan eksekutif menjadi keterlibatan harian.'
+    },
+    wrong: [
+      { en: 'Data format changes do not resolve missing executive backing.', id: 'Perubahan format data tidak menyelesaikan ketiadaan dukungan eksekutif.' },
+      { en: 'Secret launches deepen resistance and undermine organizational trust.', id: 'Peluncuran diam-diam memperdalam penolakan dan merusak kepercayaan organisasi.' },
+      { en: 'Department heads lead human change and accountability; AI supports leaders rather than replacing them.', id: 'Kepala departemen memimpin perubahan manusia dan akuntabilitas; AI mendukung mereka, bukan menggantikannya.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['senior executives never publicly backed the initiative', 'kurangnya dukungan pimpinan puncak', 'Butuh executive sponsorship & leadership alignment'],
+      ['department heads refuse to free up staff time', 'hambatan adopsi antar-unit', 'Padukan executive sponsor + AI champions']
+    ],
+    tip: {
+      en: 'Sustained AI adoption needs top-down Executive Sponsorship + peer-level AI Champions in each business unit.',
+      id: 'Adopsi AI berkelanjutan butuh Executive Sponsorship dari atas + AI Champions di tiap unit bisnis.'
+    }
+  },
+  {
+    id: 'aib-d4-15',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An enterprise launches an AI customer-portal project staffed exclusively by software engineers, with zero input from customer service managers, legal, or compliance until the week before launch. On launch week, legal blocks release over privacy gaps and support agents reject the awkward workflow. What team-design principle was violated?',
+      id: 'Sebuah perusahaan meluncurkan proyek portal pelanggan AI yang seluruh anggotanya hanya software engineer, tanpa masukan dari manajer layanan pelanggan, legal, maupun compliance sampai seminggu sebelum rilis. Pada minggu rilis, legal memblokir peluncuran karena celah privasi dan agen support menolak alur kerja yang kaku. Prinsip desain tim apa yang dilanggar?'
+    },
+    options: [
+      { en: 'Building cross-functional teams (business leads, technical experts, legal, and compliance) with clear accountability from the start of the initiative', id: 'Membangun tim lintas fungsi (business leads, pakar teknis, legal, dan compliance) dengan akuntabilitas jelas sejak awal inisiatif' },
+      { en: 'Ensuring engineers never speak with business stakeholders during development', id: 'Memastikan engineer tidak pernah berbicara dengan pemangku kepentingan bisnis selama pengembangan' },
+      { en: 'Skipping legal review on all customer-facing AI tools', id: 'Melewati tinjauan legal untuk semua alat AI yang menghadap pelanggan' },
+      { en: 'Limiting every AI initiative to one department so nobody disagrees', id: 'Membatasi setiap inisiatif AI ke satu departemen saja agar tidak ada perbedaan pendapat' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Cross-functional teams uniting business, technical, legal, and compliance perspectives from day one prevent late compliance blocks and ensure workflows match real operational needs.',
+      id: 'Tim lintas fungsi yang menyatukan sudut pandang bisnis, teknis, legal, dan compliance sejak hari pertama mencegah pemblokiran mendadak dan memastikan alur kerja cocok dengan kebutuhan operasional nyata.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Isolating engineers from business users caused the rejected workflow in the first place.', id: 'Mengisolasi engineer dari pengguna bisnis justru penyebab alur kerja ditolak.' },
+      { en: 'Bypassing legal review exposes the enterprise to privacy violations and penalties.', id: 'Melewati tinjauan legal membuat perusahaan rentan pelanggaran privasi dan sanksi.' },
+      { en: 'Siloed single-department teams miss regulatory and operational dependencies.', id: 'Tim tunggal dalam silo melewatkan ketergantungan regulasi dan operasional.' }
+    ],
+    keywords: [
+      ['staffed exclusively by software engineers, with zero input from customer service managers, legal, or compliance', 'tim silo satu fungsi', 'Wajib bentuk cross-functional teams sejak awal'],
+      ['legal blocks release over privacy gaps and support agents reject the awkward workflow', 'risiko keterlambatan & penolakan', 'Solusi: kolaborasi bisnis + teknis + legal + compliance']
+    ],
+    tip: {
+      en: 'Cross-functional AI teams (business + tech + legal + compliance) from day one prevent late launch blocks and workflow rejection.',
+      id: 'Tim AI lintas fungsi (bisnis + teknis + legal + compliance) sejak awal mencegah blokir rilis dan penolakan alur kerja.'
+    }
+  },
+  {
+    id: 'aib-d4-16',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'Rumors spread across a 2,000-person insurance operations center that a new AI claims assistant will trigger immediate mass layoffs next month, causing morale to plunge and staff to boycott pilot training. How should leadership respond?',
+      id: 'Rumor menyebar di pusat operasional asuransi beranggotakan 2.000 orang bahwa asisten klaim AI baru akan memicu PHK massal bulan depan, membuat semangat kerja jatuh dan staf memboikot pelatihan pilot. Bagaimana pimpinan harus merespons?'
+    },
+    options: [
+      { en: 'Stay completely silent about timelines and role impacts until the system is already live.', id: 'Tetap bungkam sepenuhnya soal timeline dan dampak peran kerja sampai sistem sudah tayang.' },
+      { en: 'Launch a transparent communication strategy clearly explaining realistic timelines, intended outcomes, how roles will evolve toward higher-value oversight, and concrete reskilling plans.', id: 'Jalankan strategi komunikasi transparan yang menjelaskan secara jelas timeline realistis, ekspektasi hasil, bagaimana peran berkembang ke pengawasan bernilai lebih tinggi, serta rencana reskilling konkret.' },
+      { en: 'Threaten disciplinary action against anyone asking questions about job security.', id: 'Mengancam sanksi disiplin bagi siapa pun yang bertanya soal keamanan pekerjaan.' },
+      { en: 'Promise employees that no processes or skills will ever change over the next decade.', id: 'Berjanji ke karyawan bahwa tidak ada proses atau keterampilan yang akan berubah selama sepuluh tahun ke depan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Transparent communication addressing workforce concerns—implementation timelines, realistic outcomes, role evolution, and upskilling pathways—replaces fear-driven rumors with trust and constructive participation.',
+      id: 'Komunikasi transparan yang menjawab kekhawatiran karyawan—timeline implementasi, ekspektasi hasil realistis, evolusi peran, dan jalur pelatihan ulang—menggantikan rumor penuh ketakutan dengan kepercayaan dan partisipasi aktif.'
+    },
+    wrong: [
+      { en: 'Silence creates an information vacuum that intensifies rumors and boycotts.', id: 'Bungkam menciptakan kekosongan informasi yang justru memperparah rumor dan boikot.' },
+      { en: '', id: '' },
+      { en: 'Punishing legitimate employee questions destroys psychological safety and deepens resistance.', id: 'Menghukum pertanyaan wajar karyawan menghancurkan rasa aman dan memperdalam penolakan.' },
+      { en: 'Making unrealistic promises that nothing will change undermines leadership credibility later.', id: 'Membuat janji tidak realistis bahwa tak ada yang berubah akan meruntuhkan kredibilitas pimpinan di kemudian hari.' }
+    ],
+    keywords: [
+      ['Rumors spread', 'kekhawatiran karyawan akibat ketidakjelasan', 'Butuh transparent communication strategy'],
+      ['morale to plunge and staff to boycott pilot training', 'dampak rumor ke adopsi', 'Jelaskan timeline, ekspektasi hasil, peran kerja & reskilling']
+    ],
+    tip: {
+      en: 'Workforce fear/rumors about AI → transparent communication covering timelines, outcome expectations, role impacts, and reskilling.',
+      id: 'Ketakutan/rumor SDM soal AI → komunikasi transparan tentang timeline, ekspektasi hasil, dampak peran & reskilling.'
+    }
+  },
+  {
+    id: 'aib-d4-17',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A traditional financial firm tries to encourage AI experimentation, but mid-level managers refuse to sponsor any pilot because past failed projects resulted in harsh career penalties. Which cultural barrier is blocking adoption, and what leadership intervention addresses it?',
+      id: 'Sebuah perusahaan keuangan tradisional mencoba mendorong eksperimen AI, tetapi manajer tingkat menengah menolak mensponsori pilot apa pun karena proyek yang gagal di masa lalu berujung hukuman karier keras. Hambatan budaya apa yang menghalangi adopsi, dan intervensi kepemimpinan mana yang mengatasinya?'
+    },
+    options: [
+      { en: 'Lack of unstructured data; solve by purchasing larger storage drives.', id: 'Kurangnya unstructured data; selesaikan dengan membeli kapasitas penyimpanan lebih besar.' },
+      { en: 'Token pricing volatility; solve by switching to per-user billing.', id: 'Volatilitas harga token; selesaikan dengan pindah ke tagihan per pengguna.' },
+      { en: 'Fear of failure and risk aversion; solve by establishing safe controlled sandbox pilots, rewarding validated learning even when a pilot is paused/terminated, and modeling experimentation from senior leadership.', id: 'Fear of failure dan risk aversion; selesaikan dengan menyediakan sandbox pilot terkontrol yang aman, menghargai pembelajaran tervalidasi meski pilot dijeda/dihentikan, dan memberi teladan eksperimen dari pimpinan senior.' },
+      { en: 'Excessive employee enthusiasm; solve by canceling all AI training.', id: 'Antusiasme karyawan berlebihan; selesaikan dengan membatalkan seluruh pelatihan AI.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Fear of failure and risk aversion freeze experimentation. Leaders overcome these cultural barriers by creating psychologically safe, low-blast-radius pilot sandboxes and rewarding disciplined learning rather than punishing well-run experiments that prove an idea should be paused.',
+      id: 'Fear of failure dan risk aversion membekukan eksperimen. Pimpinan mengatasinya dengan menciptakan sandbox pilot aman berisiko terkendali dan menghargai pembelajaran terukur, bukan menghukum eksperimen terencana yang menyimpulkan ide perlu dijeda.'
+    },
+    wrong: [
+      { en: 'The barrier described is cultural fear of punishment, not storage capacity.', id: 'Hambatan yang digambarkan adalah budaya takut dihukum, bukan kapasitas penyimpanan.' },
+      { en: 'Pricing models do not remove managerial fear of career penalties.', id: 'Model harga tidak menghilangkan ketakutan manajer terhadap hukuman karier.' },
+      { en: '', id: '' },
+      { en: 'Managers are avoiding pilots due to fear, not over-enthusiasm.', id: 'Manajer menghindari pilot karena takut gagal, bukan terlalu antusias.' }
+    ],
+    keywords: [
+      ['past failed projects resulted in harsh career penalties', 'takut gagal & menghindari risiko', 'Fear of failure & risk aversion'],
+      ['cultural barrier', 'hambatan budaya terhadap AI', 'Sandbox aman + hargai pembelajaran + teladan pimpinan']
+    ],
+    tip: {
+      en: 'Cultural barriers (risk aversion, resistance to change, fear of failure) → leadership creates safe controlled pilots and rewards learning.',
+      id: 'Hambatan budaya (risk aversion, resistance, fear of failure) → pimpinan beri ruang pilot aman & hargai pembelajaran.'
+    }
+  },
+  {
+    id: 'aib-d4-18',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A retail enterprise wants to rapidly build practical, enterprise-wide AI literacy across non-technical marketers, finance analysts, managers, and technical teams—including safe usage habits. Which workforce development approach is most effective?',
+      id: 'Sebuah perusahaan ritel ingin cepat membangun literasi AI praktis di seluruh organisasi—mencakup tim marketing non-teknis, analis keuangan, manajer, dan tim teknis—termasuk kebiasaan pemakaian aman. Pendekatan pengembangan SDM mana yang paling efektif?'
+    },
+    options: [
+      { en: 'Distribute one 200-page academic machine learning textbook to every employee and never follow up.', id: 'Membagikan satu buku teks akademis machine learning 200 halaman ke setiap karyawan tanpa tindak lanjut.' },
+      { en: 'Train only the five senior software architects and prohibit business staff from learning AI basics.', id: 'Melatih hanya lima arsitek software senior dan melarang staf bisnis mempelajari dasar AI.' },
+      { en: 'Rely on employees teaching themselves on unapproved public websites.', id: 'Mengandalkan karyawan belajar sendiri di situs publik yang tidak disetujui.' },
+      { en: 'Combine role-based training programs, mandatory Responsible AI training, hands-on proof-of-concept (POC) programs, and cross-functional hackathons using approved safe tools.', id: 'Memadukan program pelatihan berbasis peran (role-based training), pelatihan wajib Responsible AI, program POC praktis, dan hackathon lintas fungsi memakai alat aman yang disetujui.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Enterprise-wide AI literacy accelerates fastest through blended, engaging methods tailored to roles—combining role-based courses, Responsible AI training, guided POC programs, and cross-functional hackathons in safe environments.',
+      id: 'Literasi AI menyeluruh berkembang paling cepat lewat pendekatan campuran sesuai peran—memadukan pelatihan role-based, pelatihan Responsible AI, program POC terarah, dan hackathon lintas fungsi di lingkungan aman.'
+    },
+    wrong: [
+      { en: 'A dense academic textbook overwhelms non-technical business staff and rarely changes daily work habits.', id: 'Buku teks akademis yang berat membuat staf bisnis kewalahan dan jarang mengubah kebiasaan kerja harian.' },
+      { en: 'Restricting learning to five engineers keeps the rest of the organization illiterate and widens adoption gaps.', id: 'Membatasi pelatihan hanya ke lima engineer membuat organisasi lain tertinggal dan memperlebar jurang adopsi.' },
+      { en: 'Unapproved public self-study directly fuels Shadow AI and data leakage.', id: 'Belajar mandiri di situs publik tak resmi langsung memicu Shadow AI dan kebocoran data.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['enterprise-wide AI literacy', 'membangun pemahaman AI lintas peran', 'Role-based training + Responsible AI training + POC + hackathons'],
+      ['safe usage habits', 'kebiasaan pemakaian aman', 'Pelatihan Responsible AI + alat resmi disetujui']
+    ],
+    tip: {
+      en: 'Accelerate enterprise AI literacy with: role-based training + Responsible AI training + guided POC programs + hackathons.',
+      id: 'Percepat literasi AI perusahaan lewat: pelatihan berbasis peran + Responsible AI training + program POC + hackathon.'
+    }
+  },
+  {
+    id: 'aib-d4-19',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A customer-experience director automates routine order-status lookups and first-draft email summaries with AI. How should leadership redesign front-line staff roles to maximize combined human-and-AI value?',
+      id: 'Seorang direktur pengalaman pelanggan mengotomatiskan pencarian status pesanan rutin dan draf awal ringkasan email dengan AI. Bagaimana pimpinan harus mendesain ulang peran staf garda depan untuk memaksimalkan nilai kolaborasi manusia dan AI?'
+    },
+    options: [
+      { en: 'Transition staff from repetitive manual lookups to human oversight of AI outputs and complex customer situations that rely on uniquely human strengths like empathy, critical thinking, and creativity.', id: 'Alihkan staf dari pencarian manual berulang ke human oversight atas output AI serta penanganan kasus pelanggan kompleks yang mengandalkan keunggulan unik manusia seperti empathy, critical thinking, dan creativity.' },
+      { en: 'Ask staff to manually re-type every automated lookup anyway to keep them busy.', id: 'Meminta staf tetap mengetik ulang secara manual setiap pencarian otomatis agar tetap sibuk.' },
+      { en: 'Eliminate all human specialists so upset VIP customers can only interact with automated scripts.', id: 'Menghapus seluruh spesialis manusia agar pelanggan VIP yang kecewa hanya bisa berinteraksi dengan skrip otomatis.' },
+      { en: 'Keep job descriptions and training completely unchanged after deploying AI.', id: 'Membiarkan deskripsi kerja dan pelatihan sama sekali tidak berubah setelah AI diterapkan.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Workforce transformation transitions people away from repetitive manual tasks toward human oversight and high-value collaboration—leveraging human empathy, critical thinking, and creativity alongside AI speed and scale.',
+      id: 'Transformasi tenaga kerja memindahkan manusia dari tugas manual berulang menuju human oversight dan kolaborasi bernilai tinggi—memadukan empati, berpikir kritis, dan kreativitas manusia dengan kecepatan serta skala AI.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Manually duplicating automated work destroys the productivity gains of AI.', id: 'Mengulang manual pekerjaan otomatis menghancurkan manfaat produktivitas AI.' },
+      { en: 'Removing empathetic human support for upset VIP customers damages retention and brand loyalty.', id: 'Menghapus dukungan manusia yang berempati bagi pelanggan VIP yang kecewa merusak retensi dan loyalitas merek.' },
+      { en: 'Failing to update roles and skills prevents teams from realizing the full strategic value of AI.', id: 'Tidak memperbarui peran dan keterampilan menghambat tim meraih nilai strategis penuh dari AI.' }
+    ],
+    keywords: [
+      ['automates routine order-status lookups', 'tugas manual berulang diambil AI', 'Transisi peran manusia ke human oversight & kolaborasi'],
+      ['redesign front-line staff roles', 'transformasi peran SDM', 'Tonjolkan keunggulan manusia: empathy, critical thinking, creativity']
+    ],
+    tip: {
+      en: 'Human-AI balance: AI handles scale/repetition; humans lead oversight, critical thinking, empathy, and creativity.',
+      id: 'Keseimbangan Manusia + AI: AI tangani skala/repetisi; manusia fokus pada pengawasan, critical thinking, empathy & creativity.'
+    }
+  },
+  {
+    id: 'aib-d4-20',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'After a company rolls out an approved AI writing tool, adoption sits at only 12% after two months. Interviews show veteran employees are not afraid of layoffs, but they simply prefer their familiar manual templates and doubt the new tool saves time. Which cultural barrier is this, and how should leaders intervene?',
+      id: 'Setelah perusahaan meluncurkan alat penulisan AI resmi, adopsinya baru 12% setelah dua bulan. Wawancara menunjukkan karyawan senior tidak takut PHK, melainkan hanya nyaman dengan template manual lama mereka dan ragu alat baru menghemat waktu. Hambatan budaya apa ini, dan bagaimana pimpinan harus bertindak?'
+    },
+    options: [
+      { en: 'Model drift; solve by increasing cloud token limits.', id: 'Model drift; selesaikan dengan menaikkan batas token cloud.' },
+      { en: 'Resistance to change; solve by engaging respected peer AI champions to showcase real time-saving workflows, co-designing practical templates with veteran staff, and celebrating early wins.', id: 'Resistance to change; selesaikan dengan melibatkan AI champions dari rekan sejawat terpercaya untuk mendemonstrasikan penghematan waktu nyata, merancang template praktis bersama staf senior, dan merayakan quick wins.' },
+      { en: 'Intellectual property violation; solve by suing the template authors.', id: 'Pelanggaran IP; selesaikan dengan menuntut pembuat template.' },
+      { en: 'Data quality degradation; solve by deleting all historical templates overnight without warning.', id: 'Degradasi kualitas data; selesaikan dengan menghapus seluruh template lama semalam tanpa pemberitahuan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Sticking to familiar habits despite a better tool is classic resistance to change. Peer AI champions, hands-on demonstrations of real time savings, co-creation with respected veterans, and visible early wins overcome skepticism far better than top-down mandates.',
+      id: 'Bertahan pada kebiasaan lama meski ada alat lebih baik adalah resistance to change klasik. AI champions dari rekan sejawat, demo penghematan waktu nyata, kolaborasi dengan staf senior, dan merayakan hasil awal jauh lebih efektif daripada paksaan sepihak.'
+    },
+    wrong: [
+      { en: 'Low voluntary usage due to habit preference is a cultural change-management challenge, not model drift.', id: 'Rendahnya pemakaian sukarela karena kebiasaan lama adalah tantangan budaya change management, bukan model drift.' },
+      { en: '', id: '' },
+      { en: 'Using internal manual templates is not an IP lawsuit issue.', id: 'Memakai template manual internal bukan persoalan sengketa IP.' },
+      { en: 'Deleting familiar tools without notice alienates veteran staff and intensifies backlash.', id: 'Menghapus alat lama mendadak tanpa pemberitahuan mengasingkan staf senior dan memperkeruh penolakan.' }
+    ],
+    keywords: [
+      ['prefer their familiar manual templates and doubt the new tool saves time', 'nyaman dengan cara lama = resistance to change', 'Intervensi: AI champions + demo nyata + co-design'],
+      ['adoption sits at only 12%', 'leading indicator adopsi rendah', 'Butuh change management aktif']
+    ],
+    tip: {
+      en: 'Resistance to change (comfort with old habits) → peer AI champions + real workflow demos + co-design + celebrating early wins.',
+      id: 'Resistance to change (nyaman cara lama) → AI champions sejawat + demo hemat waktu nyata + co-design + rayakan quick wins.'
+    }
+  },
+  {
+    id: 'aib-d4-21',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A CEO appoints respected managers from sales, HR, finance, and operations as "AI Champions" alongside their core roles, giving them early training and a direct feedback channel to the AI leadership team. What strategic role do these AI Champions play?',
+      id: 'Seorang CEO menunjuk manajer terpercaya dari sales, HR, finance, dan operasional sebagai "AI Champions" di samping peran inti mereka, membekali mereka pelatihan awal serta saluran masukan langsung ke tim pimpinan AI. Peran strategis apa yang dimainkan para AI Champions ini?'
+    },
+    options: [
+      { en: 'They replace the legal department for signing international vendor contracts.', id: 'Mereka menggantikan departemen legal untuk menandatangani kontrak vendor internasional.' },
+      { en: 'They manually code low-level GPU kernels for every AWS region.', id: 'Mereka menulis kode kernel GPU tingkat rendah secara manual untuk setiap Region AWS.' },
+      { en: 'They bridge leadership strategy and daily frontline work—modeling safe adoption, spotting high-value local use cases, coaching peers, and surfacing friction back to leadership.', id: 'Mereka menjembatani strategi pimpinan dan kerja harian garda depan—memberi contoh adopsi aman, menemukan use case lokal bernilai tinggi, mendampingi rekan kerja, dan menyampaikan hambatan ke pimpinan.' },
+      { en: 'They enforce secret surveillance over coworkers browsing histories.', id: 'Mereka menjalankan pengawasan rahasia atas riwayat penelusuran rekan kerja.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AI Champions sustain transformation momentum across business units by translating executive vision into local peer coaching, practical use-case discovery, responsible-use modeling, and bottom-up feedback.',
+      id: 'AI Champions menjaga momentum transformasi lintas unit dengan menerjemahkan visi eksekutif menjadi pendampingan rekan kerja, penemuan use case lokal praktis, contoh pemakaian bertanggung jawab, dan masukan dari lapangan.'
+    },
+    wrong: [
+      { en: 'Legal contracts remain the accountability of legal and procurement teams.', id: 'Kontrak hukum tetap menjadi akuntabilitas tim legal dan pengadaan.' },
+      { en: 'AI Champions are business-unit change agents, not low-level GPU systems programmers.', id: 'AI Champions adalah agen perubahan unit bisnis, bukan programmer GPU tingkat rendah.' },
+      { en: '', id: '' },
+      { en: 'Champions build trust and enablement, not covert surveillance.', id: 'AI Champions membangun kepercayaan dan pemberdayaan, bukan pengawasan rahasia.' }
+    ],
+    keywords: [
+      ['AI Champions', 'penggerak adopsi di tiap unit bisnis', 'Jembatan strategi pimpinan & kerja harian tim'],
+      ['direct feedback channel to the AI leadership team', 'umpan balik dua arah', 'Coaching rekan, temukan use case lokal & laporkan hambatan']
+    ],
+    tip: {
+      en: 'AI Champions = local peer leaders who coach teams, spot practical use cases, model safe AI use, and relay frontline feedback.',
+      id: 'AI Champions = penggerak sejawat yang melatih rekan, menangkap use case lokal, mencontohkan pemakaian aman & melapor ke pimpinan.'
+    }
+  },
+  {
+    id: 'aib-d4-22',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'Why should an enterprise include Responsible AI training in its general employee AI literacy curriculum rather than restricting ethics training only to technical data scientists?',
+      id: 'Mengapa perusahaan harus memasukkan pelatihan Responsible AI ke dalam kurikulum literasi AI untuk seluruh karyawan alih-alih membatasi pelatihan etika hanya bagi data scientist teknis?'
+    },
+    options: [
+      { en: 'Because data scientists never interact with training data or models.', id: 'Karena data scientist tidak pernah berinteraksi dengan data latih atau model.' },
+      { en: 'Because non-technical employees are legally required to write open-source guardrails code.', id: 'Karena karyawan non-teknis diwajibkan hukum menulis kode guardrails open-source.' },
+      { en: 'Because Responsible AI training reduces the physical electricity cost of office lighting.', id: 'Karena pelatihan Responsible AI menurunkan biaya listrik lampu kantor.' },
+      { en: 'Because everyday business users make critical responsible-use decisions—such as avoiding pasting confidential data into unapproved tools, spotting hallucinations, and escalating questionable outputs.', id: 'Karena pengguna bisnis sehari-hari mengambil keputusan penting pemakaian bertanggung jawab—seperti tidak menempel data rahasia ke alat tak resmi, mengenali halusinasi, dan mengeskalasi output meragukan.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Under shared responsibility and everyday governance, business employees are the frontline defense against Shadow AI, data leaks, unchecked hallucinations, and biased decisions—making universal Responsible AI training vital.',
+      id: 'Dalam tata kelola sehari-hari, karyawan bisnis adalah garda depan pencegah Shadow AI, kebocoran data, halusinasi tak terkoreksi, dan keputusan bias—sehingga pelatihan Responsible AI bagi semua peran sangat penting.'
+    },
+    wrong: [
+      { en: 'Both technical teams and everyday business users have essential Responsible AI duties.', id: 'Baik tim teknis maupun pengguna bisnis sehari-hari sama-sama memiliki tugas penting dalam Responsible AI.' },
+      { en: 'Business users need practical judgment on safe usage, not guardrails coding skills.', id: 'Pengguna bisnis butuh penilaian praktis pemakaian aman, bukan keahlian menulis kode guardrails.' },
+      { en: 'Responsible AI training addresses ethical, privacy, and reliability risks, not office lighting bills.', id: 'Pelatihan Responsible AI menangani risiko etika, privasi, dan keandalan, bukan tagihan listrik kantor.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Responsible AI training', 'pelatihan pemakaian AI bertanggung jawab', 'Penting bagi semua karyawan, bukan hanya data scientist'],
+      ['general employee AI literacy curriculum', 'literasi AI menyeluruh', 'Cegah kebocoran data, kenali halusinasi & eskalasi output']
+    ],
+    tip: {
+      en: 'Every employee makes responsible-use choices daily (data privacy, spotting hallucinations, avoiding shadow AI) → train everyone.',
+      id: 'Setiap karyawan membuat keputusan etis harian (privasi data, cek halusinasi, hindari shadow AI) → latih semua orang.'
+    }
+  },
+  {
+    id: 'aib-d4-23',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A global enterprise wants to transform its operations with AI using an iterative phased methodology rather than a risky single big-bang rollout. Which four-phase progression reflects the exam guide approach (and maps directly to the AWS CAF for AI transformation phases)?',
+      id: 'Sebuah perusahaan global ingin mentransformasi operasionalnya dengan AI memakai metodologi bertahap iteratif alih-alih peluncuran serentak (big-bang) yang berisiko. Urutan empat fase mana yang mencerminkan pendekatan panduan ujian (dan memetakan langsung ke fase transformasi AWS CAF for AI)?'
+    },
+    options: [
+      { en: 'Envision → Experiment (mapping to AWS CAF Align) → Launch → Scale', id: 'Envision → Experiment (memetakan ke AWS CAF Align) → Launch → Scale' },
+      { en: 'Scale → Retire → Ignore → Experiment', id: 'Scale → Retire → Ignore → Experiment' },
+      { en: 'Govern → Map → Measure → Manage', id: 'Govern → Map → Measure → Manage' },
+      { en: 'Buy → Fine-Tune → Ban → Delete', id: 'Buy → Fine-Tune → Ban → Delete' }
+    ],
+    answer: 0,
+    why: {
+      en: 'The exam guide describes iterative AI transformation as Envision → Experiment → Launch → Scale, which aligns closely with the AWS Cloud Adoption Framework for AI phases (Envision → Align → Launch → Scale).',
+      id: 'Panduan ujian menjelaskan transformasi AI iteratif sebagai Envision → Experiment → Launch → Scale, yang selaras erat dengan fase AWS Cloud Adoption Framework for AI (Envision → Align → Launch → Scale).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Scaling before envisioning and experimenting reverses logical risk reduction.', id: 'Melakukan scaling sebelum envision dan eksperimen membalikkan logika pengurangan risiko.' },
+      { en: 'Govern, Map, Measure, Manage are the four core functions of the NIST AI RMF, not the four AI transformation rollout phases.', id: 'Govern, Map, Measure, Manage adalah empat fungsi inti NIST AI RMF, bukan empat fase transformasi adopsi AI.' },
+      { en: 'This is not a recognized enterprise transformation methodology.', id: 'Ini bukan metodologi transformasi organisasi yang diakui.' }
+    ],
+    keywords: [
+      ['iterative phased methodology', 'pendekatan transformasi bertahap', 'Envision → Experiment → Launch → Scale'],
+      ['AWS CAF for AI', 'fase resmi CAF: Envision, Align, Launch, Scale', 'Experiment memetakan ke tahap Align/penyelarasan']
+    ],
+    tip: {
+      en: 'Exam transformation phases: Envision → Experiment → Launch → Scale (maps to AWS CAF: Envision → Align → Launch → Scale).',
+      id: 'Fase transformasi ujian: Envision → Experiment → Launch → Scale (memetakan ke AWS CAF: Envision → Align → Launch → Scale).'
+    }
+  },
+  {
+    id: 'aib-d4-24',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'Twelve different business units are independently hiring separate AI vendors, writing conflicting governance policies, and reinventing the same RAG document pipelines at high duplicated cost. What organizational structure best enables consistent, reusable enterprise-wide scaling?',
+      id: 'Dua belas unit bisnis berbeda secara terpisah menyewa vendor AI masing-masing, menulis kebijakan tata kelola yang saling bertentangan, dan membangun ulang pipeline dokumen RAG yang sama dengan biaya ganda yang tinggi. Struktur organisasi apa yang paling tepat untuk scaling skala perusahaan yang konsisten dan dapat dipakai ulang?'
+    },
+    options: [
+      { en: 'Let every unit continue duplicating effort independently so each invents different risk rules.', id: 'Biarkan setiap unit terus menggandakan usaha secara terpisah agar masing-masing membuat aturan risiko berbeda.' },
+      { en: 'Establish a cross-functional AI Center of Excellence (COE) to provide shared best practices, standardized governance templates, reusable components, and scaling support across business units.', id: 'Bentuk AI Center of Excellence (COE) lintas fungsi untuk menyediakan praktik terbaik bersama, template tata kelola terstandar, komponen reusable, dan pendampingan scaling lintas unit bisnis.' },
+      { en: 'Shut down all 12 units AI efforts permanently to eliminate collaboration needs.', id: 'Hentikan seluruh upaya AI di ke-12 unit secara permanen agar tidak perlu berkolaborasi.' },
+      { en: 'Assign a single intern to informally review all 12 units architectures once a year.', id: 'Tugaskan satu anak magang untuk meninjau arsitektur ke-12 unit secara informal setahun sekali.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'An AI Center of Excellence (COE) acts as a cross-functional hub that eliminates duplicated effort, standardizes Responsible AI and security governance, shares reusable patterns/components, and accelerates enterprise scaling.',
+      id: 'AI Center of Excellence (COE) berperan sebagai pusat lintas fungsi yang menghapus duplikasi kerja, menstandarkan tata kelola Responsible AI dan keamanan, berbagi pola/komponen siap pakai ulang, dan mempercepat scaling perusahaan.'
+    },
+    wrong: [
+      { en: 'Continued fragmentation wastes budget and introduces inconsistent compliance exposure.', id: 'Fragmentasi berkelanjutan memboroskan anggaran dan menimbulkan celah kepatuhan tak konsisten.' },
+      { en: '', id: '' },
+      { en: 'Canceling all AI work forfeits valuable business opportunities instead of governing and scaling them smartly.', id: 'Membatalkan semua inisiatif AI membuang peluang bisnis alih-alih menata dan menskalakannya secara cerdas.' },
+      { en: 'Enterprise scaling requires an empowered cross-functional COE, not an informal annual intern review.', id: 'Scaling enterprise membutuhkan COE lintas fungsi yang berdaya, bukan tinjauan informal tahunan oleh anak magang.' }
+    ],
+    keywords: [
+      ['independently hiring separate AI vendors, writing conflicting governance policies, and reinventing the same RAG', 'duplikasi usaha & tata kelola terpecah', 'Solusi: AI Center of Excellence (COE)'],
+      ['reusable enterprise-wide scaling', 'scaling lintas unit secara konsisten', 'COE sediakan best practices, standar & komponen reusable']
+    ],
+    tip: {
+      en: 'Units duplicating AI work and conflicting on governance → establish a cross-functional AI Center of Excellence (COE).',
+      id: 'Unit bisnis saling menduplikasi kerja & beda tata kelola → bentuk AI Center of Excellence (COE) lintas fungsi.'
+    }
+  },
+  {
+    id: 'aib-d4-25',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'A small GenAI pilot succeeded with 15 volunteer analysts using sample files. Now the sponsor wants to roll it out to 5,000 employees next Monday without adding monitoring, SLA support, guardrails, or cost alerts. What critical transition gap is the sponsor overlooking?',
+      id: 'Sebuah pilot GenAI kecil berhasil dengan 15 analis sukarela memakai file sampel. Kini sponsor ingin langsung meluncurkannya ke 5.000 karyawan Senin depan tanpa menambah monitoring, dukungan SLA, guardrails, atau peringatan biaya. Kesenjangan transisi kritis apa yang diabaikan sponsor?'
+    },
+    options: [
+      { en: 'Pilots that work for 15 users automatically satisfy every enterprise security and operational standard.', id: 'Pilot yang jalan untuk 15 pengguna otomatis memenuhi seluruh standar keamanan dan operasional perusahaan.' },
+      { en: 'The sponsor only needs to pick a catchier name for the tool before Monday.', id: 'Sponsor hanya perlu memilih nama alat yang lebih menarik sebelum hari Senin.' },
+      { en: 'Transitioning from experimental pilot to production-grade requires fulfilling governance requirements (risk sign-off, access controls, guardrails, privacy compliance) and operational requirements (scalability, drift/quality monitoring, cost controls, user support, and business continuity).', id: 'Transisi dari pilot eksperimental ke production-grade mewajibkan pemenuhan syarat tata kelola (persetujuan risiko, kontrol akses, guardrails, kepatuhan privasi) dan syarat operasional (skalabilitas, monitoring drift/kualitas, kontrol biaya, dukungan pengguna, dan business continuity).' },
+      { en: 'Production rollouts never require AWS Budgets or Cost Explorer oversight.', id: 'Peluncuran produksi tidak pernah membutuhkan pengawasan AWS Budgets atau Cost Explorer.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Moving from an experimental POC to production-grade enterprise use demands robust governance (privacy, least-privilege access, guardrails, legal sign-off) and operational readiness (performance at scale, monitoring, cost controls, support, and continuity plans).',
+      id: 'Naik dari POC eksperimental ke pemakaian produksi skala enterprise menuntut tata kelola kuat (privasi, akses least-privilege, guardrails, persetujuan legal) serta kesiapan operasional (performa beban besar, monitoring, kontrol biaya, support, dan rencana kontinuitas).'
+    },
+    wrong: [
+      { en: 'A 15-person sample-file pilot does not prove security, cost control, reliability, or support readiness for 5,000 users.', id: 'Pilot 15 orang dengan file sampel tidak membuktikan kesiapan keamanan, kontrol biaya, keandalan, atau support untuk 5.000 pengguna.' },
+      { en: 'Branding does not fix missing operational and governance readiness.', id: 'Nama keren tidak menggantikan kesiapan operasional dan tata kelola.' },
+      { en: '', id: '' },
+      { en: 'Scaling from 15 to 5,000 users can multiply token costs dramatically, making Budgets and Cost Explorer essential.', id: 'Scaling dari 15 ke 5.000 pengguna dapat melipatgandakan biaya token, menjadikan Budgets dan Cost Explorer wajib.' }
+    ],
+    keywords: [
+      ['15 volunteer analysts using sample files', 'skala pilot / eksperimental', 'Belum production-grade'],
+      ['roll it out to 5,000 employees next Monday without adding monitoring, SLA support, guardrails, or cost alerts', 'melompati transisi ke produksi', 'Wajib lengkapi syarat governance & operasional dulu']
+    ],
+    tip: {
+      en: 'Pilot ≠ Production-grade: before scaling, complete governance (risk, access, guardrails) + operations (monitoring, SLA, cost controls, continuity).',
+      id: 'Pilot ≠ Production-grade: sebelum scaling, lengkapi governance (risiko, akses, guardrails) + operasi (monitoring, SLA, biaya, continuity).'
+    }
+  },
+  {
+    id: 'aib-d4-26',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'An enterprise wants to build broad executive and employee confidence in its multi-year AI roadmap rather than waiting three years to show any measurable outcome. Which scaling methodology best supports this objective?',
+      id: 'Sebuah perusahaan ingin membangun kepercayaan luas eksekutif dan karyawan pada roadmap AI multi-tahun alih-alih menunggu tiga tahun untuk menunjukkan hasil terukur pertama. Metodologi scaling mana yang paling mendukung tujuan ini?'
+    },
+    options: [
+      { en: 'Work in complete secrecy for 36 months and unveil every enterprise workflow at once.', id: 'Bekerja secara rahasia total selama 36 bulan lalu meluncurkan seluruh alur kerja perusahaan sekaligus.' },
+      { en: 'Launch only high-risk, unmeasurable experimental moonshots in Year 1.', id: 'Meluncurkan hanya proyek spekulatif berisiko tinggi yang tak terukur di Tahun ke-1.' },
+      { en: 'Skip measurement completely so nobody questions roadmap progress.', id: 'Melewati pengukuran sepenuhnya agar tidak ada yang mempertanyakan progres roadmap.' },
+      { en: 'Start with focused, high-value short-term wins (quick wins) with clear baseline metrics to prove value and build momentum, then systematically expand proven patterns to enterprise-wide deployments.', id: 'Mulai dengan short-term wins (quick wins) terfokus bernilai tinggi dengan baseline metrics jelas untuk membuktikan nilai dan membangun momentum, lalu perluas pola teruji secara sistematis ke skala perusahaan.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Starting with achievable short-term wins delivers visible ROI early, earns stakeholder trust, funds subsequent waves, and generates reusable lessons for scaling across the enterprise.',
+      id: 'Memulai dari short-term wins yang terukur menghadirkan ROI nyata lebih cepat, memenangkan kepercayaan pemangku kepentingan, mendanai gelombang berikutnya, dan menghasilkan pola siap pakai ulang untuk skala perusahaan.'
+    },
+    wrong: [
+      { en: 'A 36-month big-bang rollout delays value, invites scope drift, and often loses executive patience before completion.', id: 'Peluncuran serentak 36 bulan menunda nilai, rawan melenceng, dan sering kehilangan dukungan eksekutif sebelum selesai.' },
+      { en: 'Unmeasurable moonshots create high risk without early credible wins.', id: 'Proyek spekulatif tak terukur berisiko tinggi tanpa bukti kemenangan awal.' },
+      { en: 'Skipping measurement prevents proving ROI and weakens sponsorship.', id: 'Melewati pengukuran mencegah pembuktian ROI dan melemahkan dukungan sponsor.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['rather than waiting three years to show any measurable outcome', 'hindari big-bang terlalu lama', 'Mulai dari short-term wins / quick wins'],
+      ['build broad executive and employee confidence', 'bangun momentum & bukti nilai awal', 'Perluas pola teruji ke enterprise-wide deployments']
+    ],
+    tip: {
+      en: 'Scale from short-term wins (quick wins with baselines) → build momentum & reusable patterns → enterprise-wide deployment.',
+      id: 'Skalakan dari short-term wins (quick wins + baseline) → bangun momentum & pola reusable → deployment skala perusahaan.'
+    }
+  },
+  {
+    id: 'aib-d4-27',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'Six months after scaling an internal AI knowledge assistant to 10,000 employees, usage begins declining quietly because outdated product manuals remain indexed and frontline users have no easy way to flag bad answers. Which scaling mechanism is missing?',
+      id: 'Enam bulan setelah menskalakan asisten pengetahuan AI internal ke 10.000 karyawan, pemakaian diam-diam menurun karena manual produk usang masih terindeks dan pengguna lapangan tidak punya cara mudah melaporkan jawaban keliru. Mekanisme scaling apa yang hilang?'
+    },
+    options: [
+      { en: 'Continuous feedback mechanisms (such as thumbs-up/down flags and structured user review loops) paired with ongoing success metrics and content refresh workflows to sustain long-term value', id: 'Mekanisme umpan balik berkelanjutan (seperti tombol rating/lapor dan siklus tinjauan pengguna terstruktur) yang dipadukan dengan metrik keberhasilan rutin serta alur pembaruan konten untuk menjaga nilai jangka panjang' },
+      { en: 'Removing all user surveys so adoption declines remain invisible', id: 'Menghapus semua survei pengguna agar penurunan adopsi tetap tidak terlihat' },
+      { en: 'Disabling RAG updates permanently after initial launch day', id: 'Menonaktifkan pembaruan RAG secara permanen setelah hari peluncuran awal' },
+      { en: 'Increasing seat licenses without checking why current users stopped logging in', id: 'Menambah lisensi pengguna tanpa mengecek mengapa pengguna saat ini berhenti login' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Sustaining long-term AI value at scale requires continuous feedback loops from frontline users tied directly to content/model maintenance and tracked adoption/quality KPIs.',
+      id: 'Menjaga nilai AI jangka panjang pada skala besar membutuhkan mekanisme feedback berkelanjutan dari pengguna lapangan yang terhubung langsung ke pembaruan konten/model serta pemantauan KPI adopsi dan kualitas.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Hiding declining usage guarantees the tool eventually becomes shelfware.', id: 'Menyembunyikan penurunan pemakaian hanya memastikan alat akhirnya terbengkalai.' },
+      { en: 'Freezing RAG knowledge causes stale answers, which is the exact problem driving users away.', id: 'Membekukan data RAG membuat jawaban kedaluwarsa, persis masalah yang membuat pengguna pergi.' },
+      { en: 'Buying more licenses without fixing stale answers wastes budget.', id: 'Membeli lebih banyak lisensi tanpa membenahi jawaban usang memboroskan anggaran.' }
+    ],
+    keywords: [
+      ['frontline users have no easy way to flag bad answers', 'tidak ada saluran masukan pengguna', 'Butuh continuous feedback mechanisms'],
+      ['usage begins declining quietly', 'nilai jangka panjang tergerus', 'Pantau metrik keberhasilan + loop pembaruan konten']
+    ],
+    tip: {
+      en: 'Sustaining scaled AI = continuous user feedback loops + ongoing KPIs + regular knowledge/model updates.',
+      id: 'Menjaga AI berskala = loop feedback pengguna berkelanjutan + KPI rutin + pembaruan konten/model berkala.'
+    }
+  },
+  {
+    id: 'aib-d4-28',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'An airline scales an AI crew-scheduling assistant across all international hubs. During a major weather disruption, a temporary latency spike slows the AI service. What scaling factor ensures hub dispatchers can still operate safely without flight cancellations?',
+      id: 'Sebuah maskapai menskalakan asisten penjadwalan kru AI ke seluruh hub internasional. Saat gangguan cuaca besar, lonjakan latensi sementara memperlambat layanan AI. Faktor scaling apa yang memastikan petugas operasional hub tetap dapat beroperasi aman tanpa pembatalan penerbangan?'
+    },
+    options: [
+      { en: 'Eliminating all manual procedures once the AI launches so staff have no backup', id: 'Menghapus seluruh prosedur manual begitu AI meluncur agar staf tidak punya cadangan' },
+      { en: 'Business continuity and performance planning—maintaining tested fallback workflows, capacity/throughput planning for peak surges, and clear escalation playbooks during AI service disruptions', id: 'Perencanaan business continuity dan performa—menjaga alur fallback yang teruji, perencanaan kapasitas/throughput untuk lonjakan puncak, serta panduan eskalasi jelas saat layanan AI terganggu' },
+      { en: 'Waiting until the weather storm passes before checking whether dispatchers can schedule crews', id: 'Menunggu badai berlalu sebelum mengecek apakah petugas bisa menjadwalkan kru' },
+      { en: 'Reducing monitoring alerts during peak travel disruptions', id: 'Mengurangi peringatan monitoring selama gangguan puncak perjalanan' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Enterprise-wide AI scaling must safeguard business continuity and performance under peak stress—through capacity planning, latency monitoring, and well-practiced fallback workflows if an AI dependency degrades.',
+      id: 'Scaling AI skala perusahaan wajib menjaga business continuity dan performa saat puncak beban—lewat perencanaan kapasitas, monitoring latensi, dan alur fallback terlatih apabila layanan AI mengalami gangguan.'
+    },
+    wrong: [
+      { en: 'Removing fallback procedures creates a single point of operational failure during peak crises.', id: 'Menghapus prosedur fallback menciptakan titik kegagalan tunggal operasional saat krisis puncak.' },
+      { en: '', id: '' },
+      { en: 'Reactive delay during an aviation disruption compounds safety, cost, and customer impact.', id: 'Penundaan reaktif saat gangguan penerbangan memperparah dampak keselamatan, biaya, dan pelanggan.' },
+      { en: 'Peak disruptions require heightened monitoring visibility, not fewer alerts.', id: 'Gangguan puncak justru butuh visibilitas monitoring lebih tinggi, bukan lebih sedikit alert.' }
+    ],
+    keywords: [
+      ['scales an AI crew-scheduling assistant across all international hubs', 'scaling operasional kritis', 'Wajib evaluasi business continuity & performance'],
+      ['temporary latency spike slows the AI service', 'gangguan performa saat beban puncak', 'Rencana fallback teruji + kapasitas puncak + eskalasi']
+    ],
+    tip: {
+      en: 'Scaling mission-critical AI → plan business continuity (tested fallbacks) + peak performance/capacity + escalation.',
+      id: 'Scaling AI operasional kritis → siapkan business continuity (fallback teruji) + performa/kapasitas puncak + eskalasi.'
+    }
+  },
+  {
+    id: 'aib-d4-29',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'During the "Envision" phase of AI transformation, a business strategist facilitates a workshop with C-suite executives and division leads. What is the primary deliverable expected from the Envision phase before moving to Experiment?',
+      id: 'Selama fase "Envision" dalam transformasi AI, seorang business strategist memfasilitasi lokakarya bersama eksekutif C-suite dan kepala divisi. Apa hasil utama yang diharapkan dari fase Envision sebelum melangkah ke Experiment?'
+    },
+    options: [
+      { en: 'Deploying unvetted AI agents across every global subsidiary immediately', id: 'Menerapkan AI agents tanpa peninjauan ke seluruh anak perusahaan global segera' },
+      { en: 'Retiring all legacy ERP databases before identifying any AI use cases', id: 'Mematikan seluruh database ERP lama sebelum mengidentifikasi use case AI' },
+      { en: 'A shared executive vision, strategic alignment with business objectives, identified executive sponsors, and a prioritized shortlist of high-impact candidate AI use cases', id: 'Visi eksekutif bersama, keselarasan strategis dengan tujuan bisnis, sponsor eksekutif yang ditunjuk, serta daftar prioritas kandidat use case AI berdampak tinggi' },
+      { en: 'Completing five years of post-production drift monitoring reports', id: 'Menyelesaikan lima tahun laporan monitoring drift pasca-produksi' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The Envision phase aligns executives on strategic business goals, secures sponsorship, and prioritizes candidate high-value use cases so subsequent Experiment/Align pilots stay tightly linked to business value.',
+      id: 'Fase Envision menyelaraskan eksekutif pada tujuan bisnis strategis, mengamankan sponsor, dan memprioritaskan kandidat use case bernilai tinggi agar pilot di fase Experiment/Align tetap terikat kuat pada nilai bisnis.'
+    },
+    wrong: [
+      { en: 'Enterprise-wide deployment happens in Scale after validation and governance—never in Envision.', id: 'Deployment skala enterprise terjadi di fase Scale setelah validasi dan tata kelola—bukan di Envision.' },
+      { en: 'Retiring core ERP systems prematurely disrupts operations and is not an Envision output.', id: 'Mematikan ERP inti terlalu dini mengganggu operasional dan bukan hasil fase Envision.' },
+      { en: '', id: '' },
+      { en: 'Post-production drift reports occur after Launch and Scale, not during Envision.', id: 'Laporan drift pasca-produksi terjadi setelah Launch dan Scale, bukan saat Envision.' }
+    ],
+    keywords: [
+      ['"Envision" phase of AI transformation', 'fase pertama transformasi AI', 'Visi bersama + sponsor eksekutif + prioritas use case'],
+      ['before moving to Experiment', 'gerbang menuju tahap pilot/Align', 'Keselarasan strategis tujuan bisnis']
+    ],
+    tip: {
+      en: 'Envision = executive vision + sponsorship + prioritized use cases; Experiment/Align = controlled pilots & gap checks; Launch = production-grade rollout; Scale = enterprise expansion.',
+      id: 'Envision = visi & prioritas; Experiment/Align = pilot terkontrol & cek gap; Launch = produksi siap pakai; Scale = perluasan enterprise.'
+    }
+  },
+  {
+    id: 'aib-d4-30',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'An enterprise AI Center of Excellence (COE) is reviewing how to avoid becoming a slow bureaucratic bottleneck while scaling AI across 15 business units. Which operating model strikes the right balance?',
+      id: 'Sebuah AI Center of Excellence (COE) perusahaan sedang meninjau cara agar tidak berubah menjadi birokrasi lamban saat menskalakan AI di 15 unit bisnis. Model operasi mana yang mencapai keseimbangan tepat?'
+    },
+    options: [
+      { en: 'Require the COE to personally write every single employee prompt across all 15 units.', id: 'Mewajibkan COE menulis sendiri setiap prompt karyawan di ke-15 unit.' },
+      { en: 'Abolish all shared governance standards so each unit follows completely incompatible security rules.', id: 'Menghapus seluruh standar tata kelola bersama agar tiap unit memakai aturan keamanan yang saling bertentangan.' },
+      { en: 'Keep the COE isolated from business units so it only publishes annual theoretical papers.', id: 'Mengisolasi COE dari unit bisnis agar hanya menerbitkan makalah teoretis tahunan.' },
+      { en: 'Operate as a hub-and-spoke enabler—the central COE provides reusable architectures, approved tools, guardrails, and risk-tiered governance while embedded unit teams and AI champions innovate rapidly within those clear guardrails.', id: 'Beroperasi dengan model hub-and-spoke yang memberdayakan—COE pusat menyediakan arsitektur reusable, alat resmi, guardrails, dan tata kelola bertingkat risiko sementara tim unit & AI champions berinovasi cepat di dalam pagar tersebut.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'A hub-and-spoke AI COE scales effectively without creating bottlenecks: it centralizes reusable patterns, vetted platforms, and risk-tiered governance while empowering business units and AI champions to execute locally.',
+      id: 'AI COE model hub-and-spoke menskalakan AI secara efektif tanpa menciptakan kemacetan: memusatkan pola reusable, platform terverifikasi, dan tata kelola bertingkat risiko sambil memberdayakan unit bisnis dan AI champions mengeksekusi cepat.'
+    },
+    wrong: [
+      { en: 'Centralizing every daily prompt turns the COE into an impossible bottleneck.', id: 'Memusatkan setiap prompt harian membuat COE menjadi hambatan besar.' },
+      { en: 'Abolishing shared standards recreates fragmentation, Shadow AI, and compliance gaps.', id: 'Menghapus standar bersama mengembalikan fragmentasi, Shadow AI, dan celah kepatuhan.' },
+      { en: 'An ivory-tower COE disconnected from business units fails to accelerate real scaling.', id: 'COE yang terisolasi dari unit bisnis gagal mempercepat scaling nyata.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['AI Center of Excellence (COE)', 'pusat praktik terbaik & standar', 'Model hub-and-spoke enabler'],
+      ['avoid becoming a slow bureaucratic bottleneck', 'cepat sekaligus aman terkelola', 'Reusable patterns + guardrails + pemberdayaan unit bisnis']
+    ],
+    tip: {
+      en: 'Best AI COE model = hub-and-spoke enabler (reusable assets + clear risk-tiered guardrails + empowered local teams).',
+      id: 'Model AI COE terbaik = hub-and-spoke pemberdaya (aset reusable + guardrails bertingkat risiko + tim lokal berdaya).'
+    }
+  },
+  {
+    id: 'aib-d4-31',
+    domain: 4,
+    task: '4.4',
+    q: {
+      en: 'After a retail enterprise successfully launches and scales an AI customer-operations platform across all regions, how should the AI Business Strategist close the transformation loop over the next year?',
+      id: 'Setelah perusahaan ritel berhasil meluncurkan dan menskalakan platform AI operasional pelanggan di seluruh wilayah, bagaimana AI Business Strategist harus menutup siklus transformasi selama setahun berikutnya?'
+    },
+    options: [
+      { en: 'Disband monitoring, governance, and training completely because scaling is finished.', id: 'Membubarkan monitoring, tata kelola, dan pelatihan sepenuhnya karena scaling sudah selesai.' },
+      { en: 'Use production performance metrics, cost trends, user feedback, and lessons learned to continuously refine models, refresh workforce literacy, retire underperforming features, and inform the next wave of strategic AI use cases.', id: 'Gunakan metrik performa produksi, tren biaya, umpan balik pengguna, dan pembelajaran lapangan untuk terus menyempurnakan model, menyegarkan literasi SDM, menghentikan fitur berkinerja rendah, serta mengarahkan gelombang use case AI strategis berikutnya.' },
+      { en: 'Lock the system permanently so no new data, guardrails, or model updates can ever be applied.', id: 'Mengunci sistem secara permanen agar tidak ada data baru, guardrails, atau pembaruan model yang bisa diterapkan.' },
+      { en: 'Stop tracking business KPIs and measure only raw server uptime.', id: 'Berhenti melacak KPI bisnis dan hanya mengukur uptime server mentah.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AI transformation is an ongoing loop, not a one-time finish line. Feeding production KPIs, cost insights, drift findings, and user feedback back into literacy, strategy, and governance sustains long-term competitive value.',
+      id: 'Transformasi AI adalah siklus berkelanjutan, bukan garis finis sekali selesai. Mengembalikan KPI produksi, tren biaya, temuan drift, dan umpan balik pengguna ke literasi, strategi, dan tata kelola menjaga nilai kompetitif jangka panjang.'
+    },
+    wrong: [
+      { en: 'Disbanding monitoring and governance after scaling exposes production systems to drift, cost overruns, and compliance lapses.', id: 'Membubarkan monitoring dan tata kelola pasca-scaling membuat sistem produksi rentan drift, lonjakan biaya, dan celah kepatuhan.' },
+      { en: '', id: '' },
+      { en: 'Freezing an AI system guarantees eventual degradation from data and model drift.', id: 'Membekukan sistem AI memastikan penurunan performa akibat data drift dan model drift.' },
+      { en: 'Server uptime alone does not verify whether the scaled AI continues delivering real business ROI and customer satisfaction.', id: 'Uptime server saja tidak membuktikan apakah AI yang diskalakan masih memberi ROI bisnis dan kepuasan pelanggan.' }
+    ],
+    keywords: [
+      ['launches and scales an AI customer-operations platform', 'pasca-scaling tingkat enterprise', 'Siklus berkelanjutan (continuous loop)'],
+      ['close the transformation loop', 'feedback & metrik jangka panjang', 'Kembali perbaiki model, literasi & gelombang use case berikut']
+    ],
+    tip: {
+      en: 'Transformation is a continuous loop: production metrics + cost trends + user feedback → improve models, literacy, and next-wave strategy.',
+      id: 'Transformasi AI itu siklus berputar: metrik produksi + tren biaya + feedback → perbaiki model, literasi & strategi gelombang berikut.'
+    }
   }
 ];
