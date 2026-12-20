@@ -1792,6 +1792,63 @@ body[data-layout="study"] .study-dict-view .dict-none {
   color: var(--mute);
 }
 
+/* Subtle lifecycle status labels (dictionary & lessons, study layout only) */
+body[data-layout="study"] .study-status-row {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding-left: 7px;
+  border-left: 2px solid var(--mute);
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-status.is-sunset,
+body[data-layout="study"] .study-status.is-shutdown {
+  border-left-color: var(--err);
+  color: var(--err);
+}
+
+body[data-layout="study"] .study-status.is-renamed {
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+
+body[data-layout="study"] .study-status-src {
+  color: var(--mute);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 400;
+}
+
+body[data-layout="study"] .study-status-src:hover,
+body[data-layout="study"] .study-status-src:focus-visible {
+  color: var(--red);
+}
+
+body[data-layout="study"] .study-status-inline {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .study-status-inline.is-sunset,
+body[data-layout="study"] .study-status-inline.is-shutdown {
+  color: var(--err);
+}
+
+body[data-layout="study"] .study-status-inline.is-renamed {
+  color: var(--ok);
+}
+
 /* =========================================================
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */

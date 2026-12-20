@@ -197,6 +197,63 @@
     }).join('');
   }
 
+  const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  function formatStatusDate(isoDate) {
+    const m = String(isoDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(isoDate || '');
+    const monthIdx = parseInt(m[2], 10) - 1;
+    const day = parseInt(m[3], 10);
+    return day + ' ' + (ID_MONTHS[monthIdx] || m[2]) + ' ' + m[1];
+  }
+
+  function getStatusMeta(entry) {
+    if (!entry) return null;
+    const st = entry.status || (entry.type ? entry : null);
+    if (!st || !st.type) return null;
+    const type = st.type;
+    let label = '';
+    if (type === 'maintenance') {
+      label = 'Tidak menerima pelanggan baru';
+    } else if (type === 'sunset') {
+      label = st.date ? ('Akan berakhir ' + formatStatusDate(st.date)) : 'Akan berakhir';
+    } else if (type === 'shutdown') {
+      label = st.date ? ('Sudah dihentikan ' + formatStatusDate(st.date)) : 'Sudah dihentikan';
+    } else if (type === 'renamed') {
+      label = 'Nama baru';
+    } else {
+      return null;
+    }
+    const noteId = (st.note && (st.note.id || st.note.en)) ? String(st.note.id || st.note.en) : '';
+    return {
+      type: type,
+      label: label,
+      note: noteId,
+      url: st.url ? String(st.url) : ''
+    };
+  }
+
+  function buildServiceStatusLookup(services) {
+    const lookup = Object.create(null);
+    if (!Array.isArray(services)) return lookup;
+    services.forEach(function (r) {
+      if (!Array.isArray(r) || r.length < 5 || !r[4]) return;
+      const meta = getStatusMeta(r[4]);
+      if (!meta) return;
+      const keys = [String(r[0] || '')];
+      const base = String(r[0] || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      if (base) keys.push(base);
+      if (Array.isArray(r[4].aliases)) {
+        r[4].aliases.forEach(function (al) { keys.push(String(al)); });
+      }
+      keys.forEach(function (k) {
+        const norm = k.trim().toLowerCase();
+        if (norm && !lookup[norm]) lookup[norm] = meta;
+      });
+    });
+    return lookup;
+  }
+
   function initDictionary(opts) {
     const tbodyEl = opts && opts.tbodyEl;
     const searchEl = opts && opts.searchEl;
@@ -215,7 +272,18 @@
       const domCell = isStudy
         ? '<td class="study-dict-bab">' + domText + '</td>'
         : '<td>' + domText + '</td>';
-      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td>' + domCell + '</tr>';
+      let statusHtml = '';
+      if (isStudy && r.length > 4 && r[4]) {
+        const meta = getStatusMeta(r[4]);
+        if (meta) {
+          const titleAttr = meta.note ? ' title="' + esc(meta.note) + '"' : '';
+          const linkHtml = meta.url
+            ? ' · <a class="study-status-src" href="' + esc(meta.url) + '" target="_blank" rel="noopener">Sumber</a>'
+            : '';
+          statusHtml = '<div class="study-status-row"><span class="study-status is-' + esc(meta.type) + '"' + titleAttr + '>' + esc(meta.label) + '</span>' + linkHtml + '</div>';
+        }
+      }
+      return '<tr><td>' + r[0] + statusHtml + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td>' + domCell + '</tr>';
     }).join('');
 
     if (!searchEl) return;
@@ -1246,7 +1314,7 @@
     });
   }
 
-  function renderStudyLessons(track, d) {
+  function renderStudyLessons(track, d, statusLookup) {
     const tasks = Array.isArray(d.tasks) ? d.tasks : [];
     const hasRich = tasks.length > 0 && typeof tasks[0] === 'object' && Array.isArray(tasks[0].p);
     if (!hasRich) {
@@ -1280,7 +1348,11 @@
             '<p class="study-svc-line">' +
               t.s.map(function (svc) {
                 const name = String(svc);
-                return '<a class="study-svc-link" href="#layanan?q=' + encodeURIComponent(name) + '" data-svc="' + esc(name) + '">' + esc(name) + '</a>';
+                const st = statusLookup ? statusLookup[name.trim().toLowerCase()] : null;
+                const badgeHtml = st
+                  ? ' <span class="study-status-inline is-' + esc(st.type) + '"' + (st.note ? ' title="' + esc(st.note) + '"' : '') + '>(' + esc(st.label) + ')</span>'
+                  : '';
+                return '<a class="study-svc-link" href="#layanan?q=' + encodeURIComponent(name) + '" data-svc="' + esc(name) + '">' + esc(name) + '</a>' + badgeHtml;
               }).join(', ') +
             '</p>' +
           '</div>'
@@ -1301,13 +1373,13 @@
     }).join('') + '</div>';
   }
 
-  function renderStudyBab(track, data, d, idx) {
+  function renderStudyBab(track, data, d, idx, statusLookup) {
     const domains = Array.isArray(data.domains) ? data.domains : [];
     const connSentence = buildStudyConnSentence(d);
     const diagramsHtml =
       (d.nest ? renderStudyNest(d.nest, d.nestTitle) : '') +
       (Array.isArray(d.flows) ? d.flows.map(renderStudyFlow).join('') : '');
-    const lessonsHtml = renderStudyLessons(track, d);
+    const lessonsHtml = renderStudyLessons(track, d, statusLookup);
 
     return '<div class="study-bab">' +
       '<header class="study-content study-bab-head">' +
@@ -1363,9 +1435,11 @@
       '</div>';
     }).join('');
 
+    const statusLookup = buildServiceStatusLookup(services);
+
     const babViewsHtml = domains.map(function (d, idx) {
       return '<section class="study-view" data-view="bab-' + d.n + '" hidden>' +
-        renderStudyBab(track, data, d, idx) +
+        renderStudyBab(track, data, d, idx, statusLookup) +
       '</section>';
     }).join('');
 
