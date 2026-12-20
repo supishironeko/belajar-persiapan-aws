@@ -973,9 +973,23 @@
     navBtn.setAttribute('aria-expanded', 'false');
   }
 
+  function positionNavMenu() {
+    if (!navMenu || !navAcct) return;
+    navMenu.classList.remove('align-left');
+    var menuWidth = navMenu.offsetWidth || 200;
+    var acctRect = navAcct.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var wouldClipLeft = acctRect.right - menuWidth < 12;
+    var fitsLeftAligned = acctRect.left + menuWidth <= vw - 12;
+    if (wouldClipLeft && fitsLeftAligned) {
+      navMenu.classList.add('align-left');
+    }
+  }
+
   function openNavMenu() {
     if (!navMenu || !navBtn) return;
     navMenu.hidden = false;
+    positionNavMenu();
     navBtn.setAttribute('aria-expanded', 'true');
   }
 
