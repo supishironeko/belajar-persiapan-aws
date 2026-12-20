@@ -2283,5 +2283,1026 @@ window.AIB_QUESTIONS = [
       en: 'Early industry maturity + developing data readiness → staged investment (data foundations + literacy + quick-win pilots).',
       id: 'Industri tahap awal + data berkembang → investasi bertahap (fondasi data + literasi + pilot quick-win).'
     }
+  },
+  // ===================== DOMAIN 3: AI Governance and Responsible AI Leadership (30 questions) =====================
+  {
+    id: 'aib-d3-01',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A bank is choosing between two credit-underwriting models: Model 1 has slightly higher raw prediction accuracy but operates as an opaque black box; Model 2 is marginally less accurate yet allows loan officers to explain exact rejection reasons to applicants and regulators. Which Responsible AI principle and business tradeoff decision applies?',
+      id: 'Sebuah bank memilih antara dua model underwriting kredit: Model 1 sedikit lebih tinggi akurasi mentahnya namun bekerja seperti kotak hitam (black box); Model 2 akurasinya sedikit lebih rendah tetapi memungkinkan petugas kredit menjelaskan alasan penolakan secara jelas ke nasabah dan regulator. Prinsip Responsible AI dan keputusan tradeoff bisnis mana yang berlaku?'
+    },
+    options: [
+      { en: 'Ignore explainability because raw accuracy is always the only criterion in regulated banking.', id: 'Abaikan explainability karena akurasi mentah selalu menjadi satu-satunya kriteria di perbankan teregulasi.' },
+      { en: 'Prioritize explainability and transparency by selecting the interpretable model (or adding robust explainability controls), because adverse credit decisions must be justifiable to customers and regulators.', id: 'Prioritaskan explainability dan transparency dengan memilih model yang dapat dijelaskan (atau menambah kontrol explainability kuat), karena keputusan penolakan kredit wajib dapat dipertanggungjawabkan ke nasabah dan regulator.' },
+      { en: 'Deploy the black-box model and instruct staff to tell rejected applicants the decision was random.', id: 'Terapkan model black-box dan minta staf memberi tahu nasabah yang ditolak bahwa keputusannya acak.' },
+      { en: 'Eliminate all credit underwriting checks and approve every loan automatically.', id: 'Hapus semua pemeriksaan underwriting kredit dan setujui semua pinjaman otomatis.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Navigating tradeoffs between business/technical metrics and Responsible AI requires putting explainability, compliance, and customer trust first in high-stakes regulated decisions such as credit lending.',
+      id: 'Menavigasi tradeoff antara metrik teknis/bisnis dan Responsible AI menuntut prioritas pada explainability, kepatuhan, dan kepercayaan pelanggan pada keputusan berisiko tinggi dan teregulasi seperti kredit.'
+    },
+    wrong: [
+      { en: 'In regulated lending, inability to explain adverse decisions violates compliance rules and erodes customer trust.', id: 'Di perbankan teregulasi, ketidakmampuan menjelaskan penolakan melanggar kepatuhan dan merusak kepercayaan nasabah.' },
+      { en: '', id: '' },
+      { en: 'Telling applicants decisions are random damages credibility and violates consumer protection norms.', id: 'Memberi tahu pemohon bahwa keputusan bersifat acak merusak kredibilitas dan melanggar perlindungan konsumen.' },
+      { en: 'Approving every loan blindly exposes the bank to catastrophic default losses.', id: 'Menyetujui semua pinjaman secara membabi buta memicu risiko gagal bayar besar bagi bank.' }
+    ],
+    keywords: [
+      ['explain exact rejection reasons to applicants and regulators', 'alasan keputusan bisa dijelaskan', 'Prinsip Explainability & Transparency'],
+      ['opaque black box', 'tradeoff akurasi vs explainability', 'Utamakan explainability di keputusan berisiko tinggi']
+    ],
+    tip: {
+      en: 'High-stakes regulated decisions (credit, hiring, healthcare) → explainability and compliance outweigh minor raw accuracy gains.',
+      id: 'Keputusan teregulasi berisiko tinggi (kredit, HR, medis) → explainability & kepatuhan lebih penting dari selisih akurasi kecil.'
+    }
+  },
+  {
+    id: 'aib-d3-02',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A product team wants to rush a customer-facing GenAI financial advisor to market next week and proposes doing ethics, privacy, and bias reviews three months after launch once user volume grows. Why should the AI Business Strategist reject this schedule?',
+      id: 'Sebuah tim produk ingin terburu-buru meluncurkan penasihat keuangan GenAI untuk pelanggan minggu depan dan mengusulkan tinjauan etika, privasi, serta bias dilakukan tiga bulan pasca-peluncuran setelah volume pengguna besar. Mengapa AI Business Strategist harus menolak jadwal ini?'
+    },
+    options: [
+      { en: 'Because Responsible AI checks can only be performed after a system has 1 million users.', id: 'Karena pemeriksaan Responsible AI baru bisa dilakukan setelah sistem punya 1 juta pengguna.' },
+      { en: 'Because delaying ethics reviews lowers token limits permanently.', id: 'Karena menunda tinjauan etika menurunkan batas token secara permanen.' },
+      { en: 'Because Responsible AI requires governance by design—embedding privacy, fairness, safety, and compliance controls into project planning before launch rather than bolting them on after harm occurs.', id: 'Karena Responsible AI menuntut governance by design—menanamkan kontrol privasi, fairness, safety, dan kepatuhan sejak perencanaan proyek sebelum peluncuran, bukan ditempel belakangan setelah kerugian terjadi.' },
+      { en: 'Because financial advisors are legally prohibited from using any cloud infrastructure.', id: 'Karena penasihat keuangan dilarang secara hukum memakai infrastruktur cloud apa pun.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Governance by design means integrating Responsible AI practices during initial project planning and design. Waiting until after launch risks regulatory breaches, customer harm, brand damage, and costly rework.',
+      id: 'Governance by design berarti mengintegrasikan praktik Responsible AI sejak perencanaan dan desain awal proyek. Menunggu sampai pasca-peluncuran berisiko memicu pelanggaran regulasi, kerugian pelanggan, rusaknya reputasi, dan perbaikan mahal.'
+    },
+    wrong: [
+      { en: 'Responsible AI reviews must start before launch, regardless of user count.', id: 'Tinjauan Responsible AI wajib dimulai sebelum peluncuran, berapa pun jumlah penggunanya.' },
+      { en: 'Ethics reviews are governance controls and do not alter technical token limits.', id: 'Tinjauan etika adalah kontrol tata kelola dan tidak mengubah batas token teknis.' },
+      { en: '', id: '' },
+      { en: 'Financial firms widely use governed cloud AI with proper security and compliance controls.', id: 'Perusahaan keuangan luas menggunakan AI cloud terkelola dengan kontrol keamanan dan kepatuhan yang tepat.' }
+    ],
+    keywords: [
+      ['three months after launch', 'tata kelola ditempel belakangan', 'Bertentangan dengan Governance by design'],
+      ['customer-facing GenAI financial advisor', 'use case berisiko tinggi', 'Wajib pasang kontrol sejak perencanaan proyek']
+    ],
+    tip: {
+      en: 'Governance by design = integrate Responsible AI during project planning, never bolt it on after launch.',
+      id: 'Governance by design = masukkan Responsible AI sejak perencanaan proyek, jangan ditempel setelah launch.'
+    }
+  },
+  {
+    id: 'aib-d3-03',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A healthcare system deploys a GenAI triage assistant to help patients navigate clinic services. Under what condition is human-in-the-loop oversight with clear escalation criteria essential?',
+      id: 'Sebuah jaringan kesehatan menerapkan asisten triase GenAI untuk membantu pasien menavigasi layanan klinik. Dalam kondisi apa pengawasan human-in-the-loop dengan kriteria eskalasi jelas bersifat wajib?'
+    },
+    options: [
+      { en: 'Only when the clinic website changes its background color.', id: 'Hanya ketika situs klinik mengganti warna latar belakang.' },
+      { en: 'Never, because GenAI guardrails eliminate all clinical uncertainty.', id: 'Tidak pernah, karena guardrails GenAI menghapus seluruh ketidakpastian klinis.' },
+      { en: 'Only when the assistant answers basic parking-hour questions.', id: 'Hanya ketika asisten menjawab pertanyaan sederhana soal jam parkir.' },
+      { en: 'Whenever patient messages describe urgent symptoms, medical advice requests, low model confidence, or ambiguous edge cases—triggering immediate escalation to a qualified clinician.', id: 'Setiap kali pesan pasien menyebut gejala darurat, permintaan saran medis, tingkat keyakinan model rendah, atau kasus khusus yang ambigu—memicu eskalasi segera ke tenaga medis berkualifikasi.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'High-stakes scenarios affecting human safety, health, legal rights, or financial wellbeing require human-in-the-loop safeguards with explicit escalation criteria when risk or uncertainty arises.',
+      id: 'Skenario berisiko tinggi yang menyangkut keselamatan manusia, kesehatan, hak hukum, atau keuangan mewajibkan pengaman human-in-the-loop dengan kriteria eskalasi tegas saat muncul risiko atau ketidakpastian.'
+    },
+    wrong: [
+      { en: 'Visual styling changes pose no clinical safety risk.', id: 'Perubahan tampilan visual tidak menimbulkan risiko keselamatan klinis.' },
+      { en: 'Guardrails reduce risk but cannot replace licensed clinicians for urgent or medical-advice scenarios.', id: 'Guardrails menekan risiko tetapi tidak dapat menggantikan tenaga medis berlisensi untuk kasus darurat atau saran medis.' },
+      { en: 'Routine parking hours are low-risk informational queries; clinical urgency is where human escalation is vital.', id: 'Jam parkir adalah info berisiko rendah; kondisi medis daruratlah yang mewajibkan eskalasi manusia.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['GenAI triage assistant', 'konteks kesehatan berisiko tinggi', 'Wajib human-in-the-loop'],
+      ['escalation criteria', 'aturan kapan alihkan ke manusia', 'Gejala darurat, saran medis & confidence rendah']
+    ],
+    tip: {
+      en: 'High-stakes health/legal/financial cases or low confidence → mandatory human-in-the-loop + clear escalation criteria.',
+      id: 'Kasus kesehatan/hukum/keuangan berisiko tinggi atau confidence rendah → wajib human-in-the-loop + kriteria eskalasi jelas.'
+    }
+  },
+  {
+    id: 'aib-d3-04',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A compliance officer asks for official transparency documentation explaining the intended use cases, limitations, and responsible-use guidance for an AWS AI service before approving it for enterprise deployment. Which AWS resource directly provides this?',
+      id: 'Seorang petugas compliance meminta dokumentasi transparansi resmi yang menjelaskan tujuan penggunaan, keterbatasan, serta panduan penggunaan bertanggung jawab sebuah layanan AI AWS sebelum menyetujuinya untuk produksi perusahaan. Sumber daya AWS mana yang langsung menyediakannya?'
+    },
+    options: [
+      { en: 'AWS AI Service Cards', id: 'AWS AI Service Cards' },
+      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' },
+      { en: 'AWS Budgets', id: 'AWS Budgets' },
+      { en: 'AWS Marketplace invoicing portal', id: 'Portal faktur AWS Marketplace' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS AI Service Cards are AWS transparency documentation detailing intended use cases, limitations, and responsible AI design considerations for AWS AI services.',
+      id: 'AWS AI Service Cards adalah dokumentasi transparansi resmi AWS yang merinci tujuan penggunaan, keterbatasan, dan pertimbangan desain Responsible AI untuk layanan AI AWS.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Pricing Calculator estimates cloud costs, not service limitations or responsible-use transparency.', id: 'AWS Pricing Calculator memperkirakan biaya cloud, bukan keterbatasan layanan atau transparansi penggunaan bertanggung jawab.' },
+      { en: 'AWS Budgets sends spending threshold notifications rather than responsible AI documentation.', id: 'AWS Budgets mengirim notifikasi ambang pengeluaran, bukan dokumentasi Responsible AI.' },
+      { en: 'Marketplace billing handles third-party procurement charges, not AWS AI transparency cards.', id: 'Tagihan Marketplace mengurus pengadaan pihak ketiga, bukan kartu transparansi AI AWS.' }
+    ],
+    keywords: [
+      ['official transparency documentation', 'dokumentasi transparansi resmi', 'AWS AI Service Cards'],
+      ['intended use cases, limitations, and responsible-use guidance', 'tujuan pakai, batas & panduan bertanggung jawab', 'Isi utama AWS AI Service Cards']
+    ],
+    tip: {
+      en: 'Transparency documentation for AWS AI services (intended uses, limitations, responsible use) → AWS AI Service Cards.',
+      id: 'Dokumentasi transparansi layanan AI AWS (tujuan pakai, batas, panduan etis) → AWS AI Service Cards.'
+    }
+  },
+  {
+    id: 'aib-d3-05',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A telecom company deploys a customer chatbot on Amazon Bedrock and wants automated safeguards that block hateful language, prevent the bot from offering unauthorized investment or legal advice (denied topics), mask customer personal information (PII), and check whether responses stay grounded in retrieved policy documents. Which AWS capability addresses these safeguards?',
+      id: 'Sebuah perusahaan telekomunikasi menjalankan chatbot pelanggan di Amazon Bedrock dan menginginkan pengaman otomatis yang memblokir ujaran kebencian, mencegah bot memberi saran investasi atau hukum tak sah (denied topics), menyamarkan data pribadi pelanggan (PII), serta memeriksa apakah jawaban tetap berbasis dokumen kebijakan. Kapabilitas AWS mana yang memenuhi kebutuhan ini?'
+    },
+    options: [
+      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' },
+      { en: 'Amazon Bedrock Guardrails', id: 'Amazon Bedrock Guardrails' },
+      { en: 'Amazon Quick', id: 'Amazon Quick' },
+      { en: 'ISO/IEC 23053', id: 'ISO/IEC 23053' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Bedrock Guardrails provides configurable safeguards for harmful content filtering, denied topics, PII redaction, and contextual grounding checks to help detect and block hallucinations.',
+      id: 'Amazon Bedrock Guardrails menyediakan pagar pengaman yang dapat dikonfigurasi untuk penyaringan konten berbahaya, topik terlarang (denied topics), penyamaran PII, dan pemeriksaan contextual grounding untuk mendeteksi halusinasi.'
+    },
+    wrong: [
+      { en: 'AWS Cost Explorer analyzes billing trends and does not filter GenAI prompts or responses.', id: 'AWS Cost Explorer menganalisis tren tagihan dan tidak menyaring prompt atau respons GenAI.' },
+      { en: '', id: '' },
+      { en: 'Amazon Quick is a business analytics workspace, not a runtime GenAI safety filter.', id: 'Amazon Quick adalah ruang kerja analitik bisnis, bukan filter keselamatan GenAI saat runtime.' },
+      { en: 'ISO/IEC 23053 is an international framework document for ML AI systems, not an automated runtime guardrail.', id: 'ISO/IEC 23053 adalah dokumen standar framework sistem AI ML, bukan guardrail runtime otomatis.' }
+    ],
+    keywords: [
+      ['block hateful language, prevent the bot from offering unauthorized investment', 'filter konten berbahaya & denied topics', 'Amazon Bedrock Guardrails'],
+      ['mask customer personal information (PII), and check whether responses stay grounded', 'redaksi PII & contextual grounding', 'Fitur inti Amazon Bedrock Guardrails']
+    ],
+    tip: {
+      en: 'Filter toxic content + denied topics + PII redaction + hallucination grounding on Bedrock → Amazon Bedrock Guardrails.',
+      id: 'Filter konten berbahaya + denied topics + sensor PII + cek grounding halusinasi → Amazon Bedrock Guardrails.'
+    }
+  },
+  {
+    id: 'aib-d3-06',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An e-commerce company deploys a customer support chatbot, and customers complain they thought they were chatting with a human agent until the bot gave an odd reply. Which Responsible AI dimension was primarily neglected?',
+      id: 'Sebuah perusahaan e-commerce meluncurkan chatbot layanan pelanggan, lalu pelanggan mengeluh karena mengira sedang mengobrol dengan agen manusia sampai bot memberi jawaban aneh. Dimensi Responsible AI mana yang terutama diabaikan?'
+    },
+    options: [
+      { en: 'Token efficiency', id: 'Efisiensi token' },
+      { en: 'Batch inference discounting', id: 'Diskon batch inference' },
+      { en: 'Transparency—clearly disclosing to users when they are interacting with an AI system and what its limitations are', id: 'Transparency—secara jelas memberi tahu pengguna bahwa mereka sedang berinteraksi dengan sistem AI beserta keterbatasannya' },
+      { en: 'Provisioned Throughput', id: 'Provisioned Throughput' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Transparency requires clearly informing customers when they are interacting with an AI system rather than a human, along with how to reach human support when needed.',
+      id: 'Transparency menuntut keterbukaan yang jelas kepada pelanggan saat mereka berinteraksi dengan sistem AI alih-alih manusia, serta cara terhubung ke petugas manusia bila dibutuhkan.'
+    },
+    wrong: [
+      { en: 'Token efficiency relates to cost and prompt length, not disclosing AI interaction to users.', id: 'Efisiensi token berkaitan dengan biaya dan panjang prompt, bukan keterbukaan interaksi AI ke pengguna.' },
+      { en: 'Batch inference is a Bedrock pricing option for offline bulk processing.', id: 'Batch inference adalah opsi harga Bedrock untuk pemrosesan massal offline.' },
+      { en: '', id: '' },
+      { en: 'Provisioned Throughput reserves dedicated Bedrock capacity and does not address user disclosure.', id: 'Provisioned Throughput memesan kapasitas terdedikasi Bedrock dan tidak terkait keterbukaan ke pengguna.' }
+    ],
+    keywords: [
+      ['thought they were chatting with a human agent', 'tidak ada pemberitahuan interaksi AI', 'Pelanggaran dimensi Transparency'],
+      ['Responsible AI dimension', '6 pilar Responsible AI', 'Transparency = terbuka soal pemakaian AI']
+    ],
+    tip: {
+      en: 'Users must know when they are interacting with AI → Transparency.',
+      id: 'Pengguna wajib tahu saat berinteraksi dengan AI → Transparency.'
+    }
+  },
+  {
+    id: 'aib-d3-07',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A retail company tests its voice ordering assistant in quiet conference rooms, where it performs well. After launch, noisy store environments, regional accents, and minor typos cause frequent misorders. Which Responsible AI dimension needs strengthening?',
+      id: 'Sebuah perusahaan ritel menguji asisten pemesanan suara di ruang rapat tenang dan hasilnya bagus. Setelah diluncurkan, lingkungan toko yang bising, aksen daerah, dan salah ketik ringan menyebabkan sering salah pesanan. Dimensi Responsible AI mana yang perlu diperkuat?'
+    },
+    options: [
+      { en: 'Cost Explorer reporting', id: 'Pelaporan Cost Explorer' },
+      { en: 'Build-buy-partner procurement', id: 'Pengadaan build-buy-partner' },
+      { en: 'Intellectual property licensing', id: 'Lisensi hak kekayaan intelektual' },
+      { en: 'Robustness (and inclusivity/fairness across diverse accents)—ensuring the AI system performs reliably under noisy, unexpected, or varied real-world inputs', id: 'Robustness (dan inklusivitas/fairness lintas aksen beragam)—memastikan sistem AI bekerja andal di bawah input dunia nyata yang bising, tak terduga, atau bervariasi' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Robustness means an AI system operates reliably across messy, noisy, or unexpected real-world conditions, and testing across diverse accents also supports fairness and inclusivity.',
+      id: 'Robustness berarti sistem AI bekerja andal menghadapi kondisi dunia nyata yang bising atau tak terduga, dan pengujian lintas aksen beragam juga mendukung fairness dan inklusivitas.'
+    },
+    wrong: [
+      { en: 'Cost reporting tracks spend rather than input resilience in noisy environments.', id: 'Pelaporan biaya melacak pengeluaran, bukan ketangguhan input di lingkungan bising.' },
+      { en: 'Procurement models do not directly address model resilience to real-world audio noise.', id: 'Model pengadaan tidak langsung memperbaiki ketahanan model terhadap kebisingan suara.' },
+      { en: 'IP licensing governs copyright ownership rather than audio robustness.', id: 'Lisensi IP mengatur kepemilikan hak cipta, bukan ketahanan audio.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['noisy store environments, regional accents, and minor typos', 'input dunia nyata tak ideal & beragam', 'Dimensi Robustness (+ fairness/inclusivity)'],
+      ['frequent misorders', 'performa tidak stabil di kondisi nyata', 'Butuh pengujian & penguatan Robustness']
+    ],
+    tip: {
+      en: 'AI stays reliable despite noisy, unexpected, or messy real-world inputs → Robustness.',
+      id: 'AI tetap andal menghadapi input bising, typo, atau kondisi dunia nyata tak terduga → Robustness.'
+    }
+  },
+  {
+    id: 'aib-d3-08',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'An HR leader tests a resume-screening AI tool and discovers it systematically scores qualified female applicants lower than equally qualified male applicants for technical management roles. Which Responsible AI dimension is violated, and what should leadership do immediately?',
+      id: 'Seorang pemimpin HR menguji alat AI penyaringan CV dan menemukan sistem secara sistematis memberi skor lebih rendah pada pelamar perempuan yang setara kualifikasinya dibanding pelamar laki-laki untuk peran manajer teknis. Dimensi Responsible AI mana yang dilanggar, dan apa tindakan segera pimpinan?'
+    },
+    options: [
+      { en: 'Fairness is violated; halt automated deployment, investigate training data and features for historical bias, apply remediation, and enforce human-in-the-loop hiring review.', id: 'Fairness dilanggar; hentikan penerapan otomatis, investigasi data latih dan fitur dari bias historis, lakukan remediasi, serta terapkan tinjauan rekrutmen human-in-the-loop.' },
+      { en: 'Privacy is the only concern; launch the tool anyway because screening speed is higher.', id: 'Privasi adalah satu-satunya masalah; tetap luncurkan alatnya karena kecepatan penyaringan lebih tinggi.' },
+      { en: 'Keep the tool running unchanged because historical hiring patterns must never be questioned.', id: 'Biarkan alat tetap jalan tanpa perubahan karena pola rekrutmen historis tidak boleh dipertanyakan.' },
+      { en: 'Increase prompt length so the tool writes longer rejection emails.', id: 'Perpanjang prompt agar alat menulis email penolakan lebih panjang.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Systematic unequal scoring of equally qualified demographic groups violates Fairness. In high-risk HR hiring, leadership must pause deployment, remediate biased historical data/features, and ensure human oversight.',
+      id: 'Penilaian timpang secara sistematis terhadap kelompok demografis berkualifikasi setara melanggar Fairness. Pada rekrutmen HR berisiko tinggi, pimpinan wajib menghentikan peluncuran, membenahi bias data/fitur historis, dan memastikan pengawasan manusia.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Deploying a demonstrably discriminatory hiring system creates severe ethical, legal, and reputational harm.', id: 'Meluncurkan sistem rekrutmen yang terbukti diskriminatif menimbulkan kerugian etika, hukum, dan reputasi berat.' },
+      { en: 'Historical hiring records often encode past human bias and must be audited and corrected, not blindly repeated.', id: 'Catatan rekrutmen historis sering menyimpan bias masa lalu sehingga wajib diaudit dan diperbaiki.' },
+      { en: 'Longer rejection emails do not fix unfair scoring bias.', id: 'Email penolakan lebih panjang tidak memperbaiki bias penilaian yang tidak adil.' }
+    ],
+    keywords: [
+      ['systematically scores qualified female applicants lower', 'diskriminasi antar kelompok demografis', 'Pelanggaran Fairness'],
+      ['resume-screening AI tool', 'keputusan HR berisiko tinggi', 'Hentikan launch + audit bias + human-in-the-loop']
+    ],
+    tip: {
+      en: 'Unequal treatment of demographic groups = Fairness violation → stop, remediate bias, keep humans in the loop.',
+      id: 'Perlakuan timpang antar kelompok demografis = pelanggaran Fairness → hentikan, perbaiki bias, jaga human-in-the-loop.'
+    }
+  },
+  {
+    id: 'aib-d3-09',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A marketing director wants to upload raw customer purchase logs containing names, home addresses, and phone numbers into a new AI pilot without masking or consent review so the pilot finishes two days earlier. How should an AI strategist advise on this tradeoff?',
+      id: 'Seorang direktur marketing ingin mengunggah log pembelian pelanggan mentah berisi nama, alamat rumah, dan nomor telepon ke pilot AI baru tanpa penyamaran atau tinjauan persetujuan agar pilot selesai dua hari lebih cepat. Bagaimana AI strategist harus memberi saran atas tradeoff ini?'
+    },
+    options: [
+      { en: 'Approve the raw upload because saving two days on a pilot outweighs customer privacy.', id: 'Setujui unggahan mentah karena menghemat dua hari pada pilot lebih penting daripada privasi pelanggan.' },
+      { en: 'Uphold Privacy by design—anonymize or mask unnecessary PII, verify customer consent and access controls before data enters the pilot, even if it adds two days to the timeline.', id: 'Tegakkan Privacy by design—anonimkan atau samarkan PII yang tidak perlu, verifikasi persetujuan pelanggan dan kontrol akses sebelum data masuk pilot, meskipun menambah dua hari jadwal.' },
+      { en: 'Post the raw log on a public website so external developers can help clean it faster.', id: 'Unggah log mentah ke situs publik agar developer eksternal bisa membantu membersihkannya lebih cepat.' },
+      { en: 'Only protect customer privacy after a regulator launches an investigation.', id: 'Baru lindungi privasi pelanggan setelah regulator memulai investigasi.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Privacy must not be sacrificed for minor schedule savings. Data minimization, PII masking/anonymization, and consent verification before pilot ingestion protect customers and prevent compliance violations.',
+      id: 'Privasi tidak boleh dikorbankan demi penghematan jadwal kecil. Minimisasi data, penyamaran/anonimisasi PII, dan verifikasi persetujuan sebelum data masuk pilot melindungi pelanggan sekaligus mencegah pelanggaran kepatuhan.'
+    },
+    wrong: [
+      { en: 'Two days of pilot speed is never worth exposing customer PII and violating privacy rules.', id: 'Kecepatan dua hari tidak sebanding dengan risiko kebocoran PII pelanggan dan pelanggaran privasi.' },
+      { en: '', id: '' },
+      { en: 'Posting raw customer PII publicly causes an immediate severe data breach.', id: 'Mempublikasikan PII pelanggan secara terbuka memicu kebocoran data berat seketika.' },
+      { en: 'Waiting for regulatory enforcement contradicts governance by design and risks heavy penalties and lost trust.', id: 'Menunggu tindakan regulator bertentangan dengan governance by design dan merusak kepercayaan.' }
+    ],
+    keywords: [
+      ['names, home addresses, and phone numbers', 'data pribadi pelanggan (PII)', 'Prinsip Privacy'],
+      ['finishes two days earlier', 'tradeoff kecepatan vs privasi', 'Utamakan Privacy by design & penyamaran PII']
+    ],
+    tip: {
+      en: 'Never trade customer Privacy (PII protection & consent) for minor pilot speedups.',
+      id: 'Jangan pernah korbankan Privasi pelanggan (proteksi PII & izin) demi sedikit percepatan jadwal.'
+    }
+  },
+  {
+    id: 'aib-d3-10',
+    domain: 3,
+    task: '3.1',
+    q: {
+      en: 'A youth education platform integrates a GenAI tutor for teenagers. Leadership wants strict protections ensuring the tutor never outputs self-harm encouragement, violent instructions, or abusive language. Which Responsible AI dimension is the primary focus here?',
+      id: 'Sebuah platform pendidikan remaja mengintegrasikan tutor GenAI bagi pelajar. Pimpinan menginginkan perlindungan ketat agar tutor tidak pernah mengeluarkan dorongan menyakiti diri, instruksi kekerasan, atau bahasa kasar. Dimensi Responsible AI mana yang menjadi fokus utama di sini?'
+    },
+    options: [
+      { en: 'Cost optimization', id: 'Optimasi biaya' },
+      { en: 'Lagging ROI measurement', id: 'Pengukuran ROI lagging' },
+      { en: 'Data silos consolidation', id: 'Konsolidasi data silos' },
+      { en: 'Safety—preventing harmful, abusive, or dangerous outputs through strong guardrails, red-teaming, and human escalation', id: 'Safety—mencegah output berbahaya, kasar, atau mengancam keselamatan melalui guardrails kuat, pengujian risiko, dan eskalasi manusia' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Safety ensures AI systems do not generate harmful, dangerous, or abusive outputs—especially critical for vulnerable audiences like minors—using guardrails, safety testing, and human escalation.',
+      id: 'Safety memastikan sistem AI tidak menghasilkan output berbahaya, mengancam, atau kasar—sangat krusial bagi audiens rentan seperti remaja—melalui guardrails, uji keselamatan, dan eskalasi manusia.'
+    },
+    wrong: [
+      { en: 'Cost optimization manages cloud spend rather than preventing dangerous content.', id: 'Optimasi biaya mengelola pengeluaran cloud, bukan mencegah konten berbahaya.' },
+      { en: 'ROI measurement tracks financial return rather than user harm prevention.', id: 'Pengukuran ROI melacak imbal hasil finansial, bukan pencegahan bahaya pengguna.' },
+      { en: 'Data silos consolidation connects isolated databases rather than enforcing content safety.', id: 'Konsolidasi data silos menyatukan database terpisah, bukan menegakkan keselamatan konten.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['never outputs self-harm encouragement, violent instructions, or abusive language', 'pencegahan konten berbahaya', 'Dimensi Safety'],
+      ['youth education platform', 'pengguna rentan (remaja)', 'Guardrails ketat + human escalation']
+    ],
+    tip: {
+      en: 'Preventing harmful, toxic, or dangerous AI outputs → Safety (enforced via guardrails & oversight).',
+      id: 'Mencegah output AI berbahaya, kasar, atau mengancam keselamatan → Safety (via guardrails & pengawasan).'
+    }
+  },
+  {
+    id: 'aib-d3-11',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A global enterprise wants to form an AI Governance Committee to oversee all enterprise AI initiatives. The CIO suggests staffing it solely with IT infrastructure managers so approvals move faster. Why is this governance structure flawed?',
+      id: 'Sebuah perusahaan global ingin membentuk Komite Tata Kelola AI untuk mengawasi seluruh inisiatif AI. CIO mengusulkan anggotanya cukup manajer infrastruktur IT saja agar persetujuan lebih cepat. Mengapa struktur tata kelola ini cacat?'
+    },
+    options: [
+      { en: 'Effective AI governance requires cross-functional representation—including business leaders, technical experts, legal, compliance, security, and risk—with clear accountability across each domain.', id: 'Tata kelola AI yang efektif membutuhkan representasi lintas fungsi—termasuk pemimpin bisnis, pakar teknis, legal, compliance, keamanan, dan risiko—dengan akuntabilitas jelas di tiap bidang.' },
+      { en: 'IT managers should be excluded completely from AI governance committees.', id: 'Manajer IT harus dikeluarkan sepenuhnya dari komite tata kelola AI.' },
+      { en: 'AI governance committees should only consist of external marketing agencies.', id: 'Komite tata kelola AI seharusnya hanya diisi agensi marketing eksternal.' },
+      { en: 'Governance committees are unnecessary once a company subscribes to AWS.', id: 'Komite tata kelola tidak perlu lagi begitu perusahaan berlangganan AWS.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Enterprise AI risks span legal compliance, ethics, business impact, data security, and operations. A single-function IT committee misses regulatory, ethical, and business accountability blind spots.',
+      id: 'Risiko AI perusahaan mencakup kepatuhan hukum, etika, dampak bisnis, keamanan data, dan operasi. Komite satu fungsi (IT saja) akan melewatkan titik buta regulasi, etika, dan akuntabilitas bisnis.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'IT and technical leaders are vital members of the committee, but alongside business, legal, compliance, and risk leaders.', id: 'Pemimpin IT dan teknis tetap anggota penting komite, namun harus bersama bisnis, legal, compliance, dan risiko.' },
+      { en: 'External marketing agencies cannot hold internal enterprise compliance and governance accountability.', id: 'Agensi marketing eksternal tidak bisa memegang akuntabilitas kepatuhan dan tata kelola internal perusahaan.' },
+      { en: 'Under the AWS Shared Responsibility Model, customers still own internal AI governance, data, and responsible-use decisions.', id: 'Di bawah AWS Shared Responsibility Model, pelanggan tetap bertanggung jawab atas tata kelola AI internal, data, dan keputusan responsible use.' }
+    ],
+    keywords: [
+      ['AI Governance Committee', 'struktur tata kelola AI', 'Wajib representasi lintas fungsi & akuntabilitas jelas'],
+      ['staffing it solely with IT infrastructure managers', 'hanya satu fungsi (silo IT)', 'Melewatkan sudut pandang bisnis, legal & compliance']
+    ],
+    tip: {
+      en: 'AI governance must be cross-functional (business + tech + legal + compliance + security/risk) with clear accountability.',
+      id: 'Tata kelola AI wajib lintas fungsi (bisnis + teknis + legal + compliance + keamanan/risiko) dengan akuntabilitas jelas.'
+    }
+  },
+  {
+    id: 'aib-d3-12',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A business executive assumes that because the company builds its customer-facing GenAI app on Amazon Bedrock, AWS is automatically responsible for reviewing model outputs for accuracy, setting employee access controls, and ensuring customer prompts comply with privacy regulations. Which statement accurately reflects the AWS Shared Responsibility Model for AI?',
+      id: 'Seorang eksekutif bisnis berasumsi bahwa karena perusahaan membangun aplikasi GenAI pelanggan di Amazon Bedrock, AWS otomatis bertanggung jawab memeriksa akurasi output model, mengatur kontrol akses karyawan, dan memastikan prompt pelanggan patuh aturan privasi. Pernyataan mana yang akurat mencerminkan AWS Shared Responsibility Model untuk AI?'
+    },
+    options: [
+      { en: 'AWS owns 100% of customer prompts, access policies, and regulatory compliance for managed AI services.', id: 'AWS menanggung 100% prompt pelanggan, kebijakan akses, dan kepatuhan regulasi pada layanan AI terkelola.' },
+      { en: 'AWS secures the underlying cloud infrastructure and managed AI services, while the customer remains responsible for its data, prompts, access controls, model selection/usage, output review, and responsible-use decisions.', id: 'AWS mengamankan infrastruktur cloud dasar dan layanan AI terkelola, sedangkan pelanggan tetap bertanggung jawab atas data, prompt, kontrol akses, pemilihan/pemakaian model, peninjauan output, dan keputusan penggunaan bertanggung jawab.' },
+      { en: 'Customers are responsible for physical data center security guards, while AWS reviews every business contract.', id: 'Pelanggan bertanggung jawab atas keamanan fisik data center, sementara AWS meninjau setiap kontrak bisnis.' },
+      { en: 'Shared responsibility only applies to traditional databases and does not apply to AI workloads.', id: 'Shared responsibility hanya berlaku untuk database tradisional dan tidak berlaku untuk beban kerja AI.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'In the AWS Shared Responsibility Model for AI, AWS secures the cloud infrastructure and managed services, while the customer owns data, prompts, access control, model choice/usage, output verification, and responsible-use governance.',
+      id: 'Pada AWS Shared Responsibility Model untuk AI, AWS mengamankan infrastruktur cloud dan layanan terkelola, sedangkan pelanggan memegang tanggung jawab atas data, prompt, kontrol akses, pilihan/pemakaian model, tinjauan output, dan tata kelola penggunaan bertanggung jawab.'
+    },
+    wrong: [
+      { en: 'Using a managed service reduces infrastructure burden but never transfers customer data, access, or output accountability to AWS.', id: 'Memakai layanan terkelola meringankan beban infrastruktur, tetapi tidak memindahkan tanggung jawab data, akses, atau output ke AWS.' },
+      { en: '', id: '' },
+      { en: 'Physical data center security belongs to AWS, while business output review belongs to the customer.', id: 'Keamanan fisik data center adalah tugas AWS, sedangkan peninjauan output bisnis adalah tugas pelanggan.' },
+      { en: 'The shared responsibility model applies squarely to AI workloads on AWS.', id: 'Model tanggung jawab bersama berlaku penuh pada seluruh beban kerja AI di AWS.' }
+    ],
+    keywords: [
+      ['AWS Shared Responsibility Model for AI', 'pembagian tanggung jawab AI di AWS', 'AWS: infra & managed service; Customer: data, prompt, akses, output'],
+      ['reviewing model outputs for accuracy, setting employee access controls', 'kontrol akses & tinjauan output', 'Selalu tanggung jawab pelanggan']
+    ],
+    tip: {
+      en: 'AWS Shared Responsibility for AI: AWS = infrastructure & managed services; Customer = data, prompts, access, model choice/usage, output review & responsible use.',
+      id: 'Shared Responsibility AI: AWS = infra & managed services; Pelanggan = data, prompt, akses, pilih/pakai model, review output & responsible use.'
+    }
+  },
+  {
+    id: 'aib-d3-13',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A Chief Risk Officer adopts the NIST AI Risk Management Framework (NIST AI RMF) to structure enterprise AI risk governance across the entire lifecycle. What are the four core functions of the NIST AI RMF?',
+      id: 'Seorang Chief Risk Officer mengadopsi NIST AI Risk Management Framework (NIST AI RMF) untuk menata tata kelola risiko AI perusahaan di seluruh siklus hidup. Apa empat fungsi inti dari NIST AI RMF?'
+    },
+    options: [
+      { en: 'Envision, Experiment, Launch, Scale', id: 'Envision, Experiment, Launch, Scale' },
+      { en: 'Build, Buy, Partner, Retire', id: 'Build, Buy, Partner, Retire' },
+      { en: 'Govern, Map, Measure, Manage', id: 'Govern, Map, Measure, Manage' },
+      { en: 'Prompt, Chunk, Embed, Fine-Tune', id: 'Prompt, Chunk, Embed, Fine-Tune' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The four core functions of the NIST AI RMF are Govern (culture, policies, accountability), Map (context and risk identification), Measure (assessing and tracking risks), and Manage (prioritizing and mitigating risks).',
+      id: 'Empat fungsi inti NIST AI RMF adalah Govern (budaya, kebijakan, akuntabilitas), Map (konteks & identifikasi risiko), Measure (mengukur & melacak risiko), dan Manage (memprioritaskan & memitigasi risiko).'
+    },
+    wrong: [
+      { en: 'Envision, Experiment, Launch, Scale are AI transformation phases in the exam guide, not NIST AI RMF core functions.', id: 'Envision, Experiment, Launch, Scale adalah fase transformasi AI di exam guide, bukan fungsi inti NIST AI RMF.' },
+      { en: 'Build, Buy, Partner are procurement strategy options rather than NIST AI RMF functions.', id: 'Build, Buy, Partner adalah opsi strategi pengadaan, bukan fungsi NIST AI RMF.' },
+      { en: '', id: '' },
+      { en: 'Prompt, chunk, embed, and fine-tune are GenAI implementation techniques, not NIST AI RMF governance functions.', id: 'Prompt, chunk, embed, dan fine-tune adalah teknik implementasi GenAI, bukan fungsi tata kelola NIST AI RMF.' }
+    ],
+    keywords: [
+      ['NIST AI Risk Management Framework (NIST AI RMF)', 'kerangka manajemen risiko AI NIST', 'Govern, Map, Measure, Manage'],
+      ['four core functions', '4 fungsi inti', 'Govern, Map, Measure, Manage']
+    ],
+    tip: {
+      en: 'NIST AI RMF 4 core functions = Govern, Map, Measure, Manage.',
+      id: '4 fungsi inti NIST AI RMF = Govern, Map, Measure, Manage.'
+    }
+  },
+  {
+    id: 'aib-d3-14',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A multinational retailer has 40 proposed AI use cases ranging from an internal spelling checker to an automated employee promotion scoring system. Applying a risk-based classification framework (such as the risk tiers illustrated in the EU AI Act), how should the governance committee prioritize oversight?',
+      id: 'Sebuah peritel multinasional memiliki 40 usulan use case AI mulai dari pemeriksa ejaan internal hingga sistem skoring promosi karyawan otomatis. Dengan menerapkan kerangka klasifikasi berbasis risiko (seperti tingkatan risiko yang dicontohkan dalam EU AI Act), bagaimana komite tata kelola harus memprioritaskan pengawasan?'
+    },
+    options: [
+      { en: 'Apply identical heavy regulatory audits to both the spelling checker and the promotion scoring system so all projects move equally slowly.', id: 'Terapkan audit regulasi super ketat yang sama persis untuk pemeriksa ejaan maupun sistem promosi agar semua proyek berjalan sama lambatnya.' },
+      { en: 'Approve all 40 use cases immediately without classification so innovation is never slowed.', id: 'Setujui semua 40 use case langsung tanpa klasifikasi agar inovasi tidak pernah melambat.' },
+      { en: 'Prohibit all minimal-risk productivity tools while fast-tracking high-risk HR automation.', id: 'Larang semua alat produktivitas berisiko minimal sambil mempercepat otomasi HR berisiko tinggi.' },
+      { en: 'Classify each use case by risk tier (e.g., unacceptable, high, limited/transparency, minimal)—blocking unacceptable practices, applying strict governance and human oversight to high-risk HR systems, requiring disclosure for limited-risk tools, and streamlining minimal-risk tools.', id: 'Klasifikasikan tiap use case menurut tingkat risiko (mis. unacceptable, high, limited/transparency, minimal)—memblokir praktik unacceptable, menerapkan tata kelola ketat & pengawasan manusia pada sistem HR high-risk, mewajibkan transparansi untuk limited-risk, dan menyederhanakan jalur minimal-risk.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Risk-based classification proportions governance effort to actual impact: banning unacceptable-risk uses, enforcing rigorous oversight on high-risk systems (like HR/employment), adding transparency notices for limited-risk bots, and keeping minimal-risk tools agile.',
+      id: 'Klasifikasi berbasis risiko menyesuaikan tingkat pengawasan dengan dampak nyata: melarang penggunaan unacceptable, menerapkan kontrol ketat pada sistem high-risk (seperti HR/ketenagakerjaan), memberi keterbukaan pada bot limited-risk, dan menjaga alat minimal-risk tetap lincah.'
+    },
+    wrong: [
+      { en: 'Treating a spellchecker the same as an automated promotion scorer creates unnecessary bureaucracy and misallocates compliance resources.', id: 'Memperlakukan pemeriksa ejaan sama ketatnya dengan penilai promosi menciptakan birokrasi tak perlu dan membuang sumber daya compliance.' },
+      { en: 'Rubber-stamping high-risk employment AI without review invites legal and ethical failures.', id: 'Menyetujui AI ketenagakerjaan berisiko tinggi tanpa tinjauan mengundang pelanggaran hukum dan etika.' },
+      { en: 'This completely inverts risk prioritization.', id: 'Ini membalikkan prioritas risiko secara total.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['risk-based classification framework', 'klasifikasi risiko bertingkat', 'Prioritaskan pengawasan sesuai tingkat dampak'],
+      ['EU AI Act', 'contoh tier risiko: unacceptable, high, limited, minimal', 'Kontrol ketat untuk high-risk, lincah untuk minimal-risk']
+    ],
+    tip: {
+      en: 'Risk-based tiers (e.g., unacceptable, high, limited/transparency, minimal) focus strict governance on high-impact systems without choking low-risk tools.',
+      id: 'Tingkatan berbasis risiko (unacceptable, high, limited/transparency, minimal) memfokuskan kontrol ketat pada sistem berdampak tinggi tanpa mencekik alat berisiko rendah.'
+    }
+  },
+  {
+    id: 'aib-d3-15',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'An enterprise launches an internal RAG assistant connected to HR salary tables, board M&A memos, and general office FAQs. During testing, a junior intern asks the assistant for executive bonuses and receives exact confidential figures. What access-control principle failed?',
+      id: 'Sebuah perusahaan meluncurkan asisten RAG internal yang terhubung ke tabel gaji HR, memo M&A dewan, dan FAQ kantor umum. Saat pengujian, seorang mahasiswa magang menanyakan bonus eksekutif dan menerima angka rahasia persis. Prinsip kontrol akses apa yang gagal?'
+    },
+    options: [
+      { en: 'Least-privilege access control and permission-aware data retrieval—the AI system must enforce the exact same user permissions on underlying data sources that apply outside the AI tool.', id: 'Kontrol akses least-privilege dan pengambilan data berbasis izin (permission-aware)—sistem AI wajib menegakkan izin akses pengguna yang sama persis dengan yang berlaku di luar alat AI.' },
+      { en: 'Prompt engineering brevity—the intern prompt should have been longer.', id: 'Keringkasan prompt engineering—prompt anak magang seharusnya lebih panjang.' },
+      { en: 'Batch inference scheduling—salary queries should only run overnight.', id: 'Penjadwalan batch inference—pertanyaan gaji seharusnya hanya jalan malam hari.' },
+      { en: 'Model drift retraining—the LLM forgot executive salaries changed.', id: 'Pelatihan ulang model drift—LLM lupa bahwa gaji eksekutif sudah berubah.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Connecting enterprise repositories to RAG without preserving document-level permissions creates massive internal data exposure. Least-privilege access control ensures users only retrieve data they are authorized to view.',
+      id: 'Menghubungkan repositori perusahaan ke RAG tanpa menjaga izin akses tingkat dokumen memicu kebocoran data internal besar. Kontrol akses least-privilege memastikan pengguna hanya mengambil data yang memang berhak mereka lihat.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Prompt length does not enforce security boundaries over confidential salary records.', id: 'Panjang prompt tidak menegakkan batas keamanan atas catatan gaji rahasia.' },
+      { en: 'Running unauthorized access overnight is still a security breach.', id: 'Akses tidak sah yang dijalankan malam hari tetap merupakan pelanggaran keamanan.' },
+      { en: 'Returning unauthorized confidential salaries is an access-control failure, not model drift.', id: 'Mengembalikan data gaji rahasia tanpa izin adalah kegagalan kontrol akses, bukan model drift.' }
+    ],
+    keywords: [
+      ['junior intern asks the assistant for executive bonuses and receives exact confidential figures', 'kebocoran data lintas hak akses di RAG', 'Kegagalan least-privilege & permission-aware access control'],
+      ['access-control principle', 'keamanan data & izin akses', 'AI tidak boleh melampaui izin asli pengguna']
+    ],
+    tip: {
+      en: 'Enterprise RAG must inherit least-privilege user permissions—never expose restricted HR/board docs to unauthorized staff.',
+      id: 'RAG perusahaan wajib mewarisi izin akses least-privilege—jangan sampai dokumen HR/dewan bocor ke staf tak berwenang.'
+    }
+  },
+  {
+    id: 'aib-d3-16',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A European and North American e-commerce brand operates across multiple jurisdictions with varying privacy and AI transparency rules. What is the best business governance approach to handle multi-region regulatory compliance?',
+      id: 'Sebuah merek e-commerce yang beroperasi di Eropa dan Amerika Utara menghadapi beragam aturan privasi dan transparansi AI lintas yurisdiksi. Pendekatan tata kelola bisnis mana yang terbaik untuk mengelola kepatuhan regulasi multi-wilayah?'
+    },
+    options: [
+      { en: 'Follow only the least strict jurisdiction rules worldwide and wait for complaints.', id: 'Ikuti hanya aturan yurisdiksi paling longgar di seluruh dunia dan tunggu jika ada keluhan.' },
+      { en: 'Partner legal and compliance teams with AI project leads early to map applicable regional regulations, maintain audit documentation, and design baseline controls that meet the strictest applicable standards.', id: 'Libatkan tim legal dan compliance bersama pimpinan proyek AI sejak awal untuk memetakan regulasi tiap wilayah, menjaga dokumentasi audit, dan merancang kontrol dasar yang memenuhi standar berlaku paling ketat.' },
+      { en: 'Delegate all legal interpretation exclusively to junior marketing interns.', id: 'Serahkan seluruh penafsiran hukum khusus kepada anak magang marketing.' },
+      { en: 'Disable audit logs so regulators have fewer documents to review.', id: 'Matikan log audit agar regulator punya lebih sedikit dokumen untuk diperiksa.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Proactive collaboration with legal/compliance, regulatory mapping per jurisdiction, audit documentation, and designing to high baseline compliance standards reduces cross-border legal exposure and rework.',
+      id: 'Kolaborasi proaktif dengan legal/compliance, pemetaan regulasi tiap wilayah, dokumentasi audit, serta desain berbasis standar kepatuhan tinggi menekan risiko hukum lintas negara dan biaya pengerjaan ulang.'
+    },
+    wrong: [
+      { en: 'Following only the loosest rules leaves the business non-compliant in stricter jurisdictions.', id: 'Mengikuti aturan paling longgar saja membuat bisnis melanggar hukum di wilayah yang lebih ketat.' },
+      { en: '', id: '' },
+      { en: 'Regulatory compliance requires qualified legal and compliance leadership.', id: 'Kepatuhan regulasi memerlukan pimpinan legal dan compliance yang berkualifikasi.' },
+      { en: 'Eliminating audit trails prevents demonstrating compliance and worsens regulatory findings.', id: 'Menghilangkan jejak audit membuat perusahaan gagal membuktikan kepatuhan dan memperberat temuan regulator.' }
+    ],
+    keywords: [
+      ['multiple jurisdictions with varying privacy and AI transparency rules', 'kepatuhan regulasi lintas wilayah', 'Libatkan legal/compliance sejak awal + dokumentasi audit'],
+      ['regulatory compliance', 'risiko kepatuhan proses bisnis ber-AI', 'Rancang kontrol sesuai standar ketat yang berlaku']
+    ],
+    tip: {
+      en: 'Multi-region AI compliance → engage legal/compliance early, map regional rules, maintain auditability, design to high standards.',
+      id: 'Kepatuhan AI lintas wilayah → libatkan legal/compliance sejak awal, petakan aturan, jaga jejak audit, desain ke standar tinggi.'
+    }
+  },
+  {
+    id: 'aib-d3-17',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A regulated enterprise is preparing for an external audit of its AI governance program. To demonstrate clear accountability, what should the organization have documented for every high-impact AI system?',
+      id: 'Sebuah perusahaan teregulasi sedang menyiapkan audit eksternal atas program tata kelola AI-nya. Untuk menunjukkan akuntabilitas yang jelas, apa yang harus didokumentasikan organisasi untuk setiap sistem AI berdampak tinggi?'
+    },
+    options: [
+      { en: 'Only the marketing launch slogan and executive kickoff photos', id: 'Hanya slogan peluncuran marketing dan foto kickoff eksekutif' },
+      { en: 'Informal verbal assurances from individual developers with no written records', id: 'Jaminan lisan informal dari developer perorangan tanpa catatan tertulis' },
+      { en: 'Named executive/business risk owners, risk classification tier, data lineage and access policies, approval sign-offs, monitoring metrics, and incident escalation procedures', id: 'Pemilik risiko eksekutif/bisnis yang ditunjuk jelas, tingkat klasifikasi risiko, asal-usul & kebijakan akses data, persetujuan rilis, metrik monitoring, serta prosedur eskalasi insiden' },
+      { en: 'Only the cloud provider public homepage URL', id: 'Hanya URL halaman depan publik penyedia cloud' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Accountable AI governance (aligned with ISO/IEC 42001 and NIST AI RMF) requires clear named ownership, risk tiering, data/access controls, documented approvals, ongoing monitoring records, and escalation paths.',
+      id: 'Tata kelola AI yang akuntabel (selaras ISO/IEC 42001 dan NIST AI RMF) menuntut pemilik yang ditunjuk jelas, klasifikasi risiko, kontrol data/akses, catatan persetujuan, rekaman monitoring rutin, dan jalur eskalasi.'
+    },
+    wrong: [
+      { en: 'Marketing materials provide no governance or audit evidence.', id: 'Materi marketing tidak memberikan bukti tata kelola maupun audit.' },
+      { en: 'Verbal assurances cannot satisfy formal compliance or external audit standards.', id: 'Jaminan lisan tidak dapat memenuhi standar kepatuhan formal maupun audit eksternal.' },
+      { en: '', id: '' },
+      { en: 'A cloud vendor homepage does not document how the customer governs its own AI systems.', id: 'Halaman depan vendor cloud tidak mendokumentasikan bagaimana pelanggan menata kelola sistem AI miliknya sendiri.' }
+    ],
+    keywords: [
+      ['external audit of its AI governance program', 'pembuktian audit tata kelola', 'Dokumentasi menyeluruh & akuntabilitas jelas'],
+      ['clear accountability', 'siapa pemilik risiko & persetujuan', 'Named owners, risk tier, approvals & escalation']
+    ],
+    tip: {
+      en: 'Audit-ready AI accountability = named owners + risk classification + data/access rules + sign-offs + monitoring & escalation.',
+      id: 'Akuntabilitas AI siap audit = pemilik jelas + tier risiko + aturan data/akses + persetujuan + monitoring & eskalasi.'
+    }
+  },
+  {
+    id: 'aib-d3-18',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A company adopts ISO/IEC 42001 as its AI Management System (AIMS) framework while using NIST AI RMF to organize risk activities. How do these two frameworks complement each other for an AI Business Strategist?',
+      id: 'Sebuah perusahaan mengadopsi ISO/IEC 42001 sebagai kerangka AI Management System (AIMS) sambil memakai NIST AI RMF untuk menata aktivitas risiko. Bagaimana kedua kerangka ini saling melengkapi bagi AI Business Strategist?'
+    },
+    options: [
+      { en: 'They contradict each other and cannot be referenced inside the same enterprise.', id: 'Keduanya saling bertentangan dan tidak boleh dipakai bersama dalam satu perusahaan.' },
+      { en: 'Both are exclusively software programming languages for writing Python scripts.', id: 'Keduanya murni bahasa pemrograman untuk menulis skrip Python.' },
+      { en: 'ISO/IEC 42001 replaces all national laws, while NIST AI RMF calculates cloud token discounts.', id: 'ISO/IEC 42001 menggantikan semua hukum nasional, sedangkan NIST AI RMF menghitung diskon token cloud.' },
+      { en: 'ISO/IEC 42001 provides a certifiable organizational management system structure for AI governance, while NIST AI RMF offers practical risk-management lifecycle functions (Govern, Map, Measure, Manage) that reinforce it.', id: 'ISO/IEC 42001 menyediakan struktur sistem manajemen organisasi yang dapat disertifikasi untuk tata kelola AI, sementara NIST AI RMF menawarkan fungsi siklus hidup manajemen risiko praktis (Govern, Map, Measure, Manage) yang memperkuatnya.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'ISO/IEC 42001 establishes a certifiable AIMS for organizational governance and continual improvement, while NIST AI RMF complements it with structured risk lifecycle functions (Govern, Map, Measure, Manage).',
+      id: 'ISO/IEC 42001 membangun AIMS yang dapat disertifikasi untuk tata kelola dan perbaikan berkelanjutan organisasi, sementara NIST AI RMF melengkapinya lewat fungsi siklus risiko terstruktur (Govern, Map, Measure, Manage).'
+    },
+    wrong: [
+      { en: 'Organizations routinely pair ISO/IEC 42001 and NIST AI RMF because they align well on governance and risk management.', id: 'Organisasi rutin memadukan ISO/IEC 42001 dan NIST AI RMF karena keduanya saling selaras pada tata kelola dan manajemen risiko.' },
+      { en: 'Neither is a programming language; both are governance and risk frameworks.', id: 'Keduanya bukan bahasa pemrograman, melainkan kerangka tata kelola dan risiko.' },
+      { en: 'Voluntary standards never supersede statutory law, and NIST AI RMF does not compute cloud billing.', id: 'Standar sukarela tidak pernah menggantikan hukum negara, dan NIST AI RMF tidak menghitung tagihan cloud.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['ISO/IEC 42001', 'standar AIMS certifiable', 'Struktur sistem manajemen tata kelola AI'],
+      ['NIST AI RMF', 'Govern, Map, Measure, Manage', 'Memperkuat manajemen risiko lintas siklus hidup']
+    ],
+    tip: {
+      en: 'ISO/IEC 42001 (certifiable AIMS) + NIST AI RMF (Govern, Map, Measure, Manage) work together smoothly.',
+      id: 'ISO/IEC 42001 (AIMS certifiable) + NIST AI RMF (Govern, Map, Measure, Manage) saling melengkapi.'
+    }
+  },
+  {
+    id: 'aib-d3-19',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'A B2B SaaS provider wants to integrate customer support transcripts into an AI analytics pipeline. To strengthen data security and compliance, what foundational data protection measures should leadership mandate?',
+      id: 'Sebuah penyedia SaaS B2B ingin mengintegrasikan transkrip dukungan pelanggan ke pipeline analitik AI. Untuk memperkuat keamanan data dan kepatuhan, langkah perlindungan data dasar apa yang harus diwajibkan pimpinan?'
+    },
+    options: [
+      { en: 'Enforce encryption of sensitive data, least-privilege role-based access controls, PII redaction/masking where full identifiers are unnecessary, and audit logging of access and usage.', id: 'Terapkan enkripsi data sensitif, kontrol akses berbasis peran least-privilege, penyamaran/redaksi PII saat identitas penuh tidak dibutuhkan, serta pencatatan log audit atas akses dan pemakaian.' },
+      { en: 'Store all transcripts in a single shared folder readable by every contractor and employee.', id: 'Simpan semua transkrip di satu folder bersama yang bisa dibaca semua kontraktor dan karyawan.' },
+      { en: 'Share one administrator password across the entire analytics department for convenience.', id: 'Bagikan satu kata sandi administrator ke seluruh departemen analitik demi kemudahan.' },
+      { en: 'Rely solely on the vendor marketing page without configuring any internal access controls.', id: 'Hanya mengandalkan halaman marketing vendor tanpa mengatur kontrol akses internal apa pun.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Securing enterprise AI pipelines requires defense-in-depth data controls: encryption, least-privilege access, PII minimization/redaction, and auditability—all core customer duties under shared responsibility.',
+      id: 'Mengamankan pipeline AI perusahaan menuntut kontrol data berlapis: enkripsi, akses least-privilege, minimisasi/redaksi PII, dan jejak audit—semuanya tanggung jawab inti pelanggan dalam shared responsibility.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Broad shared access violates least privilege and dramatically widens breach impact.', id: 'Akses bersama yang terbuka melanggar least privilege dan memperluas dampak kebocoran data.' },
+      { en: 'Shared admin credentials destroy individual accountability and audit trails.', id: 'Kredensial admin bersama menghancurkan akuntabilitas individu dan jejak audit.' },
+      { en: 'Customer data access controls must be actively configured and governed by the customer.', id: 'Kontrol akses data pelanggan wajib diatur dan diawasi aktif oleh pelanggan.' }
+    ],
+    keywords: [
+      ['customer support transcripts', 'data sensitif pelanggan berpotensi mengandung PII', 'Enkripsi + least-privilege + redaksi PII + audit log'],
+      ['data security and compliance', 'kontrol keamanan data sistem AI', 'Tanggung jawab pelanggan dalam Shared Responsibility']
+    ],
+    tip: {
+      en: 'AI data security basics: encryption + least-privilege access + PII redaction/minimization + audit logging.',
+      id: 'Dasar keamanan data AI: enkripsi + akses least-privilege + redaksi/minimisasi PII + log audit.'
+    }
+  },
+  {
+    id: 'aib-d3-20',
+    domain: 3,
+    task: '3.2',
+    q: {
+      en: 'During an AI governance review, an innovation team proposes an emotion-tracking camera system in employee breakrooms to score worker loyalty automatically. Under risk-based frameworks such as the EU AI Act tiers, how should leadership evaluate this proposal?',
+      id: 'Saat tinjauan tata kelola AI, sebuah tim inovasi mengusulkan sistem kamera pelacak emosi di ruang istirahat karyawan untuk menilai loyalitas pekerja secara otomatis. Di bawah kerangka berbasis risiko seperti tingkatan EU AI Act, bagaimana pimpinan harus mengevaluasi usulan ini?'
+    },
+    options: [
+      { en: 'Classify it as minimal risk because breakroom cameras are inexpensive.', id: 'Klasifikasikan sebagai risiko minimal karena kamera ruang istirahat murah.' },
+      { en: 'Treat intrusive workplace emotion surveillance as unacceptable / prohibitively high risk and reject the proposal to protect employee rights, compliance, and trust.', id: 'Perlakukan pengawasan emosi invasif di tempat kerja sebagai risiko unacceptable / sangat tinggi yang tidak dapat diterima dan tolak usulan demi melindungi hak karyawan, kepatuhan, dan kepercayaan.' },
+      { en: 'Launch it secretly without informing employees so they behave naturally.', id: 'Luncurkan secara diam-diam tanpa memberi tahu karyawan agar mereka berperilaku alami.' },
+      { en: 'Approve it immediately as long as the vendor offers a 10% discount.', id: 'Setujui segera selama vendor memberi diskon 10%.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Risk-based governance frameworks identify certain intrusive or manipulative practices—such as covert workplace emotion surveillance—as unacceptable or prohibitively high risk. Responsible leadership rejects them upfront.',
+      id: 'Kerangka tata kelola berbasis risiko menandai praktik invasif tertentu—seperti pengawasan emosi di tempat kerja—sebagai unacceptable atau berisiko sangat tinggi. Kepemimpinan bertanggung jawab menolaknya sejak awal.'
+    },
+    wrong: [
+      { en: 'Hardware price has nothing to do with ethical, privacy, or regulatory risk tier.', id: 'Harga perangkat keras tidak menentukan tingkat risiko etika, privasi, atau regulasi.' },
+      { en: '', id: '' },
+      { en: 'Secret surveillance compounds legal violations, destroys transparency, and shatters employee trust.', id: 'Pengawasan diam-diam memperparah pelanggaran hukum, menghancurkan transparansi, dan meruntuhkan kepercayaan karyawan.' },
+      { en: 'A vendor discount never justifies deploying an unethical or non-compliant AI system.', id: 'Diskon vendor tidak pernah membenarkan penerapan sistem AI yang tidak etis atau melanggar aturan.' }
+    ],
+    keywords: [
+      ['emotion-tracking camera system in employee breakrooms', 'pengawasan emosi invasif di tempat kerja', 'Masuk tier unacceptable / risiko tak dapat diterima'],
+      ['risk-based frameworks such as the EU AI Act tiers', 'klasifikasi risiko bertingkat', 'Tolak sejak awal di gerbang tata kelola']
+    ],
+    tip: {
+      en: 'Intrusive/prohibited practices (unacceptable risk tier) must be rejected outright at governance intake.',
+      id: 'Praktik invasif/terlarang (tier unacceptable) wajib ditolak langsung di gerbang tata kelola.'
+    }
+  },
+  {
+    id: 'aib-d3-21',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An airline customer service GenAI assistant occasionally invents non-existent refund policies with complete confidence, causing disputes and reimbursement losses. Which layered mitigation strategy best addresses hallucinations?',
+      id: 'Asisten GenAI layanan pelanggan sebuah maskapai sesekali mengarang kebijakan refund yang tidak pernah ada dengan sangat meyakinkan, memicu sengketa dan kerugian penggantian dana. Strategi mitigasi berlapis mana yang paling tepat mengatasi halusinasi ini?'
+    },
+    options: [
+      { en: 'Ask the model to sound even more confident when answering policy questions.', id: 'Meminta model terdengar lebih percaya diri lagi saat menjawab pertanyaan kebijakan.' },
+      { en: 'Remove all airline policy documents from the system so the bot relies purely on memory.', id: 'Menghapus semua dokumen kebijakan maskapai dari sistem agar bot mengandalkan memori semata.' },
+      { en: 'Ground responses in official policy documents via RAG, enable Amazon Bedrock Guardrails contextual grounding checks, and require human-in-the-loop review for refund commitments.', id: 'Dasarkan jawaban pada dokumen kebijakan resmi lewat RAG, aktifkan pemeriksaan contextual grounding Amazon Bedrock Guardrails, dan wajibkan tinjauan human-in-the-loop untuk komitmen refund.' },
+      { en: 'Disable customer feedback channels so complaints about false policies are not recorded.', id: 'Matikan saluran umpan balik pelanggan agar keluhan soal kebijakan palsu tidak tercatat.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Effective hallucination mitigation combines grounding via RAG on authoritative sources, automated checks like Amazon Bedrock Guardrails, and human review for binding financial commitments.',
+      id: 'Mitigasi halusinasi yang efektif memadukan grounding via RAG pada sumber resmi, pemeriksaan otomatis seperti Amazon Bedrock Guardrails, dan tinjauan manusia untuk komitmen finansial mengikat.'
+    },
+    wrong: [
+      { en: 'Confident tone makes hallucinations harder for customers to spot and worsens disputes.', id: 'Nada lebih percaya diri justru membuat halusinasi makin sulit dikenali dan memperparah sengketa.' },
+      { en: 'Removing official documents forces the model to guess, increasing hallucinations.', id: 'Menghapus dokumen resmi memaksa model menebak dan meningkatkan halusinasi.' },
+      { en: '', id: '' },
+      { en: 'Suppressing complaints hides reliability failures and destroys customer trust.', id: 'Menutup saluran keluhan hanya menyembunyikan kegagalan keandalan dan menghancurkan kepercayaan pelanggan.' }
+    ],
+    keywords: [
+      ['invents non-existent refund policies with complete confidence', 'mengarang fakta meyakinkan = hallucination', 'Mitigasi: RAG + Guardrails + human review'],
+      ['hallucinations', 'risiko keandalan GenAI', 'Grounding dokumen resmi + Amazon Bedrock Guardrails + HITL']
+    ],
+    tip: {
+      en: 'Hallucination mitigation = RAG / grounding + Amazon Bedrock Guardrails + human review for binding decisions.',
+      id: 'Mitigasi halusinasi = RAG / grounding + Amazon Bedrock Guardrails + tinjauan manusia untuk keputusan mengikat.'
+    }
+  },
+  {
+    id: 'aib-d3-22',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An insurer passes a thorough fairness audit before launching an AI claims-prioritization model. A year later, demographic shifts and new regional storm patterns alter incoming claims, and the model begins delaying valid claims from rural counties disproportionately. What risk occurred, and what governance lesson does this prove?',
+      id: 'Sebuah perusahaan asuransi lolos audit fairness menyeluruh sebelum meluncurkan model AI prioritas klaim. Setahun kemudian, pergeseran demografi dan pola badai regional baru mengubah klaim masuk, dan model mulai menunda klaim sah dari wilayah pedesaan secara tidak proporsional. Risiko apa yang terjadi, dan pelajaran tata kelola apa yang dibuktikannya?'
+    },
+    options: [
+      { en: 'Pre-launch testing guarantees eternal fairness, so the rural complaints must be statistical coincidence.', id: 'Uji pra-peluncuran menjamin keadilan selamanya, sehingga keluhan wilayah pedesaan pasti kebetulan statistik.' },
+      { en: 'Bias can only appear during initial algorithm coding and never emerges in production.', id: 'Bias hanya bisa muncul saat penulisan kode algoritma awal dan tidak pernah muncul di produksi.' },
+      { en: 'The insurer should stop collecting regional accuracy metrics to simplify reports.', id: 'Perusahaan asuransi sebaiknya berhenti mengumpulkan metrik akurasi per wilayah demi menyederhanakan laporan.' },
+      { en: 'Bias drift occurred in production—proving that bias can emerge at multiple lifecycle stages and requires ongoing post-launch fairness monitoring and remediation.', id: 'Terjadi bias drift di produksi—membuktikan bahwa bias dapat muncul di berbagai tahap siklus hidup dan menuntut monitoring fairness berkelanjutan serta remediasi pasca-peluncuran.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Bias is not a one-time pre-launch checklist item. As real-world populations and data patterns evolve, bias drift can emerge in production, demanding ongoing fairness monitoring across subgroups.',
+      id: 'Bias bukan sekadar daftar periksa sekali sebelum launch. Ketika populasi dunia nyata dan pola data berubah, bias drift dapat muncul di produksi sehingga wajib ada monitoring fairness berkelanjutan lintas subkelompok.'
+    },
+    wrong: [
+      { en: 'Passing a pre-launch audit does not prevent bias drift when real-world conditions change later.', id: 'Lolos audit pra-launch tidak mencegah bias drift saat kondisi dunia nyata berubah kemudian.' },
+      { en: 'Bias can enter during data collection, labeling, training, deployment, and post-launch production shifts.', id: 'Bias dapat masuk saat pengumpulan data, pelabelan, training, deployment, maupun pergeseran produksi pasca-launch.' },
+      { en: 'Removing subgroup metrics blinds the company to unfair regional disparities.', id: 'Menghapus metrik subkelompok membuat perusahaan buta terhadap ketimpangan wilayah.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['passes a thorough fairness audit before launching', 'aman saat pra-launch, menyimpang setahun kemudian', 'Bias drift di produksi'],
+      ['delaying valid claims from rural counties disproportionately', 'ketimpangan subkelompok pasca-rilis', 'Wajib ongoing monitoring untuk bias drift']
+    ],
+    tip: {
+      en: 'Bias can enter at ANY stage—and shift after launch (bias drift) → monitor fairness continuously in production.',
+      id: 'Bias bisa muncul di tahap mana pun—dan bergeser pasca-launch (bias drift) → pantau fairness rutin di produksi.'
+    }
+  },
+  {
+    id: 'aib-d3-23',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A consumer brand marketing team uses a GenAI image-and-copy tool to create a global holiday ad campaign. Legal flags potential intellectual property (IP) risks if generated visuals closely resemble copyrighted artwork or if proprietary product blueprints were pasted into a third-party model. How should leadership manage these IP concerns?',
+      id: 'Tim marketing merek konsumen memakai alat GenAI gambar dan teks untuk membuat kampanye iklan liburan global. Tim legal menandai potensi risiko hak kekayaan intelektual (IP) jika visual yang dihasilkan terlalu mirip karya berhak cipta atau jika cetak biru produk rahasia ditempel ke model pihak ketiga. Bagaimana pimpinan harus mengelola risiko IP ini?'
+    },
+    options: [
+      { en: 'Establish clear IP usage policies, vet vendor licensing/indemnification and data-isolation terms, prohibit pasting unreleased trade secrets into unapproved tools, and require legal/brand review before publishing external campaigns.', id: 'Tetapkan kebijakan penggunaan IP yang jelas, tinjau lisensi/ketentuan indemnifikasi dan isolasi data vendor, larang menempel rahasia dagang ke alat tak disetujui, serta wajibkan tinjauan legal/merek sebelum menerbitkan kampanye eksternal.' },
+      { en: 'Publish all GenAI campaign assets immediately without review because AI outputs cannot trigger copyright disputes.', id: 'Terbitkan semua aset kampanye GenAI segera tanpa tinjauan karena output AI tidak mungkin memicu sengketa hak cipta.' },
+      { en: 'Upload all unreleased product blueprints to free consumer websites to test how they look.', id: 'Unggah semua cetak biru produk yang belum rilis ke situs konsumen gratis untuk melihat tampilannya.' },
+      { en: 'Assume copyright rules do not apply to digital advertisements.', id: 'Anggap aturan hak cipta tidak berlaku untuk iklan digital.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Managing GenAI IP risks requires both inbound protection (preventing trade secrets/blueprints from leaking into third-party training) and outbound governance (vetting vendor IP terms and conducting legal review of public-facing outputs).',
+      id: 'Mengelola risiko IP GenAI membutuhkan perlindungan masuk (mencegah rahasia dagang/cetak biru bocor ke training pihak ketiga) dan tata kelola keluar (memeriksa klausul IP vendor serta tinjauan legal atas konten publik).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'GenAI outputs that closely mimic protected works or trademarks can indeed create IP infringement exposure.', id: 'Output GenAI yang terlalu menyerupai karya berhak cipta atau merek dagang tetap dapat memicu sengketa pelanggaran IP.' },
+      { en: 'Uploading unreleased blueprints to free public tools risks losing trade-secret protection.', id: 'Mengunggah cetak biru belum rilis ke alat publik gratis berisiko menghilangkan perlindungan rahasia dagang.' },
+      { en: 'Copyright and trademark laws apply fully to digital campaigns.', id: 'Hukum hak cipta dan merek dagang berlaku penuh pada kampanye digital.' }
+    ],
+    keywords: [
+      ['intellectual property (IP) risks', 'hak cipta & rahasia dagang', 'Kebijakan IP + cek kontrak vendor + review legal'],
+      ['proprietary product blueprints were pasted into a third-party model', 'kebocoran rahasia dagang lewat prompt', 'Larang input rahasia ke alat tak disetujui']
+    ],
+    tip: {
+      en: 'GenAI IP risk has two sides: leaking trade secrets IN + infringing copyright OUT → enforce tool rules, vendor IP terms, and legal review.',
+      id: 'Risiko IP GenAI punya 2 sisi: rahasia dagang bocor MASUK + pelanggaran hak cipta KELUAR → aturan alat, klausul IP vendor & review legal.'
+    }
+  },
+  {
+    id: 'aib-d3-24',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A retail forecasting system starts producing erratic inventory orders after an upstream warehouse software update silently changed how damaged stock codes are recorded, leaving 30% of daily records blank or misformatted. Which reliability risk is occurring?',
+      id: 'Sebuah sistem proyeksi ritel mulai menghasilkan pesanan inventaris yang kacau setelah pembaruan software gudang di hulu diam-diam mengubah cara pencatatan kode barang rusak, sehingga 30% catatan harian kosong atau salah format. Risiko keandalan apa yang sedang terjadi?'
+    },
+    options: [
+      { en: 'Intellectual property infringement', id: 'Pelanggaran hak kekayaan intelektual' },
+      { en: 'Data quality degradation—upstream pipeline/input decay directly undermining AI reliability, which requires continuous production data quality monitoring and alerting', id: 'Data quality degradation—penurunan kualitas data hulu yang langsung merusak keandalan AI, sehingga butuh monitoring kualitas data produksi dan alert otomatis berkelanjutan' },
+      { en: 'Excessive executive sponsorship', id: 'Dukungan sponsor eksekutif yang berlebihan' },
+      { en: 'Prompt engineering context overflow', id: 'Context overflow pada prompt engineering' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Data quality degradation happens when upstream schema changes, missing fields, or corrupted feeds quietly erode input quality in production—causing immediate reliability failures unless monitored.',
+      id: 'Data quality degradation terjadi ketika perubahan skema hulu, kolom kosong, atau feed rusak perlahan menggerogoti kualitas input di produksi—memicu kegagalan keandalan kecuali dipantau rutin.'
+    },
+    wrong: [
+      { en: 'Damaged stock code formatting is a data pipeline reliability issue, not an IP dispute.', id: 'Format kode barang rusak adalah masalah keandalan pipeline data, bukan sengketa IP.' },
+      { en: '', id: '' },
+      { en: 'Executive sponsorship supports AI readiness and does not corrupt warehouse records.', id: 'Dukungan eksekutif membantu kesiapan AI dan tidak merusak catatan gudang.' },
+      { en: 'Missing warehouse database codes reflect tabular data degradation rather than LLM context limits.', id: 'Kode gudang yang kosong mencerminkan degradasi data tabel, bukan batas context window LLM.' }
+    ],
+    keywords: [
+      ['silently changed how damaged stock codes are recorded, leaving 30% of daily records blank', 'kerusakan/degradasi data produksi', 'Data quality degradation'],
+      ['reliability risk', 'risiko keandalan sistem AI', 'Monitoring kualitas data + alert otomatis']
+    ],
+    tip: {
+      en: 'Upstream schema changes or missing/corrupted feeds breaking production AI → Data quality degradation (monitor data continuously).',
+      id: 'Perubahan skema hulu atau data kosong/rusak yang mengacaukan AI produksi → Data quality degradation (pantau data rutin).'
+    }
+  },
+  {
+    id: 'aib-d3-25',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An online marketplace runs a user-facing GenAI product Q&A assistant. Competitors or malicious users begin entering adversarial prompts trying to trick the assistant into printing offensive slurs or revealing internal system instructions. What enterprise risk is this, and what control mitigates it?',
+      id: 'Sebuah marketplace online menjalankan asisten tanya-jawab produk GenAI untuk pengguna. Pihak usil mulai memasukkan prompt manipulatif untuk memancing asisten mencetak kata-kata kasar atau membocorkan instruksi sistem internal. Risiko perusahaan apa ini, dan kontrol mana yang memitigasinya?'
+    },
+    options: [
+      { en: 'It is a harmless user preference that requires no security action.', id: 'Ini hanya preferensi pengguna biasa yang tidak butuh tindakan keamanan.' },
+      { en: 'It is a cloud billing discount that reduces token costs.', id: 'Ini adalah diskon tagihan cloud yang menurunkan biaya token.' },
+      { en: 'Harmful content and prompt-manipulation risk—mitigated through input/output guardrails (such as Amazon Bedrock Guardrails), red-teaming tests, strict separation of internal instructions/data, and production incident monitoring.', id: 'Risiko konten berbahaya dan manipulasi prompt—dimitigasi melalui input/output guardrails (seperti Amazon Bedrock Guardrails), pengujian red-teaming, pemisahan ketat instruksi/data internal, dan monitoring insiden produksi.' },
+      { en: 'It can be solved solely by increasing the annual marketing budget.', id: 'Dapat diselesaikan hanya dengan menaikkan anggaran marketing tahunan.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Public-facing GenAI faces harmful content generation and prompt-manipulation risks. Defense requires automated input/output guardrails (e.g., Amazon Bedrock Guardrails), adversarial testing, least-privilege isolation, and active production monitoring.',
+      id: 'GenAI publik menghadapi risiko konten berbahaya dan manipulasi prompt. Pertahanannya memerlukan input/output guardrails otomatis (mis. Amazon Bedrock Guardrails), uji red-teaming, isolasi least-privilege, dan monitoring insiden produksi.'
+    },
+    wrong: [
+      { en: 'Offensive outputs and leaked internal instructions cause brand damage and security exposure.', id: 'Output kasar dan bocornya instruksi internal merusak reputasi merek dan membuka celah keamanan.' },
+      { en: 'Adversarial prompting is a safety and security risk, not a billing discount.', id: 'Prompt manipulatif adalah risiko keamanan dan keselamatan, bukan diskon tagihan.' },
+      { en: '', id: '' },
+      { en: 'Marketing spend cannot block malicious runtime prompts or toxic outputs.', id: 'Anggaran marketing tidak bisa memblokir prompt berbahaya atau output beracun saat runtime.' }
+    ],
+    keywords: [
+      ['adversarial prompts trying to trick the assistant into printing offensive slurs', 'risiko konten berbahaya & manipulasi prompt', 'Mitigasi via Guardrails & red-teaming'],
+      ['revealing internal system instructions', 'kebocoran instruksi/data internal', 'Input/output guardrails + monitoring produksi']
+    ],
+    tip: {
+      en: 'Malicious users trying to force toxic outputs or leaks → Guardrails (Amazon Bedrock Guardrails) + red-teaming + production monitoring.',
+      id: 'Pengguna usil memancing output kasar/bocoran → Guardrails (Amazon Bedrock Guardrails) + red-teaming + monitoring produksi.'
+    }
+  },
+  {
+    id: 'aib-d3-26',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A leadership team asks why production monitoring for AI systems differs from monitoring standard traditional web applications. What is the key difference an AI Business Strategist should highlight?',
+      id: 'Tim pimpinan menanyakan mengapa monitoring produksi untuk sistem AI berbeda dari monitoring aplikasi web tradisional biasa. Perbedaan kunci apa yang harus disoroti AI Business Strategist?'
+    },
+    options: [
+      { en: 'Traditional web apps need uptime checks, whereas AI systems never need uptime monitoring.', id: 'Aplikasi web tradisional butuh cek uptime, sedangkan sistem AI tidak pernah butuh cek uptime.' },
+      { en: 'AI systems cannot be monitored once deployed to cloud infrastructure.', id: 'Sistem AI tidak dapat dipantau lagi setelah di-deploy ke infrastruktur cloud.' },
+      { en: 'AI monitoring only checks employee login passwords once per year.', id: 'Monitoring AI hanya memeriksa kata sandi login karyawan sekali setahun.' },
+      { en: 'An AI system can stay 100% online with fast response times while silently degrading in accuracy, hallucination rate, fairness (bias drift), or data quality—so monitoring must track AI quality and risk metrics alongside technical uptime.', id: 'Sistem AI bisa tetap 100% online dengan respons cepat namun diam-diam menurun akurasinya, meningkat halusinasinya, menyimpang keadilannya (bias drift), atau rusak kualitas datanya—sehingga monitoring wajib melacak kualitas & risiko AI selain uptime teknis.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Unlike deterministic software that usually throws explicit errors when broken, AI systems can return fast, fluent, yet wrong, drifted, or biased outputs while technically "up"—requiring dedicated quality, drift, and safety monitoring.',
+      id: 'Berbeda dari software deterministik yang biasanya memunculkan error jelas saat rusak, sistem AI bisa tetap merespons cepat dan lancar namun salah, drift, atau bias meski secara teknis "online"—sehingga butuh monitoring kualitas, drift, dan keselamatan khusus.'
+    },
+    wrong: [
+      { en: 'AI systems still require technical uptime and latency monitoring in addition to AI-specific quality checks.', id: 'Sistem AI tetap butuh monitoring uptime dan latensi teknis di samping pemeriksaan kualitas AI.' },
+      { en: 'Cloud AI platforms actively support ongoing production monitoring of quality, drift, and cost.', id: 'Platform AI cloud mendukung penuh monitoring produksi berkelanjutan untuk kualitas, drift, dan biaya.' },
+      { en: 'Annual password checks do not detect silent accuracy degradation, hallucinations, or bias drift.', id: 'Cek kata sandi tahunan tidak mendeteksi penurunan akurasi diam-diam, halusinasi, atau bias drift.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['production monitoring for AI systems differs from monitoring standard traditional web applications', 'beda monitoring AI vs aplikasi biasa', 'AI bisa "online" tapi diam-diam meleset/halusinasi/bias'],
+      ['key difference', 'wajib pantau kualitas, drift & fairness', 'Bukan sekadar cek uptime server']
+    ],
+    tip: {
+      en: 'AI fails silently even at 100% uptime → monitor accuracy, hallucinations, data quality, model drift, and bias drift continuously.',
+      id: 'AI bisa gagal diam-diam walau uptime 100% → pantau akurasi, halusinasi, kualitas data, model drift & bias drift rutin.'
+    }
+  },
+  {
+    id: 'aib-d3-27',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A B2B enterprise connects an AI agent to its billing portal and wants a risk-control plan before go-live. Which safeguard ensures a single malfunctioning agent cannot cause widespread financial damage?',
+      id: 'Sebuah perusahaan B2B menghubungkan AI agent ke portal tagihannya dan menginginkan rencana kontrol risiko sebelum go-live. Pengaman mana yang memastikan satu agent yang keliru tidak dapat menimbulkan kerugian finansial luas?'
+    },
+    options: [
+      { en: 'Enforce least-privilege action limits, transaction caps requiring human approval above a threshold, automated anomaly alerts, and a rapid kill-switch / fallback procedure.', id: 'Terapkan batas aksi least-privilege, batas nominal transaksi yang wajib persetujuan manusia di atas ambang tertentu, peringatan anomali otomatis, serta prosedur kill-switch / fallback cepat.' },
+      { en: 'Grant the agent unrestricted administrator authority across all corporate bank accounts.', id: 'Berikan agent wewenang administrator tak terbatas di seluruh rekening bank perusahaan.' },
+      { en: 'Review agent transactions only once every 12 months during external financial audits.', id: 'Tinjau transaksi agent hanya sekali setiap 12 bulan saat audit keuangan eksternal.' },
+      { en: 'Turn off transaction logging to speed up invoice processing.', id: 'Matikan pencatatan log transaksi agar pemrosesan faktur lebih cepat.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Production risk controls for action-taking AI combine scoped permissions, monetary approval thresholds (human-in-the-loop), continuous anomaly monitoring, and fast rollback/kill-switch procedures.',
+      id: 'Kontrol risiko produksi untuk AI yang mengambil tindakan memadukan izin terbatas, batas nominal persetujuan manusia (human-in-the-loop), monitoring anomali berkelanjutan, dan prosedur rollback/kill-switch cepat.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Unrestricted financial authority magnifies blast radius if the agent misinterprets an instruction or edge case.', id: 'Wewenang keuangan tak terbatas memperbesar skala kerusakan jika agent salah menafsirkan instruksi.' },
+      { en: 'Annual review is far too slow to catch billing errors before substantial damage accumulates.', id: 'Tinjauan tahunan jauh terlalu lambat untuk menangkap kesalahan tagihan sebelum kerugian menumpuk.' },
+      { en: 'Disabling logging eliminates auditability and makes incident investigation impossible.', id: 'Mematikan log menghapus auditabilitas dan membuat investigasi insiden mustahil.' }
+    ],
+    keywords: [
+      ['AI agent to its billing portal', 'agent bertindak pada sistem keuangan nyata', 'Wajib kontrol risiko berlapis'],
+      ['single malfunctioning agent cannot cause widespread financial damage', 'batasi dampak (blast radius)', 'Least-privilege + batas nominal HITL + alert + kill-switch']
+    ],
+    tip: {
+      en: 'Action-taking AI risk control = least-privilege limits + human approval caps + anomaly alerts + kill-switch/fallback.',
+      id: 'Kontrol risiko AI agent = batas izin least-privilege + ambang persetujuan manusia + alert anomali + kill-switch.'
+    }
+  },
+  {
+    id: 'aib-d3-28',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A global company wants to prevent bias across the entire AI lifecycle rather than only checking the final model right before launch. At which stages can bias enter an AI initiative?',
+      id: 'Sebuah perusahaan global ingin mencegah bias di seluruh siklus hidup AI alih-alih hanya mengecek model akhir tepat sebelum peluncuran. Di tahap mana saja bias dapat masuk ke dalam inisiatif AI?'
+    },
+    options: [
+      { en: 'Only during the final week of user interface design.', id: 'Hanya selama minggu terakhir desain antarmuka pengguna.' },
+      { en: 'At multiple stages—including problem framing, historical data collection/sampling, human labeling, model training/evaluation, and post-launch production usage (bias drift).', id: 'Di banyak tahap—termasuk perumusan masalah, pengumpulan/sampling data historis, pelabelan manusia, training/evaluasi model, hingga penggunaan produksi pasca-peluncuran (bias drift).' },
+      { en: 'Only when a company switches from rule-based scripts to spreadsheets.', id: 'Hanya ketika perusahaan beralih dari skrip rule-based ke spreadsheet.' },
+      { en: 'Bias cannot enter if the enterprise purchases a commercial cloud model.', id: 'Bias tidak mungkin masuk jika perusahaan membeli model cloud komersial.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Bias can be introduced at every stage of the AI lifecycle—from framing and skewed historical datasets to subjective labeling, evaluation blind spots, and real-world shifts after launch (bias drift).',
+      id: 'Bias dapat masuk di setiap tahap siklus hidup AI—dari perumusan masalah dan data historis timpang hingga pelabelan subjektif, celah evaluasi, serta pergeseran dunia nyata pasca-launch (bias drift).'
+    },
+    wrong: [
+      { en: 'UI design is only one late touchpoint; most structural bias begins much earlier in data and framing.', id: 'Desain UI hanya satu tahap akhir; sebagian besar bias struktural bermula jauh lebih awal di data dan perumusan masalah.' },
+      { en: '', id: '' },
+      { en: 'Bias is a socio-technical risk across AI lifecycles, not caused by spreadsheet transitions.', id: 'Bias adalah risiko sosio-teknis lintas siklus hidup AI, bukan karena pindah ke spreadsheet.' },
+      { en: 'Commercial models can still inherit biases from pre-training corpora or company fine-tuning/RAG data.', id: 'Model komersial tetap bisa membawa bias dari data pre-training maupun data RAG/fine-tuning perusahaan.' }
+    ],
+    keywords: [
+      ['entire AI lifecycle', 'semua tahap dari awal sampai produksi', 'Bias bisa masuk di banyak tahap'],
+      ['prevent bias', 'mitigasi bias menyeluruh', 'Data, labeling, training, evaluasi & bias drift produksi']
+    ],
+    tip: {
+      en: 'Bias enters across the entire lifecycle (framing → data → labeling → training → production bias drift).',
+      id: 'Bias bisa menyusup di seluruh siklus hidup (framing → data → labeling → training → bias drift produksi).'
+    }
+  },
+  {
+    id: 'aib-d3-29',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'A legal team uses a GenAI summarization tool to condense long vendor agreements for quick negotiation prep. Occasionally, the summary omits an obscure indemnification clause. What operational control ensures reliability without giving up the productivity gains?',
+      id: 'Tim legal memakai alat ringkasan GenAI untuk memadatkan perjanjian vendor panjang demi persiapan negosiasi cepat. Sesekali, ringkasan melewatkan klausul ganti rugi yang tersembunyi. Kontrol operasional mana yang menjaga keandalan tanpa kehilangan manfaat produktivitasnya?'
+    },
+    options: [
+      { en: 'Sign vendor agreements directly from the AI summary without attorneys ever opening the original contract.', id: 'Tandatangani perjanjian vendor langsung dari ringkasan AI tanpa pengacara pernah membuka kontrak asli.' },
+      { en: 'Ban all legal productivity tools permanently even for initial research.', id: 'Larang seluruh alat produktivitas legal secara permanen bahkan untuk riset awal.' },
+      { en: 'Use the AI summary as a fast first-pass aid paired with source-section citations and mandatory attorney verification of critical legal clauses before signing.', id: 'Gunakan ringkasan AI sebagai alat bantu tahap awal cepat yang dilengkapi sitasi bagian sumber serta verifikasi wajib pengacara pada klausul hukum kritis sebelum penandatanganan.' },
+      { en: 'Shorten every vendor contract to one paragraph regardless of legal risk.', id: 'Pendekkan setiap kontrak vendor menjadi satu paragraf tanpa memedulikan risiko hukum.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Pairing GenAI first-pass acceleration with source citations and mandatory human expert review on high-stakes legal clauses captures productivity gains while containing reliability and omission risks.',
+      id: 'Memadukan percepatan tahap awal GenAI dengan sitasi sumber dan verifikasi wajib ahli hukum pada klausul kritis meraih manfaat produktivitas sekaligus mengendalikan risiko kelalaian dan keandalan.'
+    },
+    wrong: [
+      { en: 'Blindly signing contracts from AI summaries exposes the business to missed legal liabilities.', id: 'Menandatangani kontrak secara membabi buta dari ringkasan AI membuat bisnis rentan kewajiban hukum yang terlewat.' },
+      { en: 'An outright ban forfeits substantial safe productivity gains achievable with human review.', id: 'Larangan total membuang manfaat produktivitas besar yang aman diraih dengan tinjauan manusia.' },
+      { en: '', id: '' },
+      { en: 'Arbitrarily stripping contracts to one paragraph removes essential legal protections.', id: 'Memangkas kontrak secara sembarangan menjadi satu paragraf menghilangkan perlindungan hukum penting.' }
+    ],
+    keywords: [
+      ['omits an obscure indemnification clause', 'risiko kelalaian/ketidakandalan ringkasan AI', 'Jangan percaya membabi buta di domain hukum'],
+      ['without giving up the productivity gains', 'seimbangkan manfaat & kontrol risiko', 'AI sebagai first-pass + sitasi + wajib verifikasi pengacara']
+    ],
+    tip: {
+      en: 'High-stakes legal/financial GenAI = fast first-pass draft + source citations + mandatory expert human review.',
+      id: 'GenAI hukum/keuangan berisiko tinggi = draf cepat tahap awal + sitasi sumber + wajib verifikasi ahli manusia.'
+    }
+  },
+  {
+    id: 'aib-d3-30',
+    domain: 3,
+    task: '3.3',
+    q: {
+      en: 'An enterprise risk officer compiles a risk register for a new customer-facing GenAI assistant. Which set accurately captures the primary enterprise AI risk categories that need assigned mitigation owners?',
+      id: 'Seorang petugas risiko perusahaan menyusun daftar risiko untuk asisten GenAI pelanggan baru. Kumpulan mana yang paling akurat mencakup kategori risiko AI perusahaan utama yang perlu ditunjuk pemilik mitigasinya?'
+    },
+    options: [
+      { en: 'Office furniture color, cafeteria pricing, and parking lot signage', id: 'Warna furnitur kantor, harga kantin, dan rambu tempat parkir' },
+      { en: 'Only initial server installation cost, ignoring post-launch behavior', id: 'Hanya biaya instalasi server awal, mengabaikan perilaku pasca-peluncuran' },
+      { en: 'Only employee typing speed and monitor brightness', id: 'Hanya kecepatan mengetik karyawan dan kecerahan layar' },
+      { en: 'Hallucinations/reliability degradation, bias and bias drift, privacy/data leakage (including shadow AI), harmful content and IP exposure, and regulatory non-compliance', id: 'Halusinasi/degradasi keandalan, bias & bias drift, privasi/kebocoran data (termasuk shadow AI), konten berbahaya & paparan IP, serta ketidakpatuhan regulasi' }
+    ],
+    answer: 3,
+    why: {
+      en: 'A comprehensive enterprise AI risk register covers reliability (hallucinations, data degradation, drift), fairness/bias drift, privacy/security/shadow AI, harmful content and IP rights, and regulatory compliance—each with clear controls and owners.',
+      id: 'Daftar risiko AI perusahaan yang menyeluruh mencakup keandalan (halusinasi, degradasi data, drift), fairness/bias drift, privasi/keamanan/shadow AI, konten berbahaya & hak IP, serta kepatuhan regulasi—masing-masing dengan kontrol dan pemilik jelas.'
+    },
+    wrong: [
+      { en: 'Facilities items have no relevance to AI governance or risk registers.', id: 'Urusan fasilitas kantor tidak relevan dengan tata kelola maupun daftar risiko AI.' },
+      { en: 'Focusing solely on upfront hardware ignores the dominant operational, ethical, and legal AI risks in production.', id: 'Hanya berfokus pada biaya awal mengabaikan risiko operasional, etika, dan hukum AI yang dominan di produksi.' },
+      { en: 'Ergonomics and typing speed do not address enterprise AI reliability, privacy, or compliance risks.', id: 'Ergonomi dan kecepatan mengetik tidak menangani risiko keandalan, privasi, atau kepatuhan AI perusahaan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['risk register for a new customer-facing GenAI assistant', 'daftar kategori risiko AI perusahaan', 'Keandalan, bias, privasi, konten/IP & kepatuhan'],
+      ['assigned mitigation owners', 'akuntabilitas mitigasi risiko', 'Kontrol & pemilik jelas per kategori risiko']
+    ],
+    tip: {
+      en: 'Enterprise AI risk categories: Reliability (hallucinations/drift/data decay) + Bias + Privacy/Shadow AI + Harmful content/IP + Regulatory compliance.',
+      id: 'Kategori risiko AI: Keandalan (halusinasi/drift/data rusak) + Bias + Privasi/Shadow AI + Konten berbahaya/IP + Kepatuhan.'
+    }
   }
 ];
