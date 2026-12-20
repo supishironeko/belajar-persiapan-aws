@@ -96,6 +96,29 @@
         questions: 'SAA_QUESTIONS',
         mindmap: 'SAA_MINDMAP'
       }
+    },
+    {
+      key: 'dea',
+      code: 'DEA-C01',
+      name: 'AWS Certified Data Engineer - Associate',
+      shortName: 'Data Engineer',
+      level: 'Associate',
+      logo: 'assets/logo-dea.svg',
+      desc: 'Peta 4 domain data engineering AWS (ingest & ETL, data store, operasi & kualitas data, keamanan & tata kelola), mind map, latihan soal EN/ID, dan kamus layanan.',
+      scoresKey: 'dea_c01_scores',
+      langKey: 'dea_c01_lang',
+      searchPlaceholder: 'contoh: Kinesis, Glue, Parquet, Lake Formation',
+      inline: false,
+      scripts: [
+        'tracks/dea-c01.js',
+        'tracks/dea-c01-questions.js',
+        'tracks/dea-c01-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_DEA',
+        questions: 'DEA_QUESTIONS',
+        mindmap: 'DEA_MINDMAP'
+      }
     }
   ];
 
