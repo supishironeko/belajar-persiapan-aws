@@ -6,7 +6,10 @@
 (function () {
   'use strict';
 
-  var LEVEL_ORDER = ['Foundational', 'Associate', 'Professional', 'Specialty'];
+  var LEVEL_ORDER = ['Foundational', 'Associate', 'Professional', 'Specialty', 'Business'];
+  var LEVEL_DESC = {
+    Business: 'Non-teknis · profesional bisnis (tanpa coding)'
+  };
 
   var TRACKS = [
     {
@@ -142,6 +145,29 @@
         questions: 'DVA_QUESTIONS',
         mindmap: 'DVA_MINDMAP'
       }
+    },
+    {
+      key: 'aib',
+      code: 'AIB-C01',
+      name: 'AWS Certified AI Business Strategist',
+      shortName: 'AI Business Strategist',
+      level: 'Business',
+      logo: 'assets/logo-aib.svg',
+      desc: 'Peta 4 domain strategi bisnis AI non-teknis (literasi AI, nilai bisnis & ROI, tata kelola & Responsible AI, transformasi organisasi), mind map, latihan soal EN/ID, dan kamus konsep & layanan.',
+      scoresKey: 'aib_c01_scores',
+      langKey: 'aib_c01_lang',
+      searchPlaceholder: 'contoh: ROI, RAG, shadow AI, ISO 42001',
+      inline: false,
+      scripts: [
+        'tracks/aib-c01.js',
+        'tracks/aib-c01-questions.js',
+        'tracks/aib-c01-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_AIB',
+        questions: 'AIB_QUESTIONS',
+        mindmap: 'AIB_MINDMAP'
+      }
     }
   ];
 
@@ -153,6 +179,7 @@
   window.TRACK_REGISTRY = {
     defaultKey: 'aif',
     levels: LEVEL_ORDER,
+    levelDescriptions: LEVEL_DESC,
     tracks: TRACKS,
     byKey: byKey,
     has: function (key) {
@@ -182,7 +209,7 @@
       for (var k = 0; k < order.length; k++) {
         var name = order[k];
         if (groupsMap[name] && groupsMap[name].length) {
-          result.push({ level: name, tracks: groupsMap[name] });
+          result.push({ level: name, desc: LEVEL_DESC[name] || '', tracks: groupsMap[name] });
         }
       }
       return result;

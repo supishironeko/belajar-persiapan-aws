@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" width="280" height="68" role="img" aria-label="AIB-C01 AI Business Strategist">
+  <defs>
+    <linearGradient id="aib-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2228"/>
+      <stop offset="100%" stop-color="#0b0c0d"/>
+    </linearGradient>
+    <linearGradient id="aib-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4b3e"/>
+      <stop offset="100%" stop-color="#e8251a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Original 4-domain AI Business Strategy compass & growth mark (no AWS trademarks) -->
+  <g transform="translate(2,4)">
+    <rect x="0" y="0" width="60" height="60" rx="14" fill="url(#aib-tile)" stroke="#2f363c" stroke-width="1.5"/>
+    <!-- Subtle top red accent bar -->
+    <rect x="16" y="0" width="28" height="3" rx="1.5" fill="#e8251a"/>
+    <!-- Subtle strategy frame / axis -->
+    <line x1="14" y1="45" x2="46" y2="45" stroke="#6b7783" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <line x1="14" y1="16" x2="14" y2="45" stroke="#6b7783" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <!-- Strategic value progression bars -->
+    <rect x="18" y="36" width="5" height="9" rx="1.5" fill="#6b7783" fill-opacity="0.55"/>
+    <rect x="27.5" y="30" width="5" height="15" rx="1.5" fill="#6b7783" fill-opacity="0.7"/>
+    <rect x="37" y="23" width="5" height="22" rx="1.5" fill="#6b7783" fill-opacity="0.85"/>
+    <!-- 4-domain ascending strategy path (Literacy -> Value -> Governance -> Transformation) -->
+    <polyline points="15,34 25,26 35,28 45,16" fill="none" stroke="#eef1f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Four domain nodes -->
+    <circle cx="15" cy="34" r="3" fill="#eef1f3"/>
+    <circle cx="25" cy="26" r="3" fill="#eef1f3"/>
+    <circle cx="35" cy="28" r="3" fill="#eef1f3"/>
+    <!-- Red transformation peak beacon -->
+    <circle cx="45" cy="16" r="5.5" fill="url(#aib-red)"/>
+    <circle cx="45" cy="16" r="2" fill="#ffffff"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Inter Tight', Inter, system-ui, -apple-system, sans-serif">
+    <text x="76" y="38" fill="#ffffff" font-size="32" font-weight="700" letter-spacing="-0.6">AIB<tspan fill="#e8251a">-</tspan>C01</text>
+    <text x="77" y="56" fill="#b9c3cc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.45">AI BUSINESS STRATEGIST</text>
+  </g>
+</svg>

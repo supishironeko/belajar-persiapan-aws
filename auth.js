@@ -432,6 +432,12 @@
       title.id = headingId;
       title.textContent = group.level;
       head.appendChild(title);
+      if (group.desc) {
+        var desc = document.createElement('span');
+        desc.className = 'chooser-group-desc';
+        desc.textContent = group.desc;
+        head.appendChild(desc);
+      }
       section.appendChild(head);
 
       var grid = document.createElement('div');
