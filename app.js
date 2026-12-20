@@ -1626,10 +1626,16 @@
         if (active) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
+      container.querySelectorAll('[data-task-article]').forEach(function (art) {
+        const isCurrent = Boolean(parsed.taskCode && art.getAttribute('data-task-article') === parsed.taskCode);
+        art.classList.toggle('is-current-lesson', isCurrent);
+      });
 
-      // Expand active bab automatically
+      // Expand active bab automatically and collapse others so current bab stays focused
       if (parsed.babNum) {
-        setBabExpanded(parsed.babNum, true);
+        domains.forEach(function (d) {
+          setBabExpanded(d.n, d.n === parsed.babNum);
+        });
       }
 
       if (mobileLocEl) {
@@ -1670,6 +1676,95 @@
         setDrawer(false);
       });
     });
+
+    // Progress tracking (persisted in localStorage under track.progressKey)
+    const progressKey = track.progressKey || (track.key + '_progress');
+
+    function loadProgress() {
+      const raw = storageGet(progressKey);
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress(map) {
+      storageSet(progressKey, JSON.stringify(map));
+    }
+
+    let progressMap = loadProgress();
+
+    function syncProgressUI() {
+      let totalTasks = 0;
+      let totalDone = 0;
+      let firstUnfinishedHref = null;
+
+      domains.forEach(function (d) {
+        const tasks = Array.isArray(d.tasks) ? d.tasks : [];
+        let babDone = 0;
+        tasks.forEach(function (t) {
+          totalTasks++;
+          const done = Boolean(progressMap[t.c]);
+          if (done) {
+            totalDone++;
+            babDone++;
+          } else if (!firstUnfinishedHref) {
+            firstUnfinishedHref = '#bab-' + d.n + '/' + t.c;
+          }
+        });
+
+        const babCountEl = container.querySelector('[data-bab-count="' + d.n + '"]');
+        if (babCountEl) babCountEl.textContent = babDone + '/' + tasks.length;
+        const idxCountEl = container.querySelector('[data-index-count="' + d.n + '"]');
+        if (idxCountEl) idxCountEl.textContent = babDone + '/' + tasks.length;
+      });
+
+      container.querySelectorAll('[data-done-task]').forEach(function (btn) {
+        const code = btn.getAttribute('data-done-task');
+        const done = Boolean(progressMap[code]);
+        btn.classList.toggle('is-done', done);
+        btn.setAttribute('aria-pressed', String(done));
+        btn.textContent = done ? '✓ Sudah paham' : 'Tandai sudah paham';
+      });
+
+      container.querySelectorAll('.study-toc-task[data-task]').forEach(function (a) {
+        const code = a.getAttribute('data-task');
+        const done = Boolean(progressMap[code]);
+        a.classList.toggle('is-done', done);
+        const chk = a.querySelector('.study-toc-check');
+        if (chk) chk.textContent = done ? '✓' : '';
+      });
+
+      const progText = container.querySelector('[data-study-progress-text]');
+      if (progText) {
+        progText.textContent = totalDone + ' dari ' + totalTasks + ' topik sudah ditandai paham';
+      }
+      const progFill = container.querySelector('[data-study-progress-fill]');
+      if (progFill) {
+        const pct = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
+        progFill.style.width = pct + '%';
+      }
+      const contBtn = container.querySelector('[data-study-continue]');
+      if (contBtn) {
+        contBtn.setAttribute('href', firstUnfinishedHref || '#bab-1');
+      }
+    }
+
+    container.addEventListener('click', function (e) {
+      const doneBtn = e.target.closest('[data-done-task]');
+      if (!doneBtn) return;
+      const code = doneBtn.getAttribute('data-done-task');
+      if (!code) return;
+      if (progressMap[code]) delete progressMap[code];
+      else progressMap[code] = true;
+      saveProgress(progressMap);
+      syncProgressUI();
+    });
+
+    syncProgressUI();
 
     // Service links inside lessons open #layanan with pre-filled search
     container.addEventListener('click', function (e) {
