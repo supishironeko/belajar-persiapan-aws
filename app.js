@@ -392,7 +392,7 @@
         }).join('');
     }
 
-    function startQuiz(customItems, isRetry) {
+    function startQuiz(customItems, isRetry, focusStem) {
       const domVal = domainSel.value;
       const countVal = countSel.value;
       let pool;
@@ -423,6 +423,11 @@
       state.peekId = false;
       state.phase = 'active';
       renderStage();
+
+      if (focusStem) {
+        const stem = document.getElementById(stemId);
+        if (stem) stem.focus({ preventScroll: true });
+      }
     }
 
     function getScoreSoFar() {
@@ -694,13 +699,13 @@
       const retryBtn = document.getElementById(retryId);
       if (retryBtn) {
         retryBtn.addEventListener('click', function () {
-          startQuiz(missed.map(function (m) { return m.item; }), true);
+          startQuiz(missed.map(function (m) { return m.item; }), true, true);
         });
       }
       const againBtn = document.getElementById(againId);
       if (againBtn) {
         againBtn.addEventListener('click', function () {
-          startQuiz(null, false);
+          startQuiz(null, false, true);
         });
       }
     }
