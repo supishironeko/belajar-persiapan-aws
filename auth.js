@@ -684,10 +684,12 @@
 
   if (tabLogin) {
     tabLogin.addEventListener('click', function () {
+      if (isSubmitting) return;
       selectTab('login');
       if (loginEmail && !loginEmail.disabled) loginEmail.focus();
     });
     tabLogin.addEventListener('keydown', function (e) {
+      if (isSubmitting) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         selectTab('register');
@@ -698,10 +700,12 @@
 
   if (tabReg) {
     tabReg.addEventListener('click', function () {
+      if (isSubmitting) return;
       selectTab('register');
       if (regName && !regName.disabled) regName.focus();
     });
     tabReg.addEventListener('keydown', function (e) {
+      if (isSubmitting) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         selectTab('login');
@@ -786,6 +790,9 @@
     btn.disabled = loading;
     btn.setAttribute('aria-busy', String(loading));
     btn.textContent = loading ? 'Memproses…' : idleText;
+    if (tabLogin) tabLogin.disabled = loading;
+    if (tabReg) tabReg.disabled = loading;
+    if (guestBtn) guestBtn.disabled = loading;
   }
 
   // Hapus pesan error saat pengguna mengetik ulang
