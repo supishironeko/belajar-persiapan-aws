@@ -1,47 +1,71 @@
 # Belajar Persiapan AWS
 
-Web: **https://supishironeko.github.io/belajar-persiapan-aws/**
+🌐 **Web: https://supishironeko.github.io/belajar-persiapan-aws/**
 
-Persiapan sertifikasi AWS dalam bahasa Indonesia: **AI Practitioner (AIF-C01)** & **Cloud Practitioner (CLF-C02)**.
+Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indonesia. Istilah teknis dan kata kunci soal tetap ditulis dalam bahasa Inggris, sama seperti di ujian aslinya.
 
-- **AIF-C01 (AI Practitioner)**: diagram alur 5 domain ujian yang saling nyambung, dengan penjelasan singkat, kata kunci soal (English), layanan AWS terkait, latihan soal acak per domain (pembahasan EN / ID), mind map lengkap, dan kamus layanan AWS yang bisa dicari.
-- **CLF-C02 (Cloud Practitioner)**: persiapan materi 4 domain resmi ujian (segera hadir).
-- Tema terang / gelap otomatis mengikuti sistem atau manual.
+> Ini materi belajar independen, bukan situs resmi AWS.
 
-Semua berjalan sebagai file statis (HTML, CSS, JS), tanpa server atau API berbayar.
+## Ujian yang tersedia
 
-Belajar Persiapan AWS adalah materi belajar independen, bukan situs resmi AWS.
+| Ujian | Status | Isi |
+|---|---|---|
+| **AWS Certified AI Practitioner (AIF-C01)** | ✅ Tersedia | Peta 5 domain, latihan soal, mind map, kamus layanan |
+| **AWS Certified Cloud Practitioner (CLF-C02)** | 🚧 Segera hadir | Kerangka 4 domain resmi beserta bobotnya |
 
-## Struktur
+Ujian lain akan ditambahkan bertahap.
 
-Situs ini mendukung beberapa jalur sertifikasi (*track*) dalam satu halaman statis. Hanya satu track yang tampil pada satu waktu, dikendalikan oleh atribut `document.body.dataset.track` (`"aif"` atau `"clf"`). Pilihan terakhir pengunjung disimpan di `localStorage` (`aws_prep_track`) dan selalu bisa diubah kapan saja lewat tombol **Ganti materi** di navigasi atas.
+## Fitur
 
-- **AIF-C01 (`#track-aif`)**
-  - Peta 5 domain (`D`) dan kamus layanan AWS (`S`): berada di script inline `index.html`.
-  - Bank latihan soal dwibahasa (EN/ID): `questions.js` (`window.QUESTIONS`).
-  - Data mind map interaktif: `mindmap.js` (`window.MINDMAP`).
-  - Logo track: `assets/logo-aif.svg`.
-- **CLF-C02 (`#track-clf`)**
-  - Data track & 4 domain resmi: `tracks/clf-c02.js` (`window.TRACK_CLF`), dirender otomatis ke `#track-clf` oleh `app.js`.
-  - Logo track: `assets/logo-clf.svg`.
-- **Komponen bersama**
-  - `assets/logo-site.svg` & `assets/favicon.svg`: logo situs dan favicon.
-  - `auth.js` & `config.js`: splash screen, autentikasi opsional, pemilih materi (*track chooser*), dan perpindahan track (`window.AWSPrep`).
-  - `app.js`: tema (Sistem/Terang/Gelap), generator latihan soal, dialog mind map, dan renderer shell CLF-C02.
+- **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang mau dipelajari. Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**.
+- **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
+- **Latihan soal**: soal acak gaya ujian (86 soal untuk AIF-C01). Bisa difilter per domain, dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor dan opsi mengulang soal yang salah.
+- **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
+- **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
+- **Tema**: Sistem, Terang, atau Gelap.
+- **Login (opsional)**: daftar/masuk dengan email. Data akun disimpan di Google Sheet pribadi pemilik situs, dan password hanya disimpan dalam bentuk hash.
 
-### Cara menambah konten CLF-C02 nanti
+Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages, tanpa server atau API berbayar.
 
-1. Buka `tracks/clf-c02.js` dan isi array `tasks` pada tiap objek di `window.TRACK_CLF.domains` (tanpa perlu mengubah `index.html`).
-2. Untuk mengaktifkan latihan soal CLF-C02, isi array `window.TRACK_CLF.questions` mengikuti format soal di `questions.js`, lalu gunakan ulang UI kuis di `app.js` (lihat komentar `TODO(CLF-C02 quiz)` di `app.js`).
-
-## Cek bank soal
+## Struktur folder
 
 ```
-node tools/check-questions.js
+index.html            Halaman utama (semua track + data peta & kamus AIF-C01)
+app.js                Tema, latihan soal, mind map, renderer track CLF-C02
+auth.js               Layar pembuka, login, pemilih materi, perpindahan track
+config.js             URL backend login, mode tamu, lama sesi
+questions.js          Bank soal AIF-C01 (window.QUESTIONS)
+mindmap.js            Data mind map AIF-C01 (window.MINDMAP)
+tracks/clf-c02.js     Data track CLF-C02 (window.TRACK_CLF)
+assets/               Logo situs, logo per ujian, favicon
+backend/              Google Apps Script untuk login + panduan setup
+tools/                Skrip pengecek bank soal
+exam-topics.md        Daftar topik resmi AIF-C01
 ```
 
-## Login (opsional)
+Hanya satu track yang tampil dalam satu waktu, diatur lewat `document.body.dataset.track` (`"aif"` atau `"clf"`). Pilihan pengunjung disimpan di `localStorage` (`aws_prep_track`).
 
-Situs ini memiliki splash screen dan sistem login email/password opsional yang ditenagai oleh Google Apps Script + Google Sheet pribadi (gratis, tanpa server berbayar). Secara default `API_URL` di `config.js` dibiarkan kosong sehingga pengunjung langsung bisa masuk dalam mode tamu.
+## Menambah konten
 
-Untuk mengaktifkan login dan pendaftaran akun, ikuti panduan langkah demi langkah di [backend/SETUP.md](backend/SETUP.md).
+**CLF-C02**
+1. Isi array `tasks` di setiap domain pada `tracks/clf-c02.js`. `index.html` tidak perlu diubah.
+2. Untuk latihan soal, isi `window.TRACK_CLF.questions` dengan format yang sama seperti `questions.js`, lalu sambungkan ke UI kuis (lihat komentar `TODO(CLF-C02 quiz)` di `app.js`).
+
+**Ujian baru**
+1. Buat file data baru di `tracks/` dengan pola yang sama seperti `tracks/clf-c02.js`.
+2. Tambahkan logonya di `assets/`, satu kontainer `#track-<kode>` di `index.html`, dan satu kartu di layar pemilih materi.
+
+## Cek sebelum push
+
+```
+node tools/check-questions.js     # validasi bank soal AIF-C01
+node backend/test/mock-test.js    # tes backend login (pakai mock, tanpa internet)
+```
+
+## Login
+
+Login memakai Google Apps Script yang terhubung ke Google Sheet pribadi. Panduan setup langkah demi langkah ada di [backend/SETUP.md](backend/SETUP.md).
+
+- Jangan pernah menaruh password, data akun, atau ID spreadsheet di repo ini. Yang ada di `config.js` hanya URL Web App, dan URL itu bukan rahasia.
+- Setelah mengubah `backend/Code.gs`, deploy ulang lewat **Deploy → Manage deployments → Edit → New version**. URL-nya tetap sama.
+- Kalau `API_URL` di `config.js` dikosongkan, situs otomatis berjalan dalam mode tamu.
