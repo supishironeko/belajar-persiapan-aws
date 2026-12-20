@@ -284,11 +284,228 @@ window.TRACK_CLF = {
       weight: '34%',
       one: 'Infrastruktur global dan layanan inti AWS: compute, database, jaringan, storage, AI/ML, analitik, dan integrasi.',
       to: 'Setelah tahu layanan mana yang dipakai, hitung biaya dan pilih paket dukungan di Domain 4.',
-      intro: 'Materi Domain 3 sedang ditambahkan.',
-      from: '<b>Domain 2:</b> setiap layanan dikonfigurasi dengan IAM, enkripsi, dan kontrol jaringan.',
-      next: '<b>Domain 4:</b> pemilihan layanan menentukan model harga, biaya transfer data, dan kebutuhan support.',
-      flows: [],
-      tasks: []
+      intro: 'Domain dengan bobot terbesar (34%). Kamu belajar cara mengoperasikan AWS, peta infrastruktur globalnya, lalu memilih layanan yang tepat untuk compute, database, jaringan, storage, AI/ML, analitik, dan layanan pendukung lainnya.',
+      from: '<b>Domain 2:</b> setiap layanan di bawah ini berjalan dengan kontrol IAM, enkripsi, dan keamanan jaringan yang kamu pelajari.',
+      next: '<b>Domain 4:</b> jenis layanan, kelas storage, dan pola transfer data di sini langsung menentukan tagihan dan kebutuhan support.',
+      nestTitle: 'Hirarki Infrastruktur Global AWS',
+      nest: [
+        ['AWS Global Cloud', 'jaringan cloud dan titik Edge Locations di seluruh dunia'],
+        ['AWS Region', 'area geografis terisolasi dengan beberapa Availability Zone'],
+        ['Availability Zone (AZ)', 'satu atau lebih data center terpisah tanpa single point of failure'],
+        ['Discrete Data Centers', 'daya, pendingin, dan jaringan fisik yang independen']
+      ],
+      flows: [
+        {
+          t: 'Infrastruktur global & strategi ketersediaan',
+          s: [
+            ['Edge Locations', 'cache konten dekat user (CloudFront, Route 53, Global Accelerator)'],
+            ['Pilih Region', 'cek compliance, latency, layanan tersedia, dan harga'],
+            ['Multi-AZ', 'high availability di dalam 1 Region bila 1 AZ tumbang'],
+            ['Multi-Region', 'disaster recovery, business continuity, latency global, data sovereignty']
+          ],
+          lp: '<b>Aturan cepat:</b> butuh <b>high availability</b> → Multi-AZ; butuh <b>DR lintas wilayah / data sovereignty</b> → Multi-Region.'
+        },
+        {
+          t: 'Peta pilih layanan inti per kebutuhan',
+          s: [
+            ['Compute', 'EC2 (VM), ECS/EKS (container), Fargate/Lambda (serverless)'],
+            ['Database', 'RDS/Aurora (SQL), DynamoDB (NoSQL), ElastiCache (in-memory)'],
+            ['Storage', 'S3 (objek), EBS (blok), EFS/FSx (file), Storage Gateway (hybrid)'],
+            ['Networking', 'VPC (SG/NACL), Route 53 (DNS), Direct Connect / VPN'],
+            ['AI/ML & Analytics', 'SageMaker AI, Lex, Athena, Kinesis, Glue, Quick']
+          ],
+          lp: 'Pilih layanan <b>managed / serverless</b> bila soal menekankan <em>minimal operational overhead</em>.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Cara deploy & mengoperasikan AWS Cloud',
+          d: 'Pilihan akses AWS, operasi sekali jalan vs berulang, dan model deployment cloud.',
+          p: [
+            '<b>Cara mengakses AWS</b>: <b>AWS Management Console</b> (UI web, cocok untuk belajar &amp; tugas sekali jalan), <b>AWS CLI</b> (command line &amp; skrip otomatisasi), <b>AWS SDKs &amp; APIs</b> (panggil layanan AWS langsung dari kode aplikasi).',
+            '<b>Infrastructure as Code (IaC)</b>: gunakan <b>AWS CloudFormation</b> (template JSON/YAML) agar provisioning infrastruktur bisa diulang secara konsisten, bebas error manual, dan bisa disimpan di version control.',
+            '<b>Sekali jalan vs berulang</b>: tugas ad-hoc / eksplorasi → Management Console; deployment berulang lintas environment (dev/staging/prod) → <b>CloudFormation</b>, <b>Elastic Beanstalk</b>, <b>AWS Service Catalog</b> (katalog template terstandardisasi), <b>AWS Control Tower</b> (multi-account landing zone), atau <b>AWS Systems Manager</b> (kelola &amp; patch fleet server).',
+            '<b>Model deployment cloud</b>: <b>Cloud / All-in</b> (seluruh aplikasi berjalan penuh di AWS), <b>Hybrid</b> (gabungan on-premises + AWS lewat Direct Connect, VPN, Storage Gateway, atau <b>AWS Outposts</b>), dan <b>On-premises</b> (data center lokal / private cloud).'
+          ],
+          k: [
+            ['repeatable infrastructure / template', '→ AWS CloudFormation (IaC)'],
+            ['one-time task / visual UI', '→ AWS Management Console'],
+            ['programmatic access in app code', '→ AWS SDKs / APIs'],
+            ['automate via scripts / terminal', '→ AWS CLI'],
+            ['hybrid cloud (on-prem + AWS)', '→ Hybrid deployment / Outposts'],
+            ['patch & manage EC2 fleet', '→ AWS Systems Manager'],
+            ['multi-account landing zone', '→ AWS Control Tower'],
+            ['pre-approved IT catalogs', '→ AWS Service Catalog']
+          ],
+          s: ['AWS Management Console', 'AWS CLI', 'AWS SDKs', 'AWS CloudFormation', 'AWS Elastic Beanstalk', 'AWS Systems Manager', 'AWS Control Tower', 'AWS Service Catalog', 'AWS Outposts']
+        },
+        {
+          c: '3.2',
+          t: 'AWS Global Infrastructure',
+          d: 'Hubungan Region, Availability Zone, Edge Location, dan kapan butuh Multi-AZ atau Multi-Region.',
+          p: [
+            '<b>AWS Region</b> = wilayah geografis terisolasi yang terdiri dari beberapa Availability Zone terpisah. Pilih Region berdasarkan 4 faktor: <b>compliance / data governance</b>, <b>latency</b> ke pengguna, <b>ketersediaan layanan</b>, dan <b>harga</b>.',
+            '<b>Availability Zone (AZ)</b> = satu atau lebih data center fisik diskrit dengan pasokan listrik, pendingin, dan jaringan terpisah; antar-AZ terhubung fiber privat latensi sangat rendah dan <b>tidak berbagi single point of failure</b>.',
+            '<b>Multi-AZ</b> = menempatkan aplikasi/database di minimal 2 AZ dalam satu Region untuk mencapai <b>high availability</b> dan fault tolerance.',
+            '<b>Multi-Region</b> = menjalankan beban kerja di lebih dari satu Region untuk <b>disaster recovery (DR)</b>, <b>business continuity</b>, <b>low latency</b> bagi pengguna global, dan <b>data sovereignty</b> (aturan data wajib tinggal di negara tertentu).',
+            '<b>Edge Locations</b> = titik kehadiran global untuk mempercepat pengiriman konten &amp; DNS dekat pengguna lewat <b>Amazon CloudFront</b> (CDN), <b>Amazon Route 53</b>, dan <b>AWS Global Accelerator</b>.'
+          ],
+          k: [
+            ['multiple isolated AZs', '→ AWS Region'],
+            ['discrete data centers, no single point of failure', '→ Availability Zone (AZ)'],
+            ['high availability in one Region', '→ Multi-AZ'],
+            ['DR / business continuity / data sovereignty', '→ Multi-Region'],
+            ['cache content close to global users', '→ Edge Locations / CloudFront'],
+            ['AWS hardware in customer data center', '→ AWS Outposts']
+          ],
+          s: ['Amazon CloudFront', 'Amazon Route 53', 'AWS Global Accelerator', 'AWS Outposts']
+        },
+        {
+          c: '3.3',
+          t: 'Layanan Compute AWS',
+          d: 'Server virtual EC2, container, serverless, auto scaling, dan load balancer.',
+          p: [
+            '<b>Amazon EC2</b> = server virtual (IaaS) dengan kontrol penuh OS. Keluarga instance: <b>General Purpose</b> (seimbang: web, app) · <b>Compute Optimized</b> (CPU tinggi: HPC, gaming, batch) · <b>Memory Optimized</b> (RAM besar: in-memory DB, big data) · <b>Storage Optimized</b> (IOPS lokal tinggi: NoSQL, data warehouse) · <b>Accelerated Computing</b> (GPU/ML).',
+            '<b>Container</b>: <b>Amazon ECS</b> (orkestrasi container bawaan AWS), <b>Amazon EKS</b> (Kubernetes terkelola), dan <b>Amazon ECR</b> (registry penyimpanan image container).',
+            '<b>Serverless compute</b>: <b>AWS Lambda</b> (jalankan kode event-driven tanpa kelola server, bayar per eksekusi/durasi) dan <b>AWS Fargate</b> (mesin compute serverless untuk menjalankan container ECS/EKS tanpa urus EC2).',
+            'Compute lainnya: <b>AWS Elastic Beanstalk</b> (PaaS — cukup unggah kode, AWS atur kapasitas, load balancing, scaling), <b>Amazon Lightsail</b> (VPS sederhana berharga bulanan tetap), dan <b>AWS Batch</b> (proses ribuan pekerjaan batch otomatis).',
+            '<b>Auto Scaling</b> (EC2 Auto Scaling / AWS Auto Scaling) memberi <b>elasticity</b> dengan menambah/mengurangi kapasitas otomatis mengikuti beban. <b>Elastic Load Balancing (ELB)</b> membagi traffic ke beberapa target sehat: <b>ALB</b> (HTTP/HTTPS Layer 7), <b>NLB</b> (TCP/UDP performa ekstrem Layer 4), dan <b>GWLB</b> (appliance keamanan pihak ketiga).'
+          ],
+          k: [
+            ['CPU-intensive workloads', '→ Compute Optimized EC2'],
+            ['high RAM / in-memory workloads', '→ Memory Optimized EC2'],
+            ['high local disk IOPS', '→ Storage Optimized EC2'],
+            ['managed Kubernetes', '→ Amazon EKS'],
+            ['serverless containers', '→ AWS Fargate'],
+            ['event-driven code, no servers', '→ AWS Lambda'],
+            ['upload code, PaaS managed infra', '→ Elastic Beanstalk'],
+            ['simple fixed-price VPS', '→ Amazon Lightsail'],
+            ['distribute HTTP/HTTPS traffic', '→ Application Load Balancer (ALB)'],
+            ['automatic elasticity', '→ AWS Auto Scaling']
+          ],
+          s: ['Amazon EC2', 'AWS Lambda', 'AWS Fargate', 'Amazon ECS', 'Amazon EKS', 'Amazon ECR', 'AWS Elastic Beanstalk', 'Amazon Lightsail', 'AWS Batch', 'AWS Auto Scaling', 'Elastic Load Balancing']
+        },
+        {
+          c: '3.4',
+          t: 'Layanan Database AWS',
+          d: 'Self-managed vs managed DB, relasional, NoSQL, in-memory, dan migrasi database.',
+          p: [
+            '<b>EC2-hosted DB vs Managed DB</b>: jalankan DB di EC2 kalau butuh kontrol penuh OS/engine custom (tapi kamu wajib urus patch, backup, HA); pakai <b>AWS managed DB</b> supaya AWS mengurus patching, backup otomatis, dan Multi-AZ failover.',
+            '<b>Database Relasional (SQL)</b>: <b>Amazon RDS</b> (mendukung PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2; Multi-AZ untuk HA, Read Replicas untuk skalakan baca) dan <b>Amazon Aurora</b> (cloud-native kompatibel MySQL/PostgreSQL, hingga 5× lebih cepat dari MySQL &amp; 3× dari PostgreSQL, storage auto-scale).',
+            '<b>NoSQL &amp; Purpose-built</b>: <b>Amazon DynamoDB</b> (key-value &amp; dokumen serverless, latensi milidetik satu digit di skala apa pun), <b>Amazon DocumentDB</b> (database dokumen JSON kompatibel MongoDB), dan <b>Amazon Neptune</b> (graph database untuk relasi kompleks seperti jejaring sosial &amp; deteksi fraud).',
+            '<b>In-memory</b>: <b>Amazon ElastiCache</b> (Valkey, Redis, Memcached) untuk caching berlatensi mikrodetik guna meringankan beban database utama.',
+            '<b>Migrasi database</b>: <b>AWS DMS</b> (replikasi data terus-menerus dengan downtime minimal, homogen maupun heterogen) dan <b>AWS SCT</b> (konversi skema &amp; kode DB antar engine berbeda, mis. Oracle ke PostgreSQL).'
+          ],
+          k: [
+            ['managed relational SQL DB', '→ Amazon RDS'],
+            ['cloud-native MySQL/PostgreSQL, 5x faster', '→ Amazon Aurora'],
+            ['serverless NoSQL key-value, ms latency', '→ Amazon DynamoDB'],
+            ['in-memory cache (Redis/Memcached)', '→ Amazon ElastiCache'],
+            ['MongoDB-compatible JSON documents', '→ Amazon DocumentDB'],
+            ['graph relationships / social network', '→ Amazon Neptune'],
+            ['migrate DB with minimal downtime', '→ AWS DMS'],
+            ['convert schema across DB engines', '→ AWS SCT']
+          ],
+          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'AWS DMS', 'AWS SCT']
+        },
+        {
+          c: '3.5',
+          t: 'Layanan Jaringan AWS (Networking)',
+          d: 'Komponen VPC, Security Groups vs NACLs, DNS, CDN, dan koneksi hybrid ke on-premises.',
+          p: [
+            '<b>Amazon VPC</b> = jaringan virtual terisolasi milikmu. Di dalamnya ada <b>Public Subnets</b> (terhubung ke internet lewat <b>Internet Gateway / IGW</b>) dan <b>Private Subnets</b> (keluar ke internet untuk update lewat <b>NAT Gateway</b> tanpa bisa diakses langsung dari luar).',
+            'Koneksi antar-VPC &amp; layanan: <b>VPC Peering</b> (hubungan 1-ke-1 antar VPC), <b>AWS Transit Gateway</b> (hub pusat menghubungkan banyak VPC &amp; on-premises), <b>AWS PrivateLink</b> (akses privat ke layanan AWS/partner tanpa internet publik), dan <b>Amazon API Gateway</b> (kelola REST/HTTP/WebSocket API).',
+            '<b>Keamanan VPC</b>: <b>Security Groups</b> (level instance, <b>stateful</b> — balasan otomatis diizinkan, hanya punya aturan Allow) vs <b>Network ACLs / NACLs</b> (level subnet, <b>stateless</b> — cek inbound &amp; outbound terpisah, mendukung Allow &amp; Deny berurutan). <b>Amazon Inspector</b> juga memeriksa network reachability.',
+            '<b>DNS &amp; Edge</b>: <b>Amazon Route 53</b> (layanan DNS terkelola, registrasi domain, health check, routing berbasis latency/geolocation/failover), <b>Amazon CloudFront</b> (CDN), dan <b>AWS Global Accelerator</b> (IP statis anycast lewat jaringan global AWS).',
+            '<b>Koneksi ke on-premises</b>: <b>AWS Site-to-Site VPN</b> (terowongan terenkripsi lewat internet publik, cepat dipasang), <b>AWS Client VPN</b> (VPN untuk perangkat karyawan remote), dan <b>AWS Direct Connect</b> (kabel fiber privat khusus — bandwidth konsisten &amp; latensi rendah, butuh waktu pemasangan lebih lama).'
+          ],
+          k: [
+            ['stateful firewall, instance-level, allow only', '→ Security Groups'],
+            ['stateless firewall, subnet-level, allow & deny', '→ Network ACLs (NACLs)'],
+            ['outbound internet from private subnet', '→ NAT Gateway'],
+            ['public subnet internet access', '→ Internet Gateway (IGW)'],
+            ['DNS service & domain routing', '→ Amazon Route 53'],
+            ['dedicated private fiber to on-prem', '→ AWS Direct Connect'],
+            ['encrypted tunnel over public internet', '→ AWS Site-to-Site VPN'],
+            ['hub connecting many VPCs & on-prem', '→ AWS Transit Gateway'],
+            ['private service access without internet', '→ AWS PrivateLink']
+          ],
+          s: ['Amazon VPC', 'Amazon Route 53', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Direct Connect', 'AWS VPN', 'AWS Site-to-Site VPN', 'AWS Client VPN', 'AWS Transit Gateway', 'AWS PrivateLink', 'Amazon API Gateway', 'Amazon Inspector']
+        },
+        {
+          c: '3.6',
+          t: 'Layanan Storage AWS',
+          d: 'Object storage S3 & kelasnya, block storage, file storage, hybrid gateway, dan backup.',
+          p: [
+            '<b>Amazon S3</b> (Object Storage): kapasitas tak terbatas, durabilitas 99,999999999% (11 nines), cocok untuk file statis, backup, data lake. Kelas storage: <b>S3 Standard</b> (akses sering) · <b>S3 Intelligent-Tiering</b> (pola akses tidak diketahui/berubah-ubah, pindah tier otomatis) · <b>S3 Standard-IA</b> (jarang diakses, akses cepat, multi-AZ) · <b>S3 One Zone-IA</b> (jarang diakses, 1 AZ lebih murah, data mudah dibuat ulang) · <b>S3 Glacier Instant Retrieval</b> (arsip, ambil milidetik) · <b>S3 Glacier Flexible Retrieval</b> (arsip, menit–jam) · <b>S3 Glacier Deep Archive</b> (termurah, jangka panjang, ambil ≥12 jam).',
+            '<b>S3 Lifecycle policies</b> = aturan otomatis memindahkan objek ke kelas lebih murah atau menghapusnya setelah jumlah hari tertentu.',
+            '<b>Block Storage</b>: <b>Amazon EBS</b> (disk virtual persisten yang menempel ke EC2 di satu AZ; backup berupa snapshot ke S3) vs <b>EC2 Instance Store</b> (disk fisik sementara / ephemeral super cepat — data hilang saat instance stop/terminate).',
+            '<b>File Storage</b>: <b>Amazon EFS</b> (file system NFS serverless &amp; elastis, bisa diakses bersamaan oleh banyak EC2 Linux lintas AZ) dan <b>Amazon FSx</b> (file system terkelola untuk Windows File Server, Lustre untuk HPC, NetApp ONTAP, OpenZFS).',
+            '<b>Hybrid &amp; Backup</b>: <b>AWS Storage Gateway</b> (jembatan storage on-premises ke AWS dengan cache lokal: File, Volume, Tape Gateway), <b>AWS Backup</b> (kelola backup otomatis terpusat untuk EBS, RDS, DynamoDB, EFS, S3), dan <b>AWS Elastic Disaster Recovery (DRS)</b> (pemulihan bencana cepat).'
+          ],
+          k: [
+            ['unknown / changing access patterns', '→ S3 Intelligent-Tiering'],
+            ['lowest-cost long-term archive (12h+)', '→ S3 Glacier Deep Archive'],
+            ['automatically transition / expire objects', '→ S3 Lifecycle policies'],
+            ['persistent block volume for EC2', '→ Amazon EBS'],
+            ['temporary / ephemeral high-speed disk', '→ EC2 Instance Store'],
+            ['shared Linux NFS across multiple AZs', '→ Amazon EFS'],
+            ['managed Windows SMB file server', '→ Amazon FSx'],
+            ['on-prem cached access to cloud storage', '→ AWS Storage Gateway'],
+            ['centralized automated backup across services', '→ AWS Backup']
+          ],
+          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS Backup', 'AWS Elastic Disaster Recovery']
+        },
+        {
+          c: '3.7',
+          t: 'Layanan AI/ML & Data Analytics AWS',
+          d: 'Layanan AI/ML siap pakai, platform ML custom, serta layanan analitik data di AWS.',
+          p: [
+            '<b>Platform ML &amp; GenAI</b>: <b>Amazon SageMaker AI</b> (bangun, latih, dan deploy model ML custom skala besar) dan <b>Amazon Q</b> (asisten generative AI untuk membantu tim bisnis dan developer).',
+            '<b>Layanan AI siap pakai (API)</b>: <b>Amazon Lex</b> (chatbot percakapan suara/teks) · <b>Amazon Comprehend</b> (NLP: sentimen, entitas, bahasa) · <b>Amazon Rekognition</b> (analisis gambar &amp; video) · <b>Amazon Textract</b> (ekstrak teks, form, tabel dari dokumen pindaian) · <b>Amazon Transcribe</b> (speech-to-text) · <b>Amazon Polly</b> (text-to-speech) · <b>Amazon Translate</b> (terjemahan bahasa) · <b>Amazon Kendra</b> (pencarian dokumen enterprise berbasis ML).',
+            '<b>Analytics di AWS</b>: <b>Amazon Athena</b> (query SQL serverless langsung di file S3 tanpa muat ke DB) · <b>Amazon Kinesis</b> (tangkap &amp; olah data streaming real-time) · <b>AWS Glue</b> (ETL serverless + Data Catalog) · <b>Amazon Quick</b> (mencakup <b>Amazon QuickSight</b> untuk dashboard &amp; visualisasi BI) · <b>Amazon EMR</b> (proses big data Hadoop/Spark) · <b>Amazon Redshift</b> (data warehouse SQL skala petabyte) · <b>Amazon OpenSearch Service</b> (pencarian &amp; analitik log).'
+          ],
+          k: [
+            ['build, train, deploy custom ML', '→ Amazon SageMaker AI'],
+            ['conversational chatbot', '→ Amazon Lex'],
+            ['sentiment analysis / NLP', '→ Amazon Comprehend'],
+            ['extract text & tables from scanned PDFs', '→ Amazon Textract'],
+            ['speech-to-text / text-to-speech', '→ Transcribe / Polly'],
+            ['serverless SQL queries on S3', '→ Amazon Athena'],
+            ['real-time data streaming', '→ Amazon Kinesis'],
+            ['serverless ETL & Data Catalog', '→ AWS Glue'],
+            ['BI dashboards & visualizations', '→ Amazon Quick / QuickSight'],
+            ['petabyte SQL data warehouse', '→ Amazon Redshift']
+          ],
+          s: ['Amazon SageMaker AI', 'Amazon Q', 'Amazon Lex', 'Amazon Comprehend', 'Amazon Rekognition', 'Amazon Textract', 'Amazon Transcribe', 'Amazon Polly', 'Amazon Translate', 'Amazon Kendra', 'Amazon Athena', 'Amazon Kinesis', 'AWS Glue', 'Amazon QuickSight', 'Amazon EMR', 'Amazon Redshift', 'Amazon OpenSearch Service']
+        },
+        {
+          c: '3.8',
+          t: 'Integrasi Aplikasi, Bisnis, DevTools, EUC, Frontend & IoT',
+          d: 'Layanan penting lain yang masuk cakupan ujian CLF-C02.',
+          p: [
+            '<b>Application Integration</b>: <b>Amazon SQS</b> (antrean pesan untuk decoupling microservices — model pull), <b>Amazon SNS</b> (notifikasi pub/sub ke email, SMS, HTTP, SQS fan-out — model push), <b>Amazon EventBridge</b> (event bus serverless untuk arsitektur event-driven), dan <b>AWS Step Functions</b> (orkestrasi alur kerja visual multi-langkah).',
+            '<b>Business Applications</b>: <b>Amazon Connect</b> (cloud contact center / call center omnichannel) dan <b>Amazon SES</b> (Simple Email Service untuk kirim email transaksional &amp; marketing skala besar).',
+            '<b>Developer Tools</b>: <b>AWS CodeBuild</b> (compile &amp; jalankan unit test kode), <b>AWS CodePipeline</b> (otomatisasi pipeline CI/CD dari build sampai deploy), dan <b>AWS X-Ray</b> (distributed tracing untuk melacak bottleneck &amp; debug microservices).',
+            '<b>End-User Computing (EUC)</b>: <b>Amazon WorkSpaces</b> (desktop virtual Windows/Linux terkelola), <b>Amazon AppStream 2.0</b> (streaming aplikasi desktop ke browser tanpa install lokal), dan <b>Amazon WorkSpaces Secure Browser</b> (dulu WorkSpaces Web — akses browser aman terkelola ke aplikasi web internal).',
+            '<b>Frontend, IoT &amp; Enablement</b>: <b>AWS Amplify</b> (bangun &amp; host aplikasi web/mobile full-stack cepat), <b>AWS AppSync</b> (GraphQL API terkelola), <b>AWS IoT Core</b> (hubungkan &amp; kelola miliaran perangkat IoT secara aman), dan <b>AWS Support</b> (dukungan teknis &amp; operasional).'
+          ],
+          k: [
+            ['decouple microservices / message queue', '→ Amazon SQS'],
+            ['pub/sub alerts / SMS / email notifications', '→ Amazon SNS'],
+            ['serverless event bus', '→ Amazon EventBridge'],
+            ['orchestrate multi-step workflows', '→ AWS Step Functions'],
+            ['cloud contact center / call center', '→ Amazon Connect'],
+            ['bulk transactional email', '→ Amazon SES'],
+            ['CI/CD release pipeline', '→ AWS CodePipeline'],
+            ['distributed tracing / debug microservices', '→ AWS X-Ray'],
+            ['virtual desktop / stream desktop apps', '→ WorkSpaces / AppStream 2.0'],
+            ['connect billions of IoT devices', '→ AWS IoT Core']
+          ],
+          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'AWS Step Functions', 'Amazon Connect', 'Amazon SES', 'AWS CodeBuild', 'AWS CodePipeline', 'AWS X-Ray', 'Amazon WorkSpaces', 'Amazon AppStream 2.0', 'Amazon WorkSpaces Secure Browser', 'AWS Amplify', 'AWS AppSync', 'AWS IoT Core', 'AWS Support']
+        }
+      ]
     },
     {
       id: 'clf-d4',
