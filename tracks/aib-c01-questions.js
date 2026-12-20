@@ -1054,5 +1054,1234 @@ window.AIB_QUESTIONS = [
       en: 'Good business prompt = clear role/audience + approved context + explicit output format + constraints.',
       id: 'Prompt bisnis bagus = audiens/peran jelas + konteks resmi + format output + batasan.'
     }
+  },
+  // ===================== DOMAIN 2: AI Strategy and Business Value Creation (36 questions) =====================
+  {
+    id: 'aib-d2-01',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A CEO tells the AI Business Strategist, "Competitors are talking about GenAI, so let us pick the most popular LLM first and figure out a department to use it later." What is the strongest strategic correction to this approach?',
+      id: 'Seorang CEO berkata kepada AI Business Strategist, "Pesaing sedang membicarakan GenAI, jadi mari kita pilih LLM paling populer dulu lalu nanti baru cari departemen yang bisa memakainya." Koreksi strategis mana yang paling tepat untuk pendekatan ini?'
+    },
+    options: [
+      { en: 'Start by identifying high-impact business problems and measurable business outcomes across functions, then map the right AI capability to those outcomes.', id: 'Mulai dengan mengidentifikasi masalah bisnis berdampak tinggi dan hasil bisnis terukur lintas fungsi, baru memetakan kapabilitas AI yang tepat ke hasil tersebut.' },
+      { en: 'Purchase the largest model available immediately so every department feels pressured to invent a use case.', id: 'Beli model terbesar yang tersedia segera agar tiap departemen terdorong mengarang use case.' },
+      { en: 'Focus exclusively on software development because other business functions cannot benefit from AI.', id: 'Fokus hanya pada pengembangan perangkat lunak karena fungsi bisnis lain tidak bisa mendapat manfaat dari AI.' },
+      { en: 'Delay any AI planning until every competitor publishes their exact internal architecture.', id: 'Tunda seluruh perencanaan AI sampai semua pesaing mempublikasikan arsitektur internal mereka.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Effective AI strategy is outcome-driven, not technology-first. Starting with high-impact business problems across functions (customer operations, sales & marketing, R&D, software development) ensures investments deliver measurable value.',
+      id: 'Strategi AI yang efektif berawal dari hasil bisnis, bukan dari teknologi dulu. Memulai dari masalah bisnis berdampak tinggi lintas fungsi (customer operations, sales & marketing, R&D, software development) memastikan investasi menghasilkan nilai nyata.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Buying expensive technology before defining a business problem typically leads to unused pilots and wasted budget.', id: 'Membeli teknologi mahal sebelum merumuskan masalah bisnis biasanya berujung pada pilot tak terpakai dan pemborosan anggaran.' },
+      { en: 'High-impact AI opportunities span customer operations, sales, marketing, R&D, finance, and software development alike.', id: 'Peluang AI berdampak tinggi mencakup customer operations, sales, marketing, R&D, keuangan, hingga software development.' },
+      { en: 'Waiting for competitors to disclose proprietary strategies causes missed opportunities and cedes market leadership.', id: 'Menunggu pesaing membocorkan strategi proprietari membuat perusahaan kehilangan momentum dan tertinggal.' }
+    ],
+    keywords: [
+      ['pick the most popular LLM first', 'jebakan teknologi dulu (technology-first)', 'Harus mulai dari masalah & tujuan bisnis'],
+      ['figure out a department to use it later', 'tanpa pemetaan outcome bisnis', 'Petakan kapabilitas AI ke business outcomes']
+    ],
+    tip: {
+      en: 'Always start with business objectives and high-impact problems—never buy a model looking for a problem.',
+      id: 'Selalu mulai dari tujuan & masalah bisnis—jangan beli model dulu baru cari masalah.'
+    }
+  },
+  {
+    id: 'aib-d2-02',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A mid-sized manufacturer wants a standard workplace AI productivity tool for 800 employees within 30 days. It has a lean IT team, no custom ML engineers, and wants simplified procurement with consolidated AWS billing. Which build-buy-partner option best fits?',
+      id: 'Sebuah perusahaan manufaktur menengah menginginkan alat produktivitas AI standar untuk 800 karyawan dalam 30 hari. Tim IT-nya ramping tanpa engineer ML kustom, dan menginginkan pengadaan sederhana dengan tagihan AWS terpadu. Opsi build-buy-partner mana yang paling cocok?'
+    },
+    options: [
+      { en: 'Build a custom foundation model from scratch using in-house staff.', id: 'Build (membangun) foundation model kustom dari nol memakai staf internal.' },
+      { en: 'Buy a ready-to-use solution—such as a managed service or vetted third-party AI solution through AWS Marketplace—for fast time-to-value and consolidated billing.', id: 'Buy (membeli) solusi siap pakai—seperti layanan terkelola atau solusi AI pihak ketiga terverifikasi lewat AWS Marketplace—untuk waktu tayang cepat dan tagihan terpadu.' },
+      { en: 'Spend two years hiring a research lab before testing any employee productivity tool.', id: 'Menghabiskan dua tahun merekrut laboratorium riset sebelum menguji alat produktivitas karyawan.' },
+      { en: 'Ask employees to subscribe individually to unvetted consumer apps on personal credit cards.', id: 'Meminta karyawan berlangganan sendiri aplikasi konsumen yang belum ditinjau dengan kartu kredit pribadi.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'When the capability is a standard business function (not a unique market differentiator), timelines are tight (30 days), and internal engineering is lean, buying a ready-made solution (including via AWS Marketplace for consolidated billing) delivers the fastest time-to-value.',
+      id: 'Saat kapabilitasnya berupa fungsi bisnis standar (bukan pembeda unik pasar), jadwal sangat ketat (30 hari), dan tim teknis ramping, opsi Buy (termasuk lewat AWS Marketplace dengan tagihan terpadu) memberi time-to-value tercepat.'
+    },
+    wrong: [
+      { en: 'Building from scratch takes far longer than 30 days and requires specialized ML engineering the company lacks.', id: 'Membangun dari nol memakan waktu jauh lebih lama dari 30 hari dan butuh engineer ML yang tidak dimiliki perusahaan.' },
+      { en: '', id: '' },
+      { en: 'A two-year research build misses the 30-day deadline and over-invests in a non-differentiating commodity capability.', id: 'Riset dua tahun meleset dari target 30 hari dan boros untuk kapabilitas umum yang bukan pembeda pasar.' },
+      { en: 'Personal subscriptions to unvetted apps create severe Shadow AI, data leakage, and compliance risks.', id: 'Langganan pribadi ke aplikasi tak terverifikasi memicu Shadow AI, kebocoran data, dan risiko kepatuhan.' }
+    ],
+    keywords: [
+      ['standard workplace AI productivity tool', 'fungsi umum/komoditas, bukan pembeda unik', 'Cocok untuk opsi Buy'],
+      ['within 30 days', 'timeline sangat ketat', 'Solusi siap pakai / AWS Marketplace'],
+      ['consolidated AWS billing', 'tagihan terpadu AWS', 'Keunggulan pengadaan lewat AWS Marketplace']
+    ],
+    tip: {
+      en: 'Commodity capability + tight timeline + lean IT + consolidated billing → Buy (e.g., AWS Marketplace / managed tool).',
+      id: 'Fungsi standar + jadwal mepet + tim IT ramping + tagihan terpadu → Buy (mis. AWS Marketplace).'
+    }
+  },
+  {
+    id: 'aib-d2-03',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A proprietary quantitative trading firm wants to create an AI signal engine built on its exclusive market research that forms the core source of its competitive differentiation. It already employs experienced data scientists and ML engineers. Which build-buy-partner path is most appropriate?',
+      id: 'Sebuah perusahaan trading kuantitatif proprietari ingin menciptakan mesin sinyal AI berbasis riset pasar eksklusif yang menjadi sumber utama keunggulan kompetitifnya. Perusahaan sudah memiliki data scientist dan ML engineer berpengalaman. Jalur build-buy-partner mana yang paling tepat?'
+    },
+    options: [
+      { en: 'Buy the exact same off-the-shelf retail SaaS app that every competitor uses.', id: 'Buy aplikasi SaaS ritel siap pakai yang persis sama dengan yang dipakai semua pesaing.' },
+      { en: 'Outsource full intellectual property ownership of the trading signals to a public vendor.', id: 'Menyerahkan kepemilikan penuh hak kekayaan intelektual sinyal trading ke vendor publik.' },
+      { en: 'Build in-house using cloud AI platforms such as Amazon SageMaker AI or Amazon Bedrock to protect proprietary IP and tailor differentiation.', id: 'Build secara internal memakai platform AI cloud seperti Amazon SageMaker AI atau Amazon Bedrock untuk melindungi IP proprietari dan memaksimalkan diferensiasi.' },
+      { en: 'Replace the trading signal engine with a static rule-based FAQ page.', id: 'Mengganti mesin sinyal trading dengan halaman FAQ rule-based statis.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'When an AI capability directly powers core competitive differentiation, relies on proprietary IP, and the organization has strong internal talent, building in-house on managed cloud platforms is strategically justified.',
+      id: 'Saat kapabilitas AI langsung menopang diferensiasi inti bisnis, bertumpu pada IP proprietari, dan perusahaan punya talenta internal kuat, opsi Build di atas platform cloud terkelola sangat tepat secara strategis.'
+    },
+    wrong: [
+      { en: 'An identical off-the-shelf app gives no proprietary trading edge over competitors.', id: 'Aplikasi siap pakai yang sama persis dengan pesaing tidak memberi keunggulan kompetitif proprietari.' },
+      { en: 'Surrendering core IP undermines the firm primary competitive moat.', id: 'Melepaskan IP inti menghancurkan benteng keunggulan kompetitif utama perusahaan.' },
+      { en: '', id: '' },
+      { en: 'A static FAQ page cannot generate quantitative trading signals.', id: 'Halaman FAQ statis tidak dapat menghasilkan sinyal trading kuantitatif.' }
+    ],
+    keywords: [
+      ['core source of its competitive differentiation', 'pembeda inti bisnis & IP proprietari', 'Opsi Build'],
+      ['experienced data scientists and ML engineers', 'kapabilitas internal kuat', 'Mendukung pembangunan internal']
+    ],
+    tip: {
+      en: 'Core differentiator + proprietary IP + skilled internal team → Build.',
+      id: 'Pembeda inti pasar + IP proprietari + tim internal siap → Build.'
+    }
+  },
+  {
+    id: 'aib-d2-04',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A regional utility needs a customized predictive maintenance AI system tailored to specialized grid sensors within six months. Off-the-shelf apps do not fit its equipment, and its internal IT staff lacks specialized ML deployment experience, though they want to learn to operate it afterward. Which build-buy-partner strategy fits best?',
+      id: 'Sebuah perusahaan utilitas regional membutuhkan sistem AI pemeliharaan prediktif khusus untuk sensor jaringan listrik dalam enam bulan. Aplikasi siap pakai tidak cocok dengan peralatannya, dan staf IT internal belum punya pengalaman deployment ML meski ingin belajar mengoperasikannya setelah selesai. Strategi build-buy-partner mana yang paling pas?'
+    },
+    options: [
+      { en: 'Build entirely alone without external help and accept multi-year delays.', id: 'Build sendiri sepenuhnya tanpa bantuan eksternal dan menerima keterlambatan bertahun-tahun.' },
+      { en: 'Buy an unrelated marketing SaaS tool and force engineers to repurpose it.', id: 'Buy alat SaaS marketing yang tidak terkait dan memaksa engineer memodifikasinya.' },
+      { en: 'Abandon predictive maintenance forever because internal staff lacks prior ML experience.', id: 'Meninggalkan pemeliharaan prediktif selamanya karena staf internal belum punya pengalaman ML.' },
+      { en: 'Partner with a specialized AI implementation firm under a clear governance and knowledge-transfer agreement so the utility hits its six-month target while upskilling internal staff.', id: 'Partner dengan mitra implementasi AI spesialis di bawah perjanjian tata kelola dan transfer pengetahuan yang jelas agar target enam bulan tercapai sekaligus meningkatkan kemampuan staf internal.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Partnering bridges the gap when off-the-shelf Buy options do not fit specialized domain requirements and internal teams lack experience—combining faster delivery with structured knowledge transfer.',
+      id: 'Opsi Partner menjembatani kesenjangan saat produk Buy siap pakai tidak sesuai kebutuhan domain khusus dan tim internal belum berpengalaman—memadukan rilis lebih cepat dengan transfer pengetahuan terstruktur.'
+    },
+    wrong: [
+      { en: 'Building alone without required expertise risks missing the six-month deadline and costly rework.', id: 'Membangun sendiri tanpa keahlian yang dibutuhkan berisiko gagal memenuhi target enam bulan dan memicu pengerjaan ulang mahal.' },
+      { en: 'An unrelated marketing tool cannot solve specialized grid sensor maintenance.', id: 'Alat marketing yang tidak terkait tidak dapat menangani pemeliharaan sensor jaringan listrik.' },
+      { en: 'Lack of current in-house ML skill is precisely why strategic partnering exists.', id: 'Keterbatasan keahlian ML internal saat ini justru alasan utama memilih strategi Partner.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Off-the-shelf apps do not fit', 'opsi Buy tidak cocok', 'Perlu kustomisasi'],
+      ['internal IT staff lacks specialized ML deployment experience', 'gap kapabilitas internal + target waktu ketat', 'Opsi Partner + knowledge transfer']
+    ],
+    tip: {
+      en: 'Need customization + tight timeline + internal skill gap → Partner (with knowledge transfer).',
+      id: 'Butuh kustomisasi + target waktu ketat + gap keahlian internal → Partner (dengan transfer pengetahuan).'
+    }
+  },
+  {
+    id: 'aib-d2-05',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An enterprise AI steering committee reviews three active pilots: Pilot X shows strong revenue lift and clean data; Pilot Y has high strategic value but awaits regulatory clarification; Pilot Z has missed adoption and ROI targets for three consecutive quarters with no viable fix. What portfolio actions should the committee take?',
+      id: 'Komite pengarah AI perusahaan meninjau tiga pilot aktif: Pilot X menunjukkan kenaikan pendapatan kuat dan data bersih; Pilot Y bernilai strategis tinggi namun menunggu kejelasan regulasi; Pilot Z gagal mencapai target adopsi dan ROI tiga kuartal berturut-turut tanpa perbaikan yang layak. Keputusan portofolio apa yang harus diambil komite?'
+    },
+    options: [
+      { en: 'Scale Pilot X, pause Pilot Y until regulatory clarity is achieved, and terminate Pilot Z to reallocate budget.', id: 'Scale Pilot X, pause Pilot Y sampai kejelasan regulasi diperoleh, dan terminate Pilot Z untuk mengalihkan anggaran.' },
+      { en: 'Scale all three pilots equally so no department feels disappointed.', id: 'Scale ketiga pilot secara merata agar tidak ada departemen yang kecewa.' },
+      { en: 'Terminate all three pilots to keep cloud costs at zero.', id: 'Terminate ketiga pilot agar biaya cloud tetap nol.' },
+      { en: 'Double funding for Pilot Z because the company already spent significant money on it.', id: 'Gandakan pendanaan Pilot Z karena perusahaan sudah telanjur mengeluarkan dana besar.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Disciplined AI portfolio management evaluates business value, feasibility, sustainability, and strategic alignment—scaling winners (X), pausing blocked high-value initiatives (Y), and terminating underperformers (Z) instead of succumbing to sunk-cost fallacy.',
+      id: 'Manajemen portofolio AI yang disiplin menilai nilai bisnis, kelayakan, keberlanjutan, dan keselarasan strategis—menskalakan yang terbukti berhasil (X), menjeda yang tertahan regulasi (Y), dan menghentikan yang gagal (Z) tanpa terjebak sunk cost.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Scaling unready or failing pilots wastes resources and exposes the business to compliance risk.', id: 'Menskalakan pilot yang belum siap atau gagal memboroskan anggaran dan memicu risiko kepatuhan.' },
+      { en: 'Terminating Pilot X abandons proven positive business value.', id: 'Menghentikan Pilot X menyia-nyiakan nilai bisnis positif yang sudah terbukti.' },
+      { en: 'Continuing to fund Pilot Z purely due to prior spend is the sunk-cost fallacy.', id: 'Terus mendanai Pilot Z hanya karena uang sudah telanjur keluar adalah jebakan sunk-cost fallacy.' }
+    ],
+    keywords: [
+      ['strong revenue lift and clean data', 'nilai & kelayakan terbukti', 'Scale'],
+      ['awaits regulatory clarification', 'bernilai tinggi tapi tertahan faktor eksternal', 'Pause'],
+      ['missed adoption and ROI targets for three consecutive quarters', 'gagal berulang tanpa perbaikan layak', 'Terminate']
+    ],
+    tip: {
+      en: 'Portfolio discipline: Scale proven value, Pause blocked potential, Terminate persistent underperformers.',
+      id: 'Disiplin portofolio: Scale yang terbukti untung, Pause yang tertahan syarat, Terminate yang terus gagal.'
+    }
+  },
+  {
+    id: 'aib-d2-06',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A small accounting firm considers building a custom AI system to calculate employee monthly payroll deductions from a static 10-row statutory tax table. Why should an AI strategist advise that AI is NOT the appropriate solution here?',
+      id: 'Sebuah kantor akuntan kecil mempertimbangkan membangun sistem AI kustom untuk menghitung potongan gaji bulanan karyawan dari tabel pajak statis berisi 10 baris. Mengapa AI strategist harus menyarankan bahwa AI BUKAN solusi yang tepat di sini?'
+    },
+    options: [
+      { en: 'Because cloud providers prohibit accounting firms from using AI.', id: 'Karena penyedia cloud melarang kantor akuntan menggunakan AI.' },
+      { en: 'Because the task relies on fixed deterministic formulas where errors carry legal penalties, making standard rule-based software far cheaper, simpler, and 100% accurate.', id: 'Karena tugas tersebut bertumpu pada rumus deterministik tetap di mana kesalahan membawa sanksi hukum, sehingga software rule-based standar jauh lebih murah, sederhana, dan 100% akurat.' },
+      { en: 'Because AI models are legally barred from reading numbers.', id: 'Karena model AI dilarang secara hukum untuk membaca angka.' },
+      { en: 'Because payroll only involves unstructured video data.', id: 'Karena penggajian hanya melibatkan data video tidak terstruktur.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AI is unsuitable when a problem has exact, unchanging rules, demands 100% deterministic accuracy, and can be solved cheaply with simple deterministic software—using AI adds cost and error risk for zero benefit.',
+      id: 'AI tidak tepat saat masalah punya aturan eksak yang tidak berubah, menuntut akurasi deterministik 100%, dan bisa diselesaikan murah dengan software biasa—memakai AI hanya menambah biaya dan risiko error tanpa manfaat.'
+    },
+    wrong: [
+      { en: 'Accounting firms use AI effectively for document extraction or anomaly review, just not for fixed tax table math.', id: 'Kantor akuntan tetap bisa memakai AI untuk ekstraksi dokumen atau deteksi anomali, hanya saja bukan untuk rumus tabel pajak baku.' },
+      { en: '', id: '' },
+      { en: 'ML models handle numerical data routinely; the issue is that deterministic payroll rules do not need probabilistic prediction.', id: 'Model ML rutin mengolah angka; masalahnya aturan gaji deterministik tidak membutuhkan prediksi probabilistik.' },
+      { en: 'Payroll tables are structured numerical data, not unstructured video.', id: 'Tabel penggajian adalah data angka terstruktur, bukan video tidak terstruktur.' }
+    ],
+    keywords: [
+      ['static 10-row statutory tax table', 'aturan tetap & sederhana', 'AI bukan solusi tepat'],
+      ['NOT the appropriate solution', 'kapan tidak memakai AI', 'Pilih software deterministik / rule-based']
+    ],
+    tip: {
+      en: 'If exact rules + zero tolerance for error + cheap deterministic code solves it → AI is NOT the right solution.',
+      id: 'Jika aturan eksak + tanpa toleransi error + software sederhana cukup → AI BUKAN solusinya.'
+    }
+  },
+  {
+    id: 'aib-d2-07',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'An engineering VP wants to accelerate software delivery and improve code review quality across 300 developers without building a custom coding model in-house. Which functional use case and AWS service align directly with this goal?',
+      id: 'Seorang VP engineering ingin mempercepat pengiriman perangkat lunak dan meningkatkan kualitas review kode di 300 developer tanpa membangun model coding kustom sendiri. Use case fungsional dan layanan AWS mana yang langsung selaras dengan tujuan ini?'
+    },
+    options: [
+      { en: 'Customer operations using Amazon Quick solely for HR surveys', id: 'Customer operations memakai Amazon Quick khusus untuk survei HR' },
+      { en: 'Supply chain robotics using AWS Pricing Calculator', id: 'Robotika rantai pasok memakai AWS Pricing Calculator' },
+      { en: 'Software development productivity using Amazon Q Developer for coding assistance, explanations, and security scanning', id: 'Produktivitas pengembangan perangkat lunak memakai Amazon Q Developer untuk bantuan coding, penjelasan kode, dan pemindaian keamanan' },
+      { en: 'Legal archiving using AWS Budgets', id: 'Pengarsipan legal memakai AWS Budgets' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Software development is a flagship high-impact AI business function, and Amazon Q Developer provides managed AI assistance for code generation, refactoring, testing, and security checks without building a model in-house.',
+      id: 'Pengembangan perangkat lunak adalah fungsi bisnis AI berdampak tinggi, dan Amazon Q Developer menyediakan bantuan AI terkelola untuk penulisan kode, refactoring, pengujian, dan pemindaian keamanan tanpa membangun model sendiri.'
+    },
+    wrong: [
+      { en: 'Amazon Quick focuses on business analytics and workspaces, not IDE software coding workflows.', id: 'Amazon Quick berfokus pada analitik dan ruang kerja bisnis, bukan alur coding developer di IDE.' },
+      { en: 'AWS Pricing Calculator estimates cloud service spend, not robotics or coding productivity.', id: 'AWS Pricing Calculator memperkirakan biaya cloud, bukan produktivitas coding.' },
+      { en: '', id: '' },
+      { en: 'AWS Budgets monitors financial spending thresholds, not legal archiving or software delivery.', id: 'AWS Budgets memantau ambang anggaran keuangan, bukan pengarsipan legal atau pengiriman kode.' }
+    ],
+    keywords: [
+      ['accelerate software delivery and improve code review quality', 'use case software development', 'Amazon Q Developer'],
+      ['without building a custom coding model', 'opsi siap pakai terkelola', 'Layanan AI developer AWS']
+    ],
+    tip: {
+      en: 'Software development AI productivity on AWS → Amazon Q Developer.',
+      id: 'Produktivitas AI pengembangan software di AWS → Amazon Q Developer.'
+    }
+  },
+  {
+    id: 'aib-d2-08',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A nationwide insurance carrier plans to transition its manual claims triage process onto an AI-assisted platform and simultaneously migrate off a legacy third-party AI vendor. Which set of factors is most critical to evaluate before cutting over?',
+      id: 'Sebuah perusahaan asuransi nasional berencana memindahkan proses triase klaim manual ke platform berbantuan AI sekaligus bermigrasi dari vendor AI pihak ketiga lama. Kumpulan faktor mana yang paling kritis dievaluasi sebelum berpindah penuh?'
+    },
+    options: [
+      { en: 'Only the vendor logo design and marketing brochure color palette', id: 'Hanya desain logo vendor dan palet warna brosur marketing' },
+      { en: 'Shutting off the legacy workflow immediately without a fallback to force rapid adoption', id: 'Mematikan alur kerja lama seketika tanpa rencana cadangan agar adopsi cepat' },
+      { en: 'Ignoring data compatibility until after customer claims begin failing', id: 'Mengabaikan kompatibilitas data sampai klaim pelanggan mulai gagal' },
+      { en: 'Business continuity and fallback plans, transition and parallel-run cost implications, data readiness, and performance impact on claims turnaround', id: 'Business continuity dan rencana fallback, implikasi biaya transisi & jalan paralel, kesiapan data, serta dampak performa pada waktu penyelesaian klaim' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Transitioning business processes or switching AI platforms requires careful evaluation of business continuity (fallback procedures), transition/parallel costs, data readiness/migration, and operational performance impact.',
+      id: 'Memindahkan proses bisnis atau berganti platform AI memerlukan evaluasi matang atas business continuity (rencana fallback), implikasi biaya transisi/paralel, kesiapan data, dan dampak performa operasional.'
+    },
+    wrong: [
+      { en: 'Visual branding has no bearing on operational transition risk or claims continuity.', id: 'Tampilan merek tidak berkaitan dengan risiko transisi operasional atau keberlangsungan klaim.' },
+      { en: 'Cutting over abruptly without a fallback risks service outages and regulatory breaches if issues emerge.', id: 'Berpindah mendadak tanpa rencana cadangan berisiko memicu gangguan layanan dan pelanggaran regulasi.' },
+      { en: 'Data incompatibilities must be resolved before cutover to prevent broken claims routing.', id: 'Ketidakcocokan data wajib dibereskan sebelum cutover agar routing klaim tidak rusak.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['transition its manual claims triage process', 'transisi proses bisnis ke AI', 'Cek business continuity, cost, data readiness, performance'],
+      ['migrate off a legacy third-party AI vendor', 'pindah antar-platform AI', 'Wajib rencana fallback & hitung biaya paralel']
+    ],
+    tip: {
+      en: 'Transitioning processes or AI platforms → evaluate business continuity, cost implications, data readiness, and performance impact.',
+      id: 'Transisi proses atau pindah platform AI → cek business continuity, biaya, kesiapan data, dan dampak performa.'
+    }
+  },
+  {
+    id: 'aib-d2-09',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A healthcare business leader is evaluating two vendor proposals for a patient-intake GenAI tool during a build-buy-partner review. Vendor 1 is slightly cheaper but reserves the right to reuse patient prompts to train its public models; Vendor 2 is compliant with healthcare privacy requirements and isolates customer data. What factor should drive the decision?',
+      id: 'Seorang pemimpin bisnis kesehatan mengevaluasi dua proposal vendor untuk alat GenAI pendaftaran pasien saat tinjauan build-buy-partner. Vendor 1 sedikit lebih murah tetapi berhak memakai ulang prompt pasien untuk melatih model publiknya; Vendor 2 patuh aturan privasi kesehatan dan mengisolasi data pelanggan. Faktor apa yang harus menentukan keputusan?'
+    },
+    options: [
+      { en: 'Regulatory compliance and data privacy requirements—disqualifying any vendor whose terms expose sensitive patient data, even at a lower sticker price.', id: 'Kepatuhan regulasi dan privasi data—mendiskualifikasi vendor yang ketentuannya mengekspos data sensitif pasien, meskipun harga awalnya lebih murah.' },
+      { en: 'Selecting Vendor 1 strictly on lowest upfront license fee and ignoring contract clauses.', id: 'Memilih Vendor 1 semata-mata karena biaya lisensi awal termurah dan mengabaikan klausul kontrak.' },
+      { en: 'Letting reception staff choose whichever vendor website loads faster on personal phones.', id: 'Membiarkan staf resepsionis memilih situs vendor mana pun yang terbuka lebih cepat di ponsel pribadi.' },
+      { en: 'Signing both contracts without legal review to save procurement time.', id: 'Menandatangani kedua kontrak tanpa tinjauan legal demi menghemat waktu pengadaan.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Evaluating vendor proposals in build-buy-partner decisions must weigh regulatory compliance, data ownership, and privacy terms alongside budget. Reusing patient data to train public models creates unacceptable legal and reputational exposure.',
+      id: 'Evaluasi proposal vendor dalam build-buy-partner wajib menimbang kepatuhan regulasi, kepemilikan data, dan privasi di samping anggaran. Pemakaian ulang data pasien untuk melatih model publik menimbulkan risiko hukum dan reputasi yang tidak dapat diterima.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'A slightly lower sticker price is dwarfed by the legal, financial, and trust damage of a healthcare data breach.', id: 'Selisih harga awal yang kecil tidak sebanding dengan kerugian hukum, finansial, dan kepercayaan akibat kebocoran data kesehatan.' },
+      { en: 'Informal personal adoption bypasses procurement and compliance governance.', id: 'Adopsi pribadi informal melewati tata kelola pengadaan dan kepatuhan.' },
+      { en: 'Skipping legal review in regulated healthcare exposes the enterprise to severe liability.', id: 'Melewati tinjauan legal di sektor kesehatan teregulasi membuat perusahaan rentan sanksi berat.' }
+    ],
+    keywords: [
+      ['two vendor proposals', 'evaluasi proposal vendor (build-buy-partner)', 'Cek regulasi, privasi & klausul data'],
+      ['reuse patient prompts to train its public models', 'risiko kebocoran data & regulasi kesehatan', 'Kepatuhan regulasi mengalahkan harga lebih murah']
+    ],
+    tip: {
+      en: 'In vendor evaluation, regulatory compliance and data-use terms always outweigh a minor license discount.',
+      id: 'Saat menilai proposal vendor, kepatuhan regulasi & klausul penggunaan data selalu lebih utama daripada diskon kecil.'
+    }
+  },
+  {
+    id: 'aib-d2-10',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A consumer goods company wants to shortlist four candidate AI ideas for next fiscal year. One idea is an exciting research moonshot with unclear customer demand and messy data; another streamlines customer service ticket summarization with clean records, fast delivery, and clear cost reduction. How should leadership prioritize?',
+      id: 'Sebuah perusahaan barang konsumsi ingin menyaring empat kandidat ide AI untuk tahun fiskal depan. Satu ide berupa proyek riset ambisius dengan permintaan pelanggan belum jelas dan data berantakan; ide lain merampingkan ringkasan tiket layanan pelanggan dengan data bersih, rilis cepat, dan penghematan biaya jelas. Bagaimana pimpinan harus memprioritaskan?'
+    },
+    options: [
+      { en: 'Fund only the moonshot because harder technical projects automatically yield higher business value.', id: 'Danai hanya proyek ambisius karena proyek teknis lebih sulit otomatis menghasilkan nilai bisnis lebih besar.' },
+      { en: 'Prioritize the customer service summarization initiative first using a balanced scoring lens of business value, feasibility, sustainability, and strategic alignment.', id: 'Prioritaskan inisiatif ringkasan layanan pelanggan lebih dulu memakai kacamata penilaian seimbang: business value, feasibility, sustainability, dan strategic alignment.' },
+      { en: 'Pick whichever department submitted the longest slide deck.', id: 'Pilih departemen mana pun yang mengumpulkan presentasi paling panjang.' },
+      { en: 'Split the budget evenly into tiny amounts across all ideas so none have enough funding to finish.', id: 'Bagi anggaran rata menjadi porsi sangat kecil ke semua ide agar tidak ada yang cukup dana untuk selesai.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Prioritizing AI initiatives requires balancing business value, feasibility (including data readiness), sustainability, and strategic alignment—favoring achievable high-impact wins before speculative moonshots.',
+      id: 'Prioritas inisiatif AI menyeimbangkan business value, feasibility (termasuk kesiapan data), sustainability, dan strategic alignment—mendahulukan peluang berdampak tinggi yang layak dieksekusi sebelum proyek spekulatif.'
+    },
+    wrong: [
+      { en: 'Technical complexity does not guarantee business value; messy data and unclear demand raise failure risk.', id: 'Kerumitan teknis tidak menjamin nilai bisnis; data berantakan dan permintaan kabur memperbesar risiko gagal.' },
+      { en: '', id: '' },
+      { en: 'Slide deck length is not an objective prioritization criterion.', id: 'Panjang slide presentasi bukan kriteria prioritas yang objektif.' },
+      { en: 'Spreading funds too thinly starves every initiative of the resources needed to reach production.', id: 'Membagi anggaran terlalu tipis membuat semua inisiatif kekurangan sumber daya untuk mencapai produksi.' }
+    ],
+    keywords: [
+      ['clean records, fast delivery, and clear cost reduction', 'feasibility & business value tinggi', 'Prioritaskan lebih dulu'],
+      ['prioritize', 'saringan portofolio AI', 'Value + feasibility + sustainability + strategic alignment']
+    ],
+    tip: {
+      en: 'Prioritize AI projects on 4 pillars: business value, feasibility, sustainability, and strategic alignment.',
+      id: 'Prioritaskan proyek AI pada 4 pilar: business value, feasibility, sustainability, dan strategic alignment.'
+    }
+  },
+  {
+    id: 'aib-d2-11',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A pharmaceutical R&D director wants to help scientists synthesize thousands of clinical literature papers and internal trial summaries faster so they can design stronger hypotheses. How does this map to business value creation?',
+      id: 'Seorang direktur R&D farmasi ingin membantu ilmuwan menyintesis ribuan makalah literatur klinis dan ringkasan uji internal lebih cepat agar dapat menyusun hipotesis lebih kuat. Bagaimana ini memetakan ke penciptaan nilai bisnis?'
+    },
+    options: [
+      { en: 'It replaces regulatory clinical trials entirely so drugs can launch without human testing.', id: 'Menggantikan uji klinis regulasi sepenuhnya sehingga obat bisa diluncurkan tanpa pengujian manusia.' },
+      { en: 'It is strictly a rule-based billing task with no connection to GenAI.', id: 'Murni tugas penagihan rule-based tanpa kaitan dengan GenAI.' },
+      { en: 'It is a high-impact R&D use case where GenAI summarizes unstructured scientific text to accelerate research cycle times while scientists retain expert decision authority.', id: 'Merupakan use case R&D berdampak tinggi di mana GenAI meringkas teks ilmiah tidak terstruktur untuk mempercepat siklus riset sementara ilmuwan tetap memegang otoritas keputusan ahli.' },
+      { en: 'It eliminates the need for data quality or source citations in scientific work.', id: 'Menghilangkan kebutuhan kualitas data atau sitasi sumber dalam pekerjaan ilmiah.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'R&D literature synthesis is a high-impact GenAI use case: it processes massive unstructured corpora quickly to shorten research cycles while keeping domain scientists in control of validation and decisions.',
+      id: 'Sintesis literatur R&D adalah use case GenAI berdampak tinggi: mengolah korpus teks tidak terstruktur raksasa dengan cepat untuk memangkas waktu riset sambil menjaga ilmuwan tetap memegang kendali validasi dan keputusan.'
+    },
+    wrong: [
+      { en: 'AI assists literature synthesis and hypothesis generation; it never replaces legally required clinical trials.', id: 'AI membantu sintesis literatur dan hipotesis; tidak pernah menggantikan uji klinis wajib sesuai regulasi.' },
+      { en: 'Synthesizing scientific papers is unstructured language work suited for GenAI/RAG, not rule-based billing.', id: 'Menyintesis makalah ilmiah adalah pekerjaan teks tidak terstruktur yang cocok untuk GenAI/RAG, bukan penagihan rule-based.' },
+      { en: '', id: '' },
+      { en: 'Scientific R&D makes source grounding, citations, and data quality even more critical.', id: 'R&D ilmiah justru menjadikan grounding sumber, sitasi, dan kualitas data makin krusial.' }
+    ],
+    keywords: [
+      ['R&D director', 'fungsi bisnis Research & Development', 'Use case AI berdampak tinggi'],
+      ['synthesize thousands of clinical literature papers', 'ringkasan teks ilmiah tidak terstruktur', 'Mempercepat siklus riset dengan pengawasan ahli']
+    ],
+    tip: {
+      en: 'R&D literature synthesis = strong GenAI/RAG use case to accelerate research while experts keep decision authority.',
+      id: 'Sintesis literatur R&D = use case kuat GenAI/RAG untuk percepat riset dengan ahli tetap memegang kendali.'
+    }
+  },
+  {
+    id: 'aib-d2-12',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A sustainability-focused logistics company evaluates two candidate AI designs that achieve similar customer satisfaction: Design 1 runs an oversized flagship model for every simple lookup; Design 2 routes routine lookups to a smaller, efficient model and reserves larger models for complex reasoning. Which prioritization criterion favors Design 2?',
+      id: 'Sebuah perusahaan logistik yang fokus pada keberlanjutan mengevaluasi dua rancangan AI dengan kepuasan pelanggan setara: Desain 1 menjalankan model flagship raksasa untuk setiap pencarian sederhana; Desain 2 mengarahkan pencarian rutin ke model lebih kecil dan efisien serta mencadangkan model besar untuk penalaran kompleks. Kriteria prioritas mana yang mengunggulkan Desain 2?'
+    },
+    options: [
+      { en: 'Maximizing token expenditure per transaction', id: 'Memaksimalkan pengeluaran token per transaksi' },
+      { en: 'Ignoring feasibility in favor of maximum model size', id: 'Mengabaikan kelayakan demi ukuran model maksimal' },
+      { en: 'Eliminating human oversight completely', id: 'Menghilangkan pengawasan manusia sepenuhnya' },
+      { en: 'Sustainability and cost efficiency—achieving target business outcomes with the smallest, most energy- and cost-efficient model fit for the task', id: 'Sustainability (keberlanjutan) dan efisiensi biaya—mencapai hasil bisnis target dengan model terkecil yang paling hemat energi dan biaya sesuai tugasnya' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Sustainability and cost optimization are core AI prioritization criteria. Right-sizing models to the task lowers both ongoing inference costs and environmental/energy footprint without sacrificing business outcomes.',
+      id: 'Keberlanjutan (sustainability) dan optimasi biaya adalah kriteria inti prioritas AI. Memilih ukuran model yang pas dengan tugas menekan biaya inference sekaligus jejak energi/lingkungan tanpa mengorbankan hasil bisnis.'
+    },
+    wrong: [
+      { en: 'Businesses aim to optimize spend, not inflate token charges.', id: 'Bisnis bertujuan mengoptimalkan biaya, bukan membesarkan tagihan token.' },
+      { en: 'Oversized models hurt both cost sustainability and latency.', id: 'Model kebesaran justru merugikan keberlanjutan biaya dan memperlambat latensi.' },
+      { en: 'Model right-sizing is about efficiency and sustainability, not removing governance oversight.', id: 'Pemilihan ukuran model tepat soal efisiensi dan keberlanjutan, bukan menghapus pengawasan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['smaller, efficient model', 'right-sizing model sesuai tugas', 'Hemat biaya & energi'],
+      ['sustainability-focused', 'keberlanjutan operasional & lingkungan', 'Salah satu dari 4 kriteria prioritas portofolio']
+    ],
+    tip: {
+      en: 'Right-size AI models: use the smallest model that meets business quality to optimize both cost and sustainability.',
+      id: 'Pilih model sekecil mungkin yang memenuhi target kualitas → hemat biaya sekaligus ramah lingkungan (sustainability).'
+    }
+  },
+  {
+    id: 'aib-d2-13',
+    domain: 2,
+    task: '2.1',
+    q: {
+      en: 'A B2B software company wants to allow non-technical business analysts and executives to explore sales dashboards, ask natural-language questions over business metrics, and collaborate on insights with predictable per-user pricing. Which AWS product aligns best with this requirement?',
+      id: 'Sebuah perusahaan software B2B ingin memungkinkan analis bisnis non-teknis dan eksekutif menjelajahi dashboard penjualan, mengajukan pertanyaan bahasa alami atas metrik bisnis, serta berkolaborasi pada insight dengan harga per pengguna yang terprediksi. Produk AWS mana yang paling selaras?'
+    },
+    options: [
+      { en: 'Amazon Quick', id: 'Amazon Quick' },
+      { en: 'Amazon Q Developer', id: 'Amazon Q Developer' },
+      { en: 'AWS Budgets', id: 'AWS Budgets' },
+      { en: 'ISO/IEC 23053', id: 'ISO/IEC 23053' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Quick provides an AI-powered business workspace and analytics experience designed for business users with per-user pricing.',
+      id: 'Amazon Quick menyediakan ruang kerja dan analitik bisnis berbasis AI untuk pengguna bisnis non-teknis dengan skema harga per pengguna (per-user pricing).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon Q Developer is aimed at software developers writing and reviewing code in IDEs, not business analysts exploring BI metrics.', id: 'Amazon Q Developer ditujukan untuk software developer yang menulis dan meninjau kode di IDE, bukan analis bisnis.' },
+      { en: 'AWS Budgets tracks AWS cloud spending alerts, not interactive sales analytics.', id: 'AWS Budgets memantau batas anggaran belanja cloud AWS, bukan analitik penjualan interaktif.' },
+      { en: 'ISO/IEC 23053 is an international ML AI framework standard, not a software product.', id: 'ISO/IEC 23053 adalah standar framework AI berbasis ML, bukan produk perangkat lunak.' }
+    ],
+    keywords: [
+      ['non-technical business analysts and executives', 'pengguna bisnis non-teknis', 'Amazon Quick'],
+      ['per-user pricing', 'skema harga per pengguna', 'Model harga Amazon Quick']
+    ],
+    tip: {
+      en: 'AI business analytics/workspace for non-technical teams with per-user pricing → Amazon Quick.',
+      id: 'Ruang kerja & analitik AI untuk tim bisnis non-teknis dengan harga per-user → Amazon Quick.'
+    }
+  },
+  {
+    id: 'aib-d2-14',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A customer operations VP launches a GenAI ticket-drafting assistant and immediately tells the board it reduced handle time by 35%. However, nobody measured average handle time before launch. What critical value-measurement practice was missed?',
+      id: 'Seorang VP customer operations meluncurkan asisten GenAI pembuat draf tiket dan langsung melapor ke dewan bahwa waktu penanganan turun 35%. Namun, tidak ada yang pernah mengukur rata-rata waktu penanganan sebelum peluncuran. Praktik pengukuran nilai kritis apa yang terlewat?'
+    },
+    options: [
+      { en: 'Buying Provisioned Throughput before the pilot started', id: 'Membeli Provisioned Throughput sebelum pilot dimulai' },
+      { en: 'Establishing baseline metrics before implementing the AI solution so post-launch impact can be measured accurately', id: 'Menetapkan baseline metrics sebelum mengimplementasikan solusi AI agar dampak pasca-peluncuran bisa diukur secara akurat' },
+      { en: 'Replacing customer satisfaction surveys with fine-tuning jobs', id: 'Mengganti survei kepuasan pelanggan dengan pekerjaan fine-tuning' },
+      { en: 'Removing all intangible KPIs from board reports', id: 'Menghapus semua KPI intangible dari laporan dewan' }
+    ],
+    answer: 1,
+    why: {
+      en: 'You cannot credibly quantify improvement without a pre-launch baseline. Recording baseline metrics (such as current handle time, cost per ticket, and CSAT) before launch is essential to prove actual AI value.',
+      id: 'Kamu tidak dapat membuktikan peningkatan secara kredibel tanpa baseline sebelum peluncuran. Mencatat baseline metrics (seperti waktu penanganan awal, biaya per tiket, dan CSAT) sebelum launch wajib untuk membuktikan dampak nyata AI.'
+    },
+    wrong: [
+      { en: 'Pricing capacity commitments do not fix missing performance measurements.', id: 'Komitmen kapasitas harga tidak memperbaiki pengukuran performa yang hilang.' },
+      { en: '', id: '' },
+      { en: 'Fine-tuning is a model adaptation method, not a customer feedback metric.', id: 'Fine-tuning adalah metode adaptasi model, bukan metrik umpan balik pelanggan.' },
+      { en: 'Intangible KPIs like CSAT complement tangible metrics; the missing step here is pre-launch baseline measurement.', id: 'KPI intangible seperti CSAT justru melengkapi metrik tangible; langkah yang terlewat di sini adalah pengukuran baseline awal.' }
+    ],
+    keywords: [
+      ['nobody measured average handle time before launch', 'tidak ada data kondisi awal', 'Wajib establish baseline metrics before launch'],
+      ['reduced handle time by 35%', 'klaim dampak tanpa pembanding', 'Baseline membuktikan efek adopsi AI secara objektif']
+    ],
+    tip: {
+      en: 'Always measure baseline metrics BEFORE launching AI—otherwise you cannot prove real improvement.',
+      id: 'Selalu ukur baseline metrics SEBELUM launch AI—kalau tidak, dampak nyata tak bisa dibuktikan.'
+    }
+  },
+  {
+    id: 'aib-d2-15',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An enterprise AI scorecard lists four KPIs: (1) annual operating cost reduction, (2) incremental revenue growth, (3) customer satisfaction score (CSAT), and (4) employee job satisfaction and perceived productivity. How should a strategist classify these KPIs?',
+      id: 'Sebuah kartu skor AI perusahaan mencantumkan empat KPI: (1) penurunan biaya operasional tahunan, (2) pertumbuhan pendapatan tambahan, (3) skor kepuasan pelanggan (CSAT), dan (4) kepuasan kerja serta persepsi produktivitas karyawan. Bagaimana strategist harus mengklasifikasikan KPI ini?'
+    },
+    options: [
+      { en: 'All four are intangible benefits because none can be tracked on a dashboard.', id: 'Keempatnya adalah manfaat intangible karena tidak ada yang bisa dilacak di dashboard.' },
+      { en: 'CSAT and employee satisfaction are tangible financial KPIs, while cost reduction and revenue are intangible.', id: 'CSAT dan kepuasan karyawan adalah KPI finansial tangible, sedangkan penghematan biaya dan pendapatan bersifat intangible.' },
+      { en: 'Cost reduction and revenue growth are tangible benefits, while CSAT and employee satisfaction/productivity perception are intangible benefits—both belong in a balanced AI business case.', id: 'Penurunan biaya dan pertumbuhan pendapatan adalah manfaat tangible, sedangkan CSAT dan kepuasan/persepsi produktivitas karyawan adalah manfaat intangible—keduanya penting dalam business case AI yang seimbang.' },
+      { en: 'Only cost reduction should ever be reported because intangible benefits have zero business value.', id: 'Hanya penurunan biaya yang boleh dilaporkan karena manfaat intangible tidak punya nilai bisnis.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Tangible KPIs map directly to hard financial outcomes (cost reduction, revenue growth), while intangible KPIs capture vital qualitative/experience gains (customer satisfaction, employee productivity and morale). Strong AI value reporting tracks both.',
+      id: 'KPI tangible langsung mengacu pada hasil finansial keras (penghematan biaya, pertumbuhan pendapatan), sedangkan KPI intangible menangkap nilai pengalaman penting (CSAT, produktivitas dan semangat kerja karyawan). Laporan nilai AI yang kuat melacak keduanya.'
+    },
+    wrong: [
+      { en: 'Cost reduction and revenue growth are directly measurable tangible financial metrics, and all four can be tracked on dashboards.', id: 'Penghematan biaya dan pertumbuhan pendapatan adalah metrik finansial tangible yang terukur langsung, dan keempatnya bisa dipantau di dashboard.' },
+      { en: 'This swaps the two categories: cost and revenue are tangible, while satisfaction scores are intangible.', id: 'Ini menukar dua kategorinya: biaya dan pendapatan itu tangible, sedangkan skor kepuasan itu intangible.' },
+      { en: '', id: '' },
+      { en: 'Intangible benefits like CSAT and employee retention often drive long-term financial growth and adoption success.', id: 'Manfaat intangible seperti CSAT dan retensi karyawan sering mendorong pertumbuhan finansial dan adopsi jangka panjang.' }
+    ],
+    keywords: [
+      ['annual operating cost reduction', 'manfaat finansial langsung', 'Tangible KPI'],
+      ['customer satisfaction score (CSAT)', 'manfaat pengalaman non-uang langsung', 'Intangible KPI']
+    ],
+    tip: {
+      en: 'Tangible = hard money (cost savings, revenue); Intangible = experience/capability (CSAT, employee productivity). Track both.',
+      id: 'Tangible = uang nyata (hemat biaya, revenue); Intangible = pengalaman/kapabilitas (CSAT, produktivitas). Pantau keduanya.'
+    }
+  },
+  {
+    id: 'aib-d2-16',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A retail company invests a total Year-1 cost of $200,000 (including data prep, integration, training, and ongoing inference) in an AI customer support assistant. During Year 1, the assistant generates $300,000 in verified operational cost savings and time-saving benefits. Using the standard ROI formula, what is the Year-1 ROI?',
+      id: 'Sebuah perusahaan ritel mengeluarkan total biaya Tahun ke-1 sebesar $200.000 (termasuk persiapan data, integrasi, pelatihan, dan inference berjalan) untuk asisten layanan pelanggan AI. Selama Tahun ke-1, asisten tersebut menghasilkan manfaat terverifikasi sebesar $300.000 dari penghematan biaya operasional dan waktu. Dengan rumus ROI standar, berapa ROI Tahun ke-1?'
+    },
+    options: [
+      { en: '33%', id: '33%' },
+      { en: '150%', id: '150%' },
+      { en: '67%', id: '67%' },
+      { en: '50%', id: '50%' }
+    ],
+    answer: 3,
+    why: {
+      en: 'ROI = (Benefit − Cost) / Cost = ($300,000 − $200,000) / $200,000 = $100,000 / $200,000 = 0.50, or 50%.',
+      id: 'ROI = (Benefit − Cost) / Cost = ($300.000 − $200.000) / $200.000 = $100.000 / $200.000 = 0,50 atau 50%.'
+    },
+    wrong: [
+      { en: '33% divides net benefit ($100,000) by total benefit ($300,000) instead of dividing by total cost ($200,000).', id: '33% membagi manfaat bersih ($100.000) dengan total manfaat ($300.000), padahal rumus ROI membagi dengan total biaya ($200.000).' },
+      { en: '150% divides gross benefit ($300,000) by cost ($200,000) without subtracting the $200,000 cost first.', id: '150% membagi manfaat kotor ($300.000) dengan biaya ($200.000) tanpa mengurangkan biaya $200.000 terlebih dahulu.' },
+      { en: '67% divides cost ($200,000) by benefit ($300,000), which is a cost-to-benefit ratio rather than ROI.', id: '67% membagi biaya ($200.000) dengan manfaat ($300.000), yang merupakan rasio biaya-terhadap-manfaat bukan ROI.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Year-1 cost of $200,000', 'total biaya (Cost = $200.000)', 'Penyebut & pengurang rumus ROI'],
+      ['$300,000 in verified operational cost savings', 'total manfaat (Benefit = $300.000)', 'ROI = (300k − 200k) / 200k = 50%']
+    ],
+    tip: {
+      en: 'ROI = (Benefit − Cost) / Cost. Here ($300k − $200k) / $200k = 50%.',
+      id: 'ROI = (Benefit − Cost) / Cost. Di sini ($300k − $200k) / $200k = 50%.'
+    }
+  },
+  {
+    id: 'aib-d2-17',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'One month into a 12-month enterprise AI rollout, annual revenue lift and cost savings have not yet appeared on financial statements. Which metrics should the AI Business Strategist monitor right now to predict whether the project is on track for success?',
+      id: 'Baru satu bulan dari peluncuran AI perusahaan berjangka 12 bulan, kenaikan pendapatan tahunan dan penghematan biaya belum terlihat di laporan keuangan. Metrik mana yang harus dipantau AI Business Strategist sekarang untuk memprediksi apakah proyek berada di jalur sukses?'
+    },
+    options: [
+      { en: 'Leading indicators such as weekly active users, adoption rate across target teams, pilot engagement, and output acceptance rate', id: 'Leading indicators seperti pengguna aktif mingguan, tingkat adopsi di tim target, keterlibatan pilot, dan tingkat penerimaan output AI' },
+      { en: 'Only lagging indicators like multi-year stock price appreciation', id: 'Hanya lagging indicators seperti kenaikan harga saham multi-tahun' },
+      { en: 'Wait 11 months without tracking anything until annual accounting closes', id: 'Menunggu 11 bulan tanpa melacak apa pun sampai tutup buku tahunan' },
+      { en: 'Count only the number of slides presented during the kickoff meeting', id: 'Hanya menghitung jumlah slide yang dipresentasikan saat rapat kickoff' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Leading indicators (adoption, active usage, pilot engagement, acceptance of AI suggestions) give early predictive signals of project trajectory long before lagging financial results like annual ROI materialize.',
+      id: 'Leading indicators (adopsi, pemakaian aktif, partisipasi pilot, tingkat penerimaan saran AI) memberi sinyal prediksi dini atas arah proyek jauh sebelum hasil finansial lagging seperti ROI tahunan muncul.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Lagging indicators confirm outcomes only after considerable time has passed and are too slow for early course correction.', id: 'Lagging indicators baru mengonfirmasi hasil setelah waktu lama berlalu sehingga terlambat untuk koreksi dini.' },
+      { en: 'Waiting 11 months blinds leadership to adoption friction until it is too late to intervene.', id: 'Menunggu 11 bulan membuat pimpinan buta terhadap hambatan adopsi sampai terlambat bertindak.' },
+      { en: 'Kickoff slide counts measure presentation volume, not employee adoption or value trajectory.', id: 'Jumlah slide kickoff hanya mengukur banyaknya presentasi, bukan adopsi karyawan atau arah nilai proyek.' }
+    ],
+    keywords: [
+      ['One month into a 12-month enterprise AI rollout', 'tahap awal sebelum hasil finansial muncul', 'Pantau leading indicators'],
+      ['predict whether the project is on track', 'sinyal prediktif dini', 'Adopsi, penggunaan aktif, partisipasi pilot']
+    ],
+    tip: {
+      en: 'Leading indicators = early adoption/usage/pilot engagement; Lagging indicators = final ROI/revenue/cost savings.',
+      id: 'Leading indicators = adopsi/penggunaan/pilot awal; Lagging indicators = hasil akhir ROI/revenue/penghematan.'
+    }
+  },
+  {
+    id: 'aib-d2-18',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A project manager pitches an AI initiative claiming a 212.5% ROI by counting only the $80,000 initial build cost against $250,000 in Year-1 benefits. The CFO adds $40,000 for data preparation and integration plus $80,000 for change management, monitoring, and ongoing Year-1 inference. What is the true Year-1 ROI using full Total Cost of Ownership (TCO)?',
+      id: 'Seorang manajer proyek mengajukan inisiatif AI dengan klaim ROI 212,5% karena hanya menghitung biaya bangun awal $80.000 dibanding manfaat Tahun ke-1 sebesar $250.000. CFO menambahkan $40.000 untuk persiapan data & integrasi serta $80.000 untuk change management, monitoring, dan inference Tahun ke-1. Berapa ROI Tahun ke-1 sebenarnya memakai Total Cost of Ownership (TCO) penuh?'
+    },
+    options: [
+      { en: '212.5%', id: '212,5%' },
+      { en: '25%', id: '25%' },
+      { en: '125%', id: '125%' },
+      { en: '20%', id: '20%' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Full Year-1 TCO = $80,000 (build) + $40,000 (data prep & integration) + $80,000 (change management, monitoring & ongoing inference) = $200,000. ROI = ($250,000 − $200,000) / $200,000 = $50,000 / $200,000 = 25%.',
+      id: 'TCO penuh Tahun ke-1 = $80.000 (bangun) + $40.000 (persiapan data & integrasi) + $80.000 (change management, monitoring & inference berjalan) = $200.000. ROI = ($250.000 − $200.000) / $200.000 = $50.000 / $200.000 = 25%.'
+    },
+    wrong: [
+      { en: '212.5% omits data preparation, integration, change management, monitoring, and ongoing inference costs, severely overstating ROI.', id: '212,5% mengabaikan biaya persiapan data, integrasi, change management, monitoring, dan inference berjalan sehingga melebih-lebihkan ROI.' },
+      { en: '', id: '' },
+      { en: '125% divides gross benefit ($250,000) by TCO ($200,000) without subtracting TCO first.', id: '125% membagi manfaat kotor ($250.000) dengan TCO ($200.000) tanpa mengurangkan TCO terlebih dahulu.' },
+      { en: '20% divides net benefit ($50,000) by gross benefit ($250,000) instead of dividing by TCO ($200,000).', id: '20% membagi manfaat bersih ($50.000) dengan manfaat kotor ($250.000), bukan membagi dengan TCO ($200.000).' }
+    ],
+    keywords: [
+      ['Total Cost of Ownership (TCO)', 'seluruh biaya termasuk data prep, integrasi, change management, monitoring & inference', 'Total TCO = $200.000'],
+      ['$250,000 in Year-1 benefits', 'manfaat Tahun ke-1', 'ROI = (250k − 200k) / 200k = 25%']
+    ],
+    tip: {
+      en: 'Always calculate ROI with full TCO (data prep + integration + change management + monitoring + ongoing inference).',
+      id: 'Selalu hitung ROI pakai TCO penuh (data prep + integrasi + change management + monitoring + ongoing inference).'
+    }
+  },
+  {
+    id: 'aib-d2-19',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A media company needs to summarize 500,000 archived video transcripts overnight once a week on Amazon Bedrock. Real-time instant replies are unnecessary, and minimizing cost is the top priority. Which Amazon Bedrock pricing option fits best?',
+      id: 'Sebuah perusahaan media perlu meringkas 500.000 transkrip video arsip semalaman sekali seminggu di Amazon Bedrock. Balasan instan real-time tidak dibutuhkan, dan menekan biaya adalah prioritas utama. Opsi harga Amazon Bedrock mana yang paling tepat?'
+    },
+    options: [
+      { en: 'On-demand single interactive calls during peak business hours', id: 'Panggilan interaktif tunggal on-demand pada jam sibuk' },
+      { en: 'Per-user seat licensing for every archived transcript', id: 'Lisensi per kursi pengguna untuk setiap transkrip arsip' },
+      { en: 'Batch inference, which processes large offline volumes asynchronously at a discount compared to on-demand pricing', id: 'Batch inference, yang memproses volume massal offline secara asinkron dengan diskon dibanding harga on-demand' },
+      { en: 'Provisioned Throughput reserved 24/7 even though the job only runs once a week', id: 'Provisioned Throughput yang dipesan 24/7 padahal pekerjaan hanya jalan sekali seminggu' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Bedrock batch inference is specifically built for large-scale asynchronous jobs that do not need real-time responses, offering a discount compared to standard on-demand token pricing.',
+      id: 'Batch inference di Amazon Bedrock memang dirancang untuk pekerjaan massal asinkron yang tidak butuh respons real-time, dengan diskon biaya dibanding tarif on-demand biasa.'
+    },
+    wrong: [
+      { en: 'Standard on-demand single calls miss out on batch inference discounts for non-urgent bulk jobs.', id: 'Panggilan tunggal on-demand melewatkan diskon batch inference untuk pekerjaan massal tidak mendesak.' },
+      { en: 'Amazon Bedrock does not bill archived transcript jobs per user seat.', id: 'Amazon Bedrock tidak menagih pekerjaan transkrip arsip dengan skema per kursi pengguna.' },
+      { en: '', id: '' },
+      { en: '24/7 Provisioned Throughput pays for idle dedicated capacity six days a week when the workload is periodic.', id: 'Provisioned Throughput 24/7 membayar kapasitas terdedikasi menganggur enam hari seminggu untuk beban berkala.' }
+    ],
+    keywords: [
+      ['500,000 archived video transcripts overnight once a week', 'volume massal offline & tidak mendesak', 'Amazon Bedrock Batch inference'],
+      ['minimizing cost', 'diskon dibanding on-demand', 'Batch inference lebih hemat dari on-demand']
+    ],
+    tip: {
+      en: 'Bedrock pricing: On-demand (flexible per token), Batch inference (discount for bulk offline jobs), Provisioned Throughput (dedicated steady high traffic).',
+      id: 'Harga Bedrock: On-demand (per token fleksibel), Batch inference (diskon massal offline), Provisioned Throughput (kapasitas tetap beban tinggi stabil).'
+    }
+  },
+  {
+    id: 'aib-d2-20',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An AI drafting assistant helps a team of 20 contract specialists save 5 hours per week each across 50 working weeks per year. Their blended labor rate is $40 per hour, and the full annual TCO of the AI solution is $160,000. Assuming saved time is productively redeployed, what is the annual ROI?',
+      id: 'Sebuah asisten AI membantu tim berisi 20 spesialis kontrak menghemat masing-masing 5 jam per minggu selama 50 minggu kerja per tahun. Tarif tenaga kerja rata-ratanya $40 per jam, dan TCO tahunan penuh solusi AI adalah $160.000. Dengan asumsi waktu yang dihemat dialihkan ke kerja produktif, berapa ROI tahunannya?'
+    },
+    options: [
+      { en: '125%', id: '125%' },
+      { en: '20%', id: '20%' },
+      { en: '50%', id: '50%' },
+      { en: '25%', id: '25%' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Annual time-saving benefit = 20 specialists × 5 hours/week × 50 weeks × $40/hour = 5,000 hours × $40 = $200,000. Annual ROI = ($200,000 − $160,000) / $160,000 = $40,000 / $160,000 = 25%.',
+      id: 'Manfaat penghematan waktu tahunan = 20 spesialis × 5 jam/minggu × 50 minggu × $40/jam = 5.000 jam × $40 = $200.000. ROI tahunan = ($200.000 − $160.000) / $160.000 = $40.000 / $160.000 = 25%.'
+    },
+    wrong: [
+      { en: '125% divides total benefit ($200,000) by TCO ($160,000) without subtracting the $160,000 cost.', id: '125% membagi manfaat total ($200.000) dengan TCO ($160.000) tanpa mengurangkan biaya $160.000.' },
+      { en: '20% divides net benefit ($40,000) by gross benefit ($200,000) instead of by cost ($160,000).', id: '20% membagi manfaat bersih ($40.000) dengan manfaat kotor ($200.000), bukan dengan biaya ($160.000).' },
+      { en: '50% overstates the $40,000 net gain relative to the $160,000 TCO.', id: '50% melebih-lebihkan manfaat bersih $40.000 terhadap TCO $160.000.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['20 contract specialists save 5 hours per week each across 50 working weeks', '5.000 jam × $40 = $200.000 benefit', 'Hitung total manfaat waktu'],
+      ['full annual TCO of the AI solution is $160,000', 'Cost = $160.000', 'ROI = (200k − 160k) / 160k = 25%']
+    ],
+    tip: {
+      en: 'Time-savings ROI: first convert hours saved × hourly rate into Benefit, then compute (Benefit − Cost) / Cost.',
+      id: 'ROI penghematan waktu: ubah dulu jam hemat × tarif per jam jadi Benefit, lalu hitung (Benefit − Cost) / Cost.'
+    }
+  },
+  {
+    id: 'aib-d2-21',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'Before presenting a new AI business case to the finance committee, a strategist wants to estimate projected AWS AI service expenses upfront, then after launch track actual spending trends and trigger automatic alerts if monthly usage nears the approved cap. Which three AWS cost tools match these steps in order?',
+      id: 'Sebelum mempresentasikan business case AI baru ke komite keuangan, seorang strategist ingin memperkirakan proyeksi biaya layanan AI AWS di awal, lalu setelah peluncuran melacak tren pengeluaran aktual dan memicu peringatan otomatis jika pemakaian bulanan mendekati batas anggaran. Tiga alat biaya AWS mana yang cocok secara berurutan?'
+    },
+    options: [
+      { en: 'AWS Pricing Calculator (estimate upfront) → AWS Cost Explorer (track actual trends) → AWS Budgets (spending threshold alerts)', id: 'AWS Pricing Calculator (estimasi di awal) → AWS Cost Explorer (lacak tren aktual) → AWS Budgets (peringatan batas anggaran)' },
+      { en: 'AWS Budgets (estimate upfront) → AWS Marketplace (track trends) → AWS AI Service Cards (billing alerts)', id: 'AWS Budgets (estimasi di awal) → AWS Marketplace (lacak tren) → AWS AI Service Cards (peringatan tagihan)' },
+      { en: 'AWS Cost Explorer (estimate before launch) → AWS Pricing Calculator (billing alerts) → Amazon Quick (shutdown accounts)', id: 'AWS Cost Explorer (estimasi sebelum launch) → AWS Pricing Calculator (peringatan tagihan) → Amazon Quick (tutup akun)' },
+      { en: 'Amazon Bedrock Guardrails (estimate upfront) → ISO/IEC 42001 (track trends) → NIST AI RMF (spending alerts)', id: 'Amazon Bedrock Guardrails (estimasi di awal) → ISO/IEC 42001 (lacak tren) → NIST AI RMF (peringatan pengeluaran)' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Pricing Calculator models expected costs before launch, AWS Cost Explorer visualizes and analyzes actual spend trends over time, and AWS Budgets sends proactive alerts when spend or forecasted spend approaches a threshold.',
+      id: 'AWS Pricing Calculator memodelkan perkiraan biaya sebelum launch, AWS Cost Explorer memvisualisasikan dan menganalisis tren pengeluaran aktual, dan AWS Budgets mengirim peringatan proaktif saat biaya mendekati ambang batas.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Marketplace is for third-party procurement and AWS AI Service Cards are transparency docs, not cost-tracking or alert tools.', id: 'AWS Marketplace untuk pengadaan pihak ketiga dan AWS AI Service Cards adalah dokumentasi transparansi, bukan alat pelacak atau peringatan biaya.' },
+      { en: 'Cost Explorer reviews historical/actual spend rather than upfront pre-launch modeling, and Pricing Calculator does not send budget alerts.', id: 'Cost Explorer meninjau belanja aktual bukan estimasi awal, dan Pricing Calculator tidak mengirim peringatan anggaran.' },
+      { en: 'Guardrails, ISO/IEC 42001, and NIST AI RMF address AI safety and governance, not AWS billing estimation or alerts.', id: 'Guardrails, ISO/IEC 42001, dan NIST AI RMF berfokus pada keselamatan dan tata kelola AI, bukan estimasi atau peringatan tagihan AWS.' }
+    ],
+    keywords: [
+      ['estimate projected AWS AI service expenses upfront', 'estimasi biaya sebelum jalan', 'AWS Pricing Calculator'],
+      ['track actual spending trends', 'analisis tren pengeluaran aktual', 'AWS Cost Explorer'],
+      ['trigger automatic alerts if monthly usage nears the approved cap', 'peringatan batas anggaran', 'AWS Budgets']
+    ],
+    tip: {
+      en: 'Plan before launch → Pricing Calculator; Analyze actual spend → Cost Explorer; Threshold alerts → AWS Budgets.',
+      id: 'Estimasi awal → Pricing Calculator; Cek tren aktual → Cost Explorer; Peringatan batas → AWS Budgets.'
+    }
+  },
+  {
+    id: 'aib-d2-22',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A global contact center runs a mission-critical customer-facing GenAI assistant on Amazon Bedrock with high, steady, predictable traffic around the clock and requires guaranteed dedicated capacity. Which Amazon Bedrock pricing model is designed for this usage pattern?',
+      id: 'Sebuah contact center global menjalankan asisten GenAI pelanggan yang kritis di Amazon Bedrock dengan trafik tinggi, stabil, dan terprediksi sepanjang waktu serta membutuhkan kapasitas terdedikasi yang terjamin. Model harga Amazon Bedrock mana yang dirancang untuk pola ini?'
+    },
+    options: [
+      { en: 'Per-user seat pricing', id: 'Harga per kursi pengguna (per-user pricing)' },
+      { en: 'Provisioned Throughput for dedicated capacity', id: 'Provisioned Throughput untuk kapasitas terdedikasi' },
+      { en: 'Offline batch inference only', id: 'Batch inference offline saja' },
+      { en: 'AWS Marketplace one-time software license', id: 'Lisensi perangkat lunak sekali bayar AWS Marketplace' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Bedrock Provisioned Throughput reserves dedicated inference capacity for high, consistent, predictable workloads requiring guaranteed throughput.',
+      id: 'Provisioned Throughput di Amazon Bedrock menyediakan kapasitas inference terdedikasi untuk beban kerja tinggi yang stabil dan terprediksi serta butuh throughput terjamin.'
+    },
+    wrong: [
+      { en: 'Per-user pricing applies to products like Amazon Quick, not Bedrock model inference capacity.', id: 'Harga per pengguna berlaku untuk produk seperti Amazon Quick, bukan kapasitas inference model Bedrock.' },
+      { en: '', id: '' },
+      { en: 'Batch inference is asynchronous offline processing and does not serve live customer contact center conversations.', id: 'Batch inference adalah pemrosesan asinkron offline dan tidak melayani percakapan live contact center.' },
+      { en: 'Bedrock model inference is billed via on-demand, batch, or Provisioned Throughput—not a one-time Marketplace license.', id: 'Inference model Bedrock ditagih lewat on-demand, batch, atau Provisioned Throughput—bukan lisensi sekali bayar Marketplace.' }
+    ],
+    keywords: [
+      ['high, steady, predictable traffic', 'beban tinggi & konsisten', 'Provisioned Throughput'],
+      ['guaranteed dedicated capacity', 'kapasitas terdedikasi di Amazon Bedrock', 'Amazon Bedrock Provisioned Throughput']
+    ],
+    tip: {
+      en: 'Steady high Bedrock traffic needing dedicated capacity → Provisioned Throughput.',
+      id: 'Trafik Bedrock tinggi & stabil yang butuh kapasitas terdedikasi → Provisioned Throughput.'
+    }
+  },
+  {
+    id: 'aib-d2-23',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'A finance leader asks how pricing differs conceptually between Amazon SageMaker AI, Amazon Bedrock (on-demand), and Amazon Quick so budgets can be modeled properly. Which comparison is accurate?',
+      id: 'Seorang pemimpin keuangan menanyakan perbedaan konsep harga antara Amazon SageMaker AI, Amazon Bedrock (on-demand), dan Amazon Quick agar anggaran bisa dimodelkan dengan benar. Perbandingan mana yang akurat?'
+    },
+    options: [
+      { en: 'All three services use identical flat per-user monthly pricing.', id: 'Ketiga layanan memakai harga bulanan tetap per pengguna yang persis sama.' },
+      { en: 'Amazon SageMaker AI charges per output token, Amazon Bedrock charges per employee seat, and Amazon Quick charges per GPU instance.', id: 'Amazon SageMaker AI menagih per output token, Amazon Bedrock per kursi karyawan, dan Amazon Quick per instance GPU.' },
+      { en: 'Amazon SageMaker AI charges for compute/instances used, Amazon Bedrock on-demand charges per input/output token, and Amazon Quick uses per-user pricing.', id: 'Amazon SageMaker AI menagih sesuai compute/instance yang dipakai, Amazon Bedrock on-demand menagih per input/output token, dan Amazon Quick memakai harga per pengguna.' },
+      { en: 'All three services are completely free once an organization creates an AWS account.', id: 'Ketiga layanan sepenuhnya gratis begitu organisasi membuat akun AWS.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Each service matches its operational model: SageMaker AI bills for compute/instances used, Bedrock on-demand bills per input/output token (with batch and Provisioned Throughput options), and Amazon Quick uses per-user pricing.',
+      id: 'Masing-masing layanan sesuai model operasinya: SageMaker AI ditagih berdasar compute/instance yang dipakai, Bedrock on-demand per input/output token (plus opsi batch & Provisioned Throughput), dan Amazon Quick per pengguna.'
+    },
+    wrong: [
+      { en: 'Only Amazon Quick uses per-user pricing; Bedrock and SageMaker AI bill on usage/tokens or compute instances.', id: 'Hanya Amazon Quick yang memakai harga per pengguna; Bedrock dan SageMaker AI menagih berdasarkan token/kapasitas atau compute instance.' },
+      { en: 'This scrambles all three pricing models across the wrong services.', id: 'Ini menukar ketiga model harga ke layanan yang keliru.' },
+      { en: '', id: '' },
+      { en: 'Production enterprise AI workloads incur ongoing usage, compute, or user-based charges that must be budgeted.', id: 'Beban kerja AI produksi perusahaan menimbulkan biaya pemakaian, compute, atau pengguna yang wajib dianggarkan.' }
+    ],
+    keywords: [
+      ['Amazon SageMaker AI', 'bayar sesuai compute/instance', 'Compute-based pricing'],
+      ['Amazon Bedrock (on-demand)', 'bayar per input/output token', 'Token-based pricing'],
+      ['Amazon Quick', 'harga per pengguna', 'Per-user pricing']
+    ],
+    tip: {
+      en: 'SageMaker AI = compute/instances; Bedrock on-demand = input/output tokens; Amazon Quick = per-user.',
+      id: 'SageMaker AI = compute/instance; Bedrock on-demand = input/output token; Amazon Quick = per pengguna.'
+    }
+  },
+  {
+    id: 'aib-d2-24',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'An enterprise completes Year 1 of a document-routing AI pilot with $150,000 in full TCO and $120,000 in measured Year-1 financial benefit. What is the Year-1 ROI, and how should leadership interpret it?',
+      id: 'Sebuah perusahaan menyelesaikan Tahun ke-1 pilot AI routing dokumen dengan TCO penuh $150.000 dan manfaat finansial Tahun ke-1 terukur sebesar $120.000. Berapa ROI Tahun ke-1, dan bagaimana pimpinan harus menafsirkannya?'
+    },
+    options: [
+      { en: '+25% ROI, proving immediate profitability in Year 1.', id: 'ROI +25%, membuktikan profitabilitas langsung di Tahun ke-1.' },
+      { en: '+20% ROI, because $120,000 exceeds half of the investment.', id: 'ROI +20%, karena $120.000 melebihi setengah dari investasi.' },
+      { en: '-25% ROI, calculated by dividing $30,000 by $120,000.', id: 'ROI -25%, dihitung dengan membagi $30.000 dengan $120.000.' },
+      { en: '-20% ROI, indicating the pilot has not yet broken even in Year 1—leadership should inspect leading indicators, intangible value, and Year-2 run-rate costs before deciding to scale, optimize, or terminate.', id: 'ROI -20%, menandakan pilot belum impas di Tahun ke-1—pimpinan harus memeriksa leading indicators, nilai intangible, dan biaya operasional Tahun ke-2 sebelum memutuskan scale, optimasi, atau terminate.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'ROI = ($120,000 − $150,000) / $150,000 = −$30,000 / $150,000 = −20%. A negative Year-1 ROI does not automatically mean failure if upfront setup costs drop in Year 2, but it requires rigorous review of run-rate economics, adoption, and intangible gains before scaling.',
+      id: 'ROI = ($120.000 − $150.000) / $150.000 = −$30.000 / $150.000 = −20%. ROI Tahun ke-1 negatif tidak otomatis berarti gagal bila biaya awal turun di Tahun ke-2, namun wajib evaluasi ketat atas biaya operasional berjalan, adopsi, dan manfaat intangible sebelum scaling.'
+    },
+    wrong: [
+      { en: 'When benefit ($120,000) is lower than cost ($150,000), ROI is negative, not positive.', id: 'Saat manfaat ($120.000) lebih kecil dari biaya ($150.000), ROI bernilai negatif bukan positif.' },
+      { en: 'Recovering part of the cost still represents a net loss in Year 1, yielding a negative ROI.', id: 'Menutup sebagian biaya tetap merupakan rugi bersih di Tahun ke-1 sehingga ROI negatif.' },
+      { en: 'Dividing −$30,000 by benefit ($120,000) uses the wrong denominator; ROI divides by cost ($150,000).', id: 'Membagi −$30.000 dengan manfaat ($120.000) salah penyebut; ROI membagi dengan biaya ($150.000).' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['$150,000 in full TCO', 'Cost = $150.000', 'Penyebut rumus ROI'],
+      ['$120,000 in measured Year-1 financial benefit', 'Benefit = $120.000', 'ROI = (120k − 150k) / 150k = −20%']
+    ],
+    tip: {
+      en: 'Negative ROI = (120k − 150k) / 150k = −20% → review Year-2 run-rate TCO, adoption, and intangible value before scaling.',
+      id: 'ROI negatif = (120k − 150k) / 150k = −20% → tinjau TCO Tahun ke-2, adopsi, dan nilai intangible sebelum scaling.'
+    }
+  },
+  {
+    id: 'aib-d2-25',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'During a quarterly review, an AI initiative shows strong monthly cost spikes even though employee usage is steady. Which cost-control action should the business sponsor work with IT to implement first?',
+      id: 'Saat tinjauan kuartalan, sebuah inisiatif AI menunjukkan lonjakan biaya bulanan tajam padahal pemakaian karyawan stabil. Langkah kontrol biaya mana yang harus segera dijalankan sponsor bisnis bersama IT terlebih dahulu?'
+    },
+    options: [
+      { en: 'Use AWS Cost Explorer to pinpoint the cost driver (such as oversized models, verbose prompts, or idle SageMaker AI compute), set AWS Budgets alerts, and apply right-sizing or batching.', id: 'Gunakan AWS Cost Explorer untuk melacak pemicu biaya (seperti model terlalu besar, prompt bertele-tele, atau compute SageMaker AI menganggur), pasang peringatan AWS Budgets, dan lakukan right-sizing atau batching.' },
+      { en: 'Delete all historical billing records so next quarter looks cleaner.', id: 'Menghapus semua catatan tagihan historis agar kuartal berikutnya tampak lebih bersih.' },
+      { en: 'Switch all routine lookups to the largest, most expensive model available.', id: 'Memindahkan semua pencarian rutin ke model terbesar dan termahal yang tersedia.' },
+      { en: 'Disable all monitoring dashboards to avoid seeing budget overruns.', id: 'Menonaktifkan seluruh dashboard monitoring agar tidak melihat pembengkakan anggaran.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Basic AI cost controls rely on visibility (AWS Cost Explorer), automated spending guardrails (AWS Budgets), and practical optimizations like model right-sizing, concise prompting, shutting down idle compute, and using batch inference where suitable.',
+      id: 'Kontrol biaya AI bertumpu pada visibilitas (AWS Cost Explorer), pagar peringatan anggaran (AWS Budgets), serta optimasi praktis seperti right-sizing model, prompt ringkas, mematikan compute menganggur, dan batch inference bila sesuai.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Hiding billing data destroys cost transparency and prevents fixing the root cause.', id: 'Menyembunyikan data tagihan merusak transparansi biaya dan gagal membereskan akar masalah.' },
+      { en: 'Moving routine tasks to larger models increases token costs rather than controlling them.', id: 'Memindahkan tugas rutin ke model lebih besar justru menaikkan biaya token.' },
+      { en: 'Turning off visibility guarantees worse budget surprises later.', id: 'Mematikan visibilitas hanya membuat kejutan pembengkakan anggaran makin parah.' }
+    ],
+    keywords: [
+      ['strong monthly cost spikes', 'lonjakan biaya AI tidak terduga', 'Analisis dengan AWS Cost Explorer'],
+      ['cost-control action', 'kendali & optimasi biaya', 'Cost Explorer + AWS Budgets + right-sizing']
+    ],
+    tip: {
+      en: 'AI cost spikes → inspect with Cost Explorer, alert with AWS Budgets, optimize via right-sizing/prompting/idle shutdown.',
+      id: 'Lonjakan biaya AI → cek di Cost Explorer, pasang alert AWS Budgets, optimasi lewat right-sizing/prompt/matikan idle.'
+    }
+  },
+  {
+    id: 'aib-d2-26',
+    domain: 2,
+    task: '2.2',
+    q: {
+      en: 'Which pair correctly matches a leading indicator with a lagging indicator for an enterprise AI sales-assistant rollout?',
+      id: 'Pasangan mana yang paling tepat mencocokkan leading indicator dengan lagging indicator untuk peluncuran asisten penjualan AI perusahaan?'
+    },
+    options: [
+      { en: 'Leading: annual net profit margin; Lagging: number of sales reps completing onboarding training', id: 'Leading: margin laba bersih tahunan; Lagging: jumlah sales rep yang menyelesaikan pelatihan onboarding' },
+      { en: 'Leading: percentage of sales reps actively using the AI assistant weekly; Lagging: quarterly revenue growth and verified ROI', id: 'Leading: persentase sales rep yang aktif memakai asisten AI tiap minggu; Lagging: pertumbuhan pendapatan kuartalan dan ROI terverifikasi' },
+      { en: 'Leading: three-year cumulative cost savings; Lagging: daily pilot login count', id: 'Leading: akumulasi penghematan biaya tiga tahun; Lagging: jumlah login pilot harian' },
+      { en: 'Leading: historical baseline before AI existed; Lagging: employee attendance at the initial announcement', id: 'Leading: baseline historis sebelum AI ada; Lagging: kehadiran karyawan di pengumuman awal' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Weekly active usage by sales reps is a leading indicator that predicts future business impact early, while quarterly revenue growth and verified ROI are lagging indicators confirming final financial results.',
+      id: 'Pemakaian aktif mingguan oleh sales rep adalah leading indicator yang memprediksi dampak bisnis lebih awal, sedangkan pertumbuhan pendapatan kuartalan dan ROI terverifikasi adalah lagging indicator yang mengonfirmasi hasil finansial akhir.'
+    },
+    wrong: [
+      { en: 'This reverses the concepts: net profit margin is lagging, while training completion is leading.', id: 'Ini membalikkan konsepnya: margin laba bersih adalah lagging, sedangkan penyelesaian pelatihan adalah leading.' },
+      { en: '', id: '' },
+      { en: 'Three-year cost savings is a lagging outcome, whereas daily pilot logins are a leading signal.', id: 'Penghematan biaya tiga tahun adalah hasil lagging, sedangkan login pilot harian adalah sinyal leading.' },
+      { en: 'Pre-launch baselines are comparison benchmarks, not predictive leading indicators of active adoption.', id: 'Baseline pra-peluncuran adalah patokan pembanding, bukan indikator prediktif adopsi aktif.' }
+    ],
+    keywords: [
+      ['leading indicator', 'sinyal prediktif awal (adopsi, pemakaian aktif)', 'Persentase sales rep aktif mingguan'],
+      ['lagging indicator', 'hasil finansial akhir', 'Pertumbuhan revenue & ROI']
+    ],
+    tip: {
+      en: 'Leading = early behavior/adoption; Lagging = downstream financial results (revenue, cost savings, ROI).',
+      id: 'Leading = perilaku/adopsi awal; Lagging = hasil finansial akhir (revenue, hemat biaya, ROI).'
+    }
+  },
+  {
+    id: 'aib-d2-27',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A retail executive worries that because any competitor can access the same commercial foundation models via cloud APIs, AI can never create a lasting edge. What creates a sustainable competitive advantage with AI?',
+      id: 'Seorang eksekutif ritel khawatir bahwa karena semua pesaing bisa mengakses foundation model komersial yang sama lewat API cloud, AI tidak akan pernah menciptakan keunggulan jangka panjang. Apa yang menciptakan keunggulan kompetitif berkelanjutan dengan AI?'
+    },
+    options: [
+      { en: 'Keeping all company data locked in disconnected spreadsheets so models cannot read it', id: 'Mengunci semua data perusahaan di spreadsheet terpisah agar model tidak bisa membacanya' },
+      { en: 'Hiding all AI usage from customers even when transparency is legally required', id: 'Menyembunyikan semua pemakaian AI dari pelanggan meski transparansi diwajibkan hukum' },
+      { en: 'Combining clean proprietary enterprise data, deep workflow integration, customer trust through Responsible AI, and fast organizational learning loops', id: 'Memadukan data proprietari perusahaan yang bersih, integrasi mendalam ke alur kerja, kepercayaan pelanggan lewat Responsible AI, dan siklus belajar organisasi yang cepat' },
+      { en: 'Buying the highest number of unused software licenses in the industry', id: 'Membeli jumlah lisensi perangkat lunak tak terpakai terbanyak di industri' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Foundation models are widely accessible; durable competitive moat comes from unique proprietary data, seamless embedding into core business workflows, trusted Responsible AI practices, and organizational agility.',
+      id: 'Foundation model mudah diakses siapa saja; keunggulan kompetitif yang tahan lama lahir dari data proprietari yang unik, integrasi erat ke alur kerja inti, kepercayaan pelanggan via Responsible AI, dan kelincahan organisasi.'
+    },
+    wrong: [
+      { en: 'Disconnected spreadsheets create data silos that block AI value rather than creating advantage.', id: 'Spreadsheet terpisah justru menciptakan data silos yang menghambat nilai AI.' },
+      { en: 'Withholding required transparency erodes customer trust and creates regulatory risk.', id: 'Menyembunyikan transparansi yang diwajibkan menggerus kepercayaan pelanggan dan memicu risiko regulasi.' },
+      { en: '', id: '' },
+      { en: 'Unused licenses inflate TCO with zero strategic benefit.', id: 'Lisensi yang tidak dipakai hanya membengkakkan TCO tanpa manfaat strategis.' }
+    ],
+    keywords: [
+      ['access the same commercial foundation models', 'model umum bisa dibeli siapa saja', 'Keunggulan bukan semata dari modelnya'],
+      ['sustainable competitive advantage', 'keunggulan kompetitif berkelanjutan', 'Data proprietari + integrasi proses + kepercayaan + kelincahan']
+    ],
+    tip: {
+      en: 'Models are commodities; sustainable AI moat = proprietary data + deep workflow integration + trust + speed of adaptation.',
+      id: 'Model itu komoditas; moat AI berkelanjutan = data proprietari + integrasi proses + kepercayaan + kecepatan adaptasi.'
+    }
+  },
+  {
+    id: 'aib-d2-28',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An industrial equipment maker historically earned revenue only by selling machines once and charging for emergency repairs. Using sensor analytics and AI failure prediction, it launches a subscription tier guaranteeing machine uptime. What strategic impact does this represent?',
+      id: 'Sebuah produsen mesin industri dulunya hanya memperoleh pendapatan dari menjual mesin sekali dan menagih perbaikan darurat. Memanfaatkan analitik sensor dan prediksi kerusakan berbasis AI, perusahaan meluncurkan paket langganan yang menjamin uptime mesin. Dampak strategis apa yang diwakili langkah ini?'
+    },
+    options: [
+      { en: 'Purely internal IT cost cutting with no customer-facing change', id: 'Murni pemangkasan biaya IT internal tanpa perubahan bagi pelanggan' },
+      { en: 'Shadow AI adoption by factory floor staff', id: 'Adopsi shadow AI oleh staf lantai pabrik' },
+      { en: 'Rule-based payroll processing', id: 'Pemrosesan gaji berbasis aturan' },
+      { en: 'Business model transformation—creating a new recurring revenue stream powered by AI capabilities', id: 'Transformasi model bisnis—menciptakan sumber pendapatan berulang baru yang digerakkan kapabilitas AI' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Moving from one-time hardware sales and reactive repairs to an AI-powered uptime subscription transforms the company business model and unlocks recurring revenue.',
+      id: 'Beralih dari penjualan mesin sekali bayar dan perbaikan reaktif menuju langganan jaminan uptime berbasis AI mentransformasi model bisnis perusahaan dan membuka pendapatan berulang.'
+    },
+    wrong: [
+      { en: 'Launching an uptime subscription directly reshapes the customer offering and revenue model, far beyond internal IT cost cutting.', id: 'Meluncurkan langganan uptime langsung mengubah penawaran ke pelanggan dan model pendapatan, jauh melampaui efisiensi IT internal.' },
+      { en: 'This is an intentional executive-led product strategy, not unauthorized Shadow AI.', id: 'Ini adalah strategi produk resmi yang dipimpin eksekutif, bukan Shadow AI tanpa izin.' },
+      { en: 'Predictive uptime subscriptions have nothing to do with payroll processing.', id: 'Langganan prediksi uptime tidak berkaitan dengan pemrosesan gaji.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['launches a subscription tier guaranteeing machine uptime', 'penawaran & aliran pendapatan baru berbasis AI', 'Transformasi model bisnis'],
+      ['historically earned revenue only by selling machines once', 'pergeseran dari transaksi tunggal ke recurring', 'Business model transformation']
+    ],
+    tip: {
+      en: 'AI creating new products, tiers, or recurring revenue streams = business model transformation (beyond mere cost cutting).',
+      id: 'AI membuka produk, paket, atau sumber pendapatan baru = transformasi model bisnis (bukan sekadar potong biaya).'
+    }
+  },
+  {
+    id: 'aib-d2-29',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'Two companies operate in very different markets: Company Alpha is in a fast-moving digital media industry where rivals already ship AI-personalized experiences daily; Company Beta is in a highly regulated municipal water utility with slow adoption cycles. How should their AI investment strategies differ?',
+      id: 'Dua perusahaan beroperasi di pasar sangat berbeda: Perusahaan Alpha di industri media digital yang bergerak cepat di mana rival sudah merilis personalisasi AI setiap hari; Perusahaan Beta di utilitas air daerah yang sangat teregulasi dengan siklus adopsi lambat. Bagaimana strategi investasi AI keduanya harus berbeda?'
+    },
+    options: [
+      { en: 'Match AI investment level and pace to industry maturity and competitive dynamics—Alpha invests more aggressively in customer-facing differentiation, while Beta focuses on measured, high-governance operational pilots first.', id: 'Sesuaikan besaran dan tempo investasi AI dengan kematangan industri dan dinamika persaingan—Alpha berinvestasi lebih agresif pada diferensiasi pelanggan, sementara Beta fokus pada pilot operasional terukur bertata kelola ketat terlebih dulu.' },
+      { en: 'Both companies must spend the exact same percentage of revenue on identical AI use cases regardless of market dynamics.', id: 'Kedua perusahaan wajib membelanjakan persentase pendapatan yang sama persis untuk use case AI yang identik tanpa melihat dinamika pasar.' },
+      { en: 'Beta should deploy ungoverned experimental customer bots immediately while Alpha avoids AI altogether.', id: 'Beta harus segera meluncurkan bot eksperimental tanpa tata kelola sementara Alpha menghindari AI sama sekali.' },
+      { en: 'Neither company should assess its competitive landscape before committing multi-year budgets.', id: 'Kedua perusahaan tidak perlu menilai lanskap kompetitif sebelum mengunci anggaran multi-tahun.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Appropriate AI investment levels depend on industry maturity, regulatory intensity, and competitive speed. Fast-disrupted markets demand bolder differentiation investment, whereas heavily regulated utilities benefit from disciplined, governance-first operational rollouts.',
+      id: 'Level investasi AI yang tepat bergantung pada kematangan industri, ketatnya regulasi, dan kecepatan persaingan. Pasar cepat terdisrupsi butuh investasi diferensiasi lebih berani, sedangkan utilitas teregulasi cocok dengan peluncuran operasional disiplin yang mengutamakan tata kelola.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'A one-size-fits-all budget ignores vastly different competitive urgency and regulatory constraints.', id: 'Anggaran seragam mengabaikan perbedaan besar dalam urgensi persaingan dan batasan regulasi.' },
+      { en: 'This reverses sensible risk and competitive priorities for both companies.', id: 'Ini membalikkan prioritas risiko dan daya saing yang masuk akal bagi kedua perusahaan.' },
+      { en: 'Competitive landscape assessment is essential to calibrate AI investment size and timing.', id: 'Penilaian lanskap kompetitif wajib dilakukan untuk menakar ukuran dan waktu investasi AI.' }
+    ],
+    keywords: [
+      ['fast-moving digital media industry', 'dinamika persaingan cepat', 'Investasi diferensiasi lebih agresif'],
+      ['highly regulated municipal water utility', 'regulasi ketat & adopsi bertahap', 'Investasi terukur & governance-first']
+    ],
+    tip: {
+      en: 'Calibrate AI investment level to industry maturity, regulatory burden, and competitive speed.',
+      id: 'Sesuaikan besaran investasi AI dengan kematangan industri, beban regulasi, dan kecepatan pesaing.'
+    }
+  },
+  {
+    id: 'aib-d2-30',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A mid-market bank conducts a competitive landscape assessment and discovers that larger rivals win younger customers through instant 24/7 digital onboarding and personalized financial insights, while its own onboarding takes 5 days manually. What is the strongest strategic takeaway?',
+      id: 'Sebuah bank menengah melakukan penilaian lanskap kompetitif dan menemukan bahwa rival besar memenangkan nasabah muda lewat onboarding digital instan 24/7 dan insight keuangan personal, sementara onboarding miliknya masih manual 5 hari. Kesimpulan strategis mana yang paling kuat?'
+    },
+    options: [
+      { en: 'Ignore onboarding speed because manual 5-day reviews guarantee higher customer loyalty.', id: 'Abaikan kecepatan onboarding karena tinjauan manual 5 hari menjamin loyalitas nasabah lebih tinggi.' },
+      { en: 'Prioritize AI-assisted document verification and personalized onboarding workflows—with strong compliance guardrails—to close the competitive gap and protect market share.', id: 'Prioritaskan verifikasi dokumen berbantuan AI dan alur onboarding personal—dengan guardrails kepatuhan kuat—untuk menutup celah kompetitif dan menjaga pangsa pasar.' },
+      { en: 'Remove all identity verification checks completely to become faster than rivals.', id: 'Hapus seluruh pemeriksaan verifikasi identitas agar lebih cepat dari pesaing.' },
+      { en: 'Focus exclusively on internal cafeteria menu optimization instead of customer onboarding.', id: 'Fokus hanya pada optimasi menu kantin internal alih-alih onboarding nasabah.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Competitive landscape analysis identifies where AI closes strategic gaps. Streamlining onboarding with governed AI directly addresses customer attrition while keeping banking compliance intact.',
+      id: 'Analisis lanskap kompetitif menunjukkan di mana AI menutup celah strategis. Mempercepat onboarding dengan AI yang patuh aturan langsung menjawab kehilangan nasabah sambil menjaga kepatuhan perbankan.'
+    },
+    wrong: [
+      { en: 'Five-day friction directly drives younger digital-first customers to faster competitors.', id: 'Hambatan 5 hari langsung mendorong nasabah digital pindah ke pesaing yang lebih cepat.' },
+      { en: '', id: '' },
+      { en: 'Dropping identity checks violates banking regulations and exposes the bank to fraud.', id: 'Menghapus verifikasi identitas melanggar regulasi perbankan dan membuka celah penipuan.' },
+      { en: 'Low-impact peripheral projects fail to address the core competitive threat identified in the assessment.', id: 'Proyek pinggiran berdampak kecil tidak mengatasi ancaman kompetitif inti hasil analisis.' }
+    ],
+    keywords: [
+      ['competitive landscape assessment', 'analisis celah pesaing', 'Identifikasi area keunggulan adopsi AI'],
+      ['onboarding takes 5 days manually', 'hambatan pengalaman pelanggan', 'Prioritaskan AI di proses bernilai kompetitif tinggi']
+    ],
+    tip: {
+      en: 'Use competitive assessment to target AI where customer friction threatens market share—always paired with compliance.',
+      id: 'Pakai analisis pesaing untuk mengarahkan AI ke titik friksi yang mengancam pangsa pasar—tetap dengan kepatuhan.'
+    }
+  },
+  {
+    id: 'aib-d2-31',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A logistics provider uses AI route optimization to cut fuel expenses and delivery delays across 4,000 trucks, improving profit margins and on-time reliability compared with regional rivals. Which type of competitive benefit does this primarily illustrate?',
+      id: 'Sebuah penyedia logistik memakai optimasi rute AI untuk memangkas biaya bahan bakar dan keterlambatan pengiriman pada 4.000 truk, meningkatkan margin laba dan ketepatan waktu dibanding rival regional. Jenis manfaat kompetitif apa yang paling tergambar di sini?'
+    },
+    options: [
+      { en: 'Regulatory non-compliance arbitrage', id: 'Arbitrase ketidakpatuhan regulasi' },
+      { en: 'Intangible branding with zero operational effect', id: 'Branding intangible tanpa dampak operasional' },
+      { en: 'Operational improvement creating measurable cost efficiency and service reliability advantages', id: 'Perbaikan operasional yang menciptakan efisiensi biaya terukur dan keunggulan keandalan layanan' },
+      { en: 'Complete abandonment of core logistics operations', id: 'Meninggalkan operasional logistik inti sepenuhnya' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AI creates competitive advantage both through new business models and through operational improvements—here lowering unit delivery costs and improving on-time service levels at scale.',
+      id: 'AI menciptakan keunggulan bersaing baik lewat model bisnis baru maupun perbaikan operasional—di sini menurunkan biaya pengiriman per unit dan meningkatkan ketepatan waktu dalam skala besar.'
+    },
+    wrong: [
+      { en: 'Route optimization is legitimate operational efficiency, not regulatory arbitrage.', id: 'Optimasi rute adalah efisiensi operasional sah, bukan menghindari regulasi.' },
+      { en: 'Fuel savings and faster deliveries are concrete operational and tangible financial gains.', id: 'Hemat bahan bakar dan pengiriman tepat waktu adalah hasil operasional dan finansial tangible yang nyata.' },
+      { en: '', id: '' },
+      { en: 'The company strengthens rather than abandons its core logistics business.', id: 'Perusahaan justru memperkuat bisnis logistik intinya, bukan meninggalkannya.' }
+    ],
+    keywords: [
+      ['cut fuel expenses and delivery delays', 'efisiensi biaya & keandalan layanan', 'Operational improvements'],
+      ['compared with regional rivals', 'keunggulan atas pesaing', 'Competitive advantage']
+    ],
+    tip: {
+      en: 'AI drives competitive advantage in two main ways: operational improvements (cost/speed/quality) and business model transformation.',
+      id: 'AI menciptakan keunggulan lewat 2 jalur utama: perbaikan operasional (biaya/kecepatan/kualitas) dan transformasi model bisnis.'
+    }
+  },
+  {
+    id: 'aib-d2-32',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A healthcare diagnostics company considers turning its anonymized, legally consented imaging analytics workflow into a licensed AI advisory service sold to smaller rural clinics. Before investing heavily, what strategic question should the AI Business Strategist examine first?',
+      id: 'Sebuah perusahaan diagnostik kesehatan mempertimbangkan mengubah alur analitik pencitraan miliknya yang sudah dianonimkan dan berizin hukum menjadi layanan konsultasi AI berlisensi yang dijual ke klinik pedesaan. Sebelum berinvestasi besar, pertanyaan strategis apa yang harus diperiksa AI Business Strategist terlebih dahulu?'
+    },
+    options: [
+      { en: 'Whether the company can skip healthcare compliance rules when selling to smaller clinics', id: 'Apakah perusahaan bisa melewati aturan kepatuhan kesehatan saat menjual ke klinik kecil' },
+      { en: 'Whether clinic doctors can be replaced completely with no human oversight', id: 'Apakah dokter klinik bisa digantikan sepenuhnya tanpa pengawasan manusia' },
+      { en: 'Whether the company should stop monitoring accuracy after initial launch', id: 'Apakah perusahaan harus berhenti memantau akurasi setelah peluncuran awal' },
+      { en: 'Market demand, willingness to pay, clinical compliance/liability requirements, and whether the new offering delivers sustainable competitive differentiation', id: 'Permintaan pasar, kesediaan membayar, persyaratan kepatuhan/tanggung jawab klinis, serta apakah penawaran baru memberi diferensiasi kompetitif berkelanjutan' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Validating a new AI-enabled business model requires confirming real customer demand, unit economics, regulatory/liability readiness, and durable differentiation before heavy capital commitment.',
+      id: 'Memvalidasi model bisnis baru berbasis AI menuntut kepastian permintaan pasar, ekonomi unit, kesiapan regulasi/tanggung jawab hukum, serta diferensiasi berkelanjutan sebelum menanam modal besar.'
+    },
+    wrong: [
+      { en: 'Healthcare compliance applies strictly regardless of clinic size.', id: 'Kepatuhan kesehatan tetap berlaku ketat berapa pun ukuran kliniknya.' },
+      { en: 'High-stakes medical diagnostics require human-in-the-loop clinical oversight.', id: 'Diagnostik medis berisiko tinggi mewajibkan pengawasan klinis human-in-the-loop.' },
+      { en: 'Continuous accuracy and bias monitoring are mandatory for clinical AI systems.', id: 'Monitoring akurasi dan bias berkelanjutan wajib bagi sistem AI klinis.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['licensed AI advisory service sold to smaller rural clinics', 'transformasi model bisnis / produk baru', 'Validasi demand, regulasi & diferensiasi'],
+      ['Before investing heavily', 'uji kelayakan strategis awal', 'Cek pasar, kepatuhan & keberlanjutan']
+    ],
+    tip: {
+      en: 'New AI business models need market demand + compliance feasibility + sustainable differentiation before heavy spend.',
+      id: 'Model bisnis AI baru wajib validasi permintaan pasar + kepatuhan + diferensiasi berkelanjutan sebelum investasi besar.'
+    }
+  },
+  {
+    id: 'aib-d2-33',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A consumer bank earns widespread customer praise because its AI loan advisor clearly explains eligibility factors, lets customers appeal decisions to a human specialist, and protects personal data—even while a faster competitor suffers a public backlash over opaque, biased rejections. How does this illustrate Responsible AI as a competitive advantage?',
+      id: 'Sebuah bank konsumen menuai pujian luas karena penasihat pinjaman AI-nya menjelaskan faktor kelayakan dengan jelas, memberi opsi banding ke spesialis manusia, dan melindungi data pribadi—sementara pesaing yang lebih cepat mengalami kecaman publik akibat penolakan yang tidak transparan dan bias. Bagaimana hal ini menggambarkan Responsible AI sebagai keunggulan kompetitif?'
+    },
+    options: [
+      { en: 'Customer trust built through explainability, fairness, and human oversight strengthens brand loyalty and retention, turning Responsible AI into a durable market differentiator.', id: 'Kepercayaan pelanggan yang dibangun lewat explainability, fairness, dan human oversight memperkuat loyalitas serta retensi merek, menjadikan Responsible AI pembeda pasar yang tahan lama.' },
+      { en: 'Responsible AI only adds bureaucracy and never affects customer acquisition or retention.', id: 'Responsible AI hanya menambah birokrasi dan tidak pernah memengaruhi akuisisi atau retensi pelanggan.' },
+      { en: 'Being fastest to market always wins even if customers lose trust over unfair outcomes.', id: 'Menjadi yang tercepat ke pasar selalu menang meski pelanggan kehilangan kepercayaan akibat hasil yang tidak adil.' },
+      { en: 'Banks should hide how loan decisions work to keep competitors from copying their UX.', id: 'Bank sebaiknya menyembunyikan cara kerja keputusan pinjaman agar pesaing tidak meniru UX-nya.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In regulated and trust-sensitive industries, transparency, fairness, and human recourse win lasting customer confidence—creating a sustainable competitive advantage over reckless rivals.',
+      id: 'Di industri yang peka kepercayaan dan teregulasi, transparansi, keadilan, dan jalur banding manusia memenangkan kepercayaan jangka panjang—menciptakan keunggulan kompetitif berkelanjutan dibanding pesaing yang ceroboh.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Trust directly drives customer adoption, retention, and brand reputation.', id: 'Kepercayaan langsung mendorong adopsi, retensi, dan reputasi merek.' },
+      { en: 'Public backlash and regulatory scrutiny from biased AI quickly wipe out short-term speed gains.', id: 'Kecaman publik dan sanksi regulasi akibat AI bias cepat menghapus keuntungan kecepatan jangka pendek.' },
+      { en: 'Lending decisions often require explainability to both customers and regulators.', id: 'Keputusan pinjaman justru menuntut explainability bagi nasabah maupun regulator.' }
+    ],
+    keywords: [
+      ['clearly explains eligibility factors', 'explainability & transparansi', 'Membangun kepercayaan pelanggan'],
+      ['public backlash over opaque, biased rejections', 'risiko reputasi pesaing', 'Responsible AI jadi pembeda kompetitif']
+    ],
+    tip: {
+      en: 'Responsible AI is not just compliance—trustworthy AI wins customer loyalty and becomes a competitive moat.',
+      id: 'Responsible AI bukan sekadar kepatuhan—AI tepercaya memenangkan loyalitas pelanggan & jadi keunggulan bersaing.'
+    }
+  },
+  {
+    id: 'aib-d2-34',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'An established retail chain notices e-commerce startups using AI hyper-personalization to boost repeat purchases. The retail chain has 20 years of loyalty card history across 10 million shoppers, but it is currently unused in silos. What is the chain strongest latent asset for competing with AI?',
+      id: 'Sebuah jaringan ritel mapan melihat startup e-commerce memakai hiper-personalisasi AI untuk mendongkrak pembelian ulang. Jaringan ritel tersebut memiliki 20 tahun riwayat kartu loyalitas dari 10 juta pembeli, tetapi masih menganggur dalam silo. Apa aset terpendam terkuat jaringan ritel ini untuk bersaing dengan AI?'
+    },
+    options: [
+      { en: 'Copying the startup website colors without using customer history', id: 'Meniru warna situs startup tanpa memanfaatkan riwayat pelanggan' },
+      { en: 'Its large proprietary first-party loyalty dataset—once cleaned, unified, and governed—which startups cannot easily replicate', id: 'Dataset loyalitas pihak pertama (proprietary) berukuran besar—begitu dibersihkan, disatukan, dan ditata kelola—yang tidak mudah ditiru startup' },
+      { en: 'Deleting all 20 years of history so the chain starts with the same blank slate as startups', id: 'Menghapus seluruh riwayat 20 tahun agar jaringan ritel memulai dari nol sama seperti startup' },
+      { en: 'Purchasing generic public datasets already used by every retailer', id: 'Membeli dataset publik generik yang sudah dipakai semua peritel' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Proprietary first-party data accumulated over years is one of the hardest competitive assets to copy. Cleaning, unifying, and responsibly activating it unlocks superior personalization and forecasting.',
+      id: 'Data proprietari pihak pertama yang terkumpul bertahun-tahun adalah aset kompetitif paling sulit ditiru. Membersihkan, menyatukan, dan memanfaatkannya secara bertanggung jawab membuka personalisasi dan proyeksi yang jauh lebih unggul.'
+    },
+    wrong: [
+      { en: 'Cosmetic design changes do not match AI personalization driven by rich customer history.', id: 'Perubahan tampilan visual tidak menandingi personalisasi AI berbasis riwayat pelanggan yang kaya.' },
+      { en: '', id: '' },
+      { en: 'Discarding proprietary history destroys the chain biggest strategic differentiator.', id: 'Membuang riwayat proprietari menghancurkan pembeda strategis terbesar perusahaan.' },
+      { en: 'Public datasets available to everyone offer no unique competitive advantage.', id: 'Dataset publik yang bisa dibeli siapa saja tidak memberi keunggulan kompetitif unik.' }
+    ],
+    keywords: [
+      ['20 years of loyalty card history across 10 million shoppers', 'aset data proprietari pihak pertama', 'Benteng keunggulan kompetitif'],
+      ['unused in silos', 'perlu dibersihkan & disatukan', 'Aktifkan data untuk personalisasi AI']
+    ],
+    tip: {
+      en: 'Clean, governed proprietary first-party data is an incumbent enterprise greatest AI competitive asset.',
+      id: 'Data proprietari pihak pertama yang bersih & terkelola adalah aset kompetitif AI terbesar perusahaan mapan.'
+    }
+  },
+  {
+    id: 'aib-d2-35',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A CFO asks why the company should treat AI investment as an ongoing strategic capability rather than a single one-time IT purchase. Which explanation best reflects competitive dynamics?',
+      id: 'Seorang CFO menanyakan mengapa perusahaan harus memperlakukan investasi AI sebagai kapabilitas strategis berkelanjutan alih-alih pembelian IT satu kali. Penjelasan mana yang paling tepat mencerminkan dinamika persaingan?'
+    },
+    options: [
+      { en: 'Because cloud providers prohibit one-time project budgets.', id: 'Karena penyedia cloud melarang anggaran proyek satu kali.' },
+      { en: 'Because AI models are legally required to be replaced every Monday morning.', id: 'Karena model AI wajib diganti secara hukum setiap Senin pagi.' },
+      { en: 'Because models drift, foundation model capabilities evolve rapidly, and competitors keep adapting—so continuous monitoring, workforce upskilling, and iterative investment are required to sustain advantage.', id: 'Karena model mengalami drift, kemampuan foundation model berkembang cepat, dan pesaing terus beradaptasi—sehingga monitoring berkelanjutan, peningkatan keterampilan SDM, dan investasi iteratif diperlukan untuk menjaga keunggulan.' },
+      { en: 'Because one-time IT purchases never incur any software maintenance.', id: 'Karena pembelian IT satu kali tidak pernah membutuhkan pemeliharaan perangkat lunak.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Sustaining AI competitive advantage demands ongoing investment in data freshness, drift monitoring, model updates, governance, and workforce capabilities as both markets and AI technologies evolve quickly.',
+      id: 'Menjaga keunggulan kompetitif AI menuntut investasi berkelanjutan pada kesegaran data, pemantauan drift, pembaruan model, tata kelola, dan kapabilitas SDM seiring pasar dan teknologi AI berkembang cepat.'
+    },
+    wrong: [
+      { en: 'Cloud providers do not ban project budgets; the need for ongoing investment is driven by business and AI lifecycle realities.', id: 'Penyedia cloud tidak melarang anggaran proyek; kebutuhan investasi berkelanjutan lahir dari realitas bisnis dan siklus hidup AI.' },
+      { en: 'There is no legal mandate to replace models weekly; updates are driven by performance monitoring and strategic opportunity.', id: 'Tidak ada kewajiban hukum mengganti model tiap minggu; pembaruan dipicu monitoring performa dan peluang strategis.' },
+      { en: '', id: '' },
+      { en: 'All enterprise software requires maintenance, and AI adds continuous data, inference, and model lifecycle upkeep.', id: 'Semua perangkat lunak enterprise butuh perawatan, dan AI menambahkan pemeliharaan data, inference, serta siklus hidup model.' }
+    ],
+    keywords: [
+      ['ongoing strategic capability', 'kapabilitas berkelanjutan, bukan proyek sekali beli', 'Monitoring, upskilling & iterasi rutin'],
+      ['competitive dynamics', 'pasar & teknologi cepat berubah', 'Keunggulan harus terus dirawat']
+    ],
+    tip: {
+      en: 'AI is an ongoing capability (monitoring, TCO, upskilling, iteration), not a set-and-forget one-time purchase.',
+      id: 'AI adalah kapabilitas berkelanjutan (monitoring, TCO, upskilling, iterasi), bukan pembelian sekali pasang-lalu-lupa.'
+    }
+  },
+  {
+    id: 'aib-d2-36',
+    domain: 2,
+    task: '2.3',
+    q: {
+      en: 'A B2B distributor operates in an early-stage industry where most rivals have not yet adopted AI, and internal data readiness is still developing. How should the distributor calibrate its initial AI investment level?',
+      id: 'Sebuah distributor B2B beroperasi di industri tahap awal di mana sebagian besar rival belum mengadopsi AI, dan kesiapan data internalnya masih berkembang. Bagaimana distributor harus menakar level investasi AI awalnya?'
+    },
+    options: [
+      { en: 'Commit 80% of annual capital expenditure immediately to speculative autonomous robotics before cleaning core ERP data.', id: 'Mengunci 80% belanja modal tahunan segera ke robotika otonom spekulatif sebelum membersihkan data ERP inti.' },
+      { en: 'Avoid investing anything in data quality or AI literacy until every competitor overtakes them.', id: 'Menghindari investasi apa pun di kualitas data atau literasi AI sampai semua pesaing menyalip.' },
+      { en: 'Acquire three unrelated AI startups without a clear integration plan.', id: 'Mengakuisisi tiga startup AI yang tidak terkait tanpa rencana integrasi jelas.' },
+      { en: 'Make targeted, staged investments—strengthening data foundations, building workforce AI literacy, and running focused quick-win pilots that establish early mover advantage without overextending capital.', id: 'Melakukan investasi terarah dan bertahap—memperkuat fondasi data, membangun literasi AI SDM, dan menjalankan pilot quick-win terfokus untuk membangun keunggulan penggerak awal tanpa membebani modal berlebihan.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'In an early-maturity industry with developing data readiness, staged investment builds foundational data/literacy and captures quick-win early-mover benefits while protecting capital from premature over-investment.',
+      id: 'Di industri yang masih tahap awal dengan kesiapan data berkembang, investasi bertahap membangun fondasi data/literasi dan meraih keunggulan awal lewat quick wins sambil melindungi modal dari over-investasi dini.'
+    },
+    wrong: [
+      { en: 'Committing 80% of capital before fixing ERP data creates massive execution risk.', id: 'Mengalokasikan 80% modal sebelum merapikan data ERP menimbulkan risiko eksekusi sangat besar.' },
+      { en: 'Doing nothing surrenders the early-mover opportunity and leaves the firm unprepared when the market shifts.', id: 'Tidak berbuat apa-apa menyia-nyiakan peluang penggerak awal dan membuat perusahaan gagap saat pasar berubah.' },
+      { en: 'Unrelated acquisitions without integration strategy destroy value and inflate complexity.', id: 'Akuisisi tak terkait tanpa strategi integrasi merusak nilai dan menambah kerumitan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['early-stage industry', 'kematangan industri tahap awal', 'Investasi bertahap & terarah'],
+      ['internal data readiness is still developing', 'fondasi data belum penuh', 'Perkuat data + quick-win pilots sebelum belanja raksasa']
+    ],
+    tip: {
+      en: 'Early industry maturity + developing data readiness → staged investment (data foundations + literacy + quick-win pilots).',
+      id: 'Industri tahap awal + data berkembang → investasi bertahap (fondasi data + literasi + pilot quick-win).'
+    }
   }
 ];
