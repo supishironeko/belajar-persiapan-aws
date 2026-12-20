@@ -316,8 +316,8 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.2",
     q: {
-      en: "An online marketplace is seeing a wave of fake account registrations and suspicious checkout transactions. The security team wants a fully managed AWS service specifically built to detect potentially fraudulent online activities in real time. Which service should they choose?",
-      id: "Sebuah marketplace online menghadapi lonjakan pendaftaran akun palsu dan transaksi checkout mencurigakan. Tim keamanan ingin layanan AWS terkelola yang khusus dibuat untuk mendeteksi penipuan online secara real-time. Layanan mana yang harus dipilih?"
+      en: "An online marketplace operating an existing Amazon Fraud Detector deployment wants to score incoming account signups and checkout events for suspicious behavior in real time. Which AWS service in that existing workflow is purpose-built for detecting potentially fraudulent online activities?",
+      id: "Sebuah marketplace online yang sudah mengoperasikan deployment Amazon Fraud Detector ingin menilai pendaftaran akun dan transaksi checkout yang mencurigakan secara real-time. Layanan AWS mana di alur lama tersebut yang memang dibuat khusus untuk mendeteksi penipuan online?"
     },
     options: [
       { en: "Amazon GuardDuty", id: "Amazon GuardDuty" },
@@ -327,8 +327,8 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "Amazon Fraud Detector is a fully managed ML service purpose-built to identify potentially fraudulent online activities such as fake account signups, payment fraud, and guest checkout abuse in real time.",
-      id: "Amazon Fraud Detector adalah layanan ML terkelola yang memang dirancang khusus untuk mendeteksi aktivitas penipuan online seperti akun palsu dan kecurangan pembayaran secara real-time."
+      en: "Amazon Fraud Detector is a managed ML service built to identify potentially fraudulent online activities such as fake signups and payment fraud in real time. Note: Fraud Detector is in maintenance (closed to new customers; existing deployments continue). For new projects, teams build custom fraud classification models.",
+      id: "Amazon Fraud Detector dirancang khusus untuk mendeteksi aktivitas penipuan online seperti akun palsu dan kecurangan pembayaran secara real-time. Catatan: Fraud Detector berstatus maintenance (khusus pelanggan lama); untuk proyek baru, tim biasanya membangun model klasifikasi penipuan sendiri."
     },
     wrong: [
       { en: "Amazon GuardDuty detects infrastructure-level AWS account and cloud threats (like compromised IAM credentials), not e-commerce payment or signup fraud.", id: "Amazon GuardDuty mendeteksi ancaman infrastruktur akun AWS, bukan penipuan checkout atau akun palsu marketplace." },
@@ -337,12 +337,12 @@ window.QUESTIONS = [
       { en: "Amazon Inspector scans compute workloads such as EC2 instances and container images for software vulnerabilities.", id: "Amazon Inspector memindai kerentanan software di EC2 dan container, bukan penipuan transaksi." }
     ],
     keywords: [
-      ["fake account registrations", "pendaftaran akun palsu", "Kasus penggunaan utama Amazon Fraud Detector"],
-      ["suspicious checkout transactions", "transaksi checkout mencurigakan", "Deteksi penipuan online → Fraud Detector"]
+      ["existing Amazon Fraud Detector deployment", "deployment Fraud Detector yang sudah ada", "Layanan berstatus khusus pelanggan lama"],
+      ["detecting potentially fraudulent online activities", "deteksi penipuan online", "Akun palsu / transaksi curang → Fraud Detector (pelanggan lama)"]
     ],
     tip: {
-      en: "Fake accounts / online payment fraud → Amazon Fraud Detector",
-      id: "Akun palsu / penipuan transaksi online → Amazon Fraud Detector"
+      en: "Existing online fraud detection workflow → Amazon Fraud Detector (in maintenance; existing customers only)",
+      id: "Alur deteksi penipuan online yang sudah ada → Amazon Fraud Detector (khusus pelanggan lama)"
     }
   },
   {
@@ -419,8 +419,8 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "Six months after deploying a demand-forecasting model on an Amazon SageMaker AI endpoint, its predictions become noticeably less accurate because customer purchasing patterns have shifted. Which SageMaker feature can automatically detect this drift in production?",
-      id: "Enam bulan setelah men-deploy model peramalan permintaan di endpoint Amazon SageMaker AI, prediksinya makin tidak akurat karena pola belanja pelanggan berubah. Fitur SageMaker mana yang bisa otomatis mendeteksi drift di produksi ini?"
+      en: "In an existing Amazon SageMaker AI production environment, a demand-forecasting endpoint becomes noticeably less accurate six months after launch because customer purchasing patterns have shifted. Which installed SageMaker feature detects this data and model drift so the team knows to investigate?",
+      id: "Di lingkungan produksi Amazon SageMaker AI yang sudah ada, sebuah endpoint peramalan permintaan makin tidak akurat enam bulan setelah rilis karena pola belanja pelanggan berubah. Fitur SageMaker terpasang mana yang mendeteksi drift data dan model ini agar tim tahu harus menyelidiki?"
     },
     options: [
       { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
@@ -430,8 +430,8 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "Amazon SageMaker Model Monitor continuously monitors ML models in production to detect data quality drift and model quality degradation (and integrates with SageMaker Clarify to monitor bias drift and feature attribution drift), alerting teams when retraining is needed.",
-      id: "Amazon SageMaker Model Monitor memantau model ML secara terus-menerus di produksi untuk mendeteksi data quality drift dan penurunan kualitas model (serta bekerja bersama SageMaker Clarify untuk memantau bias drift dan feature attribution drift), lalu memberi peringatan saat perlu re-training."
+      en: "In existing SageMaker environments, Amazon SageMaker Model Monitor watches production endpoints for data quality drift and model quality degradation so teams can investigate and plan retraining. Note: Model Monitor (like Clarify) is in maintenance—closed to new customers, while existing workflows continue.",
+      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Model Monitor memantau endpoint produksi untuk mendeteksi data quality drift dan penurunan kualitas model sebagai pemicu investigasi atau re-training. Catatan: Model Monitor berstatus maintenance (khusus pelanggan lama)."
     },
     wrong: [
       { en: "SageMaker JumpStart is a hub for discovering and deploying pre-trained models, not monitoring live endpoint drift.", id: "SageMaker JumpStart adalah hub model pre-trained siap deploy, bukan alat monitoring drift." },
@@ -440,12 +440,12 @@ window.QUESTIONS = [
       { en: "SageMaker Ground Truth helps create labeled training datasets, not monitor deployed production endpoints.", id: "SageMaker Ground Truth dipakai untuk pelabelan data latih, bukan memantau endpoint produksi." }
     ],
     keywords: [
-      ["after deploying", "setelah di-deploy", "Tahap monitoring di produksi"],
-      ["purchasing patterns have shifted", "pola data berubah", "Ini adalah data/model drift → SageMaker Model Monitor"]
+      ["existing Amazon SageMaker AI production environment", "lingkungan produksi SageMaker yang sudah ada", "Model Monitor berstatus khusus pelanggan lama"],
+      ["purchasing patterns have shifted", "pola data berubah", "Data/model drift memicu investigasi → Model Monitor"]
     ],
     tip: {
-      en: "Detect data/model drift in production → Amazon SageMaker Model Monitor",
-      id: "Deteksi drift & kualitas model di produksi → SageMaker Model Monitor"
+      en: "Detect data/model drift in an existing SageMaker workflow → Model Monitor (in maintenance; existing customers only)",
+      id: "Deteksi drift di alur SageMaker yang sudah ada → Model Monitor (khusus pelanggan lama)"
     }
   },
   {
@@ -597,7 +597,7 @@ window.QUESTIONS = [
       { en: "Amazon Kendra", id: "Amazon Kendra" },
       { en: "Amazon Rekognition", id: "Amazon Rekognition" },
       { en: "Amazon Personalize", id: "Amazon Personalize" },
-      { en: "Amazon QuickSight", id: "Amazon QuickSight" }
+      { en: "AWS Quick Sight (formerly Amazon QuickSight)", id: "AWS Quick Sight (dulu Amazon QuickSight)" }
     ],
     answer: 2,
     why: {
@@ -605,10 +605,10 @@ window.QUESTIONS = [
       id: "Amazon Personalize adalah layanan ML terkelola yang memudahkan pembuatan sistem rekomendasi produk atau film yang dipersonalisasi secara real-time berdasarkan interaksi pengguna."
     },
     wrong: [
-      { en: "Amazon Kendra is an enterprise search service for finding answers across internal documents, not a recommendation engine.", id: "Amazon Kendra adalah mesin pencari dokumen internal perusahaan, bukan sistem rekomendasi film." },
+      { en: "Amazon Kendra is an enterprise search service (in maintenance for existing customers) for finding answers across internal documents, not a recommendation engine.", id: "Amazon Kendra adalah mesin pencari dokumen internal perusahaan (khusus pelanggan lama), bukan sistem rekomendasi film." },
       { en: "Amazon Rekognition analyzes visual content inside images and videos rather than recommending titles to users.", id: "Amazon Rekognition menganalisis isi gambar/video (wajah, objek), bukan merekomendasikan film." },
       { en: "", id: "" },
-      { en: "Amazon QuickSight is a business intelligence (BI) dashboarding tool, not a real-time recommendation API.", id: "Amazon QuickSight adalah alat dashboard BI dan visualisasi data, bukan mesin rekomendasi." }
+      { en: "AWS Quick Sight (formerly Amazon QuickSight) is a business intelligence (BI) dashboarding tool, not a real-time recommendation API.", id: "AWS Quick Sight (dulu Amazon QuickSight) adalah alat dashboard BI dan visualisasi data, bukan mesin rekomendasi." }
     ],
     keywords: [
       ["tailored movie recommendations", "rekomendasi film yang dipersonalisasi", "Sistem rekomendasi = Amazon Personalize"],
@@ -624,19 +624,19 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "An autonomous driving startup collected 200,000 unlabeled street images in Amazon S3 and needs high-accuracy bounding boxes drawn around pedestrians and traffic signs by a managed human labeling workforce before training its computer vision model. Which Amazon SageMaker AI capability BEST meets this need?",
-      id: "Startup mobil otonom mengumpulkan 200.000 gambar jalanan tanpa label di Amazon S3 dan butuh kotak pembatas (bounding box) akurat di sekitar pejalan kaki dan rambu lalu lintas yang dikerjakan tenaga pelabelan manusia terkelola sebelum melatih model computer vision. Fitur Amazon SageMaker AI mana yang PALING sesuai?"
+      en: "An autonomous driving team using an existing Amazon SageMaker AI labeling workflow collected 200,000 unlabeled street images in Amazon S3 and needs human annotators to draw bounding boxes around pedestrians and traffic signs before training a supervised object-detection model. Which existing SageMaker capability supports this labeling workflow?",
+      id: "Tim mobil otonom yang memakai alur pelabelan Amazon SageMaker AI yang sudah ada mengumpulkan 200.000 gambar jalanan tanpa label di Amazon S3 dan butuh tenaga manusia menggambar kotak pembatas (bounding box) di sekitar pejalan kaki dan rambu lalu lintas sebelum melatih model supervised. Fitur SageMaker lama mana yang mendukung alur pelabelan ini?"
     },
     options: [
       { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
-      { en: "Amazon SageMaker Ground Truth (or Ground Truth Plus)", id: "Amazon SageMaker Ground Truth (atau Ground Truth Plus)" },
+      { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" },
       { en: "Amazon Augmented AI (Amazon A2I)", id: "Amazon Augmented AI (Amazon A2I)" },
       { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" }
     ],
     answer: 1,
     why: {
-      en: "Amazon SageMaker Ground Truth helps teams build highly accurate labeled training datasets using human annotators and automated active learning, while Ground Truth Plus provides a turnkey AWS-managed expert labeling workforce for large-scale labeling jobs.",
-      id: "Amazon SageMaker Ground Truth membantu membuat dataset latih berlabel yang akurat dengan tenaga pelabelan manusia, sedangkan Ground Truth Plus menyediakan tim pelabelan ahli yang dikelola penuh oleh AWS."
+      en: "In an existing SageMaker workflow, Amazon SageMaker Ground Truth builds labeled training datasets (such as bounding boxes on images) using human annotators before supervised training. Note: Ground Truth is in maintenance (existing customers continue), and Ground Truth Plus was shut down on 30 June 2026.",
+      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Ground Truth membantu membuat dataset latih berlabel (seperti bounding box gambar) dengan tenaga pelabelan manusia sebelum supervised training. Catatan: Ground Truth berstatus maintenance (khusus pelanggan lama), sedangkan Ground Truth Plus sudah dihentikan 30 Jun 2026."
     },
     wrong: [
       { en: "SageMaker Clarify detects bias in datasets and computes SHAP feature attributions rather than managing human bounding-box labeling workflows.", id: "SageMaker Clarify dipakai untuk mendeteksi bias dan menjelaskan prediksi (SHAP), bukan untuk melabeli gambar dengan kotak pembatas oleh manusia." },
@@ -645,12 +645,12 @@ window.QUESTIONS = [
       { en: "SageMaker Feature Store stores and serves engineered ML features for reuse across models, rather than labeling raw street images.", id: "SageMaker Feature Store menyimpan dan membagikan fitur ML yang sudah diolah, bukan alat pelabelan gambar mentah." }
     ],
     keywords: [
-      ["200,000 unlabeled street images", "gambar mentah tanpa label", "Butuh pembuatan dataset berlabel sebelum training"],
-      ["managed human labeling workforce", "tenaga pelabelan manusia terkelola", "Pelabelan data latih = SageMaker Ground Truth / Plus"]
+      ["200,000 unlabeled street images", "gambar mentah tanpa label", "Supervised object detection butuh dataset berlabel bounding box"],
+      ["existing Amazon SageMaker AI labeling workflow", "alur pelabelan SageMaker yang sudah ada", "Pelabelan data latih → SageMaker Ground Truth (khusus pelanggan lama)"]
     ],
     tip: {
-      en: "Create labeled training datasets with human labelers → SageMaker Ground Truth / Ground Truth Plus (post-inference review → Amazon A2I)",
-      id: "Buat dataset latih berlabel dengan manusia → SageMaker Ground Truth / Plus (review prediksi → A2I)"
+      en: "Create labeled training datasets in an existing SageMaker workflow → Ground Truth (maintenance; Ground Truth Plus shut down 30 Jun 2026)",
+      id: "Buat dataset latih berlabel di alur lama → SageMaker Ground Truth (khusus pelanggan lama; Plus sudah dihentikan 30 Jun 2026)"
     }
   },
   {
@@ -693,34 +693,33 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "An enterprise MLOps team wants to store engineered customer features once so multiple models can reuse them consistently, automate repeatable training-to-deployment CI/CD workflows, and track model versions with manual approval gates before production release. Which set of Amazon SageMaker AI tools meets all three needs?",
-      id: "Tim MLOps enterprise ingin menyimpan fitur pelanggan yang sudah diolah di satu tempat agar bisa dipakai ulang banyak model secara konsisten, mengotomatiskan alur kerja CI/CD training hingga deployment yang berulang, serta melacak versi model dengan persetujuan sebelum rilis ke produksi. Paket alat Amazon SageMaker AI mana yang memenuhi ketiganya?"
+      en: "An enterprise MLOps team wants to eliminate manual rework by automating repeatable end-to-end ML CI/CD workflows—from data preparation and model training to evaluation and deployment—inside Amazon SageMaker AI. Which SageMaker capability is purpose-built for this?",
+      id: "Tim MLOps enterprise ingin mengurangi kerja manual berulang dengan mengotomatiskan alur kerja CI/CD ML ujung-ke-ujung yang konsisten—dari persiapan data dan training hingga evaluasi dan deployment—di dalam Amazon SageMaker AI. Fitur SageMaker mana yang khusus dibuat untuk ini?"
     },
     options: [
-      { en: "SageMaker Feature Store, SageMaker Pipelines, and SageMaker Model Registry", id: "SageMaker Feature Store, SageMaker Pipelines, dan SageMaker Model Registry" },
-      { en: "SageMaker JumpStart, SageMaker Ground Truth, and SageMaker Canvas", id: "SageMaker JumpStart, SageMaker Ground Truth, dan SageMaker Canvas" },
-      { en: "SageMaker Clarify, SageMaker Model Cards, and SageMaker Role Manager", id: "SageMaker Clarify, SageMaker Model Cards, dan SageMaker Role Manager" },
-      { en: "SageMaker Debugger, SageMaker Experiments, and SageMaker Model Monitor", id: "SageMaker Debugger, SageMaker Experiments, dan SageMaker Model Monitor" }
+      { en: "Amazon SageMaker Pipelines", id: "Amazon SageMaker Pipelines" },
+      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" },
+      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" },
+      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" }
     ],
     answer: 0,
     why: {
-      en: "SageMaker Feature Store provides a centralized repository to store, share, and reuse ML features (online and offline); SageMaker Pipelines automates repeatable MLOps CI/CD workflows; and SageMaker Model Registry catalogs model versions and manages approval status before production deployment.",
-      id: "SageMaker Feature Store adalah gudang fitur terpusat siap pakai ulang; SageMaker Pipelines mengotomatiskan alur CI/CD MLOps yang repeatable; dan SageMaker Model Registry mengelola katalog, versi, serta persetujuan rilis model."
+      en: "Amazon SageMaker Pipelines is a managed CI/CD orchestration service for ML that automates repeatable, versioned workflows across preprocessing, training, evaluation, and deployment—reducing manual rework and operational technical debt.",
+      id: "Amazon SageMaker Pipelines adalah layanan orkestrasi CI/CD khusus ML untuk mengotomatiskan alur kerja yang berulang (repeatable) dari persiapan data, training, evaluasi, sampai deployment sehingga mengurangi kerja manual."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "JumpStart (pre-trained model hub), Ground Truth (data labeling), and Canvas (no-code ML) do not provide a centralized feature repository, CI/CD orchestration, or model approval registry.", id: "JumpStart (katalog model siap pakai), Ground Truth (pelabelan data), dan Canvas (ML no-code) bukan alat untuk gudang fitur, CI/CD pipeline, atau registry versi model." },
-      { en: "Clarify (bias/SHAP), Model Cards (documentation), and Role Manager (ML IAM personas) focus on governance, fairness, and access control rather than feature reuse and CI/CD pipelines.", id: "Clarify (bias/SHAP), Model Cards (dokumentasi), dan Role Manager (izin IAM ML) fokus pada governance dan keamanan, bukan feature store atau CI/CD pipeline." },
-      { en: "Debugger (training diagnostics), Experiments (run tracking), and Model Monitor (production drift) focus on inspecting training and post-deployment quality rather than feature sharing, CI/CD orchestration, and model approval gates.", id: "Debugger, Experiments, dan Model Monitor berfokus pada pemantauan training dan drift produksi, bukan gudang fitur, CI/CD MLOps, dan persetujuan versi model." }
+      { en: "SageMaker Feature Store is a centralized repository to store and share engineered features across models, not a CI/CD workflow orchestrator.", id: "SageMaker Feature Store adalah gudang terpusat untuk menyimpan dan berbagi fitur ML, bukan orkestrator alur CI/CD." },
+      { en: "SageMaker Model Registry catalogs model artifact versions and manages approval status before release, rather than orchestrating the end-to-end training pipeline steps.", id: "SageMaker Model Registry mengatur versi dan persetujuan artefak model, bukan mengorkestrasi seluruh tahap pipeline training sampai deploy." },
+      { en: "SageMaker JumpStart is a catalog of pre-trained models and solution templates for quick deployment, not an MLOps CI/CD workflow service.", id: "SageMaker JumpStart adalah hub model pre-trained siap pakai, bukan layanan orkestrasi CI/CD MLOps." }
     ],
     keywords: [
-      ["store engineered customer features once so multiple models can reuse them", "simpan & pakai ulang fitur ML", "Gudang fitur = SageMaker Feature Store"],
-      ["automate repeatable training-to-deployment CI/CD workflows", "otomatisasi alur CI/CD ML", "MLOps CI/CD = SageMaker Pipelines"],
-      ["track model versions with manual approval gates", "versi & persetujuan model", "Katalog & approval model = SageMaker Model Registry"]
+      ["repeatable end-to-end ML CI/CD workflows", "alur kerja CI/CD ML yang berulang", "Orkestrasi CI/CD MLOps = SageMaker Pipelines"],
+      ["eliminate manual rework", "kurangi kerja manual berulang", "Tujuan utama otomatisasi MLOps Pipelines"]
     ],
     tip: {
-      en: "Reuse features → Feature Store; ML CI/CD → Pipelines; Model versions & approvals → Model Registry",
-      id: "Pakai ulang fitur → Feature Store; CI/CD ML → Pipelines; Versi & approval → Model Registry"
+      en: "Repeatable ML CI/CD orchestration → SageMaker Pipelines (Features → Feature Store; Approvals → Model Registry)",
+      id: "Orkestrasi CI/CD ML yang repeatable → SageMaker Pipelines (Fitur → Feature Store; Persetujuan → Model Registry)"
     }
   },
   {
@@ -728,33 +727,33 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "A deep learning engineer runs dozens of training trials with different learning rates and batch sizes. They want to systematically log and compare metrics across all trials, while also receiving real-time alerts if a training job develops vanishing gradients or GPU bottlenecks so it can stop early. Which pair of Amazon SageMaker AI features should they use?",
-      id: "Seorang deep learning engineer menjalankan puluhan percobaan training dengan learning rate dan batch size berbeda. Mereka ingin mencatat dan membandingkan metrik semua percobaan secara rapi, sekaligus mendapat peringatan real-time jika job training mengalami vanishing gradient atau bottleneck GPU agar bisa dihentikan lebih awal. Pasangan fitur Amazon SageMaker AI mana yang tepat?"
+      en: "In an existing Amazon SageMaker AI training workflow, a deep learning engineer wants real-time diagnostics that automatically detect training anomalies—such as vanishing gradients, overfitting, or GPU bottlenecks—so failing jobs can stop early. Which installed SageMaker feature performs this role?",
+      id: "Di alur kerja training Amazon SageMaker AI yang sudah ada, seorang deep learning engineer butuh diagnostik real-time untuk otomatis mendeteksi masalah saat training—seperti vanishing gradient, overfitting, atau bottleneck GPU—agar job bermasalah bisa berhenti lebih awal. Fitur SageMaker terpasang mana yang menjalankan peran ini?"
     },
     options: [
-      { en: "SageMaker Ground Truth and SageMaker Data Wrangler", id: "SageMaker Ground Truth dan SageMaker Data Wrangler" },
-      { en: "SageMaker Model Cards and SageMaker Model Dashboard", id: "SageMaker Model Cards dan SageMaker Model Dashboard" },
-      { en: "SageMaker JumpStart and SageMaker Feature Store", id: "SageMaker JumpStart dan SageMaker Feature Store" },
-      { en: "SageMaker Experiments and SageMaker Debugger", id: "SageMaker Experiments dan SageMaker Debugger" }
+      { en: "Amazon SageMaker Experiments", id: "Amazon SageMaker Experiments" },
+      { en: "Amazon SageMaker Model Dashboard", id: "Amazon SageMaker Model Dashboard" },
+      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" },
+      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" }
     ],
     answer: 3,
     why: {
-      en: "Amazon SageMaker Experiments organizes, tracks, and compares ML training runs, hyperparameters, and metrics across trials, while Amazon SageMaker Debugger monitors training jobs in real time to detect issues like vanishing gradients, overfitting, and hardware bottlenecks.",
-      id: "Amazon SageMaker Experiments mencatat dan membandingkan percobaan training, hyperparameter, dan metrik, sedangkan Amazon SageMaker Debugger memantau training secara real-time untuk mendeteksi masalah seperti vanishing gradient, overfitting, dan bottleneck GPU."
+      en: "In existing SageMaker workflows, Amazon SageMaker Debugger monitors training jobs in real time to spot vanishing gradients, overfitting, and hardware bottlenecks early. Note: SageMaker Debugger is in maintenance (closed to new customers; existing users continue).",
+      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Debugger memantau job training secara real-time untuk mendeteksi vanishing gradient, overfitting, dan bottleneck GPU lebih awal. Catatan: Debugger berstatus maintenance (khusus pelanggan lama)."
     },
     wrong: [
-      { en: "Ground Truth handles human data labeling and Data Wrangler handles visual data preparation before training begins.", id: "Ground Truth untuk pelabelan data dan Data Wrangler untuk persiapan data sebelum training." },
-      { en: "Model Cards document model governance details and Model Dashboard tracks deployed production models, not live vanishing gradients during training.", id: "Model Cards untuk dokumentasi tata kelola dan Model Dashboard untuk memantau model yang sudah di-deploy, bukan debug training real-time." },
-      { en: "JumpStart offers pre-trained models and Feature Store stores ML features; neither tracks trial comparisons or detects live training gradient anomalies.", id: "JumpStart adalah hub model pre-trained dan Feature Store menyimpan fitur ML, bukan alat bandingkan percobaan training atau debug gradient." },
+      { en: "SageMaker Experiments organizes, logs, and compares training trials, hyperparameters, and metrics, rather than issuing live vanishing-gradient diagnostic alerts.", id: "SageMaker Experiments mencatat dan membandingkan percobaan training serta hyperparameter, bukan alat deteksi vanishing gradient real-time." },
+      { en: "SageMaker Model Dashboard tracks deployed production models and risk alerts, not live gradient anomalies during training.", id: "SageMaker Model Dashboard memantau model yang sudah di-deploy di produksi, bukan anomali gradient saat training." },
+      { en: "SageMaker Feature Store stores and serves engineered ML features for reuse rather than profiling active training jobs.", id: "SageMaker Feature Store menyimpan fitur ML untuk dipakai ulang, bukan mendiagnosis job training." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["log and compare metrics across all trials", "catat & bandingkan percobaan training", "Lacak percobaan = SageMaker Experiments"],
-      ["real-time alerts if a training job develops vanishing gradients or GPU bottlenecks", "deteksi masalah training real-time", "Pantau & debug training = SageMaker Debugger"]
+      ["existing Amazon SageMaker AI training workflow", "alur training SageMaker yang sudah ada", "Debugger berstatus khusus pelanggan lama"],
+      ["vanishing gradients, overfitting, or GPU bottlenecks", "deteksi masalah training real-time", "Diagnostik training = SageMaker Debugger"]
     ],
     tip: {
-      en: "Track & compare training trials → SageMaker Experiments; Real-time training diagnostics → SageMaker Debugger",
-      id: "Bandingkan percobaan training → Experiments; Deteksi masalah training real-time → Debugger"
+      en: "Real-time training diagnostics in existing SageMaker workflows → Debugger (maintenance); Compare runs → Experiments",
+      id: "Diagnostik training real-time di alur SageMaker lama → Debugger (khusus pelanggan lama); Bandingkan trial → Experiments"
     }
   },
   {
@@ -1276,34 +1275,33 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A large enterprise wants a ready-to-use generative AI assistant so employees across HR, sales, and operations can ask questions about internal SharePoint, Confluence, and Amazon S3 documents while automatically respecting existing user access permissions. Which AWS service is BEST suited?",
-      id: "Perusahaan besar ingin asisten GenAI siap pakai agar karyawan HR, sales, dan operasional bisa bertanya tentang dokumen internal di SharePoint, Confluence, dan Amazon S3 sambil otomatis menghormati izin akses masing-masing karyawan. Layanan AWS mana yang PALING tepat?"
+      en: "A large enterprise that is a new AWS customer wants a ready-to-use AI workspace so business teams across HR, sales, and operations can ask questions across internal data, generate BI insights, and automate routine office work. Which AWS service is the current choice for new enterprise adoption?",
+      id: "Perusahaan besar yang merupakan pelanggan baru AWS ingin ruang kerja AI siap pakai agar tim bisnis di HR, sales, dan operasional bisa mencari jawaban dari data internal, membuat insight BI, dan mengotomatiskan pekerjaan rutin. Layanan AWS mana yang menjadi pilihan terkini untuk adopsi baru?"
     },
     options: [
-      { en: "Amazon Q Developer", id: "Amazon Q Developer" },
+      { en: "Kiro", id: "Kiro" },
       { en: "Amazon Kendra", id: "Amazon Kendra" },
-      { en: "Amazon Q Business", id: "Amazon Q Business" },
+      { en: "AWS Quick (formerly Amazon Quick / Quick Suite)", id: "AWS Quick (dulu Amazon Quick / Quick Suite)" },
       { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Q Business is a fully managed generative AI assistant for employees that connects to enterprise repositories (such as SharePoint, Confluence, and S3) and enforces existing user permissions so workers only see answers from documents they are allowed to access.",
-      id: "Amazon Q Business adalah asisten GenAI siap pakai untuk karyawan yang terhubung ke sumber data perusahaan (SharePoint, Confluence, S3) dan otomatis mematuhi hak akses tiap pengguna."
+      en: "AWS Quick (renamed from Amazon Quick / Quick Suite in November 2026; listed as Amazon Quick in the exam guide) is AWS's current AI workspace for business teams—combining research, BI (AWS Quick Sight), and workflow automation. Note: Amazon Q Business is closed to new customers (existing deployments continue).",
+      id: "AWS Quick (berganti nama dari Amazon Quick / Quick Suite pada Nov 2026; di exam guide tertulis Amazon Quick) adalah ruang kerja AI terkini untuk tim bisnis—menggabungkan riset, BI (AWS Quick Sight), dan otomatisasi kerja. Catatan: Amazon Q Business sudah tidak menerima pelanggan baru (khusus pelanggan lama)."
     },
     wrong: [
-      { en: "Amazon Q Developer is tailored for software developers writing, debugging, and upgrading code, not general HR/sales document Q&A.", id: "Amazon Q Developer khusus untuk developer (coding, debugging, AWS), bukan tanya-jawab dokumen HR/sales." },
-      { en: "Amazon Kendra is an intelligent enterprise search service that returns ranked search passages and document links, rather than a turnkey conversational generative AI assistant web app out of the box.", id: "Amazon Kendra adalah mesin pencari enterprise yang mengembalikan hasil pencarian dokumen, bukan asisten percakapan GenAI siap pakai lengkap untuk karyawan." },
+      { en: "Kiro is an AI IDE built for software developers doing spec-driven coding, not an enterprise AI workspace for HR and sales teams.", id: "Kiro adalah IDE AI khusus developer untuk coding berbasis spesifikasi, bukan ruang kerja AI untuk tim HR dan sales." },
+      { en: "Amazon Kendra is an enterprise search engine (in maintenance for existing customers) that returns ranked passages rather than a new-customer business AI workspace.", id: "Amazon Kendra adalah mesin pencari enterprise (khusus pelanggan lama) yang mengembalikan cuplikan dokumen, bukan ruang kerja AI bisnis untuk pelanggan baru." },
       { en: "", id: "" },
-      { en: "Amazon Bedrock Knowledge Bases is a developer RAG building block for custom applications, requiring teams to build their own end-user assistant UI and access-control logic rather than offering a ready-to-use employee assistant.", id: "Amazon Bedrock Knowledge Bases adalah komponen RAG untuk developer membangun aplikasi custom, bukan asisten GenAI siap pakai (ready-to-use) untuk karyawan." }
+      { en: "Amazon Bedrock Knowledge Bases is a developer RAG building block for custom applications, requiring teams to build their own end-user workspace UI.", id: "Amazon Bedrock Knowledge Bases adalah komponen RAG untuk developer membangun aplikasi custom, bukan ruang kerja AI siap pakai untuk tim bisnis." }
     ],
     keywords: [
-      ["employees across HR, sales, and operations", "karyawan lintas divisi bisnis", "Asisten AI untuk karyawan → Amazon Q Business"],
-      ["internal SharePoint, Confluence, and Amazon S3 documents", "sumber data perusahaan", "Konektor enterprise bawaan Q Business"],
-      ["respecting existing user access permissions", "patuh izin akses pengguna", "Keunggulan enterprise Amazon Q Business"]
+      ["new AWS customer wants a ready-to-use AI workspace", "pelanggan baru butuh ruang kerja AI bisnis", "Adopsi baru tim bisnis → AWS Quick (Amazon Quick)"],
+      ["ask questions across internal data, generate BI insights", "tanya data internal & insight BI", "AWS Quick mencakup riset & AWS Quick Sight (Q Business khusus pelanggan lama)"]
     ],
     tip: {
-      en: "Ready-to-use AI assistant for employees over company docs → Amazon Q Business",
-      id: "Asisten AI siap pakai untuk karyawan tanya data perusahaan → Amazon Q Business"
+      en: "New enterprise AI workspace for business teams → AWS Quick (Amazon Quick); Amazon Q Business is closed to new customers",
+      id: "Ruang kerja AI bisnis untuk adopsi baru → AWS Quick (Amazon Quick); Amazon Q Business khusus pelanggan lama"
     }
   },
   {
@@ -1311,33 +1309,33 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A software engineering team wants a generative AI coding assistant inside their IDE that offers real-time code suggestions, generates unit tests, explains legacy functions, and helps troubleshoot AWS configurations. Which AWS service should they adopt?",
-      id: "Tim software engineering ingin asisten coding GenAI di dalam IDE mereka yang memberi saran kode real-time, membuat unit test, menjelaskan fungsi lama, dan membantu troubleshoot konfigurasi AWS. Layanan AWS mana yang harus mereka pakai?"
+      en: "A new software engineering team wants to adopt an AWS AI coding IDE for real-time code assistance, generating unit tests, and managing structured development tasks. Which current AWS IDE offering should they adopt for new IDE sign-ups?",
+      id: "Tim software engineering baru ingin mengadopsi IDE coding AI dari AWS untuk bantuan kode real-time, membuat unit test, dan mengelola tugas pengembangan secara terstruktur. Layanan IDE AWS terkini mana yang harus mereka pilih untuk pendaftaran baru?"
     },
     options: [
-      { en: "Amazon Q Developer", id: "Amazon Q Developer" },
-      { en: "Amazon Q Business", id: "Amazon Q Business" },
+      { en: "Kiro", id: "Kiro" },
+      { en: "Amazon Q Developer IDE plugin", id: "Plugin IDE Amazon Q Developer" },
       { en: "Amazon Bedrock Playground", id: "Amazon Bedrock Playground" },
       { en: "Amazon SageMaker Studio", id: "Amazon SageMaker Studio" }
     ],
     answer: 0,
     why: {
-      en: "Amazon Q Developer is AWS's generative AI assistant designed specifically for developers to accelerate software development inside IDEs and the AWS console—providing inline code recommendations, test generation, code explanations, and AWS troubleshooting.",
-      id: "Amazon Q Developer adalah asisten GenAI khusus developer di dalam IDE dan konsol AWS untuk saran kode real-time, membuat unit test, menjelaskan kode lama, dan troubleshooting AWS."
+      en: "Kiro is AWS's current AI IDE for new developer IDE adoption. Amazon Q Developer IDE sign-ups closed on 15 May 2026 and Q Developer IDE plugins and subscriptions reach end of support on 30 April 2027.",
+      id: "Kiro adalah IDE AI terkini AWS untuk adopsi baru di IDE developer. Pendaftaran baru Amazon Q Developer IDE sudah ditutup 15 Mei 2026 dan dukungan plugin serta langganan IDE-nya berakhir 30 April 2027."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Amazon Q Business is an enterprise assistant for employees querying internal business documents, not an IDE coding assistant for inline code and unit tests.", id: "Amazon Q Business adalah asisten untuk karyawan mencari dokumen bisnis perusahaan, bukan asisten coding real-time di dalam IDE." },
-      { en: "Amazon Bedrock Playground is a browser console tool for interactively testing foundation model prompts, not an IDE plugin offering real-time code suggestions.", id: "Amazon Bedrock Playground adalah tampilan konsol untuk mencoba prompt foundation model, bukan plugin IDE untuk saran kode dan unit test." },
-      { en: "Amazon SageMaker Studio is a web-based ML development environment for building and training ML models, not a general-purpose IDE coding assistant plugin.", id: "Amazon SageMaker Studio adalah lingkungan kerja untuk membangun dan melatih model ML, bukan asisten coding GenAI di IDE software engineering." }
+      { en: "Amazon Q Developer IDE sign-ups closed on 15 May 2026, with IDE plugins and subscriptions reaching end of support on 30 April 2027; new IDE scenarios use Kiro.", id: "Pendaftaran baru plugin IDE Amazon Q Developer sudah ditutup 15 Mei 2026 dan dukungan IDE-nya berakhir 30 Apr 2027; skenario IDE baru memakai Kiro." },
+      { en: "Amazon Bedrock Playground is a browser console tool for interactively testing foundation model prompts, not a developer coding IDE.", id: "Amazon Bedrock Playground adalah tampilan konsol untuk mencoba prompt foundation model, bukan IDE coding untuk developer." },
+      { en: "Amazon SageMaker Studio is an ML development environment for building and training ML models, not a general-purpose software engineering AI IDE.", id: "Amazon SageMaker Studio adalah lingkungan kerja untuk membangun dan melatih model ML, bukan IDE AI umum untuk tim software engineering." }
     ],
     keywords: [
-      ["inside their IDE", "di dalam IDE", "Alat kerja developer → Amazon Q Developer"],
-      ["real-time code suggestions, generates unit tests", "saran kode & unit test", "Fungsi utama Amazon Q Developer"]
+      ["new software engineering team", "tim baru mendaftar IDE AI", "Pendaftaran baru Q Developer IDE sudah tutup 15 Mei 2026"],
+      ["current AWS IDE offering", "IDE AI AWS terkini", "Skenario IDE baru → Kiro (Q Developer IDE berakhir 30 Apr 2027)"]
     ],
     tip: {
-      en: "AI coding assistant in IDE + AWS troubleshooting → Amazon Q Developer",
-      id: "Asisten AI untuk coding, unit test & debug AWS → Amazon Q Developer"
+      en: "New AI coding IDE adoption → Kiro (Q Developer IDE sign-ups closed 15 May 2026; end of support 30 Apr 2027)",
+      id: "Adopsi baru IDE coding AI → Kiro (Q Developer IDE tutup daftar 15 Mei 2026; berakhir 30 Apr 2027)"
     }
   },
   {
@@ -1345,8 +1343,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A financial platform runs a production Amazon Bedrock workload with steady, predictable, high-volume traffic 24 hours a day and needs guaranteed throughput capacity and consistent latency. Which Bedrock pricing option is MOST appropriate?",
-      id: "Platform keuangan menjalankan beban kerja produksi Amazon Bedrock dengan traffic sangat tinggi, stabil, dan terprediksi 24 jam sehari, serta butuh kapasitas throughput terjamin dan latensi konsisten. Opsi harga Bedrock mana yang PALING tepat?"
+      en: "A financial platform runs a supported foundation model in Amazon Bedrock with steady, predictable, high-volume traffic 24 hours a day and wants reserved model-unit throughput capacity rather than shared on-demand quotas. Which Bedrock pricing option is MOST appropriate?",
+      id: "Platform keuangan menjalankan foundation model yang didukung di Amazon Bedrock dengan traffic tinggi, stabil, dan terprediksi 24 jam sehari, serta ingin memesan kapasitas throughput (model units) khusus alih-alih kuota on-demand bersama. Opsi harga Bedrock mana yang PALING tepat?"
     },
     options: [
       { en: "On-demand token pricing", id: "Harga token on-demand" },
@@ -1356,22 +1354,22 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (either with no commitment billed hourly, or with a 1-month or 6-month commitment for discounted rates) to guarantee consistent throughput and performance for steady, high-volume workloads—and it is the standard way to serve most Bedrock custom models with dedicated capacity.",
-      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas khusus (model units)—bisa per jam tanpa komitmen atau komitmen 1/6 bulan dengan harga lebih hemat—untuk menjamin throughput dan latensi stabil pada traffic tinggi, dan jadi cara standar menjalankan kebanyakan custom model Bedrock dengan kapasitas khusus."
+      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (hourly with no commitment, or 1-month/6-month commitments) for a supported model to supply specified throughput capacity. Note: model units describe throughput capacity, not a per-request latency guarantee.",
+      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas model unit khusus (per jam tanpa komitmen, atau komitmen 1/6 bulan) bagi model yang didukung untuk kapasitas throughput tertentu. Catatan: model unit menyatakan kapasitas throughput, bukan jaminan latensi per request."
     },
     wrong: [
-      { en: "On-demand pricing is best for variable or lower-volume traffic and does not reserve dedicated guaranteed throughput.", id: "On-demand cocok untuk traffic berubah-ubah/kecil, tidak memesan kapasitas khusus yang terjamin." },
+      { en: "On-demand pricing is best for variable or lower-volume traffic and does not reserve dedicated model-unit throughput capacity.", id: "On-demand cocok untuk traffic berubah-ubah/kecil dan tidak memesan kapasitas throughput model unit khusus." },
       { en: "", id: "" },
-      { en: "Amazon Bedrock Batch Inference processes large offline collections of prompts asynchronously from S3 at a discount, rather than serving live 24/7 traffic with consistent latency.", id: "Amazon Bedrock Batch Inference memproses kumpulan prompt besar secara offline dan asinkron dari S3, bukan melayani traffic produksi real-time 24/7 dengan latensi konsisten." },
-      { en: "Custom Model Import lets you bring externally trained model weights into Bedrock for serving, rather than reserving guaranteed throughput capacity.", id: "Custom Model Import dipakai untuk mengimpor bobot model yang dilatih di luar Bedrock, bukan opsi reservasi kapasitas throughput terjamin." }
+      { en: "Amazon Bedrock Batch Inference processes large deferrable offline collections of prompts asynchronously from S3 at a discount, rather than serving live 24/7 traffic.", id: "Amazon Bedrock Batch Inference memproses kumpulan prompt besar secara offline dan asinkron dari S3, bukan melayani traffic produksi real-time 24/7." },
+      { en: "Custom Model Import lets you bring externally trained model weights into Bedrock for serving, rather than reserving throughput capacity.", id: "Custom Model Import dipakai untuk mengimpor bobot model yang dilatih di luar Bedrock, bukan opsi reservasi kapasitas throughput." }
     ],
     keywords: [
       ["steady, predictable, high-volume traffic 24 hours a day", "traffic tinggi, stabil, terprediksi", "Beban stabil & besar → Provisioned Throughput"],
-      ["guaranteed throughput capacity", "kapasitas throughput terjamin", "Keunggulan inti Provisioned Throughput"]
+      ["reserved model-unit throughput capacity", "kapasitas throughput model unit khusus", "Model unit = kapasitas throughput (bukan jaminan latensi per request)"]
     ],
     tip: {
-      en: "Consistent high-volume traffic + guaranteed capacity → Provisioned Throughput; spiky/small → On-demand",
-      id: "Traffic tinggi & stabil butuh jaminan kapasitas → Provisioned Throughput"
+      en: "Supported model + steady high volume + reserved throughput units → Provisioned Throughput (throughput, not a latency SLA)",
+      id: "Model didukung + traffic stabil + kapasitas throughput khusus → Provisioned Throughput (bukan jaminan latensi per request)"
     }
   },
   {
@@ -1561,8 +1559,8 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput buys dedicated model units, so a custom model (from fine-tuning, continued pre-training or distillation) gets guaranteed capacity and stable latency. It is the standard way to serve Bedrock custom models. Some newer custom models (for example customized Amazon Nova or Meta Llama models) can also use on-demand custom model deployment, but on-demand does not guarantee dedicated capacity.",
-      id: "Amazon Bedrock Provisioned Throughput membeli model unit khusus, jadi custom model (hasil fine-tuning, continued pre-training, atau distillation) dapat kapasitas terjamin dan latensi stabil. Ini cara standar menjalankan custom model di Bedrock. Beberapa custom model baru (misalnya Amazon Nova atau Meta Llama yang di-customize) juga bisa pakai on-demand deployment, tapi on-demand tidak menjamin kapasitas khusus."
+      en: "Amazon Bedrock Provisioned Throughput buys dedicated model units so a supported custom model (from fine-tuning, continued pre-training, or distillation) gets specified throughput capacity (note: model units define throughput, not a per-request latency guarantee). Eligible custom models can also use on-demand custom model deployment when dedicated capacity is not required.",
+      id: "Amazon Bedrock Provisioned Throughput membeli model unit khusus agar custom model yang didukung mendapat kapasitas throughput tertentu (model unit menyatakan throughput, bukan jaminan latensi per request). Beberapa custom model yang memenuhi syarat juga mendukung on-demand deployment jika tidak butuh kapasitas khusus."
     },
     wrong: [
       { en: "On-demand is pay-per-use with shared capacity. It does not reserve dedicated capacity, and many custom models cannot use it at all.", id: "On-demand itu bayar per pemakaian dengan kapasitas bersama. Tidak ada kapasitas khusus yang dijamin, dan banyak custom model memang tidak bisa memakainya." },
@@ -1691,19 +1689,19 @@ window.QUESTIONS = [
       id: "Sebuah tim software menginginkan IDE bertenaga AI yang berfokus pada spec-driven development—mengubah kebutuhan produk bahasa biasa menjadi spesifikasi terstruktur, rencana desain, dan tugas implementasi—agar transisi dari prototipe ke kode produksi lebih rapi. Alat developer GenAI AWS mana dari panduan ujian AIF-C01 yang sesuai?"
     },
     options: [
-      { en: "Amazon Quick", id: "Amazon Quick" },
+      { en: "AWS Quick (formerly Amazon Quick)", id: "AWS Quick (dulu Amazon Quick)" },
       { en: "Amazon Q Business", id: "Amazon Q Business" },
       { en: "Kiro", id: "Kiro" },
       { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" }
     ],
     answer: 2,
     why: {
-      en: "Kiro is an agentic AI IDE designed for spec-driven software development, helping developers convert requirements into structured specs, architectural designs, and verified implementation tasks from prototype to production.",
-      id: "Kiro adalah IDE AI untuk developer yang mengusung spec-driven development, membantu mengubah kebutuhan jadi spesifikasi terstruktur, desain, dan langkah implementasi dari prototipe hingga produksi."
+      en: "Kiro is an agentic AI IDE designed for spec-driven software development, helping developers convert requirements into structured specs, architectural designs, and verified implementation tasks from prototype to production—and is AWS's current IDE choice for new adoption.",
+      id: "Kiro adalah IDE AI untuk developer yang mengusung spec-driven development, membantu mengubah kebutuhan jadi spesifikasi terstruktur, desain, dan langkah implementasi dari prototipe hingga produksi—sekaligus pilihan IDE baru AWS."
     },
     wrong: [
-      { en: "Amazon Quick is an AI workspace focused on business users for research, BI insights, and workplace automation, rather than a spec-driven developer IDE.", id: "Amazon Quick adalah ruang kerja AI untuk tim bisnis (riset, BI, otomatisasi), bukan IDE developer untuk spec-driven coding." },
-      { en: "Amazon Q Business is a ready-to-use enterprise assistant for employees searching internal documents, not a spec-driven developer IDE.", id: "Amazon Q Business adalah asisten enterprise untuk karyawan mencari data perusahaan, bukan IDE pemrograman." },
+      { en: "AWS Quick (formerly Amazon Quick / Quick Suite) is an AI workspace focused on business users for research, BI insights, and workplace automation, rather than a spec-driven developer IDE.", id: "AWS Quick (dulu Amazon Quick / Quick Suite) adalah ruang kerja AI untuk tim bisnis (riset, BI, otomatisasi), bukan IDE developer untuk spec-driven coding." },
+      { en: "Amazon Q Business (closed to new customers) is an enterprise assistant for existing deployments searching internal documents, not a spec-driven developer IDE.", id: "Amazon Q Business (khusus pelanggan lama) adalah asisten enterprise untuk mencari data perusahaan, bukan IDE pemrograman." },
       { en: "", id: "" },
       { en: "Amazon Bedrock Knowledge Bases is a managed RAG pipeline for retrieving documents into foundation models, not an AI IDE.", id: "Amazon Bedrock Knowledge Bases adalah layanan RAG terkelola untuk mengambil dokumen, bukan IDE AI." }
     ],
@@ -1712,8 +1710,8 @@ window.QUESTIONS = [
       ["spec-driven development", "pengembangan berbasis spesifikasi", "Ciri khas utama Kiro"]
     ],
     tip: {
-      en: "Spec-driven AI IDE for developers → Kiro; AI workspace for business teams → Amazon Quick",
-      id: "IDE AI spec-driven untuk developer → Kiro; Ruang kerja AI untuk tim bisnis → Amazon Quick"
+      en: "Spec-driven AI IDE for developers → Kiro; AI workspace for business teams → AWS Quick (Amazon Quick)",
+      id: "IDE AI spec-driven untuk developer → Kiro; Ruang kerja AI untuk tim bisnis → AWS Quick (Amazon Quick)"
     }
   },
   // ===================== DOMAIN 3: Applications of Foundation Models =====================
@@ -1722,8 +1720,8 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.1",
     q: {
-      en: "An accounting firm uses an LLM to extract factual line items from quarterly financial reports. Currently the outputs vary creatively and occasionally alter exact phrasing. Which inference parameter adjustment will make responses MOST consistent and deterministic?",
-      id: "Sebuah kantor akuntan memakai LLM untuk mengekstrak poin fakta dari laporan keuangan kuartalan. Saat ini hasilnya terlalu bervariasi dan kadang mengubah kalimat asli. Perubahan parameter inference mana yang membuat jawaban PALING konsisten dan deterministik?"
+      en: "An accounting firm uses an LLM to extract line items from quarterly financial reports. Currently the wording varies widely across repeated runs on the same excerpt. Which inference parameter adjustment concentrates probability on higher-likelihood tokens to make responses LESS varied?",
+      id: "Sebuah kantor akuntan memakai LLM untuk mengekstrak baris data dari laporan keuangan kuartalan. Saat ini pilihan katanya terlalu bervariasi di setiap percobaan pada kutipan yang sama. Perubahan parameter inference mana yang memusatkan probabilitas pada token paling mungkin agar jawaban TIDAK terlalu bervariasi?"
     },
     options: [
       { en: "Increase temperature toward its maximum value", id: "Naikkan temperature ke nilai maksimal" },
@@ -1733,22 +1731,22 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Temperature controls randomness when sampling the next token. Lowering temperature close to 0 forces the model to favor the highest-probability tokens, producing more consistent, factual, and deterministic outputs.",
-      id: "Temperature mengatur tingkat keacakan saat model memilih kata berikutnya. Menurunkan temperature mendekati 0 membuat model selalu memilih kata paling mungkin sehingga jawabannya konsisten, fokus fakta, dan tidak terlalu bervariasi."
+      en: "Temperature controls sampling randomness. Lowering temperature close to 0 concentrates probability mass on the highest-likelihood tokens, usually reducing variation across runs. However, low temperature does NOT guarantee factual accuracy or deterministic correctness—grounding and verification must still be handled separately.",
+      id: "Temperature mengatur keacakan sampling token. Menurunkan temperature mendekati 0 memusatkan peluang pada token paling mungkin sehingga variasi jawaban berkurang. Namun temperature rendah TIDAK menjamin kebenaran fakta—verifikasi dan grounding tetap harus dilakukan terpisah."
     },
     wrong: [
-      { en: "Raising temperature increases randomness and creativity, making factual extraction less consistent.", id: "Menaikkan temperature justru bikin jawaban makin acak dan kreatif." },
+      { en: "Raising temperature flattens the probability distribution and increases randomness, making outputs more varied.", id: "Menaikkan temperature justru memperbesar keacakan sehingga jawaban makin bervariasi." },
       { en: "", id: "" },
-      { en: "Max tokens only limits how long the generated response can be; it does not reduce randomness.", id: "Max tokens hanya membatasi panjang jawaban, tidak mengurangi variasi/keacakan." },
-      { en: "Setting top-p to 1.0 widens the pool of candidate tokens, which allows more randomness rather than less.", id: "Menaikkan top-p ke 1.0 memperlebar pilihan kata sehingga jawaban malah makin bervariasi." }
+      { en: "Max tokens only limits how long the generated response can be; it does not reduce sampling variation.", id: "Max tokens hanya membatasi panjang jawaban, tidak mengurangi variasi sampling." },
+      { en: "Setting top-p to 1.0 widens the pool of candidate tokens, which allows more variation rather than less.", id: "Menaikkan top-p ke 1.0 memperlebar pilihan kandidat kata sehingga jawaban malah makin bervariasi." }
     ],
     keywords: [
-      ["factual line items", "poin fakta", "Tugas faktual butuh randomness rendah"],
-      ["MOST consistent and deterministic", "paling konsisten dan deterministik", "Konsisten/deterministik = turunkan temperature"]
+      ["varies widely across repeated runs", "terlalu bervariasi di tiap percobaan", "Kurangi variasi sampling = turunkan temperature"],
+      ["concentrates probability on higher-likelihood tokens", "pusatkan peluang pada token paling mungkin", "Temperature rendah mengurangi variasi (bukan jaminan fakta)"]
     ],
     tip: {
-      en: "Consistent & factual → low temperature; Creative & varied → high temperature",
-      id: "Konsisten & faktual → temperature rendah; Kreatif → temperature tinggi"
+      en: "Less varied output → lower temperature (still verify facts separately with grounding); More varied → higher temperature",
+      id: "Kurangi variasi → turunkan temperature (tetap cek fakta lewat grounding terpisah); Lebih bervariasi → naikkan temperature"
     }
   },
   {
@@ -1893,19 +1891,19 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.1",
     q: {
-      en: "An airline wants a generative AI assistant that can interpret a passenger's request, check live seat availability by calling an internal flight API, calculate change fees, and confirm the rebooking across multiple steps. Which Amazon Bedrock feature is designed for this?",
-      id: "Sebuah maskapai ingin asisten GenAI yang bisa memahami permintaan penumpang, mengecek ketersediaan kursi secara langsung lewat API penerbangan internal, menghitung biaya ubah jadwal, lalu mengonfirmasi pemesanan ulang dalam beberapa langkah. Fitur Amazon Bedrock mana yang dirancang untuk ini?"
+      en: "An airline is building a NEW managed generative AI agent on Amazon Bedrock that interprets passenger requests, dynamically chooses which internal flight APIs to call across multiple steps, calculates change fees, and confirms rebookings with managed runtime and policy controls. Which Amazon Bedrock offering is the current choice for new managed agents?",
+      id: "Sebuah maskapai sedang membangun AI agent terkelola BARU di Amazon Bedrock yang memahami permintaan penumpang, secara dinamis memilih API penerbangan internal mana yang dipanggil dalam beberapa langkah, menghitung biaya ubah jadwal, dan mengonfirmasi pemesanan ulang dengan runtime serta kontrol kebijakan terkelola. Layanan Amazon Bedrock mana yang menjadi pilihan terkini untuk agent terkelola baru?"
     },
     options: [
       { en: "Amazon Bedrock Prompt Management", id: "Amazon Bedrock Prompt Management" },
       { en: "Amazon Bedrock Model Evaluation", id: "Amazon Bedrock Model Evaluation" },
       { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" },
-      { en: "Amazon Bedrock Agents", id: "Amazon Bedrock Agents" }
+      { en: "Amazon Bedrock AgentCore", id: "Amazon Bedrock AgentCore" }
     ],
     answer: 3,
     why: {
-      en: "Amazon Bedrock Agents orchestrates multi-step tasks by breaking down a user's request, invoking external APIs (via AWS Lambda action groups) and knowledge bases, and executing real transactions end to end.",
-      id: "Amazon Bedrock Agents mengorkestrasi tugas multi-langkah dengan memecah permintaan user, memanggil API eksternal (lewat action group/Lambda), dan mengeksekusi transaksi nyata sampai selesai."
+      en: "For new managed agents on Bedrock, Amazon Bedrock AgentCore provides the managed agent harness—including Runtime, Gateway (to expose APIs/Lambda as tools), Memory, Identity, and Policy. Note: Bedrock Agents Classic closed to new customers on 30 July 2026 (Lambda action groups identify Classic in existing apps; Knowledge Bases and Guardrails are unaffected).",
+      id: "Untuk agent terkelola baru di Bedrock, Amazon Bedrock AgentCore menyediakan infrastruktur terkelola (Runtime, Gateway untuk API/Lambda, Memory, Identity, Policy). Catatan: Bedrock Agents Classic sudah tidak menerima pelanggan baru sejak 30 Jul 2026 (ciri aplikasi lama: Lambda action groups; Knowledge Bases & Guardrails tidak terdampak)."
     },
     wrong: [
       { en: "Bedrock Prompt Management versions and organizes prompt templates rather than executing multi-step API workflows.", id: "Bedrock Prompt Management hanya untuk menyimpan dan memberi versi prompt, bukan mengeksekusi API multi-langkah." },
@@ -1914,12 +1912,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["calling an internal flight API", "memanggil API internal", "Agent memanggil API/tools"],
-      ["confirm the rebooking across multiple steps", "tugas multi-langkah sampai eksekusi", "Multi-step + panggil API = Amazon Bedrock Agents"]
+      ["NEW managed generative AI agent", "agent terkelola baru di Bedrock", "Agent baru → Bedrock AgentCore (Agents Classic tutup pelanggan baru 30 Jul 2026)"],
+      ["dynamically chooses which internal flight APIs to call", "memilih API secara dinamis multi-langkah", "Eksekusi dinamis + tool gateway = AgentCore"]
     ],
     tip: {
-      en: "Multi-step tasks + call external APIs on Bedrock → Amazon Bedrock Agents",
-      id: "Tugas multi-langkah + panggil API di Bedrock → Amazon Bedrock Agents"
+      en: "New managed multi-step agents on Bedrock → Bedrock AgentCore (Bedrock Agents Classic closed to new customers 30 Jul 2026)",
+      id: "Agent terkelola baru di Bedrock → Bedrock AgentCore (Bedrock Agents Classic khusus pelanggan lama sejak 30 Jul 2026)"
     }
   },
   {
@@ -2471,8 +2469,8 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.4",
     q: {
-      en: "A healthcare billing system uses ML to extract diagnosis codes from clinical forms. Whenever the model's confidence score drops below 85%, the system must automatically route that document to a qualified human specialist to review and confirm before final billing. Which AWS service provides this workflow?",
-      id: "Sistem penagihan rumah sakit memakai ML untuk mengekstrak kode diagnosis dari formulir klinis. Setiap kali skor kepercayaan model di bawah 85%, sistem harus otomatis mengirim dokumen itu ke spesialis manusia untuk ditinjau sebelum ditagihkan. Layanan AWS mana yang menyediakan alur kerja ini?"
+      en: "An existing healthcare billing ML workflow on AWS extracts diagnosis codes from clinical forms. Whenever a prediction's confidence score drops below 85%, the installed workflow automatically routes that document to a qualified human specialist for review before final billing. Which AWS service provides this human-in-the-loop review workflow?",
+      id: "Alur kerja ML penagihan rumah sakit yang sudah berjalan di AWS mengekstrak kode diagnosis dari formulir klinis. Setiap kali skor kepercayaan prediksi di bawah 85%, alur terpasang tersebut otomatis mengirim dokumen ke spesialis manusia untuk ditinjau sebelum penagihan. Layanan AWS mana yang menyediakan alur review manusia ini?"
     },
     options: [
       { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" },
@@ -2482,8 +2480,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "Amazon Augmented AI (Amazon A2I) makes it easy to implement human-in-the-loop review workflows for ML predictions—automatically routing low-confidence or sensitive predictions to human reviewers before finalizing results.",
-      id: "Amazon Augmented AI (Amazon A2I) memudahkan pembuatan alur review manusia (human-in-the-loop) untuk prediksi ML, misalnya otomatis mengarahkan prediksi dengan confidence rendah ke peninjau manusia."
+      en: "In existing AWS ML workflows, Amazon Augmented AI (Amazon A2I) implements human-in-the-loop review—routing low-confidence or sensitive predictions to human reviewers before finalizing results. Note: Amazon A2I is in maintenance (existing customers continue); for new FM evaluations, use Amazon Bedrock Model Evaluation human evaluation jobs where applicable.",
+      id: "Di alur ML AWS yang sudah ada, Amazon Augmented AI (Amazon A2I) menjalankan review manusia (human-in-the-loop) untuk prediksi dengan confidence rendah. Catatan: A2I berstatus maintenance (khusus pelanggan lama); untuk evaluasi FM baru, gunakan evaluasi manusia di Bedrock Model Evaluation."
     },
     wrong: [
       { en: "SageMaker Ground Truth uses human labelers to build labeled training datasets BEFORE model training, rather than reviewing low-confidence live predictions before final billing.", id: "SageMaker Ground Truth dipakai untuk melabeli data latih SEBELUM training, bukan meninjau prediksi produksi yang confidence-nya rendah sebelum penagihan." },
@@ -2492,12 +2490,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["confidence score drops below 85%", "skor confidence rendah", "Pemicu review manusia di Amazon A2I"],
-      ["route that document to a qualified human specialist to review", "review manusia (human-in-the-loop)", "Human review ML = Amazon A2I"]
+      ["existing healthcare billing ML workflow", "alur ML yang sudah berjalan", "A2I berstatus khusus pelanggan lama"],
+      ["confidence score drops below 85%", "skor confidence rendah", "Pemicu review manusia (human-in-the-loop) → Amazon A2I"]
     ],
     tip: {
-      en: "Human-in-the-loop review for low-confidence ML predictions → Amazon A2I",
-      id: "Review manusia saat confidence ML rendah → Amazon A2I"
+      en: "Human-in-the-loop review for low-confidence predictions in existing workflows → Amazon A2I (maintenance); new FM evaluation → Bedrock Model Evaluation",
+      id: "Review manusia saat confidence rendah di alur lama → Amazon A2I (khusus pelanggan lama); evaluasi FM baru → Bedrock Model Evaluation"
     }
   },
   {
@@ -2915,8 +2913,8 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.1",
     q: {
-      en: "A recruiting platform suspects its automated resume-screening ML model favors candidates from one demographic group over equally qualified applicants from another group. Which AWS service provides pre-training and post-training bias detection metrics across subgroups?",
-      id: "Platform rekrutmen curiga model ML penyaring CV-nya lebih memihak kandidat dari satu kelompok demografis dibanding pelamar lain yang sama-sama memenuhi syarat. Layanan AWS mana yang menyediakan metrik deteksi bias sebelum dan sesudah training antar subkelompok?"
+      en: "A recruiting platform operating an existing Amazon SageMaker AI workflow suspects its resume-screening ML model favors candidates from one demographic group over equally qualified applicants from another. Which installed SageMaker feature computes pre-training and post-training bias metrics across subgroups?",
+      id: "Platform rekrutmen yang menjalankan alur Amazon SageMaker AI lama curiga model penyaring CV-nya memihak satu kelompok demografis dibanding pelamar lain yang sama-sama memenuhi syarat. Fitur SageMaker terpasang mana yang menghitung metrik bias sebelum dan sesudah training antar subkelompok?"
     },
     options: [
       { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
@@ -2926,8 +2924,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "Amazon SageMaker Clarify helps detect potential bias in training datasets before training and in model predictions after training across demographic subgroups, helping teams build fairer ML models.",
-      id: "Amazon SageMaker Clarify membantu mendeteksi potensi bias pada dataset sebelum training maupun pada hasil prediksi setelah training untuk tiap kelompok demografis, agar model lebih adil."
+      en: "In existing SageMaker workflows, Amazon SageMaker Clarify computes pre-training dataset bias and post-training prediction bias metrics across demographic subgroups. Note: Clarify is in maintenance (closed to new customers; existing users continue). Always combine bias metrics with label quality audits and subgroup error analysis.",
+      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Clarify menghitung metrik bias pada dataset sebelum training maupun pada hasil prediksi setelah training antar subkelompok. Catatan: Clarify berstatus maintenance (khusus pelanggan lama). Tetap padukan dengan audit kualitas label dan subgroup analysis."
     },
     wrong: [
       { en: "SageMaker Model Cards document intended use, evaluation summaries, and risk ratings for governance, rather than computing pre-training and post-training bias metrics.", id: "SageMaker Model Cards dipakai untuk mendokumentasikan detail dan risiko model, bukan menghitung metrik deteksi bias sebelum dan sesudah training." },
@@ -2936,12 +2934,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["favors candidates from one demographic group", "berat sebelah ke satu kelompok demografis", "Deteksi bias & fairness → SageMaker Clarify"],
-      ["pre-training and post-training bias detection", "deteksi bias sebelum & sesudah training", "Kemampuan inti Amazon SageMaker Clarify"]
+      ["existing Amazon SageMaker AI workflow", "alur SageMaker yang sudah ada", "Clarify berstatus khusus pelanggan lama"],
+      ["pre-training and post-training bias metrics", "metrik bias sebelum & sesudah training", "Deteksi bias & fairness → SageMaker Clarify"]
     ],
     tip: {
-      en: "Detect bias in data & predictions + SHAP explainability → Amazon SageMaker Clarify",
-      id: "Deteksi bias data/model & explainability → Amazon SageMaker Clarify"
+      en: "Bias metrics in an existing SageMaker workflow → SageMaker Clarify (maintenance; existing customers only)",
+      id: "Deteksi bias di alur SageMaker lama → SageMaker Clarify (khusus pelanggan lama)"
     }
   },
   {
@@ -3119,8 +3117,8 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.2",
     q: {
-      en: "A credit risk team deploys a gradient-boosted model on Amazon SageMaker AI. Loan officers need to see which specific input features—such as debt-to-income ratio or credit history length—contributed most to each individual applicant's risk score. Which SageMaker capability provides these feature-importance explanations?",
-      id: "Tim risiko kredit men-deploy model gradient-boosted di Amazon SageMaker AI. Petugas kredit perlu melihat fitur input mana saja—seperti rasio utang terhadap pendapatan atau lama riwayat kredit—yang paling memengaruhi skor risiko tiap pemohon. Fitur SageMaker mana yang menyediakan penjelasan kontribusi fitur ini?"
+      en: "A credit risk team running an existing Amazon SageMaker AI environment deploys a gradient-boosted model. Loan officers need local feature-importance attributions—showing how much debt-to-income ratio or credit history length contributed to each applicant's score. Which installed SageMaker capability provides these SHAP attributions?",
+      id: "Tim risiko kredit di lingkungan Amazon SageMaker AI yang sudah ada men-deploy model gradient-boosted. Petugas kredit perlu atribusi kontribusi fitur lokal—seberapa besar rasio utang terhadap pendapatan atau riwayat kredit memengaruhi skor tiap pemohon. Fitur SageMaker terpasang mana yang menyediakan atribusi SHAP ini?"
     },
     options: [
       { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
@@ -3130,8 +3128,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "In addition to bias detection, Amazon SageMaker Clarify computes model-agnostic SHAP (SHapley Additive exPlanations) feature attributions, showing exactly how much each input feature pushed an individual or global prediction up or down.",
-      id: "Selain mendeteksi bias, Amazon SageMaker Clarify menghitung nilai SHAP (feature importance) untuk menjelaskan secara jelas fitur mana yang paling besar kontribusinya terhadap keputusan prediksi model."
+      en: "In existing SageMaker environments, Amazon SageMaker Clarify computes model-agnostic SHAP feature attributions showing how much each feature contributed to a prediction. Note: Clarify is in maintenance (closed to new customers; existing users continue), and local attribution does not by itself prove causality or fairness.",
+      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Clarify menghitung nilai SHAP untuk menunjukkan kontribusi tiap fitur pada prediksi. Catatan: Clarify berstatus maintenance (khusus pelanggan lama), dan atribusi lokal tidak otomatis membuktikan kausalitas atau keadilan."
     },
     wrong: [
       { en: "SageMaker JumpStart provides pre-trained models and solution templates, not per-prediction SHAP explanations.", id: "SageMaker JumpStart adalah katalog model pre-trained, bukan penjelas kontribusi fitur." },
@@ -3140,12 +3138,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["which specific input features", "fitur input mana yang paling berpengaruh", "Feature importance / SHAP = SageMaker Clarify"],
-      ["contributed most to each individual applicant's risk score", "alasan di balik keputusan prediksi", "Explainability di AWS = SageMaker Clarify"]
+      ["existing Amazon SageMaker AI environment", "lingkungan SageMaker yang sudah ada", "Clarify berstatus khusus pelanggan lama"],
+      ["local feature-importance attributions", "kontribusi fitur lokal (SHAP)", "Explainability SHAP → SageMaker Clarify (tidak membuktikan kausalitas)"]
     ],
     tip: {
-      en: "Explain why a model made a prediction (feature importance / SHAP) → Amazon SageMaker Clarify",
-      id: "Jelaskan fitur mana yang menentukan prediksi (SHAP) → SageMaker Clarify"
+      en: "SHAP feature attributions in an existing SageMaker workflow → SageMaker Clarify (maintenance; attribution ≠ causality)",
+      id: "Atribusi fitur SHAP di alur SageMaker lama → SageMaker Clarify (khusus pelanggan lama; atribusi ≠ kausalitas)"
     }
   },
   {
@@ -3746,8 +3744,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "Data residency requires data to stay stored and processed within specific geographic boundaries or AWS Regions, while data retention policies define exactly how long data must be preserved (e.g., 7 years via S3 lifecycle/Glacier rules) before secure deletion.",
-      id: "Data residency mewajibkan data tetap tinggal di wilayah/negara tertentu (Region AWS tertentu), sedangkan data retention menentukan berapa lama data wajib disimpan (misalnya 7 tahun) sebelum dihapus."
+      en: "Data residency requires data to stay stored and processed within specific geographic boundaries or AWS Regions, while data retention defines how long data must be kept before deletion. Note: S3 Lifecycle archiving/expiration alone cannot enforce immutability; for a fixed, non-bypassable 7-year retention period, enable Amazon S3 Object Lock in compliance mode on object versions.",
+      id: "Data residency mewajibkan data tetap tinggal di wilayah/Region AWS tertentu, sedangkan data retention menentukan berapa lama data wajib disimpan sebelum dihapus. Catatan: aturan S3 Lifecycle/arsip Glacier saja tidak mencegah penghapusan; untuk retensi 7 tahun yang tidak bisa diubah/dihapus siapa pun, gunakan Amazon S3 Object Lock (compliance mode) pada versi objek."
     },
     wrong: [
       { en: "Data lineage tracks dataset origin and transformations while cataloging indexes table metadata; neither enforces EU Region placement or a 7-year deletion schedule.", id: "Data lineage melacak asal/transformasi data dan cataloging mengindeks metadata tabel; keduanya bukan aturan lokasi Region UE atau masa simpan 7 tahun." },
@@ -3757,11 +3755,11 @@ window.QUESTIONS = [
     ],
     keywords: [
       ["physically remain within European Union AWS Regions", "data wajib tetap di wilayah/negara tertentu", "Lokasi geografis data = Data residency"],
-      ["kept for exactly 7 years before automated deletion", "berapa lama data disimpan sebelum dihapus", "Lama penyimpanan data = Data retention"]
+      ["kept for exactly 7 years before automated deletion", "berapa lama data disimpan sebelum dihapus", "Lama penyimpanan = Data retention (immutability pakai S3 Object Lock compliance mode)"]
     ],
     tip: {
-      en: "Where data must stay geographically → Data residency; How long data is kept → Data retention",
-      id: "Data wajib di negara/region tertentu → Residency; Lama simpan data → Retention"
+      en: "Where data stays → Data residency; How long it is kept → Data retention (enforce immutability with S3 Object Lock compliance mode)",
+      id: "Lokasi data → Residency; Lama simpan → Retention (cegah hapus dini pakai S3 Object Lock compliance mode)"
     }
   },
   {
@@ -3803,33 +3801,33 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.2",
     q: {
-      en: "A regulated financial services firm runs an AI platform on AWS. The compliance team wants a service that continuously collects automated audit evidence mapped to frameworks like PCI-DSS and GDPR, while operations also wants automated best-practice checks for cost optimization and security gaps. Which pair of AWS services fits BEST?",
-      id: "Perusahaan jasa keuangan yang diawasi regulasi menjalankan platform AI di AWS. Tim kepatuhan butuh layanan yang terus mengumpulkan bukti audit otomatis sesuai framework seperti PCI-DSS dan GDPR, sementara tim operasional juga ingin rekomendasi best practice otomatis untuk efisiensi biaya dan celah keamanan. Pasangan layanan AWS mana yang PALING cocok?"
+      en: "A regulated financial firm already uses an existing AWS Audit Manager deployment to map internal account evidence to PCI-DSS and GDPR, and now wants a separate AWS service that inspects its environment and provides automated best-practice checks across cost optimization, security, performance, fault tolerance, service quotas, and operational excellence. Which AWS service provides those best-practice checks?",
+      id: "Perusahaan keuangan teregulasi sudah memakai deployment AWS Audit Manager lama untuk mengumpulkan bukti audit internal PCI-DSS dan GDPR, dan kini butuh layanan AWS terpisah yang memeriksa lingkungannya serta memberi rekomendasi best practice otomatis di bidang biaya, keamanan, performa, fault tolerance, service quotas, dan operational excellence. Layanan AWS mana yang menyediakan pemeriksaan best practice tersebut?"
     },
     options: [
-      { en: "AWS Artifact and AWS Config", id: "AWS Artifact dan AWS Config" },
-      { en: "AWS CloudTrail and Amazon CloudWatch", id: "AWS CloudTrail dan Amazon CloudWatch" },
-      { en: "AWS Audit Manager and AWS Trusted Advisor", id: "AWS Audit Manager dan AWS Trusted Advisor" },
-      { en: "Amazon Macie and Amazon Inspector", id: "Amazon Macie dan Amazon Inspector" }
+      { en: "AWS Artifact", id: "AWS Artifact" },
+      { en: "AWS CloudTrail", id: "AWS CloudTrail" },
+      { en: "AWS Trusted Advisor", id: "AWS Trusted Advisor" },
+      { en: "Amazon Inspector", id: "Amazon Inspector" }
     ],
     answer: 2,
     why: {
-      en: "AWS Audit Manager continuously audits AWS usage and automatically gathers evidence mapped to compliance frameworks (such as GDPR, HIPAA, and PCI-DSS), while AWS Trusted Advisor inspects your AWS environment and provides automated best-practice recommendations across six categories: cost optimization, performance, security, fault tolerance, service quotas, and operational excellence.",
-      id: "AWS Audit Manager mengumpulkan bukti audit secara otomatis sesuai standar kepatuhan (GDPR, PCI-DSS, dll.), sedangkan AWS Trusted Advisor memberi rekomendasi best practice otomatis di 6 kategori: cost optimization, performance, security, fault tolerance, service quotas, dan operational excellence."
+      en: "AWS Trusted Advisor inspects your AWS environment and provides automated best-practice checks across six categories (cost optimization, performance, security, fault tolerance, service quotas, and operational excellence). Note: AWS Audit Manager is in maintenance (existing users continue), and AWS Artifact only provides AWS's own third-party compliance reports—never substituting as an automatic internal evidence collector.",
+      id: "AWS Trusted Advisor memeriksa lingkungan AWS-mu dan memberi rekomendasi best practice otomatis di 6 kategori (biaya, performa, keamanan, fault tolerance, kuota layanan, operational excellence). Catatan: Audit Manager berstatus maintenance (khusus pelanggan lama), sedangkan AWS Artifact hanya menyediakan laporan kepatuhan milik AWS dan bukan pengumpul bukti internal otomatis."
     },
     wrong: [
-      { en: "AWS Artifact provides AWS's own downloadable SOC/ISO reports (rather than continuously gathering audit evidence for your account), and AWS Config tracks resource configuration compliance rather than providing cost-optimization best-practice checks.", id: "AWS Artifact hanya menyediakan laporan compliance milik AWS (bukan mengumpulkan bukti audit akunmu), dan AWS Config memantau konfigurasi resource bukan rekomendasi optimasi biaya." },
-      { en: "CloudTrail logs raw API calls and CloudWatch monitors metrics/logs, rather than automatically mapping audit evidence to PCI-DSS/GDPR and issuing cost/security best-practice recommendations.", id: "CloudTrail mencatat log API dan CloudWatch memantau metrik/log, bukan mengumpulkan bukti audit terpetakan ke PCI-DSS/GDPR atau memberi rekomendasi best practice biaya dan keamanan." },
+      { en: "AWS Artifact provides AWS's own downloadable third-party compliance reports (such as SOC and ISO) and agreements—it does not inspect your account for best-practice gaps or collect internal evidence.", id: "AWS Artifact hanya menyediakan laporan kepatuhan resmi milik AWS (SOC, ISO) dan perjanjian, bukan pemeriksa best practice akunmu maupun pengumpul bukti internal." },
+      { en: "AWS CloudTrail logs API activity for governance and auditing rather than issuing automated best-practice checks across cost and security.", id: "AWS CloudTrail mencatat log panggilan API untuk audit, bukan memberi saran best practice biaya dan keamanan." },
       { en: "", id: "" },
-      { en: "Macie discovers sensitive PII in S3 buckets and Inspector scans workloads for software CVEs, rather than gathering framework-mapped audit evidence and cost-optimization best-practice checks.", id: "Macie menemukan PII di S3 dan Inspector memindai CVE software, bukan pengumpul bukti audit kepatuhan maupun pemberi rekomendasi best practice biaya." }
+      { en: "Amazon Inspector scans compute workloads for software vulnerabilities (CVEs) and unintended network exposure, rather than providing six-category cost, quota, and operational best-practice checks.", id: "Amazon Inspector memindai kerentanan software (CVE) dan paparan jaringan, bukan pemeriksaan best practice 6 kategori termasuk biaya dan kuota layanan." }
     ],
     keywords: [
-      ["continuously collects automated audit evidence", "kumpulkan bukti audit otomatis", "Bukti audit otomatis = AWS Audit Manager"],
-      ["automated best-practice checks for cost optimization and security gaps", "rekomendasi best practice biaya & keamanan", "Best practice recommendations = AWS Trusted Advisor"]
+      ["existing AWS Audit Manager deployment", "Audit Manager yang sudah ada", "Audit Manager khusus pelanggan lama; Artifact hanya laporan AWS"],
+      ["automated best-practice checks across cost optimization, security, performance", "pemeriksaan best practice 6 kategori", "Rekomendasi best practice = AWS Trusted Advisor"]
     ],
     tip: {
-      en: "Automated audit evidence collection → AWS Audit Manager; Best-practice recommendations → AWS Trusted Advisor",
-      id: "Kumpulkan bukti audit otomatis → AWS Audit Manager; Saran best practice → AWS Trusted Advisor"
+      en: "Automated 6-category best-practice checks → AWS Trusted Advisor (AWS reports → Artifact; existing internal evidence → Audit Manager, maintenance)",
+      id: "Saran best practice 6 kategori → Trusted Advisor (Laporan AWS → Artifact; bukti internal lama → Audit Manager khusus pelanggan lama)"
     }
   },
   {
@@ -3871,8 +3869,8 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.1",
     q: {
-      en: "A security administrator onboarding a new machine learning team onto Amazon SageMaker AI wants a streamlined way to define minimum-privilege IAM permissions tailored to specific ML personas—such as data scientists running experiments versus MLOps engineers deploying endpoints—without hand-writing complex JSON policies from scratch. Which Amazon SageMaker AI feature simplifies this?",
-      id: "Seorang administrator keamanan yang menyiapkan tim ML baru di Amazon SageMaker AI ingin cara praktis untuk membuat izin IAM least-privilege yang disesuaikan untuk peran khusus ML—seperti data scientist yang menjalankan eksperimen vs MLOps engineer yang men-deploy endpoint—tanpa menulis kebijakan JSON rumit dari nol. Fitur Amazon SageMaker AI mana yang mempermudah hal ini?"
+      en: "A security administrator maintaining an existing Amazon SageMaker AI environment wants to enforce least-privilege IAM permissions tailored to specific ML personas—such as data scientists running experiments versus MLOps engineers deploying endpoints—using the installed SageMaker persona-role tool. Which feature is this?",
+      id: "Seorang administrator keamanan yang mengelola lingkungan Amazon SageMaker AI yang sudah ada ingin menerapkan izin IAM least-privilege khusus untuk persona tim ML—seperti data scientist yang menjalankan eksperimen vs MLOps engineer yang men-deploy endpoint—memakai alat persona-role terpasang di SageMaker. Fitur mana ini?"
     },
     options: [
       { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
@@ -3882,8 +3880,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "Amazon SageMaker Role Manager helps administrators quickly create least-privilege IAM roles tailored for common ML personas (such as data scientists and MLOps engineers) and specific SageMaker activities, reducing overly permissive access and manual JSON policy errors.",
-      id: "Amazon SageMaker Role Manager membantu admin membuat IAM role least-privilege yang sudah disesuaikan untuk persona tim ML (seperti data scientist dan MLOps engineer) serta aktivitas SageMaker tertentu secara cepat dan aman."
+      en: "In existing SageMaker environments, Amazon SageMaker Role Manager streamlines creating least-privilege IAM roles tailored to ML personas (data scientists, MLOps engineers) and specific activities. Note: Role Manager is in maintenance (closed to new customers; existing users continue)—the underlying best practice is always least-privilege IAM.",
+      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Role Manager mempermudah pembuatan IAM role least-privilege khusus persona tim ML (data scientist, MLOps engineer). Catatan: Role Manager berstatus maintenance (khusus pelanggan lama)—prinsip intinya tetap IAM least privilege."
     },
     wrong: [
       { en: "SageMaker Model Cards document a model's intended use, training details, and risks rather than generating least-privilege IAM roles for ML personas.", id: "SageMaker Model Cards untuk dokumentasi tata kelola model, bukan membuat role IAM untuk peran tim ML." },
@@ -3892,12 +3890,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["minimum-privilege IAM permissions tailored to specific ML personas", "izin IAM least-privilege per peran tim ML", "Buat role IAM khusus ML = SageMaker Role Manager"],
-      ["data scientists running experiments versus MLOps engineers deploying endpoints", "persona data scientist vs MLOps", "Template peran bawaan di SageMaker Role Manager"]
+      ["existing Amazon SageMaker AI environment", "lingkungan SageMaker yang sudah ada", "Role Manager berstatus khusus pelanggan lama"],
+      ["least-privilege IAM permissions tailored to specific ML personas", "izin IAM least-privilege per persona ML", "Template peran IAM ML → SageMaker Role Manager"]
     ],
     tip: {
-      en: "Streamlined least-privilege IAM roles for ML personas in SageMaker → Amazon SageMaker Role Manager",
-      id: "Buat role IAM least-privilege per persona ML di SageMaker → SageMaker Role Manager"
+      en: "Least-privilege IAM roles for ML personas in existing SageMaker workflows → Role Manager (maintenance; core rule: least-privilege IAM)",
+      id: "Role IAM least-privilege per persona ML di alur SageMaker lama → Role Manager (khusus pelanggan lama)"
     }
   }
 ];
