@@ -950,36 +950,113 @@
     return {
       open: openMindMap,
       close: closeMindMap,
-      hasMap: function (trackId) { return Boolean(getMapData(trackId)); }
+      hasMap: function (trackId) { return Boolean(getMapData(trackId)); },
+      registerMap: function (trackId, mapData) {
+        if (!trackId) return;
+        mapsByTrack[trackId] = mapData || null;
+        if (renderedTrack === trackId) renderedTrack = null;
+        syncNavButton();
+      },
+      syncNavButton: syncNavButton
     };
   }
 
   /* =========================================================
-     5. INITIALIZE MIND MAP MANAGER & TRACKS (AIF-C01 & CLF-C02)
+     5. REGISTRY-DRIVEN TRACK MANAGER & LAZY LOADER
      ========================================================= */
-  const clfMindMap = window.CLF_MINDMAP || (window.TRACK_CLF && window.TRACK_CLF.mindmap) || null;
+  const registry = window.TRACK_REGISTRY || null;
+  const tracksRoot = document.getElementById('tracks-root');
+  const navLinksEl = document.getElementById('nav');
+  const navFallbackEl = document.getElementById('nav-track-fallback');
+
   const mindMapMgr = createMindMapManager({
-    aif: window.MINDMAP || null,
-    clf: clfMindMap
+    aif: window.MINDMAP || null
   });
 
-  // --- Track 1: AIF-C01 ---
-  (function initAifTrack() {
-    const data = window.TRACK_AIF;
-    if (data && Array.isArray(data.domains)) {
-      renderHeroMap(document.getElementById('map'), data.domains);
-      renderTrackNav(document.getElementById('nav'), data.domains, [
-        { href: '#latihan', label: 'Latihan soal' },
-        { href: '#layanan', label: 'Kamus layanan' }
-      ]);
-      renderDomainSections(document.getElementById('doms'), data.domains);
+  const trackState = Object.create(null); // key -> 'idle' | 'loading' | 'ready' | 'error'
+  const trackMeta = Object.create(null);  // key -> { domains, hasQuestions, hasServices, prefix }
+  const loadedScripts = Object.create(null);
+  let aifInitialized = false;
+
+  function getTrackConfig(trackKey) {
+    if (registry && typeof registry.get === 'function') {
+      return registry.get(trackKey) || registry.get(registry.defaultKey);
     }
-    if (data && Array.isArray(data.services)) {
+    return {
+      key: 'aif',
+      code: 'AIF-C01',
+      name: 'AWS Certified AI Practitioner',
+      shortName: 'AI Practitioner',
+      scoresKey: 'aif_c01_scores',
+      langKey: 'aif_c01_lang',
+      inline: true,
+      scripts: [],
+      globals: { data: 'TRACK_AIF', questions: 'QUESTIONS', mindmap: 'MINDMAP' }
+    };
+  }
+
+  function ensureTrackPanel(track) {
+    const id = 'track-' + track.key;
+    let panel = document.getElementById(id);
+    if (!panel && tracksRoot) {
+      panel = document.createElement('div');
+      panel.id = id;
+      panel.className = 'track-panel';
+      tracksRoot.appendChild(panel);
+    }
+    return panel;
+  }
+
+  function setActivePanel(trackKey) {
+    const targetId = 'track-' + trackKey;
+    const panels = document.querySelectorAll('.track-panel');
+    for (let i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('is-active', panels[i].id === targetId);
+    }
+  }
+
+  function updateNavForTrack(trackKey) {
+    const track = getTrackConfig(trackKey);
+    const meta = trackMeta[track.key];
+    if (navLinksEl && meta && Array.isArray(meta.domains) && meta.domains.length > 0 && meta.hasRichContent) {
+      const extraLinks = [];
+      if (meta.hasQuestions) extraLinks.push({ href: '#' + meta.prefix + 'latihan', label: 'Latihan soal' });
+      if (meta.hasServices) extraLinks.push({ href: '#' + meta.prefix + 'layanan', label: 'Kamus layanan' });
+      renderTrackNav(navLinksEl, meta.domains, extraLinks);
+      navLinksEl.hidden = false;
+      if (navFallbackEl) navFallbackEl.hidden = true;
+    } else {
+      if (navLinksEl) {
+        navLinksEl.innerHTML = '';
+        navLinksEl.hidden = true;
+      }
+      if (navFallbackEl) {
+        navFallbackEl.innerHTML = '<b>' + esc(track.code) + '</b> ' + esc(track.shortName || track.name);
+        navFallbackEl.hidden = false;
+      }
+    }
+    if (mindMapMgr) mindMapMgr.syncNavButton();
+  }
+
+  function initAifTrack() {
+    if (aifInitialized) return;
+    aifInitialized = true;
+    const track = getTrackConfig('aif');
+    const data = window.TRACK_AIF;
+    const domains = data && Array.isArray(data.domains) ? data.domains : [];
+    const services = data && Array.isArray(data.services) ? data.services : [];
+    const questions = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
+
+    if (domains.length) {
+      renderHeroMap(document.getElementById('map'), domains);
+      renderDomainSections(document.getElementById('doms'), domains);
+    }
+    if (services.length) {
       initDictionary({
         tbodyEl: document.querySelector('#svc tbody'),
         searchEl: document.getElementById('q'),
         noneEl: document.getElementById('none'),
-        services: data.services
+        services: services
       });
     }
 
@@ -991,11 +1068,11 @@
     }
 
     initQuiz({
-      bank: window.QUESTIONS,
-      domainNums: [1, 2, 3, 4, 5],
+      bank: questions,
+      domainNums: domains.length ? domains.map(function (d) { return d.n; }) : [1, 2, 3, 4, 5],
       idPrefix: '',
-      scoresKey: 'aif_c01_scores',
-      langKey: 'aif_c01_lang',
+      scoresKey: track.scoresKey || 'aif_c01_scores',
+      langKey: track.langKey || 'aif_c01_lang',
       domainSel: document.getElementById('quiz-domain'),
       countSel: document.getElementById('quiz-count'),
       genBtn: document.getElementById('quiz-generate'),
@@ -1005,25 +1082,119 @@
       scoresEl: document.getElementById('quiz-scores'),
       bankNote: document.getElementById('quiz-bank-count')
     });
-  })();
 
-  // --- Track 2: CLF-C02 ---
-  (function initClfTrack() {
-    const container = document.getElementById('track-clf');
-    const data = window.TRACK_CLF;
-    if (!container || !data || !Array.isArray(data.domains)) return;
+    trackMeta.aif = {
+      domains: domains,
+      hasRichContent: true,
+      hasQuestions: questions.length > 0,
+      hasServices: services.length > 0,
+      prefix: ''
+    };
+    trackState.aif = 'ready';
+  }
 
-    const clfQuestions = Array.isArray(window.CLF_QUESTIONS) && window.CLF_QUESTIONS.length
-      ? window.CLF_QUESTIONS
+  function renderLoadingState(container, track) {
+    container.innerHTML =
+      '<section class="band track-state-wrap" role="status" aria-live="polite">' +
+        '<div class="track-state-card">' +
+          '<div class="track-spinner" aria-hidden="true"></div>' +
+          '<h2>Memuat materi ' + esc(track.code) + '…</h2>' +
+          '<p>Sebentar ya, sedang menyiapkan peta domain, latihan soal, dan kamus layanan.</p>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderErrorState(container, track, onRetry) {
+    const retryBtnId = track.key + '-retry-load';
+    const switchBtnId = track.key + '-error-switch';
+    container.innerHTML =
+      '<section class="band track-state-wrap" role="alert">' +
+        '<div class="track-state-card">' +
+          '<h2>Gagal memuat materi ' + esc(track.code) + '</h2>' +
+          '<p>File materi tidak dapat dimuat. Periksa koneksi internetmu lalu coba lagi.</p>' +
+          '<div class="track-state-actions">' +
+            '<button type="button" class="q-btn primary" id="' + esc(retryBtnId) + '">Coba lagi</button>' +
+            '<button type="button" class="q-btn" id="' + esc(switchBtnId) + '">Ganti materi</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
+    const retryBtn = document.getElementById(retryBtnId);
+    if (retryBtn) {
+      retryBtn.addEventListener('click', onRetry);
+    }
+    const switchBtn = document.getElementById(switchBtnId);
+    if (switchBtn) {
+      switchBtn.addEventListener('click', function () {
+        if (window.AWSPrep && typeof window.AWSPrep.openChooser === 'function') {
+          window.AWSPrep.openChooser();
+        }
+      });
+    }
+  }
+
+  function loadScript(src) {
+    if (loadedScripts[src]) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = false;
+      script.onload = function () {
+        loadedScripts[src] = true;
+        resolve();
+      };
+      script.onerror = function () {
+        if (script.parentNode) script.parentNode.removeChild(script);
+        reject(new Error('Failed to load ' + src));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadTrackScripts(track) {
+    const scripts = Array.isArray(track.scripts) ? track.scripts : [];
+    return scripts.reduce(function (chain, src) {
+      return chain.then(function () {
+        return loadScript(src);
+      });
+    }, Promise.resolve());
+  }
+
+  function renderGenericTrack(track, container) {
+    const globals = track.globals || {};
+    const data = globals.data ? window[globals.data] : null;
+    if (!container || !data || !Array.isArray(data.domains)) {
+      return false;
+    }
+
+    const prefix = track.key + '-';
+    const rawQuestions = globals.questions ? window[globals.questions] : null;
+    const questions = Array.isArray(rawQuestions) && rawQuestions.length
+      ? rawQuestions
       : (Array.isArray(data.questions) ? data.questions : []);
-    const clfServices = Array.isArray(data.services) ? data.services : [];
-    const hasMindMap = Boolean(mindMapMgr && mindMapMgr.hasMap('clf'));
+    const services = Array.isArray(data.services) ? data.services : [];
+    const mindmapData = (globals.mindmap ? window[globals.mindmap] : null) || data.mindmap || null;
+
+    if (mindMapMgr) {
+      mindMapMgr.registerMap(track.key, mindmapData);
+    }
+
+    const hasMindMap = Boolean(mindMapMgr && mindMapMgr.hasMap(track.key));
     const hasRichContent = Boolean(data.hero) || data.domains.some(function (d) {
       return Array.isArray(d.tasks) && d.tasks.length > 0 && typeof d.tasks[0] === 'object' && Array.isArray(d.tasks[0].p);
     });
 
+    container.classList.toggle('even-doms', data.domains.length % 2 === 0);
+
+    trackMeta[track.key] = {
+      domains: data.domains,
+      hasRichContent: hasRichContent,
+      hasQuestions: questions.length > 0,
+      hasServices: services.length > 0,
+      prefix: prefix
+    };
+
     if (!hasRichContent) {
-      // Fallback placeholder shell when full CLF content is not yet loaded
       const noteText = data.note || 'Materi sedang disiapkan, nanti kita update bareng.';
       const cardsHtml = data.domains.map(function (dom) {
         const hasTasks = Array.isArray(dom.tasks) && dom.tasks.length > 0;
@@ -1056,7 +1227,7 @@
             '<h1>' + esc(data.name) + ' (' + esc(data.code) + ')</h1>' +
             '<p class="lead">' + esc(noteText) + '</p>' +
             '<div class="hero-actions">' +
-              '<button type="button" class="hero-btn ghost" id="clf-switch-track">Ganti materi</button>' +
+              '<button type="button" class="hero-btn ghost" id="' + prefix + 'switch-track">Ganti materi</button>' +
             '</div>' +
           '</div>' +
         '</header>' +
@@ -1064,8 +1235,8 @@
           '<div class="wrap">' +
             '<div class="clf-head">' +
               '<p class="tag">Cakupan ujian · ' + esc(data.code) + '</p>' +
-              '<h2>Empat domain resmi ujian</h2>' +
-              '<p class="clf-sub">Ringkasan bobot tiap domain berdasarkan exam guide AWS Certified Cloud Practitioner terbaru.</p>' +
+              '<h2>Domain resmi ujian</h2>' +
+              '<p class="clf-sub">Ringkasan bobot tiap domain berdasarkan exam guide resmi ' + esc(data.name) + '.</p>' +
             '</div>' +
             '<div class="clf-grid">' + cardsHtml + '</div>' +
           '</div>' +
@@ -1076,7 +1247,7 @@
           '</div>' +
         '</div>';
 
-      const switchBtn = document.getElementById('clf-switch-track');
+      const switchBtn = document.getElementById(prefix + 'switch-track');
       if (switchBtn) {
         switchBtn.addEventListener('click', function () {
           if (window.AWSPrep && typeof window.AWSPrep.openChooser === 'function') {
@@ -1084,20 +1255,19 @@
           }
         });
       }
-      return;
+      return true;
     }
 
-    // Full rich CLF-C02 track layout (mirrors AIF-C01 using the same generic renderers)
     const hero = data.hero || {};
     const heroActions = [];
     if (hasMindMap) {
-      heroActions.push('<button type="button" class="hero-btn" id="clf-hero-mindmap">Mind map</button>');
+      heroActions.push('<button type="button" class="hero-btn" id="' + prefix + 'hero-mindmap">Mind map</button>');
     }
-    if (clfQuestions.length > 0) {
-      heroActions.push('<a class="hero-btn' + (hasMindMap ? ' ghost' : '') + '" href="#clf-latihan">Latihan soal</a>');
+    if (questions.length > 0) {
+      heroActions.push('<a class="hero-btn' + (hasMindMap ? ' ghost' : '') + '" href="#' + prefix + 'latihan">Latihan soal</a>');
     }
-    if (clfServices.length > 0 && !clfQuestions.length) {
-      heroActions.push('<a class="hero-btn ghost" href="#clf-layanan">Kamus layanan</a>');
+    if (services.length > 0 && !questions.length) {
+      heroActions.push('<a class="hero-btn ghost" href="#' + prefix + 'layanan">Kamus layanan</a>');
     }
 
     let html =
@@ -1107,39 +1277,39 @@
           '<h1>' + (hero.title || esc(data.name)) + '</h1>' +
           '<p class="lead">' + (hero.lead || esc(data.note || '')) + '</p>' +
           (heroActions.length ? '<div class="hero-actions">' + heroActions.join('') + '</div>' : '') +
-          '<ol class="map" id="clf-map" style="--map-cols:' + data.domains.length + '"></ol>' +
+          '<ol class="map" id="' + prefix + 'map" style="--map-cols:' + data.domains.length + '"></ol>' +
           (hero.loop ? '<p class="loop">' + hero.loop + '</p>' : '') +
         '</div>' +
       '</header>' +
-      '<main id="clf-doms"></main>';
+      '<main id="' + prefix + 'doms"></main>';
 
-    if (clfQuestions.length > 0) {
+    if (questions.length > 0) {
       const domOpts = data.domains.map(function (d) {
         return '<option value="' + d.n + '">D' + d.n + ' · ' + esc(d.idn) + '</option>';
       }).join('');
       html +=
-        '<section class="band quiz" id="clf-latihan">' +
+        '<section class="band quiz" id="' + prefix + 'latihan">' +
           '<div class="wrap">' +
             '<div class="q-head">' +
               '<div>' +
                 '<p class="tag">Latihan</p>' +
                 '<h2>Latihan soal</h2>' +
-                '<p class="q-lead">Uji pemahaman ala ujian CLF-C02 tanpa API berbayar. Setiap soal dilengkapi alasan jawaban benar, kenapa opsi lain salah, kata kunci pemicu, dan pola ingat dalam bahasa Inggris maupun Indonesia.</p>' +
+                '<p class="q-lead">Uji pemahaman ala ujian ' + esc(data.code) + ' tanpa API berbayar. Setiap soal dilengkapi alasan jawaban benar, kenapa opsi lain salah, kata kunci pemicu, dan pola ingat dalam bahasa Inggris maupun Indonesia.</p>' +
               '</div>' +
-              '<span class="q-bank-note" id="clf-quiz-bank-count"></span>' +
+              '<span class="q-bank-note" id="' + prefix + 'quiz-bank-count"></span>' +
             '</div>' +
-            '<div class="q-scores" id="clf-quiz-scores" hidden></div>' +
+            '<div class="q-scores" id="' + prefix + 'quiz-scores" hidden></div>' +
             '<div class="q-controls">' +
               '<div class="q-field">' +
-                '<label for="clf-quiz-domain">Domain</label>' +
-                '<select class="q-select" id="clf-quiz-domain">' +
+                '<label for="' + prefix + 'quiz-domain">Domain</label>' +
+                '<select class="q-select" id="' + prefix + 'quiz-domain">' +
                   '<option value="all">Semua domain</option>' +
                   domOpts +
                 '</select>' +
               '</div>' +
               '<div class="q-field small">' +
-                '<label for="clf-quiz-count">Jumlah soal</label>' +
-                '<select class="q-select" id="clf-quiz-count">' +
+                '<label for="' + prefix + 'quiz-count">Jumlah soal</label>' +
+                '<select class="q-select" id="' + prefix + 'quiz-count">' +
                   '<option value="5">5 soal</option>' +
                   '<option value="10" selected>10 soal</option>' +
                   '<option value="20">20 soal</option>' +
@@ -1147,24 +1317,25 @@
                 '</select>' +
               '</div>' +
               '<div class="q-field small">' +
-                '<span class="q-flbl" id="clf-quiz-lang-lbl">Bahasa soal</span>' +
-                '<div class="q-lang-group" id="clf-quiz-lang" role="group" aria-labelledby="clf-quiz-lang-lbl">' +
-                  '<button type="button" class="q-lang-btn is-active" id="clf-quiz-lang-en" aria-pressed="true">EN</button>' +
-                  '<button type="button" class="q-lang-btn" id="clf-quiz-lang-id" aria-pressed="false">ID</button>' +
+                '<span class="q-flbl" id="' + prefix + 'quiz-lang-lbl">Bahasa soal</span>' +
+                '<div class="q-lang-group" id="' + prefix + 'quiz-lang" role="group" aria-labelledby="' + prefix + 'quiz-lang-lbl">' +
+                  '<button type="button" class="q-lang-btn is-active" id="' + prefix + 'quiz-lang-en" aria-pressed="true">EN</button>' +
+                  '<button type="button" class="q-lang-btn" id="' + prefix + 'quiz-lang-id" aria-pressed="false">ID</button>' +
                 '</div>' +
               '</div>' +
               '<div>' +
-                '<button type="button" class="q-btn primary" id="clf-quiz-generate">Generate soal</button>' +
+                '<button type="button" class="q-btn primary" id="' + prefix + 'quiz-generate">Generate soal</button>' +
               '</div>' +
             '</div>' +
-            '<div id="clf-quiz-stage"></div>' +
+            '<div id="' + prefix + 'quiz-stage"></div>' +
           '</div>' +
         '</section>';
     }
 
-    if (clfServices.length > 0) {
+    if (services.length > 0) {
+      const placeholder = track.searchPlaceholder || 'contoh: S3, IAM, VPC';
       html +=
-        '<section class="band dict" id="clf-layanan">' +
+        '<section class="band dict" id="' + prefix + 'layanan">' +
           '<div class="wrap">' +
             '<div class="top">' +
               '<div>' +
@@ -1172,17 +1343,17 @@
                 '<h2>Layanan AWS dan kata pemicunya</h2>' +
               '</div>' +
               '<div>' +
-                '<label for="clf-q">Cari layanan, fungsi, atau kata kunci</label>' +
-                '<input id="clf-q" class="dict-search" type="search" placeholder="contoh: S3, DDoS, billing">' +
+                '<label for="' + prefix + 'q">Cari layanan, fungsi, atau kata kunci</label>' +
+                '<input id="' + prefix + 'q" class="dict-search" type="search" placeholder="' + esc(placeholder) + '">' +
               '</div>' +
             '</div>' +
             '<div class="scroll">' +
-              '<table class="stack" id="clf-svc">' +
+              '<table class="stack" id="' + prefix + 'svc">' +
                 '<thead><tr><th>Layanan</th><th>Fungsinya</th><th>Kata kunci di soal</th><th>Domain</th></tr></thead>' +
                 '<tbody></tbody>' +
               '</table>' +
             '</div>' +
-            '<p id="clf-none" class="dict-none" hidden>Tidak ada yang cocok. Coba kata lain.</p>' +
+            '<p id="' + prefix + 'none" class="dict-none" hidden>Tidak ada yang cocok. Coba kata lain.</p>' +
           '</div>' +
         '</section>';
     }
@@ -1190,59 +1361,114 @@
     html +=
       '<div class="band track-footer">' +
         '<div class="wrap">' +
-          '<p>Materi CLF-C02 disusun dari daftar topik resmi ujian AWS Certified Cloud Practitioner (exam guide). Penjelasan dan soal latihan ditulis ringkas untuk belajar, jadi cek dokumentasi AWS untuk detail terbaru.</p>' +
+          '<p>Materi ' + esc(data.code) + ' disusun dari daftar topik resmi ujian ' + esc(data.name) + ' (exam guide). Penjelasan dan soal latihan ditulis ringkas untuk belajar, jadi cek dokumentasi AWS untuk detail terbaru.</p>' +
         '</div>' +
       '</div>';
 
     container.innerHTML = html;
 
-    // Populate CLF nav links and hide fallback label
-    const clfNav = document.getElementById('clf-nav');
-    const clfNavFallback = document.getElementById('clf-nav-fallback');
-    if (clfNav) {
-      const extraNavLinks = [];
-      if (clfQuestions.length > 0) extraNavLinks.push({ href: '#clf-latihan', label: 'Latihan soal' });
-      if (clfServices.length > 0) extraNavLinks.push({ href: '#clf-layanan', label: 'Kamus layanan' });
-      renderTrackNav(clfNav, data.domains, extraNavLinks);
-      clfNav.hidden = false;
-      if (clfNavFallback) clfNavFallback.hidden = true;
-    }
+    renderHeroMap(document.getElementById(prefix + 'map'), data.domains);
+    renderDomainSections(document.getElementById(prefix + 'doms'), data.domains);
 
-    renderHeroMap(document.getElementById('clf-map'), data.domains);
-    renderDomainSections(document.getElementById('clf-doms'), data.domains);
-
-    const clfHeroMm = document.getElementById('clf-hero-mindmap');
-    if (clfHeroMm && mindMapMgr) {
-      clfHeroMm.addEventListener('click', function () {
-        mindMapMgr.open('clf', clfHeroMm);
+    const heroMm = document.getElementById(prefix + 'hero-mindmap');
+    if (heroMm && mindMapMgr) {
+      heroMm.addEventListener('click', function () {
+        mindMapMgr.open(track.key, heroMm);
       });
     }
 
-    if (clfQuestions.length > 0) {
+    if (questions.length > 0) {
       initQuiz({
-        bank: clfQuestions,
+        bank: questions,
         domainNums: data.domains.map(function (d) { return d.n; }),
-        idPrefix: 'clf-',
-        scoresKey: 'clf_c02_scores',
-        langKey: 'clf_c02_lang',
-        domainSel: document.getElementById('clf-quiz-domain'),
-        countSel: document.getElementById('clf-quiz-count'),
-        genBtn: document.getElementById('clf-quiz-generate'),
-        langEnBtn: document.getElementById('clf-quiz-lang-en'),
-        langIdBtn: document.getElementById('clf-quiz-lang-id'),
-        stage: document.getElementById('clf-quiz-stage'),
-        scoresEl: document.getElementById('clf-quiz-scores'),
-        bankNote: document.getElementById('clf-quiz-bank-count')
+        idPrefix: prefix,
+        scoresKey: track.scoresKey || (track.key + '_scores'),
+        langKey: track.langKey || (track.key + '_lang'),
+        domainSel: document.getElementById(prefix + 'quiz-domain'),
+        countSel: document.getElementById(prefix + 'quiz-count'),
+        genBtn: document.getElementById(prefix + 'quiz-generate'),
+        langEnBtn: document.getElementById(prefix + 'quiz-lang-en'),
+        langIdBtn: document.getElementById(prefix + 'quiz-lang-id'),
+        stage: document.getElementById(prefix + 'quiz-stage'),
+        scoresEl: document.getElementById(prefix + 'quiz-scores'),
+        bankNote: document.getElementById(prefix + 'quiz-bank-count')
       });
     }
 
-    if (clfServices.length > 0) {
+    if (services.length > 0) {
       initDictionary({
-        tbodyEl: document.querySelector('#clf-svc tbody'),
-        searchEl: document.getElementById('clf-q'),
-        noneEl: document.getElementById('clf-none'),
-        services: clfServices
+        tbodyEl: document.querySelector('#' + prefix + 'svc tbody'),
+        searchEl: document.getElementById(prefix + 'q'),
+        noneEl: document.getElementById(prefix + 'none'),
+        services: services
       });
     }
-  })();
+
+    return true;
+  }
+
+  function loadAndInitTrack(track) {
+    const container = ensureTrackPanel(track);
+    if (!container) return;
+    if (trackState[track.key] === 'loading' || trackState[track.key] === 'ready') return;
+
+    trackState[track.key] = 'loading';
+    renderLoadingState(container, track);
+    if (getActiveTrack() === track.key) {
+      updateNavForTrack(track.key);
+    }
+
+    loadTrackScripts(track)
+      .then(function () {
+        const ok = renderGenericTrack(track, container);
+        if (!ok) {
+          throw new Error('Track data missing for ' + track.key);
+        }
+        trackState[track.key] = 'ready';
+        if (getActiveTrack() === track.key) {
+          updateNavForTrack(track.key);
+        }
+      })
+      .catch(function () {
+        trackState[track.key] = 'error';
+        renderErrorState(container, track, function () {
+          trackState[track.key] = 'idle';
+          loadAndInitTrack(track);
+        });
+        if (getActiveTrack() === track.key) {
+          updateNavForTrack(track.key);
+        }
+      });
+  }
+
+  function activateTrack(trackKey) {
+    const track = getTrackConfig(trackKey);
+    ensureTrackPanel(track);
+    setActivePanel(track.key);
+
+    if (track.inline) {
+      initAifTrack();
+      updateNavForTrack(track.key);
+      return;
+    }
+
+    if (trackState[track.key] === 'ready') {
+      updateNavForTrack(track.key);
+      return;
+    }
+
+    if (trackState[track.key] === 'loading') {
+      updateNavForTrack(track.key);
+      return;
+    }
+
+    loadAndInitTrack(track);
+  }
+
+  window.addEventListener('awsprep:trackchange', function (e) {
+    const next = (e && e.detail && e.detail.track) ? e.detail.track : getActiveTrack();
+    activateTrack(next);
+  });
+
+  activateTrack(getActiveTrack());
 })();

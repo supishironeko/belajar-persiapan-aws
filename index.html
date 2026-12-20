@@ -70,14 +70,19 @@ nav.links .nav-tools{display:flex;align-items:center;gap:6px;flex:none;padding-b
 @media(min-width:901px) and (max-width:1400px){nav.links .nl{display:none}}
 @media(max-width:900px){nav.links{position:static}nav.links .nav-row{flex-wrap:wrap;gap:0}nav.links .nav-links,nav.links .nav-track-label{width:100%;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}nav.links .nav-tools{width:100%;justify-content:flex-start;flex-wrap:wrap;padding-block:8px}}
 
-/* Multi-track visibility */
+/* Multi-track visibility & lazy-load states */
 .track-panel{display:none}
-body[data-track="aif"] #track-aif,body[data-track="clf"] #track-clf{display:block}
-body:not([data-track="aif"]) .aif-only{display:none!important}
-body:not([data-track="clf"]) .clf-only{display:none!important}
+.track-panel.is-active{display:block}
 .nav-links[hidden],.nav-track-label[hidden],.nav-btn[hidden]{display:none!important}
 .track-footer{font-size:14px;color:var(--mute);padding-block:clamp(20px,3vw,32px) 0}
 .track-footer p{margin:0}
+.track-state-wrap{min-height:48vh;display:flex;align-items:center;justify-content:center}
+.track-state-card{max-width:460px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.track-state-card h2{font-size:22px}
+.track-state-card p{margin:0;color:var(--mute);font-size:15px}
+.track-spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:trackSpin .8s linear infinite}
+@keyframes trackSpin{to{transform:rotate(360deg)}}
+.track-state-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
 
 /* CLF-C02 track shell */
 .clf-hero h1{max-width:22ch}
@@ -154,8 +159,8 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 
 /* Quiz section (#latihan) */
 .quiz{background:var(--soft)}
-#track-clf .quiz{background:var(--bg)}
-#track-clf .dict{background:var(--soft)}
+.track-panel.even-doms .quiz{background:var(--bg)}
+.track-panel.even-doms .dict{background:var(--soft)}
 .quiz .q-head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .quiz h2{font-size:clamp(30px,4vw,44px)}
 .quiz .q-lead{margin:8px 0 0;color:var(--mute);max-width:66ch;font-size:15px}
@@ -514,9 +519,8 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 
 <nav class="links band" aria-label="Bagian">
   <div class="wrap nav-row">
-    <div class="nav-links scroll aif-only" id="nav"></div>
-    <div class="nav-links scroll clf-only" id="clf-nav" hidden></div>
-    <div class="nav-track-label clf-only" id="clf-nav-fallback"><b>CLF-C02</b> Cloud Practitioner</div>
+    <div class="nav-links scroll" id="nav"></div>
+    <div class="nav-track-label" id="nav-track-fallback" hidden></div>
     <div class="nav-tools">
       <button type="button" class="nav-btn" id="nav-mindmap">Mind map</button>
       <button type="button" class="nav-btn" id="nav-switch-track">Ganti materi</button>
@@ -532,7 +536,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
   </div>
 </nav>
 
-<div id="track-aif" class="track-panel">
+<div id="track-aif" class="track-panel is-active">
 <header class="band hero">
   <div class="wrap">
     <p class="pre">AWS Certified AI Practitioner · AIF-C01</p>
@@ -625,7 +629,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
   </div>
 </div>
 
-<div id="track-clf" class="track-panel"></div>
+<div id="tracks-root"></div>
 
 <footer class="band">
   <div class="wrap">
@@ -918,9 +922,6 @@ window.TRACK_AIF={code:'AIF-C01',name:'AWS Certified AI Practitioner',domains:D,
 <script src="auth.js"></script>
 <script src="questions.js"></script>
 <script src="mindmap.js"></script>
-<script src="tracks/clf-c02.js"></script>
-<script src="tracks/clf-c02-questions.js"></script>
-<script src="tracks/clf-c02-mindmap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
