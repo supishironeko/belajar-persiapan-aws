@@ -3831,5 +3831,73 @@ window.QUESTIONS = [
       en: "Automated audit evidence collection → AWS Audit Manager; Best-practice recommendations → AWS Trusted Advisor",
       id: "Kumpulkan bukti audit otomatis → AWS Audit Manager; Saran best practice → AWS Trusted Advisor"
     }
+  },
+  {
+    id: "d5-15",
+    domain: 5,
+    task: "5.1",
+    q: {
+      en: "An application security team is performing a threat model for a new customer-facing LLM agent that queries databases and renders HTML responses. They want an industry-recognized security reference catalog specifically documenting LLM application vulnerabilities such as Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency. Which security framework should they consult?",
+      id: "Tim keamanan aplikasi sedang membuat threat model untuk LLM agent baru yang membaca database dan menampilkan respons HTML. Mereka menginginkan referensi keamanan industri yang khusus mendokumentasikan kerentanan aplikasi LLM seperti Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, dan Excessive Agency. Framework keamanan mana yang harus mereka rujuk?"
+    },
+    options: [
+      { en: "AWS Cloud Adoption Framework (AWS CAF)", id: "AWS Cloud Adoption Framework (AWS CAF)" },
+      { en: "OWASP Top 10 for Large Language Model Applications", id: "OWASP Top 10 for Large Language Model Applications" },
+      { en: "AWS Well-Architected Cost Optimization Pillar", id: "Pilar Cost Optimization AWS Well-Architected" },
+      { en: "AWS Shared Responsibility Model", id: "AWS Shared Responsibility Model" }
+    ],
+    answer: 1,
+    why: {
+      en: "The OWASP Top 10 for LLM Applications is the widely adopted industry reference cataloging critical security risks unique to generative AI and LLM apps—including Prompt Injection, Sensitive Information Disclosure, Data and Model Poisoning, Improper Output Handling, System Prompt Leakage, and Excessive Agency.",
+      id: "OWASP Top 10 for LLM Applications adalah daftar referensi keamanan industri untuk risiko khas aplikasi LLM—termasuk Prompt Injection, Sensitive Information Disclosure, Data & Model Poisoning, Improper Output Handling, System Prompt Leakage, dan Excessive Agency."
+    },
+    wrong: [
+      { en: "AWS CAF guides broad organizational cloud transformation and migration readiness rather than cataloging LLM application security vulnerabilities.", id: "AWS CAF memandu kesiapan migrasi cloud organisasi, bukan katalog kerentanan keamanan aplikasi LLM." },
+      { en: "", id: "" },
+      { en: "The Cost Optimization Pillar focuses on spending efficiency and rightsizing cloud workloads rather than LLM threat modeling for Prompt Injection and Excessive Agency.", id: "Pilar Cost Optimization berfokus pada efisiensi biaya cloud, bukan pemodelan ancaman kerentanan aplikasi LLM." },
+      { en: "The AWS Shared Responsibility Model defines the security boundary between AWS and the customer, rather than enumerating LLM-specific application vulnerabilities like Improper Output Handling and Excessive Agency.", id: "AWS Shared Responsibility Model membagi tanggung jawab keamanan AWS vs pelanggan, bukan daftar kerentanan khusus aplikasi LLM seperti Improper Output Handling dan Excessive Agency." }
+    ],
+    keywords: [
+      ["LLM application vulnerabilities", "kerentanan keamanan aplikasi LLM", "Daftar risiko keamanan LLM = OWASP Top 10 for LLMs"],
+      ["Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency", "daftar kategori kerentanan khas LLM", "Kategori inti dalam OWASP Top 10 for LLM Applications"]
+    ],
+    tip: {
+      en: "Catalog of LLM app security risks (Prompt Injection, Improper Output Handling, Excessive Agency, etc.) → OWASP Top 10 for LLMs",
+      id: "Daftar risiko keamanan aplikasi LLM (Prompt Injection, Improper Output Handling, Excessive Agency) → OWASP Top 10 for LLMs"
+    }
+  },
+  {
+    id: "d5-16",
+    domain: 5,
+    task: "5.1",
+    q: {
+      en: "A security administrator onboarding a new machine learning team onto Amazon SageMaker AI wants a streamlined way to define minimum-privilege IAM permissions tailored to specific ML personas—such as data scientists running experiments versus MLOps engineers deploying endpoints—without hand-writing complex JSON policies from scratch. Which Amazon SageMaker AI feature simplifies this?",
+      id: "Seorang administrator keamanan yang menyiapkan tim ML baru di Amazon SageMaker AI ingin cara praktis untuk membuat izin IAM least-privilege yang disesuaikan untuk peran khusus ML—seperti data scientist yang menjalankan eksperimen vs MLOps engineer yang men-deploy endpoint—tanpa menulis kebijakan JSON rumit dari nol. Fitur Amazon SageMaker AI mana yang mempermudah hal ini?"
+    },
+    options: [
+      { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
+      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" },
+      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
+      { en: "Amazon SageMaker Role Manager", id: "Amazon SageMaker Role Manager" }
+    ],
+    answer: 3,
+    why: {
+      en: "Amazon SageMaker Role Manager helps administrators quickly create least-privilege IAM roles tailored for common ML personas (such as data scientists and MLOps engineers) and specific SageMaker activities, reducing overly permissive access and manual JSON policy errors.",
+      id: "Amazon SageMaker Role Manager membantu admin membuat IAM role least-privilege yang sudah disesuaikan untuk persona tim ML (seperti data scientist dan MLOps engineer) serta aktivitas SageMaker tertentu secara cepat dan aman."
+    },
+    wrong: [
+      { en: "SageMaker Model Cards document a model's intended use, training details, and risks rather than generating least-privilege IAM roles for ML personas.", id: "SageMaker Model Cards untuk dokumentasi tata kelola model, bukan membuat role IAM untuk peran tim ML." },
+      { en: "SageMaker Debugger inspects live training jobs for gradient or hardware anomalies rather than managing IAM permissions.", id: "SageMaker Debugger untuk memantau anomali saat training, bukan mengatur izin IAM." },
+      { en: "SageMaker Clarify detects dataset/model bias and generates SHAP explanations rather than provisioning persona-based IAM roles.", id: "SageMaker Clarify untuk deteksi bias dan explainability SHAP, bukan pembuatan IAM role per persona." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["minimum-privilege IAM permissions tailored to specific ML personas", "izin IAM least-privilege per peran tim ML", "Buat role IAM khusus ML = SageMaker Role Manager"],
+      ["data scientists running experiments versus MLOps engineers deploying endpoints", "persona data scientist vs MLOps", "Template peran bawaan di SageMaker Role Manager"]
+    ],
+    tip: {
+      en: "Streamlined least-privilege IAM roles for ML personas in SageMaker → Amazon SageMaker Role Manager",
+      id: "Buat role IAM least-privilege per persona ML di SageMaker → SageMaker Role Manager"
+    }
   }
 ];
