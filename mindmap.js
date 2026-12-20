@@ -24,9 +24,9 @@ window.MINDMAP = {
           label: "Konsep & istilah dasar AI",
           leaves: [
             "AI ⊃ ML ⊃ DL ⊃ GenAI ⊃ Agentic",
-            "Training vs inferencing",
-            "Real-time, batch, async, serverless",
-            "Data: labeled, tabular, time-series",
+            "Algorithm vs model, training vs inferencing",
+            "Real-time, batch transform, async, serverless",
+            "Data: labeled, tabular, time-series, image, text",
             "Supervised, unsupervised, RL",
             "Overfitting vs underfitting"
           ]
@@ -48,11 +48,12 @@ window.MINDMAP = {
           label: "Siklus hidup ML & MLOps",
           leaves: [
             "Data → EDA → Prep → Train → Monitor",
-            "Managed API vs self-hosted",
-            "MLOps: repeatable & drift monitoring",
-            "SageMaker AI, Model Monitor, Glue",
-            "Accuracy, Precision, Recall, F1, AUC",
-            "ROI & cost per user"
+            "Ground Truth / Plus, Canvas (Data Wrangler), Autopilot",
+            "Feature Store, Pipelines, Model Registry",
+            "Experiments, Debugger, Model Monitor, Dashboard",
+            "Role Manager, Managed API vs self-hosted",
+            "Confusion matrix, Accuracy, Precision, Recall, F1, AUC-ROC",
+            "Regresi: RMSE & MAE · Bisnis: ROI, cost/user, CSAT"
           ]
         }
       ]
@@ -70,8 +71,9 @@ window.MINDMAP = {
             "Tokens & token-based pricing",
             "Chunking, embeddings, vector similarity",
             "Transformer LLM, multimodal, diffusion",
+            "Use case: teks, gambar, video, audio, kode",
             "Context engineering vs prompt",
-            "Agentic AI, tools, memory, MCP",
+            "Agentic AI, multi-agent, memory, tools, MCP",
             "FM lifecycle & feedback loop"
           ]
         },
@@ -91,11 +93,12 @@ window.MINDMAP = {
           label: "Infrastruktur AWS GenAI",
           leaves: [
             "Amazon Bedrock (serverless API)",
-            "SageMaker AI & JumpStart",
-            "Amazon Nova, Q Business, Q Developer",
+            "Amazon SageMaker AI & JumpStart",
+            "Amazon Nova, Q Business, Q Developer, PartyRock",
             "Amazon Quick & Kiro",
             "Strands Agents & Bedrock AgentCore",
-            "On-demand vs Provisioned Throughput"
+            "Pricing: On-demand, Batch (diskon), Provisioned (custom model)",
+            "Cross-Region inference (ketahanan & kapasitas)"
           ]
         }
       ]
@@ -110,12 +113,12 @@ window.MINDMAP = {
           code: "3.1",
           label: "Desain aplikasi FM",
           leaves: [
-            "Temperature, top-p, max tokens",
+            "Temperature, top-p, top-k, max tokens, stop sequences",
             "Prompt caching (hemat latency/cost)",
             "RAG & Bedrock Knowledge Bases",
-            "Vector DB: OpenSearch, Aurora pgvector",
-            "Neptune (GraphRAG) & RDS PostgreSQL",
-            "Bedrock Agents (multi-step + API)"
+            "Vector DB: OpenSearch/Serverless, Aurora & RDS pgvector",
+            "Neptune Analytics (GraphRAG), DocumentDB, MemoryDB",
+            "Bedrock Agents, Bedrock Flows & Data Automation"
           ]
         },
         {
@@ -123,9 +126,9 @@ window.MINDMAP = {
           label: "Teknik prompt engineering",
           leaves: [
             "Instruction, context, negative prompt",
-            "Zero-shot, one-shot, few-shot",
-            "Chain-of-thought (step by step)",
-            "Risiko: injection, jailbreak, poisoning",
+            "Zero-shot, one-shot, few-shot, prompt templates",
+            "Chain-of-thought & context engineering",
+            "Risiko: injection, hijacking, jailbreak, leaking, poisoning",
             "Bedrock Prompt Management (versioning)"
           ]
         },
@@ -138,7 +141,7 @@ window.MINDMAP = {
             "Continued pre-training (unlabeled domain)",
             "Distillation (teacher → student kecil)",
             "RLHF (human preference alignment)",
-            "Data curation & representativeness"
+            "Data curation, representativeness & Provisioned Throughput"
           ]
         },
         {
@@ -146,11 +149,11 @@ window.MINDMAP = {
           label: "Evaluasi performa FM",
           leaves: [
             "ROUGE (ringkasan) & BLEU (terjemahan)",
-            "BERTScore (makna) & LLM-as-a-judge",
+            "BERTScore (makna), Perplexity & LLM-as-a-judge",
             "Bedrock Model Evaluation",
             "Human-in-the-loop & Amazon A2I",
             "Evaluasi RAG, agents & workflows",
-            "CSAT, task completion, cost/interaction"
+            "CSAT, conversion, task completion, cost/interaction"
           ]
         }
       ]
@@ -165,12 +168,12 @@ window.MINDMAP = {
           code: "4.1",
           label: "AI yang bertanggung jawab",
           leaves: [
-            "Fairness, inclusivity, robustness, veracity",
-            "Bedrock Guardrails (PII, denied topics)",
-            "Contextual grounding check",
-            "SageMaker Clarify (deteksi bias)",
+            "Fairness, inclusivity, robustness, safety, veracity",
+            "Bedrock Guardrails (toxicity, PII, denied topics)",
+            "Contextual grounding check (hallucination)",
+            "SageMaker Clarify (deteksi bias) & subgroup analysis",
             "Sustainability (pilih model terkecil)",
-            "Risiko hukum: IP infringement",
+            "Risiko hukum: IP / copyright infringement",
             "Bias vs variance (under/overfitting)"
           ]
         },
@@ -178,8 +181,8 @@ window.MINDMAP = {
           code: "4.2",
           label: "Transparan & explainable",
           leaves: [
-            "Transparent model vs black box",
-            "SageMaker Model Cards (dokumentasi)",
+            "Interpretability vs Explainability (transparent vs black box)",
+            "SageMaker Model Cards & Model Dashboard",
             "SageMaker Clarify (SHAP features)",
             "Trade-off interpretability vs performa",
             "Human-centered design & user feedback"
@@ -198,10 +201,11 @@ window.MINDMAP = {
           label: "Mengamankan sistem AI",
           leaves: [
             "Shared Responsibility Model",
-            "IAM least privilege & AWS KMS",
+            "IAM least privilege, Role Manager & AWS KMS",
             "Amazon Macie (PII di S3)",
-            "VPC, AWS PrivateLink, Secrets Manager",
+            "VPC, AWS PrivateLink / VPC endpoints, Secrets Manager",
             "AgentCore Identity & Policy",
+            "OWASP Top 10 for LLMs (injection, leakage, agency)",
             "Data lineage, Glue Catalog, Lake Formation"
           ]
         },
@@ -212,7 +216,7 @@ window.MINDMAP = {
             "CloudTrail (API log) & CloudWatch",
             "AWS Config & Amazon Inspector",
             "AWS Artifact (SOC/ISO) & Audit Manager",
-            "AWS Trusted Advisor & Well-Architected",
+            "AWS Trusted Advisor (6 kategori) & Well-Architected",
             "Data residency, retention & lifecycle",
             "GenAI Security Scoping Matrix (5 level)"
           ]
