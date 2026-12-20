@@ -890,7 +890,11 @@ const S=[
 ["Bedrock Batch Inference","Proses kumpulan prompt massal yang bisa menunggu secara offline dari S3 dengan diskon","bulk offline prompts, S3 batch discount, deferrable","2, 3"],
 ["Bedrock Cross-Region Inference","Rute inference otomatis lintas AWS Region lewat inference profiles untuk kapasitas & ketahanan","traffic spikes, resilience, inference profiles, geographic routing","2"],
 ["Bedrock AgentCore","Infrastruktur produksi agent terkelola terbaru: runtime, memory, identity, gateway, policy","deploy agents at scale, agent identity, policy, gateway, memory","2, 3, 5"],
+["AgentCore Gateway","Mengekspos API dan fungsi sebagai alat (tools) yang bisa dipanggil agent — gerbang menuju alat","exposes APIs and functions as tools, agent tools, gateway","2",{url:"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"}],
+["AgentCore Memory","Menyimpan riwayat sesi dan pengetahuan lintas sesi pilihan — ingatan sesi dan jangka panjang","session events, cross-session knowledge, agent memory","2",{url:"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"}],
+["MCP (Model Context Protocol)","Protokol terbuka yang menghubungkan klien kompatibel dengan alat dan konteks — protokol penghubung alat","Model Context Protocol, connect clients with tools and context, MCP","2",{url:"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"}],
 ["Strands Agents","SDK open source untuk membuat agent secara code-first","build agents in code, open source SDK","2"],
+["AWS Transform","Layanan penemuan dan modernisasi sistem lama berbantuan AI — bantu migrasi sistem lama","AI-assisted discovery, modernization, legacy migration","1, 2",{url:"https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html"}],
 ["AWS PartyRock","Playground GenAI no-code berbasis Bedrock untuk coba prompt & bikin prototipe cepat","no-code playground, prompt experiment, prototype app","2"],
 ["Amazon Nova","Foundation model buatan Amazon","Amazon's own FM, cost-effective model","2"],
 ["AWS Quick (Amazon Quick)","Ruang kerja AI untuk tim bisnis & adopsi asisten enterprise baru (dulu Amazon Quick / Quick Suite)","business users, insights, agents for work, Amazon Quick, Quick Suite, AWS Quick","1, 2",{status:{type:"renamed",date:"2026-11-09",note:{en:"Renamed from Amazon Quick / Quick Suite on 9 Nov 2026.",id:"Nama baru dari Amazon Quick / Quick Suite sejak 9 Nov 2026."},url:"https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"},aliases:["AWS Quick","Amazon Quick"]}],
@@ -944,6 +948,7 @@ const S=[
 ["Amazon ElastiCache","Cache in-memory","cache, low latency","3"],
 ["Amazon MemoryDB","Database in-memory durable dengan vector search super cepat (konteks tambahan)","in-memory, ultra-low latency vector search","3"],
 ["Compute & jaringan"],
+["AWS Lambda","Komputasi serverless berbasis event yang dapat menjalankan aksi atau tool bagi agent — fungsi untuk menjalankan aksi","event-driven compute, serverless function, agent tool, Lambda","1, 3",{url:"https://aws.amazon.com/lambda/"}],
 ["Amazon EC2","Server virtual untuk self-host model","virtual servers, GPU instances","1"],
 ["Amazon ECS","Jalankan container","containers","1"],
 ["Amazon EKS","Kubernetes terkelola","Kubernetes","1"],
@@ -965,7 +970,13 @@ const S=[
 ["AWS Artifact","Unduh laporan kepatuhan AWS (SOC, ISO) — bukan pengumpul bukti internal otomatis","SOC, ISO reports, compliance documents","5"],
 ["AWS Audit Manager","Kumpulkan bukti audit internal otomatis (khusus pelanggan lama)","audit evidence, assessments","5",{status:{type:"maintenance",note:{en:"Closed to new customers; existing deployments continue.",id:"Ditutup untuk pelanggan baru; deployment lama tetap berjalan."},url:"https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"},aliases:["Audit Manager","AWS Audit Manager"]}],
 ["AWS Budgets","Peringatan saat biaya lewat batas","budget alerts, threshold","2"],
-["AWS Cost Explorer","Analisis & lihat tren biaya","analyze costs, spending trends","2"]
+["AWS Cost Explorer","Analisis & lihat tren biaya","analyze costs, spending trends","2"],
+["Konsep & evaluasi AI"],
+["Inference profile","Menentukan model dan daftar tujuan pemrosesan lintas Region (routing destinations) untuk Bedrock Cross-Region Inference","model and routing destinations, cross-region inference, inference profile","2",{url:"https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"}],
+["ROC AUC","Ukuran daya pembeda model klasifikasi biner di seluruh nilai ambang (threshold-spanning discrimination)","binary classifier, threshold-spanning discrimination, ROC AUC","1",{url:"https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"}],
+["BERTScore","Metrik kemiripan makna teks berbasis embedding antara token hasil generasi dan teks referensi","embedding-based similarity, generated vs reference tokens, BERTScore","3",{url:"https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"}],
+["Contextual grounding","Pemeriksaan di Bedrock Guardrails yang mengecek dukungan bukti (grounding) dan kesesuaian pertanyaan (relevance) secara terpisah","response support, query relevance, grounding check, hallucination","4",{url:"https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"}],
+["Model invocation logging","Pencatatan opsional isi permintaan dan jawaban model yang didukung di Bedrock (terpisah dari jejak API CloudTrail)","capture model inputs and outputs, prompt response logs, Bedrock logging","5",{url:"https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"}]
 ];
 
 window.TRACK_AIF={

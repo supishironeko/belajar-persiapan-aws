@@ -737,6 +737,8 @@ window.TRACK_CLF = {
     ['AWS Marketplace', 'Katalog digital software pihak ketiga siap pakai dengan manajemen biaya & tata kelola', 'third-party software, ISV, governance and entitlement', '2, 4'],
     ['AWS Pricing Calculator', 'Hitung estimasi biaya bulanan arsitektur AWS sebelum deploy atau migrasi', 'estimate monthly cost before deploying, cost projection', '1, 4'],
     ['Cost Allocation Tags', 'Label key-value (AWS-generated & user-defined) untuk memilah tagihan per proyek/tim', 'track cost by department, user-defined tags, billing allocation', '4'],
+    ['Database Savings Plans', 'Komitmen belanja per jam selama 1 tahun untuk penggunaan database AWS yang memenuhi syarat', 'one-year hourly commitment, eligible database use, Savings Plans', '4', { url: 'https://aws.amazon.com/savingsplans/faqs/' }],
+    ['Zonal RI', 'Reserved Instance yang memberi diskon tagihan sekaligus reservasi kapasitas di satu Availability Zone tertentu', 'discount plus matching capacity in a particular AZ, Zonal Reserved Instance', '4', { url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html' }],
 
     ['Compute'],
     ['AWS Batch', 'Jalankan ratusan hingga ribuan pekerjaan batch computing secara otomatis dan efisien', 'batch computing, scheduled bulk jobs, managed queues', '3'],
@@ -744,6 +746,7 @@ window.TRACK_CLF = {
     ['AWS Elastic Beanstalk', 'PaaS untuk deploy aplikasi web cukup dengan unggah kode; AWS urus infrastrukturnya', 'PaaS, upload code, managed provisioning and scaling', '3'],
     ['Amazon Lightsail', 'VPS sederhana dengan harga bulanan tetap untuk web kecil, blog, atau uji coba', 'simple VPS, predictable monthly price, quick website', '3'],
     ['AWS Outposts', 'Rak hardware AWS fisik yang dipasang di data center on-premises untuk hybrid cloud', 'AWS hardware on-premises, hybrid, local data processing', '3'],
+    ['AWS Local Zones (Local Zone)', 'Perluasan AWS Region yang menempatkan layanan pilihan lebih dekat ke pengguna akhir untuk latensi sangat rendah', 'extension of a Region, closer to users, ultra-low latency, Local Zone', '3', { url: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html' }],
     ['Elastic Load Balancing (ELB)', 'Membagi traffic otomatis ke target sehat: ALB (HTTP/L7), NLB (TCP/UDP/L4), GWLB', 'distribute traffic, ALB HTTP/HTTPS, NLB ultra-low latency', '3'],
 
     ['Containers'],
@@ -753,6 +756,7 @@ window.TRACK_CLF = {
 
     ['Customer enablement'],
     ['AWS Support', 'Paket dukungan: Basic, Business Support+ (<30m), Enterprise (TAM, <15m), Unified Operations (<5m); paket lama berakhir 1 Jan 2027', 'support plans, TAM, 24/7 technical support, Support Center', '3, 4'],
+    ['AWS Unified Operations', 'Tingkat dukungan AWS tertinggi dengan spesialis incident management engineer dan target respons kritis di bawah 5 menit', 'specialist incident management, sub-five-minute critical target, support tier', '4', { url: 'https://aws.amazon.com/premiumsupport/plans/' }],
     ['AWS Professional Services', 'Tim konsultan global AWS untuk membantu perusahaan merancang & migrasi skala besar', 'enterprise cloud consulting, hands-on AWS experts', '1, 4'],
     ['AWS Prescriptive Guidance', 'Strategi, pola arsitektur, dan panduan migrasi/modernisasi teruji dari pakar AWS', 'migration patterns, playbooks, modernization guidance', '1, 4'],
     ['AWS Knowledge Center', 'Kumpulan artikel resmi berisi jawaban atas pertanyaan teknis & troubleshooting umum', 'FAQs, troubleshooting articles, official guidance', '2, 4'],
@@ -766,6 +770,7 @@ window.TRACK_CLF = {
     ['Amazon ElastiCache', 'Caching in-memory terkelola (Valkey, Redis, Memcached) berlatensi mikrodetik', 'in-memory cache, Redis/Memcached, offload database', '3'],
     ['Amazon Neptune', 'Graph database terkelola untuk data dengan banyak relasi (jejaring sosial, fraud)', 'graph database, connected data, relationships', '3'],
     ['Amazon RDS', 'Database relasional terkelola (PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2)', 'managed relational SQL, Multi-AZ, Read Replicas, AWS patches DB', '2, 3'],
+    ['Read replica', 'Salinan database untuk melayani trafik kueri baca dan menambah kapasitas baca (berbeda dari standby Multi-AZ untuk failover)', 'database copy serving read traffic, offload read queries, read scaling', '3', { url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html' }],
 
     ['Developer tools'],
     ['AWS CLI', 'Alat baris perintah (command line) untuk mengelola & mengotomatisasi layanan AWS via skrip', 'command line, shell scripts, automate AWS tasks', '3'],
@@ -818,7 +823,7 @@ window.TRACK_CLF = {
 
     ['Migration and transfer'],
     ['AWS Application Discovery Service', 'Kumpulkan data server on-premises sebelum migrasi (ditutup untuk pelanggan baru 7 Nov 2025, akan berakhir 31 Jan 2027 — pakai AWS Transform)', 'discover on-prem servers, inventory before migration', '1', { status: { type: 'sunset', date: '2027-01-31', note: { en: 'Closed to newcomers 7 Nov 2025; scheduled shutdown 31 Jan 2027. Use AWS Transform.', id: 'Tutup bagi pelanggan baru 7 Nov 2025; berakhir 31 Jan 2027. Pakai AWS Transform.' }, url: 'https://aws.amazon.com/blogs/migration-and-modernization/moving-from-aws-migration-hub-and-aws-application-discovery-service-to-aws-transform/' }, aliases: ['AWS Application Discovery Service'] }],
-    ['AWS Application Migration Service (AWS Transform MGN)', 'Otomatisasi migrasi lift-and-shift (Rehost) server fisik/VM ke EC2 (kini AWS Transform MGN; replikasi agentless berakhir 15 Des 2027)', 'lift-and-shift, rehost servers to EC2, automated replication, MGN', '1', { status: { type: 'renamed', date: '2026-06-01', note: { en: 'Rebranded as AWS Transform MGN (MGN continues; agentless replication ends 15 Dec 2027).', id: 'Nama baru: AWS Transform MGN (MGN berlanjut; replikasi agentless berakhir 15 Des 2027).' }, url: 'https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/' }, aliases: ['AWS Transform MGN', 'AWS Application Migration Service'] }],
+    ['AWS Transform MGN (Application Migration Service)', 'Nama baru dari AWS Application Migration Service untuk replikasi dan pindah server lift-and-shift (Rehost) ke EC2; replikasi agentless berakhir 15 Des 2027', 'lift-and-shift, rehost servers to EC2, automated replication, MGN, AWS Application Migration Service, AWS Transform MGN', '1', { status: { type: 'renamed', date: '2026-06-01', note: { en: 'Current name of AWS Application Migration Service (MGN continues; agentless replication ends 15 Dec 2027).', id: 'Nama baru dari AWS Application Migration Service (MGN berlanjut; replikasi agentless berakhir 15 Des 2027).' }, url: 'https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/' }, aliases: ['AWS Transform MGN', 'AWS Application Migration Service'] }],
     ['AWS Database Migration Service (DMS)', 'Migrasi & replikasi database ke AWS dengan downtime minimal (homogen maupun heterogen)', 'database migration, continuous replication, minimal downtime', '1, 3'],
     ['Migration Evaluator', 'Buat business case migrasi cepat berbasis data dengan estimasi biaya & penghematan TCO', 'migration business case, TCO analysis, projected savings', '1'],
     ['AWS Migration Hub', 'Dasbor pelacakan progres migrasi lama (ditutup untuk pelanggan baru 7 Nov 2025, akan berakhir 31 Jan 2027 — pakai AWS Transform)', 'central migration tracking, single pane of glass', '1', { status: { type: 'sunset', date: '2027-01-31', note: { en: 'Closed to newcomers 7 Nov 2025; scheduled shutdown 31 Jan 2027. Use AWS Transform.', id: 'Tutup bagi pelanggan baru 7 Nov 2025; berakhir 31 Jan 2027. Pakai AWS Transform.' }, url: 'https://aws.amazon.com/blogs/migration-and-modernization/moving-from-aws-migration-hub-and-aws-application-discovery-service-to-aws-transform/' }, aliases: ['AWS Migration Hub'] }],
@@ -834,6 +839,7 @@ window.TRACK_CLF = {
     ['Amazon Route 53', 'Layanan DNS terkelola sangat andal, registrasi domain, health check, dan routing global', 'managed DNS, domain registration, latency/failover routing', '3'],
     ['AWS Transit Gateway', 'Hub jaringan terpusat yang menghubungkan ribuan VPC dan jaringan on-premises dengan rapi', 'central network hub, connect many VPCs and on-prem', '3'],
     ['Amazon VPC', 'Jaringan virtual terisolasi milikmu di AWS (Subnets, Route Tables, IGW, NAT Gateway, VPC Peering)', 'isolated virtual network, public/private subnets, IGW, NAT', '3'],
+    ['VPC Flow Logs', 'Catatan metadata arus lalu lintas IP (diterima/ditolak) dari dan menuju network interface di VPC', 'network flow metadata, IP accept/reject traffic, VPC Flow Logs', '2, 3', { url: 'https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html' }],
     ['AWS VPN', 'Koneksi terenkripsi aman ke AWS melalui jaringan internet publik (Site-to-Site & Client VPN)', 'encrypted VPN over internet, quick hybrid setup', '3'],
     ['AWS Site-to-Site VPN', 'Terowongan IPsec terenkripsi antara data center on-premises dan VPC lewat internet publik', 'IPsec tunnel on-prem to VPC, fast encrypted link', '3'],
     ['AWS Client VPN', 'Layanan VPN terkelola untuk karyawan remote agar bisa mengakses resource AWS & on-premises', 'remote user VPN, OpenVPN client access', '3'],
@@ -850,6 +856,8 @@ window.TRACK_CLF = {
     ['AWS Firewall Manager', 'Konfigurasi dan terapkan aturan WAF, Shield Advanced, dan Security Groups lintas akun Organizations', 'centralized firewall rules across AWS Organizations accounts', '2'],
     ['Amazon GuardDuty', 'Deteksi ancaman cerdas berkelanjutan (malware, akses tak wajar, crypto-mining) berbasis ML', 'intelligent threat detection, anomaly detection, continuous monitoring', '2'],
     ['AWS IAM', 'Atur Users, Groups, Roles (kredensial sementara), dan Policies dengan prinsip least privilege', 'least privilege, users/groups/roles, policies, MFA', '2'],
+    ['IAM credential report', 'Laporan CSV tingkat akun berisi status kredensial seluruh IAM user (umur password, rotasi access key, status MFA)', 'account-level CSV, audit MFA and key age, user credential status', '2', { url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html' }],
+    ['Service control policy (SCP)', 'Pagar batas izin maksimum untuk akun anggota AWS Organizations (tidak pernah memberi izin secara langsung)', 'maximum permissions boundary, guardrail, organization member accounts, SCP', '2', { url: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html' }],
     ['AWS IAM Identity Center', 'Single Sign-On (SSO) terpusat untuk mengelola akses tenaga kerja ke banyak akun AWS & aplikasi', 'centralized SSO, multi-account workforce access, federation', '2'],
     ['Amazon Inspector', 'Pemindaian kerentanan software & celah jaringan otomatis berkelanjutan di EC2, ECR, dan Lambda', 'automated vulnerability scanning, CVE detection, network reachability', '2, 3'],
     ['AWS Key Management Service (KMS)', 'Buat dan kelola kunci kriptografi terkelola untuk enkripsi at rest di berbagai layanan AWS', 'encryption keys, encrypt at rest, key rotation', '2'],
@@ -872,6 +880,7 @@ window.TRACK_CLF = {
     ['AWS Elastic Disaster Recovery (DRS)', 'Replikasi berkelanjutan dan pemulihan cepat aplikasi on-premises/cloud saat terjadi bencana', 'fast disaster recovery, minimal RPO/RTO, continuous replication', '3'],
     ['Amazon FSx', 'File system terkelola penuh untuk Windows File Server (SMB), Lustre (HPC), NetApp ONTAP, OpenZFS', 'managed Windows SMB file server, Lustre HPC, NetApp', '3'],
     ['Amazon S3', 'Object storage berskala tak terbatas (durabilitas 11 nines) dengan berbagai kelas & lifecycle policy', 'object storage, static files, data lake, storage classes, lifecycle', '2, 3, 4'],
+    ['S3 Object Lock', 'Fitur retensi (governance/compliance mode) atau legal hold pada versi objek S3 untuk melindunginya dari penghapusan', 'retention or legal hold, object versions, WORM immutability, prevent deletion', '3', { url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html' }],
     ['Amazon S3 Glacier', 'Keluarga kelas arsip S3 berbiaya sangat rendah (Instant, Flexible, Deep Archive) untuk retensi lama', 'low-cost archive, long-term retention, compliance archive', '3, 4'],
     ['AWS Storage Gateway', 'Layanan hybrid yang menghubungkan aplikasi on-premises ke storage cloud AWS dengan cache lokal', 'hybrid cached file system, on-prem to cloud storage, File/Volume/Tape', '3']
   ],
