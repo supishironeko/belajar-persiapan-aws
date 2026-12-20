@@ -428,6 +428,11 @@
       saveTrack(next);
     }
     updateChooserSelection();
+    try {
+      window.dispatchEvent(new CustomEvent('awsprep:trackchange', { detail: { track: next } }));
+    } catch (e) {
+      /* abaikan bila CustomEvent tidak tersedia */
+    }
     return next;
   }
 

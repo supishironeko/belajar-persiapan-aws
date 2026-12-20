@@ -42,7 +42,7 @@ h1:focus:not(:focus-visible),.q-stem:focus:not(:focus-visible),.q-summary:focus:
 .hero-btn.ghost{background:#1b1f23;border-color:#4a535b;color:#eef1f3}
 .hero-btn.ghost:hover{border-color:#ff5c50;color:#fff}
 .hero-btn:focus-visible{outline:2px solid #ff5c50;outline-offset:2px}
-.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--map-cols,5),minmax(0,1fr));gap:30px}
 .map li{position:relative}
 .map a{display:block;height:100%;background:#1b1f23;border:1px solid #2f363c;border-radius:12px;padding:16px;color:#fff;text-decoration:none}
 .map a:hover,.map a:focus-visible{border-color:#e8251a;outline:none}
@@ -75,6 +75,7 @@ nav.links .nav-tools{display:flex;align-items:center;gap:6px;flex:none;padding-b
 body[data-track="aif"] #track-aif,body[data-track="clf"] #track-clf{display:block}
 body:not([data-track="aif"]) .aif-only{display:none!important}
 body:not([data-track="clf"]) .clf-only{display:none!important}
+.nav-links[hidden],.nav-track-label[hidden],.nav-btn[hidden]{display:none!important}
 .track-footer{font-size:14px;color:var(--mute);padding-block:clamp(20px,3vw,32px) 0}
 .track-footer p{margin:0}
 
@@ -139,14 +140,14 @@ body:not([data-track="clf"]) .clf-only{display:none!important}
 .dict .top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .dict h2{font-size:clamp(30px,4vw,44px)}
 .dict label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
-#q{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;width:min(340px,100%);border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-#q:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#q,.dict-search{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;width:min(340px,100%);border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+#q:focus-visible,.dict-search:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 th{font-size:13px;color:var(--mute);font-weight:600}
 td.c{font-weight:600;font-size:13px;color:var(--mute);background:var(--soft)}
 td:first-child{font-weight:600}
-#none{color:var(--mute)}
+#none,.dict-none{color:var(--mute)}
 footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack td.c{padding-inline-start:12px}.stack td.c::before{display:none}}
 
@@ -526,9 +527,10 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 <nav class="links band" aria-label="Bagian">
   <div class="wrap nav-row">
     <div class="nav-links scroll aif-only" id="nav"></div>
-    <div class="nav-track-label clf-only"><b>CLF-C02</b> Cloud Practitioner</div>
+    <div class="nav-links scroll clf-only" id="clf-nav" hidden></div>
+    <div class="nav-track-label clf-only" id="clf-nav-fallback"><b>CLF-C02</b> Cloud Practitioner</div>
     <div class="nav-tools">
-      <button type="button" class="nav-btn aif-only" id="nav-mindmap">Mind map</button>
+      <button type="button" class="nav-btn" id="nav-mindmap">Mind map</button>
       <button type="button" class="nav-btn" id="nav-switch-track">Ganti materi</button>
       <button type="button" class="nav-btn" id="theme-toggle" aria-live="polite">Tema: Sistem</button>
       <div class="nav-acct" id="nav-acct">
@@ -888,48 +890,7 @@ const S=[
 ["AWS Cost Explorer","Analisis & lihat tren biaya","analyze costs, spending trends","2"]
 ];
 
-const chips=(a,cls)=>a.map(x=>Array.isArray(x)?`<span class="chip"><b>${x[0]}</b> <i>${x[1]}</i></span>`:`<span class="chip ${cls||''}">${x}</span>`).join('');
-const flow=f=>`<div class="flow"><p class="ft">${f.t}</p><ol>${f.s.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>${f.lp?`<p class="lp">${f.lp}</p>`:''}</div>`;
-const nest=a=>{let h='';for(let i=a.length-1;i>=0;i--)h=`<div class="nest${i===a.length-1?' last':''}"><b>${a[i][0]}</b><span>${a[i][1]}</span>${h}</div>`;return `<div class="flow"><p class="ft">Hubungan AI, ML, Deep Learning, GenAI, Agentic AI</p>${h}</div>`;};
-
-document.getElementById('map').innerHTML=D.map(d=>`<li><a href="#${d.id}"><div class="n">Domain ${d.n}</div><h3>${d.idn}</h3><p>${d.one}</p><div class="to">→ ${d.to}</div></a></li>`).join('');
-document.getElementById('nav').innerHTML=D.map(d=>`<a href="#${d.id}" title="Domain ${d.n}: ${d.idn}">D${d.n}<span class="nl">&nbsp;${d.idn}</span></a>`).join('')+`<a href="#latihan">Latihan soal</a><a href="#layanan">Kamus layanan</a>`;
-
-document.getElementById('doms').innerHTML=D.map(d=>`
-<section class="band dom" id="${d.id}"><div class="wrap">
- <div class="head">
-  <div>
-   <p class="tag">Domain ${d.n} · ${d.name}</p>
-   <h2>${d.idn}</h2>
-   <p class="intro">${d.intro}</p>
-   <ul class="conn"><li><b>← Dari:</b> ${d.from}</li><li><b>→ Lanjut:</b> ${d.next}</li></ul>
-  </div>
-  <div>${d.nest?nest(d.nest):''}${d.flows.map(flow).join('')}</div>
- </div>
- <div class="tasks">${d.tasks.map(t=>`
-  <article class="task">
-   <h3><span>${t.c}</span>${t.t}</h3>
-   <p class="desc">${t.d}</p>
-   <ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <h4>Kata kunci soal → artinya</h4><div class="chips">${chips(t.k)}</div>
-   <h4>Layanan AWS terkait</h4><div class="chips">${chips(t.s,'s')}</div>
-  </article>`).join('')}</div>
-</div></section>`).join('');
-
-const tb=document.querySelector('#svc tbody');
-tb.innerHTML=S.map(r=>r.length===1?`<tr class="cat"><td class="c" colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
-
-const q=document.getElementById('q'),none=document.getElementById('none');
-q.addEventListener('input',()=>{
- const v=q.value.trim().toLowerCase();let shown=0,cat=null,catHas=false;
- const rows=[...tb.rows];
- rows.forEach(r=>{
-  if(r.classList.contains('cat')){if(cat)cat.hidden=!catHas&&!!v;cat=r;catHas=false;return;}
-  const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok){shown++;catHas=true;}
- });
- if(cat)cat.hidden=!catHas&&!!v;
- none.hidden=shown>0;
-});
+window.TRACK_AIF={code:'AIF-C01',name:'AWS Certified AI Practitioner',domains:D,services:S};
 }
 </script>
 
