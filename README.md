@@ -1,17 +1,16 @@
-# Peta belajar AWS AI Practitioner (AIF-C01)
+# Belajar Persiapan AWS
 
 Web: **https://supishironeko.github.io/aif-c01-study-map/**
 
-Situs belajar gratis untuk ujian AWS Certified AI Practitioner (AIF-C01), dalam bahasa Indonesia.
+Persiapan sertifikasi AWS dalam bahasa Indonesia: **AI Practitioner (AIF-C01)** & **Cloud Practitioner (CLF-C02)**.
 
-- Diagram alur 5 domain ujian yang saling nyambung, dengan penjelasan singkat, kata kunci soal (English), dan layanan AWS terkait.
-- Latihan soal: generate soal acak per domain dari bank soal bawaan, dengan pembahasan EN / ID.
-- Mind map lengkap semua domain dan topik.
-- Tema terang / gelap, dan kamus layanan AWS yang bisa dicari.
+- **AIF-C01 (AI Practitioner)**: diagram alur 5 domain ujian yang saling nyambung, dengan penjelasan singkat, kata kunci soal (English), layanan AWS terkait, latihan soal acak per domain (pembahasan EN / ID), mind map lengkap, dan kamus layanan AWS yang bisa dicari.
+- **CLF-C02 (Cloud Practitioner)**: persiapan materi 4 domain resmi ujian (segera hadir).
+- Tema terang / gelap otomatis mengikuti sistem atau manual.
 
 Semua berjalan sebagai file statis (HTML, CSS, JS), tanpa server atau API berbayar.
 
-Materi belajar independen, bukan situs resmi AWS.
+Belajar Persiapan AWS adalah materi belajar independen, bukan situs resmi AWS.
 
 ## Cek bank soal
 
