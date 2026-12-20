@@ -120,6 +120,103 @@ window.TRACK_DVA = {
           s: ['Amazon DynamoDB', 'DynamoDB Accelerator (DAX)', 'Amazon DynamoDB Streams', 'Amazon ElastiCache', 'Amazon RDS', 'Amazon Aurora', 'Amazon OpenSearch Service', 'Amazon S3', 'Amazon Athena']
         }
       ]
+    },
+    {
+      id: 'dva-d2',
+      n: 2,
+      name: 'Security',
+      idn: 'Keamanan Aplikasi & Data',
+      weight: '26%',
+      one: 'Atur autentikasi & otorisasi (Cognito, STS, IAM, API GW Authorizer), enkripsi KMS/ACM/Private CA, serta kelola secrets, env vars, dan data multi-tenant.',
+      to: 'Setelah kode dan data terkunci aman, kemas artefak, uji otomatis, dan rilis lewat CI/CD & IaC di Domain 3.',
+      intro: 'Domain kedua (26%) adalah soal keamanan dari kacamata developer: bukan cuma bikin IAM policy, tapi cara kerja JWT & Cognito, pemanggilan STS di SDK, envelope encryption KMS (>4 KB), rotasi kunci, perlindungan PII/PHI, hingga isolasi data multi-tenant.',
+      from: '<b>Domain 1:</b> API Gateway, fungsi Lambda, dan DynamoDB yang baru dibangun harus dilindungi dengan authorizer, role least-privilege, dan enkripsi.',
+      next: '<b>Domain 3:</b> pipeline CI/CD (CodeBuild, CodeDeploy, CloudFormation/SAM) mengambil secret dari Secrets Manager / Parameter Store dan berjalan memakai IAM role tanpa kredensial hardcode.',
+      flows: [
+        {
+          t: 'Alur autentikasi user & akses resource AWS (Cognito + API GW + STS)',
+          s: [
+            ['Login User', 'Cognito User Pool → terbitkan JWT (ID, Access, Refresh token)'],
+            ['Verifikasi API', 'API Gateway Authorizer (Cognito / Lambda / IAM SigV4)'],
+            ['Akses AWS Langsung', 'Cognito Identity Pool → STS AssumeRoleWithWebIdentity'],
+            ['Izin Granular', 'IAM Role + Policy condition (LeadingKeys / prefix S3 / tenantId)']
+          ],
+          lp: '<b>Jangan tertukar:</b> <b>Cognito User Pool</b> = autentikasi user (menghasilkan <b>JWT</b>); <b>Cognito Identity Pool</b> = menukar token menjadi <b>kredensial AWS sementara</b>.'
+        },
+        {
+          t: 'Envelope Encryption dengan AWS KMS (untuk data > 4 KB)',
+          s: [
+            ['1. Minta Kunci', 'Aplikasi panggil KMS GenerateDataKey → dapat Plaintext DEK + Encrypted DEK'],
+            ['2. Enkripsi Lokal', 'Enkripsi payload besar lokal memakai Plaintext DEK lalu hapus dari RAM'],
+            ['3. Simpan', 'Simpan ciphertext payload + Encrypted DEK bersama (mis. di S3 / DB)'],
+            ['4. Dekripsi', 'Panggil KMS Decrypt pada Encrypted DEK → buka ciphertext payload']
+          ],
+          lp: '<b>Batas keras KMS:</b> <code>kms:Encrypt</code> langsung maks <b>4 KB</b>. Lebih dari 4 KB wajib pakai <b>Envelope Encryption</b> (<code>GenerateDataKey</code>).'
+        }
+      ],
+      tasks: [
+        {
+          c: '2.1',
+          t: 'Menerapkan autentikasi dan otorisasi aplikasi & layanan AWS',
+          d: 'Federasi Cognito/IAM, bearer token JWT, kredensial SDK, SigV4, AWS STS, IAM policies, fine-grained access control, dan autentikasi antar-microservice.',
+          p: [
+            '<b>Federasi Identitas &amp; Bearer Tokens (Cognito vs IAM)</b>: gunakan <b>Amazon Cognito User Pools</b> untuk daftar/login pengguna web &amp; mobile (termasuk federasi SAML/OIDC/sosial) yang menerbitkan <b>JWT (ID token, Access token, Refresh token)</b>. Gunakan <b>Cognito Identity Pools</b> bila aplikasi klien perlu menukar token tersebut menjadi <b>kredensial AWS sementara</b> agar bisa mengakses S3/DynamoDB langsung. Lindungi endpoint API dengan <b>bearer token</b> (<code>Authorization: Bearer &lt;JWT&gt;</code>) melalui <b>API Gateway Authorizers</b>: <b>Cognito User Pool Authorizer</b> (validasi JWT otomatis), <b>Lambda Authorizer</b> (<i>token-based</i> untuk JWT/OAuth kustom atau <i>request-based</i> memakai header/query string — mengembalikan dokumen IAM policy &amp; bisa di-cache), atau <b>IAM SigV4 Authorizer</b> (untuk pemanggil internal AWS).',
+            '<b>Akses Terprogram, SigV4 &amp; AWS STS</b>: jangan pernah hardcode access key di kode atau Git! Andalkan <b>IAM Roles</b> (execution role Lambda, instance profile EC2, task role ECS) dan <b>default credential provider chain</b> AWS SDK (env vars → shared credentials/SSO → container/instance metadata IMDSv2). AWS SDK otomatis menandatangani setiap request memakai <b>Signature Version 4 (SigV4)</b>. Kuasai 5 aksi inti <b>AWS STS</b>: <code>AssumeRole</code> (role lintas akun / sesi sementara), <code>AssumeRoleWithWebIdentity</code> (federasi OIDC/Cognito), <code>GetSessionToken</code> (kredensial sementara dengan <b>MFA</b>), <code>GetCallerIdentity</code> (cek siapa pemanggil aktif — gratis &amp; selalu diizinkan), serta <code>decode-authorization-message</code> (mendekode pesan error <i>AccessDenied</i> yang terenkripsi).',
+            '<b>IAM Policies, Fine-Grained Auth &amp; Antar-Microservice</b>: terapkan <b>least privilege</b> dan ingat <b>Explicit Deny selalu menang</b>. Pahami <i>identity-based policy</i> (menempel di user/group/role) vs <i>resource-based policy</i> (menempel di S3, SQS, SNS, Lambda, KMS — mendukung lintas akun langsung). Untuk otorisasi granular di level aplikasi, gunakan kondisi IAM seperti <code>dynamodb:LeadingKeys</code> = <code>${cognito-identity.amazonaws.com:sub}</code> agar tiap user hanya bisa mengakses item miliknya sendiri, atau batasi prefix S3 per user/grup. Untuk autentikasi antar-microservice, gunakan <b>IAM roles + SigV4</b>, <b>VPC Endpoints</b> privat, atau mTLS; hindari berbagi static API key antar layanan.'
+          ],
+          k: [
+            ['issue JWT (ID / access / refresh tokens) for app login', '→ Amazon Cognito User Pools'],
+            ['give mobile/web users temporary AWS credentials to access S3/DynamoDB', '→ Amazon Cognito Identity Pools'],
+            ['custom OAuth / bearer token validation with cached IAM policy on API GW', '→ API Gateway Lambda Authorizer (token / request)'],
+            ['restrict each user to only their own DynamoDB partition items', '→ IAM Condition dynamodb:LeadingKeys + Cognito sub'],
+            ['troubleshoot encoded IAM AccessDenied error message', '→ aws sts decode-authorization-message'],
+            ['verify which IAM role/user current CLI or SDK is using', '→ aws sts get-caller-identity'],
+            ['temporary credentials requiring MFA verification', '→ AWS STS GetSessionToken'],
+            ['never embed IAM access keys in EC2/Lambda/ECS code', '→ IAM Role (instance profile / execution role / task role)']
+          ],
+          s: ['Amazon Cognito', 'AWS IAM', 'AWS STS', 'Amazon API Gateway', 'AWS Lambda', 'AWS WAF']
+        },
+        {
+          c: '2.2',
+          t: 'Menerapkan enkripsi menggunakan layanan AWS',
+          d: 'Enkripsi at rest & in transit, ACM vs Private CA, client-side vs server-side encryption, AWS KMS envelope encryption, cross-account KMS, dan rotasi kunci.',
+          p: [
+            '<b>Enkripsi At Rest &amp; In Transit + Sertifikat</b>: lindungi data <b>at rest</b> memakai <b>AWS KMS</b> (S3 SSE-KMS, DynamoDB, RDS/Aurora, EBS, SQS, SNS, CloudWatch Logs) dan lindungi data <b>in transit</b> memakai TLS/HTTPS (paksa HTTPS di S3 lewat bucket policy <code>Deny</code> saat <code>aws:SecureTransport: false</code>). Untuk sertifikat TLS publik yang diperpanjang otomatis (CloudFront, ALB, API Gateway), gunakan <b>AWS Certificate Manager (ACM)</b> (ingat: untuk CloudFront/Edge-optimized API GW, buat di <code>us-east-1</code>). Untuk sertifikat privat/internal organisasi atau mTLS, gunakan <b>AWS Private CA</b>. Untuk kebutuhan development lokal, buat sertifikat dev/self-signed atau kunci SSH via EC2 key pairs / <code>ssh-keygen</code> — dan utamakan <b>SSM Session Manager</b> agar tidak perlu mengelola kunci SSH di produksi.',
+            '<b>Client-Side vs Server-Side Encryption &amp; Envelope Encryption (KMS)</b>: pada <b>Server-Side Encryption (SSE)</b>, AWS mengenkripsi data saat ditulis dan mendekripsi otomatis saat dibaca (S3 SSE-S3, SSE-KMS, SSE-C). Pada <b>Client-Side Encryption (CSE)</b>, aplikasi mengenkripsi data <i>sebelum</i> dikirim ke AWS (mis. pakai <b>AWS Encryption SDK</b>) sehingga AWS tidak pernah melihat plaintext. Di <b>AWS KMS</b>, panggilan <code>Encrypt</code> langsung maksimal <b>4 KB</b>! Untuk data &gt; 4 KB, wajib pakai <b>Envelope Encryption</b> dengan <code>GenerateDataKey</code> (KMS mengembalikan <i>plaintext DEK</i> + <i>encrypted DEK</i>; enkripsi data lokal dengan plaintext DEK, buang plaintext DEK dari memori, simpan ciphertext + encrypted DEK bersama; saat baca, panggil <code>Decrypt</code> pada encrypted DEK).',
+            '<b>Cross-Account KMS &amp; Key Rotation</b>: agar akun B bisa memakai KMS key milik akun A (mis. membaca objek S3 SSE-KMS atau snapshot terenkripsi), izin <b>WAJIB ada di KEDUA sisi</b>: <b>KMS Key Policy</b> di akun pemilik kunci <b>DAN</b> <b>IAM Policy</b> di akun pemanggil! Aturan <b>Key Rotation</b> di KMS: <b>symmetric customer managed keys</b> mendukung rotasi otomatis opsional yang bisa diatur <b>90–2.560 hari</b>; <b>asymmetric keys</b> dan <b>imported key material</b> <b>tidak bisa</b> auto-rotate (harus rotasi manual + ganti alias); sedangkan <b>AWS managed keys</b> otomatis berotasi <b>setiap tahun</b>.'
+          ],
+          k: [
+            ['encrypt payload larger than 4 KB using AWS KMS', '→ Envelope Encryption via kms:GenerateDataKey (Encrypt langsung ≤ 4 KB)'],
+            ['AWS must never see plaintext data before upload to S3', '→ Client-Side Encryption (AWS Encryption SDK)'],
+            ['cross-account access to S3 object encrypted with KMS fails', '→ Wajib beri izin di KMS Key Policy DAN IAM Policy pemanggil'],
+            ['auto-rotate symmetric customer managed KMS key on custom schedule', '→ Enable automatic rotation (90–2.560 hari)'],
+            ['can asymmetric KMS keys or imported key material auto-rotate?', '→ Tidak bisa! Harus rotasi manual (buat key baru + pindah alias)'],
+            ['public TLS certificates with auto-renewal vs internal private PKI', '→ AWS Certificate Manager (ACM) vs AWS Private CA'],
+            ['enforce HTTPS-only requests to S3 bucket', '→ Bucket policy Deny condition aws:SecureTransport = false']
+          ],
+          s: ['AWS KMS', 'AWS Certificate Manager (ACM)', 'AWS Private CA', 'Amazon S3', 'AWS Systems Manager']
+        },
+        {
+          c: '2.3',
+          t: 'Mengelola data sensitif di dalam kode aplikasi',
+          d: 'Klasifikasi data (PII/PHI), enkripsi environment variables Lambda, Secrets Manager vs Parameter Store, sanitasi & masking data, serta isolasi akses multi-tenant.',
+          p: [
+            '<b>Klasifikasi Data (PII / PHI) &amp; Sanitasi / Masking</b>: bedakan level sensitivitas data seperti <b>PII</b> (<i>Personally Identifiable Information</i> — nama, email, KTP, kartu kredit) dan <b>PHI</b> (<i>Protected Health Information</i> — rekam medis). Gunakan <b>Amazon Macie</b> untuk menemukan PII tak sengaja tersimpan di S3. Di level kode aplikasi, lakukan <b>sanitasi &amp; masking</b> sebelum data dicatat ke log atau dikembalikan ke klien (samarkan nomor kartu/token/password, gunakan parameterized SQL untuk cegah SQLi, aktifkan <b>CloudWatch Logs Data Protection</b> untuk masking PII otomatis, dan blokir serangan L7 lewat <b>AWS WAF</b>).',
+            '<b>Enkripsi Environment Variables &amp; Secret Management</b>: <b>Lambda environment variables</b> punya batas total <b>4 KB</b>; selain enkripsi at rest default, gunakan <b>KMS encryption helpers</b> untuk mengenkripsi nilai sensitif sebelum disimpan lalu dekripsi di kode dengan <code>kms:Decrypt</code> (dan cache di memori global). Untuk penyimpanan secret terpusat, pilih <b>AWS Secrets Manager</b> bila butuh <b>rotasi kredensial otomatis bawaan</b> (native untuk RDS, Aurora, Redshift, atau Lambda kustom) vs <b>AWS Systems Manager Parameter Store</b> (<code>SecureString</code> terenkripsi KMS, hierarki path <code>/prod/app/key</code>, sangat hemat untuk konfigurasi &amp; secret tanpa rotasi otomatis). Selalu <b>cache</b> secret di memori atau pakai <i>AWS Parameters and Secrets Lambda Extension</i> untuk memangkas latensi &amp; biaya panggilan API.',
+            '<b>Pola Akses Data Multi-Tenant</b>: saat satu aplikasi melayani banyak pelanggan (<i>tenants</i>), pastikan isolasi ketat agar Tenant A tidak pernah bisa membaca data Tenant B. Terapkan <b>STS AssumeRole dengan inline session policy</b> (mempersempit izin per request sesuai <code>tenantId</code> di JWT), kunci partisi DynamoDB dengan <code>dynamodb:LeadingKeys</code> berawalan <code>tenantId</code>, pisahkan prefix objek S3 per tenant, dan sertakan <b>KMS Encryption Context</b> (mis. <code>{"tenantId": "t-123"}</code>) sebagai lapisan verifikasi tambahan saat dekripsi.'
+          ],
+          k: [
+            ['store & automatically rotate RDS database passwords', '→ AWS Secrets Manager'],
+            ['store encrypted config/secrets cheaply without built-in rotation', '→ SSM Parameter Store (SecureString + KMS)'],
+            ['protect sensitive Lambda environment variable values from console viewers', '→ KMS encryption helpers (+ kms:Decrypt di kode)'],
+            ['avoid calling Secrets Manager / Parameter Store on every Lambda invoke', '→ Cache di memori global / Parameters & Secrets Lambda Extension'],
+            ['isolate tenant data in shared DynamoDB table / S3 bucket', '→ STS session policy / dynamodb:LeadingKeys / S3 prefix + KMS Encryption Context'],
+            ['prevent PII / credentials leaking into application logs', '→ Sanitasi & masking di kode + CloudWatch Logs Data Protection'],
+            ['detect PII accidentally uploaded to S3 buckets', '→ Amazon Macie']
+          ],
+          s: ['AWS Secrets Manager', 'AWS Systems Manager', 'AWS KMS', 'AWS Lambda', 'AWS STS', 'Amazon DynamoDB', 'Amazon S3', 'AWS WAF']
+        }
+      ]
     }
   ],
   services: [],
