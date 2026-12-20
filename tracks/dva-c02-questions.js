@@ -3810,5 +3810,822 @@ window.DVA_QUESTIONS = [
       en: 'Branded API Gateway URLs routing different paths to multiple APIs/stages → Custom Domain Name + Base Path Mappings + ACM + Route 53 Alias.',
       id: 'URL API Gateway bermerek yang memetakan path ke beberapa API/stage → Custom Domain Name + Base Path Mappings + ACM + Route 53 Alias.'
     }
+  },
+  // ===================== DOMAIN 4: Troubleshooting and Optimization (24 questions) =====================
+  {
+    id: 'dva-d4-01',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An Amazon API Gateway REST API with Lambda Proxy Integration returns HTTP 502 Bad Gateway to clients, even though Amazon CloudWatch Logs show the Lambda function executed cleanly without throwing any exceptions. What is the MOST likely root cause?',
+      id: 'Amazon API Gateway REST API dengan Lambda Proxy Integration mengembalikan HTTP 502 Bad Gateway ke klien, meskipun Amazon CloudWatch Logs menunjukkan fungsi Lambda berjalan mulus tanpa melempar exception apa pun. Apa akar masalah yang PALING mungkin?'
+    },
+    options: [
+      { en: 'The Lambda function returned a response object that does not match the required Lambda Proxy Integration JSON format (missing statusCode, non-string body, or malformed headers).', id: 'Fungsi Lambda mengembalikan objek respons yang tidak sesuai format JSON wajib Lambda Proxy Integration (tidak ada statusCode, body bukan string, atau headers salah format).' },
+      { en: 'The Lambda function exceeded the 29-second default API Gateway integration timeout.', id: 'Fungsi Lambda melewati integration timeout default API Gateway sebesar 29 detik.' },
+      { en: 'The client exceeded the API Gateway Usage Plan rate limit.', id: 'Klien melewati batas laju Usage Plan API Gateway.' },
+      { en: 'CORS is not enabled on the OPTIONS method.', id: 'CORS belum diaktifkan pada metode OPTIONS.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'When Lambda succeeds without errors yet API Gateway returns 502 Bad Gateway in a Lambda Proxy Integration, the Lambda return payload does not conform to the required proxy schema ({statusCode: number, headers: {...}, body: string}).',
+      id: 'Saat Lambda sukses tanpa exception namun API Gateway mengembalikan 502 Bad Gateway pada Lambda Proxy Integration, penyebab klasiknya adalah format output JSON Lambda tidak sesuai skema wajib ({statusCode, headers, body berupa string}).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Exceeding the 29-second default API Gateway integration timeout returns HTTP 504 Gateway Timeout, not 502.', id: 'Melewati integration timeout default 29 detik mengembalikan HTTP 504 Gateway Timeout, bukan 502.' },
+      { en: 'Exceeding API Gateway throttling/usage plan limits returns HTTP 429 Too Many Requests, not 502.', id: 'Melewati batas throttling/usage plan mengembalikan HTTP 429 Too Many Requests, bukan 502.' },
+      { en: 'Missing CORS headers cause a browser CORS failure rather than an API Gateway 502 Bad Gateway.', id: 'CORS yang belum disetel menyebabkan blokir di browser, bukan HTTP 502 Bad Gateway.' }
+    ],
+    keywords: [
+      ['HTTP 502 Bad Gateway', 'format respons Lambda Proxy Integration salah', 'Cek statusCode, headers, dan body string'],
+      ['Lambda Proxy Integration', 'wajib format JSON proxy', 'HTTP 502 Bad Gateway']
+    ],
+    tip: {
+      en: 'API Gateway errors: 502 = malformed Lambda proxy output · 504 = integration timeout (29 s default) · 429 = throttling.',
+      id: 'Error API Gateway: 502 = format output Lambda proxy salah · 504 = timeout (29 dtk default) · 429 = throttling.'
+    }
+  },
+  {
+    id: 'dva-d4-02',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A report generation endpoint behind Amazon API Gateway invokes a Lambda function that takes 45 seconds to build a PDF synchronously. Callers consistently receive HTTP 504 Gateway Timeout after about half a minute even though the Lambda timeout is 120 seconds. What is causing the 504 error and how should the developer redesign it?',
+      id: 'Endpoint pembuat laporan di belakang Amazon API Gateway memanggil fungsi Lambda yang butuh 45 detik untuk menyusun PDF secara sinkron. Pemanggil selalu menerima HTTP 504 Gateway Timeout setelah sekitar setengah menit meski timeout Lambda adalah 120 detik. Apa penyebab error 504 ini dan bagaimana developer mendesain ulangnya?'
+    },
+    options: [
+      { en: 'Lambda cannot run longer than 29 seconds; move the PDF generator to EC2.', id: 'Lambda tidak bisa berjalan lebih dari 29 detik; pindahkan generator PDF ke EC2.' },
+      { en: 'The synchronous call exceeds API Gateway\'s 29-second default integration timeout; switch to an asynchronous pattern (API Gateway → SQS/Step Functions/async Lambda returning 202 Accepted + polling/WebSocket/S3 presigned URL when ready).', id: 'Panggilan sinkron melewati integration timeout default API Gateway 29 detik; ubah ke pola asinkron (API Gateway → SQS/Step Functions/async Lambda mengembalikan 202 Accepted + polling/WebSocket/S3 presigned URL saat selesai).' },
+      { en: 'Enable API Gateway caching with a 3,600-second TTL so the 45-second call finishes faster.', id: 'Aktifkan caching API Gateway dengan TTL 3.600 detik agar panggilan 45 detik selesai lebih cepat.' },
+      { en: 'Attach an API key and Usage Plan to remove the integration timeout.', id: 'Pasang API key dan Usage Plan untuk menghapus integration timeout.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'API Gateway has an integration timeout of 29 seconds by default, so synchronous 45-second PDF generation triggers HTTP 504 Gateway Timeout. Decoupling with SQS/Step Functions/async Lambda and returning 202 Accepted immediately is the resilient cloud-native fix.',
+      id: 'API Gateway memiliki integration timeout 29 detik secara default, sehingga proses sinkron 45 detik memicu HTTP 504 Gateway Timeout. Mengubahnya ke pola asinkron (SQS/Step Functions/async Lambda + 202 Accepted) adalah solusi cloud-native terbaik.'
+    },
+    wrong: [
+      { en: 'Lambda supports execution timeouts up to 900 seconds (15 minutes); the timeout occurs at API Gateway.', id: 'Lambda mendukung timeout hingga 900 detik (15 menit); timeout terjadi di sisi API Gateway.' },
+      { en: '', id: '' },
+      { en: 'Caching does not help an uncached 45-second PDF generation request beat the 29-second default timeout.', id: 'Caching tidak mempercepat proses pembuatan PDF baru yang butuh 45 detik.' },
+      { en: 'Usage plans govern throttling/quotas, not integration timeout behavior.', id: 'Usage plans mengatur throttling/kuota, bukan integration timeout.' }
+    ],
+    keywords: [
+      ['45 seconds to build a PDF synchronously', 'melewati integration timeout default API GW 29 detik', 'HTTP 504 Gateway Timeout'],
+      ['HTTP 504 Gateway Timeout', 'ubah alur panjang menjadi asinkron', 'API GW → SQS/Step Functions/async Lambda (202 Accepted)']
+    ],
+    tip: {
+      en: 'API Gateway 504 Gateway Timeout (29 s default integration timeout) → decouple long jobs asynchronously (202 Accepted).',
+      id: 'API Gateway 504 Gateway Timeout (integration timeout 29 dtk default) → ubah pekerjaan panjang menjadi asinkron (202 Accepted).'
+    }
+  },
+  {
+    id: 'dva-d4-03',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A production Lambda function emits 5,000 invocations per second and needs to publish a custom business metric (OrdersProcessed and CheckoutLatencyMs) to Amazon CloudWatch WITHOUT adding synchronous PutMetricData network latency or risking API throttling on every invocation. Which approach should the developer implement?',
+      id: 'Fungsi Lambda produksi menerima 5.000 invokasi per detik dan perlu mengirim metrik bisnis kustom (OrdersProcessed dan CheckoutLatencyMs) ke Amazon CloudWatch TANPA menambah latensi jaringan panggilan PutMetricData sinkron maupun risiko throttling API di tiap invokasi. Pendekatan mana yang harus diterapkan developer?'
+    },
+    options: [
+      { en: 'Call cloudwatch:PutMetricData synchronously inside the handler on every single invocation.', id: 'Panggil cloudwatch:PutMetricData secara sinkron di dalam handler pada setiap invokasi.' },
+      { en: 'Write metrics to a local file in /tmp and email it hourly.', id: 'Tulis metrik ke file lokal di /tmp lalu kirim lewat email tiap jam.' },
+      { en: 'Emit structured JSON logs using Amazon CloudWatch Embedded Metric Format (EMF) to stdout (e.g., via Powertools for AWS Lambda) so CloudWatch extracts custom metrics asynchronously.', id: 'Kirim log JSON terstruktur memakai Amazon CloudWatch Embedded Metric Format (EMF) ke stdout (mis. via Powertools for AWS Lambda) agar CloudWatch mengekstrak custom metrics secara asinkron.' },
+      { en: 'Use AWS CloudTrail Management Events to track OrdersProcessed.', id: 'Gunakan AWS CloudTrail Management Events untuk melacak OrdersProcessed.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'CloudWatch Embedded Metric Format (EMF) embeds metric directives inside structured JSON log lines written to stdout. CloudWatch parses and publishes the custom metrics asynchronously with zero extra network call overhead in Lambda.',
+      id: 'CloudWatch Embedded Metric Format (EMF) menyisipkan definisi metrik di dalam log JSON terstruktur ke stdout sehingga CloudWatch mengekstrak custom metrics secara asinkron tanpa menambah latensi panggilan API di Lambda.'
+    },
+    wrong: [
+      { en: 'Calling PutMetricData synchronously on 5,000 invocations/second adds network latency, increases billed Lambda duration, and risks throttling.', id: 'Memanggil PutMetricData sinkron di 5.000 invokasi/detik menambah latensi, durasi tagihan Lambda, dan risiko throttling.' },
+      { en: '/tmp is ephemeral per container and is not collected by CloudWatch as metrics.', id: '/tmp bersifat sementara per kontainer dan tidak otomatis dikumpulkan menjadi metrik CloudWatch.' },
+      { en: '', id: '' },
+      { en: 'CloudTrail records AWS control-plane/data API audit calls, not custom application business metrics.', id: 'CloudTrail mencatat jejak audit API AWS, bukan custom business metrics aplikasi.' }
+    ],
+    keywords: [
+      ['custom business metric', 'kirim custom metric asinkron lewat log JSON', 'CloudWatch Embedded Metric Format (EMF)'],
+      ['WITHOUT adding synchronous PutMetricData network latency', 'ekstraksi metrik asinkron tanpa API call tambahan', 'CloudWatch EMF']
+    ],
+    tip: {
+      en: 'Custom metrics from high-throughput Lambda with zero extra API latency → CloudWatch Embedded Metric Format (EMF).',
+      id: 'Custom metrics dari Lambda trafik tinggi tanpa latensi API ekstra → CloudWatch Embedded Metric Format (EMF).'
+    }
+  },
+  {
+    id: 'dva-d4-04',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'During an incident, a developer needs to search across 10 different CloudWatch Log Groups simultaneously, filter JSON log lines where statusCode >= 500, and aggregate the error count by serviceName in 5-minute buckets. Which CloudWatch feature handles this interactive query natively?',
+      id: 'Saat terjadi insiden, seorang developer perlu mencari lintas 10 CloudWatch Log Groups secara bersamaan, menyaring baris log JSON dengan statusCode >= 500, dan mengagregasi jumlah error per serviceName dalam interval 5 menit. Fitur CloudWatch mana yang menangani query interaktif ini secara native?'
+    },
+    options: [
+      { en: 'CloudWatch Synthetics Canaries', id: 'CloudWatch Synthetics Canaries' },
+      { en: 'AWS CloudTrail Event History', id: 'AWS CloudTrail Event History' },
+      { en: 'CloudWatch Metric Math', id: 'CloudWatch Metric Math' },
+      { en: 'Amazon CloudWatch Logs Insights', id: 'Amazon CloudWatch Logs Insights' }
+    ],
+    answer: 3,
+    why: {
+      en: 'CloudWatch Logs Insights natively queries multiple CloudWatch Log Groups simultaneously, automatically parses JSON log fields, and supports filter, stats, sort, and bin() aggregations for fast root cause analysis.',
+      id: 'CloudWatch Logs Insights secara native melakukan query lintas banyak CloudWatch Log Groups sekaligus, mem-parsing field JSON otomatis, serta mendukung filter, stats, sort, dan bin() untuk root cause analysis cepat.'
+    },
+    wrong: [
+      { en: 'CloudWatch Synthetics runs scripted browser/API availability checks rather than querying log groups.', id: 'CloudWatch Synthetics menjalankan uji ketersediaan endpoint terjadwal, bukan query log.' },
+      { en: 'CloudTrail Event History shows AWS account API audit events, not application JSON logs in CloudWatch.', id: 'CloudTrail Event History hanya menampilkan event audit API AWS, bukan log aplikasi di CloudWatch.' },
+      { en: 'Metric Math performs arithmetic across existing CloudWatch metrics, not ad-hoc JSON log searching.', id: 'Metric Math melakukan perhitungan atas metrik yang sudah ada, bukan pencarian teks/JSON di log.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['search across 10 different CloudWatch Log Groups', 'query interaktif lintas log group', 'CloudWatch Logs Insights'],
+      ['filter JSON log lines where statusCode >= 500', 'auto-parse JSON + filter + stats by bin(5m)', 'CloudWatch Logs Insights']
+    ],
+    tip: {
+      en: 'Interactive ad-hoc filtering, parsing & aggregating across CloudWatch Log Groups → CloudWatch Logs Insights.',
+      id: 'Filter, parsing JSON, dan agregasi cepat lintas CloudWatch Log Groups → CloudWatch Logs Insights.'
+    }
+  },
+  {
+    id: 'dva-d4-05',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'A DynamoDB table is experiencing intermittent ProvisionedThroughputExceededException throttling spikes, and the developer suspects a handful of hot partition keys are receiving disproportionate traffic. Which CloudWatch feature reveals the most frequently accessed and most throttled DynamoDB keys?',
+      id: 'Sebuah tabel DynamoDB mengalami lonjakan throttling ProvisionedThroughputExceededException sesekali, dan developer mencurigai segelintir hot partition keys menerima trafik tidak proporsional. Fitur CloudWatch mana yang menampilkan key DynamoDB yang paling sering diakses dan paling sering terkena throttling?'
+    },
+    options: [
+      { en: 'Amazon CloudWatch Contributor Insights for DynamoDB', id: 'Amazon CloudWatch Contributor Insights for DynamoDB' },
+      { en: 'Amazon CloudWatch Synthetics', id: 'Amazon CloudWatch Synthetics' },
+      { en: 'AWS CodeBuild Test Reports', id: 'AWS CodeBuild Test Reports' },
+      { en: 'AWS Config Conformance Packs', id: 'AWS Config Conformance Packs' }
+    ],
+    answer: 0,
+    why: {
+      en: 'CloudWatch Contributor Insights for DynamoDB automatically surfaces the top-N most accessed and most throttled partition and sort keys in real time, making hot-key root cause analysis straightforward.',
+      id: 'CloudWatch Contributor Insights for DynamoDB otomatis menampilkan top-N partition key dan sort key yang paling sering diakses dan terkena throttling secara real-time, memudahkan identifikasi hot key.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'CloudWatch Synthetics monitors external URLs/APIs with canary scripts and cannot inspect DynamoDB partition key distribution.', id: 'CloudWatch Synthetics memantau endpoint eksternal, bukan distribusi key DynamoDB.' },
+      { en: 'CodeBuild Test Reports display CI unit test results.', id: 'CodeBuild Test Reports hanya menampilkan hasil unit test CI.' },
+      { en: 'AWS Config Conformance Packs audit compliance rules, not DynamoDB hot partition keys.', id: 'AWS Config Conformance Packs mengevaluasi kepatuhan konfigurasi, bukan hot key DynamoDB.' }
+    ],
+    keywords: [
+      ['hot partition keys', 'temukan key DynamoDB paling panas / sering di-throttle', 'CloudWatch Contributor Insights'],
+      ['most frequently accessed and most throttled DynamoDB keys', 'analisis top-N kontributor trafik', 'CloudWatch Contributor Insights for DynamoDB']
+    ],
+    tip: {
+      en: 'Identify top-N DynamoDB hot / throttled partition keys → CloudWatch Contributor Insights for DynamoDB.',
+      id: 'Temukan top-N hot / throttled partition keys di DynamoDB → CloudWatch Contributor Insights for DynamoDB.'
+    }
+  },
+  {
+    id: 'dva-d4-06',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An operations team wants out-of-the-box application performance monitoring (APM) dashboards in Amazon CloudWatch showing service-level latency, fault/error rates, dependency maps, and Service Level Objectives (SLOs) across its microservices without building custom dashboards from scratch. Which CloudWatch capability provides this?',
+      id: 'Tim operasi menginginkan dashboard application performance monitoring (APM) siap pakai di Amazon CloudWatch yang menampilkan latensi level layanan, tingkat fault/error, peta dependensi, dan Service Level Objectives (SLO) lintas microservice tanpa membangun dashboard kustom dari nol. Kapabilitas CloudWatch mana yang menyediakan ini?'
+    },
+    options: [
+      { en: 'CloudWatch Billing Alarms', id: 'CloudWatch Billing Alarms' },
+      { en: 'Amazon CloudWatch Application Signals', id: 'Amazon CloudWatch Application Signals' },
+      { en: 'Amazon S3 Storage Lens', id: 'Amazon S3 Storage Lens' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon CloudWatch Application Signals provides managed APM for AWS applications, automatically correlating standardized application metrics, traces, dependency maps, and SLO monitoring.',
+      id: 'Amazon CloudWatch Application Signals menyediakan APM terkelola untuk aplikasi AWS yang otomatis menampilkan metrik latensi/fault standar, trace, peta dependensi, dan pemantauan SLO.'
+    },
+    wrong: [
+      { en: 'Billing Alarms track estimated monthly AWS charges, not microservice APM/SLOs.', id: 'Billing Alarms hanya memantau estimasi biaya bulanan AWS, bukan APM/SLO.' },
+      { en: '', id: '' },
+      { en: 'S3 Storage Lens analyzes S3 storage usage and cost trends, not microservice APM.', id: 'S3 Storage Lens menganalisis pemakaian penyimpanan S3, bukan APM aplikasi.' },
+      { en: 'Trusted Advisor provides account best-practice checks rather than real-time APM SLO dashboards.', id: 'Trusted Advisor memberi rekomendasi best practice akun, bukan dashboard APM/SLO real-time.' }
+    ],
+    keywords: [
+      ['application performance monitoring (APM)', 'APM & SLO siap pakai di CloudWatch', 'CloudWatch Application Signals'],
+      ['Service Level Objectives (SLOs)', 'pantau kesehatan layanan, latensi & dependensi', 'CloudWatch Application Signals']
+    ],
+    tip: {
+      en: 'Managed CloudWatch APM with prebuilt latency/fault views, service maps, and SLOs → CloudWatch Application Signals.',
+      id: 'APM terkelola di CloudWatch dengan tampilan latensi/fault, peta layanan, dan SLO → CloudWatch Application Signals.'
+    }
+  },
+  {
+    id: 'dva-d4-07',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An AWS CodeDeploy EC2 deployment fails during the ApplicationStart lifecycle hook on one EC2 instance in an Auto Scaling Group. Where should the developer look FIRST to inspect the exact lifecycle script stdout/stderr failure message?',
+      id: 'Sebuah deployment EC2 AWS CodeDeploy gagal pada lifecycle hook ApplicationStart di satu instance EC2 dalam Auto Scaling Group. Di mana developer harus memeriksa PERTAMA KALI untuk melihat pesan error stdout/stderr skrip lifecycle yang tepat?'
+    },
+    options: [
+      { en: 'AWS CloudTrail Management Events', id: 'AWS CloudTrail Management Events' },
+      { en: 'Amazon Route 53 Resolver Query Logs', id: 'Amazon Route 53 Resolver Query Logs' },
+      { en: 'The CodeDeploy Deployment Details console (View Events for that instance) and the CodeDeploy agent/deployment logs on the instance (or streamed to CloudWatch Logs)', id: 'Konsol CodeDeploy Deployment Details (View Events pada instance tersebut) serta log CodeDeploy agent/deployment di instance (atau yang dialirkan ke CloudWatch Logs)' },
+      { en: 'Amazon S3 Access Analyzer', id: 'Amazon S3 Access Analyzer' }
+    ],
+    answer: 2,
+    why: {
+      en: 'CodeDeploy Deployment Details (View Events) reports the exact failing lifecycle hook and error snippet, while the CodeDeploy agent logs (/var/log/aws/codedeploy-agent/ and deployment-logs/codedeploy-agent-deployments.log, ideally shipped to CloudWatch Logs) contain the full script stdout/stderr.',
+      id: 'CodeDeploy Deployment Details (View Events) menampilkan hook yang gagal dan ringkasan error, sedangkan log CodeDeploy agent di instance (atau yang dikirim ke CloudWatch Logs) berisi stdout/stderr lengkap skripnya.'
+    },
+    wrong: [
+      { en: 'CloudTrail logs AWS API calls (like CreateDeployment), not EC2 shell script stdout/stderr.', id: 'CloudTrail hanya mencatat panggilan API AWS, bukan stdout/stderr skrip di dalam EC2.' },
+      { en: 'Route 53 query logs record DNS lookups, not CodeDeploy script failures.', id: 'Log query Route 53 mencatat lookup DNS, bukan kegagalan skrip CodeDeploy.' },
+      { en: '', id: '' },
+      { en: 'S3 Access Analyzer checks bucket permissions, not EC2 deployment hook scripts.', id: 'S3 Access Analyzer memeriksa izin bucket S3, bukan skrip deployment EC2.' }
+    ],
+    keywords: [
+      ['CodeDeploy EC2 deployment fails during the ApplicationStart', 'troubleshooting kegagalan hook deployment', 'CodeDeploy View Events + agent/deployment logs'],
+      ['exact lifecycle script stdout/stderr failure message', 'log output layanan deployment', 'CodeDeploy agent logs / CloudWatch Logs']
+    ],
+    tip: {
+      en: 'Troubleshoot deployment failures via service output logs: CFN Events, CodeBuild logs, CodeDeploy View Events + agent logs.',
+      id: 'Debug kegagalan deploy lewat log output layanannya: CFN Events, CodeBuild logs, CodeDeploy View Events + agent logs.'
+    }
+  },
+  {
+    id: 'dva-d4-08',
+    domain: 4,
+    task: '4.1',
+    q: {
+      en: 'An AWS CloudFormation stack update fails and rolls back with ROLLBACK_COMPLETE. A developer opens the CloudFormation Events tab and sees 25 events. How should the developer identify the true root cause of the failure?',
+      id: 'Update stack AWS CloudFormation gagal dan melakukan rollback dengan status ROLLBACK_COMPLETE. Seorang developer membuka tab CloudFormation Events dan melihat 25 event. Bagaimana developer menemukan akar masalah sebenarnya dari kegagalan tersebut?'
+    },
+    options: [
+      { en: 'Read only the very latest event at the top (ROLLBACK_COMPLETE).', id: 'Baca hanya event paling baru di paling atas (ROLLBACK_COMPLETE).' },
+      { en: 'Delete the stack immediately so CloudFormation prints the root cause afterward.', id: 'Hapus stack segera agar CloudFormation mencetak akar masalah setelahnya.' },
+      { en: 'Run aws sts get-caller-identity to view stack resource errors.', id: 'Jalankan aws sts get-caller-identity untuk melihat error resource stack.' },
+      { en: 'Scroll down in the CloudFormation Events tab to locate the FIRST resource event marked CREATE_FAILED or UPDATE_FAILED (chronologically earliest failure) and read its Status Reason.', id: 'Gulir ke bawah di tab CloudFormation Events untuk mencari event resource PERTAMA berstatus CREATE_FAILED atau UPDATE_FAILED (kegagalan paling awal secara kronologis) lalu baca kolom Status Reason-nya.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'CloudFormation Events are listed newest-first. Because one failing resource triggers cascading cancellations and rollback events above it, the true root cause is the earliest (first chronologically) CREATE_FAILED or UPDATE_FAILED event and its Status Reason.',
+      id: 'Tab CloudFormation Events diurutkan dari yang terbaru. Karena satu kegagalan memicu rentetan pembatalan dan rollback di atasnya, akar masalah sejatinya adalah event CREATE_FAILED atau UPDATE_FAILED yang paling awal secara kronologis beserta Status Reason-nya.'
+    },
+    wrong: [
+      { en: 'The top ROLLBACK_COMPLETE event only confirms rollback finished and hides the original resource error.', id: 'Event paling atas ROLLBACK_COMPLETE hanya menandakan rollback selesai, bukan penyebab awalnya.' },
+      { en: 'Deleting a stack removes it rather than revealing a clearer error than the Events tab already has.', id: 'Menghapus stack tidak memberi info lebih jelas daripada membaca tab Events.' },
+      { en: 'sts get-caller-identity returns caller ARN/account and does not show CloudFormation stack errors.', id: 'sts get-caller-identity hanya menampilkan identitas pemanggil, bukan error CloudFormation.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['CloudFormation stack update fails', 'troubleshoot error deployment IaC', 'Tab CloudFormation Events'],
+      ['true root cause of the failure', 'cari kegagalan pertama secara kronologis', 'Event pertama CREATE_FAILED / UPDATE_FAILED + Status Reason']
+    ],
+    tip: {
+      en: 'CloudFormation failure root cause → find the EARLIEST CREATE_FAILED / UPDATE_FAILED event in the Events tab.',
+      id: 'Akar masalah kegagalan CloudFormation → cari event CREATE_FAILED / UPDATE_FAILED PALING AWAL di tab Events.'
+    }
+  },
+  {
+    id: 'dva-d4-09',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An order-processing API instrumented with AWS X-Ray needs to let engineers filter and search traces in the X-Ray console by customerId and orderTier, while also attaching a large nested shopping-cart debug JSON payload that does NOT need to be searchable. How should these two pieces of data be recorded in X-Ray?',
+      id: 'API pemrosesan pesanan yang diinstrumentasi dengan AWS X-Ray perlu memungkinkan engineer memfilter dan mencari trace di konsol X-Ray berdasarkan customerId dan orderTier, sekaligus menyertakan payload JSON debug keranjang belanja bersarang yang TIDAK perlu dicari. Bagaimana kedua data ini harus dicatat di X-Ray?'
+    },
+    options: [
+      { en: 'Record customerId and orderTier as X-Ray Annotations (indexed and filterable), and record the large nested cart JSON as X-Ray Metadata (not indexed).', id: 'Catat customerId dan orderTier sebagai X-Ray Annotations (diindeks dan bisa difilter), lalu catat JSON keranjang besar tersebut sebagai X-Ray Metadata (tidak diindeks).' },
+      { en: 'Record customerId and orderTier as X-Ray Metadata, and record the nested cart JSON as X-Ray Annotations.', id: 'Catat customerId dan orderTier sebagai X-Ray Metadata, lalu catat JSON keranjang sebagai X-Ray Annotations.' },
+      { en: 'Store both inside X-Ray Sampling Rules.', id: 'Simpan keduanya di dalam X-Ray Sampling Rules.' },
+      { en: 'Write both only to /tmp on the server because X-Ray cannot attach custom key-value data.', id: 'Tulis keduanya hanya ke /tmp di server karena X-Ray tidak bisa menampung data key-value kustom.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'In AWS X-Ray, Annotations are simple key-value pairs that ARE indexed for filter expressions (e.g., annotation.customerId = "c-42"), whereas Metadata holds arbitrary nested JSON for inspection when viewing a trace and is NOT indexed.',
+      id: 'Di AWS X-Ray, Annotations adalah pasangan key-value yang DIINDEKS sehingga bisa difilter/dicari, sedangkan Metadata menyimpan JSON bebas untuk dilihat saat membuka trace dan TIDAK diindeks.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Metadata is NOT indexed and cannot be used in X-Ray trace filter queries, and Annotations only accept primitive values (string/number/boolean), not large nested JSON.', id: 'Metadata TIDAK diindeks sehingga tidak bisa dicari di filter trace, dan Annotations hanya menerima nilai sederhana bukan JSON bersarang besar.' },
+      { en: 'Sampling Rules decide what percentage of requests get traced, not per-request attributes.', id: 'Sampling Rules hanya menentukan persentase request yang di-trace.' },
+      { en: 'X-Ray explicitly supports custom Annotations and Metadata on segments and subsegments.', id: 'X-Ray secara native mendukung Annotations dan Metadata pada segments/subsegments.' }
+    ],
+    keywords: [
+      ['filter and search traces in the X-Ray console', 'diindeks & bisa difilter di X-Ray', 'X-Ray Annotations'],
+      ['large nested shopping-cart debug JSON payload that does NOT need to be searchable', 'tidak diindeks, hanya info debug', 'X-Ray Metadata']
+    ],
+    tip: {
+      en: 'X-Ray: Annotations = indexed & searchable/filterable. Metadata = NOT indexed (arbitrary debug JSON).',
+      id: 'X-Ray: Annotations = diindeks & bisa difilter. Metadata = TIDAK diindeks (JSON debug tambahan).'
+    }
+  },
+  {
+    id: 'dva-d4-10',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A developer is starting a brand-new set of distributed microservices on AWS (Lambda + ECS) and wants to instrument traces and metrics using the vendor-neutral open standard currently recommended by AWS for new instrumentation, while still exporting traces to AWS X-Ray and metrics to Amazon CloudWatch. What should they use?',
+      id: 'Seorang developer memulai serangkaian microservice terdistribusi baru di AWS (Lambda + ECS) dan ingin menginstrumentasi traces dan metrik memakai standar terbuka vendor-neutral yang saat ini direkomendasikan AWS untuk instrumentasi baru, sambil tetap mengirim trace ke AWS X-Ray dan metrik ke Amazon CloudWatch. Apa yang harus mereka gunakan?'
+    },
+    options: [
+      { en: 'Proprietary custom UDP log scripts writing to Amazon S3', id: 'Skrip log UDP kustom proprietary yang menulis ke Amazon S3' },
+      { en: 'OpenTelemetry with AWS Distro for OpenTelemetry (ADOT) SDKs/collectors', id: 'OpenTelemetry dengan SDK/collector AWS Distro for OpenTelemetry (ADOT)' },
+      { en: 'AWS CloudTrail Data Events only', id: 'AWS CloudTrail Data Events saja' },
+      { en: 'Amazon EventBridge Schema Registry', id: 'Amazon EventBridge Schema Registry' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS recommends OpenTelemetry—and provides the AWS-supported AWS Distro for OpenTelemetry (ADOT)—for new application instrumentation, seamlessly exporting traces to X-Ray and metrics to CloudWatch or Prometheus.',
+      id: 'AWS merekomendasikan OpenTelemetry (melalui AWS Distro for OpenTelemetry / ADOT) untuk instrumentasi aplikasi baru karena standar, vendor-neutral, dan bisa mengirim trace ke X-Ray serta metrik ke CloudWatch.'
+    },
+    wrong: [
+      { en: 'Custom UDP scripts to S3 do not provide distributed trace correlation or standardized observability.', id: 'Skrip UDP kustom ke S3 tidak memberi korelasi trace terdistribusi atau standar observabilitas.' },
+      { en: '', id: '' },
+      { en: 'CloudTrail Data Events audit AWS API calls and do not instrument application code spans/metrics.', id: 'CloudTrail Data Events mengaudit panggilan API AWS, bukan instrumentasi span/metrik kode.' },
+      { en: 'EventBridge Schema Registry manages event payload schemas, not distributed tracing/metrics.', id: 'EventBridge Schema Registry mengelola skema event, bukan tracing/metrik.' }
+    ],
+    keywords: [
+      ['vendor-neutral open standard currently recommended by AWS for new instrumentation', 'rekomendasi resmi AWS untuk instrumentasi baru', 'OpenTelemetry (ADOT)'],
+      ['exporting traces to AWS X-Ray and metrics to Amazon CloudWatch', 'collector & SDK standar', 'AWS Distro for OpenTelemetry (ADOT)']
+    ],
+    tip: {
+      en: 'AWS recommends OpenTelemetry (AWS Distro for OpenTelemetry / ADOT) for new distributed tracing & metrics instrumentation.',
+      id: 'AWS merekomendasikan OpenTelemetry (ADOT) untuk instrumentasi trace & metrik aplikasi baru.'
+    }
+  },
+  {
+    id: 'dva-d4-11',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A high-volume API on Amazon ECS traces 100% of incoming requests with AWS X-Ray, causing unexpectedly high X-Ray ingestion costs. Engineers want to capture 1 trace per second plus 5% of remaining traffic on normal routes, while still tracing 100% of requests to /checkout. How should they configure X-Ray?',
+      id: 'API bervolume tinggi di Amazon ECS melacak 100% request masuk dengan AWS X-Ray sehingga biaya X-Ray membengkak tak terduga. Engineer ingin merekam 1 trace per detik plus 5% sisa trafik pada route normal, sementara tetap melacak 100% request ke /checkout. Bagaimana mereka harus mengonfigurasi X-Ray?'
+    },
+    options: [
+      { en: 'Uninstall the X-Ray daemon from 95% of ECS tasks.', id: 'Copot X-Ray daemon dari 95% task ECS.' },
+      { en: 'Convert all X-Ray Segments into X-Ray Metadata.', id: 'Ubah semua X-Ray Segments menjadi X-Ray Metadata.' },
+      { en: 'Configure AWS X-Ray Sampling Rules (a high-priority rule matching URL path /checkout with 100% rate, and a lower-priority default rule with reservoir 1/s and fixed rate 5%).', id: 'Konfigurasikan AWS X-Ray Sampling Rules (aturan prioritas tinggi untuk URL path /checkout dengan rate 100%, dan aturan default prioritas lebih rendah dengan reservoir 1/dtk dan fixed rate 5%).' },
+      { en: 'Lower CloudWatch Logs retention to 1 day.', id: 'Turunkan retensi CloudWatch Logs menjadi 1 hari.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS X-Ray Sampling Rules control how many requests are recorded using a reservoir (minimum traces/second) and fixed percentage rate, and can match specific URL paths (like /checkout at 100%) without changing code.',
+      id: 'AWS X-Ray Sampling Rules mengatur jumlah request yang direkam lewat reservoir (minimal trace/detik) dan persentase tetap, serta dapat dibedakan per URL path (mis. /checkout 100%) tanpa ubah kode.'
+    },
+    wrong: [
+      { en: 'Removing the daemon from most tasks would drop 95% of /checkout traces as well.', id: 'Mencopot daemon dari sebagian besar task ikut menghilangkan 95% trace /checkout.' },
+      { en: 'Segments are fundamental trace units and cannot be converted into Metadata to save sampling costs.', id: 'Segment adalah unit dasar trace dan tidak bisa diubah menjadi Metadata untuk menghemat sampling.' },
+      { en: '', id: '' },
+      { en: 'CloudWatch Logs retention does not affect X-Ray trace ingestion volume or cost.', id: 'Retensi CloudWatch Logs tidak memengaruhi volume maupun biaya X-Ray.' }
+    ],
+    keywords: [
+      ['1 trace per second plus 5% of remaining traffic', 'reservoir + fixed rate di X-Ray', 'X-Ray Sampling Rules'],
+      ['100% of requests to /checkout', 'aturan sampling per URL path', 'AWS X-Ray Sampling Rules']
+    ],
+    tip: {
+      en: 'Control X-Ray trace volume/cost or trace critical paths at 100% → X-Ray Sampling Rules (reservoir + fixed rate).',
+      id: 'Atur biaya/volume trace X-Ray atau trace path kritis 100% → X-Ray Sampling Rules.'
+    }
+  },
+  {
+    id: 'dva-d4-12',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A financial trading service needs to emit a custom latency metric every 1 second so operations can detect micro-bursts and trigger alarms within seconds instead of waiting for standard 1-minute metric intervals. How should the developer publish this metric to CloudWatch?',
+      id: 'Layanan trading keuangan perlu mengirim custom metric latensi setiap 1 detik agar tim operasi bisa mendeteksi lonjakan singkat dan memicu alarm dalam hitungan detik alih-alih menunggu interval standar 1 menit. Bagaimana developer harus mengirim metrik ini ke CloudWatch?'
+    },
+    options: [
+      { en: 'Standard CloudWatch PutMetricData with StorageResolution set to 60.', id: 'CloudWatch PutMetricData standar dengan StorageResolution bernilai 60.' },
+      { en: 'AWS CloudTrail Insights.', id: 'AWS CloudTrail Insights.' },
+      { en: 'Amazon S3 Server Access Logging.', id: 'Amazon S3 Server Access Logging.' },
+      { en: 'CloudWatch High-Resolution Custom Metrics by calling PutMetricData with StorageResolution set to 1 (1-second granularity) and creating a high-resolution CloudWatch Alarm.', id: 'CloudWatch High-Resolution Custom Metrics dengan memanggil PutMetricData berparameter StorageResolution = 1 (granularitas 1 detik) lalu membuat CloudWatch Alarm beresolusi tinggi.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'CloudWatch supports High-Resolution Custom Metrics down to 1-second granularity by specifying StorageResolution=1 in PutMetricData, allowing sub-minute alarms (e.g., 10-second or 30-second periods).',
+      id: 'CloudWatch mendukung High-Resolution Custom Metrics hingga granularitas 1 detik lewat StorageResolution=1 pada PutMetricData, memungkinkan alarm sub-menit (mis. evaluasi tiap 10 atau 30 detik).'
+    },
+    wrong: [
+      { en: 'StorageResolution=60 is standard 1-minute resolution and cannot track 1-second micro-bursts.', id: 'StorageResolution=60 adalah resolusi standar 1 menit, bukan 1 detik.' },
+      { en: 'CloudTrail Insights detects unusual AWS API call rates, not 1-second custom trading latency metrics.', id: 'CloudTrail Insights mendeteksi anomali panggilan API AWS, bukan metrik latensi 1 detik.' },
+      { en: 'S3 Server Access Logs are best-effort delayed logs, not 1-second metrics.', id: 'S3 Server Access Logs dikirim dengan jeda best-effort, bukan metrik 1 detik.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['custom latency metric every 1 second', 'metrik kustom beresolusi tinggi (1 detik)', 'PutMetricData StorageResolution=1'],
+      ['trigger alarms within seconds', 'alarm sub-menit', 'High-Resolution Custom Metrics']
+    ],
+    tip: {
+      en: 'Sub-minute / 1-second custom metrics → CloudWatch PutMetricData with StorageResolution=1.',
+      id: 'Custom metrics sub-menit / 1 detik → CloudWatch PutMetricData dengan StorageResolution=1.'
+    }
+  },
+  {
+    id: 'dva-d4-13',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A legacy Java service writes unstructured plain-text lines containing "PAYMENT_DECLINED" to a CloudWatch Log Group and cannot be modified immediately. The team wants to track the rate of "PAYMENT_DECLINED" occurrences on a dashboard and send an alert email whenever more than 20 occur in 5 minutes. What is the FASTEST no-code-change solution?',
+      id: 'Layanan Java legacy menulis baris teks polos berisi "PAYMENT_DECLINED" ke CloudWatch Log Group dan belum bisa diubah kodenya sekarang. Tim ingin memantau laju kemunculan "PAYMENT_DECLINED" di dashboard dan mengirim email alert jika terjadi lebih dari 20 kali dalam 5 menit. Apa solusi TERCEPAT tanpa ubah kode?'
+    },
+    options: [
+      { en: 'Create a CloudWatch Logs Metric Filter matching "PAYMENT_DECLINED" to publish a custom CloudWatch Metric, then attach a CloudWatch Alarm (> 20 in 5 min) that notifies an Amazon SNS topic.', id: 'Buat CloudWatch Logs Metric Filter yang mencocokkan "PAYMENT_DECLINED" untuk menerbitkan custom CloudWatch Metric, lalu pasang CloudWatch Alarm (> 20 dalam 5 menit) yang mengirim notifikasi ke topik Amazon SNS.' },
+      { en: 'Export the Log Group to Amazon S3 once a day and query it in Athena.', id: 'Ekspor Log Group ke Amazon S3 sekali sehari lalu query dengan Athena.' },
+      { en: 'Instrument the Java service with AWS X-Ray Annotations.', id: 'Instrumentasi layanan Java tersebut dengan AWS X-Ray Annotations.' },
+      { en: 'Enable CloudFormation Drift Detection on the EC2 instance.', id: 'Aktifkan CloudFormation Drift Detection pada instance EC2.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'CloudWatch Logs Metric Filters extract numeric metrics directly from incoming log patterns in real time with zero code changes, which can immediately be graphed and wired to a CloudWatch Alarm → Amazon SNS.',
+      id: 'CloudWatch Logs Metric Filters langsung mengubah pola teks di log menjadi metrik CloudWatch secara real-time tanpa ubah kode, lalu bisa langsung digrafikkan dan dihubungkan ke CloudWatch Alarm → Amazon SNS.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Exporting to S3 once daily cannot alert within 5 minutes.', id: 'Ekspor ke S3 sekali sehari tidak bisa memberi alert dalam 5 menit.' },
+      { en: 'Instrumenting the legacy service requires code changes, which the scenario rules out.', id: 'Instrumentasi X-Ray mengharuskan perubahan kode, padahal kode belum bisa diubah.' },
+      { en: 'CloudFormation Drift Detection checks IaC drift, not application log patterns.', id: 'CloudFormation Drift Detection hanya memeriksa drift IaC, bukan teks log aplikasi.' }
+    ],
+    keywords: [
+      ['cannot be modified immediately', 'tanpa ubah kode aplikasi legacy', 'CloudWatch Logs Metric Filter'],
+      ['more than 20 occur in 5 minutes', 'ubah teks log jadi metrik lalu pasang alarm', 'Metric Filter + CloudWatch Alarm → SNS']
+    ],
+    tip: {
+      en: 'Turn existing log text patterns into real-time metrics/alarms with zero code changes → CloudWatch Logs Metric Filter + Alarm → SNS.',
+      id: 'Ubah pola teks log eksisting jadi metrik & alarm real-time tanpa ubah kode → CloudWatch Logs Metric Filter + Alarm → SNS.'
+    }
+  },
+  {
+    id: 'dva-d4-14',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A developer enables Active Tracing on an AWS Lambda function and instruments downstream DynamoDB calls using the X-Ray SDK / ADOT, yet NO traces appear in the AWS X-Ray console. What is the MOST likely missing configuration?',
+      id: 'Seorang developer mengaktifkan Active Tracing pada fungsi AWS Lambda dan menginstrumentasi panggilan DynamoDB hilir memakai X-Ray SDK / ADOT, tetapi TIDAK ADA trace yang muncul di konsol AWS X-Ray. Konfigurasi apa yang PALING mungkin masih kurang?'
+    },
+    options: [
+      { en: 'The developer forgot to install and run an EC2 X-Ray daemon manually inside the Lambda zip package.', id: 'Developer lupa memasang dan menjalankan X-Ray daemon EC2 secara manual di dalam file zip Lambda.' },
+      { en: 'The Lambda execution role is missing X-Ray write permissions (such as xray:PutTraceSegments and xray:PutTelemetryRecords, e.g. AWSXRayDaemonWriteAccess).', id: 'IAM execution role Lambda belum memiliki izin tulis X-Ray (seperti xray:PutTraceSegments dan xray:PutTelemetryRecords, mis. AWSXRayDaemonWriteAccess).' },
+      { en: 'Lambda Active Tracing only works when the function is attached to a VPC.', id: 'Lambda Active Tracing hanya bekerja jika fungsi terhubung ke VPC.' },
+      { en: 'X-Ray requires DynamoDB Accelerator (DAX) to be enabled.', id: 'X-Ray mewajibkan DynamoDB Accelerator (DAX) aktif.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Lambda automatically runs the X-Ray daemon when Active Tracing is turned on, but the Lambda IAM execution role MUST have xray:PutTraceSegments and xray:PutTelemetryRecords permissions to send trace segments to X-Ray.',
+      id: 'AWS Lambda otomatis menjalankan X-Ray daemon saat Active Tracing dinyalakan, tetapi IAM execution role Lambda WAJIB memiliki izin xray:PutTraceSegments dan xray:PutTelemetryRecords agar trace bisa dikirim.'
+    },
+    wrong: [
+      { en: 'Unlike EC2/ECS (where you run the X-Ray daemon / ADOT collector), Lambda manages the X-Ray daemon automatically.', id: 'Berbeda dari EC2/ECS, Lambda menjalankan X-Ray daemon secara otomatis.' },
+      { en: '', id: '' },
+      { en: 'Lambda Active Tracing works both inside and outside a VPC.', id: 'Lambda Active Tracing bekerja baik di dalam maupun di luar VPC.' },
+      { en: 'X-Ray has no dependency on DynamoDB DAX.', id: 'X-Ray tidak bergantung pada DynamoDB DAX.' }
+    ],
+    keywords: [
+      ['enables Active Tracing on an AWS Lambda function', 'daemon otomatis di Lambda, cek izin IAM', 'xray:PutTraceSegments & xray:PutTelemetryRecords'],
+      ['NO traces appear in the AWS X-Ray console', 'izin IAM execution role kurang', 'AWSXRayDaemonWriteAccess']
+    ],
+    tip: {
+      en: 'X-Ray traces missing: on Lambda check execution role (xray:PutTraceSegments / PutTelemetryRecords); on EC2/ECS also check X-Ray Daemon / ADOT sidecar.',
+      id: 'Trace X-Ray tidak muncul: di Lambda cek izin role (PutTraceSegments/PutTelemetryRecords); di EC2/ECS cek juga X-Ray Daemon / ADOT.'
+    }
+  },
+  {
+    id: 'dva-d4-15',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'A microservice running on Amazon EKS takes 15 seconds after container startup to load an in-memory pricing cache and connect to RDS. Without extra configuration, Kubernetes immediately routes live traffic to newly started pods, causing HTTP 500 errors for the first 15 seconds. Which Kubernetes/EKS probe fixes this?',
+      id: 'Sebuah microservice di Amazon EKS membutuhkan 15 detik setelah startup container untuk memuat cache harga ke memori dan terhubung ke RDS. Tanpa konfigurasi tambahan, Kubernetes langsung mengarahkan trafik live ke pod baru sehingga terjadi error HTTP 500 selama 15 detik pertama. Probe Kubernetes/EKS mana yang memperbaiki ini?'
+    },
+    options: [
+      { en: 'Disable all health checks so pods stay online immediately.', id: 'Matikan semua health check agar pod langsung online.' },
+      { en: 'Use only a liveness probe set to fail at 5 seconds so Kubernetes restarts the pod in a loop.', id: 'Gunakan hanya liveness probe yang gagal di detik ke-5 agar Kubernetes me-restart pod berulang kali.' },
+      { en: 'Configure a readiness probe (on a /ready endpoint that returns 200 only after cache and DB connections initialize) so traffic is withheld until the pod is truly ready.', id: 'Konfigurasikan readiness probe (pada endpoint /ready yang mengembalikan 200 hanya setelah cache dan koneksi DB siap) sehingga trafik ditahan sampai pod benar-benar siap.' },
+      { en: 'Enable X-Ray Sampling Rules on the pod.', id: 'Aktifkan X-Ray Sampling Rules pada pod.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'A Kubernetes readiness probe signals when a container is ready to receive traffic; until the readiness probe succeeds, the Service/ALB excludes the pod from endpoints without restarting it (unlike a liveness probe, which restarts unhealthy containers).',
+      id: 'Readiness probe memberi tahu kapan container siap menerima trafik; selama readiness probe belum 200, trafik ditahan tanpa me-restart pod (berbeda dengan liveness probe yang me-restart container yang macet).'
+    },
+    wrong: [
+      { en: 'Disabling health checks sends traffic immediately to uninitialized pods and worsens 500 errors.', id: 'Mematikan health check langsung mengirim trafik ke pod yang belum siap dan memperparah error 500.' },
+      { en: 'A failing liveness probe kills and restarts the pod before its 15-second warmup finishes (CrashLoopBackOff).', id: 'Liveness probe yang gagal di detik ke-5 akan terus membunuh dan me-restart pod sebelum selesai warmup.' },
+      { en: '', id: '' },
+      { en: 'X-Ray Sampling Rules control tracing, not pod traffic readiness.', id: 'X-Ray Sampling Rules hanya mengatur tracing, bukan kesiapan trafik pod.' }
+    ],
+    keywords: [
+      ['15 seconds after container startup', 'tahan trafik sampai inisialisasi selesai', 'Readiness probe'],
+      ['routes live traffic to newly started pods', 'bedakan readiness probe vs liveness probe', 'EKS / Kubernetes readiness probe']
+    ],
+    tip: {
+      en: 'Hold traffic until warmup/DB init completes → Readiness probe. Restart hung/deadlocked container → Liveness probe.',
+      id: 'Tahan trafik sampai warmup selesai → Readiness probe. Restart container yang macet/hang → Liveness probe.'
+    }
+  },
+  {
+    id: 'dva-d4-16',
+    domain: 4,
+    task: '4.2',
+    q: {
+      en: 'An engineering lead explains to new developers why the team invests in structured JSON logging with correlation IDs, custom metrics, AND distributed tracing together, rather than only setting CPU alarms. How do logging, monitoring, and observability differ?',
+      id: 'Seorang engineering lead menjelaskan kepada developer baru mengapa tim berinvestasi pada structured JSON logging dengan correlation ID, custom metrics, DAN distributed tracing bersamaan, bukan sekadar memasang alarm CPU. Apa perbedaan antara logging, monitoring, dan observability?'
+    },
+    options: [
+      { en: 'Logging, monitoring, and observability are identical synonyms for CloudWatch Alarms.', id: 'Logging, monitoring, dan observability adalah sinonim identik untuk CloudWatch Alarms.' },
+      { en: 'Monitoring replaces the need for application logs and distributed traces.', id: 'Monitoring menggantikan kebutuhan akan log aplikasi dan distributed traces.' },
+      { en: 'Observability only applies to monolithic EC2 servers, whereas logging only applies to Lambda.', id: 'Observability hanya berlaku untuk server EC2 monolitik, sedangkan logging hanya untuk Lambda.' },
+      { en: 'Logging records discrete application events; monitoring tracks predefined metrics and alarms for known failure modes; observability combines logs, metrics, and traces so engineers can diagnose novel, unknown failure modes from system outputs.', id: 'Logging mencatat event aplikasi diskret; monitoring memantau metrik & alarm untuk kondisi gagal yang sudah diketahui; observability menggabungkan logs, metrics, dan traces agar engineer bisa mendiagnosis kegagalan baru yang tak terduga.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Logging captures discrete events, monitoring tracks known thresholds/dashboards/alarms, and observability unifies logs + metrics + traces (the three pillars) so teams can ask arbitrary questions to diagnose unknown-unknown production failures.',
+      id: 'Logging mencatat event diskret, monitoring memantau metrik & alarm kondisi yang sudah diketahui, dan observability menyatukan tiga pilar (logs + metrics + traces) agar tim bisa melacak akar kegagalan tak terduga.'
+    },
+    wrong: [
+      { en: 'Each term represents a distinct layer of operational visibility rather than being identical to CloudWatch Alarms.', id: 'Ketiganya punya peran berbeda dan bukan sekadar sinonim CloudWatch Alarms.' },
+      { en: 'Monitoring alone tells you WHAT broke on known metrics, not WHY across distributed microservices without logs and traces.', id: 'Monitoring saja hanya menunjukkan APA yang melewati ambang batas, bukan MENGAPA tanpa logs dan traces.' },
+      { en: 'Observability is especially vital for distributed serverless and microservice architectures, not only monolithic EC2.', id: 'Observability justru sangat krusial bagi arsitektur microservice & serverless terdistribusi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['How do logging, monitoring, and observability differ', 'tiga pilar observabilitas', 'Logs (event) · Monitoring (known metrics/alarms) · Observability (logs+metrics+traces untuk unknown issues)'],
+      ['structured JSON logging with correlation IDs', 'mudahkan korelasi antar microservice', 'Observability']
+    ],
+    tip: {
+      en: 'Logging = events; Monitoring = known metrics & alarms; Observability = logs + metrics + traces to explain unknown failures.',
+      id: 'Logging = event; Monitoring = metrik & alarm kondisi diketahui; Observability = logs + metrics + traces untuk melacak masalah tak terduga.'
+    }
+  },
+  {
+    id: 'dva-d4-17',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An Amazon SNS topic receives 50,000 order events per minute of many types ("created", "shipped", "cancelled", "refunded"). A subscribed Lambda function only needs to process "refunded" events (2% of traffic), yet currently it is invoked 50,000 times/minute and discards 98% inside code, inflating Lambda costs. What is the BEST optimization?',
+      id: 'Sebuah topik Amazon SNS menerima 50.000 event pesanan per menit dari berbagai tipe ("created", "shipped", "cancelled", "refunded"). Fungsi Lambda berlangganan hanya perlu memproses event "refunded" (2% trafik), namun saat ini tetap dipanggil 50.000 kali/menit dan membuang 98% di dalam kode sehingga biaya Lambda membengkak. Apa optimasi TERBAIK?'
+    },
+    options: [
+      { en: 'Attach an Amazon SNS Subscription Filter Policy (attribute-based or payload-based) matching only eventType = "refunded" so SNS drops the other 98% before invoking Lambda.', id: 'Pasang Amazon SNS Subscription Filter Policy (berbasis atribut atau payload) yang hanya mencocokkan eventType = "refunded" sehingga SNS membuang 98% sisanya sebelum memanggil Lambda.' },
+      { en: 'Increase the Lambda memory to 10,240 MB so it discards the 98% faster.', id: 'Naikkan memori Lambda menjadi 10.240 MB agar membuang 98% pesan lebih cepat.' },
+      { en: 'Switch SNS to SQS Short Polling.', id: 'Ganti SNS menjadi SQS Short Polling.' },
+      { en: 'Enable X-Ray Active Tracing to filter out non-refunded messages.', id: 'Aktifkan X-Ray Active Tracing untuk menyaring pesan non-refunded.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'SNS Subscription Filter Policies (filtering on message attributes or JSON message body/payload) filter messages at the SNS subscription layer so Lambda is invoked ONLY for matching "refunded" messages, cutting invocations and costs by 98%.',
+      id: 'SNS Subscription Filter Policies (berbasis atribut pesan atau payload JSON) menyaring pesan di sisi SNS sehingga Lambda HANYA dipanggil untuk pesan "refunded", memangkas invokasi dan biaya hingga 98%.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Raising Lambda memory still pays for 50,000 invocations/minute instead of eliminating the unneeded 98%.', id: 'Menaikkan memori Lambda tetap membayar 50.000 invokasi/menit alih-alih menghilangkan 98% panggilan sia-sia.' },
+      { en: 'SQS Short Polling increases polling cost and still delivers all messages unless filtered.', id: 'SQS Short Polling justru menambah biaya polling.' },
+      { en: 'X-Ray traces requests; it does not filter SNS deliveries.', id: 'X-Ray hanya melacak request, tidak menyaring pengiriman SNS.' }
+    ],
+    keywords: [
+      ['only needs to process "refunded" events (2% of traffic)', 'buang 98% event tak relevan sebelum memanggil Lambda', 'SNS Subscription Filter Policy'],
+      ['Amazon SNS topic', 'filter berbasis atribut atau payload', 'SNS Subscription Filter Policy']
+    ],
+    tip: {
+      en: 'Stop Lambda from being invoked for irrelevant SNS messages → SNS Subscription Filter Policy (attribute- or payload-based).',
+      id: 'Cegah Lambda dipanggil untuk pesan SNS tak relevan → SNS Subscription Filter Policy (atribut atau payload).'
+    }
+  },
+  {
+    id: 'dva-d4-18',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An AWS Lambda function reads records from a DynamoDB Stream via an Event Source Mapping, but it only cares about INSERT events where status = "PRIORITY". Currently Lambda gets invoked for every MODIFY and normal INSERT event, causing unnecessary execution costs. How can the developer filter events BEFORE Lambda is invoked?',
+      id: 'Fungsi AWS Lambda membaca record dari DynamoDB Stream lewat Event Source Mapping, tetapi hanya peduli pada event INSERT dengan status = "PRIORITY". Saat ini Lambda dipanggil untuk setiap event MODIFY dan INSERT biasa sehingga menimbulkan biaya eksekusi tak perlu. Bagaimana developer menyaring event SEBELUM Lambda dipanggil?'
+    },
+    options: [
+      { en: 'Write an if-statement at the top of the Lambda handler to return early.', id: 'Tulis pernyataan if di baris awal handler Lambda untuk segera return.' },
+      { en: 'Configure Lambda Event Source Mapping Event Filtering (FilterCriteria) matching eventName = INSERT and status = PRIORITY so non-matching records are discarded before invocation.', id: 'Konfigurasikan Lambda Event Source Mapping Event Filtering (FilterCriteria) yang mencocokkan eventName = INSERT dan status = PRIORITY agar record tak cocok dibuang sebelum invokasi.' },
+      { en: 'Enable Bisect Batch on Function Error on the Event Source Mapping.', id: 'Aktifkan Bisect Batch on Function Error pada Event Source Mapping.' },
+      { en: 'Lower the DynamoDB table RCU to drop unwanted stream records.', id: 'Turunkan RCU tabel DynamoDB untuk membuang record stream tak diinginkan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Lambda Event Source Mapping Event Filtering (FilterCriteria) evaluates JSON filter patterns on SQS, Kinesis, and DynamoDB Streams records BEFORE invoking your Lambda function—saving invocations and compute cost.',
+      id: 'Lambda Event Source Mapping Event Filtering (FilterCriteria) mengevaluasi pola JSON pada record SQS, Kinesis, dan DynamoDB Streams SEBELUM memanggil fungsi Lambda—menghemat invokasi dan biaya compute.'
+    },
+    wrong: [
+      { en: 'Returning early in the handler still invokes and bills Lambda for every irrelevant stream record.', id: 'Return dini di handler tetap memicu dan menagih invokasi Lambda untuk setiap record tak relevan.' },
+      { en: '', id: '' },
+      { en: 'Bisect Batch on Function Error handles failing batches, not pre-invocation event filtering.', id: 'Bisect Batch on Function Error menangani kegagalan batch, bukan filter sebelum invokasi.' },
+      { en: 'Lowering table RCUs causes table read throttling and does not selectively filter DynamoDB Stream events.', id: 'Menurunkan RCU tabel memicu throttling baca, bukan menyaring event DynamoDB Stream.' }
+    ],
+    keywords: [
+      ['DynamoDB Stream via an Event Source Mapping', 'filter record SQS/Kinesis/DDB Streams sebelum invoke', 'Lambda ESM Event Filtering (FilterCriteria)'],
+      ['BEFORE Lambda is invoked', 'hemat invokasi & biaya compute', 'Event Source Mapping Event Filtering']
+    ],
+    tip: {
+      en: 'Filter SQS / Kinesis / DynamoDB Streams records BEFORE invoking Lambda → Event Source Mapping Event Filtering (FilterCriteria).',
+      id: 'Saring record SQS / Kinesis / DynamoDB Streams SEBELUM memanggil Lambda → Event Source Mapping Event Filtering.'
+    }
+  },
+  {
+    id: 'dva-d4-19',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A global product API sits behind Amazon CloudFront and returns localized responses depending on the incoming Accept-Language HTTP header (e.g., en-US, id-ID, ja-JP). Currently, users in Japan occasionally receive cached Indonesian responses. How should the developer fix caching while keeping a high cache hit ratio?',
+      id: 'API produk global berada di belakang Amazon CloudFront dan mengembalikan respons terlokalisasi tergantung header HTTP Accept-Language (mis. en-US, id-ID, ja-JP). Saat ini pengguna di Jepang sesekali menerima respons bahasa Indonesia dari cache. Bagaimana developer memperbaiki caching sambil menjaga cache hit ratio tetap tinggi?'
+    },
+    options: [
+      { en: 'Disable CloudFront caching completely on all routes.', id: 'Matikan caching CloudFront sepenuhnya di semua route.' },
+      { en: 'Configure CloudFront to include ALL incoming HTTP headers (including User-Agent and Cookie) in the cache key.', id: 'Konfigurasikan CloudFront untuk memasukkan SEMUA header HTTP (termasuk User-Agent dan Cookie) ke dalam cache key.' },
+      { en: 'Configure a CloudFront Cache Policy that includes ONLY the Accept-Language header in the cache key (and normalizes/whitelists supported values as needed).', id: 'Konfigurasikan CloudFront Cache Policy yang memasukkan HANYA header Accept-Language ke dalam cache key (dan batasi/normalisasi nilainya sesuai kebutuhan).' },
+      { en: 'Switch CloudFront to use Amazon S3 Glacier as the origin.', id: 'Ganti origin CloudFront ke Amazon S3 Glacier.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Adding ONLY the specific Accept-Language header to the CloudFront Cache Policy cache key caches distinct localized versions per language while preventing cache fragmentation from unrelated headers.',
+      id: 'Memasukkan HANYA header Accept-Language pada CloudFront Cache Policy membuat tiap bahasa punya entri cache terpisah tanpa memecah cache hit ratio akibat header lain yang tak relevan.'
+    },
+    wrong: [
+      { en: 'Disabling caching sends every request to the origin and destroys latency/cost benefits.', id: 'Mematikan cache mengirim semua request ke origin dan menghilangkan manfaat CDN.' },
+      { en: 'Including ALL headers (like unique User-Agent/Cookie values) causes severe cache fragmentation and collapses the cache hit ratio.', id: 'Memasukkan SEMUA header (seperti User-Agent/Cookie) menghancurkan cache hit ratio.' },
+      { en: '', id: '' },
+      { en: 'S3 Glacier is archival storage and cannot serve live localized API responses.', id: 'S3 Glacier adalah penyimpanan arsip, bukan origin API live.' }
+    ],
+    keywords: [
+      ['depending on the incoming Accept-Language HTTP header', 'cache terpisah berdasarkan header request tertentu', 'CloudFront Cache Policy'],
+      ['keeping a high cache hit ratio', 'masukkan HANYA header spesifik ke cache key', 'Cache key hanya menyertakan Accept-Language']
+    ],
+    tip: {
+      en: 'Cache per specific header/query string with high hit ratio → CloudFront Cache Policy including ONLY that header (never all headers).',
+      id: 'Cache per header/query spesifik dengan hit ratio tinggi → CloudFront Cache Policy hanya menyertakan header tersebut.'
+    }
+  },
+  {
+    id: 'dva-d4-20',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'An Amazon API Gateway REST API serves mostly read-only product pricing endpoints (GET /prices?currency=USD) that change at most once every 10 minutes. Backend Lambda invocations and DynamoDB reads are high. How can the developer offload repeated identical GET requests directly inside API Gateway?',
+      id: 'Amazon API Gateway REST API melayani endpoint harga produk yang sebagian besar read-only (GET /prices?currency=USD) dan berubah paling cepat sekali setiap 10 menit. Invokasi Lambda backend dan baca DynamoDB sangat tinggi. Bagaimana developer mengurangi beban request GET berulang langsung di dalam API Gateway?'
+    },
+    options: [
+      { en: 'Enable API Gateway Usage Plans with a 600-second burst limit.', id: 'Aktifkan API Gateway Usage Plans dengan batas burst 600 detik.' },
+      { en: 'Switch from REST API to WebSocket API.', id: 'Ubah dari REST API menjadi WebSocket API.' },
+      { en: 'Increase the Lambda timeout to 600 seconds.', id: 'Naikkan timeout Lambda menjadi 600 detik.' },
+      { en: 'Enable API Gateway stage caching (TTL configurable up to 3,600 s; default 300 s, e.g., set TTL to 600 s) and add the currency query string parameter as a cache key parameter.', id: 'Aktifkan API Gateway stage caching (TTL dapat diatur hingga 3.600 dtk; default 300 dtk, mis. setel 600 dtk) dan tambahkan query string parameter currency sebagai cache key parameter.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'API Gateway REST API stage caching (default TTL 300 s, max 3,600 s) serves cached responses directly without invoking Lambda or DynamoDB, and marking `currency` as a cache key parameter ensures USD and IDR are cached separately.',
+      id: 'API Gateway REST API stage caching (TTL default 300 dtk, maks 3.600 dtk) melayani respons langsung dari cache tanpa memanggil Lambda/DynamoDB, dan menjadikan `currency` sebagai cache key parameter memisahkan cache per mata uang.'
+    },
+    wrong: [
+      { en: 'Usage Plans throttle clients (returning 429) rather than caching responses.', id: 'Usage Plans hanya melakukan throttling (429), bukan caching respons.' },
+      { en: 'WebSocket APIs do not provide HTTP GET response caching.', id: 'WebSocket API tidak menyediakan response caching HTTP GET.' },
+      { en: 'Increasing Lambda timeout does not reduce invocation count or cache responses.', id: 'Menaikkan timeout Lambda tidak mengurangi jumlah invokasi maupun meng-cache respons.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['offload repeated identical GET requests directly inside API Gateway', 'caching bawaan REST API Gateway', 'API Gateway stage caching (300–3.600 dtk)'],
+      ['currency=USD', 'bedakan cache berdasarkan query parameter', 'Tambahkan currency sebagai cache key parameter']
+    ],
+    tip: {
+      en: 'API Gateway REST stage cache: default TTL 300 s, max 3,600 s; configure header/query cache key parameters.',
+      id: 'API Gateway REST stage cache: default TTL 300 dtk, maks 3.600 dtk; tambahkan parameter cache key untuk header/query.'
+    }
+  },
+  {
+    id: 'dva-d4-21',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A serverless Lambda function performs heavy JSON encryption/compression and currently runs at 256 MB memory taking 2,400 ms per invoke. The developer wants to systematically benchmark memory settings (256 MB, 512 MB, 1,024 MB, 2,048 MB) to find the optimal memory size that minimizes latency and total cost. What is the BEST approach?',
+      id: 'Sebuah fungsi Lambda serverless menjalankan enkripsi/kompresi JSON berat dan saat ini berjalan di memori 256 MB dengan waktu 2.400 ms per invokasi. Developer ingin menguji secara sistematis pengaturan memori (256 MB, 512 MB, 1.024 MB, 2.048 MB) untuk menemukan ukuran memori optimal yang meminimalkan latensi sekaligus total biaya. Apa pendekatan TERBAIK?'
+    },
+    options: [
+      { en: 'Profile the function across multiple memory tiers (e.g., using AWS Lambda Power Tuning) because CPU scales with memory—often making higher memory finish much faster at equal or lower total cost.', id: 'Lakukan profiling fungsi lintas beberapa tingkat memori (mis. memakai AWS Lambda Power Tuning) karena CPU ikut naik bersama memori—sering membuat memori lebih besar selesai jauh lebih cepat dengan biaya total sama atau lebih murah.' },
+      { en: 'Always lock every Lambda function to 128 MB because minimum memory always guarantees the lowest total bill.', id: 'Selalu kunci setiap fungsi Lambda di 128 MB karena memori terkecil selalu menjamin tagihan termurah.' },
+      { en: 'Increase /tmp storage to 10 GB to benchmark CPU speed.', id: 'Naikkan storage /tmp menjadi 10 GB untuk menguji kecepatan CPU.' },
+      { en: 'Set Reserved Concurrency to 1 to measure single-request memory efficiency.', id: 'Setel Reserved Concurrency ke 1 untuk mengukur efisiensi memori satu request.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Because Lambda bills by GB-seconds and allocates proportional vCPU with memory, a CPU-bound function at 1,024 MB can run 4×+ faster than at 256 MB—yielding dramatically lower latency for the same or lower total price. Tools like AWS Lambda Power Tuning automate this profiling.',
+      id: 'Karena Lambda menagih per GB-detik dan vCPU naik proporsional dengan memori, fungsi CPU-bound di 1.024 MB bisa selesai 4× lebih cepat daripada 256 MB sehingga latensi turun tajam dengan biaya sama atau lebih rendah. AWS Lambda Power Tuning mengotomasi pengujian ini.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: '128 MB gives the smallest vCPU fraction and often costs MORE overall for CPU-bound work because execution takes much longer.', id: '128 MB memberi vCPU paling kecil dan sering kali justru lebih MAHAL untuk beban CPU-bound karena durasinya membengkak.' },
+      { en: '/tmp disk size has no effect on vCPU allocation.', id: 'Ukuran disk /tmp tidak memengaruhi alokasi vCPU.' },
+      { en: 'Reserved Concurrency caps parallel invocations and does not tune single-invocation memory/CPU balance.', id: 'Reserved Concurrency membatasi jumlah invokasi paralel, bukan men-tuning rasio memori/CPU.' }
+    ],
+    keywords: [
+      ['heavy JSON encryption/compression', 'beban CPU-bound di Lambda', 'Profil memori (CPU ikut naik dengan RAM)'],
+      ['optimal memory size that minimizes latency and total cost', 'uji otomatis lintas tingkat memori', 'AWS Lambda Power Tuning']
+    ],
+    tip: {
+      en: 'Optimize Lambda memory/CPU cost & latency → profile across memory sizes (AWS Lambda Power Tuning); 128 MB is NOT always cheapest!',
+      id: 'Optimasi memori/CPU Lambda → profiling lintas ukuran memori (AWS Lambda Power Tuning); 128 MB TIDAK selalu termurah!'
+    }
+  },
+  {
+    id: 'dva-d4-22',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'Hundreds of concurrent AWS Lambda invocations connect to an Amazon RDS PostgreSQL database during flash sales, exhausting max_connections on RDS and causing connection timeout errors. What AWS-native service should the developer place between Lambda and RDS to pool and multiplex connections with minimal code changes?',
+      id: 'Ratusan invokasi AWS Lambda bersamaan terhubung ke database Amazon RDS PostgreSQL saat flash sale, menghabiskan max_connections pada RDS dan menyebabkan error connection timeout. Layanan native AWS mana yang harus dipasang developer di antara Lambda dan RDS untuk melakukan connection pooling dan multiplexing dengan perubahan kode minimal?'
+    },
+    options: [
+      { en: 'Amazon DynamoDB Accelerator (DAX)', id: 'Amazon DynamoDB Accelerator (DAX)' },
+      { en: 'Amazon RDS Proxy', id: 'Amazon RDS Proxy' },
+      { en: 'AWS Private CA', id: 'AWS Private CA' },
+      { en: 'Amazon SQS FIFO', id: 'Amazon SQS FIFO' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon RDS Proxy is a fully managed database proxy for RDS and Aurora that pools and shares database connections across thousands of concurrent Lambda executions, preventing connection exhaustion and speeding up Multi-AZ failover.',
+      id: 'Amazon RDS Proxy adalah proxy database terkelola untuk RDS dan Aurora yang menggabungkan dan membagikan koneksi DB lintas ribuan eksekusi Lambda bersamaan, mencegah kehabisan koneksi dan mempercepat failover.'
+    },
+    wrong: [
+      { en: 'DAX is an in-memory cache exclusively for DynamoDB, not RDS PostgreSQL.', id: 'DAX adalah cache khusus DynamoDB, bukan untuk RDS PostgreSQL.' },
+      { en: '', id: '' },
+      { en: 'AWS Private CA issues private TLS certificates and does not pool database connections.', id: 'AWS Private CA menerbitkan sertifikat TLS privat, bukan connection pooling database.' },
+      { en: 'SQS FIFO decouples async jobs rather than pooling synchronous SQL database connections.', id: 'SQS FIFO adalah antrean asinkron, bukan connection pooler database SQL.' }
+    ],
+    keywords: [
+      ['Hundreds of concurrent AWS Lambda invocations connect to an Amazon RDS', 'Lambda menghabiskan koneksi database RDS', 'Amazon RDS Proxy'],
+      ['pool and multiplex connections', 'connection pooling terkelola untuk RDS/Aurora', 'Amazon RDS Proxy']
+    ],
+    tip: {
+      en: 'Serverless Lambda exhausting RDS / Aurora database connections → Amazon RDS Proxy (plus initialize connections outside handler).',
+      id: 'Lambda menghabiskan batas koneksi RDS / Aurora → Amazon RDS Proxy (+ init koneksi di luar handler).'
+    }
+  },
+  {
+    id: 'dva-d4-23',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A developer suspects that intermittent p99 latency spikes on a Python Lambda function are caused by cold starts rather than slow business logic. How can the developer verify cold start frequency and p99 duration directly from existing Lambda CloudWatch Logs?',
+      id: 'Seorang developer mencurigai lonjakan latensi p99 sesekali pada fungsi Lambda Python disebabkan oleh cold starts, bukan logika bisnis yang lambat. Bagaimana developer memverifikasi frekuensi cold start dan durasi p99 langsung dari CloudWatch Logs Lambda yang sudah ada?'
+    },
+    options: [
+      { en: 'Inspect AWS CloudTrail Management Events for coldStart entries.', id: 'Periksa AWS CloudTrail Management Events untuk entri coldStart.' },
+      { en: 'Download every log stream manually to Excel.', id: 'Unduh setiap log stream secara manual ke Excel.' },
+      { en: 'Run a CloudWatch Logs Insights query filtering @type = "REPORT" to inspect @initDuration (present on cold starts) alongside pct(@duration, 99) and @maxMemoryUsed.', id: 'Jalankan query CloudWatch Logs Insights menyaring @type = "REPORT" untuk memeriksa @initDuration (muncul saat cold start) bersama pct(@duration, 99) dan @maxMemoryUsed.' },
+      { en: 'Check the S3 Lifecycle policy on the deployment bucket.', id: 'Periksa kebijakan S3 Lifecycle pada bucket deployment.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Lambda automatically writes a REPORT line to CloudWatch Logs for every invocation containing @duration, @billedDuration, @maxMemoryUsed, and—specifically on cold starts—@initDuration (INIT_DURATION). CloudWatch Logs Insights aggregates percentiles and cold-start counts in seconds.',
+      id: 'Lambda otomatis mencatat baris REPORT di CloudWatch Logs berisi @duration, @billedDuration, @maxMemoryUsed, dan—khusus saat cold start—@initDuration (INIT_DURATION). CloudWatch Logs Insights langsung menghitung p99 dan jumlah cold start dalam hitungan detik.'
+    },
+    wrong: [
+      { en: 'CloudTrail does not log individual Lambda execution durations or cold start INIT_DURATION metrics.', id: 'CloudTrail tidak mencatat durasi eksekusi maupun INIT_DURATION cold start Lambda.' },
+      { en: 'Manually downloading log streams to Excel is slow and unnecessary when Logs Insights queries them natively.', id: 'Mengunduh log manual ke Excel lambat dan tidak perlu karena ada Logs Insights.' },
+      { en: '', id: '' },
+      { en: 'S3 Lifecycle policies have no information about Lambda runtime cold starts.', id: 'S3 Lifecycle policy tidak berisi data cold start Lambda.' }
+    ],
+    keywords: [
+      ['p99 latency spikes on a Python Lambda function are caused by cold starts', 'cek @initDuration & pct(@duration, 99) di baris REPORT', 'CloudWatch Logs Insights'],
+      ['existing Lambda CloudWatch Logs', 'analisis bottleneck performa dari log', 'CloudWatch Logs Insights (@type="REPORT", @initDuration)']
+    ],
+    tip: {
+      en: 'Diagnose Lambda cold starts & p99 latency in logs → CloudWatch Logs Insights on @type="REPORT" (@initDuration, pct(@duration, 99)).',
+      id: 'Analisis cold start & latensi p99 Lambda dari log → CloudWatch Logs Insights pada @type="REPORT" (@initDuration, pct(@duration, 99)).'
+    }
+  },
+  {
+    id: 'dva-d4-24',
+    domain: 4,
+    task: '4.3',
+    q: {
+      en: 'A read-heavy web application caches product detail records in Amazon ElastiCache (Redis/Valkey). Most catalog items are rarely viewed, so the team wants ONLY requested items cached (avoiding wasted cache memory on never-read items) while handling cache misses gracefully and limiting stale data with a TTL. Which caching strategy fits BEST?',
+      id: 'Aplikasi web yang didominasi baca meng-cache detail produk di Amazon ElastiCache (Redis/Valkey). Sebagian besar item katalog jarang dilihat, sehingga tim ingin HANYA item yang benar-benar diminta yang masuk cache (menghindari pemborosan memori cache pada item yang tak pernah dibaca) sambil menangani cache miss dengan baik dan membatasi data basi memakai TTL. Strategi caching mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Write-Through without any TTL so every single database write stays in cache forever.', id: 'Write-Through tanpa TTL sama sekali agar setiap penulisan database tinggal di cache selamanya.' },
+      { en: 'Disable ElastiCache and run DynamoDB Scan on every page load.', id: 'Matikan ElastiCache dan jalankan DynamoDB Scan di setiap muatan halaman.' },
+      { en: 'Store product details inside Lambda environment variables.', id: 'Simpan detail produk di dalam environment variables Lambda.' },
+      { en: 'Lazy Loading (cache-aside): read from ElastiCache first; on a cache miss, query the database, write the item to ElastiCache with a TTL, and return it.', id: 'Lazy Loading (cache-aside): baca dari ElastiCache dulu; saat cache miss, query database, simpan item ke ElastiCache dengan TTL, lalu kembalikan ke pengguna.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Lazy Loading (cache-aside) caches only data that is actually requested (avoiding cache churn from unread catalog items), tolerates node failures cleanly (fallback to DB), and pairs with a TTL to bound staleness.',
+      id: 'Lazy Loading (cache-aside) hanya meng-cache data yang benar-benar diminta (tidak memboroskan RAM untuk item tak pernah dibaca), tahan terhadap kegagalan node cache, dan dipadukan dengan TTL untuk membatasi data basi.'
+    },
+    wrong: [
+      { en: 'Write-Through without TTL fills cache RAM with rarely-read items written to the DB and adds write latency to every write.', id: 'Write-Through tanpa TTL memenuhi RAM cache dengan item yang jarang dibaca dan menambah penalti latensi di setiap tulis.' },
+      { en: 'Running DynamoDB Scan on every page load destroys latency and consumes massive RCUs.', id: 'Menjalankan DynamoDB Scan di tiap page load merusak latensi dan memboroskan RCU.' },
+      { en: 'Lambda environment variables (4 KB max) cannot cache a product catalog.', id: 'Environment variables Lambda (maks 4 KB) tidak bisa meng-cache katalog produk.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['ONLY requested items cached', 'isi cache hanya saat diminta (cache miss)', 'Lazy Loading (cache-aside)'],
+      ['limiting stale data with a TTL', 'kombinasikan Lazy Loading + TTL', 'Amazon ElastiCache Lazy Loading + TTL']
+    ],
+    tip: {
+      en: 'Cache only requested items (avoid unused churn) + TTL → Lazy Loading (cache-aside). Always fresh on write → Write-Through.',
+      id: 'Cache hanya item yang diminta + TTL → Lazy Loading (cache-aside). Selalu segar saat tulis → Write-Through.'
+    }
   }
 ];
