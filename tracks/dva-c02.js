@@ -217,6 +217,118 @@ window.TRACK_DVA = {
           s: ['AWS Secrets Manager', 'AWS Systems Manager', 'AWS KMS', 'AWS Lambda', 'AWS STS', 'Amazon DynamoDB', 'Amazon S3', 'AWS WAF']
         }
       ]
+    },
+    {
+      id: 'dva-d3',
+      n: 3,
+      name: 'Deployment',
+      idn: 'Deployment, CI/CD & IaC',
+      weight: '24%',
+      one: 'Siapkan artefak & konfigurasi (CodeArtifact, AppConfig, ECR), uji lokal & staging (SAM, API GW stages), lalu rilis aman lewat CodePipeline, CodeBuild, CodeDeploy, dan Elastic Beanstalk.',
+      to: 'Setelah aplikasi ter-deploy ke staging/produksi, pantau log/trace, buru root cause, dan tuning performanya di Domain 4.',
+      intro: 'Domain ketiga (24%) menguji alur hidup rilis developer di AWS: menata paket & konfigurasi dinamis, menguji lokal/staging memakai SAM & CDK, memahami urutan buildspec.yml & appspec.yml, serta memilih strategi rilis aman (canary, linear, blue/green, immutable) lengkap dengan rollback otomatis.',
+      from: '<b>Domain 2:</b> rahasia dan kredensial sudah disimpan aman di Secrets Manager / Parameter Store sehingga pipeline CI/CD tidak pernah menyimpan password di dalam repositori Git.',
+      next: '<b>Domain 4:</b> setiap deployment dipantau dengan CloudWatch Alarms & X-Ray; jika ada error pasca-rilis, rollback otomatis aktif dan tim melakukan root cause analysis.',
+      flows: [
+        {
+          t: 'Pipeline CI/CD terkelola di AWS (CodePipeline → CodeBuild → CodeDeploy)',
+          s: [
+            ['Source (Git)', 'Git repository (mis. GitHub via AWS CodeConnections) → artifact S3'],
+            ['Build & Test', 'CodeBuild (buildspec.yml: install → pre_build → build → post_build)'],
+            ['Approval', 'Manual Approval action (SNS notif) sebelum masuk produksi'],
+            ['Deploy', 'CodeDeploy (appspec.yml: Canary / Linear / Blue-Green) · SAM · Beanstalk']
+          ],
+          lp: '<b>Urutan wajib hafal:</b> EC2 CodeDeploy hooks = <code>ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService</code>.'
+        },
+        {
+          t: 'Siklus IaC Serverless & Container (SAM & CDK)',
+          s: [
+            ['Tulis Template', 'SAM (Transform: AWS::Serverless-2016-10-31) · CloudFormation · CDK'],
+            ['Uji Lokal', 'sam build → sam local invoke / sam local start-api · sam sync'],
+            ['Preview', 'CloudFormation Change Sets · cdk synth (hasilkan template CFN)'],
+            ['Rilis Aman', 'sam deploy (AutoPublishAlias + DeploymentPreference) · cdk deploy']
+          ],
+          lp: '<b>Catatan CDK:</b> jalankan <code>cdk bootstrap</code> sekali per akun/Region sebelum <code>cdk deploy</code> pertama agar S3 bucket & IAM role deployment tersedia.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Menyiapkan artefak aplikasi untuk deployment ke AWS',
+          d: 'Manajemen dependensi & paket (CodeArtifact, ECR, Lambda Layers), struktur file deployment, repositori Git, kebutuhan resource, dan konfigurasi dinamis AWS AppConfig.',
+          p: [
+            '<b>Manajemen Dependensi &amp; Struktur Direktori</b>: kemas dependensi kode bersama paket atau gunakan <b>Lambda Layers</b> (maks 5 layers), simpan container image di <b>Amazon ECR</b>, dan kelola paket pustaka privat/upstream (npm, PyPI, Maven, NuGet) memakai <b>AWS CodeArtifact</b> agar build cepat &amp; tidak tergantung repositori publik. Susun file konfigurasi deployment di posisi standar: <code>buildspec.yml</code> di root repo untuk CodeBuild, <code>appspec.yml</code> untuk CodeDeploy, folder <code>.ebextensions/*.config</code> untuk Elastic Beanstalk, dan <code>template.yaml</code> untuk AWS SAM.',
+            '<b>Repositori Kode &amp; Spesifikasi Resource</b>: hubungkan repositori <b>Git</b> (mis. GitHub/GitLab/Bitbucket via <b>AWS CodeConnections</b>) ke pipeline CI/CD agar setiap push/tag memicu build otomatis. Sesuaikan kebutuhan resource aplikasi secara eksplisit di konfigurasi deployment — misalnya <code>MemorySize</code> Lambda (128–10.240 MB), definisi <code>cpu</code> dan <code>memory</code> di Amazon ECS Task Definition, atau tipe instance di Elastic Beanstalk.',
+            '<b>Konfigurasi Dinamis per Environment (AWS AppConfig)</b>: untuk <b>feature flags</b> atau mengubah konfigurasi runtime aplikasi <b>tanpa redeploy kode</b>, gunakan <b>AWS AppConfig</b> (bagian dari Systems Manager). AppConfig mendukung <b>Validators</b> (JSON Schema atau fungsi Lambda untuk mencegah konfigurasi salah lolos), <b>Deployment Strategies</b> bertahap (canary/linear), serta <b>automatic rollback</b> jika CloudWatch Alarm menyala.'
+          ],
+          k: [
+            ['private managed package repository for npm / PyPI / Maven', '→ AWS CodeArtifact'],
+            ['feature flags & dynamic config changes without redeploying code', '→ AWS AppConfig (+ Validators + rollback on CloudWatch Alarm)'],
+            ['connect external Git repository (e.g. GitHub) to CodePipeline', '→ AWS CodeConnections'],
+            ['customize Elastic Beanstalk OS/packages/resources alongside app code', '→ .ebextensions/*.config di root bundle aplikasi'],
+            ['store private Docker/OCI images for ECS / EKS / Lambda', '→ Amazon ECR']
+          ],
+          s: ['AWS CodeArtifact', 'AWS AppConfig', 'Amazon ECR', 'AWS Lambda', 'AWS Elastic Beanstalk', 'Amazon ECS', 'AWS CodeConnections']
+        },
+        {
+          c: '3.2',
+          t: 'Menguji aplikasi di lingkungan development',
+          d: 'Uji lokal & staging dengan AWS SAM, API Gateway Mock Integration & dev stages, update stack CloudFormation/SAM, serta pengujian aplikasi event-driven.',
+          p: [
+            '<b>Testing Kode &amp; Mock API Eksternal</b>: uji fungsi Lambda &amp; API Gateway secara lokal sebelum deploy dengan <b>AWS SAM CLI</b> (<code>sam local invoke</code> untuk satu event dan <code>sam local start-api</code> untuk endpoint HTTP lokal). Saat tim frontend/integrasi perlu mengetes endpoint API sementara backend belum siap, aktifkan <b>API Gateway Mock Integration</b> agar API Gateway langsung mengembalikan respons dummy tanpa memanggil backend. Gunakan <b>AWS CloudShell</b> untuk menjalankan tes CLI cepat dari browser.',
+            '<b>Endpoint Development &amp; Update Stack Staging</b>: pisahkan lingkungan memakai <b>API Gateway stages</b> (<code>dev</code>, <code>staging</code>, <code>prod</code>) atau preview branch di <b>AWS Amplify Hosting</b>. Saat mendorong pembaruan ke environment staging yang sudah ada, pakai <b>AWS SAM</b> (<code>sam deploy --config-env staging</code> atau <code>sam sync --watch</code> untuk sinkronisasi cepat saat development) serta <b>CloudFormation Change Sets</b> agar tim bisa melihat pratinjau resource mana yang akan diganti/dihapus sebelum dieksekusi.',
+            '<b>Menguji Aplikasi Event-Driven</b>: simulasikan payload event JSON dari S3, SQS, SNS, atau EventBridge ke Lambda memakai test event konsol atau <code>sam local generate-event</code>. Untuk mengulang event produksi yang sempat memicu bug di lingkungan test, manfaatkan <b>Amazon EventBridge Archive &amp; Replay</b>.'
+          ],
+          k: [
+            ['run and debug Lambda + API Gateway locally in Docker', '→ AWS SAM CLI (sam local invoke / sam local start-api)'],
+            ['fast dev iteration syncing local code/template changes to AWS', '→ sam sync'],
+            ['return stub API responses before backend Lambda is built', '→ API Gateway Mock Integration'],
+            ['preview infrastructure changes before updating existing stack', '→ AWS CloudFormation Change Sets'],
+            ['replay past production events to test a bug fix', '→ Amazon EventBridge Archive & Replay']
+          ],
+          s: ['AWS SAM', 'Amazon API Gateway', 'AWS CloudFormation', 'Amazon EventBridge', 'AWS Amplify', 'AWS CloudShell']
+        },
+        {
+          c: '3.3',
+          t: 'Mengotomasi pengujian deployment',
+          d: 'Test events JSON, environment terisolasi dari versi terverifikasi (Lambda alias, ECR tags, Amplify branches, AWS Copilot), IaC (SAM/CFN/CDK), dan tes otomatis Q Developer.',
+          p: [
+            '<b>Test Events &amp; Environment Berbasis Versi Terverifikasi</b>: simpan <b>test event JSON</b> (untuk Lambda, API Gateway, dan SAM) di repo agar bisa dijalankan otomatis di tahap test pipeline. Pastikan lingkungan integrasi selalu memakai artefak yang sudah disetujui: <b>Lambda Versions (immutable) + Aliases</b> (mis. <code>staging</code> → versi 4), <b>ECR image tags</b> yang immutable (atau image digest), <b>AWS Amplify Hosting branches</b> (setiap branch Git otomatis punya URL preview/environment sendiri), serta <b>AWS Copilot</b> (CLI terkelola untuk menyiapkan environment container terpisah di AWS dengan cepat).',
+            '<b>Infrastructure as Code (SAM, CloudFormation, CDK) &amp; Multi-Environment</b>: di <b>AWS SAM</b>, baris wajib paling atas adalah <code>Transform: AWS::Serverless-2016-10-31</code>; gunakan perintah <code>sam build</code> → <code>sam deploy</code> serta <code>AutoPublishAlias</code> + <code>DeploymentPreference</code> untuk rilis canary/linear Lambda otomatis lewat CodeDeploy. Di <b>AWS CDK</b>, tulis infrastruktur dalam TypeScript/Python/Java/Go lalu jalankan <code>cdk bootstrap</code> (sekali per akun/Region) → <code>cdk synth</code> (menghasilkan template CloudFormation) → <code>cdk deploy</code>. Di <b>API Gateway</b>, kelola environment <code>dev/test/prod</code> melalui stages terpisah dengan throttling, cache, dan logging masing-masing.',
+            '<b>Otomasi Tes dengan Amazon Q Developer</b>: manfaatkan <b>Amazon Q Developer</b> untuk men-generate unit test &amp; integration test otomatis dari kode aplikasi maupun memindai celah keamanan sebelum kode masuk tahap merge/deploy.'
+          ],
+          k: [
+            ['header required in an AWS SAM template', '→ Transform: AWS::Serverless-2016-10-31'],
+            ['define AWS infrastructure using TypeScript / Python / Java', '→ AWS CDK (cdk bootstrap → cdk synth → cdk deploy)'],
+            ['automatic preview environment per Git branch for frontend/web app', '→ AWS Amplify Hosting branches'],
+            ['pin integration test environment to an immutable Lambda release', '→ Lambda Version + Alias (mis. staging → v3)'],
+            ['generate automated unit tests for application code', '→ Amazon Q Developer']
+          ],
+          s: ['AWS SAM', 'AWS CloudFormation', 'AWS CDK', 'AWS Lambda', 'Amazon ECR', 'AWS Amplify', 'AWS Copilot', 'Amazon API Gateway', 'Amazon Q Developer']
+        },
+        {
+          c: '3.4',
+          t: 'Men-deploy kode memakai layanan CI/CD AWS',
+          d: 'Opsi paket Lambda, API GW stages/custom domains, CodePipeline, CodeBuild (buildspec.yml), CodeDeploy (appspec.yml & configs), Elastic Beanstalk policies, dan rollback.',
+          p: [
+            '<b>Packaging Lambda &amp; API Gateway Dynamic Deployment</b>: pilih paket <b>.zip</b> (maks 50 MB upload langsung / lewat S3, 250 MB unzipped termasuk maks 5 layers) atau <b>Container Image</b> (Amazon ECR, hingga 10 GB). Di <b>API Gateway</b>, pakai <b>Stage Variables</b> untuk mengarahkan satu definisi API secara dinamis ke alias Lambda berbeda tiap environment (mis. target <code>myFunc:${stageVariables.lambdaAlias}</code> — jangan lupa beri resource-based permission Lambda untuk tiap alias!), gunakan <b>Canary release</b> di stage untuk menguji rilis baru pada sebagian kecil trafik, dan pasang <b>Custom Domain Name + Base Path Mappings</b> (dengan sertifikat ACM &amp; Route 53 Alias) agar URL rapi seperti <code>api.contoh.com/v1</code>.',
+            '<b>CodePipeline, CodeBuild (<code>buildspec.yml</code>) &amp; CodeDeploy (<code>appspec.yml</code>)</b>: <b>AWS CodePipeline</b> mengorkestrasi stage Source (Git repository mis. GitHub via <b>AWS CodeConnections</b>) → Build → Test → <b>Manual Approval</b> → Deploy (menyimpan artefak antar-stage di S3). <b>AWS CodeBuild</b> membaca <code>buildspec.yml</code> — mini-struktur: <code>env: { parameter-store: ..., secrets-manager: ... }</code>, <code>phases: [install → pre_build → build → post_build]</code>, <code>artifacts: { files: [...] }</code>, dan <code>cache: { paths: [...] }</code> (mempercepat download dependensi). <b>AWS CodeDeploy</b> membaca <code>appspec.yml</code>: urutan hook <b>EC2/On-Prem</b> adalah <code>ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService</code>; sedangkan untuk <b>Lambda</b> (dan ECS) validasi trafik menggunakan hook <b><code>BeforeAllowTraffic</code></b> dan <b><code>AfterAllowTraffic</code></b>. Di SAM, cukup tulis <code>AutoPublishAlias: live</code> dan <code>DeploymentPreference: { Type: Canary10Percent5Minutes, Alarms: [...], Hooks: { PreTraffic: ..., PostTraffic: ... } }</code>. Aktifkan <b>automatic rollback</b> saat CloudWatch Alarm menyala atau deployment gagal.',
+            '<b>Tabel Keputusan AWS CodeDeploy Deployment Configs per Platform:</b><div class="scroll"><table class="stack"><thead><tr><th>Platform Compute</th><th>Tipe Deployment</th><th>Pilihan Strategi / Config</th><th>Hooks &amp; Rollback</th></tr></thead><tbody><tr><td data-l="Platform Compute">EC2 / On-Premises</td><td data-l="Tipe Deployment">In-Place atau Blue/Green</td><td data-l="Pilihan Strategi / Config"><code>OneAtATime</code> · <code>HalfAtATime</code> · <code>AllAtOnce</code> · custom min healthy hosts</td><td data-l="Hooks &amp; Rollback"><code>ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService</code>; auto rollback via alarm</td></tr><tr><td data-l="Platform Compute">AWS Lambda</td><td data-l="Tipe Deployment">Traffic shifting lewat Lambda Alias</td><td data-l="Pilihan Strategi / Config"><b>Canary</b> (mis. 10% 5 mnt → 100%) · <b>Linear</b> (mis. +10% tiap 1 mnt) · <b>AllAtOnce</b></td><td data-l="Hooks &amp; Rollback"><code>BeforeAllowTraffic</code> &amp; <code>AfterAllowTraffic</code>; rollback otomatis jika CloudWatch Alarm / hook gagal</td></tr><tr><td data-l="Platform Compute">Amazon ECS</td><td data-l="Tipe Deployment">Blue/Green (via ALB/NLB target groups)</td><td data-l="Pilihan Strategi / Config"><b>Canary</b> · <b>Linear</b> · <b>AllAtOnce</b></td><td data-l="Hooks &amp; Rollback"><code>BeforeInstall</code>, <code>AfterInstall</code>, <code>AfterAllowTestTraffic</code>, <code>BeforeAllowTraffic</code>, <code>AfterAllowTraffic</code>; rollback otomatis</td></tr></tbody></table></div>',
+            '<b>Tabel Keputusan AWS Elastic Beanstalk Deployment Policies:</b><div class="scroll"><table class="stack"><thead><tr><th>Kebijakan Deploy</th><th>Downtime &amp; Kapasitas</th><th>Cara Kerja &amp; Rollback</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Kebijakan Deploy">All at once</td><td data-l="Downtime &amp; Kapasitas"><b>Ada downtime</b> · tanpa biaya ekstra</td><td data-l="Cara Kerja &amp; Rollback">Deploy ke semua instance serentak; rollback perlu redeploy versi lama</td><td data-l="Kapan Dipilih">Environment dev/test yang butuh deploy tercepat &amp; toleran downtime</td></tr><tr><td data-l="Kebijakan Deploy">Rolling</td><td data-l="Downtime &amp; Kapasitas">Tanpa downtime total · <b>kapasitas turun</b> selama deploy</td><td data-l="Cara Kerja &amp; Rollback">Update per batch instance; kedua versi jalan bersamaan sementara</td><td data-l="Kapan Dipilih">Hemat biaya tanpa instance ekstra, boleh turun kapasitas sebentar</td></tr><tr><td data-l="Kebijakan Deploy">Rolling with additional batch</td><td data-l="Downtime &amp; Kapasitas">Tanpa downtime · <b>kapasitas penuh 100% terjaga</b></td><td data-l="Cara Kerja &amp; Rollback">Luncurkan 1 batch instance baru dulu, lalu rolling update batch lama</td><td data-l="Kapan Dipilih">Produksi yang tidak boleh kehilangan kapasitas selama update</td></tr><tr><td data-l="Kebijakan Deploy">Immutable</td><td data-l="Downtime &amp; Kapasitas">Tanpa downtime · biaya sementara ~2×</td><td data-l="Cara Kerja &amp; Rollback">Buat ASG baru sementara dengan versi baru; jika sehat pindah ke ASG utama; <b>rollback super cepat</b></td><td data-l="Kapan Dipilih">Produksi yang wajib isolasi bersih &amp; rollback cepat tanpa ubah instance lama</td></tr><tr><td data-l="Kebijakan Deploy">Traffic splitting</td><td data-l="Downtime &amp; Kapasitas">Tanpa downtime · canary terukur</td><td data-l="Cara Kerja &amp; Rollback">Mirip Immutable, kirim sebagian % trafik ke instance baru selama durasi uji sebelum 100%</td><td data-l="Kapan Dipilih">Pengujian canary bertahap di Elastic Beanstalk sebelum alihkan penuh</td></tr><tr><td data-l="Kebijakan Deploy">Blue/Green</td><td data-l="Downtime &amp; Kapasitas"><b>Zero downtime</b> · 2 environment penuh</td><td data-l="Cara Kerja &amp; Rollback">Deploy ke environment Green terpisah lalu klik <b>Swap Environment URLs</b> (Route 53 CNAME swap)</td><td data-l="Kapan Dipilih">Rilis paling aman dengan rollback instan (swap URL balik)</td></tr></tbody></table></div>'
+          ],
+          k: [
+            ['CodeBuild phases order in buildspec.yml', '→ install → pre_build → build → post_build (+ artifacts, cache, env)'],
+            ['pull secrets inside CodeBuild without hardcoding', '→ env.parameter-store / env.secrets-manager di buildspec.yml'],
+            ['pause CodePipeline for human sign-off before prod deploy', '→ Manual Approval action di CodePipeline'],
+            ['validate new Lambda version before shifting live traffic', '→ CodeDeploy BeforeAllowTraffic hook (SAM DeploymentPreference)'],
+            ['auto-rollback Lambda/ECS deploy when error rate spikes', '→ CloudWatch Alarm + CodeDeploy automatic rollback'],
+            ['route API Gateway stage dynamically to matching Lambda alias', '→ API Gateway Stage Variables (${stageVariables.lambdaAlias})'],
+            ['Elastic Beanstalk zero downtime + full capacity + fast rollback on fresh instances', '→ Immutable (atau Blue/Green via Swap Environment URLs)'],
+            ['Elastic Beanstalk canary percentage traffic test', '→ Traffic splitting policy']
+          ],
+          s: ['AWS CodePipeline', 'AWS CodeBuild', 'AWS CodeDeploy', 'AWS Elastic Beanstalk', 'AWS SAM', 'AWS CloudFormation', 'Amazon API Gateway', 'Amazon Route 53', 'AWS CodeConnections']
+        }
+      ]
     }
   ],
   services: [],
