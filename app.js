@@ -270,6 +270,7 @@
       ? opts.domainNums
       : [1, 2, 3, 4, 5];
     const idPrefix = opts.idPrefix || '';
+    const isStudy = Boolean(opts.isStudy);
     const scoresKey = opts.scoresKey || 'aif_c01_scores';
     const langKey = opts.langKey || 'aif_c01_lang';
     const domainSel = opts.domainSel;
@@ -287,7 +288,7 @@
     const scoreKeysOrder = ['all'];
     const byDom = {};
     domainNums.forEach(function (n) {
-      domainShort[n] = 'D' + n;
+      domainShort[n] = isStudy ? ('Bab ' + n) : ('D' + n);
       scoreKeysOrder.push(String(n));
       byDom[n] = 0;
     });
@@ -473,7 +474,7 @@
       html += '<div class="q-meta">';
       html += '<div class="q-meta-left">';
       html += '<span class="q-prog">Soal ' + (state.index + 1) + ' / ' + total + '</span>';
-      html += '<span class="q-badge">D' + item.domain + ' · Task ' + esc(item.task) + '</span>';
+      html += '<span class="q-badge">' + (isStudy ? ('Bab ' + item.domain + ' · Topik ' + esc(item.task)) : ('D' + item.domain + ' · Task ' + esc(item.task))) + '</span>';
       if (state.isRetryMissed) {
         html += '<span class="q-badge retry">Ulangi yang salah</span>';
       }
@@ -505,7 +506,7 @@
             statusTag = '<span class="q-opt-tag ok">Benar</span>';
           } else if (oi === chosen) {
             cls += ' is-wrong';
-            statusTag = '<span class="q-opt-tag err">Pilihanmu</span>';
+            statusTag = '<span class="q-opt-tag err">' + (isStudy ? 'Jawabanmu' : 'Pilihanmu') + '</span>';
           }
         }
         const checked = chosen === oi ? 'true' : 'false';
@@ -534,12 +535,16 @@
         html += '</div>';
 
         html += '<div class="q-exp-box">';
-        html += '<h4>' + (lang === 'en' ? 'Why the correct answer works (EN)' : 'Kenapa jawaban ini benar (ID)') + '</h4>';
+        html += '<h4>' + (isStudy
+          ? (lang === 'en' ? 'Why the correct answer works' : 'Kenapa jawaban ini benar')
+          : (lang === 'en' ? 'Why the correct answer works (EN)' : 'Kenapa jawaban ini benar (ID)')) + '</h4>';
         html += '<p>' + esc(item.why[lang]) + '</p>';
         html += '</div>';
 
         html += '<div class="q-exp-box">';
-        html += '<h4>' + (lang === 'en' ? 'Why the other options are wrong (EN)' : 'Kenapa opsi lain salah (ID)') + '</h4>';
+        html += '<h4>' + (isStudy
+          ? (lang === 'en' ? 'Why the other options are wrong' : 'Kenapa opsi lain salah')
+          : (lang === 'en' ? 'Why the other options are wrong (EN)' : 'Kenapa opsi lain salah (ID)')) + '</h4>';
         html += '<ul class="q-wrong-list">';
         item.options.forEach(function (opt, oi) {
           if (oi === item.answer) return;
@@ -549,20 +554,22 @@
         html += '</div>';
 
         html += '<div class="q-exp-box">';
-        html += '<h4>Kata kunci soal → arti → hubungannya</h4>';
+        html += '<h4>' + (isStudy ? 'Kata kunci soal' : 'Kata kunci soal → arti → hubungannya') + '</h4>';
         html += '<div class="q-kw-list">';
         item.keywords.forEach(function (kw) {
           html += '<div class="q-kw-item">' +
             '<span class="q-kw-en">“' + esc(kw[0]) + '”</span>' +
             '<span class="q-kw-id">' + esc(kw[1]) + '</span>' +
-            '<span class="q-kw-link">→ ' + esc(kw[2]) + '</span>' +
+            '<span class="q-kw-link">' + (isStudy ? esc(kw[2]) : ('→ ' + esc(kw[2]))) + '</span>' +
             '</div>';
         });
         html += '</div>';
         html += '</div>';
 
         html += '<div class="q-tip">';
-        html += '<b>Pola ingat:</b> ' + esc(item.tip[lang]);
+        html += isStudy
+          ? '<span class="q-tip-lbl">Jebakan ujian</span> ' + esc(item.tip[lang])
+          : '<b>Pola ingat:</b> ' + esc(item.tip[lang]);
         html += '</div>';
 
         const isLast = state.index === total - 1;
@@ -673,7 +680,7 @@
         html += '<div class="chips q-sum-doms">';
         domKeys.forEach(function (d) {
           const b = domBreakdown[d];
-          html += '<span class="chip"><b>D' + d + '</b> <i>' + b.ok + '/' + b.total + ' benar</i></span>';
+          html += '<span class="chip"><b>' + (isStudy ? ('Bab ' + d) : ('D' + d)) + '</b> <i>' + b.ok + '/' + b.total + ' benar</i></span>';
         });
         html += '</div>';
       }
@@ -692,7 +699,7 @@
         missed.forEach(function (m) {
           const it = m.item;
           html += '<li>';
-          html += '<div class="q-missed-head"><span class="q-badge">D' + it.domain + ' · Task ' + esc(it.task) + '</span></div>';
+          html += '<div class="q-missed-head"><span class="q-badge">' + (isStudy ? ('Bab ' + it.domain + ' · Topik ' + esc(it.task)) : ('D' + it.domain + ' · Task ' + esc(it.task))) + '</span></div>';
           html += '<p class="q-missed-q">' + esc(it.q[lang]) + '</p>';
           html += '<p class="q-missed-ans"><span class="err-txt">Jawabanmu: ' + LETTERS[m.chosen] + '. ' + esc(it.options[m.chosen][lang]) + '</span> · <span class="ok-txt">Benar: ' + LETTERS[it.answer] + '. ' + esc(it.options[it.answer][lang]) + '</span></p>';
           html += '<p class="q-missed-tip"><b>Pola ingat:</b> ' + esc(it.tip[lang]) + '</p>';
