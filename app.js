@@ -238,6 +238,14 @@
 
     searchEl.addEventListener('input', filterRows);
     filterRows();
+
+    return {
+      filter: filterRows,
+      setQuery: function (val) {
+        searchEl.value = val || '';
+        filterRows();
+      }
+    };
   }
 
   /* =========================================================
@@ -974,9 +982,499 @@
   });
 
   const trackState = Object.create(null); // key -> 'idle' | 'loading' | 'ready' | 'error'
-  const trackMeta = Object.create(null);  // key -> { domains, hasQuestions, hasServices, prefix }
+  const trackMeta = Object.create(null);  // key -> { domains, hasQuestions, hasServices, prefix, isStudy }
+  const studyControllers = Object.create(null); // key -> study controller
   const loadedScripts = Object.create(null);
   let aifInitialized = false;
+  let lastActiveTrackKey = null;
+
+  function renderStudyTopNav(el, domains, hasQuestions, hasServices) {
+    if (!el || !Array.isArray(domains)) return;
+    let html = '<a href="#ringkasan" data-study-nav="ringkasan">Ringkasan</a>';
+    domains.forEach(function (d) {
+      html += '<a href="#bab-' + d.n + '" data-study-nav="bab-' + d.n + '" title="Bab ' + d.n + ': ' + esc(d.idn) + '">Bab ' + d.n + '</a>';
+    });
+    if (hasQuestions) html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
+    if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
+    el.innerHTML = html;
+  }
+
+  function syncTopNavActiveRoute(routeView) {
+    if (!navLinksEl) return;
+    const links = navLinksEl.querySelectorAll('a[data-study-nav]');
+    for (let i = 0; i < links.length; i++) {
+      const isMatch = links[i].getAttribute('data-study-nav') === routeView;
+      if (isMatch) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function safeSetHash(nextHash, replace) {
+    try {
+      if (replace && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', nextHash || '#');
+      } else {
+        window.location.hash = nextHash;
+      }
+    } catch (e) {
+      if (nextHash) window.location.hash = nextHash;
+    }
+  }
+
+  function parseStudyHash(rawHash, maxBab) {
+    const clean = String(rawHash || '').replace(/^#/, '');
+    const qIdx = clean.indexOf('?');
+    const base = (qIdx === -1 ? clean : clean.slice(0, qIdx)).trim();
+    const qs = qIdx === -1 ? '' : clean.slice(qIdx + 1);
+    let query = '';
+    if (qs) {
+      try {
+        const params = new URLSearchParams(qs);
+        query = params.get('q') || '';
+      } catch (e) {
+        const m = qs.match(/(?:^|&)q=([^&]*)/);
+        if (m) query = decodeURIComponent(m[1].replace(/\+/g, ' '));
+      }
+    }
+
+    if (!base || base === 'ringkasan') {
+      return { view: 'ringkasan', babNum: null, taskCode: null, query: '' };
+    }
+    const babMatch = base.match(/^bab-(\d+)(?:\/([0-9.]+))?$/i);
+    if (babMatch) {
+      const n = parseInt(babMatch[1], 10);
+      if (n >= 1 && n <= maxBab) {
+        return { view: 'bab-' + n, babNum: n, taskCode: babMatch[2] || null, query: '' };
+      }
+    }
+    const legacyDom = base.match(/^(?:[a-z]+-)?d(\d+)$/i);
+    if (legacyDom) {
+      const n = parseInt(legacyDom[1], 10);
+      if (n >= 1 && n <= maxBab) {
+        return { view: 'bab-' + n, babNum: n, taskCode: null, query: '' };
+      }
+    }
+    if (/^(?:[a-z]+-)?latihan$/i.test(base)) {
+      return { view: 'latihan', babNum: null, taskCode: null, query: '' };
+    }
+    if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
+      return { view: 'layanan', babNum: null, taskCode: null, query: query };
+    }
+    return { view: 'ringkasan', babNum: null, taskCode: null, query: '' };
+  }
+
+  function renderStudyRingkasan(track, data) {
+    return '<div class="study-content">' +
+      '<p class="study-kicker">' + esc(track.level || '') + (track.level ? ' · ' : '') + esc(data.code || track.code) + '</p>' +
+      '<h1>' + esc(data.name || track.name) + '</h1>' +
+      (data.audience ? '<p class="study-lead">' + esc(data.audience) + '</p>' : '') +
+      '</div>';
+  }
+
+  function renderStudyBab(track, data, d, idx) {
+    return '<div class="study-content">' +
+      '<p class="study-kicker">Bab ' + d.n + (d.weight ? ' · ' + esc(d.weight) + ' bobot ujian' : '') + '</p>' +
+      '<h1>' + esc(d.idn) + '</h1>' +
+      (d.intro ? '<p class="study-lead">' + esc(d.intro) + '</p>' : '') +
+      '</div>';
+  }
+
+  function renderStudyTrack(track, container, data, questions, services, mindmapData) {
+    if (!container || !data || !Array.isArray(data.domains)) return false;
+    const prefix = track.key + '-';
+    const domains = data.domains;
+    if (mindMapMgr && mindmapData) {
+      mindMapMgr.registerMap(track.key, mindmapData);
+    }
+    const hasMindMap = Boolean(mindMapMgr && mindMapMgr.hasMap(track.key));
+    const sidebarId = 'study-sidebar-' + track.key;
+
+    container.classList.add('is-study');
+    container.classList.remove('even-doms');
+
+    const tocBabsHtml = domains.map(function (d) {
+      const tasks = Array.isArray(d.tasks) ? d.tasks : [];
+      const tasksListId = 'study-toc-tasks-' + track.key + '-' + d.n;
+      const taskItems = tasks.map(function (t) {
+        return '<li>' +
+          '<a class="study-toc-task" href="#bab-' + d.n + '/' + esc(t.c) + '" data-route="bab-' + d.n + '" data-task="' + esc(t.c) + '">' +
+            '<span class="study-toc-check" aria-hidden="true"></span>' +
+            '<span class="study-toc-code">' + esc(t.c) + '</span>' +
+            '<span class="study-toc-title">' + esc(t.t) + '</span>' +
+          '</a>' +
+        '</li>';
+      }).join('');
+
+      return '<div class="study-toc-bab" data-bab="' + d.n + '">' +
+        '<div class="study-toc-bab-row">' +
+          '<a class="study-toc-link study-toc-bab-link" href="#bab-' + d.n + '" data-route="bab-' + d.n + '">' +
+            '<span class="study-toc-bab-label">Bab ' + d.n + ' · ' + esc(d.idn) + '</span>' +
+            '<span class="study-toc-count" data-bab-count="' + d.n + '">0/' + tasks.length + '</span>' +
+          '</a>' +
+          '<button type="button" class="study-toc-exp" aria-expanded="false" aria-controls="' + tasksListId + '" aria-label="Buka atau tutup daftar topik Bab ' + d.n + '">' +
+            '<span class="study-toc-exp-icon" aria-hidden="true">+</span>' +
+          '</button>' +
+        '</div>' +
+        '<ul class="study-toc-tasks" id="' + tasksListId + '" hidden>' + taskItems + '</ul>' +
+      '</div>';
+    }).join('');
+
+    const babViewsHtml = domains.map(function (d, idx) {
+      return '<section class="study-view" data-view="bab-' + d.n + '" hidden>' +
+        renderStudyBab(track, data, d, idx) +
+      '</section>';
+    }).join('');
+
+    let quizViewHtml = '';
+    if (questions.length > 0) {
+      const domOpts = domains.map(function (d) {
+        return '<option value="' + d.n + '">Bab ' + d.n + ' · ' + esc(d.idn) + '</option>';
+      }).join('');
+      quizViewHtml =
+        '<section class="study-view study-quiz-view" data-view="latihan" hidden>' +
+          '<div class="study-content study-content-wide">' +
+            '<div class="q-head">' +
+              '<div>' +
+                '<p class="study-kicker">Latihan · ' + esc(data.code) + '</p>' +
+                '<h1>Latihan soal</h1>' +
+                '<p class="q-lead">Uji pemahaman ala ujian ' + esc(data.code) + ' tanpa API berbayar. Setiap soal dilengkapi alasan jawaban benar, kenapa opsi lain salah, kata kunci pemicu, dan catatan ujian dalam bahasa Inggris maupun Indonesia.</p>' +
+              '</div>' +
+              '<span class="q-bank-note" id="' + prefix + 'quiz-bank-count"></span>' +
+            '</div>' +
+            '<div class="q-scores" id="' + prefix + 'quiz-scores" hidden></div>' +
+            '<div class="q-controls">' +
+              '<div class="q-field">' +
+                '<label for="' + prefix + 'quiz-domain">Bab</label>' +
+                '<select class="q-select" id="' + prefix + 'quiz-domain">' +
+                  '<option value="all">Semua bab</option>' +
+                  domOpts +
+                '</select>' +
+              '</div>' +
+              '<div class="q-field small">' +
+                '<label for="' + prefix + 'quiz-count">Jumlah soal</label>' +
+                '<select class="q-select" id="' + prefix + 'quiz-count">' +
+                  '<option value="5">5 soal</option>' +
+                  '<option value="10" selected>10 soal</option>' +
+                  '<option value="20">20 soal</option>' +
+                  '<option value="all">Semua</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="q-field small">' +
+                '<span class="q-flbl" id="' + prefix + 'quiz-lang-lbl">Bahasa soal</span>' +
+                '<div class="q-lang-group" id="' + prefix + 'quiz-lang" role="group" aria-labelledby="' + prefix + 'quiz-lang-lbl">' +
+                  '<button type="button" class="q-lang-btn is-active" id="' + prefix + 'quiz-lang-en" aria-pressed="true">EN</button>' +
+                  '<button type="button" class="q-lang-btn" id="' + prefix + 'quiz-lang-id" aria-pressed="false">ID</button>' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<button type="button" class="q-btn primary" id="' + prefix + 'quiz-generate">Generate soal</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="' + prefix + 'quiz-stage"></div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    let dictViewHtml = '';
+    if (services.length > 0) {
+      const placeholder = track.searchPlaceholder || 'contoh: S3, IAM, VPC';
+      dictViewHtml =
+        '<section class="study-view study-dict-view" data-view="layanan" hidden>' +
+          '<div class="study-content study-content-wide">' +
+            '<div class="study-dict-head">' +
+              '<p class="study-kicker">Kamus · ' + esc(data.code) + '</p>' +
+              '<h1>Kamus layanan AWS</h1>' +
+              '<p class="study-lead">Cari nama layanan, fungsi singkat, atau kata kunci yang sering muncul di soal.</p>' +
+            '</div>' +
+            '<div class="study-dict-search-wrap">' +
+              '<label class="sr-only" for="' + prefix + 'q">Cari layanan, fungsi, atau kata kunci</label>' +
+              '<div class="study-dict-search-row">' +
+                '<input id="' + prefix + 'q" class="dict-search" type="search" placeholder="' + esc(placeholder) + '">' +
+                '<button type="button" class="study-dict-clear" id="' + prefix + 'q-clear" hidden>Hapus filter</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="study-table-wrap">' +
+              '<table class="stack study-dict-table" id="' + prefix + 'svc">' +
+                '<thead><tr><th>Layanan</th><th>Fungsinya</th><th>Kata kunci di soal</th><th>Bab</th></tr></thead>' +
+                '<tbody></tbody>' +
+              '</table>' +
+            '</div>' +
+            '<p id="' + prefix + 'none" class="dict-none" hidden>Tidak ada layanan yang cocok. Coba kata kunci lain atau hapus filter.</p>' +
+          '</div>' +
+        '</section>';
+    }
+
+    container.innerHTML =
+      '<div class="study-shell">' +
+        '<div class="study-mobile-bar">' +
+          '<button type="button" class="study-toc-open" aria-expanded="false" aria-controls="' + sidebarId + '">Daftar isi</button>' +
+          '<span class="study-mobile-loc" data-study-loc>Ringkasan ujian</span>' +
+        '</div>' +
+        '<div class="study-backdrop" hidden></div>' +
+        '<aside class="study-sidebar" id="' + sidebarId + '" aria-label="Daftar isi">' +
+          '<div class="study-sidebar-head">' +
+            '<h2 class="study-sidebar-title">Daftar isi</h2>' +
+            '<button type="button" class="study-sidebar-close" aria-label="Tutup daftar isi">Tutup</button>' +
+          '</div>' +
+          '<nav class="study-toc" aria-label="Navigasi materi">' +
+            '<a class="study-toc-link" href="#ringkasan" data-route="ringkasan">Ringkasan ujian</a>' +
+            '<div class="study-toc-babs">' + tocBabsHtml + '</div>' +
+            '<hr class="study-toc-sep">' +
+            (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
+            (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
+            (hasMindMap ? '<button type="button" class="study-toc-action" data-open-mindmap>Mind map</button>' : '') +
+          '</nav>' +
+        '</aside>' +
+        '<main class="study-main">' +
+          '<section class="study-view" data-view="ringkasan">' +
+            renderStudyRingkasan(track, data) +
+          '</section>' +
+          babViewsHtml +
+          quizViewHtml +
+          dictViewHtml +
+          '<div class="study-track-footer">' +
+            '<p>Materi ' + esc(data.code) + ' disusun dari daftar topik resmi ujian ' + esc(data.name) + ' (exam guide). Cek dokumentasi AWS untuk detail terbaru.</p>' +
+          '</div>' +
+        '</main>' +
+      '</div>';
+
+    // Wire Quiz
+    if (questions.length > 0) {
+      initQuiz({
+        bank: questions,
+        domainNums: domains.map(function (d) { return d.n; }),
+        idPrefix: prefix,
+        isStudy: true,
+        scoresKey: track.scoresKey || (track.key + '_scores'),
+        langKey: track.langKey || (track.key + '_lang'),
+        domainSel: document.getElementById(prefix + 'quiz-domain'),
+        countSel: document.getElementById(prefix + 'quiz-count'),
+        genBtn: document.getElementById(prefix + 'quiz-generate'),
+        langEnBtn: document.getElementById(prefix + 'quiz-lang-en'),
+        langIdBtn: document.getElementById(prefix + 'quiz-lang-id'),
+        stage: document.getElementById(prefix + 'quiz-stage'),
+        scoresEl: document.getElementById(prefix + 'quiz-scores'),
+        bankNote: document.getElementById(prefix + 'quiz-bank-count')
+      });
+    }
+
+    // Wire Dictionary
+    let dictCtrl = null;
+    if (services.length > 0) {
+      const searchEl = document.getElementById(prefix + 'q');
+      const clearEl = document.getElementById(prefix + 'q-clear');
+      dictCtrl = initDictionary({
+        tbodyEl: document.querySelector('#' + prefix + 'svc tbody'),
+        searchEl: searchEl,
+        noneEl: document.getElementById(prefix + 'none'),
+        services: services,
+        isStudy: true
+      });
+      if (searchEl && clearEl) {
+        function syncClear() {
+          clearEl.hidden = !searchEl.value.trim();
+        }
+        searchEl.addEventListener('input', syncClear);
+        clearEl.addEventListener('click', function () {
+          if (dictCtrl) dictCtrl.setQuery('');
+          syncClear();
+          searchEl.focus();
+        });
+        syncClear();
+      }
+    }
+
+    // Wire Drawer & Collapsible TOC
+    const sidebarEl = container.querySelector('.study-sidebar');
+    const backdropEl = container.querySelector('.study-backdrop');
+    const openBtn = container.querySelector('.study-toc-open');
+    const closeBtn = container.querySelector('.study-sidebar-close');
+    const mobileLocEl = container.querySelector('[data-study-loc]');
+    const mmBtn = container.querySelector('[data-open-mindmap]');
+    let drawerOpen = false;
+
+    function setDrawer(open) {
+      drawerOpen = Boolean(open);
+      if (sidebarEl) sidebarEl.classList.toggle('is-open', drawerOpen);
+      if (backdropEl) backdropEl.hidden = !drawerOpen;
+      if (openBtn) openBtn.setAttribute('aria-expanded', String(drawerOpen));
+      if (drawerOpen && closeBtn && window.innerWidth < 1024) {
+        closeBtn.focus();
+      }
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', function () {
+        setDrawer(!drawerOpen);
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setDrawer(false);
+        if (openBtn) openBtn.focus();
+      });
+    }
+    if (backdropEl) {
+      backdropEl.addEventListener('click', function () {
+        setDrawer(false);
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawerOpen && getActiveTrack() === track.key) {
+        setDrawer(false);
+        if (openBtn) openBtn.focus();
+      }
+    });
+
+    if (mmBtn && mindMapMgr) {
+      mmBtn.addEventListener('click', function () {
+        setDrawer(false);
+        mindMapMgr.open(track.key, mmBtn);
+      });
+    }
+
+    function setBabExpanded(babNum, expanded) {
+      const group = container.querySelector('.study-toc-bab[data-bab="' + babNum + '"]');
+      if (!group) return;
+      const btn = group.querySelector('.study-toc-exp');
+      const ul = group.querySelector('.study-toc-tasks');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(expanded));
+        const icon = btn.querySelector('.study-toc-exp-icon');
+        if (icon) icon.textContent = expanded ? '−' : '+';
+      }
+      if (ul) ul.hidden = !expanded;
+    }
+
+    container.querySelectorAll('.study-toc-exp').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const group = btn.closest('.study-toc-bab');
+        if (!group) return;
+        const n = Number(group.dataset.bab);
+        const cur = btn.getAttribute('aria-expanded') === 'true';
+        setBabExpanded(n, !cur);
+      });
+    });
+
+    function getRouteLabel(parsed) {
+      if (parsed.view === 'ringkasan') return 'Ringkasan ujian';
+      if (parsed.view === 'latihan') return 'Latihan soal';
+      if (parsed.view === 'layanan') return 'Kamus layanan';
+      if (parsed.babNum) {
+        const dom = domains.find(function (d) { return d.n === parsed.babNum; });
+        return 'Bab ' + parsed.babNum + (dom ? ' · ' + dom.idn : '');
+      }
+      return 'Ringkasan ujian';
+    }
+
+    function applyRoute(parsed, opts) {
+      const scroll = !opts || opts.scroll !== false;
+      const views = container.querySelectorAll('.study-view');
+      let targetView = parsed.view;
+      let matched = false;
+      for (let i = 0; i < views.length; i++) {
+        const isMatch = views[i].getAttribute('data-view') === targetView;
+        views[i].hidden = !isMatch;
+        if (isMatch) matched = true;
+      }
+      if (!matched) {
+        targetView = 'ringkasan';
+        for (let i = 0; i < views.length; i++) {
+          views[i].hidden = views[i].getAttribute('data-view') !== 'ringkasan';
+        }
+      }
+
+      // Sync TOC active state
+      container.querySelectorAll('.study-toc-link').forEach(function (a) {
+        const active = a.getAttribute('data-route') === targetView;
+        a.classList.toggle('is-active', active);
+        if (active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      container.querySelectorAll('.study-toc-task').forEach(function (a) {
+        const active = parsed.taskCode && a.getAttribute('data-task') === parsed.taskCode;
+        a.classList.toggle('is-active', Boolean(active));
+        if (active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+
+      // Expand active bab automatically
+      if (parsed.babNum) {
+        setBabExpanded(parsed.babNum, true);
+      }
+
+      if (mobileLocEl) {
+        mobileLocEl.textContent = getRouteLabel(parsed);
+      }
+
+      syncTopNavActiveRoute(targetView);
+      setDrawer(false);
+
+      // Handle dictionary pre-filled query
+      if (targetView === 'layanan' && parsed.query && dictCtrl) {
+        dictCtrl.setQuery(parsed.query);
+        const clearEl = document.getElementById(prefix + 'q-clear');
+        if (clearEl) clearEl.hidden = !parsed.query.trim();
+      }
+
+      if (scroll) {
+        if (parsed.taskCode) {
+          const taskEl = container.querySelector('[data-task-article="' + parsed.taskCode + '"]');
+          if (taskEl) {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            taskEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+            return;
+          }
+        }
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function applyRouteFromHash(opts) {
+      const parsed = parseStudyHash(window.location.hash, domains.length);
+      applyRoute(parsed, opts);
+    }
+
+    // Close drawer when clicking any TOC link (even if hash stays same)
+    container.querySelectorAll('.study-toc a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        setDrawer(false);
+      });
+    });
+
+    const controller = {
+      activate: function (opts) {
+        const reset = Boolean(opts && opts.resetRoute);
+        if (reset) {
+          safeSetHash('#ringkasan', true);
+        }
+        applyRouteFromHash({ scroll: reset });
+      },
+      handleHashChange: function () {
+        applyRouteFromHash({ scroll: true });
+      },
+      openService: function (serviceName) {
+        const q = String(serviceName || '').trim();
+        const nextHash = q ? '#layanan?q=' + encodeURIComponent(q) : '#layanan';
+        if (window.location.hash === nextHash) {
+          applyRouteFromHash({ scroll: true });
+        } else {
+          window.location.hash = nextHash;
+        }
+      }
+    };
+
+    studyControllers[track.key] = controller;
+    trackMeta[track.key] = {
+      domains: domains,
+      hasRichContent: true,
+      hasQuestions: questions.length > 0,
+      hasServices: services.length > 0,
+      prefix: prefix,
+      isStudy: true
+    };
+    return true;
+  }
 
   function getTrackConfig(trackKey) {
     if (registry && typeof registry.get === 'function') {
@@ -1018,7 +1516,18 @@
   function updateNavForTrack(trackKey) {
     const track = getTrackConfig(trackKey);
     const meta = trackMeta[track.key];
-    if (navLinksEl && meta && Array.isArray(meta.domains) && meta.domains.length > 0 && meta.hasRichContent) {
+    if (isStudyTrack(track) && meta && meta.isStudy && Array.isArray(meta.domains) && meta.domains.length > 0) {
+      if (navLinksEl) {
+        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices);
+        navLinksEl.hidden = false;
+      }
+      if (navFallbackEl) {
+        navFallbackEl.innerHTML = '<a class="study-brand-link" href="#ringkasan"><b>' + esc(track.code) + '</b> ' + esc(track.shortName || track.name) + '</a>';
+        navFallbackEl.hidden = false;
+      }
+      const parsed = parseStudyHash(window.location.hash, meta.domains.length);
+      syncTopNavActiveRoute(parsed.view);
+    } else if (navLinksEl && meta && Array.isArray(meta.domains) && meta.domains.length > 0 && meta.hasRichContent) {
       const extraLinks = [];
       if (meta.hasQuestions) extraLinks.push({ href: '#' + meta.prefix + 'latihan', label: 'Latihan soal' });
       if (meta.hasServices) extraLinks.push({ href: '#' + meta.prefix + 'layanan', label: 'Kamus layanan' });
@@ -1046,6 +1555,13 @@
     const domains = data && Array.isArray(data.domains) ? data.domains : [];
     const services = data && Array.isArray(data.services) ? data.services : [];
     const questions = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
+
+    if (isStudyTrack(track)) {
+      const panel = document.getElementById('track-aif');
+      renderStudyTrack(track, panel, data, questions, services, window.MINDMAP || null);
+      trackState.aif = 'ready';
+      return;
+    }
 
     if (domains.length) {
       renderHeroMap(document.getElementById('map'), domains);
@@ -1183,6 +1699,10 @@
     const hasRichContent = Boolean(data.hero) || data.domains.some(function (d) {
       return Array.isArray(d.tasks) && d.tasks.length > 0 && typeof d.tasks[0] === 'object' && Array.isArray(d.tasks[0].p);
     });
+
+    if (isStudyTrack(track) && hasRichContent) {
+      return renderStudyTrack(track, container, data, questions, services, mindmapData);
+    }
 
     container.classList.toggle('even-doms', data.domains.length % 2 === 0);
 
@@ -1427,6 +1947,9 @@
         trackState[track.key] = 'ready';
         if (getActiveTrack() === track.key) {
           updateNavForTrack(track.key);
+          if (studyControllers[track.key]) {
+            studyControllers[track.key].activate({ resetRoute: false });
+          }
         }
       })
       .catch(function () {
@@ -1453,20 +1976,36 @@
     }
   }
 
-  function activateTrack(trackKey) {
+  function activateTrack(trackKey, isUserSwitch) {
     const track = getTrackConfig(trackKey);
+    const prevKey = lastActiveTrackKey;
+    const changed = Boolean(isUserSwitch && prevKey && prevKey !== track.key);
+    lastActiveTrackKey = track.key;
+
     syncBodyLayout(track);
     ensureTrackPanel(track);
     setActivePanel(track.key);
 
+    if (changed && !isStudyTrack(track)) {
+      if (/^#(?:ringkasan|bab-|latihan|layanan)/i.test(window.location.hash)) {
+        safeSetHash('', true);
+      }
+    }
+
     if (track.inline) {
       initAifTrack();
       updateNavForTrack(track.key);
+      if (studyControllers[track.key]) {
+        studyControllers[track.key].activate({ resetRoute: changed });
+      }
       return;
     }
 
     if (trackState[track.key] === 'ready') {
       updateNavForTrack(track.key);
+      if (studyControllers[track.key]) {
+        studyControllers[track.key].activate({ resetRoute: changed });
+      }
       return;
     }
 
@@ -1475,13 +2014,23 @@
       return;
     }
 
+    if (changed && isStudyTrack(track)) {
+      safeSetHash('#ringkasan', true);
+    }
     loadAndInitTrack(track);
   }
 
-  window.addEventListener('awsprep:trackchange', function (e) {
-    const next = (e && e.detail && e.detail.track) ? e.detail.track : getActiveTrack();
-    activateTrack(next);
+  window.addEventListener('hashchange', function () {
+    const active = getActiveTrack();
+    if (studyControllers[active]) {
+      studyControllers[active].handleHashChange();
+    }
   });
 
-  activateTrack(getActiveTrack());
+  window.addEventListener('awsprep:trackchange', function (e) {
+    const next = (e && e.detail && e.detail.track) ? e.detail.track : getActiveTrack();
+    activateTrack(next, true);
+  });
+
+  activateTrack(getActiveTrack(), false);
 })();
