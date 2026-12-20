@@ -348,7 +348,51 @@
   /* =========================================================
      3. GENERIC PRACTICE QUESTION GENERATOR (Reusable per track)
      ========================================================= */
-  const LETTERS = ['A', 'B', 'C', 'D'];
+  const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+  function isMultiQuestion(item) {
+    return Boolean(item && Array.isArray(item.answer));
+  }
+
+  function getRequiredSelectCount(item) {
+    if (!isMultiQuestion(item)) return 1;
+    const n = Number(item.select);
+    return Number.isInteger(n) && n >= 2 ? n : item.answer.length;
+  }
+
+  function isAnswerMatch(item, chosen) {
+    if (!item || chosen === null || chosen === undefined) return false;
+    if (isMultiQuestion(item)) {
+      if (!Array.isArray(chosen)) return false;
+      const expected = item.answer;
+      if (chosen.length !== expected.length) return false;
+      const seen = Object.create(null);
+      for (let i = 0; i < chosen.length; i++) {
+        const v = chosen[i];
+        if (seen[v]) return false;
+        seen[v] = true;
+        if (expected.indexOf(v) === -1) return false;
+      }
+      return true;
+    }
+    return chosen === item.answer;
+  }
+
+  function formatAnswerLetters(origIndices, optOrder) {
+    const arr = Array.isArray(origIndices) ? origIndices : (origIndices !== null && origIndices !== undefined ? [origIndices] : []);
+    const positions = arr.map(function (origIdx) {
+      const pos = Array.isArray(optOrder) ? optOrder.indexOf(origIdx) : origIdx;
+      return pos >= 0 ? pos : origIdx;
+    }).sort(function (a, b) { return a - b; });
+    return positions.map(function (pos) { return LETTERS[pos] || '?'; }).join(', ');
+  }
+
+  function buildOptionOrder(item, shouldShuffle) {
+    const len = item && Array.isArray(item.options) ? item.options.length : 4;
+    const order = [];
+    for (let i = 0; i < len; i++) order.push(i);
+    return shouldShuffle ? shuffle(order) : order;
+  }
 
   function shuffle(arr) {
     const copy = arr.slice();
@@ -439,8 +483,11 @@
       domainFilter: 'all',
       isRetryMissed: false,
       items: [],
+      optionOrders: [],      // per-item option index order (stable across EN/ID switch)
       index: 0,
-      answers: [],           // chosen option index per item (or null)
+      answers: [],           // chosen option index (number) or array of indices per item (or null)
+      pendingMulti: [],      // in-progress selections for current multi-response item
+      multiWarn: '',         // polite warning when user tries to pick > required
       phase: 'idle'          // 'idle' | 'active' | 'summary'
     };
 
@@ -448,6 +495,9 @@
     const peekId = idPrefix + 'quiz-peek-id';
     const fbId = idPrefix + 'quiz-feedback';
     const nextId = idPrefix + 'quiz-next';
+    const checkId = idPrefix + 'quiz-check-multi';
+    const countId = idPrefix + 'quiz-multi-count';
+    const warnId = idPrefix + 'quiz-multi-warn';
     const retryId = idPrefix + 'quiz-retry-missed';
     const againId = idPrefix + 'quiz-again';
 
@@ -525,8 +575,13 @@
       state.domainFilter = domVal;
       state.isRetryMissed = Boolean(isRetry);
       state.items = pool;
+      state.optionOrders = pool.map(function (it) {
+        return buildOptionOrder(it, isStudy && isMultiQuestion(it));
+      });
       state.index = 0;
       state.answers = new Array(pool.length).fill(null);
+      state.pendingMulti = [];
+      state.multiWarn = '';
       state.peekId = false;
       state.phase = 'active';
       renderStage();
@@ -543,7 +598,7 @@
       for (let i = 0; i < state.items.length; i++) {
         if (state.answers[i] !== null) {
           answered++;
-          if (state.answers[i] === state.items[i].answer) correct++;
+          if (isAnswerMatch(state.items[i], state.answers[i])) correct++;
         }
       }
       return { correct: correct, answered: answered };
@@ -559,6 +614,9 @@
 
     function renderActive() {
       const item = state.items[state.index];
+      const optOrder = state.optionOrders[state.index] || buildOptionOrder(item, false);
+      const isMulti = isMultiQuestion(item);
+      const reqCount = getRequiredSelectCount(item);
       const chosen = state.answers[state.index];
       const isAnswered = chosen !== null;
       const score = getScoreSoFar();
@@ -566,12 +624,15 @@
       const total = state.items.length;
       const pctBar = Math.round(((state.index + (isAnswered ? 1 : 0)) / total) * 100);
 
-      let html = '<div class="q-card">';
+      let html = '<div class="q-card" data-qid="' + esc(item.id || '') + '" data-qtype="' + (isMulti ? 'multi' : 'single') + '">';
 
       html += '<div class="q-meta">';
       html += '<div class="q-meta-left">';
       html += '<span class="q-prog">Soal ' + (state.index + 1) + ' / ' + total + '</span>';
       html += '<span class="q-badge">' + (isStudy ? ('Bab ' + item.domain + ' · Topik ' + esc(item.task)) : ('D' + item.domain + ' · Task ' + esc(item.task))) + '</span>';
+      if (isMulti) {
+        html += '<span class="q-badge q-badge-multi">Pilih ' + reqCount + '</span>';
+      }
       if (state.isRetryMissed) {
         html += '<span class="q-badge retry">Ulangi yang salah</span>';
       }
@@ -593,42 +654,104 @@
         html += '<div class="q-trans"><span class="q-trans-tag">Terjemahan ID</span><p>' + esc(item.q.id) + '</p></div>';
       }
 
-      html += '<div class="q-opts" role="radiogroup" aria-labelledby="' + stemId + '">';
-      item.options.forEach(function (opt, oi) {
-        let cls = 'q-opt';
-        let statusTag = '';
-        if (isAnswered) {
-          if (oi === item.answer) {
-            cls += ' is-correct';
-            statusTag = '<span class="q-opt-tag ok">Benar</span>';
-          } else if (oi === chosen) {
-            cls += ' is-wrong';
-            statusTag = '<span class="q-opt-tag err">' + (isStudy ? 'Jawabanmu' : 'Pilihanmu') + '</span>';
+      if (isMulti) {
+        const selectedArr = isAnswered ? (Array.isArray(chosen) ? chosen : []) : state.pendingMulti;
+        html += '<div class="q-multi-bar">';
+        html += '<span class="q-multi-hint">Pilih <b>' + reqCount + ' jawaban</b></span>';
+        html += '<span class="q-multi-count" id="' + countId + '" aria-live="polite">Terpilih: <b>' + selectedArr.length + '/' + reqCount + '</b></span>';
+        html += '</div>';
+        html += '<p class="q-multi-warn" id="' + warnId + '" role="status" aria-live="polite"' + (state.multiWarn ? '' : ' hidden') + '>' + esc(state.multiWarn) + '</p>';
+
+        html += '<div class="q-opts q-opts-multi" role="group" aria-labelledby="' + stemId + '">';
+        optOrder.forEach(function (origIdx, pos) {
+          const opt = item.options[origIdx];
+          const optIdAttr = (item.id || ('q' + state.index)) + '-opt-' + origIdx;
+          const isPicked = selectedArr.indexOf(origIdx) !== -1;
+          const isKey = item.answer.indexOf(origIdx) !== -1;
+          let cls = 'q-opt q-opt-multi';
+          let statusTag = '';
+          if (isAnswered) {
+            if (isKey && isPicked) {
+              cls += ' is-correct';
+              statusTag = '<span class="q-opt-tag ok">Benar</span>';
+            } else if (isKey && !isPicked) {
+              cls += ' is-missed';
+              statusTag = '<span class="q-opt-tag missed">Terlewat</span>';
+            } else if (!isKey && isPicked) {
+              cls += ' is-wrong';
+              statusTag = '<span class="q-opt-tag err">' + (isStudy ? 'Jawabanmu' : 'Pilihanmu') + '</span>';
+            }
+          } else if (isPicked) {
+            cls += ' is-selected';
           }
+          html += '<label class="' + cls + '" data-opt="' + origIdx + '" data-opt-id="' + esc(optIdAttr) + '">';
+          html += '<input type="checkbox" class="q-check" data-opt="' + origIdx + '" data-opt-id="' + esc(optIdAttr) + '"' +
+            (isPicked ? ' checked' : '') + (isAnswered ? ' disabled' : '') + '>';
+          html += '<span class="q-opt-letter">' + LETTERS[pos] + '</span>';
+          html += '<span class="q-opt-body">';
+          html += '<span class="q-opt-text">' + esc(opt[lang]) + '</span>';
+          if (lang === 'en' && state.peekId) {
+            html += '<span class="q-opt-sub">' + esc(opt.id) + '</span>';
+          }
+          html += '</span>';
+          html += statusTag;
+          html += '</label>';
+        });
+        html += '</div>';
+
+        if (!isAnswered) {
+          html += '<div class="q-multi-actions">';
+          html += '<button type="button" class="q-btn primary q-check-btn" id="' + checkId + '"' +
+            (selectedArr.length === reqCount ? '' : ' disabled') + '>Periksa jawaban</button>';
+          html += '</div>';
         }
-        const checked = chosen === oi ? 'true' : 'false';
-        html += '<button type="button" role="radio" aria-checked="' + checked + '" class="' + cls + '" data-opt="' + oi + '"' +
-          (isAnswered ? ' disabled' : '') + '>';
-        html += '<span class="q-opt-letter">' + LETTERS[oi] + '</span>';
-        html += '<span class="q-opt-body">';
-        html += '<span class="q-opt-text">' + esc(opt[lang]) + '</span>';
-        if (lang === 'en' && state.peekId) {
-          html += '<span class="q-opt-sub">' + esc(opt.id) + '</span>';
-        }
-        html += '</span>';
-        html += statusTag;
-        html += '</button>';
-      });
-      html += '</div>';
+      } else {
+        html += '<div class="q-opts" role="radiogroup" aria-labelledby="' + stemId + '">';
+        optOrder.forEach(function (origIdx, pos) {
+          const opt = item.options[origIdx];
+          const optIdAttr = (item.id || ('q' + state.index)) + '-opt-' + origIdx;
+          let cls = 'q-opt';
+          let statusTag = '';
+          if (isAnswered) {
+            if (origIdx === item.answer) {
+              cls += ' is-correct';
+              statusTag = '<span class="q-opt-tag ok">Benar</span>';
+            } else if (origIdx === chosen) {
+              cls += ' is-wrong';
+              statusTag = '<span class="q-opt-tag err">' + (isStudy ? 'Jawabanmu' : 'Pilihanmu') + '</span>';
+            }
+          }
+          const checked = chosen === origIdx ? 'true' : 'false';
+          html += '<button type="button" role="radio" aria-checked="' + checked + '" class="' + cls + '" data-opt="' + origIdx + '" data-opt-id="' + esc(optIdAttr) + '"' +
+            (isAnswered ? ' disabled' : '') + '>';
+          html += '<span class="q-opt-letter">' + LETTERS[pos] + '</span>';
+          html += '<span class="q-opt-body">';
+          html += '<span class="q-opt-text">' + esc(opt[lang]) + '</span>';
+          if (lang === 'en' && state.peekId) {
+            html += '<span class="q-opt-sub">' + esc(opt.id) + '</span>';
+          }
+          html += '</span>';
+          html += statusTag;
+          html += '</button>';
+        });
+        html += '</div>';
+      }
 
       if (isAnswered) {
-        const isCorrect = chosen === item.answer;
+        const isCorrect = isAnswerMatch(item, chosen);
+        const correctLetters = formatAnswerLetters(item.answer, optOrder);
         html += '<div class="q-fb" id="' + fbId + '" aria-live="polite">';
 
         html += '<div class="q-verdict ' + (isCorrect ? 'ok' : 'err') + '">';
-        html += isCorrect
-          ? '<b>Benar!</b> Pilihan ' + LETTERS[item.answer] + ' tepat.'
-          : '<b>Kurang tepat.</b> Jawaban yang benar adalah <b>' + LETTERS[item.answer] + '</b>.';
+        if (isMulti) {
+          html += isCorrect
+            ? '<b>Benar!</b> Pilihan <b>' + esc(correctLetters) + '</b> tepat.'
+            : '<b>Kurang tepat.</b> Jawaban yang benar adalah <b>' + esc(correctLetters) + '</b>. Semua ' + reqCount + ' pilihan benar harus terpilih.';
+        } else {
+          html += isCorrect
+            ? '<b>Benar!</b> Pilihan ' + esc(correctLetters) + ' tepat.'
+            : '<b>Kurang tepat.</b> Jawaban yang benar adalah <b>' + esc(correctLetters) + '</b>.';
+        }
         html += '</div>';
 
         html += '<div class="q-exp-box">';
@@ -639,15 +762,37 @@
         html += '</div>';
 
         html += '<div class="q-exp-box">';
-        html += '<h4>' + (isStudy
-          ? (lang === 'en' ? 'Why the other options are wrong' : 'Kenapa opsi lain salah')
-          : (lang === 'en' ? 'Why the other options are wrong (EN)' : 'Kenapa opsi lain salah (ID)')) + '</h4>';
-        html += '<ul class="q-wrong-list">';
-        item.options.forEach(function (opt, oi) {
-          if (oi === item.answer) return;
-          html += '<li><b>' + LETTERS[oi] + '. ' + esc(opt[lang]) + '</b> — ' + esc(item.wrong[oi][lang]) + '</li>';
-        });
-        html += '</ul>';
+        if (isMulti) {
+          html += '<h4>' + (lang === 'en' ? 'Breakdown of each option' : 'Rincian tiap pilihan') + '</h4>';
+          html += '<ul class="q-wrong-list">';
+          const pickedSet = Array.isArray(chosen) ? chosen : [];
+          optOrder.forEach(function (origIdx, pos) {
+            const opt = item.options[origIdx];
+            const isKey = item.answer.indexOf(origIdx) !== -1;
+            const isPicked = pickedSet.indexOf(origIdx) !== -1;
+            if (isKey && isPicked) {
+              html += '<li><b>' + LETTERS[pos] + '. ' + esc(opt[lang]) + '</b> — <span class="ok-txt">Benar (kamu pilih).</span></li>';
+            } else if (isKey && !isPicked) {
+              html += '<li><b>' + LETTERS[pos] + '. ' + esc(opt[lang]) + '</b> — <span class="missed-txt">Benar (terlewat, belum dipilih).</span></li>';
+            } else if (!isKey && isPicked) {
+              html += '<li><b>' + LETTERS[pos] + '. ' + esc(opt[lang]) + '</b> — <span class="err-txt">Salah (kamu pilih):</span> ' + esc(item.wrong[origIdx][lang]) + '</li>';
+            } else {
+              html += '<li><b>' + LETTERS[pos] + '. ' + esc(opt[lang]) + '</b> — ' + esc(item.wrong[origIdx][lang]) + '</li>';
+            }
+          });
+          html += '</ul>';
+        } else {
+          html += '<h4>' + (isStudy
+            ? (lang === 'en' ? 'Why the other options are wrong' : 'Kenapa opsi lain salah')
+            : (lang === 'en' ? 'Why the other options are wrong (EN)' : 'Kenapa opsi lain salah (ID)')) + '</h4>';
+          html += '<ul class="q-wrong-list">';
+          optOrder.forEach(function (origIdx, pos) {
+            if (origIdx === item.answer) return;
+            const opt = item.options[origIdx];
+            html += '<li><b>' + LETTERS[pos] + '. ' + esc(opt[lang]) + '</b> — ' + esc(item.wrong[origIdx][lang]) + '</li>';
+          });
+          html += '</ul>';
+        }
         html += '</div>';
 
         html += '<div class="q-exp-box">';
@@ -667,6 +812,9 @@
         html += isStudy
           ? '<span class="q-tip-lbl">Jebakan ujian</span> ' + esc(item.tip[lang])
           : '<b>Pola ingat:</b> ' + esc(item.tip[lang]);
+        if (isStudy && item.source) {
+          html += ' <a class="study-trap-src" href="' + esc(item.source) + '" target="_blank" rel="noopener">Sumber</a>';
+        }
         html += '</div>';
 
         const isLast = state.index === total - 1;
@@ -691,31 +839,98 @@
         });
       }
 
-      const optBtns = Array.from(stage.querySelectorAll('.q-opt'));
-      optBtns.forEach(function (btn, idx) {
-        btn.addEventListener('click', function () {
-          if (state.answers[state.index] !== null) return;
-          state.answers[state.index] = idx;
-          renderStage();
-          const nextBtn = document.getElementById(nextId);
-          if (nextBtn) nextBtn.focus({ preventScroll: true });
+      if (isMulti) {
+        const checkboxes = Array.from(stage.querySelectorAll('.q-check'));
+        const countEl = document.getElementById(countId);
+        const warnEl = document.getElementById(warnId);
+        const checkBtn = document.getElementById(checkId);
+
+        checkboxes.forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            if (state.answers[state.index] !== null) return;
+            const origIdx = Number(cb.dataset.opt);
+            const labelEl = cb.closest('.q-opt-multi');
+            if (cb.checked) {
+              if (state.pendingMulti.length >= reqCount) {
+                cb.checked = false;
+                state.multiWarn = 'Maksimal pilih ' + reqCount + ' jawaban. Hapus salah satu pilihan dulu kalau mau ganti.';
+                if (warnEl) {
+                  warnEl.textContent = state.multiWarn;
+                  warnEl.hidden = false;
+                }
+                return;
+              }
+              if (state.pendingMulti.indexOf(origIdx) === -1) {
+                state.pendingMulti.push(origIdx);
+              }
+              if (labelEl) labelEl.classList.add('is-selected');
+            } else {
+              state.pendingMulti = state.pendingMulti.filter(function (v) { return v !== origIdx; });
+              if (labelEl) labelEl.classList.remove('is-selected');
+            }
+            state.multiWarn = '';
+            if (warnEl) {
+              warnEl.textContent = '';
+              warnEl.hidden = true;
+            }
+            if (countEl) {
+              countEl.innerHTML = 'Terpilih: <b>' + state.pendingMulti.length + '/' + reqCount + '</b>';
+            }
+            if (checkBtn) {
+              checkBtn.disabled = state.pendingMulti.length !== reqCount;
+            }
+          });
         });
-        btn.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            optBtns[(idx + 1) % optBtns.length].focus();
-          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            optBtns[(idx - 1 + optBtns.length) % optBtns.length].focus();
-          }
+
+        if (checkBtn) {
+          checkBtn.addEventListener('click', function () {
+            if (state.answers[state.index] !== null) return;
+            if (state.pendingMulti.length !== reqCount) return;
+            const submitted = state.pendingMulti.slice();
+            state.answers[state.index] = submitted;
+            state.pendingMulti = [];
+            state.multiWarn = '';
+            if (typeof opts.onAnswer === 'function') {
+              opts.onAnswer(item, isAnswerMatch(item, submitted), state.isRetryMissed);
+            }
+            renderStage();
+            const nextBtn = document.getElementById(nextId);
+            if (nextBtn) nextBtn.focus({ preventScroll: true });
+          });
+        }
+      } else {
+        const optBtns = Array.from(stage.querySelectorAll('.q-opt'));
+        optBtns.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            if (state.answers[state.index] !== null) return;
+            const origIdx = Number(btn.dataset.opt);
+            state.answers[state.index] = origIdx;
+            if (typeof opts.onAnswer === 'function') {
+              opts.onAnswer(item, isAnswerMatch(item, origIdx), state.isRetryMissed);
+            }
+            renderStage();
+            const nextBtn = document.getElementById(nextId);
+            if (nextBtn) nextBtn.focus({ preventScroll: true });
+          });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              optBtns[(idx + 1) % optBtns.length].focus();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              optBtns[(idx - 1 + optBtns.length) % optBtns.length].focus();
+            }
+          });
         });
-      });
+      }
 
       const nextBtn = document.getElementById(nextId);
       if (nextBtn) {
         nextBtn.addEventListener('click', function () {
           if (state.index < state.items.length - 1) {
             state.index++;
+            state.pendingMulti = [];
+            state.multiWarn = '';
             state.peekId = false;
             renderStage();
             const stem = document.getElementById(stemId);
@@ -754,10 +969,10 @@
       state.items.forEach(function (item, idx) {
         if (!domBreakdown[item.domain]) domBreakdown[item.domain] = { ok: 0, total: 0 };
         domBreakdown[item.domain].total++;
-        if (state.answers[idx] === item.answer) {
+        if (isAnswerMatch(item, state.answers[idx])) {
           domBreakdown[item.domain].ok++;
         } else {
-          missed.push({ item: item, chosen: state.answers[idx] });
+          missed.push({ item: item, chosen: state.answers[idx], optOrder: state.optionOrders[idx] });
         }
       });
 
@@ -795,10 +1010,21 @@
         html += '<ul class="q-missed-list">';
         missed.forEach(function (m) {
           const it = m.item;
+          const ord = m.optOrder || buildOptionOrder(it, false);
+          const chosenArr = Array.isArray(m.chosen) ? m.chosen : (m.chosen !== null && m.chosen !== undefined ? [m.chosen] : []);
+          const keyArr = Array.isArray(it.answer) ? it.answer : [it.answer];
+          const chosenTxt = chosenArr.map(function (origIdx) {
+            const pos = ord.indexOf(origIdx);
+            return (LETTERS[pos >= 0 ? pos : origIdx] || '?') + '. ' + esc(it.options[origIdx][lang]);
+          }).join('; ');
+          const keyTxt = keyArr.map(function (origIdx) {
+            const pos = ord.indexOf(origIdx);
+            return (LETTERS[pos >= 0 ? pos : origIdx] || '?') + '. ' + esc(it.options[origIdx][lang]);
+          }).join('; ');
           html += '<li>';
           html += '<div class="q-missed-head"><span class="q-badge">' + (isStudy ? ('Bab ' + it.domain + ' · Topik ' + esc(it.task)) : ('D' + it.domain + ' · Task ' + esc(it.task))) + '</span></div>';
           html += '<p class="q-missed-q">' + esc(it.q[lang]) + '</p>';
-          html += '<p class="q-missed-ans"><span class="err-txt">Jawabanmu: ' + LETTERS[m.chosen] + '. ' + esc(it.options[m.chosen][lang]) + '</span> · <span class="ok-txt">Benar: ' + LETTERS[it.answer] + '. ' + esc(it.options[it.answer][lang]) + '</span></p>';
+          html += '<p class="q-missed-ans"><span class="err-txt">Jawabanmu: ' + (chosenTxt || 'Belum dijawab') + '</span> · <span class="ok-txt">Benar: ' + keyTxt + '</span></p>';
           html += '<p class="q-missed-tip"><b>Pola ingat:</b> ' + esc(it.tip[lang]) + '</p>';
           html += '</li>';
         });

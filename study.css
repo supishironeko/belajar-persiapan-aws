@@ -1655,6 +1655,106 @@ body[data-layout="study"] .study-quiz-view .q-opt-tag.err {
   color: var(--err);
 }
 
+body[data-layout="study"] .study-quiz-view .q-opt-tag.missed {
+  background: transparent;
+  color: var(--ok);
+}
+
+/* Multiple response ("Pilih dua") controls */
+body[data-layout="study"] .q-badge-multi {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body[data-layout="study"] .q-multi-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .q-multi-hint b,
+body[data-layout="study"] .q-multi-count b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .q-multi-warn {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--err);
+  border-radius: 4px;
+  background: var(--err-bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body[data-layout="study"] .q-multi-warn[hidden] {
+  display: none;
+}
+
+body[data-layout="study"] .q-opt-multi {
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+body[data-layout="study"] .q-opt-multi:has(.q-check:disabled) {
+  cursor: default;
+}
+
+body[data-layout="study"] .q-opt-multi.is-selected {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+
+body[data-layout="study"] .q-opt-multi.is-missed {
+  background: var(--paper);
+  border-color: var(--line);
+  border-left: 3px dashed var(--ok);
+}
+
+body[data-layout="study"] .q-opt-multi:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] .q-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+body[data-layout="study"] .q-check:disabled {
+  cursor: default;
+}
+
+body[data-layout="study"] .q-multi-actions {
+  margin-top: 14px;
+}
+
+body[data-layout="study"] .q-check-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+body[data-layout="study"] .missed-txt {
+  color: var(--ok);
+  font-weight: 600;
+}
+
 /* Feedback: left border accent on paper, not filled red/green boxes */
 body[data-layout="study"] .study-quiz-view .q-fb {
   margin-top: 22px;
