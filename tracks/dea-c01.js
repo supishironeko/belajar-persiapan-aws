@@ -260,6 +260,124 @@ window.TRACK_DEA = {
           s: ['Amazon Redshift', 'Amazon DynamoDB', 'AWS Lake Formation', 'AWS Glue', 'AWS Schema Conversion Tool (AWS SCT)', 'AWS DMS', 'Amazon SageMaker ML Lineage Tracking', 'Amazon SageMaker Catalog', 'Amazon Bedrock']
         }
       ]
+    },
+    {
+      id: 'dea-d3',
+      n: 3,
+      name: 'Data Operations and Support',
+      idn: 'Operasi & Kualitas Data',
+      weight: '22%',
+      one: 'Otomasi & troubleshoot workflow (MWAA, Step Functions, DataBrew, Athena), analisis & visualisasi (Quick, Spark notebooks), pantau log, dan jaga kualitas/skew data.',
+      to: 'Pipeline yang berjalan otomatis dan terpantau tetap wajib diamankan akses, enkripsi, audit, dan privasinya di Domain 4.',
+      intro: 'Domain ketiga (22%) membahas cara menjalankan pipeline data setiap hari tanpa drama: mengotomasi pemrosesan dengan SDK/DataBrew/Athena/EventBridge, menganalisis & memvisualisasikan data (termasuk fungsi SQL & Athena Spark), memantau serta men-troubleshoot log, dan memastikan kualitas data bebas error maupun data skew.',
+      from: '<b>Domain 2:</b> tabel di Glue Data Catalog, S3 data lake, dan Redshift menjadi pondasi bagi query Athena, dashboard BI, dan aturan kualitas data di sini.',
+      next: '<b>Domain 4:</b> seluruh log CloudWatch/CloudTrail, data sensitif/PII yang ditemukan DataBrew, serta akses pengguna BI/notebook harus dikunci lewat IAM, KMS, Lake Formation, dan Macie.',
+      flows: [
+        {
+          t: 'Siklus operasi harian: otomasi → analisis → monitor → kualitas',
+          s: [
+            ['Otomasi & Prep', 'Step Functions / MWAA · EventBridge Scheduler · Glue DataBrew · Unified Studio'],
+            ['Query & BI', 'Athena (SQL / Spark notebooks / Workgroups) · Redshift · Amazon Quick (QuickSight)'],
+            ['Observabilitas', 'CloudWatch Logs Insights · Spark UI · CloudTrail · Managed Grafana · SNS Alerts'],
+            ['Kualitas Data', 'Glue Data Quality (DQDL) · DataBrew Rulesets · Sampling · Mitigasi Data Skew']
+          ],
+          lp: '<b>Kontrol biaya Athena:</b> selalu pasang <b>Athena Workgroups dengan batas data scanned per query</b> agar satu query tanpa filter partisi tidak menghabiskan anggaran.'
+        },
+        {
+          t: 'Memilih alat analisis log sesuai kebutuhan',
+          s: [
+            ['Log Group Ad-hoc', 'CloudWatch Logs Insights (serverless, cepat untuk investigasi)'],
+            ['Log Historis di S3', 'Amazon Athena (bayar per TB scan; kompresi & partisi)'],
+            ['Search Real-time', 'Amazon OpenSearch Service (full-text search & dashboard)'],
+            ['Skala Petabyte', 'Amazon EMR (Spark/Hadoop batch log processing)']
+          ],
+          lp: '<b>Troubleshooting MWAA:</b> cek <b>CloudWatch Logs</b> terpisah per komponen (DAG processing, Scheduler, Worker, Task) dan Airflow Web UI.'
+        }
+      ],
+      tasks: [
+        {
+          c: '3.1',
+          t: 'Mengotomasi pemrosesan data dengan layanan AWS',
+          d: 'Orkestrasi & troubleshooting MWAA/Step Functions, pemakaian AWS SDK, persiapan data visual (DataBrew, Unified Studio), query Athena, Lambda, dan EventBridge.',
+          p: [
+            '<b>Orkestrasi &amp; Troubleshooting Managed Workflows</b>: jalankan alur otomatis memakai <b>Amazon MWAA</b> (Apache Airflow) dan <b>AWS Step Functions</b>. Saat <b>MWAA</b> bermasalah (DAG tidak muncul atau task gagal), periksa log terpisah di <b>CloudWatch Logs</b> (<i>DAG processing, Scheduler, Worker, Task, Web server</i>), struktur file <code>requirements.txt</code>, serta izin IAM execution role dan akses VPC ke S3. Di <b>Step Functions</b>, telusuri <i>Execution Event History</i>, cek konfigurasi timeout/<code>Retry</code>/<code>Catch</code>, dan batas ukuran payload state.',
+            '<b>AWS SDK, Data API &amp; Fitur Pemrosesan Layanan</b>: panggil layanan AWS dari kode (mis. Python <code>boto3</code>) dengan <i>paginators</i> dan <i>waiters</i> untuk memulai job Glue, menambahkan <b>EMR Steps</b>, atau menjalankan query asinkron via <b>Amazon Redshift Data API</b> (tanpa perlu kelola driver JDBC maupun koneksi persisten, ideal dari Lambda/Step Functions). Kelola <b>Data API</b> dengan versioning, throttling, dan autentikasi API Gateway.',
+            '<b>Persiapan Data Visual &amp; Query Serverless (Athena)</b>: bersihkan dan profil data tanpa menulis kode memakai <b>AWS Glue DataBrew</b> (250+ transformasi <i>recipes</i> siap pakai) atau kolaborasi end-to-end di <b>Amazon SageMaker Unified Studio</b>. Jalankan query SQL serverless langsung ke S3 memakai <b>Amazon Athena</b> — bayar per TB data yang dipindai, gunakan <b>CTAS</b> / <code>INSERT INTO</code> untuk membuat tabel Parquet/Iceberg, batasi biaya dengan <b>Athena Workgroups (per-query data usage limits)</b>, dan baca sumber di luar S3 (DynamoDB, RDS, OpenSearch) memakai <b>Athena Federated Query</b>.',
+            '<b>Otomasi Event-Driven (Lambda &amp; EventBridge)</b>: kombinasikan <b>Amazon EventBridge Rules</b>, <b>EventBridge Scheduler</b> (jadwal cron/one-time dengan dukungan zona waktu &amp; flexible time window), dan <b>AWS Lambda</b> untuk memvalidasi file baru di S3, memicu Glue/Step Functions, atau menyinkronkan metadata secara otomatis.'
+          ],
+          k: [
+            ['run Redshift SQL asynchronously from Lambda without JDBC drivers', '→ Amazon Redshift Data API'],
+            ['no-code visual data preparation with 250+ transformation recipes', '→ AWS Glue DataBrew'],
+            ['unified workspace for SQL, notebooks, ETL, and AI', '→ Amazon SageMaker Unified Studio'],
+            ['cap accidental expensive SQL scans in Amazon Athena', '→ Athena Workgroups dengan data usage limit'],
+            ['query DynamoDB or RDS directly from Athena SQL', '→ Athena Federated Query (Lambda connector)'],
+            ['schedule one-time or timezone-aware pipeline triggers', '→ Amazon EventBridge Scheduler'],
+            ['troubleshoot missing Airflow DAG or failed task in MWAA', '→ cek CloudWatch Logs MWAA (DAG processing / Scheduler / Task)']
+          ],
+          s: ['Amazon MWAA', 'AWS Step Functions', 'AWS Glue DataBrew', 'Amazon SageMaker Unified Studio', 'Amazon Athena', 'AWS Lambda', 'Amazon EventBridge', 'Amazon Redshift', 'Amazon EMR', 'AWS Glue']
+        },
+        {
+          c: '3.2',
+          t: 'Menganalisis data dengan layanan AWS',
+          d: 'Visualisasi BI (Quick/QuickSight, DataBrew), verifikasi & pembersihan data (Data Wrangler, Jupyter), SQL views, Athena Spark notebooks, provisioned vs serverless, dan agregasi/windowing.',
+          p: [
+            '<b>Visualisasi &amp; Pembersihan Data</b>: bangun dashboard BI interaktif serverless menggunakan <b>Amazon Quick (QuickSight)</b> (sebelumnya Amazon QuickSight — memakai mesin in-memory <b>SPICE</b> untuk respons cepat, mendukung ML Insights, anomaly detection, dan tanya-jawab bahasa alami dengan Q). Lakukan profil visual di <b>AWS Glue DataBrew</b>, serta bersihkan/verifikasi dataset ML (imputasi nilai kosong, deteksi bias/outlier, one-hot encoding) memakai <b>Amazon SageMaker Data Wrangler</b>, <b>Jupyter Notebooks</b>, Lambda, atau Athena.',
+            '<b>SQL Views &amp; Athena for Apache Spark</b>: tulis SQL di <b>Redshift</b> dan <b>Athena</b> untuk membuat <i>standard views</i>, <b>Redshift late-binding views</b> (schema dicek saat query, bisa mereferensikan tabel eksternal Redshift Spectrum), dan <b>materialized views</b> (hasil dihitung di muka + <i>auto refresh</i>). Untuk eksplorasi data besar interaktif dengan Python/PySpark tanpa menyiapkan cluster EMR, gunakan <b>Amazon Athena for Apache Spark</b> (notebook Jupyter serverless yang siap jalan dalam hitungan detik).',
+            '<b>Tradeoff Provisioned vs Serverless</b>: pilih <b>Provisioned</b> (mis. Redshift RA3, EMR EC2, MSK Provisioned, DynamoDB Provisioned) saat beban stabil/terprediksi 24/7, butuh kontrol konfigurasi/OS mendalam, dan ingin diskon komitmen (Reserved Nodes/Instances); pilih <b>Serverless</b> (Athena, Glue, Redshift Serverless, EMR Serverless, MSK Serverless, DynamoDB On-Demand) saat beban sporadis/lonjakan tak terduga, butuh skala instan, dan ingin beban operasional seminimal mungkin.',
+            '<b>Agregasi, Rolling Average, Grouping &amp; Pivoting</b>: pahami operasi analitik inti — <b>Aggregation &amp; Grouping</b> (<code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ROLLUP</code>/<code>CUBE</code>), <b>Rolling / Moving Average</b> memakai SQL <i>window functions</i> (mis. <code>AVG(sales) OVER (PARTITION BY region ORDER BY dt ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code>), serta <b>Pivoting</b> (mengubah nilai baris unik menjadi kolom memakai <code>PIVOT</code> atau agregasi kondisional <code>SUM(CASE WHEN ...)</code>).'
+          ],
+          k: [
+            ['serverless BI dashboards with fast in-memory SPICE engine', '→ Amazon Quick (QuickSight)'],
+            ['visual ML data cleaning, outlier & bias detection', '→ Amazon SageMaker Data Wrangler'],
+            ['interactive serverless PySpark Jupyter notebooks on S3', '→ Amazon Athena for Apache Spark'],
+            ['Redshift view referencing external Spectrum tables without binding schema', '→ Redshift Late-Binding View'],
+            ['calculate 7-day moving average in SQL', '→ Window Function (AVG OVER ORDER BY ROWS BETWEEN 6 PRECEDING)'],
+            ['convert distinct row values into columns in SQL', '→ PIVOT / conditional aggregation (CASE WHEN)'],
+            ['intermittent analytics with zero cluster management vs steady 24/7 workload', '→ Serverless (Athena/Redshift Serverless) vs Provisioned (RA3 + RI)']
+          ],
+          s: ['Amazon Quick (QuickSight)', 'AWS Glue DataBrew', 'Amazon SageMaker Data Wrangler', 'Amazon Athena', 'Amazon Redshift', 'AWS Lambda', 'Amazon Q']
+        },
+        {
+          c: '3.3',
+          t: 'Memelihara dan memantau data pipelines',
+          d: 'Ekstraksi & analisis log (CloudWatch Logs Insights, Athena, OpenSearch, EMR), audit API CloudTrail, alerting, serta troubleshooting Glue, EMR, Redshift, dan Athena.',
+          p: [
+            '<b>Logging, Monitoring &amp; Notifikasi Terotomasi</b>: kumpulkan metrik dan log aplikasi otomatis di <b>Amazon CloudWatch Logs</b> (atur <i>retention policy</i>, <i>metric filters</i>, <i>subscription filters</i> ke Firehose/OpenSearch/Lambda, serta aktifkan <b>Glue Continuous Logging</b>). Visualisasikan metrik lintas sumber memakai <b>CloudWatch Dashboards</b> atau <b>Amazon Managed Grafana</b>. Kirim alert proaktif saat job gagal, antrean menumpuk, atau iterator age Kinesis meninggi melalui <b>CloudWatch Alarms</b> dan <b>EventBridge rules → Amazon SNS</b>.',
+            '<b>Ekstraksi &amp; Analisis Log</b>: untuk audit dan penelusuran, aktifkan <b>AWS CloudTrail</b> guna merekam seluruh panggilan API (<i>management events</i> dan <i>data events</i> S3/Lambda — tahu siapa mengubah skema, menghapus bucket, atau memodifikasi job). Analisis log sesuai skala: <b>CloudWatch Logs Insights</b> untuk query ad-hoc cepat pada log group, <b>Amazon Athena</b> untuk log historis terarsip di S3, <b>Amazon OpenSearch Service</b> untuk pencarian teks real-time &amp; dashboard, serta <b>Amazon EMR</b> bila volume log mencapai skala petabyte.',
+            '<b>Troubleshooting Performa &amp; Pipeline</b>: di <b>AWS Glue</b>, aktifkan <b>Spark UI</b> untuk melihat stage lambat, spill ke disk, dan driver/executor OOM, serta cek apakah <b>Job Bookmarks</b> aktif dengan benar. Di <b>Amazon EMR</b>, simpan log cluster/step ke S3, periksa log YARN/Spark, dan pakai <i>Instance Fleets</i> bila Spot sering terinterupsi. Di <b>Redshift</b>, periksa <code>STL_ALERT_EVENT_LOG</code>, <code>SVL_QUERY_REPORT</code>, antrean WLM, dan distribusi tabel. Di <b>Athena</b>, cek jumlah data terpindai (<i>Data Scanned</i>), konversi ke Parquet, dan pastikan <i>partition pruning</i> bekerja.'
+          ],
+          k: [
+            ['interactive ad-hoc SQL-like queries over CloudWatch Log Groups', '→ CloudWatch Logs Insights'],
+            ['track who modified a Glue job or deleted S3 objects (API audit)', '→ AWS CloudTrail (Management & S3 Data Events)'],
+            ['real-time full-text log search and operational dashboards', '→ Amazon OpenSearch Service'],
+            ['cost-effective SQL analysis on archived logs in S3', '→ Amazon Athena'],
+            ['debug Spark shuffle spill, executor OOM, or slow stages in Glue', '→ Glue Spark UI + Continuous Logging di CloudWatch'],
+            ['alert team immediately when a Glue or Step Functions job fails', '→ EventBridge state-change rule → Amazon SNS'],
+            ['unified observability dashboard across CloudWatch & Prometheus', '→ Amazon Managed Grafana']
+          ],
+          s: ['Amazon CloudWatch', 'Amazon CloudWatch Logs', 'AWS CloudTrail', 'Amazon Athena', 'Amazon OpenSearch Service', 'Amazon EMR', 'AWS Glue', 'Amazon Managed Grafana', 'Amazon SNS', 'Amazon EventBridge']
+        },
+        {
+          c: '3.4',
+          t: 'Menjaga kualitas data (Data Quality & Skew)',
+          d: 'Menjalankan cek kualitas inline (Glue Data Quality DQDL), aturan & profil konsistensi DataBrew, teknik sampling data, serta mitigasi data skew.',
+          p: [
+            '<b>Pengecekan Kualitas Data Inline &amp; Aturan DQ</b>: validasi data secara otomatis <b>saat pipeline berjalan</b> untuk mendeteksi kolom kosong (<i>null/empty</i>), duplikat, nilai di luar rentang, atau perubahan skema. Gunakan <b>AWS Glue Data Quality</b> berbasis aturan <b>DQDL (Data Quality Definition Language)</b> — mis. <code>IsComplete</code>, <code>IsUnique</code>, <code>ColumnValues</code>, <code>RowCount</code> — langsung di Glue ETL (bisa otomatis menghentikan job atau memisahkan baris rusak ke bucket karantina) maupun pada tabel Glue Data Catalog.',
+            '<b>Aturan &amp; Investigasi Konsistensi di DataBrew</b>: gunakan <b>AWS Glue DataBrew Data Profile jobs</b> untuk memeriksa distribusi statistik, persentase nilai hilang, korelasi, anomali, dan deteksi PII secara visual tanpa kode, lalu buat <b>DataBrew Data Quality Rulesets</b> yang bisa memicu notifikasi EventBridge bila validasi gagal.',
+            '<b>Teknik Data Sampling</b>: saat dataset terlalu besar untuk diperiksa penuh secara cepat/murah, pilih teknik sampling tepat — <b>Random Sampling</b> (acak seragam), <b>Stratified Sampling</b> (menjaga proporsi sub-kelompok/kelas minoritas tetap terwakili — krusial bila data tidak seimbang), <b>Systematic Sampling</b> (ambil tiap interval ke-<i>k</i>), dan <b>Reservoir Sampling</b> (mengambil sampel acak merata dari aliran data streaming yang panjangnya tak diketahui).',
+            '<b>Mekanisme Mengatasi Data Skew</b>: <i>data skew</i> terjadi saat satu kunci (mis. <code>customer_id = NULL</code> atau satu merchant raksasa) menumpuk di satu partisi/shard/slice sehingga satu worker macet lama (<i>straggler</i>) atau kena OOM. Solusinya: <b>Key Salting</b> (tambahkan akhiran/awalan angka acak pada key panas agar tersebar ke banyak partisi), aktifkan <b>Spark Adaptive Query Execution (AQE) skew join optimization</b>, gunakan <b>Broadcast Join</b> bila salah satu tabel kecil, perbaiki <b>Redshift DISTKEY</b> (atau ganti ke <code>EVEN</code>), serta pilih partition key ber-kardinalitas tinggi di DynamoDB/Kinesis.'
+          ],
+          k: [
+            ['validate nulls, duplicates, and value ranges inline during Glue ETL', '→ AWS Glue Data Quality (DQDL rules)'],
+            ['no-code data profiling & data quality rulesets with visual stats', '→ AWS Glue DataBrew (Profile jobs & Rulesets)'],
+            ['preserve proportions of rare subgroups when sampling large data', '→ Stratified Sampling'],
+            ['uniform random sample from continuous unbounded stream', '→ Reservoir Sampling'],
+            ['one Spark executor runs forever / OOM due to uneven key distribution', '→ Data Skew → Key Salting / Spark AQE / Broadcast Join'],
+            ['uneven slice storage & slow joins in Amazon Redshift', '→ Data Skew → ubah DISTKEY ke kolom kardinalitas tinggi atau DISTSTYLE EVEN']
+          ],
+          s: ['AWS Glue', 'AWS Glue DataBrew', 'Amazon EMR', 'Amazon Redshift', 'Amazon EventBridge', 'Amazon SNS']
+        }
+      ]
     }
   ],
   services: [],
