@@ -73,6 +73,29 @@
         questions: 'SOA_QUESTIONS',
         mindmap: 'SOA_MINDMAP'
       }
+    },
+    {
+      key: 'saa',
+      code: 'SAA-C03',
+      name: 'AWS Certified Solutions Architect - Associate',
+      shortName: 'Solutions Architect',
+      level: 'Associate',
+      logo: 'assets/logo-saa.svg',
+      desc: 'Peta 4 domain arsitektur AWS (keamanan, ketahanan, performa tinggi, efisiensi biaya), mind map, latihan soal EN/ID, dan kamus layanan.',
+      scoresKey: 'saa_c03_scores',
+      langKey: 'saa_c03_lang',
+      searchPlaceholder: 'contoh: VPC, Aurora, SQS, Savings Plans',
+      inline: false,
+      scripts: [
+        'tracks/saa-c03.js',
+        'tracks/saa-c03-questions.js',
+        'tracks/saa-c03-mindmap.js'
+      ],
+      globals: {
+        data: 'TRACK_SAA',
+        questions: 'SAA_QUESTIONS',
+        mindmap: 'SAA_MINDMAP'
+      }
     }
   ];
 
