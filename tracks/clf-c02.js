@@ -108,21 +108,21 @@ window.TRACK_CLF = {
             '<b>AWS CAF</b> memandu transformasi cloud lewat <b>6 perspektif</b>: 3 fokus bisnis (<b>Business, People, Governance</b>) dan 3 fokus teknis (<b>Platform, Security, Operations</b>).',
             'Manfaat bisnis utama AWS CAF: <b>reduced business risk</b>, <b>improved ESG performance</b> (environmental, social, governance), <b>increased revenue</b>, dan <b>increased operational efficiency</b>.',
             '<b>7 Rs strategi migrasi</b>: <b>Retire</b> (matikan aplikasi tak terpakai) · <b>Retain</b> (biarkan dulu di on-prem) · <b>Rehost</b> (lift-and-shift tanpa ubah kode) · <b>Relocate</b> (pindah level hypervisor, mis. VMware) · <b>Replatform</b> (optimasi ringan seperti pindah ke RDS) · <b>Repurchase</b> (pindah ke SaaS) · <b>Refactor / Re-architect</b> (desain ulang jadi cloud-native).',
-            'Alat migrasi: <b>Application Discovery Service</b> (inventaris server on-prem), <b>Migration Evaluator</b> (buat business case & estimasi TCO), <b>Migration Hub</b> (pantau progres migrasi di satu tempat), <b>Application Migration Service (MGN)</b> (rehost otomatis).',
-            'Migrasi data & DB: <b>AWS DMS</b> (replikasi database dengan downtime minimal), <b>AWS SCT</b> (konversi skema antar engine DB berbeda), dan <b>AWS Snow Family</b> (perangkat fisik untuk transfer data besar secara offline).'
+            'Alat migrasi: <b>AWS Transform</b> dan <b>AWS Transform MGN</b> (nama baru dari <em>AWS Application Migration Service</em> untuk rehost otomatis ke EC2; replikasi agentless MGN dijadwalkan berakhir 15 Des 2027, MGN tetap berlanjut), <b>Migration Evaluator</b> (business case &amp; estimasi TCO), serta alat lama <b>Application Discovery Service</b> &amp; <b>Migration Hub</b> (ditutup untuk pelanggan baru 7 Nov 2025, dijadwalkan berakhir 31 Jan 2027 — digantikan oleh AWS Transform).',
+            'Migrasi data &amp; DB: <b>AWS DMS</b> (replikasi database berkelanjutan dengan downtime minimal), <b>AWS SCT</b> (konversi skema antar engine DB berbeda), serta <b>AWS DataSync</b> atau <b>AWS Data Transfer Terminal</b> (bawa media fisik ke fasilitas AWS) untuk transfer data besar. <em>Catatan: Snowball Edge / Snow Family sudah ditutup untuk pelanggan baru (dukungan Region komersial berakhir 31 Des 2026 dengan pengecualian tertentu).</em>'
           ],
           k: [
             ['Business, People, Governance', 'perspektif bisnis AWS CAF'],
             ['Platform, Security, Operations', 'perspektif teknis AWS CAF'],
             ['reduced business risk / ESG', 'manfaat bisnis AWS CAF'],
-            ['lift-and-shift', '→ Rehost'],
+            ['lift-and-shift', '→ Rehost (AWS Transform MGN)'],
             ['move to SaaS', '→ Repurchase'],
             ['lift, tinker, and shift', '→ Replatform'],
             ['re-architect / cloud-native', '→ Refactor'],
             ['database replication / minimal downtime', '→ AWS DMS'],
-            ['offline petabyte data transfer', '→ AWS Snow Family']
+            ['large data transfer (current)', '→ DataSync / Data Transfer Terminal (Snowball tutup pelanggan baru)']
           ],
-          s: ['AWS CAF', 'AWS Migration Hub', 'AWS Application Discovery Service', 'AWS Application Migration Service', 'Migration Evaluator', 'AWS DMS', 'AWS SCT', 'AWS Snow Family', 'AWS Prescriptive Guidance']
+          s: ['AWS CAF', 'AWS Transform MGN', 'AWS Migration Hub', 'AWS Application Discovery Service', 'Migration Evaluator', 'AWS DMS', 'AWS SCT', 'AWS Snow Family', 'AWS Prescriptive Guidance']
         },
         {
           c: '1.4',
@@ -144,7 +144,7 @@ window.TRACK_CLF = {
             ['license included', 'lisensi sudah termasuk tarif AWS'],
             ['on-premises hidden costs', 'listrik, pendingin, ruang, maintenance'],
             ['automation benefits', 'kurangi error & kerja manual'],
-            ['Free Tier', 'Always Free, 12 Months Free, Short-Term Trials']
+            ['Free Tier (paket baru)', 'paket Free hingga 6 bulan atau kredit habis (s.d. USD 200)']
           ],
           s: ['AWS Pricing Calculator', 'AWS Compute Optimizer', 'AWS License Manager', 'Migration Evaluator', 'AWS Trusted Advisor']
         }
@@ -167,8 +167,8 @@ window.TRACK_CLF = {
           s: [
             ['AWS: Security OF the Cloud', 'data center fisik, hardware, jaringan global, Region/AZ, hypervisor'],
             ['Amazon EC2 (IaaS)', 'pelanggan urus patch guest OS, aplikasi, firewall, IAM, data'],
-            ['Amazon RDS (Managed)', 'AWS urus patch OS & DB engine; pelanggan urus skema, akses, enkripsi, data'],
-            ['AWS Lambda / S3 (Serverless)', 'AWS urus infra & runtime; pelanggan urus kode, izin IAM, kebijakan bucket, data']
+            ['Amazon RDS (Managed)', 'AWS urus patch OS & engine; pelanggan rencanakan major upgrade, akses, Multi-AZ, data'],
+            ['AWS Lambda / S3 (Serverless)', 'AWS urus infra & runtime terkelola; pelanggan urus kode, rebuild container image, IAM, data']
           ],
           lp: '<b>Aturan emas:</b> data pelanggan, izin akses (IAM), dan keputusan enkripsi <b>selalu</b> menjadi tanggung jawab pelanggan.'
         },
@@ -194,7 +194,7 @@ window.TRACK_CLF = {
             '<b>Customer = Security IN the Cloud</b>: data pelanggan, konfigurasi enkripsi, pengaturan IAM, konfigurasi jaringan/firewall (Security Groups, NACLs), aplikasi, dan sistem operasi tamu (guest OS).',
             '<b>Inherited controls</b> = kontrol yang 100% diwarisi pelanggan dari AWS (mis. keamanan fisik & lingkungan data center).',
             '<b>Shared controls</b> = ditangani keduanya di lapisan masing-masing: <b>patch management</b> (AWS patch infrastruktur, pelanggan patch guest OS), <b>configuration management</b>, dan <b>awareness &amp; training</b>.',
-            '<b>Pergeseran tanggung jawab per layanan</b>: di <b>EC2</b>, pelanggan wajib patch guest OS &amp; aplikasi; di <b>RDS</b>, AWS mem-patch OS &amp; database engine sementara pelanggan atur firewall/akses/data; di <b>Lambda &amp; S3</b>, AWS mengurus runtime &amp; infrastruktur sementara pelanggan mengurus kode, izin IAM/bucket policy, dan data.'
+            '<b>Pergeseran tanggung jawab per layanan</b>: di <b>EC2</b>, pelanggan wajib patch guest OS &amp; aplikasi; di <b>Amazon RDS standar</b>, AWS mem-patch OS &amp; minor patch engine sementara pelanggan tetap merencanakan <b>major version upgrade</b>, memilih opsi ketersediaan (Multi-AZ), firewall, dan data; di <b>Lambda (managed runtime) &amp; S3</b>, AWS mengurus host &amp; runtime terkelola sementara pelanggan mengurus kode, izin IAM/bucket policy, data, dan <b>membangun ulang/redeploy container image</b> jika memakai Lambda container image.'
           ],
           k: [
             ['Security OF the cloud', 'tanggung jawab AWS (fisik, hardware, hypervisor)'],
@@ -215,17 +215,17 @@ window.TRACK_CLF = {
             '<b>AWS Artifact</b> = portal gratis untuk mengunduh <b>Reports</b> kepatuhan AWS (SOC 2, ISO 27001, PCI DSS) dan mengelola <b>Agreements</b> (mis. BAA untuk HIPAA).',
             'Kebutuhan kepatuhan berbeda menurut wilayah &amp; industri (GDPR, HIPAA, PCI DSS) dan cakupan kepatuhannya juga berbeda antar layanan AWS (cek daftar layanan eligible).',
             '<b>Enkripsi</b>: <b>in transit</b> pakai TLS/HTTPS dan sertifikat dari <b>AWS Certificate Manager (ACM)</b>; <b>at rest</b> pakai <b>AWS KMS</b> (kunci terkelola) atau <b>AWS CloudHSM</b> (hardware HSM khusus single-tenant untuk regulasi ketat).',
-            'Deteksi &amp; proteksi: <b>Amazon GuardDuty</b> (deteksi ancaman cerdas berbasis ML dari log), <b>Amazon Inspector</b> (scan kerentanan otomatis di EC2, ECR, Lambda), <b>AWS Security Hub</b> (pusat temuan keamanan &amp; cek standar), <b>Amazon Macie</b> (temukan data sensitif/PII di S3), <b>Amazon Detective</b> (investigasi akar masalah temuan keamanan).',
-            'Governance, monitoring &amp; audit: <b>Amazon CloudWatch</b> (metrik, log, alarm), <b>AWS CloudTrail</b> (log audit siapa memanggil API apa), <b>AWS Config</b> (rekam &amp; evaluasi perubahan konfigurasi resource), <b>AWS Audit Manager</b> (kumpulkan bukti audit otomatis), serta <b>access reports</b> (IAM Credential Report, IAM Access Analyzer).'
+            'Deteksi &amp; proteksi: <b>Amazon GuardDuty</b> (deteksi ancaman cerdas berbasis ML dari log), <b>Amazon Inspector</b> (scan kerentanan otomatis di EC2, ECR, Lambda), <b>AWS Security Hub CSPM</b> (dalam keluarga <em>AWS Security Hub</em> — pusat temuan keamanan &amp; cek standar seperti CIS), <b>Amazon Macie</b> (temukan data sensitif/PII di S3), <b>Amazon Detective</b> (investigasi akar masalah temuan keamanan).',
+            'Governance, monitoring &amp; audit: <b>Amazon CloudWatch</b> (metrik, log, alarm), <b>AWS CloudTrail</b> (log audit siapa memanggil API apa), <b>AWS Config</b> (rekam &amp; evaluasi perubahan konfigurasi resource), <b>VPC Flow Logs</b> (metadata arus trafik IP accept/reject), <b>AWS Audit Manager</b> (kumpulkan bukti audit internal, <em>khusus pelanggan lama</em> — jangan gantikan dengan Artifact yang hanya berisi laporan AWS), serta <b>access reports</b> (IAM Credential Report, IAM Access Analyzer).'
           ],
           k: [
-            ['SOC / ISO reports / BAA agreements', '→ AWS Artifact'],
+            ['SOC / ISO reports / BAA agreements', '→ AWS Artifact (bukan bukti internal)'],
             ['encryption in transit / SSL-TLS certs', '→ ACM'],
             ['manage encryption keys (at rest)', '→ AWS KMS'],
             ['dedicated single-tenant HSM', '→ AWS CloudHSM'],
             ['intelligent threat detection', '→ Amazon GuardDuty'],
             ['automated vulnerability scan', '→ Amazon Inspector'],
-            ['central security findings / posture', '→ AWS Security Hub'],
+            ['CIS standards checks / security posture', '→ AWS Security Hub CSPM'],
             ['discover PII in S3', '→ Amazon Macie'],
             ['who called which API', '→ AWS CloudTrail'],
             ['track resource configuration compliance', '→ AWS Config']
@@ -237,10 +237,10 @@ window.TRACK_CLF = {
           t: 'Manajemen akses & identitas (IAM)',
           d: 'Mengatur siapa boleh melakukan apa, melindungi akun root, dan menyimpan kredensial dengan aman.',
           p: [
-            '<b>AWS IAM</b>: <b>Users</b> (identitas individual), <b>Groups</b> (kumpulan user dengan izin sama), <b>Roles</b> (kredensial sementara — wajib dipakai untuk EC2, Lambda, dan akses lintas akun / cross-account), serta <b>Policies</b> (dokumen JSON: AWS managed, customer managed, inline; identity-based vs resource-based; ditambah SCP di Organizations).',
+            '<b>AWS IAM</b>: <b>Users</b> (identitas individual), <b>Groups</b> (kumpulan user dengan izin sama), <b>Roles</b> (kredensial sementara — umum dipakai untuk EC2, Lambda, dan akses lintas akun / cross-account; kebijakan berbasis resource / <b>resource-based policies</b> pada layanan yang mendukung juga dapat memberi akses lintas akun bersama izin pemanggil), serta <b>Policies</b> (dokumen JSON: AWS managed, customer managed, inline; ditambah <b>SCP</b> di Organizations yang hanya membatasi batas atas, bukan memberi izin).',
             '<b>Principle of least privilege</b>: beri izin seminimal mungkin yang benar-benar dibutuhkan untuk menyelesaikan pekerjaan.',
-            '<b>Tugas khusus Root User saja</b>: ubah email/password root, tutup akun AWS mandiri, pulihkan izin IAM saat terkunci, daftar sebagai penjual di Reserved Instance Marketplace, dan aktifkan MFA Delete di bucket S3.',
-            '<b>Melindungi Root User</b>: wajib aktifkan <b>MFA</b>, jangan buat (atau hapus) root access keys, simpan kredensial rapat-rapat, dan gunakan user IAM atau <b>AWS IAM Identity Center</b> untuk kerja harian.',
+            '<b>Tugas khusus Root User saja</b>: ubah email/password root, tutup akun AWS <b>mandiri (standalone)</b> (akun anggota AWS Organizations bisa ditutup terpusat dari management account), pulihkan izin IAM saat terkunci, daftar sebagai penjual di Reserved Instance Marketplace, dan aktifkan MFA Delete di bucket S3.',
+            '<b>Melindungi Root User</b>: wajib aktifkan <b>MFA</b>. <b>Jangan buat access key root. Hapus kunci root yang sudah ada dan alihkan proses ke role sementara.</b> Simpan kredensial rapat-rapat, dan gunakan <b>AWS IAM Identity Center</b> atau role IAM untuk kerja harian.',
             '<b>Autentikasi &amp; federasi</b>: <b>MFA</b>, <b>AWS IAM Identity Center</b> (SSO terpusat lintas akun AWS Organizations &amp; aplikasi cloud), <b>Amazon Cognito</b> (login/signup user untuk aplikasi web &amp; mobile), <b>AWS Directory Service</b> (integrasi Active Directory), serta identitas terfederasi (SAML/OIDC).',
             '<b>Kredensial &amp; rahasia</b>: atur <b>IAM password policy</b>, hindari hardcode access keys, simpan &amp; rotasi otomatis password DB/API key dengan <b>AWS Secrets Manager</b>, atau simpan konfigurasi &amp; parameter terenkripsi di <b>AWS Systems Manager Parameter Store</b>.'
           ],
@@ -399,7 +399,7 @@ window.TRACK_CLF = {
           t: 'Layanan Database AWS',
           d: 'Self-managed vs managed DB, relasional, NoSQL, in-memory, dan migrasi database.',
           p: [
-            '<b>EC2-hosted DB vs Managed DB</b>: jalankan DB di EC2 kalau butuh kontrol penuh OS/engine custom (tapi kamu wajib urus patch, backup, HA); pakai <b>AWS managed DB</b> supaya AWS mengurus patching, backup otomatis, dan Multi-AZ failover.',
+            '<b>EC2-hosted DB vs Managed DB</b>: jalankan DB di EC2 kalau butuh kontrol penuh OS/engine custom (tapi kamu wajib urus patch, backup, HA); pakai <b>AWS managed DB</b> supaya AWS mengurus patching OS/minor engine dan backup otomatis, sementara pada <b>RDS standar</b> pelanggan tetap merencanakan <b>major version upgrade</b> dan memilih deployment <b>Multi-AZ</b> yang sesuai untuk failover.',
             '<b>Database Relasional (SQL)</b>: <b>Amazon RDS</b> (mendukung PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2; Multi-AZ untuk HA, Read Replicas untuk skalakan baca) dan <b>Amazon Aurora</b> (cloud-native kompatibel MySQL/PostgreSQL, hingga 5× lebih cepat dari MySQL &amp; 3× dari PostgreSQL, storage auto-scale).',
             '<b>NoSQL &amp; Purpose-built</b>: <b>Amazon DynamoDB</b> (key-value &amp; dokumen serverless, latensi milidetik satu digit di skala apa pun), <b>Amazon DocumentDB</b> (database dokumen JSON kompatibel MongoDB), dan <b>Amazon Neptune</b> (graph database untuk relasi kompleks seperti jejaring sosial &amp; deteksi fraud).',
             '<b>In-memory</b>: <b>Amazon ElastiCache</b> (Valkey, Redis, Memcached) untuk caching berlatensi mikrodetik guna meringankan beban database utama.',
@@ -470,9 +470,9 @@ window.TRACK_CLF = {
           t: 'Layanan AI/ML & Data Analytics AWS',
           d: 'Layanan AI/ML siap pakai, platform ML custom, serta layanan analitik data di AWS.',
           p: [
-            '<b>Platform ML &amp; GenAI</b>: <b>Amazon SageMaker AI</b> (bangun, latih, dan deploy model ML custom skala besar) dan <b>Amazon Q</b> (asisten generative AI untuk membantu tim bisnis dan developer).',
-            '<b>Layanan AI siap pakai (API)</b>: <b>Amazon Lex</b> (chatbot percakapan suara/teks) · <b>Amazon Comprehend</b> (NLP: sentimen, entitas, bahasa) · <b>Amazon Rekognition</b> (analisis gambar &amp; video) · <b>Amazon Textract</b> (ekstrak teks, form, tabel dari dokumen pindaian) · <b>Amazon Transcribe</b> (speech-to-text) · <b>Amazon Polly</b> (text-to-speech) · <b>Amazon Translate</b> (terjemahan bahasa) · <b>Amazon Kendra</b> (pencarian dokumen enterprise berbasis ML).',
-            '<b>Analytics di AWS</b>: <b>Amazon Athena</b> (query SQL serverless langsung di file S3 tanpa muat ke DB) · <b>Amazon Kinesis</b> (tangkap &amp; olah data streaming real-time) · <b>AWS Glue</b> (ETL serverless + Data Catalog) · <b>Amazon Quick</b> (mencakup <b>Amazon QuickSight</b> untuk dashboard &amp; visualisasi BI) · <b>Amazon EMR</b> (proses big data Hadoop/Spark) · <b>Amazon Redshift</b> (data warehouse SQL skala petabyte) · <b>Amazon OpenSearch Service</b> (pencarian &amp; analitik log).'
+            '<b>Platform ML &amp; GenAI</b>: <b>Amazon SageMaker AI</b> (bangun, latih, dan deploy model ML custom skala besar; alias lama: Amazon SageMaker) dan <b>Amazon Q</b> (keluarga asisten GenAI di exam guide — catatan: <em>Q Business</em> khusus pelanggan lama, adopsi ruang kerja bisnis baru memakai <b>AWS Quick</b>; pendaftaran baru <em>Q Developer IDE</em> ditutup 15 Mei 2026 &amp; dukungan IDE berakhir 30 Apr 2027, skenario IDE baru memakai <b>Kiro</b>).',
+            '<b>Layanan AI siap pakai (API)</b>: <b>Amazon Lex</b> (chatbot percakapan suara/teks) · <b>Amazon Comprehend</b> (NLP: sentimen, entitas, bahasa) · <b>Amazon Rekognition</b> (analisis gambar &amp; video) · <b>Amazon Textract</b> (ekstrak teks, form, tabel dari dokumen pindaian) · <b>Amazon Transcribe</b> (speech-to-text) · <b>Amazon Polly</b> (text-to-speech) · <b>Amazon Translate</b> (terjemahan bahasa) · <b>Amazon Kendra</b> (pencarian dokumen enterprise berbasis ML, <em>khusus pelanggan lama</em>).',
+            '<b>Analytics di AWS</b>: <b>Amazon Athena</b> (query SQL serverless langsung di file S3 tanpa muat ke DB) · <b>Amazon Kinesis</b> (tangkap &amp; olah data streaming real-time) · <b>AWS Glue</b> (ETL serverless + Data Catalog) · <b>AWS Quick</b> (dulu <em>Amazon Quick / Quick Suite</em>; mencakup <b>AWS Quick Sight</b>, dulu <em>Amazon QuickSight</em>, untuk dashboard &amp; visualisasi BI) · <b>Amazon EMR</b> (proses big data Hadoop/Spark) · <b>Amazon Redshift</b> (data warehouse SQL skala petabyte) · <b>Amazon OpenSearch Service</b> (pencarian &amp; analitik log).'
           ],
           k: [
             ['build, train, deploy custom ML', '→ Amazon SageMaker AI'],
@@ -483,10 +483,10 @@ window.TRACK_CLF = {
             ['serverless SQL queries on S3', '→ Amazon Athena'],
             ['real-time data streaming', '→ Amazon Kinesis'],
             ['serverless ETL & Data Catalog', '→ AWS Glue'],
-            ['BI dashboards & visualizations', '→ Amazon Quick / QuickSight'],
+            ['BI dashboards & visualizations', '→ AWS Quick Sight (dulu Amazon QuickSight)'],
             ['petabyte SQL data warehouse', '→ Amazon Redshift']
           ],
-          s: ['Amazon SageMaker AI', 'Amazon Q', 'Amazon Lex', 'Amazon Comprehend', 'Amazon Rekognition', 'Amazon Textract', 'Amazon Transcribe', 'Amazon Polly', 'Amazon Translate', 'Amazon Kendra', 'Amazon Athena', 'Amazon Kinesis', 'AWS Glue', 'Amazon QuickSight', 'Amazon EMR', 'Amazon Redshift', 'Amazon OpenSearch Service']
+          s: ['Amazon SageMaker AI', 'Amazon Q', 'Amazon Lex', 'Amazon Comprehend', 'Amazon Rekognition', 'Amazon Textract', 'Amazon Transcribe', 'Amazon Polly', 'Amazon Translate', 'Amazon Kendra', 'Amazon Athena', 'Amazon Kinesis', 'AWS Glue', 'AWS Quick', 'Amazon EMR', 'Amazon Redshift', 'Amazon OpenSearch Service']
         },
         {
           c: '3.8',
@@ -494,24 +494,24 @@ window.TRACK_CLF = {
           d: 'Layanan penting lain yang masuk cakupan ujian CLF-C02.',
           p: [
             '<b>Application Integration</b>: <b>Amazon SQS</b> (antrean pesan untuk decoupling microservices — model pull), <b>Amazon SNS</b> (notifikasi pub/sub ke email, SMS, HTTP, SQS fan-out — model push), <b>Amazon EventBridge</b> (event bus serverless untuk arsitektur event-driven), dan <b>AWS Step Functions</b> (orkestrasi alur kerja visual multi-langkah).',
-            '<b>Business Applications</b>: <b>Amazon Connect</b> (cloud contact center / call center omnichannel) dan <b>Amazon SES</b> (Simple Email Service untuk kirim email transaksional &amp; marketing skala besar).',
-            '<b>Developer Tools</b>: <b>AWS CodeBuild</b> (compile &amp; jalankan unit test kode), <b>AWS CodePipeline</b> (otomatisasi pipeline CI/CD dari build sampai deploy), dan <b>AWS X-Ray</b> (distributed tracing untuk melacak bottleneck &amp; debug microservices).',
-            '<b>End-User Computing (EUC)</b>: <b>Amazon WorkSpaces</b> (desktop virtual Windows/Linux terkelola), <b>Amazon AppStream 2.0</b> (streaming aplikasi desktop ke browser tanpa install lokal), dan <b>Amazon WorkSpaces Secure Browser</b> (dulu WorkSpaces Web — akses browser aman terkelola ke aplikasi web internal).',
-            '<b>Frontend, IoT &amp; Enablement</b>: <b>AWS Amplify</b> (bangun &amp; host aplikasi web/mobile full-stack cepat), <b>AWS AppSync</b> (GraphQL API terkelola), <b>AWS IoT Core</b> (hubungkan &amp; kelola miliaran perangkat IoT secara aman), dan <b>AWS Support</b> (dukungan teknis &amp; operasional).'
+            '<b>Business Applications</b>: <b>Amazon Connect</b> (produk contact center: <b>Amazon Connect Customer</b> dalam portofolio Amazon Connect, call center omnichannel) dan <b>Amazon SES</b> (Simple Email Service untuk kirim email transaksional &amp; marketing skala besar).',
+            '<b>Developer Tools</b>: <b>AWS CodeBuild</b> (compile &amp; jalankan unit test kode), <b>AWS CodePipeline</b> (otomatisasi pipeline CI/CD dari build sampai deploy), dan <b>AWS X-Ray</b> (distributed tracing untuk melacak bottleneck &amp; debug microservices — <em>catatan: X-Ray SDK dan daemon masuk maintenance sejak 25 Feb 2026; layanan X-Ray tetap aktif, dan untuk instrumentasi baru gunakan <b>OpenTelemetry</b></em>).',
+            '<b>End-User Computing (EUC)</b>: <b>Amazon WorkSpaces</b> (desktop virtual Windows/Linux terkelola), <b>Amazon WorkSpaces Applications</b> (nama baru dari <em>Amazon AppStream 2.0</em> — streaming aplikasi desktop ke browser tanpa install lokal), dan <b>Amazon WorkSpaces Secure Browser</b> (dulu WorkSpaces Web — akses browser aman terkelola, <em>khusus pelanggan lama</em>).',
+            '<b>Frontend, IoT &amp; Enablement</b>: <b>AWS Amplify</b> (bangun &amp; host aplikasi web/mobile full-stack cepat), <b>AWS AppSync</b> (GraphQL API terkelola, konteks tambahan), <b>AWS IoT Core</b> (hubungkan &amp; kelola miliaran perangkat IoT secara aman), dan <b>AWS Support</b> (dukungan teknis &amp; operasional).'
           ],
           k: [
             ['decouple microservices / message queue', '→ Amazon SQS'],
             ['pub/sub alerts / SMS / email notifications', '→ Amazon SNS'],
             ['serverless event bus', '→ Amazon EventBridge'],
             ['orchestrate multi-step workflows', '→ AWS Step Functions'],
-            ['cloud contact center / call center', '→ Amazon Connect'],
+            ['cloud contact center / call center', '→ Amazon Connect (Connect Customer)'],
             ['bulk transactional email', '→ Amazon SES'],
             ['CI/CD release pipeline', '→ AWS CodePipeline'],
-            ['distributed tracing / debug microservices', '→ AWS X-Ray'],
-            ['virtual desktop / stream desktop apps', '→ WorkSpaces / AppStream 2.0'],
+            ['distributed tracing / debug microservices', '→ AWS X-Ray (+ OpenTelemetry)'],
+            ['virtual desktop / stream desktop apps', '→ WorkSpaces / WorkSpaces Applications (AppStream 2.0)'],
             ['connect billions of IoT devices', '→ AWS IoT Core']
           ],
-          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'AWS Step Functions', 'Amazon Connect', 'Amazon SES', 'AWS CodeBuild', 'AWS CodePipeline', 'AWS X-Ray', 'Amazon WorkSpaces', 'Amazon AppStream 2.0', 'Amazon WorkSpaces Secure Browser', 'AWS Amplify', 'AWS AppSync', 'AWS IoT Core', 'AWS Support']
+          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'AWS Step Functions', 'Amazon Connect', 'Amazon SES', 'AWS CodeBuild', 'AWS CodePipeline', 'AWS X-Ray', 'Amazon WorkSpaces', 'Amazon WorkSpaces Applications', 'Amazon WorkSpaces Secure Browser', 'AWS Amplify', 'AWS AppSync', 'AWS IoT Core', 'AWS Support']
         }
       ]
     },
@@ -557,23 +557,24 @@ window.TRACK_CLF = {
           d: 'Opsi pembelian compute, tier storage, aturan biaya transfer data, dan jenis Free Tier.',
           p: [
             '<b>On-Demand</b>: bayar per detik/jam tanpa komitmen awal; cocok untuk beban jangka pendek, uji coba, atau traffic tak terduga.',
-            '<b>Reserved Instances (RI)</b>: komitmen 1 atau 3 tahun (hemat hingga 72%). <b>Standard RI</b> (diskon terbesar, bisa dijual di RI Marketplace) vs <b>Convertible RI</b> (bisa tukar tipe/keluarga instance/OS). <b>Regional RI</b> (fleksibel ukuran di seluruh AZ dalam 1 Region) vs <b>Zonal RI</b> (cadangkan kapasitas di 1 AZ tertentu). RI dapat dibagikan antar akun dalam <b>AWS Organizations</b> consolidated billing.',
-            '<b>Savings Plans</b>: komitmen belanja $/jam selama 1 atau 3 tahun (hemat hingga 72%). <b>Compute Savings Plans</b> paling fleksibel (otomatis berlaku untuk EC2 lintas keluarga/Region, Fargate, dan Lambda); <b>EC2 Instance Savings Plans</b> terikat pada keluarga instance &amp; Region tertentu.',
-            '<b>Spot Instances</b>: kapasitas EC2 menganggur dengan diskon hingga <b>90%</b>, tetapi dapat diinterupsi AWS (notifikasi 2 menit) — cocok untuk beban stateless, fault-tolerant, batch, atau CI/CD.',
-            '<b>Dedicated Hosts</b> (server fisik eksklusif dengan visibilitas socket/core untuk <b>BYOL</b> &amp; kepatuhan ketat), <b>Dedicated Instances</b> (hardware single-tenant tanpa visibilitas socket/core), dan <b>On-Demand Capacity Reservations</b> (amankan kapasitas di AZ tertentu tanpa komitmen 1–3 tahun).',
-            '<b>Aturan biaya data transfer</b>: data <b>masuk dari internet (inbound) umumnya GRATIS</b> · data <b>keluar ke internet (outbound) BERBAYAR</b> · transfer <b>antar-Region BERBAYAR</b> · transfer <b>antar-AZ dalam Region sama BERBAYAR</b> · transfer <b>dalam AZ yang sama via private IP umumnya GRATIS</b>.',
-            '<b>Storage &amp; Free Tier</b>: harga S3 bergantung pada kelas storage, jumlah request, dan biaya retrieval (IA/Glacier). <b>AWS Free Tier</b> terdiri dari 3 jenis: <b>Always Free</b>, <b>12 Months Free</b>, dan <b>Short-Term Trials</b>.'
+            '<b>Reserved Instances (RI)</b>: komitmen 1 atau 3 tahun (hemat hingga 72%). <b>Standard RI</b> (diskon terbesar, bisa dijual di RI Marketplace) vs <b>Convertible RI</b> (bisa tukar tipe/keluarga instance/OS). <b>Regional RI</b> (fleksibel ukuran di seluruh AZ dalam 1 Region dengan syarat tertentu, termasuk Linux/Unix dan default tenancy; tidak mencadangkan kapasitas) vs <b>Zonal RI</b> (diskon sekaligus cadangkan kapasitas di 1 AZ tertentu). RI dapat dibagikan antar akun dalam <b>AWS Organizations</b> consolidated billing.',
+            '<b>Savings Plans</b>: komitmen belanja $/jam tanpa jaminan kapasitas — ada <b>4 jenis</b>: <b>Compute Savings Plans</b> (paling fleksibel lintas EC2, Fargate, dan Lambda), <b>EC2 Instance Savings Plans</b> (terikat keluarga instance &amp; Region tertentu), <b>Database Savings Plans</b> (komitmen 1 tahun untuk penggunaan database yang memenuhi syarat), dan <b>SageMaker AI Savings Plans</b> (untuk komputasi ML yang memenuhi syarat).',
+            '<b>Spot Instances</b>: kapasitas EC2 menganggur dengan diskon hingga <b>90%</b>, tetapi dapat diinterupsi AWS (notifikasi bersifat <em>best effort</em>, biasanya 2 menit untuk stop/terminate, sedangkan hibernasi mulai segera) — cocok untuk beban stateless, fault-tolerant, batch, atau CI/CD.',
+            '<b>Dedicated Hosts</b> (server fisik eksklusif dengan visibilitas socket/core untuk <b>BYOL</b> yang memenuhi syarat lisensi &amp; kepatuhan ketat), <b>Dedicated Instances</b> (hardware single-tenant tanpa visibilitas socket/core), dan <b>On-Demand Capacity Reservations</b> (amankan kapasitas di AZ tertentu tanpa komitmen 1–3 tahun).',
+            '<b>Aturan biaya data transfer</b>: data <b>masuk dari internet (inbound) umumnya GRATIS</b> · data keluar ke internet (outbound), antar-Region, dan antar-AZ <b>sering berbayar, bergantung layanan dan jalurnya</b> (misalnya ada kuota gratis egress bulanan untuk layanan tertentu, dan replikasi antar-AZ di dalam RDS Multi-AZ gratis) · transfer dalam AZ yang sama via private IP umumnya gratis.',
+            '<b>Storage &amp; AWS Free Tier terbaru</b>: harga S3 bergantung pada kelas storage, jumlah request, dan biaya retrieval (IA/Glacier). Paket <b>AWS Free Tier</b> untuk pelanggan baru kini memakai <b>Free plan hingga 6 bulan atau sampai kredit habis</b> (mana lebih dulu), dengan kredit hingga <b>USD 200</b> (termasuk kredit bersyarat) — tanpa reservasi kapasitas.'
           ],
           k: [
             ['short-term / unpredictable, no commitment', '→ On-Demand'],
             ['flexible across EC2, Fargate, Lambda (1-3 yr)', '→ Compute Savings Plans'],
+            ['1-year hourly commitment for eligible DBs', '→ Database Savings Plans'],
             ['change instance family / OS during term', '→ Convertible Reserved Instances'],
-            ['stateless / fault-tolerant, up to 90% off', '→ Spot Instances'],
-            ['BYOL per-socket / per-core licensing', '→ Dedicated Hosts'],
-            ['reserve AZ capacity, no 1-3 yr term', '→ On-Demand Capacity Reservations'],
+            ['stateless / fault-tolerant, up to 90% off', '→ Spot Instances (best-effort 2-min notice)'],
+            ['BYOL per-socket / per-core licensing', '→ Dedicated Hosts (cek hak lisensi)'],
+            ['discount + reserved AZ capacity', '→ Zonal RI (On-Demand Capacity Reservation tanpa komitmen 1-3 th)'],
             ['data transfer in from internet', '→ umumnya GRATIS'],
-            ['data transfer out / cross-AZ / inter-Region', '→ BERBAYAR'],
-            ['RI sharing across accounts', '→ AWS Organizations Consolidated Billing']
+            ['data transfer out / cross-AZ / inter-Region', '→ sering berbayar, bergantung layanan & jalur'],
+            ['new-customer Free plan', 'hingga 6 bulan atau kredit (s.d. USD 200) habis']
           ],
           s: ['Amazon EC2', 'AWS Organizations', 'Amazon S3', 'Amazon EBS', 'Amazon EFS']
         },
@@ -584,15 +585,15 @@ window.TRACK_CLF = {
           p: [
             '<b>AWS Pricing Calculator</b>: menghitung estimasi biaya bulanan arsitektur <b>sebelum</b> kamu men-deploy atau migrasi (gratis, bisa dipakai tanpa akun AWS).',
             '<b>AWS Budgets</b>: pasang batas anggaran biaya, pemakaian, atau cakupan RI/Savings Plans, lalu kirim <b>peringatan otomatis</b> (email/SNS) atau jalankan aksi saat aktual/proyeksi melewati batas.',
-            '<b>AWS Cost Explorer</b>: visualisasikan tren biaya &amp; penggunaan historis (hingga 13 bulan), lihat <b>forecast</b> hingga 12 bulan ke depan, dan dapatkan rekomendasi pembelian RI/Savings Plans.',
-            '<b>AWS Cost and Usage Report (CUR)</b>: laporan tagihan paling rinci per baris item (format CSV/Parquet dikirim ke S3, bisa dianalisis dengan Athena atau QuickSight).',
+            '<b>AWS Cost Explorer</b>: visualisasikan tren biaya &amp; penggunaan historis (bawaan hingga <b>13 bulan</b>, riwayat bulanan opsional hingga <b>38 bulan</b>), lihat <b>forecast hingga 18 bulan</b> ke depan, dan dapatkan rekomendasi pembelian RI/Savings Plans.',
+            '<b>AWS Cost and Usage Report (CUR)</b>: laporan tagihan paling rinci per baris item (format CSV/Parquet dikirim ke S3, bisa dianalisis dengan Athena atau AWS Quick Sight / dulu QuickSight).',
             '<b>AWS Organizations (Consolidated Billing)</b>: gabungkan tagihan banyak akun ke satu payer account, gabungkan pemakaian untuk mendapat <b>volume discounts</b> lebih cepat, dan bagikan diskon RI/Savings Plans lintas akun.',
-            '<b>Cost Allocation Tags</b>: label key-value (mis. <code>Department=Marketing</code>) untuk memisahkan biaya per proyek/tim di laporan tagihan. Ada 2 jenis: <b>AWS-generated tags</b> (otomatis, mis. <code>aws:createdBy</code>) dan <b>User-defined tags</b> (dibuat pelanggan dan <b>harus diaktifkan</b> dulu di Billing Console agar muncul di CUR/Cost Explorer).'
+            '<b>Cost Allocation Tags</b>: label key-value (mis. <code>Department=Marketing</code>) untuk memisahkan biaya per proyek/tim di laporan tagihan. Ada 2 jenis: <b>AWS-generated tags</b> (mis. <code>aws:createdBy</code>) dan <b>User-defined tags</b> — keduanya harus <b>diaktifkan secara terpisah</b> di Billing Console agar muncul di CUR/Cost Explorer.'
           ],
           k: [
             ['estimate cost before deploying', '→ AWS Pricing Calculator'],
             ['alerts when spending exceeds threshold', '→ AWS Budgets'],
-            ['visualize trends & 12-month forecast', '→ AWS Cost Explorer'],
+            ['visualize trends (13/38 mo) & 18-month forecast', '→ AWS Cost Explorer'],
             ['most granular line-item billing report', '→ AWS Cost and Usage Report (CUR)'],
             ['single bill / volume discounts across accounts', '→ AWS Organizations Consolidated Billing'],
             ['track cost by department / project', '→ Cost Allocation Tags'],
@@ -606,7 +607,7 @@ window.TRACK_CLF = {
           d: 'Di mana mencari bantuan resmi, perbedaan paket dukungan AWS, dan peran partner AWS.',
           p: [
             '<b>Sumber dokumentasi resmi</b>: <b>AWS Whitepapers &amp; Documentation</b>, <b>AWS Blogs</b>, <b>AWS Prescriptive Guidance</b> (strategi &amp; pola migrasi teruji), <b>AWS Knowledge Center</b> (artikel FAQ &amp; solusi masalah umum), <b>AWS re:Post</b> (forum tanya-jawab komunitas &amp; pakar AWS), dan <b>AWS Support Center</b> (tempat membuka &amp; melacak tiket dukungan).',
-            '<b>Paket AWS Support terbaru</b> (sesuai exam guide): <b>Basic Support</b> (gratis: dukungan tagihan/akun 24/7, cek dasar Trusted Advisor, Health Dashboard) · <b>AWS Business Support+</b> (dukungan teknis 24/7, cek penuh Trusted Advisor, AWS Health API, respons kritis 30 menit) · <b>AWS Enterprise Support</b> (untuk beban kerja mission-critical, Technical Account Manager / TAM, Infrastructure Event Management, respons kritis 15 menit) · <b>AWS Unified Operations</b> (tingkat tertinggi: tim inti dengan TAM + engineer, respons kritis 5 menit). Mengubah paket Support <b>tidak</b> wajib root user lagi; bisa didelegasikan lewat izin IAM. <em>Catatan: Developer Support dan Enterprise On-Ramp adalah paket lama yang telah digantikan jajaran baru ini.</em>',
+            '<b>Paket AWS Support terbaru</b> (sesuai exam guide): <b>Basic Support</b> (gratis: dukungan tagihan/akun 24/7, cek dasar Trusted Advisor, Health Dashboard) · <b>AWS Business Support+</b> (dukungan teknis 24/7, cek penuh Trusted Advisor, AWS Health API, target respons manusia awal untuk <em>business/mission-critical system down</em> di bawah <b>30 menit</b>; bedakan dari production down) · <b>AWS Enterprise Support</b> (untuk beban kerja mission-critical, <b>designated Technical Account Manager / TAM</b>, target respons kritis di bawah <b>15 menit</b>; Countdown Premium memiliki ketentuan terpisah) · <b>AWS Unified Operations</b> (tingkat tertinggi: spesialis incident management engineer, target respons kritis di bawah <b>5 menit</b>). Mengubah paket Support tidak wajib root user; bisa lewat izin IAM. <em>Catatan transisi: paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir 1 Jan 2027 di Region komersial (ada pengecualian GovCloud US).</em>',
             '<b>Pemantauan kesehatan &amp; optimasi</b>: <b>AWS Trusted Advisor</b> (rekomendasi best practice di 6 kategori: Cost Optimization, Performance, Security, Fault Tolerance, Service Limits, Operational Excellence), <b>AWS Health Dashboard</b> (status kesehatan &amp; jadwal maintenance khusus akunmu), <b>AWS Health API</b> (integrasi otomatis ke sistem monitoring), dan <b>Service Quotas</b> (cek &amp; ajukan kenaikan limit layanan).',
             '<b>Pelaporan penyalahgunaan</b>: hubungi <b>AWS Trust and Safety team</b> untuk melaporkan dugaan penyalahgunaan (abuse, phishing, spam, atau serangan dari resource AWS).',
             '<b>AWS Partner Network (APN) &amp; AWS Marketplace</b>: terdiri dari <b>Independent Software Vendors (ISVs)</b> (pembuat software) dan <b>System Integrators (SIs)</b> (konsultan migrasi/implementasi). Manfaat menjadi partner meliputi <b>partner training &amp; certification</b>, <b>partner events</b>, dan <b>partner volume discounts</b>. <b>AWS Marketplace</b> menyediakan katalog software pihak ketiga lengkap dengan <b>cost management</b> serta <b>governance &amp; entitlement</b>.',
@@ -614,12 +615,12 @@ window.TRACK_CLF = {
           ],
           k: [
             ['free billing & account support', '→ Basic Support'],
-            ['24/7 technical support / Health API / production', '→ AWS Business Support+'],
-            ['mission-critical / TAM / IEM', '→ AWS Enterprise Support'],
-            ['highest-tier complex operations support', '→ AWS Unified Operations'],
+            ['24/7 technical support / <30 min critical', '→ AWS Business Support+'],
+            ['designated TAM / <15 min critical', '→ AWS Enterprise Support'],
+            ['incident management engineer / <5 min critical', '→ AWS Unified Operations'],
             ['report abuse / phishing from AWS IP', '→ AWS Trust and Safety team'],
             ['personalized service events & maintenance', '→ AWS Health Dashboard / Health API'],
-            ['5-pillar best practice & cost checks', '→ AWS Trusted Advisor'],
+            ['6-category best practice & limit checks', '→ AWS Trusted Advisor'],
             ['migration patterns & playbooks', '→ AWS Prescriptive Guidance'],
             ['community Q&A', '→ AWS re:Post'],
             ['third-party software + governance & entitlement', '→ AWS Marketplace'],
@@ -638,23 +639,23 @@ window.TRACK_CLF = {
     ['AWS Glue', 'Layanan ETL serverless dan Data Catalog untuk menyiapkan data analitik', 'serverless ETL, Data Catalog, transform data', '3'],
     ['Amazon Kinesis', 'Tangkap, proses, dan analisis data streaming secara real-time', 'real-time streaming, IoT telemetry, live video/logs', '3'],
     ['Amazon OpenSearch Service', 'Mesin pencarian teks penuh, analitik log, dan visualisasi real-time', 'log analytics, full-text search, Elasticsearch', '3'],
-    ['Amazon Quick / QuickSight', 'Layanan BI serverless (QuickSight) dan ruang kerja AI untuk dashboard & insight bisnis', 'BI dashboards, visualizations, interactive reports', '3'],
+    ['AWS Quick / AWS Quick Sight (Amazon QuickSight)', 'Ruang kerja AI bisnis AWS Quick (dulu Amazon Quick / Quick Suite) & dashboard BI serverless AWS Quick Sight (dulu Amazon QuickSight)', 'BI dashboards, visualizations, interactive reports, Amazon Quick, QuickSight, Quick Suite', '3'],
     ['Amazon Redshift', 'Data warehouse SQL terkelola skala petabyte untuk analitik bisnis', 'data warehouse, OLAP, petabyte SQL analytics', '3'],
 
     ['Application integration'],
     ['Amazon EventBridge', 'Event bus serverless untuk menghubungkan aplikasi dengan arsitektur event-driven', 'event bus, event-driven, route SaaS/AWS events', '3'],
     ['Amazon Simple Notification Service (SNS)', 'Layanan pub/sub untuk mengirim notifikasi push (email, SMS, HTTP, fan-out SQS)', 'pub/sub, push notifications, SMS, email alerts', '3'],
     ['Amazon Simple Queue Service (SQS)', 'Antrean pesan terkelola untuk memisahkan (decouple) microservices secara asinkron', 'message queue, decouple microservices, buffer', '3'],
-    ['AWS Step Functions', 'Orkestrasi alur kerja visual multi-langkah antar layanan AWS (Lambda, ECS, dll.)', 'workflow orchestration, state machine, multi-step', '3'],
+    ['AWS Step Functions', 'Orkestrasi alur kerja visual multi-langkah antar layanan AWS (konteks tambahan di luar daftar inti CLF)', 'workflow orchestration, state machine, multi-step', '3'],
 
     ['Business applications'],
-    ['Amazon Connect', 'Cloud contact center (call center) omnichannel tanpa infrastruktur telepon fisik', 'cloud contact center, call center, customer service', '3'],
+    ['Amazon Connect (Connect Customer)', 'Cloud contact center omnichannel (Amazon Connect Customer dalam portofolio Amazon Connect)', 'cloud contact center, call center, customer service, Connect Customer', '3'],
     ['Amazon Simple Email Service (SES)', 'Layanan pengiriman email transaksional dan pemasaran skala besar', 'bulk email, transactional email, SMTP', '3'],
 
     ['Cloud financial management'],
     ['AWS Budgets', 'Atur batas anggaran biaya/pemakaian dan kirim peringatan otomatis saat terlewati', 'budget alerts, cost threshold, forecast alert', '4'],
     ['AWS Cost and Usage Reports (CUR)', 'Laporan tagihan paling rinci per baris item, dikirim ke S3 untuk analisis mendalam', 'most detailed billing report, line-item CSV/Parquet', '4'],
-    ['AWS Cost Explorer', 'Visualisasikan tren biaya historis (13 bulan), forecast 12 bulan, dan saran RI/SP', 'visualize spending trends, cost forecast, RI recommendations', '4'],
+    ['AWS Cost Explorer', 'Visualisasikan tren biaya historis (bawaan 13 bulan, opsional 38 bulan bulanan), forecast 18 bulan, dan saran RI/SP', 'visualize spending trends, 18-month forecast, RI recommendations', '4'],
     ['AWS Marketplace', 'Katalog digital software pihak ketiga siap pakai dengan manajemen biaya & tata kelola', 'third-party software, ISV, governance and entitlement', '2, 4'],
     ['AWS Pricing Calculator', 'Hitung estimasi biaya bulanan arsitektur AWS sebelum deploy atau migrasi', 'estimate monthly cost before deploying, cost projection', '1, 4'],
     ['Cost Allocation Tags', 'Label key-value (AWS-generated & user-defined) untuk memilah tagihan per proyek/tim', 'track cost by department, user-defined tags, billing allocation', '4'],
@@ -673,7 +674,7 @@ window.TRACK_CLF = {
     ['Amazon EKS', 'Layanan Kubernetes terkelola penuh di AWS tanpa mengurus control plane sendiri', 'managed Kubernetes, K8s cluster, portable containers', '3'],
 
     ['Customer enablement'],
-    ['AWS Support', 'Paket dukungan teknis & operasional: Basic, Business Support+, Enterprise, Unified Operations', 'support plans, TAM, 24/7 technical support, Support Center', '3, 4'],
+    ['AWS Support', 'Paket dukungan: Basic, Business Support+ (<30m), Enterprise (TAM, <15m), Unified Operations (<5m); paket lama berakhir 1 Jan 2027', 'support plans, TAM, 24/7 technical support, Support Center', '3, 4'],
     ['AWS Professional Services', 'Tim konsultan global AWS untuk membantu perusahaan merancang & migrasi skala besar', 'enterprise cloud consulting, hands-on AWS experts', '1, 4'],
     ['AWS Prescriptive Guidance', 'Strategi, pola arsitektur, dan panduan migrasi/modernisasi teruji dari pakar AWS', 'migration patterns, playbooks, modernization guidance', '1, 4'],
     ['AWS Knowledge Center', 'Kumpulan artikel resmi berisi jawaban atas pertanyaan teknis & troubleshooting umum', 'FAQs, troubleshooting articles, official guidance', '2, 4'],
@@ -692,29 +693,29 @@ window.TRACK_CLF = {
     ['AWS CLI', 'Alat baris perintah (command line) untuk mengelola & mengotomatisasi layanan AWS via skrip', 'command line, shell scripts, automate AWS tasks', '3'],
     ['AWS CodeBuild', 'Layanan build terkelola penuh untuk mengompilasi kode dan menjalankan unit test', 'compile source code, run unit tests, managed build', '3'],
     ['AWS CodePipeline', 'Layanan CI/CD terkelola untuk mengotomatisasi alur build, test, dan deploy aplikasi', 'CI/CD pipeline, continuous delivery, release automation', '3'],
-    ['AWS X-Ray', 'Lacak dan analisis permintaan lintas microservices (distributed tracing) untuk debug bottleneck', 'distributed tracing, troubleshoot microservices, latency map', '3'],
+    ['AWS X-Ray', 'Lacak dan analisis permintaan lintas microservices (distributed tracing); SDK & daemon maintenance sejak 25 Feb 2026 — gunakan OpenTelemetry untuk instrumentasi baru', 'distributed tracing, troubleshoot microservices, latency map, OpenTelemetry', '3'],
     ['AWS SDKs', 'Pustaka pemrograman resmi agar aplikasi bisa memanggil API layanan AWS dari kode', 'programmatic access in code, Python/Java/JS libraries', '3'],
 
     ['End-user computing'],
-    ['Amazon AppStream 2.0', 'Streaming aplikasi desktop terkelola langsung ke browser pengguna tanpa instalasi lokal', 'stream desktop applications to browser, no local install', '3'],
+    ['Amazon WorkSpaces Applications (AppStream 2.0)', 'Streaming aplikasi desktop terkelola ke browser tanpa instalasi lokal (nama baru dari Amazon AppStream 2.0)', 'stream desktop applications to browser, no local install, AppStream 2.0', '3'],
     ['Amazon WorkSpaces', 'Desktop virtual (DaaS) Windows atau Linux terkelola di cloud untuk kerja jarak jauh', 'virtual desktops, DaaS, remote workforce', '3'],
-    ['Amazon WorkSpaces Secure Browser', 'Akses browser terkelola yang aman ke situs & aplikasi web internal (dulu WorkSpaces Web)', 'secure managed browser, access internal web apps', '3'],
+    ['Amazon WorkSpaces Secure Browser', 'Akses browser terkelola ke aplikasi web internal (khusus pelanggan lama; dulu WorkSpaces Web)', 'secure managed browser, access internal web apps', '3'],
 
     ['Frontend web and mobile'],
     ['AWS Amplify', 'Platform lengkap untuk membangun, men-deploy, dan meng-host aplikasi web & mobile full-stack', 'host frontend web/mobile, rapid full-stack apps', '3'],
-    ['AWS AppSync', 'Layanan GraphQL API terkelola dengan sinkronisasi data real-time & dukungan offline', 'managed GraphQL API, real-time mobile/web sync', '3'],
+    ['AWS AppSync', 'Layanan GraphQL API terkelola dengan sinkronisasi data real-time (konteks tambahan di luar daftar inti CLF)', 'managed GraphQL API, real-time mobile/web sync', '3'],
 
     ['Internet of Things (IoT)'],
     ['AWS IoT Core', 'Hubungkan, kelola, dan rutekan pesan miliaran perangkat IoT secara aman ke cloud AWS', 'connect IoT devices, MQTT/HTTPS, billions of sensors', '3'],
 
     ['Machine learning'],
     ['Amazon Comprehend', 'Analisis bahasa alami (NLP): deteksi sentimen, entitas, bahasa, dan PII dalam teks', 'NLP, sentiment analysis, key phrases, entities', '3'],
-    ['Amazon Kendra', 'Mesin pencarian dokumen perusahaan berbasis ML dengan pertanyaan bahasa alami', 'intelligent enterprise search, natural language query', '3'],
+    ['Amazon Kendra', 'Mesin pencarian dokumen perusahaan berbasis ML (khusus pelanggan lama; konteks tambahan)', 'intelligent enterprise search, natural language query', '3'],
     ['Amazon Lex', 'Bangun chatbot percakapan suara dan teks untuk aplikasi dan contact center', 'conversational chatbot, voice/text bot, NLU', '3'],
     ['Amazon Polly', 'Ubah teks tertulis menjadi suara manusia yang natural dalam berbagai bahasa', 'text-to-speech, lifelike voice synthesis', '3'],
-    ['Amazon Q', 'Asisten generative AI untuk membantu karyawan bisnis dan developer bekerja lebih cepat', 'generative AI assistant, business & developer productivity', '3'],
+    ['Amazon Q', 'Asisten GenAI (exam guide) — catatan: Q Business khusus pelanggan lama (adopsi baru: AWS Quick); Q Developer IDE berakhir 30 Apr 2027 (IDE baru: Kiro)', 'generative AI assistant, business & developer productivity, AWS Quick, Kiro', '3'],
     ['Amazon Rekognition', 'Analisis gambar dan video otomatis: deteksi objek, wajah, teks, dan moderasi konten', 'image/video analysis, facial recognition, content moderation', '3'],
-    ['Amazon SageMaker AI', 'Platform ML lengkap untuk membangun, melatih, menyetel, dan men-deploy model custom', 'build, train, deploy custom ML models', '3'],
+    ['Amazon SageMaker AI', 'Platform ML lengkap bangun, latih, deploy model custom (alias lama: Amazon SageMaker; nama Amazon SageMaker kini merujuk platform data & AI yang lebih luas)', 'build, train, deploy custom ML models, Amazon SageMaker', '3'],
     ['Amazon Textract', 'Ekstrak teks, formulir, dan tabel secara otomatis dari dokumen pindaian (PDF/gambar)', 'OCR, extract forms and tables from scanned documents', '3'],
     ['Amazon Transcribe', 'Ubah rekaman audio atau percakapan telepon menjadi teks tertulis secara otomatis', 'speech-to-text, call transcription, subtitles', '3'],
     ['Amazon Translate', 'Terjemahan teks cepat dan akurat lintas berbagai bahasa berbasis neural network', 'language translation, multilingual localization', '3'],
@@ -738,13 +739,13 @@ window.TRACK_CLF = {
     ['AWS Well-Architected Tool', 'Tinjau arsitektur beban kerja terhadap 6 pilar Well-Architected dan dapatkan rencana perbaikan', 'review architecture, 6 pillars, best practice assessment', '1'],
 
     ['Migration and transfer'],
-    ['AWS Application Discovery Service', 'Kumpulkan data konfigurasi & pemakaian server on-premises sebelum merencanakan migrasi', 'discover on-prem servers, inventory before migration', '1'],
-    ['AWS Application Migration Service (MGN)', 'Otomatisasi migrasi lift-and-shift (Rehost) server fisik/VM ke Amazon EC2 dengan downtime minimal', 'lift-and-shift, rehost servers to EC2, automated replication', '1'],
+    ['AWS Application Discovery Service', 'Kumpulkan data server on-premises sebelum migrasi (ditutup untuk pelanggan baru 7 Nov 2025, akan berakhir 31 Jan 2027 — pakai AWS Transform)', 'discover on-prem servers, inventory before migration', '1'],
+    ['AWS Application Migration Service (AWS Transform MGN)', 'Otomatisasi migrasi lift-and-shift (Rehost) server fisik/VM ke EC2 (kini AWS Transform MGN; replikasi agentless berakhir 15 Des 2027)', 'lift-and-shift, rehost servers to EC2, automated replication, MGN', '1'],
     ['AWS Database Migration Service (DMS)', 'Migrasi & replikasi database ke AWS dengan downtime minimal (homogen maupun heterogen)', 'database migration, continuous replication, minimal downtime', '1, 3'],
     ['Migration Evaluator', 'Buat business case migrasi cepat berbasis data dengan estimasi biaya & penghematan TCO', 'migration business case, TCO analysis, projected savings', '1'],
-    ['AWS Migration Hub', 'Dasbor tunggal untuk melacak progres migrasi aplikasi dan server lintas berbagai alat AWS', 'central migration tracking, single pane of glass', '1'],
+    ['AWS Migration Hub', 'Dasbor pelacakan progres migrasi lama (ditutup untuk pelanggan baru 7 Nov 2025, akan berakhir 31 Jan 2027 — pakai AWS Transform)', 'central migration tracking, single pane of glass', '1'],
     ['AWS Schema Conversion Tool (SCT)', 'Konversi skema database dan stored procedure antar engine berbeda (mis. Oracle ke PostgreSQL)', 'heterogeneous DB migration, convert database schema', '1, 3'],
-    ['AWS Snow Family', 'Perangkat fisik tangguh (mis. Snowball Edge) untuk transfer data skala terabyte/petabyte offline', 'offline bulk data transfer, edge computing, low bandwidth', '1'],
+    ['AWS Snow Family (Snowball Edge)', 'Perangkat transfer data offline lama (Snowball Edge tutup pelanggan baru, dukungan Region komersial berakhir 31 Des 2026 — alternatif: AWS DataSync / Data Transfer Terminal)', 'offline bulk data transfer, low bandwidth, DataSync, Data Transfer Terminal', '1'],
 
     ['Networking and content delivery'],
     ['Amazon API Gateway', 'Buat, publikasikan, amankan, dan pantau REST, HTTP, serta WebSocket API secara serverless', 'managed APIs, REST/WebSocket, throttle & secure endpoints', '3'],
@@ -761,8 +762,8 @@ window.TRACK_CLF = {
     ['Security Groups & Network ACLs', 'Firewall VPC: Security Group (instance, stateful, allow only) vs NACL (subnet, stateless, allow & deny)', 'stateful vs stateless firewall, block IP at subnet, port rules', '2, 3'],
 
     ['Security, identity, and compliance'],
-    ['AWS Artifact', 'Portal gratis untuk mengunduh laporan kepatuhan AWS (SOC, ISO, PCI) dan menandatangani Agreements (BAA)', 'compliance reports, SOC/ISO/PCI, BAA agreements', '2'],
-    ['AWS Audit Manager', 'Kumpulkan dan susun bukti kepatuhan secara otomatis untuk mempermudah proses audit', 'automated audit evidence, continuous compliance assessment', '2'],
+    ['AWS Artifact', 'Portal gratis untuk mengunduh laporan kepatuhan AWS (SOC, ISO, PCI) & Agreements (BAA) — bukan pengumpul bukti internal otomatis', 'compliance reports, SOC/ISO/PCI, BAA agreements', '2'],
+    ['AWS Audit Manager', 'Kumpulkan bukti audit internal otomatis (khusus pelanggan lama; konteks tambahan)', 'automated audit evidence, continuous compliance assessment', '2'],
     ['AWS Certificate Manager (ACM)', 'Sediakan, kelola, dan perpanjang otomatis sertifikat SSL/TLS untuk enkripsi in transit', 'SSL/TLS certificates, HTTPS, encryption in transit', '2'],
     ['AWS CloudHSM', 'Hardware Security Module fisik single-tenant khusus untuk kebutuhan regulasi enkripsi sangat ketat', 'dedicated single-tenant HSM, FIPS 140-3, customer-owned keys', '2'],
     ['Amazon Cognito', 'Tambahkan pendaftaran, login, MFA, dan kontrol akses pengguna untuk aplikasi web & mobile', 'web/mobile user authentication, sign-up/sign-in, social login', '2'],
@@ -777,7 +778,7 @@ window.TRACK_CLF = {
     ['Amazon Macie', 'Temukan dan lindungi data sensitif (PII, data finansial) yang tersimpan di Amazon S3 memakai ML', 'discover PII in S3, sensitive data classification', '2'],
     ['AWS Resource Access Manager (RAM)', 'Bagikan resource AWS tertentu (subnet, Transit Gateway, dll.) dengan aman lintas akun AWS', 'share AWS resources across accounts, reduce duplication', '2'],
     ['AWS Secrets Manager', 'Simpan, ambil, dan rotasi otomatis password database, API key, serta rahasia aplikasi', 'store secrets, automatic credential rotation, no hardcoded passwords', '2'],
-    ['AWS Security Hub', 'Pusat agregasi temuan keamanan (GuardDuty, Inspector, Macie) & cek kepatuhan standar otomatis', 'central security posture, aggregate findings, CIS/PCI checks', '2'],
+    ['AWS Security Hub (CSPM)', 'Pusat agregasi temuan keamanan & cek kepatuhan standar seperti CIS melalui AWS Security Hub CSPM', 'central security posture, aggregate findings, CIS/PCI checks, Security Hub CSPM', '2'],
     ['AWS Shield', 'Proteksi DDoS terkelola: Standard (gratis otomatis) & Advanced (24/7 SRT + proteksi biaya scaling)', 'DDoS protection, Shield Standard free, Shield Advanced SRT', '2'],
     ['AWS WAF', 'Web Application Firewall Layer 7 untuk memblokir serangan HTTP/HTTPS seperti SQLi dan XSS', 'web application firewall, SQL injection, XSS, HTTP filter', '2'],
 

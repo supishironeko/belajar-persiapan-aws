@@ -301,3 +301,14 @@ AWS Fargate, AWS Lambda
 
 ### Storage
 AWS Backup, Amazon Elastic Block Store (Amazon EBS), Amazon Elastic File System (Amazon EFS), AWS Elastic Disaster Recovery, Amazon FSx, Amazon S3, Amazon S3 Glacier, AWS Storage Gateway
+
+> **Catatan pembaruan (Desember 2026, CLF-C02 v1.3):**
+> - **Nama baru:** `Amazon Quick` (dulu juga Quick Suite) kini **AWS Quick** (sejak 9 Nov 2026); `Amazon QuickSight` kini **AWS Quick Sight**; `AWS Application Migration Service` kini **AWS Transform MGN** (replikasi agentless MGN berakhir 15 Des 2027, MGN berlanjut); `Amazon AppStream 2.0` kini **Amazon WorkSpaces Applications**; produk contact center adalah **Amazon Connect Customer** dalam portofolio Amazon Connect; cek standar keamanan menggunakan **AWS Security Hub CSPM**. Istilah resmi exam guide tetap dipertahankan di atas.
+> - **Status siklus hidup & transisi:**
+>   - **Migration Hub** & **Application Discovery Service** ditutup untuk pelanggan baru 7 Nov 2025, dijadwalkan berakhir **31 Jan 2027** (gunakan **AWS Transform**).
+>   - **Snowball Edge** ditutup untuk pelanggan baru; dukungan Region komersial berakhir **31 Des 2026** (alternatif: **AWS DataSync**, **AWS Data Transfer Terminal**, atau replikasi DB).
+>   - **AWS Support:** paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir **1 Jan 2027** di Region komersial (ada pengecualian GovCloud US). Paket terkini: Basic, Business Support+ (<30m kritis), Enterprise (designated TAM, <15m kritis), Unified Operations (<5m kritis).
+>   - **AWS X-Ray** tetap aktif untuk tracing, namun SDK & daemon masuk maintenance sejak **25 Feb 2026** (gunakan **OpenTelemetry** untuk instrumentasi baru).
+>   - **Maintenance (khusus pelanggan lama):** WorkSpaces Secure Browser, Amazon Kendra, AWS Audit Manager, dan Amazon Q Business (pendaftaran baru Q Developer IDE tutup 15 Mei 2026, berakhir 30 Apr 2027).
+>   - **AWS Free Tier baru:** paket Free hingga 6 bulan atau kredit habis (s.d. USD 200), menggantikan pembagian lama Always / 12 Months / Trials.
+> - **Konteks tambahan di luar daftar inti CLF live:** Amazon Kendra, AWS Snow Family, AWS Audit Manager, AWS Step Functions, dan AWS AppSync tetap dikenali sebagai konteks tambahan (tidak berarti dilarang di AWS).

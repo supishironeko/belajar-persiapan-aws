@@ -51,7 +51,8 @@ window.CLF_MINDMAP = {
             'Manfaat CAF: risiko turun, ESG, revenue',
             '7 Rs: Retire, Retain, Rehost, Relocate',
             '7 Rs: Replatform, Repurchase, Refactor',
-            'AWS DMS, SCT, MGN, Migration Hub, Snow'
+            'AWS DMS, SCT, AWS Transform MGN, DataSync',
+            'Migration Hub & Snowball (tutup pelanggan baru)'
           ]
         },
         {
@@ -63,7 +64,7 @@ window.CLF_MINDMAP = {
             'BYOL (Dedicated Hosts) vs License Included',
             'Rightsizing & AWS Compute Optimizer',
             'Otomatisasi & Economies of scale',
-            'Free Tier: Always, 12 Months, Trials'
+            'Free Tier: Free plan 6 bln / kredit s.d. USD 200'
           ]
         }
       ]
@@ -82,8 +83,8 @@ window.CLF_MINDMAP = {
             'Customer = Security IN the cloud (data/IAM)',
             'Inherited (fisik) vs Shared (patch/train)',
             'EC2: pelanggan patch guest OS & firewall',
-            'RDS: AWS patch OS & DB engine',
-            'Lambda/S3: AWS urus runtime/infra'
+            'RDS standar: AWS patch OS/minor; pelanggan major upgrade',
+            'Lambda: AWS urus runtime; container image di-rebuild pelanggan'
           ]
         },
         {
@@ -93,9 +94,9 @@ window.CLF_MINDMAP = {
             'AWS Artifact (SOC/ISO Reports & BAA)',
             'Enkripsi: TLS/ACM (transit) & KMS/CloudHSM',
             'GuardDuty (ancaman) & Inspector (CVE)',
-            'Security Hub (pusat) & Macie (PII di S3)',
+            'Security Hub CSPM (standar CIS) & Macie (PII S3)',
             'CloudTrail (API log) & CloudWatch (metrik)',
-            'AWS Config (kepatuhan) & Audit Manager'
+            'AWS Config (kepatuhan) & Audit Manager (lama)'
           ]
         },
         {
@@ -202,10 +203,10 @@ window.CLF_MINDMAP = {
           leaves: [
             'SageMaker AI (custom ML) & Amazon Q',
             'AI APIs: Lex, Comprehend, Rekognition',
-            'Textract, Transcribe, Polly, Translate, Kendra',
+            'Textract, Transcribe, Polly, Translate, Kendra (lama)',
             'Athena (SQL on S3) & Kinesis (streaming)',
             'AWS Glue (ETL), EMR, Redshift, OpenSearch',
-            'Amazon Quick / QuickSight (BI dashboard)'
+            'AWS Quick & AWS Quick Sight (dulu QuickSight)'
           ]
         },
         {
@@ -213,10 +214,10 @@ window.CLF_MINDMAP = {
           label: 'Integrasi, DevTools, EUC & IoT',
           leaves: [
             'SQS (queue), SNS (pub/sub), EventBridge',
-            'Step Functions (workflow), Connect, SES',
-            'CodeBuild, CodePipeline, X-Ray (tracing)',
-            'WorkSpaces, AppStream 2.0, Secure Browser',
-            'AWS Amplify, AppSync & AWS IoT Core'
+            'Step Functions (workflow), Connect Customer, SES',
+            'CodeBuild, CodePipeline, X-Ray (+ OpenTelemetry)',
+            'WorkSpaces, WorkSpaces Applications (AppStream 2.0)',
+            'WorkSpaces Secure Browser (lama), Amplify, IoT Core'
           ]
         }
       ]
@@ -233,10 +234,10 @@ window.CLF_MINDMAP = {
           leaves: [
             'On-Demand (fleksibel) & Spot (hemat 90%)',
             'RI (Standard/Convertible, Regional/Zonal)',
-            'Savings Plans (Compute vs EC2 Instance)',
+            'Savings Plans (Compute, EC2, Database 1th, SageMaker)',
             'Dedicated Hosts (BYOL) & Capacity Res.',
-            'Transfer: Inbound gratis; Out/AZ/Region bayar',
-            'Free Tier: Always, 12 Months, Short Trials'
+            'Transfer: Inbound gratis; Out/AZ/Region cek jalur',
+            'Free Tier: Free plan 6 bln / kredit s.d. USD 200'
           ]
         },
         {
@@ -255,7 +256,7 @@ window.CLF_MINDMAP = {
           code: '4.3',
           label: 'Sumber Teknis, Support & Partner',
           leaves: [
-            'Basic, Business Support+, Enterprise, Unified',
+            'Basic, Business+ (<30m), Enterprise (TAM <15m), Unified (<5m)',
             'Trusted Advisor, Health Dashboard & API',
             'Abuse report → AWS Trust and Safety team',
             'Prescriptive Guidance, Knowledge Center, re:Post',
