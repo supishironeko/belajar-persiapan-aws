@@ -4984,6 +4984,393 @@ window.QUESTIONS = [
     },
     source: "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
   },
+  // ===================== STAGE 3: DOMAIN 2 EXAM-STYLE ADDITIONS (ag-10..ag-20) =====================
+  {
+    id: "ag-10",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "An e-commerce company wants its AI assistant to look up live delivery dates in an order database and issue shipping updates automatically. Which capability allows the foundation model to perform these external actions?",
+      id: "Sebuah perusahaan e-commerce ingin asisten AI-nya memeriksa tanggal pengiriman terbaru di database pesanan dan mengirim pembaruan pengiriman secara otomatis. Kapabilitas mana yang memungkinkan foundation model menjalankan tindakan eksternal tersebut?"
+    },
+    options: [
+      { en: "Prompt prefix caching", id: "Prompt prefix caching" },
+      { en: "Tool use by an AI agent", id: "Penggunaan tool oleh AI agent" },
+      { en: "Model weight distillation", id: "Model weight distillation" },
+      { en: "Continued pre-training", id: "Continued pre-training" }
+    ],
+    answer: 1,
+    why: {
+      en: "AI agents extend foundation models with tool use so the model can decide when to call external APIs, query live order databases, and trigger operational actions beyond generating text.",
+      id: "AI agent memperluas foundation model dengan penggunaan tool agar model dapat memutuskan kapan memanggil API eksternal, memeriksa database pesanan langsung, dan menjalankan tindakan operasional di luar sekadar menulis teks."
+    },
+    wrong: [
+      { en: "Prompt prefix caching reuses repeated prompt inputs to lower latency and token cost, but it does not call external databases or trigger updates.", id: "Prompt prefix caching hanya memakai ulang awalan prompt berulang demi hemat latensi dan token, bukan memanggil database eksternal." },
+      { en: "", id: "" },
+      { en: "Model weight distillation transfers knowledge from a larger teacher model to a smaller student model rather than executing external API actions.", id: "Model weight distillation memindahkan kemampuan dari model besar ke model lebih kecil, bukan mengeksekusi tindakan pada sistem eksternal." },
+      { en: "Continued pre-training teaches domain vocabulary from unlabeled text without giving the model runtime access to live order systems.", id: "Continued pre-training melatih kosakata domain dari teks tanpa label tanpa memberi akses runtime ke sistem pesanan langsung." }
+    ],
+    keywords: [
+      ["look up live delivery dates in an order database", "cek tanggal pengiriman langsung di database", "Butuh akses data eksternal secara aktif"],
+      ["perform these external actions", "menjalankan tindakan eksternal", "Eksekusi aksi lewat API -> Tool use by an AI agent"]
+    ],
+    tip: {
+      en: "Query live systems and execute external actions beyond text replies -> Tool use by an AI agent",
+      id: "Periksa sistem langsung dan jalankan aksi eksternal di luar teks -> Tool use oleh AI agent"
+    },
+    source: "https://aws.amazon.com/what-is/ai-agents/"
+  },
+  {
+    id: "ag-11",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "Two independent AI agents built by different departments must discover each other's capabilities and collaborate directly across separate systems, rather than connecting one agent to a local database tool. Which open protocol is designed for this peer interaction?",
+      id: "Dua AI agent independen yang dibangun departemen berbeda harus saling menemukan kapabilitas dan berkolaborasi langsung lintas sistem terpisah, bukan sekadar menghubungkan satu agent ke tool database lokal. Protokol terbuka mana yang dirancang untuk interaksi antar-agent ini?"
+    },
+    options: [
+      { en: "Model Context Protocol (MCP)", id: "Model Context Protocol (MCP)" },
+      { en: "Retrieval-Augmented Generation (RAG)", id: "Retrieval-Augmented Generation (RAG)" },
+      { en: "Agent-to-Agent (A2A) protocol", id: "Protokol Agent-to-Agent (A2A)" },
+      { en: "Chain-of-thought (CoT) prompting", id: "Chain-of-thought (CoT) prompting" }
+    ],
+    answer: 2,
+    why: {
+      en: "The Agent-to-Agent (A2A) protocol standardizes discovery and direct peer collaboration between separate AI agents across systems, complementing MCP which connects an agent to external tools and data sources.",
+      id: "Protokol Agent-to-Agent (A2A) menstandarkan penemuan kapabilitas dan kolaborasi langsung antar AI agent terpisah lintas sistem, melengkapi MCP yang menghubungkan satu agent dengan tool dan sumber data eksternal."
+    },
+    wrong: [
+      { en: "Model Context Protocol (MCP) standardizes how an agent connects to external tools, APIs, and data sources rather than peer-to-peer multi-agent discovery.", id: "Model Context Protocol (MCP) menstandarkan koneksi agent ke tool dan sumber data eksternal, bukan kolaborasi langsung antar-agent." },
+      { en: "RAG retrieves reference passages to ground model responses rather than acting as an inter-agent communication protocol.", id: "RAG mengambil potongan dokumen untuk memperkaya jawaban model, bukan protokol komunikasi antar-agent." },
+      { en: "", id: "" },
+      { en: "Chain-of-thought prompting encourages step-by-step reasoning inside one model call rather than coordinating separate autonomous agents.", id: "Chain-of-thought prompting mendorong penalaran bertahap di dalam satu panggilan model, bukan mengoordinasikan dua agent terpisah." }
+    ],
+    keywords: [
+      ["Two independent AI agents", "dua AI agent independen", "Komunikasi langsung antar-agent"],
+      ["discover each other's capabilities and collaborate directly", "saling menemukan kapabilitas dan berkolaborasi", "Standar kolaborasi antar-agent -> Agent-to-Agent (A2A) protocol"]
+    ],
+    tip: {
+      en: "Agent to tools and data -> MCP | Independent agent collaborating directly with another agent -> A2A",
+      id: "Agent ke tool dan data -> MCP | Kolaborasi langsung antar AI agent -> A2A"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html"
+  },
+  {
+    id: "ag-12",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "Which set of core components enables an AI agent to reason about a goal, follow policies, take external actions, and retain context across turns?",
+      id: "Kumpulan komponen inti mana yang memungkinkan AI agent menalar tujuan, mengikuti kebijakan, menjalankan tindakan eksternal, dan mempertahankan konteks lintas giliran?"
+    },
+    options: [
+      { en: "Training split, validation split, test split, and loss score", id: "Training split, validation split, test split, dan loss score" },
+      { en: "Vector index, document chunker, keyword filter, and reranker", id: "Vector index, document chunker, keyword filter, dan reranker" },
+      { en: "Batch job, data catalog, crawler schedule, and BI dashboard", id: "Batch job, data catalog, crawler schedule, dan dashboard BI" },
+      { en: "Foundation model, instructions, tools, and memory", id: "Foundation model, instructions, tools, dan memory" }
+    ],
+    answer: 3,
+    why: {
+      en: "An AI agent combines a foundation model for reasoning, instructions to guide behavior and policies, tools to interact with external systems, and memory to retain conversation and user context.",
+      id: "AI agent memadukan foundation model untuk penalaran, instructions untuk mengarahkan perilaku dan kebijakan, tools untuk berinteraksi dengan sistem eksternal, serta memory untuk menyimpan konteks percakapan dan pengguna."
+    },
+    wrong: [
+      { en: "Dataset splits and loss scores belong to supervised ML model training and evaluation, not the runtime anatomy of an AI agent.", id: "Pembagian dataset dan skor loss termasuk tahap pelatihan dan evaluasi ML, bukan struktur runtime AI agent." },
+      { en: "Vector indexes, chunkers, and rerankers are retrieval pipeline components rather than the full set of reasoning, action, and memory blocks of an agent.", id: "Vector index, chunker, dan reranker adalah komponen retrieval RAG, bukan keseluruhan komponen penalaran, aksi, dan memori agent." },
+      { en: "Batch jobs, data catalogs, and BI dashboards support analytics reporting rather than autonomous agent reasoning and tool execution.", id: "Batch job, data catalog, dan dashboard BI mendukung pelaporan analitik, bukan penalaran otonom dan eksekusi tool agent." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["reason about a goal, follow policies", "menalar tujuan dan mengikuti kebijakan", "Model + instructions pada arsitektur agent"],
+      ["take external actions, and retain context", "jalankan tindakan eksternal dan simpan konteks", "Tools + memory melengkapi empat komponen inti agent"]
+    ],
+    tip: {
+      en: "Core anatomy of an AI agent -> Foundation model + instructions + tools + memory",
+      id: "Empat komponen inti AI agent -> Foundation model + instructions + tools + memory"
+    },
+    source: "https://aws.amazon.com/what-is/ai-agents/"
+  },
+  {
+    id: "ag-13",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "When a large language model reads a prompt and writes a response, what does the term token represent?",
+      id: "Ketika sebuah large language model membaca prompt dan menulis balasan, apa yang diwakili oleh istilah token?"
+    },
+    options: [
+      { en: "A small unit of text such as a word or word piece", id: "Satuan kecil teks seperti satu kata atau potongan kata" },
+      { en: "A security key used to sign API requests", id: "Kunci keamanan yang dipakai menandatangani permintaan API" },
+      { en: "A complete file saved in a vector store", id: "Satu berkas lengkap yang disimpan di vector store" },
+      { en: "A fixed weight frozen after pre-training", id: "Bobot tetap yang dibekukan setelah pre-training" }
+    ],
+    answer: 0,
+    why: {
+      en: "In generative AI, a token is the basic unit of text processed by an LLM, typically corresponding to a word, subword piece, or punctuation mark. Context limits and on-demand usage are measured in tokens.",
+      id: "Dalam generative AI, token adalah satuan dasar teks yang diproses LLM, umumnya berupa kata, potongan kata, atau tanda baca. Batas konteks dan pemakaian on-demand diukur dalam jumlah token."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Authentication tokens sign API requests in IAM or web auth, whereas LLM tokens represent chunks of input and output text.", id: "Token autentikasi menandatangani panggilan API di keamanan web, sedangkan token LLM adalah potongan teks input dan output." },
+      { en: "A complete document is split into many chunks and hundreds or thousands of tokens rather than being a single token.", id: "Satu berkas lengkap dipecah menjadi banyak chunk dan ratusan hingga ribuan token, bukan satu token tunggal." },
+      { en: "Model weights are learned numeric parameters stored inside the neural network, not units of prompt or reply text.", id: "Bobot model adalah parameter numerik di dalam jaringan saraf, bukan satuan teks pada prompt atau balasan." }
+    ],
+    keywords: [
+      ["reads a prompt and writes a response", "membaca prompt dan menulis balasan", "Teks dipecah menjadi unit kecil saat diproses LLM"],
+      ["term token represent", "arti istilah token", "Satuan kata atau potongan kata -> token"]
+    ],
+    tip: {
+      en: "LLM token = basic unit of text (word, subword piece, or punctuation) processed in prompts and outputs",
+      id: "Token LLM = satuan dasar teks (kata atau potongan kata) yang diproses pada input dan output"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+  },
+  {
+    id: "ag-14",
+    domain: 2,
+    task: "2.1",
+    q: {
+      en: "After selecting a pre-trained foundation model and adapting it on domain examples, a team wants to verify output quality and safety before customer release. Which stage of the foundation model lifecycle comes NEXT?",
+      id: "Setelah memilih foundation model pra-latih dan mengadaptasinya pada contoh domain, sebuah tim ingin memverifikasi kualitas output serta keamanannya sebelum dirilis ke pelanggan. Tahap siklus hidup foundation model mana yang datang BERIKUTNYA?"
+    },
+    options: [
+      { en: "Raw data collection", id: "Pengumpulan data mentah" },
+      { en: "Model evaluation", id: "Evaluasi model" },
+      { en: "Initial pre-training", id: "Pre-training awal" },
+      { en: "Post-launch feedback", id: "Umpan balik pasca-rilis" }
+    ],
+    answer: 1,
+    why: {
+      en: "In the foundation model lifecycle, model evaluation follows adaptation and checks accuracy, helpfulness, latency, and safety before deploying the model to customers.",
+      id: "Dalam siklus hidup foundation model, evaluasi model dilakukan setelah adaptasi untuk memeriksa akurasi, manfaat, latensi, dan keamanan sebelum model di-deploy ke pelanggan."
+    },
+    wrong: [
+      { en: "Raw data collection happens at the beginning of the lifecycle before pre-training or domain adaptation.", id: "Pengumpulan data mentah dilakukan di awal siklus hidup sebelum pre-training atau adaptasi domain." },
+      { en: "", id: "" },
+      { en: "Initial pre-training builds the base foundation model prior to selecting and adapting it for a specific application.", id: "Pre-training awal membangun model dasar sebelum tahap pemilihan dan adaptasi aplikasi." },
+      { en: "Post-launch feedback happens after deployment to customers, not before release.", id: "Umpan balik pasca-rilis terjadi setelah deployment ke pelanggan, bukan sebelum peluncuran." }
+    ],
+    keywords: [
+      ["adapting it on domain examples", "mengadaptasi pada contoh domain", "Tahap kustomisasi sudah selesai"],
+      ["verify output quality and safety before customer release", "verifikasi kualitas dan keamanan sebelum rilis", "Tahap berikutnya -> Model evaluation"]
+    ],
+    tip: {
+      en: "FM lifecycle order -> Data & model selection -> Pre-training/adaptation -> Evaluation -> Deployment -> Feedback",
+      id: "Urutan siklus FM -> Pilih data & model -> Pre-training/adaptasi -> Evaluasi -> Deployment -> Feedback"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+  },
+  {
+    id: "ag-15",
+    domain: 2,
+    task: "2.2",
+    q: {
+      en: "A retail team currently uses a text-only LLM, but now wants an application that inspects uploaded product photos and writes structured catalog descriptions. Which foundation model selection criterion drives replacing the current model?",
+      id: "Sebuah tim ritel saat ini memakai LLM khusus teks, tetapi sekarang menginginkan aplikasi yang memeriksa foto produk yang diunggah lalu menulis deskripsi katalog terstruktur. Kriteria pemilihan foundation model mana yang mendorong penggantian model saat ini?"
+    },
+    options: [
+      { en: "Deployment AWS Region", id: "AWS Region deployment" },
+      { en: "Prompt caching support", id: "Dukungan prompt caching" },
+      { en: "Supported input modalities", id: "Modalitas input yang didukung" },
+      { en: "Batch inference pricing", id: "Harga batch inference" }
+    ],
+    answer: 2,
+    why: {
+      en: "Modality defines the types of input and output a foundation model can process, such as text, images, audio, or video. Moving from text-only inputs to image-plus-text requires selecting a model whose supported modalities include images.",
+      id: "Modalitas menentukan jenis input dan output yang dapat diproses foundation model, seperti teks, gambar, audio, atau video. Beralih dari teks saja ke gambar plus teks menuntut pemilihan model yang mendukung modalitas gambar."
+    },
+    wrong: [
+      { en: "AWS Region availability determines where a model can be invoked, not whether it can understand uploaded product photos.", id: "Ketersediaan AWS Region menentukan lokasi pemanggilan model, bukan apakah model bisa memahami foto produk." },
+      { en: "Prompt caching optimizes repeated text prefixes for cost and latency rather than adding image-understanding capability.", id: "Prompt caching mengoptimalkan awalan teks berulang untuk biaya dan latensi, bukan menambah kemampuan membaca gambar." },
+      { en: "", id: "" },
+      { en: "Batch inference pricing governs offline bulk processing cost and cannot make a text-only LLM interpret photos.", id: "Harga batch inference mengatur biaya proses massal offline dan tidak membuat LLM khusus teks bisa membaca foto." }
+    ],
+    keywords: [
+      ["text-only LLM", "LLM khusus teks", "Keterbatasan jenis input model saat ini"],
+      ["inspects uploaded product photos and writes structured catalog descriptions", "memeriksa foto produk lalu menulis deskripsi", "Butuh input gambar + output teks -> Supported input modalities"]
+    ],
+    tip: {
+      en: "Need image, audio, or video inputs/outputs instead of text only -> Evaluate supported modalities",
+      id: "Butuh input/output gambar, audio, atau video selain teks -> Cek supported modalities"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html"
+  },
+  {
+    id: "ag-16",
+    domain: 2,
+    task: "2.2",
+    q: {
+      en: "A healthcare provider must keep all AI processing inside one local AWS location to meet latency and compliance rules. When shortlisting foundation models in Amazon Bedrock, what should the team verify FIRST?",
+      id: "Sebuah penyedia layanan kesehatan harus menjaga seluruh pemrosesan AI di dalam satu lokasi AWS setempat demi memenuhi aturan latensi dan kepatuhan. Saat menyaring foundation model di Amazon Bedrock, apa yang harus diverifikasi tim PERTAMA KALI?"
+    },
+    options: [
+      { en: "Support for video generation outputs", id: "Dukungan output pembuatan video" },
+      { en: "Availability of continued pre-training", id: "Ketersediaan continued pre-training" },
+      { en: "Maximum sampling temperature range", id: "Rentang maksimum sampling temperature" },
+      { en: "Model availability in the target AWS Region", id: "Ketersediaan model di AWS Region target" }
+    ],
+    answer: 3,
+    why: {
+      en: "Foundation model catalogs vary by AWS Region. Before building a prototype under strict geographic and latency constraints, teams must confirm that their chosen Amazon Bedrock model is available in the target AWS Region.",
+      id: "Katalog foundation model berbeda di tiap AWS Region. Sebelum membangun prototipe dengan syarat geografis dan latensi ketat, tim wajib memastikan model Amazon Bedrock pilihan tersedia di AWS Region target."
+    },
+    wrong: [
+      { en: "Video generation capability does not address whether the model can run inside the required geographic location.", id: "Kemampuan membuat video tidak menjawab apakah model tersedia di lokasi geografis yang diwajibkan." },
+      { en: "Continued pre-training availability matters only if custom domain pre-training is planned, not for confirming regional deployment eligibility.", id: "Ketersediaan continued pre-training hanya relevan jika ada rencana pre-training domain, bukan syarat lokasi Region." },
+      { en: "Temperature controls response randomness and has no impact on where a foundation model is hosted.", id: "Temperature mengatur keacakan jawaban dan tidak memengaruhi lokasi hosting foundation model." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["keep all AI processing inside one local AWS location", "menjaga pemrosesan AI di satu lokasi AWS setempat", "Syarat geografis dan kepatuhan lokal"],
+      ["shortlisting foundation models in Amazon Bedrock", "menyaring foundation model di Bedrock", "Cek dulu -> Model availability in the target AWS Region"]
+    ],
+    tip: {
+      en: "Strict local compliance or latency location -> Verify model availability in the target AWS Region first",
+      id: "Aturan kepatuhan atau latensi satu lokasi -> Cek ketersediaan model di AWS Region target lebih dulu"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html"
+  },
+  {
+    id: "ag-17",
+    domain: 2,
+    task: "2.2",
+    q: {
+      en: "An analyst asks a standalone foundation model with no web search or RAG about a central bank rate change announced yesterday, and the model cites outdated figures from an earlier year. Which foundation model limitation explains this?",
+      id: "Seorang analis bertanya kepada foundation model mandiri tanpa pencarian web atau RAG tentang perubahan suku bunga bank sentral yang diumumkan kemarin, lalu model mengutip angka lama dari tahun sebelumnya. Keterbatasan foundation model mana yang menjelaskan hal ini?"
+    },
+    options: [
+      { en: "Static knowledge cut-off date", id: "Batas waktu pengetahuan statis (knowledge cut-off)" },
+      { en: "Sampling nondeterminism", id: "Nondeterminisme sampling" },
+      { en: "Low model interpretability", id: "Interpretabilitas model yang rendah" },
+      { en: "Output length truncation", id: "Pemotongan panjang output" }
+    ],
+    answer: 0,
+    why: {
+      en: "A foundation model's built-in parametric knowledge stops at its training data cut-off date. Without external retrieval such as RAG or live tools, it cannot know events announced after pre-training ended.",
+      id: "Pengetahuan bawaan foundation model berhenti pada batas waktu data latihnya (knowledge cut-off). Tanpa pengambilan data eksternal seperti RAG atau tool langsung, model tidak mengetahui peristiwa setelah pelatihan berakhir."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Nondeterminism causes varied wording across repeated runs rather than explaining why yesterday's announcement is missing from model memory.", id: "Nondeterminisme menyebabkan variasi susunan kata antar percobaan, bukan penyebab ketidaktahuan akan berita kemarin." },
+      { en: "Low interpretability refers to difficulty tracing internal neural network reasoning rather than stale training facts.", id: "Interpretabilitas rendah berarti sulitnya menelusuri penalaran internal model, bukan fakta pelatihan yang usang." },
+      { en: "Output length truncation cuts off long replies mid-sentence rather than returning figures from an earlier year.", id: "Pemotongan panjang output menghentikan balasan panjang di tengah kalimat, bukan memberikan data dari tahun lama." }
+    ],
+    keywords: [
+      ["no web search or RAG", "tanpa pencarian web atau RAG", "Model hanya mengandalkan memori data latih bawaan"],
+      ["announced yesterday, and the model cites outdated figures", "diumumkan kemarin namun mengutip angka lama", "Pengetahuan berhenti saat pelatihan selesai -> Static knowledge cut-off date"]
+    ],
+    tip: {
+      en: "Standalone FM unaware of recent events without RAG or tools -> Static knowledge cut-off date",
+      id: "FM mandiri tidak tahu peristiwa terbaru tanpa RAG/tool -> Static knowledge cut-off date"
+    },
+    source: "https://aws.amazon.com/what-is/foundation-models/"
+  },
+  {
+    id: "ag-18",
+    domain: 2,
+    task: "2.3",
+    q: {
+      en: "A startup adds an internal Q&A assistant on Amazon Bedrock with low, sporadic traffic and no steady baseline usage. Reserving dedicated hourly capacity would leave resources idle most of the day. Which Bedrock inference pricing option fits BEST?",
+      id: "Sebuah startup menambahkan asisten tanya-jawab internal di Amazon Bedrock dengan traffic rendah, sesekali, dan tanpa beban dasar yang stabil. Memesan kapasitas khusus per jam akan membuat resource menganggur hampir sepanjang hari. Opsi harga inference Bedrock mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Provisioned Throughput", id: "Provisioned Throughput" },
+      { en: "On-Demand inference", id: "On-Demand inference" },
+      { en: "Batch inference jobs", id: "Batch inference jobs" },
+      { en: "Custom model training", id: "Custom model training" }
+    ],
+    answer: 1,
+    why: {
+      en: "Amazon Bedrock On-Demand inference charges strictly per input and output token consumed with no time-based commitment, making it the most economical choice for low, variable, interactive workloads.",
+      id: "Amazon Bedrock On-Demand inference menagih tepat sesuai token input dan output yang terpakai tanpa komitmen waktu, sehingga paling hemat untuk beban kerja interaktif yang kecil dan tidak menentu."
+    },
+    wrong: [
+      { en: "Provisioned Throughput reserves dedicated capacity at an hourly rate, which wastes money when traffic is low and sporadic.", id: "Provisioned Throughput memesan kapasitas khusus dengan tarif per jam sehingga boros saat traffic rendah dan jarang." },
+      { en: "", id: "" },
+      { en: "Batch inference runs asynchronous offline jobs over bulk S3 files rather than serving interactive Q&A requests.", id: "Batch inference menjalankan pekerjaan offline asinkron atas berkas S3 massal, bukan melayani tanya-jawab interaktif." },
+      { en: "Custom model training adapts model weights and is not a pay-per-token interactive inference pricing mode.", id: "Custom model training menyesuaikan bobot model, bukan opsi tarif inference interaktif sesuai pemakaian." }
+    ],
+    keywords: [
+      ["low, sporadic traffic and no steady baseline", "traffic rendah, sesekali, tanpa beban dasar stabil", "Hindari komitmen kapasitas per jam"],
+      ["leave resources idle most of the day", "resource menganggur hampir sepanjang hari", "Bayar per token tanpa komitmen -> On-Demand inference"]
+    ],
+    tip: {
+      en: "Low/variable interactive Bedrock traffic -> On-Demand | High steady traffic -> Provisioned Throughput | Bulk offline -> Batch",
+      id: "Traffic Bedrock kecil/fluktuatif -> On-Demand | Traffic tinggi stabil -> Provisioned Throughput | Massal offline -> Batch"
+    },
+    source: "https://aws.amazon.com/bedrock/pricing/"
+  },
+  {
+    id: "ag-19",
+    domain: 2,
+    task: "2.3",
+    q: {
+      en: "An enterprise has three users: a developer writing software, a business analyst exploring company data, and a platform engineer hosting custom AI agents. Which mapping pairs each user with the right AWS offering?",
+      id: "Sebuah perusahaan memiliki tiga pengguna: developer yang menulis software, analis bisnis yang mengeksplorasi data perusahaan, dan platform engineer yang menghosting AI agent kustom. Pemetaan mana yang memasangkan setiap pengguna dengan layanan AWS yang tepat?"
+    },
+    options: [
+      { en: "Developer: Amazon Quick; Analyst: Kiro; Platform: AgentCore", id: "Developer: Amazon Quick; Analis: Kiro; Platform: AgentCore" },
+      { en: "Developer: AgentCore; Analyst: Amazon Quick; Platform: Kiro", id: "Developer: AgentCore; Analis: Amazon Quick; Platform: Kiro" },
+      { en: "Developer: Kiro; Analyst: Amazon Quick; Platform: AgentCore", id: "Developer: Kiro; Analis: Amazon Quick; Platform: AgentCore" },
+      { en: "Developer: Kiro; Analyst: AgentCore; Platform: Amazon Quick", id: "Developer: Kiro; Analis: AgentCore; Platform: Amazon Quick" }
+    ],
+    answer: 2,
+    why: {
+      en: "Kiro is AWS's agentic AI IDE for software developers, Amazon Quick (also branded AWS Quick / AWS Quick Sight) is the AI workspace for business analysts and teams, and Amazon Bedrock AgentCore provides managed production infrastructure for hosting custom AI agents.",
+      id: "Kiro adalah IDE AI agentic AWS untuk developer software, Amazon Quick (juga disebut AWS Quick / AWS Quick Sight) adalah ruang kerja AI untuk analis dan tim bisnis, sedangkan Amazon Bedrock AgentCore menyediakan infrastruktur produksi terkelola untuk menghosting AI agent kustom."
+    },
+    wrong: [
+      { en: "This swaps Kiro and Amazon Quick: Amazon Quick serves business teams, whereas Kiro is an IDE built for software developers.", id: "Pemetaan ini menukar Kiro dan Amazon Quick: Amazon Quick untuk tim bisnis, sedangkan Kiro adalah IDE untuk developer." },
+      { en: "This swaps Kiro and AgentCore: AgentCore hosts production agents rather than serving as a coding IDE, and Kiro is for developers rather than agent hosting.", id: "Pemetaan ini menukar Kiro dan AgentCore: AgentCore untuk hosting agent produksi, sedangkan Kiro adalah IDE developer." },
+      { en: "", id: "" },
+      { en: "This swaps Amazon Quick and AgentCore: analysts use Amazon Quick for data insights, while platform teams use AgentCore to operate custom agents.", id: "Pemetaan ini menukar Amazon Quick dan AgentCore: analis memakai Amazon Quick untuk data bisnis, sedangkan tim platform memakai AgentCore untuk menjalankan agent kustom." }
+    ],
+    keywords: [
+      ["developer writing software", "developer menulis software", "AI IDE -> Kiro"],
+      ["business analyst exploring company data", "analis bisnis mengeksplorasi data", "Ruang kerja AI bisnis -> Amazon Quick"],
+      ["platform engineer hosting custom AI agents", "platform engineer menghosting AI agent kustom", "Runtime produksi agent -> Amazon Bedrock AgentCore"]
+    ],
+    tip: {
+      en: "Developer IDE -> Kiro | Business AI workspace -> Amazon Quick | Managed agent hosting -> AgentCore",
+      id: "IDE developer -> Kiro | Ruang kerja AI bisnis -> Amazon Quick | Hosting agent produksi -> AgentCore"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+  },
+  {
+    id: "ag-20",
+    domain: 2,
+    task: "2.3",
+    q: {
+      en: "A support team switches a high-volume FAQ chatbot on Amazon Bedrock from a compact foundation model to a much larger flagship model, even though the compact model already answers accurately. What is the MOST likely operational impact?",
+      id: "Sebuah tim dukungan memindahkan chatbot FAQ bervolume tinggi di Amazon Bedrock dari foundation model ringkas ke model unggulan yang jauh lebih besar, padahal model ringkas sudah menjawab dengan akurat. Dampak operasional apa yang PALING mungkin terjadi?"
+    },
+    options: [
+      { en: "Lower per-token cost with faster first-token speed", id: "Biaya per token lebih rendah dengan kecepatan token pertama lebih cepat" },
+      { en: "Complete elimination of all factual hallucinations", id: "Penghapusan total seluruh halusinasi fakta" },
+      { en: "Removal of the need for clear system instructions", id: "Menghilangkan kebutuhan akan instruksi sistem yang jelas" },
+      { en: "Higher per-token cost and increased response latency", id: "Biaya per token lebih tinggi dan latensi respons meningkat" }
+    ],
+    answer: 3,
+    why: {
+      en: "Larger flagship foundation models require more compute per token than compact models, so upgrading unnecessarily for simple high-volume FAQs raises per-token spending and typically increases response latency.",
+      id: "Foundation model unggulan yang besar membutuhkan komputasi per token lebih tinggi daripada model ringkas, sehingga menaikkan ukuran model secara tidak perlu untuk FAQ bervolume tinggi akan menaikkan biaya per token dan umumnya menambah latensi respons."
+    },
+    wrong: [
+      { en: "Larger models generally cost more per token and take longer to generate tokens than compact models, not less.", id: "Model yang lebih besar umumnya lebih mahal per token dan lebih lambat menghasilkan respons dibanding model ringkas." },
+      { en: "Even the largest flagship LLMs can still hallucinate; model size alone never guarantees zero factual errors.", id: "Bahkan LLM terbesar pun masih bisa berhalusinasi; ukuran model saja tidak pernah menjamin nol kesalahan fakta." },
+      { en: "Clear system instructions remain essential for guiding tone, scope, and safety regardless of how large the model is.", id: "Instruksi sistem yang jelas tetap penting untuk mengatur nada, cakupan, dan keamanan berapa pun besarnya model." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["high-volume FAQ chatbot", "chatbot FAQ bervolume tinggi", "Tugas sederhana bervolume besar sensitif biaya dan kecepatan"],
+      ["compact foundation model to a much larger flagship model", "pindah dari model ringkas ke model jauh lebih besar", "Dampak utama -> Higher per-token cost and increased response latency"]
+    ],
+    tip: {
+      en: "Oversizing an FM for simple tasks -> Higher per-token cost and higher latency without needed quality gains",
+      id: "Memakai FM terlalu besar untuk tugas sederhana -> Biaya per token lebih mahal dan latensi naik"
+    },
+    source: "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html"
+  },
   {
     id: "aq-m01",
     domain: 1,
