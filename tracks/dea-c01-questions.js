@@ -252,8 +252,8 @@ window.DEA_QUESTIONS = [
     task: '1.1',
     source: 'https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html',
     q: {
-      en: 'An order management system runs on Amazon RDS for PostgreSQL and must continuously replicate inserts, updates, and hard deletes to an Amazon S3 data lake in near real time with minimal load on the primary production database. Which approach is MOST appropriate?',
-      id: 'Sistem manajemen pesanan berjalan di Amazon RDS for PostgreSQL dan harus terus mereplikasi insert, update, dan hard delete ke data lake Amazon S3 secara near real-time dengan beban minimal pada database produksi utama. Pendekatan mana yang PALING tepat?'
+      en: 'An order management system runs on Amazon RDS for PostgreSQL 16 and must continuously replicate inserts, updates, and hard deletes to an Amazon S3 data lake in near real time with minimal load on the primary production database. Which approach is MOST appropriate?',
+      id: 'Sistem manajemen pesanan berjalan di Amazon RDS for PostgreSQL 16 dan harus terus mereplikasi insert, update, dan hard delete ke data lake Amazon S3 secara near real-time dengan beban minimal pada database produksi utama. Pendekatan mana yang PALING tepat?'
     },
     options: [
       { en: 'Schedule an AWS Glue Spark job every 5 minutes to query updated rows via JDBC from the primary.', id: 'Jadwalkan job AWS Glue Spark tiap 5 menit untuk men-query baris terbaru via JDBC dari database utama.' },
@@ -263,8 +263,8 @@ window.DEA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS DMS Change Data Capture (CDC) reads PostgreSQL logical replication transaction logs continuously to capture inserts, updates, and hard deletes in near real time and writes them to Amazon S3 (including Parquet format). Reading from a Read Replica keeps replication load off the primary OLTP instance.',
-      id: 'AWS DMS Change Data Capture (CDC) membaca log transaksi logical replication PostgreSQL secara berkelanjutan untuk menangkap insert, update, dan hard delete secara near real-time ke Amazon S3 (bisa langsung Parquet). Membaca dari Read Replica menjaga database produksi utama tetap ringan.'
+      en: 'AWS DMS Change Data Capture (CDC) reads PostgreSQL logical replication transaction logs continuously to capture inserts, updates, and hard deletes in near real time and writes them to Amazon S3 (including Parquet format). Reading from a Read Replica, which PostgreSQL supports for logical replication from version 16, keeps replication load off the primary OLTP instance.',
+      id: 'AWS DMS Change Data Capture (CDC) membaca log transaksi logical replication PostgreSQL secara berkelanjutan untuk menangkap insert, update, dan hard delete secara near real-time ke Amazon S3 (bisa langsung Parquet). Membaca dari Read Replica (didukung untuk logical replication mulai PostgreSQL 16) menjaga database produksi utama tetap ringan.'
     },
     wrong: [
       { en: 'Polling via JDBC timestamp queries misses hard deletes and puts recurring read load on the primary database.', id: 'Polling JDBC berdasarkan timestamp tidak menangkap hard delete dan menambah beban baca berulang pada database utama.' },
@@ -1033,7 +1033,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'Step Functions Express Workflows are designed for high-rate, short-duration (up to 5 minutes) event workloads (over 100,000 starts/second) and bill by execution count, duration, and memory rather than per state transition—making them dramatically cheaper than Standard Workflows at 25,000 events/second. Asynchronous Express uses at-least-once semantics and synchronous Express uses at-most-once.',
+      en: 'Step Functions Express Workflows are designed for high-rate, short-duration (up to 5 minutes) event workloads (over 100,000 starts/second) and bill by execution count, duration, and memory rather than per state transition, which makes them dramatically cheaper than Standard Workflows at 25,000 events/second. Asynchronous Express uses at-least-once semantics and synchronous Express uses at-most-once.',
       id: 'Step Functions Express Workflows dirancang untuk beban event berkecepatan tinggi dan durasi singkat (maks 5 menit, melampaui 100.000 start/dtk) serta ditagih berdasarkan jumlah, durasi, dan memori eksekusi (bukan per transisi state), sehingga jauh lebih murah dibanding Standard Workflows di 25.000 event/dtk.'
     },
     wrong: [
@@ -1593,7 +1593,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'Graph data structures (specifically a Directed Acyclic Graph, or DAG, of nodes and directed edges) naturally represent many-to-many ETL task dependencies without cycles as well as multi-hop upstream/downstream lineage—the same foundation used by Airflow, Spark DAGs, and Amazon Neptune.',
+      en: 'Graph data structures (specifically a Directed Acyclic Graph, or DAG, of nodes and directed edges) naturally represent many-to-many ETL task dependencies without cycles as well as multi-hop upstream/downstream lineage. The same structure is used by Airflow, Spark DAGs, and Amazon Neptune.',
       id: 'Struktur data graph (khususnya Directed Acyclic Graph / DAG yang terdiri dari node dan directed edge) secara alami memodelkan dependensi banyak-ke-banyak job ETL tanpa siklus sekaligus data lineage multi-hop, yang juga mendasari Airflow, Spark DAG, dan Amazon Neptune.'
     },
     wrong: [
@@ -2189,7 +2189,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'AWS Glue Connections store reusable source/target connection metadata—including JDBC URLs, private VPC subnet/security group settings, and encrypted AWS Secrets Manager references—so both crawlers and ETL jobs share one secure configuration.',
+      en: 'AWS Glue Connections store reusable source/target connection metadata (JDBC URLs, private VPC subnet/security group settings, and encrypted AWS Secrets Manager references), so both crawlers and ETL jobs share one secure configuration.',
       id: 'AWS Glue Connections menyimpan metadata koneksi sumber/target yang dapat dipakai ulang, termasuk JDBC URL, pengaturan subnet/security group VPC privat, dan referensi terenkripsi AWS Secrets Manager, agar crawler dan job ETL berbagi satu konfigurasi aman.'
     },
     wrong: [
@@ -2364,7 +2364,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'S3 Lifecycle policies automate both storage-class transitions—S3 Standard (days 0–30) to S3 Standard-IA or Glacier Instant Retrieval (days 30–90, millisecond access) to S3 Glacier Deep Archive (day 90 to 5 years, 12-hour standard retrieval)—and permanent Expiration at 5 years with zero custom code.',
+      en: 'S3 Lifecycle policies automate both storage-class transitions (S3 Standard (days 0–30) to S3 Standard-IA or Glacier Instant Retrieval (days 30–90, millisecond access) to S3 Glacier Deep Archive (day 90 to 5 years, 12-hour standard retrieval) and permanent Expiration at 5 years with zero custom code.',
       id: 'S3 Lifecycle policies mengotomatisasi perpindahan kelas, yaitu S3 Standard (hari 0-30) ke S3 Standard-IA atau Glacier Instant Retrieval (hari 30-90, akses milidetik) ke S3 Glacier Deep Archive (hari 90-5 tahun, ambil 12 jam), sekaligus Expiration permanen setelah 5 tahun tanpa kode kustom.'
     },
     wrong: [
@@ -2421,21 +2421,21 @@ window.DEA_QUESTIONS = [
     id: 'dea-d2-24',
     domain: 2,
     task: '2.3',
-    source: 'https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-updating-iceberg-table-data.html',
+    source: 'https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-data-optimization.html',
     q: {
       en: 'A European consumer app stores 100 TB of user click history in an Amazon S3 data lake. Under GDPR erasure rules, all rows for a specific user_id must be physically removed across historical partitions within 7 days without manually rewriting hundreds of plain Parquet files via custom scripts. Which design meets this requirement BEST?',
       id: 'Sebuah aplikasi konsumen di Eropa menyimpan 100 TB riwayat klik pengguna di data lake Amazon S3. Di bawah aturan penghapusan GDPR, semua baris untuk user_id tertentu harus terhapus secara fisik di seluruh partisi historis dalam 7 hari tanpa menulis ulang ratusan file Parquet biasa secara manual lewat skrip kustom. Desain mana yang PALING memenuhi syarat ini?'
     },
     options: [
       { en: 'Store plain Gzip CSV files in S3 and run S3 Lifecycle expiration rules against the bucket.', id: 'Simpan file CSV Gzip biasa di S3 lalu jalankan aturan S3 Lifecycle expiration pada bucket.' },
-      { en: 'Use Apache Iceberg tables in S3, run SQL DELETE by user_id, and expire old snapshots via VACUUM.', id: 'Gunakan tabel Apache Iceberg di S3, jalankan SQL DELETE per user_id, lalu hapus snapshot lama via VACUUM.' },
+      { en: 'Use Apache Iceberg tables in S3, run SQL DELETE by user_id, then run OPTIMIZE and VACUUM.', id: 'Gunakan tabel Apache Iceberg di S3, jalankan SQL DELETE per user_id, lalu OPTIMIZE dan VACUUM.' },
       { en: 'Enable S3 Object Lock in Compliance mode so historical clickstream records follow legal rules.', id: 'Aktifkan S3 Object Lock mode Compliance agar riwayat clickstream mengikuti aturan hukum.' },
       { en: 'Run an AWS Glue crawler with DeleteBehavior set to DELETE_FROM_DATABASE across all partitions.', id: 'Jalankan AWS Glue crawler dengan DeleteBehavior DELETE_FROM_DATABASE di seluruh partisi.' }
     ],
     answer: 1,
     why: {
-      en: 'Apache Iceberg supports transactional row-level SQL DELETE and MERGE on S3 data lakes via Athena, Glue, or EMR. Running VACUUM / snapshot expiration afterward physically purges unreferenced data files containing the deleted user rows to satisfy GDPR erasure.',
-      id: 'Apache Iceberg mendukung SQL DELETE dan MERGE transaksional tingkat baris di data lake S3 lewat Athena, Glue, atau EMR. Menjalankan VACUUM / kedaluwarsa snapshot setelahnya benar-benar menghapus file fisik yang masih memuat baris pengguna tersebut sesuai aturan GDPR.'
+      en: 'Athena applies an Iceberg DELETE as merge-on-read: it writes delete files and leaves the original data files in place. OPTIMIZE REWRITE DATA rewrites the affected files without the deleted rows, once a data file reaches the table\'s delete file threshold (2 by default, and it can be set to 1). VACUUM then expires old snapshots (after 5 days by default) and removes the files that only those snapshots used, which completes the physical erasure.',
+      id: 'Athena menjalankan DELETE Iceberg secara merge-on-read: yang ditulis adalah delete file, sedangkan file data asli tetap ada. OPTIMIZE REWRITE DATA menulis ulang file terkait tanpa baris yang dihapus, asalkan ambang jumlah delete file terpenuhi (bawaan 2, bisa diatur menjadi 1). Setelah itu VACUUM menghapus snapshot lama (bawaan setelah 5 hari) beserta file yang hanya dipakai snapshot tersebut, sehingga penghapusan fisiknya tuntas.'
     },
     wrong: [
       { en: 'S3 Lifecycle expiration removes whole objects by age, not individual user_id rows inside multi-user files.', id: 'S3 Lifecycle expiration menghapus seluruh file berdasarkan umur, bukan baris user_id tertentu di dalam file bersama.' },
@@ -2445,11 +2445,11 @@ window.DEA_QUESTIONS = [
     ],
     keywords: [
       ['GDPR erasure rules', 'aturan penghapusan GDPR', 'Hapus baris spesifik di data lake S3 -> Apache Iceberg DELETE'],
-      ['physically removed across historical partitions', 'terhapus secara fisik di seluruh partisi historis', 'Wajib VACUUM / expire snapshot lama agar file fisik bersih']
+      ['physically removed across historical partitions', 'terhapus secara fisik di seluruh partisi historis', 'OPTIMIZE menulis ulang file, lalu VACUUM membuang snapshot dan file lama']
     ],
     tip: {
-      en: 'GDPR row-level deletion in an S3 data lake -> Apache Iceberg SQL DELETE + VACUUM / expire old snapshots.',
-      id: 'Hapus baris GDPR di data lake S3 -> Apache Iceberg SQL DELETE + VACUUM / expire snapshot lama.'
+      en: 'GDPR row deletion in an S3 data lake -> Iceberg DELETE (mark), OPTIMIZE (rewrite files), VACUUM (drop old snapshots and files).',
+      id: 'Hapus baris GDPR di data lake S3 -> Iceberg DELETE (tandai), OPTIMIZE (tulis ulang file), VACUUM (buang snapshot dan file lama).'
     }
   },
   {
@@ -2714,7 +2714,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'Amazon Bedrock Knowledge Bases automates the entire vectorization workflow for RAG—reading documents from Amazon S3, chunking text, invoking foundation embedding models, and syncing vectors into supported stores such as OpenSearch Serverless, Aurora PostgreSQL (pgvector), or S3 Vectors with minimal code.',
+      en: 'Amazon Bedrock Knowledge Bases automates the entire vectorization workflow for RAG: reading documents from Amazon S3, chunking text, invoking foundation embedding models, and syncing vectors into supported stores such as OpenSearch Serverless, Aurora PostgreSQL (pgvector), or S3 Vectors with minimal code.',
       id: 'Amazon Bedrock Knowledge Bases mengotomatisasi seluruh alur vektorisasi RAG, mulai dari membaca dokumen dari Amazon S3, melakukan chunking teks, memanggil model embedding, hingga menyinkronkan vektor ke store seperti OpenSearch Serverless, Aurora PostgreSQL (pgvector), atau S3 Vectors dengan kode minimal.'
     },
     wrong: [
@@ -3030,7 +3030,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon Athena CREATE TABLE AS SELECT (CTAS) converts query results from raw CSV/JSON tables directly into new S3 files formatted as Apache Parquet or ORC with Snappy/Zstd compression and partitioning—using pure serverless SQL with zero Spark code.',
+      en: 'Amazon Athena CREATE TABLE AS SELECT (CTAS) converts query results from raw CSV/JSON tables directly into new S3 files formatted as Apache Parquet or ORC with Snappy/Zstd compression and partitioning, using pure serverless SQL with zero Spark code.',
       id: 'Amazon Athena CREATE TABLE AS SELECT (CTAS) mengonversi hasil query dari tabel CSV/JSON mentah langsung menjadi file S3 baru berformat Apache Parquet atau ORC dengan kompresi Snappy/Zstd dan partisi memakai SQL serverless murni tanpa kode Spark.'
     },
     wrong: [
@@ -3229,7 +3229,7 @@ window.DEA_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/redshift/latest/dg/r_FROM_clause30.html',
     q: {
-      en: 'An Amazon Redshift table stores revenue in long format with columns year, quarter, and revenue—containing four rows per year for Q1 through Q4. Finance leaders need a wide summary report with one row per year and four separate columns named q1_rev, q2_rev, q3_rev, and q4_rev. Which SQL operation converts these quarter row values into columns?',
+      en: 'An Amazon Redshift table stores revenue in long format with columns year, quarter, and revenue, with four rows per year for Q1 through Q4. Finance leaders need a wide summary report with one row per year and four separate columns named q1_rev, q2_rev, q3_rev, and q4_rev. Which SQL operation converts these quarter row values into columns?',
       id: 'Sebuah tabel Amazon Redshift menyimpan pendapatan dalam format memanjang dengan kolom year, quarter, dan revenue berisi empat baris per tahun untuk Q1 hingga Q4. Pimpinan keuangan butuh laporan ringkas melebar dengan satu baris per tahun dan empat kolom terpisah q1_rev, q2_rev, q3_rev, dan q4_rev. Operasi SQL mana yang mengubah nilai baris kuartal ini menjadi kolom?'
     },
     options: [
@@ -3349,7 +3349,7 @@ window.DEA_QUESTIONS = [
       id: 'Analitik serverless (Athena, AWS Glue, Redshift Serverless, EMR Serverless) menghilangkan provisioning cluster, patching, dan biaya menganggur pada beban intermiten, sedangkan cluster provisioned lebih unggul untuk beban stabil 24/7 (dengan diskon komitmen) atau kustomisasi OS/Spark mendalam.'
     },
     wrong: [
-      { en: 'Serverless services abstract away underlying hosts—they do not expose root SSH access or custom kernel tuning.', id: 'Layanan serverless menyembunyikan host di bawahnya sehingga tidak memberikan akses root SSH atau tuning kernel.' },
+      { en: 'Serverless services abstract away underlying hosts, so they do not expose root SSH access or custom kernel tuning.', id: 'Layanan serverless menyembunyikan host di bawahnya sehingga tidak memberikan akses root SSH atau tuning kernel.' },
       { en: '', id: '' },
       { en: 'Paying for provisioned EC2 nodes 24/7 when used less than an hour a day wastes over 90% of compute spend.', id: 'Membayar node EC2 provisioned 24/7 padahal hanya dipakai kurang dari sejam per hari membuang sebagian besar biaya compute.' },
       { en: 'Serverless services do bill per use (Athena per TB scanned, Glue per DPU-second), just without idle cluster charges.', id: 'Layanan serverless tetap menagih sesuai pemakaian (Athena per TB scan, Glue per DPU-detik), hanya bebas biaya saat idle.' }
@@ -3590,7 +3590,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon Athena is completely serverless with zero idle cluster fees—ideal for infrequent monthly SQL audits over 12 TB of compressed, partitioned Parquet logs in Amazon S3 where you pay only for bytes scanned.',
+      en: 'Amazon Athena is completely serverless with zero idle cluster fees, which suits infrequent monthly SQL audits over 12 TB of compressed, partitioned Parquet logs in Amazon S3 where you pay only for bytes scanned.',
       id: 'Amazon Athena sepenuhnya serverless tanpa biaya cluster menganggur, sangat ideal untuk audit SQL bulanan yang jarang atas 12 TB log Parquet terkompresi dan terpartisi di Amazon S3 karena hanya membayar byte yang dipindai.'
     },
     wrong: [
@@ -3695,7 +3695,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'AWS Glue DataBrew Data Profile jobs visually profile S3 datasets without code—reporting completeness, duplicates, distributions, correlations, and PII statistics—while DataBrew Data Quality Rulesets attach reusable consistency validations and publish results to EventBridge.',
+      en: 'AWS Glue DataBrew Data Profile jobs visually profile S3 datasets without code and report completeness, duplicates, distributions, correlations, and PII statistics, while DataBrew Data Quality Rulesets attach reusable consistency validations and publish results to EventBridge.',
       id: 'AWS Glue DataBrew Data Profile jobs memprofilkan dataset S3 secara visual tanpa kode (melaporkan kelengkapan, duplikat, distribusi, korelasi, dan statistik PII), sedangkan DataBrew Data Quality Rulesets memasang validasi konsistensi reusable yang mengirim hasil ke EventBridge.'
     },
     wrong: [
@@ -3730,7 +3730,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Stratified sampling divides the dataset into mutually exclusive subgroups (strata) based on fraud label and country, then draws 1% proportionally from every stratum—guaranteeing that rare 0.4% fraud cases and the 5% new country preserve their exact population proportions.',
+      en: 'Stratified sampling divides the dataset into mutually exclusive subgroups (strata) based on fraud label and country, then draws 1% proportionally from every stratum, so that rare 0.4% fraud cases and the 5% new country preserve their exact population proportions.',
       id: 'Stratified sampling membagi dataset menjadi sub-kelompok (strata) berdasarkan label fraud dan negara lalu mengambil 1% secara proporsional dari tiap stratum, sehingga kasus fraud langka 0,4% dan negara baru 5% dijamin terwakili sesuai proporsi aslinya.'
     },
     wrong: [
@@ -3935,7 +3935,7 @@ window.DEA_QUESTIONS = [
     },
     options: [
       { en: 'AWS Secrets Manager with 30-day rotation referenced by Glue', id: 'AWS Secrets Manager dengan rotasi 30 hari direferensikan Glue' },
-      { en: 'AWS Systems Manager Parameter Store SecureString with automatic 30-day DB rotation', id: 'AWS Systems Manager Parameter Store SecureString dengan rotasi DB otomatis 30 hari' },
+      { en: 'AWS Systems Manager Parameter Store SecureString parameters read by Glue', id: 'Parameter SecureString AWS Systems Manager Parameter Store yang dibaca Glue' },
       { en: 'AWS KMS automatic key rotation applied to an encrypted credentials file in S3', id: 'Rotasi kunci otomatis AWS KMS pada file kredensial terenkripsi di S3' },
       { en: 'IAM database authentication tokens stored as static Glue job parameters', id: 'Token autentikasi database IAM yang disimpan sebagai parameter statis job Glue' }
     ],
@@ -4050,7 +4050,7 @@ window.DEA_QUESTIONS = [
       id: 'Beralih dari EC2 unmanaged ke Amazon MSK Serverless terkelola memindahkan patching OS tamu, upgrade broker Kafka, high availability, dan scaling ke AWS. Namun di kedua model, pelanggan selalu bertanggung jawab atas otorisasi IAM/ACL, enkripsi, dan keamanan isi data topik.'
     },
     wrong: [
-      { en: 'Even on managed services, the customer always owns IAM/ACL permissions and data classification—AWS never manages customer data governance.', id: 'Bahkan di layanan terkelola, pelanggan selalu bertanggung jawab atas izin IAM/ACL dan klasifikasi datanya sendiri.' },
+      { en: 'Even on managed services, the customer always owns IAM/ACL permissions and data classification. AWS never manages customer data governance.', id: 'Bahkan di layanan terkelola, pelanggan selalu bertanggung jawab atas izin IAM/ACL dan klasifikasi datanya sendiri.' },
       { en: 'On Amazon EC2, guest OS patching and installed Kafka broker software are strictly the customer’s responsibility.', id: 'Di Amazon EC2, patching OS tamu dan pemeliharaan software broker Kafka sepenuhnya menjadi tanggung jawab pelanggan.' },
       { en: 'Managed services like MSK Serverless specifically shift OS patching, broker upgrades, and scaling off the customer onto AWS.', id: 'Layanan terkelola seperti MSK Serverless justru mengambil alih patching OS, upgrade broker, dan scaling dari pelanggan ke AWS.' },
       { en: '', id: '' }
@@ -4116,7 +4116,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'AWS Lake Formation Tag-Based Access Control (LF-TBAC) lets administrators attach LF-Tags (such as domain=finance or sensitivity=internal) to databases, tables, and columns and grant permissions to LF-Tag expressions once—scaling cleanly to thousands of tables with zero grant edits as new tables inherit tags.',
+      en: 'AWS Lake Formation Tag-Based Access Control (LF-TBAC) lets administrators attach LF-Tags (such as domain=finance or sensitivity=internal) to databases, tables, and columns and grant permissions to LF-Tag expressions once. This scales to thousands of tables with zero grant edits as new tables inherit tags.',
       id: 'AWS Lake Formation Tag-Based Access Control (LF-TBAC) memungkinkan admin memasang LF-Tags (seperti domain=finance atau sensitivity=internal) pada database, tabel, dan kolom lalu memberi izin ke ekspresi LF-Tag sekali saja, sehingga tabel baru otomatis mewarisi izin saat diberi tag.'
     },
     wrong: [
@@ -4210,7 +4210,7 @@ window.DEA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html',
     q: {
-      en: 'A serverless AWS Lambda data pipeline must store 20 static configuration values—including S3 target bucket names, batch sizes, and one encrypted external partner API token that does not support automated rotation—at the LOWEST cost. Which AWS service is the MOST cost-effective choice?',
+      en: 'A serverless AWS Lambda data pipeline must store 20 static configuration values, including S3 target bucket names, batch sizes, and one encrypted external partner API token that does not support automated rotation, at the LOWEST cost. Which AWS service is the MOST cost-effective choice?',
       id: 'Sebuah pipeline data serverless AWS Lambda harus menyimpan 20 nilai konfigurasi statis, termasuk nama bucket S3 target, ukuran batch, dan satu API token mitra eksternal terenkripsi yang tidak mendukung rotasi otomatis, dengan biaya TERENDAH. Layanan AWS mana yang PALING hemat biaya?'
     },
     options: [
@@ -4221,7 +4221,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'AWS Systems Manager Parameter Store Standard tier stores up to 10,000 parameters—including AWS KMS-encrypted SecureString values for the API token—at zero monthly storage cost, making it much cheaper than Secrets Manager when built-in automated rotation is not needed.',
+      en: 'AWS Systems Manager Parameter Store Standard tier stores up to 10,000 parameters, including AWS KMS-encrypted SecureString values for the API token, at zero monthly storage cost, making it much cheaper than Secrets Manager when built-in automated rotation is not needed.',
       id: 'AWS Systems Manager Parameter Store tier Standard menyimpan hingga 10.000 parameter (termasuk nilai SecureString terenkripsi AWS KMS untuk API token) tanpa biaya penyimpanan bulanan, jauh lebih hemat dibanding Secrets Manager ketika rotasi otomatis tidak diperlukan.'
     },
     wrong: [
@@ -4256,7 +4256,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY / ATTACH MASKING POLICY) dynamically masks, hashes, or partially obscures sensitive columns at query time based on the caller’s Redshift role—serving full values to auditors and masked strings to support analysts from a single table.',
+      en: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY / ATTACH MASKING POLICY) dynamically masks, hashes, or partially obscures sensitive columns at query time based on the caller’s Redshift role, serving full values to auditors and masked strings to support analysts from a single table.',
       id: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY / ATTACH MASKING POLICY) menyamarkan, me-hash, atau mengaburkan kolom sensitif secara dinamis saat query berdasarkan role Redshift, menyajikan nilai penuh ke auditor dan nilai tersamarkan ke analis support dari satu tabel saja.'
     },
     wrong: [
@@ -4368,7 +4368,7 @@ window.DEA_QUESTIONS = [
       { en: '', id: '' },
       { en: 'SSE-KMS encrypts objects at rest on S3 storage disks; it does not block unencrypted HTTP requests in transit.', id: 'SSE-KMS hanya mengenkripsi objek at rest di penyimpanan S3 dan tidak memblokir request HTTP tanpa TLS saat transit.' },
       { en: 'S3 Block Public Access prevents public bucket policies and ACLs; it does not reject HTTP requests made by authenticated IAM roles.', id: 'S3 Block Public Access mencegah akses publik, bukan menolak request HTTP dari IAM role terautentikasi.' },
-      { en: 'AWS WAF attaches to CloudFront, ALB, or API Gateway—not directly to an Amazon S3 bucket.', id: 'AWS WAF dipasang ke CloudFront, ALB, atau API Gateway, tidak dapat dipasang langsung ke bucket Amazon S3.' }
+      { en: 'AWS WAF attaches to CloudFront, ALB, or API Gateway, not directly to an Amazon S3 bucket.', id: 'AWS WAF dipasang ke CloudFront, ALB, atau API Gateway, tidak dapat dipasang langsung ke bucket Amazon S3.' }
     ],
     keywords: [
       ['use HTTPS/TLS in transit', 'memakai HTTPS/TLS saat transit', 'Enkripsi in-transit S3 -> bucket policy Deny aws:SecureTransport = false'],
@@ -4634,10 +4634,10 @@ window.DEA_QUESTIONS = [
       id: 'Mitra eksternal menaruh file CSV yang belum terverifikasi ke bucket landing data lake Amazon S3. Tim keamanan mewajibkan deteksi otomatis bila ada PII tak terduga seperti nomor identitas nasional, kartu kredit, atau rekening bank di dalam file S3 tersebut, sekaligus alert otomatis dan pembatasan akses tabel di AWS Lake Formation saat PII ditemukan. Kombinasi mana yang menyelesaikan ini?'
     },
     options: [
-      { en: 'Amazon Macie discovery jobs routing findings via EventBridge to notify and tighten Lake Formation', id: 'Discovery job Amazon Macie merutekan temuan via EventBridge untuk alert dan perketat Lake Formation' },
-      { en: 'AWS Config managed rules scanning CSV row values inside S3 and revoking Lake Formation grants', id: 'Managed rules AWS Config yang memindai isi baris CSV di S3 lalu mencabut grant Lake Formation' },
-      { en: 'IAM Access Analyzer scanning S3 object payloads for credit cards and updating bucket policies', id: 'IAM Access Analyzer yang memindai isi objek S3 untuk kartu kredit lalu memperbarui bucket policy' },
-      { en: 'Amazon GuardDuty S3 Protection redacting sensitive PII columns directly inside landing CSV files', id: 'Amazon GuardDuty S3 Protection yang menyensor kolom PII sensitif langsung di dalam file CSV landing' }
+      { en: 'Amazon Macie discovery jobs with EventBridge rules that alert and restrict Lake Formation access', id: 'Discovery job Amazon Macie dengan rule EventBridge untuk alert dan membatasi akses Lake Formation' },
+      { en: 'AWS Config managed rules with EventBridge rules that alert and restrict Lake Formation access', id: 'Managed rule AWS Config dengan rule EventBridge untuk alert dan membatasi akses Lake Formation' },
+      { en: 'IAM Access Analyzer findings with EventBridge rules that alert and restrict Lake Formation access', id: 'Temuan IAM Access Analyzer dengan rule EventBridge untuk alert dan membatasi akses Lake Formation' },
+      { en: 'Amazon GuardDuty S3 Protection with EventBridge rules that alert and restrict Lake Formation access', id: 'Amazon GuardDuty S3 Protection dengan rule EventBridge untuk alert dan membatasi akses Lake Formation' }
     ],
     answer: 0,
     why: {
@@ -4648,7 +4648,7 @@ window.DEA_QUESTIONS = [
       { en: '', id: '' },
       { en: 'AWS Config evaluates AWS resource configurations (such as bucket encryption or public access), not row-level PII text inside CSV files.', id: 'AWS Config hanya mengevaluasi konfigurasi resource AWS (seperti enkripsi/akses publik bucket), bukan isi teks PII dalam CSV.' },
       { en: 'IAM Access Analyzer checks resource policies for unintended external access; it never scans S3 file contents for PII.', id: 'IAM Access Analyzer memeriksa policy resource terhadap akses eksternal, bukan memindai isi file S3 untuk PII.' },
-      { en: 'GuardDuty S3 Protection detects suspicious API threat activity and malware; it does not classify or redact PII columns in CSVs.', id: 'GuardDuty S3 Protection mendeteksi ancaman API mencurigakan dan malware, bukan mengklasifikasi atau menyensor kolom PII.' }
+      { en: 'GuardDuty S3 Protection detects suspicious S3 API activity. It does not look for PII inside CSV files.', id: 'GuardDuty S3 Protection mendeteksi aktivitas API S3 yang mencurigakan, bukan mencari PII di dalam file CSV.' }
     ],
     keywords: [
       ['automated detection of any unexpected PII', 'deteksi otomatis bila ada PII tak terduga', 'Penemuan PII otomatis di S3 -> Amazon Macie'],
@@ -4852,7 +4852,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'AWS Step Functions Distributed Map natively iterates over millions of objects in an Amazon S3 bucket or S3 Inventory manifest, running up to 10,000 parallel child workflow executions (invoking Lambda or other tasks) with automatic batching, retries, and result writers—with zero cluster management.',
+      en: 'AWS Step Functions Distributed Map natively iterates over millions of objects in an Amazon S3 bucket or S3 Inventory manifest, running up to 10,000 parallel child workflow executions (invoking Lambda or other tasks) with automatic batching, retries, and result writers and zero cluster management.',
       id: 'AWS Step Functions Distributed Map membaca jutaan objek di bucket Amazon S3 atau manifes S3 Inventory secara native lalu menjalankan hingga 10.000 eksekusi paralel (memanggil Lambda atau task lain) lengkap dengan batching, retry, dan penulis hasil otomatis tanpa mengelola cluster.'
     },
     wrong: [
@@ -4887,8 +4887,8 @@ window.DEA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Amazon ECS with AWS Fargate runs custom non-Spark container images serverlessly with zero EC2 host management, supports task definitions up to 16 vCPUs and 120 GB of memory (easily matching 8 vCPUs and 32 GB RAM), and has no 30-minute execution cap so 2.5-hour jobs finish cleanly while billing only while tasks run.',
-      id: 'Amazon ECS di AWS Fargate menjalankan image container non-Spark kustom secara serverless tanpa mengelola host EC2, mendukung ukuran task hingga 16 vCPU dan 120 GB RAM (pas untuk 8 vCPU / 32 GB RAM), serta tidak dibatasi timeout 30 menit sehingga proses 2,5 jam selesai mulus dan hanya ditagih saat berjalan.'
+      en: 'Amazon ECS with AWS Fargate runs custom non-Spark container images serverlessly with zero EC2 host management, supports task definitions up to 32 vCPUs and 244 GB of memory (easily matching 8 vCPUs and 32 GB RAM), and has no 30-minute execution cap so 2.5-hour jobs finish cleanly while billing only while tasks run.',
+      id: 'Amazon ECS di AWS Fargate menjalankan image container non-Spark kustom secara serverless tanpa mengelola host EC2, mendukung ukuran task hingga 32 vCPU dan 244 GB RAM (pas untuk 8 vCPU / 32 GB RAM), serta tidak dibatasi timeout 30 menit sehingga proses 2,5 jam selesai mulus dan hanya ditagih saat berjalan.'
     },
     wrong: [
       { en: 'AWS Lambda caps memory at 10 GB and standard timeout at 30 minutes (1,800 seconds), failing both the 32 GB RAM and 2.5-hour duration requirements.', id: 'AWS Lambda dibatasi memori 10 GB dan timeout standar 30 menit, sehingga gagal memenuhi syarat 32 GB RAM dan durasi 2,5 jam.' },
@@ -4952,8 +4952,8 @@ window.DEA_QUESTIONS = [
     options: [
       { en: 'Separate Amazon Redshift clusters synced nightly via Redshift UNLOAD and COPY', id: 'Cluster Amazon Redshift terpisah yang disinkronkan tiap malam lewat UNLOAD dan COPY' },
       { en: 'The Amazon SageMaker lakehouse unifying S3 and Redshift open tables', id: 'Lakehouse Amazon SageMaker yang menyatukan tabel terbuka S3 dan Redshift' },
-      { en: 'Amazon S3 Cross-Region Replication duplicating raw Parquet files across accounts', id: 'Amazon S3 Cross-Region Replication yang menggandakan file Parquet mentah lintas akun' },
-      { en: 'AWS Transfer Family exposing Redshift managed tables over SFTP endpoints', id: 'AWS Transfer Family yang mengekspos tabel terkelola Redshift lewat endpoint SFTP' }
+      { en: 'Amazon Athena federated query connecting to Redshift through a Lambda connector', id: 'Amazon Athena federated query yang terhubung ke Redshift lewat konektor Lambda' },
+      { en: 'Amazon Redshift Spectrum external tables over the Parquet files in S3', id: 'Tabel eksternal Amazon Redshift Spectrum di atas file Parquet di S3' }
     ],
     answer: 1,
     why: {
@@ -4963,8 +4963,8 @@ window.DEA_QUESTIONS = [
     wrong: [
       { en: 'Nightly UNLOAD and COPY continues duplicating tables across silos and adds batch staleness and ETL upkeep.', id: 'UNLOAD dan COPY tiap malam tetap menggandakan tabel lintas silo dan menambah jeda batch serta perawatan ETL.' },
       { en: '', id: '' },
-      { en: 'S3 Cross-Region Replication copies S3 objects for disaster recovery; it does not unify Redshift warehouses and S3 lakes via Apache Iceberg APIs.', id: 'S3 Cross-Region Replication hanya menyalin objek S3 untuk DR, bukan menyatukan warehouse Redshift dan data lake S3 lewat API Iceberg.' },
-      { en: 'AWS Transfer Family provides managed file transfers (SFTP/FTPS/AS2) over S3 or EFS rather than a unified Iceberg lakehouse.', id: 'AWS Transfer Family hanya melayani transfer file SFTP/FTPS/AS2 di S3/EFS, bukan lakehouse Iceberg terpadu.' }
+      { en: 'Athena federated query lets Athena read Redshift through a connector. It does not expose Redshift data to other engines through Iceberg APIs.', id: 'Athena federated query membuat Athena bisa membaca Redshift lewat konektor, bukan membuka data Redshift ke engine lain lewat API Iceberg.' },
+      { en: 'Redshift Spectrum lets Redshift query files in S3. It does not open Redshift warehouse tables to other engines through Iceberg APIs.', id: 'Redshift Spectrum membuat Redshift bisa men-query file di S3, bukan membuka tabel warehouse Redshift ke engine lain lewat API Iceberg.' }
     ],
     keywords: [
       ['Amazon S3 data lakes and Amazon Redshift data warehouses', 'data lake Amazon S3 dan data warehouse Amazon Redshift', 'Satukan S3 data lake + Redshift warehouse -> arsitektur lakehouse Amazon SageMaker'],
@@ -4981,7 +4981,7 @@ window.DEA_QUESTIONS = [
     task: '2.1',
     source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html',
     q: {
-      en: 'An AI platform stores 80 million document embeddings for historical compliance search. Queries occur infrequently—only a few dozen times per day—with sub-second latency acceptable, and leadership wants the LOWEST possible storage and query cost without paying for always-on embedding cluster compute nodes. Which AWS storage option fits BEST?',
+      en: 'An AI platform stores 80 million document embeddings for historical compliance search. Queries occur infrequently, only a few dozen times per day, with sub-second latency acceptable, and leadership wants the LOWEST possible storage and query cost without paying for always-on embedding cluster compute nodes. Which AWS storage option fits BEST?',
       id: 'Sebuah platform AI menyimpan 80 juta embedding dokumen untuk pencarian kepatuhan historis. Query terjadi jarang, hanya beberapa puluh kali sehari, dengan latensi sub-detik masih diterima, dan pimpinan menginginkan biaya penyimpanan serta query SERENDAH mungkin tanpa membayar node compute cluster embedding yang menyala terus. Opsi penyimpanan AWS mana yang PALING pas?'
     },
     options: [
@@ -4992,7 +4992,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon S3 Vectors provides native, low-cost cloud object storage purpose-built for storing and querying vector embeddings at scale—ideal for infrequent sub-second similarity queries without paying for continuously running vector database compute nodes.',
+      en: 'Amazon S3 Vectors provides native, low-cost cloud object storage purpose-built for storing and querying vector embeddings at scale, which suits infrequent sub-second similarity queries without paying for continuously running vector database compute nodes.',
       id: 'Amazon S3 Vectors menyediakan penyimpanan objek cloud berbiaya rendah yang dirancang khusus untuk menyimpan dan men-query vector embedding berskala besar, sangat cocok untuk query kemiripan sub-detik yang jarang tanpa membayar node compute database vektor yang menyala terus.'
     },
     wrong: [
@@ -5062,7 +5062,7 @@ window.DEA_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'Amazon Redshift scalar Lambda UDFs execute custom code in AWS Lambda (Python, Node.js, Java, Go, etc.) directly from Redshift SQL queries—enabling external API calls, tokenization, or third-party integrations. Note: Redshift Python UDFs are no longer supported, so custom non-SQL logic in Redshift uses Lambda UDFs (while pure-SQL logic uses SQL UDFs).',
+      en: 'Amazon Redshift scalar Lambda UDFs execute custom code in AWS Lambda (Python, Node.js, Java, Go, etc.) directly from Redshift SQL queries, enabling external API calls, tokenization, or third-party integrations. Note: Redshift Python UDFs are no longer supported, so custom non-SQL logic in Redshift uses Lambda UDFs (while pure-SQL logic uses SQL UDFs).',
       id: 'Scalar Lambda UDF Amazon Redshift mengeksekusi kode kustom di AWS Lambda langsung dari query SQL Redshift sehingga mendukung panggilan API eksternal atau tokenisasi. Catatan: Python UDF Redshift sudah tidak didukung lagi, jadi logika kustom non-SQL di Redshift memakai Lambda UDF (sedangkan logika SQL murni memakai SQL UDF).'
     },
     wrong: [
@@ -5092,8 +5092,8 @@ window.DEA_QUESTIONS = [
     options: [
       { en: 'Manual WLM with fixed static memory percentages and equal priority for all queues', id: 'Manual WLM dengan persentase memori statis tetap dan prioritas sama untuk semua antrean' },
       { en: 'Automatic WLM with separate BI and ETL queues using HIGHEST and LOW query priorities', id: 'Automatic WLM dengan antrean BI dan ETL terpisah memakai prioritas query HIGHEST dan LOW' },
-      { en: 'Short Query Acceleration disabled so ETL queries finish ahead of BI dashboards', id: 'Short Query Acceleration dimatikan agar query ETL selesai lebih dulu dari dashboard BI' },
-      { en: 'Single default WLM queue with query monitoring rules that abort every BI query', id: 'Satu antrean WLM default dengan aturan monitoring yang membatalkan tiap query BI' }
+      { en: 'Manual WLM with concurrency scaling turned on for the batch ETL queue', id: 'Manual WLM dengan concurrency scaling aktif untuk antrean batch ETL' },
+      { en: 'Single shared WLM queue with Short Query Acceleration for BI and ETL', id: 'Satu antrean WLM bersama dengan Short Query Acceleration untuk BI dan ETL' }
     ],
     answer: 1,
     why: {
@@ -5103,8 +5103,8 @@ window.DEA_QUESTIONS = [
     wrong: [
       { en: 'Manual WLM requires static memory tuning rather than dynamic Redshift management, and equal priority fails to favor BI dashboards over ETL.', id: 'Manual WLM membutuhkan penyetelan memori statis bukan dinamis, dan prioritas setara tidak mengutamakan dashboard BI di atas ETL.' },
       { en: '', id: '' },
-      { en: 'Disabling Short Query Acceleration slows down short BI queries behind long-running ETL queries—the exact opposite of the requirement.', id: 'Mematikan Short Query Acceleration justru membuat query BI singkat tertahan di belakang ETL lama, berlawanan dengan syarat.' },
-      { en: 'Putting everything in one queue and aborting BI queries violates the requirement to prioritize executive dashboards.', id: 'Menyatukan semua di satu antrean dan membatalkan query BI melanggar syarat mengutamakan dashboard eksekutif.' }
+      { en: 'Manual WLM keeps static memory and slot settings, and scaling the ETL queue does not favor BI queries.', id: 'Manual WLM tetap memakai pengaturan memori dan slot statis, dan menskalakan antrean ETL tidak mengutamakan query BI.' },
+      { en: 'Short Query Acceleration helps queries predicted to be short, but one shared queue cannot give BI a higher priority than ETL.', id: 'Short Query Acceleration membantu query yang diprediksi singkat, tetapi satu antrean bersama tidak bisa memberi BI prioritas di atas ETL.' }
     ],
     keywords: [
       ['dynamically manage queue memory and concurrency', 'mengelola memori dan konkurensi antrean secara dinamis', 'Amazon Redshift Automatic WLM'],
@@ -5160,9 +5160,9 @@ window.DEA_QUESTIONS = [
       id: 'Tim kepatuhan mengaktifkan Amazon Macie pada bucket landing mentah Amazon S3 dan memastikan Macie berhasil mendeteksi nomor kartu kredit serta ID nasional di file CSV masuk. Namun analis hilir masih melihat PII tak tersamarkan di zona kurasi S3 karena Macie tidak mengubah isi objek. Layanan mana yang harus ditambahkan data engineer untuk menyamarkan atau menyensor kolom PII tersebut sebelum menerbitkan file Parquet terkurasi?'
     },
     options: [
-      { en: 'Amazon Macie automated remediation mode overwriting the CSV files in place', id: 'Mode remediasi otomatis Amazon Macie yang menimpa langsung file CSV di tempat' },
-      { en: 'AWS CloudTrail Data Events stripping sensitive fields during S3 GetObject calls', id: 'AWS CloudTrail Data Events yang menghapus kolom sensitif saat panggilan S3 GetObject' },
-      { en: 'Amazon S3 Bucket Keys replacing PII strings with KMS hashes automatically', id: 'Amazon S3 Bucket Keys yang otomatis mengganti string PII menjadi hash KMS' },
+      { en: 'Amazon Macie custom data identifiers with a scheduled discovery job on the bucket', id: 'Custom data identifier Amazon Macie dengan discovery job terjadwal pada bucket' },
+      { en: 'AWS Lake Formation column filters on the raw table for the downstream analysts', id: 'Filter kolom AWS Lake Formation pada tabel mentah untuk para analis hilir' },
+      { en: 'Amazon S3 default encryption with a customer managed KMS key on the curated bucket', id: 'Enkripsi default Amazon S3 dengan customer managed KMS key pada bucket kurasi' },
       { en: 'AWS Glue Detect PII transform or AWS Glue DataBrew PII masking recipes', id: 'Transformasi AWS Glue Detect PII atau resep masking PII AWS Glue DataBrew' }
     ],
     answer: 3,
@@ -5171,9 +5171,9 @@ window.DEA_QUESTIONS = [
       id: 'Amazon Macie hanya menemukan dan mengklasifikasikan data sensitif di Amazon S3, tidak pernah menyensor atau mengubah isi file S3. Untuk menyamarkan, me-hash, atau menyensor PII sebelum menulis file Parquet kurasi, engineer harus memakai alat transformasi ETL seperti AWS Glue Detect PII atau resep masking PII di AWS Glue DataBrew.'
     },
     wrong: [
-      { en: 'Amazon Macie has no built-in mode to edit, mask, or overwrite PII inside S3 objects; it only discovers and reports findings.', id: 'Amazon Macie tidak punya fitur bawaan untuk mengedit, menyamarkan, atau menimpa isi file S3; ia hanya menemukan dan melaporkan temuan.' },
-      { en: 'CloudTrail Data Events audit who accessed objects; they never transform or mask file contents.', id: 'CloudTrail Data Events hanya mengaudit siapa yang mengakses objek, tidak pernah mengubah atau menyamarkan isi file.' },
-      { en: 'S3 Bucket Keys reduce SSE-KMS cryptographic API request costs; they do not selectively mask PII columns inside CSV files.', id: 'S3 Bucket Keys hanya menekan biaya panggilan API KMS untuk SSE-KMS, bukan menyamarkan kolom PII di dalam CSV.' },
+      { en: 'Custom data identifiers help Macie find more patterns. Macie still only reports findings and leaves the files unchanged.', id: 'Custom data identifier membantu Macie menemukan pola tambahan. Macie tetap hanya melaporkan temuan dan tidak mengubah file.' },
+      { en: 'Column filters limit who can query the raw table. They do not change the PII values written to the curated Parquet files.', id: 'Filter kolom membatasi siapa yang bisa men-query tabel mentah, bukan mengubah nilai PII yang ditulis ke file Parquet kurasi.' },
+      { en: 'Encryption at rest protects stored objects, but analysts with access still see the PII values after decryption.', id: 'Enkripsi at rest melindungi objek tersimpan, tetapi analis yang punya akses tetap melihat nilai PII setelah didekripsi.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -5313,7 +5313,7 @@ window.DEA_QUESTIONS = [
       { en: 'Rewrite all 90 Python DAGs into JSON state machines inside AWS Step Functions.', id: 'Tulis ulang seluruh 90 DAG Python menjadi state machine JSON di AWS Step Functions.' },
       { en: 'Deploy self-hosted Apache Airflow webservers and Celery workers on Amazon EC2.', id: 'Deploy webserver Apache Airflow dan worker Celery kelola sendiri di Amazon EC2.' },
       { en: 'Host the existing Python DAGs in Amazon S3 using an Amazon MWAA environment.', id: 'Taruh DAG Python eksisting di Amazon S3 menggunakan lingkungan Amazon MWAA.' },
-      { en: 'Configure S3 Lifecycle rules on the DAGs bucket to email operators on errors.', id: 'Pasang aturan S3 Lifecycle pada bucket DAG untuk mengirim email ke operator saat error.' },
+      { en: 'Query the MWAA task logs in CloudWatch Logs Insights at the start of each shift.', id: 'Query log task MWAA di CloudWatch Logs Insights setiap awal shift.' },
       { en: 'Publish task failure alerts to Amazon SNS via Airflow callbacks or CloudWatch alarms.', id: 'Kirim alert kegagalan task ke Amazon SNS lewat callback Airflow atau alarm CloudWatch.' }
     ],
     answer: [2, 4],
@@ -5325,7 +5325,7 @@ window.DEA_QUESTIONS = [
       { en: 'Rewriting 90 complex Python DAGs into Step Functions ASL violates the minimal-code-changes requirement.', id: 'Menulis ulang 90 DAG Python ke Step Functions ASL melanggar syarat perubahan kode minimal.' },
       { en: 'Self-hosting Airflow on EC2 adds heavy OS patching, scaling, and HA upkeep, violating the least-infrastructure-upkeep requirement.', id: 'Mengelola Airflow sendiri di EC2 menambah beban patching OS, scaling, dan HA yang besar.' },
       { en: '', id: '' },
-      { en: 'S3 Lifecycle rules manage object tiering and expiration; they cannot detect Airflow task failures or send alerts.', id: 'Aturan S3 Lifecycle hanya mengatur perpindahan kelas dan kedaluwarsa objek S3, bukan mengirim alert kegagalan task Airflow.' },
+      { en: 'Logs Insights queries started by hand help with troubleshooting, but they do not notify the on-call team when a task fails.', id: 'Query Logs Insights yang dijalankan manual berguna untuk troubleshooting, tetapi tidak memberi notifikasi ke tim on-call saat task gagal.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -5360,7 +5360,7 @@ window.DEA_QUESTIONS = [
       id: 'Mengatur DISTSTYLE KEY dengan DISTKEY(order_id) di kedua tabel besar menempatkan baris cocok di slice Redshift yang sama sehingga menghilangkan redistribusi jaringan saat join. COMPOUND SORTKEY yang diawali order_date memungkinkan zone map Redshift melompati blok disk historis saat filter rentang 7 hari.'
     },
     wrong: [
-      { en: 'DISTSTYLE ALL copies an entire table onto every node—only suited to small dimension tables, never two 5-billion-row fact tables.', id: 'DISTSTYLE ALL menyalin seluruh tabel ke tiap node, hanya untuk tabel dimensi kecil bukan dua tabel fakta 5 miliar baris.' },
+      { en: 'DISTSTYLE ALL copies an entire table onto every node. It suits only small dimension tables, never two 5-billion-row fact tables.', id: 'DISTSTYLE ALL menyalin seluruh tabel ke tiap node, hanya untuk tabel dimensi kecil bukan dua tabel fakta 5 miliar baris.' },
       { en: '', id: '' },
       { en: 'DISTSTYLE EVEN distributes rows round-robin and does NOT co-locate matching order_id rows on the same slice.', id: 'DISTSTYLE EVEN menyebar baris round-robin dan tidak menempatkan baris order_id yang cocok di slice yang sama.' },
       { en: '', id: '' },
@@ -5546,11 +5546,11 @@ window.DEA_QUESTIONS = [
     ],
     answer: [2, 3],
     why: {
-      en: 'In Amazon EMR, the primary node orchestrates cluster coordination and core nodes store HDFS blocks—so running primary and core nodes on On-Demand or Reserved Instances prevents cluster/HDFS loss. Task nodes perform stateless compute only, making them ideal for Spot Instances (especially with Instance Fleets) to cut burst compute spend sharply.',
+      en: 'In Amazon EMR, the primary node orchestrates cluster coordination and core nodes store HDFS blocks, so running primary and core nodes on On-Demand or Reserved Instances prevents cluster/HDFS loss. Task nodes perform stateless compute only, making them ideal for Spot Instances (especially with Instance Fleets) to cut burst compute spend sharply.',
       id: 'Di Amazon EMR, primary node mengatur koordinasi cluster dan core nodes menyimpan blok HDFS sehingga wajib memakai On-Demand atau Reserved Instances agar tidak kehilangan HDFS. Task nodes hanya menjalankan komputasi tanpa menyimpan HDFS sehingga sangat aman memakai Spot Instances (terutama dengan Instance Fleets) untuk memangkas biaya lonjakan.'
     },
     wrong: [
-      { en: 'Putting primary and core nodes on Spot risks losing cluster coordination and HDFS data blocks—2 minutes is not enough to drain 15 TB of HDFS.', id: 'Menaruh primary dan core nodes di Spot berisiko mematikan cluster dan menghilangkan blok HDFS; 2 menit tidak cukup mengevakuasi 15 TB.' },
+      { en: 'Putting primary and core nodes on Spot risks losing cluster coordination and HDFS data blocks, and 2 minutes is not enough to drain 15 TB of HDFS.', id: 'Menaruh primary dan core nodes di Spot berisiko mematikan cluster dan menghilangkan blok HDFS; 2 menit tidak cukup mengevakuasi 15 TB.' },
       { en: 'Running task nodes exclusively on On-Demand misses Spot discounts and fails the lowest burst compute cost goal.', id: 'Menjalankan task nodes hanya di On-Demand melewatkan penghematan Spot dan gagal menekan biaya komputasi lonjakan.' },
       { en: '', id: '' },
       { en: '', id: '' },
@@ -5570,7 +5570,7 @@ window.DEA_QUESTIONS = [
     domain: 4,
     task: '4.2',
     select: 2,
-    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html',
+    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/register-encrypted.html',
     q: {
       en: 'Account A owns a curated Amazon S3 data lake table registered in AWS Lake Formation and encrypted at rest with a customer managed AWS KMS key. A data analyst role in Account B must query only non-PII columns of that table using Amazon Athena without copying data to Account B. Which TWO configurations in Account A are required? (Select TWO.)',
       id: 'Akun A memiliki tabel data lake Amazon S3 terkurasi yang terdaftar di AWS Lake Formation dan dienkripsi at rest memakai customer managed AWS KMS key. Sebuah role analis data di Akun B harus men-query hanya kolom non-PII tabel tersebut lewat Amazon Athena tanpa menyalin data ke Akun B. DUA konfigurasi mana di Akun A yang wajib dilakukan? (Pilih DUA.)'
@@ -5578,29 +5578,29 @@ window.DEA_QUESTIONS = [
     options: [
       { en: 'Grant Account B cross-account s3:GetObject on the raw bucket while skipping Lake Formation.', id: 'Berikan s3:GetObject lintas akun ke Akun B pada bucket mentah tanpa Lake Formation.' },
       { en: 'Grant Account B cross-account Lake Formation table and column permissions via AWS RAM.', id: 'Berikan izin tabel dan kolom Lake Formation lintas akun ke Akun B lewat AWS RAM.' },
-      { en: 'Re-encrypt the entire S3 data lake bucket using SSE-S3 so KMS policies are unused.', id: 'Enkripsi ulang seluruh bucket data lake S3 memakai SSE-S3 agar policy KMS tidak dipakai.' },
+      { en: 'Allow the Account B analyst role to use kms:Decrypt in the KMS key policy.', id: 'Izinkan role analis Akun B memakai kms:Decrypt di KMS key policy.' },
       { en: 'Copy the non-PII columns nightly into a new unencrypted bucket owned by Account B.', id: 'Salin kolom non-PII tiap malam ke bucket baru tanpa enkripsi milik Akun B.' },
-      { en: 'Update Account A’s KMS key policy to allow Account B kms:Decrypt access.', id: 'Perbarui KMS key policy di Akun A agar mengizinkan akses kms:Decrypt bagi Akun B.' }
+      { en: 'Allow the IAM role that Lake Formation uses for the S3 location to decrypt with the KMS key.', id: 'Izinkan IAM role yang dipakai Lake Formation untuk lokasi S3 melakukan dekripsi dengan KMS key.' }
     ],
     answer: [1, 4],
     why: {
-      en: 'Sharing an SSE-KMS-encrypted Lake Formation table across accounts with column-level filtering requires two actions in Account A: granting cross-account Lake Formation permissions scoped to non-PII columns (which shares the resource via AWS RAM so Account B creates a resource link), and updating Account A’s customer managed KMS key policy so Account B’s query principal (and Lake Formation/Athena) can decrypt the underlying S3 objects.',
-      id: 'Berbagi tabel Lake Formation terenkripsi SSE-KMS lintas akun dengan filter kolom wajib dua langkah di Akun A: memberi izin tabel dan kolom Lake Formation lintas akun lewat AWS RAM (agar Akun B membuat resource link), serta memperbarui policy customer managed KMS key di Akun A agar Akun B diizinkan melakukan kms:Decrypt atas objek S3.'
+      en: 'Lake Formation permissions limited to the non-PII columns are shared with Account B through AWS RAM, and Account B queries the table through a resource link. When Athena reads the data, Lake Formation supplies temporary credentials from the IAM role that registered the S3 location, so that role must be a user of the customer managed KMS key. The analysts in Account B need no S3 or KMS permission.',
+      id: 'Izin Lake Formation yang dibatasi ke kolom non-PII dibagikan ke Akun B lewat AWS RAM, lalu Akun B men-query tabel lewat resource link. Saat Athena membaca data, Lake Formation memberi kredensial sementara dari IAM role yang mendaftarkan lokasi S3, sehingga role itulah yang harus menjadi pengguna customer managed KMS key. Analis di Akun B tidak butuh izin S3 maupun KMS.'
     },
     wrong: [
       { en: 'Granting raw S3 bucket access bypasses Lake Formation column-level filtering and exposes PII columns inside Parquet files.', id: 'Memberi akses bucket S3 mentah melewati filter kolom Lake Formation sehingga kolom PII ikut terbaca.' },
       { en: '', id: '' },
-      { en: 'Downgrading from a customer managed KMS key to SSE-S3 violates encryption governance requirements and requires rewriting all objects.', id: 'Menurunkan enkripsi ke SSE-S3 melanggar tata kelola kunci KMS dan memaksa penulisan ulang seluruh objek.' },
+      { en: 'Lake Formation reads the data with the role that registered the S3 location, so the analyst role needs no permission on the KMS key.', id: 'Lake Formation membaca data memakai role yang mendaftarkan lokasi S3, jadi role analis tidak butuh izin pada KMS key.' },
       { en: 'Copying columns nightly into Account B violates the zero-data-copy requirement and drops encryption.', id: 'Menyalin kolom tiap malam ke Akun B melanggar syarat tanpa menyalin data dan menghilangkan enkripsi.' },
       { en: '', id: '' }
     ],
     keywords: [
       ['query only non-PII columns of that table using Amazon Athena without copying data', 'men-query hanya kolom non-PII tabel tersebut lewat Amazon Athena tanpa menyalin data', 'Berbagi lintas akun + filter kolom -> Lake Formation via AWS RAM'],
-      ['encrypted at rest with a customer managed AWS KMS key', 'dienkripsi at rest memakai customer managed AWS KMS key', 'Wajib izinkan kms:Decrypt lintas akun di KMS Key Policy Akun A']
+      ['encrypted at rest with a customer managed AWS KMS key', 'dienkripsi at rest memakai customer managed AWS KMS key', 'Role yang mendaftarkan lokasi S3 harus boleh memakai KMS key']
     ],
     tip: {
-      en: 'Cross-account encrypted Lake Formation sharing -> Lake Formation column grant (via AWS RAM) + KMS Key Policy kms:Decrypt.',
-      id: 'Berbagi tabel Lake Formation terenkripsi lintas akun -> grant kolom Lake Formation (AWS RAM) + KMS Key Policy kms:Decrypt.'
+      en: 'Encrypted table shared through Lake Formation -> column grant via AWS RAM + KMS access for the registration role, not for the analysts. Direct S3 access without Lake Formation -> the caller needs kms:Decrypt.',
+      id: 'Tabel terenkripsi yang dibagikan lewat Lake Formation -> grant kolom via AWS RAM + izin KMS untuk role pendaftar, bukan analis. Akses S3 langsung tanpa Lake Formation -> pemanggil butuh kms:Decrypt.'
     }
   },
   {
