@@ -4766,5 +4766,425 @@ window.SAA_QUESTIONS = [
       en: 'Separate metering from access control.',
       id: 'Pisahkan pengukuran pemakaian dari kontrol akses.'
     }
+  },
+  {
+    id: 'saa-g01',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html',
+    q: {
+      en: 'Instances in a dual-stack VPC must download updates from public IPv6 repositories. Security requires the route target itself to prevent internet hosts from starting connections to the instances, even if a security group is later relaxed. Where should the ::/0 route point?',
+      id: 'Instance di VPC dual-stack harus mengunduh pembaruan dari repositori IPv6 publik. Tim keamanan ingin target rute itu sendiri mencegah host internet memulai koneksi ke instance, sekalipun security group dilonggarkan nanti. Ke mana rute ::/0 harus diarahkan?'
+    },
+    options: [
+      { en: 'A public NAT gateway', id: 'NAT gateway publik' },
+      { en: 'A standard internet gateway', id: 'Internet gateway biasa' },
+      { en: 'An egress-only internet gateway', id: 'Egress-only internet gateway' },
+      { en: 'A NAT instance configured for IPv4', id: 'NAT instance untuk IPv4' }
+    ],
+    answer: 2,
+    why: {
+      en: 'The egress-only gateway tracks outbound IPv6 connections and allows replies while preventing unsolicited inbound connections.',
+      id: 'Gateway khusus keluar melacak koneksi IPv6 dari dalam dan mengizinkan balasan sambil menolak koneksi baru dari luar.'
+    },
+    wrong: [
+      { en: 'NAT64 targets IPv4 destinations.', id: 'NAT64 menuju tujuan IPv4.' },
+      { en: 'A standard gateway allows traffic in both directions subject to filtering.', id: 'Gateway biasa membuka dua arah sesuai aturan filter.' },
+      { en: '', id: '' },
+      { en: 'This handles IPv4 traffic only.', id: 'Ini hanya menangani IPv4.' }
+    ],
+    keywords: [
+      ['IPv6 repositories', 'repositori IPv6', 'Tujuan IPv6'],
+      ['starting connections', 'memulai koneksi', 'Hanya dari dalam']
+    ],
+    tip: {
+      en: 'Read the destination address family before picking NAT.',
+      id: 'Cek jenis alamat tujuan sebelum memilih NAT.'
+    }
+  },
+  {
+    id: 'saa-g02',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html',
+    q: {
+      en: 'A web app at https://editor.example.com uploads files directly to a private S3 bucket using presigned PUT requests. The same request succeeds from a command line, but browsers reject the cross-origin preflight. Which change addresses the failure without broadening bucket permissions?',
+      id: 'Aplikasi web di https://editor.example.com mengunggah file langsung ke bucket S3 privat memakai PUT bertanda tangan. Permintaan sama berhasil lewat terminal tapi browser menolak preflight lintas origin. Perubahan mana yang mengatasi masalah tanpa memperluas izin bucket?'
+    },
+    options: [
+      { en: 'Allow the editor origin and PUT in S3 CORS rules.', id: 'Izinkan origin editor dan PUT dalam aturan CORS S3.' },
+      { en: 'Extend the expiration of signed upload requests.', id: 'Perpanjang masa berlaku permintaan unggah bertanda tangan.' },
+      { en: 'Allow the editor origin and GET in S3 CORS rules.', id: 'Izinkan origin editor dan GET dalam aturan CORS S3.' },
+      { en: 'Add the editor hostname to the app\'s DNS records.', id: 'Tambahkan hostname editor ke record DNS aplikasi.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Match the origin, method and requested headers in the bucket CORS configuration. The signature still authorizes the upload.',
+      id: 'Cocokkan origin, metode dan header yang diminta di konfigurasi CORS bucket. Tanda tangan tetap mengotorisasi unggahan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Expiry does not explain a preflight rejection.', id: 'Kedaluwarsa tidak menjelaskan penolakan preflight.' },
+      { en: 'GET covers reads rather than uploads.', id: 'GET untuk membaca, bukan mengunggah.' },
+      { en: 'DNS does not supply browser access headers.', id: 'DNS tidak memberi header akses browser.' }
+    ],
+    keywords: [
+      ['preflight', 'preflight', 'Cek CORS'],
+      ['PUT', 'PUT', 'Metode unggah']
+    ],
+    tip: {
+      en: 'A browser-only failure suggests checking CORS first.',
+      id: 'Kalau hanya browser yang gagal, cek CORS dulu.'
+    }
+  },
+  {
+    id: 'saa-g03',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/servicecatalog/latest/adminguide/what-is_concepts.html',
+    q: {
+      en: 'A platform team maintains approved CloudFormation templates for databases. Developers should launch only versions offered to their group, with constraints on the instance sizes they can select. Administrators want to share these products across accounts. Which service provides this self-service model?',
+      id: 'Tim platform mengelola template CloudFormation database yang sudah disetujui. Developer hanya boleh meluncurkan versi untuk grupnya dengan batasan ukuran instance yang bisa dipilih. Admin ingin membagikan produk ini lintas akun. Layanan mana yang mendukung model mandiri ini?'
+    },
+    options: [
+      { en: 'AWS Control Tower', id: 'AWS Control Tower' },
+      { en: 'AWS Resource Access Manager', id: 'AWS Resource Access Manager' },
+      { en: 'AWS CloudFormation StackSets', id: 'AWS CloudFormation StackSets' },
+      { en: 'AWS Service Catalog', id: 'AWS Service Catalog' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Service Catalog portfolios group approved products, expose versions to selected users and apply template constraints.',
+      id: 'Portofolio Service Catalog mengelompokkan produk yang disetujui, menawarkan versi ke pengguna tertentu dan menerapkan batasan template.'
+    },
+    wrong: [
+      { en: 'Control Tower governs accounts and landing zones.', id: 'Control Tower mengatur akun dan landing zone.' },
+      { en: 'RAM shares supported resources rather than a product launch workflow.', id: 'RAM membagikan resource yang didukung tanpa alur peluncuran produk.' },
+      { en: 'StackSets deploys stacks centrally to target accounts.', id: 'StackSets memasang stack secara terpusat ke akun tujuan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['approved', 'disetujui', 'Produk terkurasi'],
+      ['constraints', 'batasan', 'Batasi parameter']
+    ],
+    tip: {
+      en: 'A menu of approved templates points to portfolios.',
+      id: 'Daftar template yang disetujui mengarah ke portofolio.'
+    }
+  },
+  {
+    id: 'saa-g04',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html',
+    q: {
+      en: 'A retailer must recover on-premises servers in AWS without redesigning its applications. It needs continuous block-level replication into a low-cost staging area and the ability to launch recovery instances for drills while production keeps running. Which service meets these requirements?',
+      id: 'Peritel perlu memulihkan server lokal di AWS tanpa mendesain ulang aplikasi. Tim perlu replikasi tingkat blok terus-menerus ke area penampungan murah dan kemampuan meluncurkan instance pemulihan untuk latihan saat produksi tetap berjalan. Layanan mana yang sesuai?'
+    },
+    options: [
+      { en: 'AWS Backup', id: 'AWS Backup' },
+      { en: 'AWS Elastic Disaster Recovery', id: 'AWS Elastic Disaster Recovery' },
+      { en: 'AWS Database Migration Service', id: 'AWS Database Migration Service' },
+      { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Elastic Disaster Recovery replicates server disks into a staging subnet and launches recovery servers on demand for drills or actual recovery.',
+      id: 'Elastic Disaster Recovery mereplikasi disk server ke subnet penampungan dan meluncurkan server sesuai kebutuhan untuk latihan atau pemulihan.'
+    },
+    wrong: [
+      { en: 'Scheduled backups do not provide continuous server replication.', id: 'Backup terjadwal tidak mereplikasi server terus-menerus.' },
+      { en: '', id: '' },
+      { en: 'DMS focuses on databases.', id: 'DMS berfokus pada database.' },
+      { en: 'Storage Gateway exposes hybrid storage without orchestrating server recovery.', id: 'Storage Gateway menyediakan storage hybrid tanpa mengatur pemulihan server.' }
+    ],
+    keywords: [
+      ['block-level replication', 'replikasi tingkat blok', 'Replikasi disk'],
+      ['drills', 'latihan', 'Uji pemulihan']
+    ],
+    tip: {
+      en: 'Look for server recovery from a staging area.',
+      id: 'Cari pemulihan server dari area penampungan.'
+    }
+  },
+  {
+    id: 'saa-g05',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html',
+    q: {
+      en: 'A support system already stores English transcripts. To prioritize follow-up during surges, each worker needs a managed API that classifies the overall tone of a message as positive, negative, neutral or mixed. The team cannot maintain its own model. Which service fits?',
+      id: 'Sistem dukungan sudah menyimpan transkrip bahasa Inggris. Untuk memprioritaskan tindak lanjut saat ramai, tiap worker butuh API terkelola yang menilai nada pesan secara keseluruhan sebagai positif, negatif, netral atau campuran. Tim tidak bisa merawat model sendiri. Layanan mana yang sesuai?'
+    },
+    options: [
+      { en: 'Amazon Transcribe', id: 'Amazon Transcribe' },
+      { en: 'Amazon Translate', id: 'Amazon Translate' },
+      { en: 'Amazon Comprehend', id: 'Amazon Comprehend' },
+      { en: 'Amazon Lex', id: 'Amazon Lex' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Comprehend sentiment detection returns a sentiment label and confidence scores from text.',
+      id: 'Deteksi sentimen Comprehend menghasilkan label sentimen dan skor keyakinan dari teks.'
+    },
+    wrong: [
+      { en: 'Transcribe starts from audio.', id: 'Transcribe menerima audio.' },
+      { en: 'Translate changes language.', id: 'Translate mengubah bahasa.' },
+      { en: '', id: '' },
+      { en: 'Lex targets conversational interactions and intents.', id: 'Lex menangani interaksi percakapan dan maksud pengguna.' }
+    ],
+    keywords: [
+      ['transcripts', 'transkrip', 'Input teks'],
+      ['mixed', 'campuran', 'Sentimen']
+    ],
+    tip: {
+      en: 'Tone in existing text points to sentiment analysis.',
+      id: 'Nada dalam teks yang tersedia mengarah ke analisis sentimen.'
+    }
+  },
+  {
+    id: 'saa-g06',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html',
+    q: {
+      en: 'A research team runs existing Apache Spark jobs alongside Hive queries. It needs to choose EC2 instance groups and install both frameworks on the same managed cluster without maintaining the Hadoop installation itself. Which compute service should the architect recommend?',
+      id: 'Tim riset menjalankan job Apache Spark yang ada bersama query Hive. Tim ingin memilih grup instance EC2 dan memasang kedua framework di cluster terkelola yang sama tanpa merawat instalasi Hadoop sendiri. Layanan compute mana yang sesuai?'
+    },
+    options: [
+      { en: 'AWS Glue', id: 'AWS Glue' },
+      { en: 'Amazon EMR on EC2', id: 'Amazon EMR on EC2' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'AWS Batch on EC2', id: 'AWS Batch on EC2' }
+    ],
+    answer: 1,
+    why: {
+      en: 'EMR provisions EC2 cluster nodes with selected big data applications such as Spark and Hive.',
+      id: 'EMR menyiapkan node cluster EC2 dengan aplikasi data pilihan seperti Spark dan Hive.'
+    },
+    wrong: [
+      { en: 'Glue runs managed ETL without exposing that cluster layout.', id: 'Glue menjalankan ETL terkelola tanpa pengaturan cluster seperti itu.' },
+      { en: '', id: '' },
+      { en: 'Redshift runs a SQL warehouse.', id: 'Redshift menjalankan warehouse SQL.' },
+      { en: 'Batch schedules jobs but does not install a managed Hadoop stack.', id: 'Batch menjadwalkan job tanpa memasang stack Hadoop terkelola.' }
+    ],
+    keywords: [
+      ['Spark', 'Spark', 'Framework terdistribusi'],
+      ['Hive', 'Hive', 'Pilih aplikasi cluster']
+    ],
+    tip: {
+      en: 'Check whether the team needs control of cluster nodes.',
+      id: 'Cek apakah tim perlu mengatur node cluster.'
+    }
+  },
+  {
+    id: 'saa-g07',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/rekognition/latest/dg/labels-detect-labels-image.html',
+    q: {
+      en: 'A marketplace processes seller photos from an SQS queue. Each worker needs a managed image API that can identify common objects such as bicycles and cars and return bounding boxes. The team wants to avoid hosting a custom vision model. Which service fits?',
+      id: 'Marketplace memproses foto penjual dari antrean SQS. Tiap worker perlu API gambar terkelola yang mengenali objek umum seperti sepeda dan mobil serta mengembalikan kotak pembatas. Tim ingin menghindari hosting model visi sendiri. Layanan mana yang sesuai?'
+    },
+    options: [
+      { en: 'Amazon Rekognition', id: 'Amazon Rekognition' },
+      { en: 'Amazon Textract', id: 'Amazon Textract' },
+      { en: 'Amazon Comprehend', id: 'Amazon Comprehend' },
+      { en: 'Amazon Transcribe', id: 'Amazon Transcribe' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Rekognition image label detection returns labels and bounding boxes for supported object instances.',
+      id: 'Deteksi label gambar Rekognition memberi label dan kotak pembatas untuk objek yang didukung.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Textract locates text and document elements.', id: 'Textract mencari teks dan elemen dokumen.' },
+      { en: 'Comprehend analyzes language.', id: 'Comprehend menganalisis bahasa.' },
+      { en: 'Transcribe processes speech.', id: 'Transcribe memproses ucapan.' }
+    ],
+    keywords: [
+      ['seller photos', 'foto penjual', 'Analisis gambar'],
+      ['bounding boxes', 'kotak pembatas', 'Lokasi objek']
+    ],
+    tip: {
+      en: 'Look for objects in photographs rather than fields on forms.',
+      id: 'Cari objek dalam foto, bukan kolom formulir.'
+    }
+  },
+  {
+    id: 'saa-g08',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/textract/latest/dg/what-is.html',
+    q: {
+      en: 'An insurer queues scanned claim forms for asynchronous processing. Workers must extract printed fields, associate each value with its key and preserve table rows and columns. Which managed service provides this structure without custom document parsing code?',
+      id: 'Perusahaan asuransi mengantrekan hasil pindai formulir klaim untuk diproses asinkron. Worker harus mengambil kolom tercetak, memasangkan nilai dengan nama kolom serta mempertahankan baris dan kolom tabel. Layanan terkelola mana yang memberi struktur ini tanpa kode pengurai dokumen sendiri?'
+    },
+    options: [
+      { en: 'Amazon Rekognition', id: 'Amazon Rekognition' },
+      { en: 'Amazon Comprehend', id: 'Amazon Comprehend' },
+      { en: 'Amazon Translate', id: 'Amazon Translate' },
+      { en: 'Amazon Textract', id: 'Amazon Textract' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Textract document analysis identifies form key-value pairs and table cells in scans.',
+      id: 'Analisis dokumen Textract mengenali pasangan nama dan nilai serta sel tabel pada hasil pindai.'
+    },
+    wrong: [
+      { en: 'Image text detection alone lacks form structure.', id: 'Deteksi teks gambar saja tidak memberi struktur formulir.' },
+      { en: 'Language analysis works on extracted content.', id: 'Analisis bahasa bekerja pada isi yang sudah diekstrak.' },
+      { en: 'Translation changes the language of content.', id: 'Terjemahan mengubah bahasa isi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['scanned', 'hasil pindai', 'Dokumen gambar'],
+      ['table rows', 'baris dan kolom tabel', 'Struktur tabel']
+    ],
+    tip: {
+      en: 'Structured fields in scans point to Textract.',
+      id: 'Kolom terstruktur pada hasil pindai mengarah ke Textract.'
+    }
+  },
+  {
+    id: 'saa-g09',
+    domain: 3,
+    task: '3.5',
+    source: 'https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html',
+    q: {
+      en: 'A sales team needs a weekly extraction of selected Salesforce records into S3. It wants managed SaaS connectivity and field mapping instead of maintaining an API client or a continuously running consumer. Which service should orchestrate the transfer?',
+      id: 'Tim penjualan perlu mengambil record Salesforce pilihan ke S3 tiap minggu. Tim ingin koneksi SaaS terkelola dan pemetaan kolom tanpa merawat klien API atau konsumen yang terus aktif. Layanan mana yang sesuai untuk transfer ini?'
+    },
+    options: [
+      { en: 'Amazon EventBridge', id: 'Amazon EventBridge' },
+      { en: 'AWS DataSync', id: 'AWS DataSync' },
+      { en: 'Amazon AppFlow', id: 'Amazon AppFlow' },
+      { en: 'AWS Transfer Family', id: 'AWS Transfer Family' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AppFlow can schedule a flow from Salesforce to S3 and map the fields required by the destination.',
+      id: 'AppFlow bisa menjadwalkan aliran dari Salesforce ke S3 dan memetakan kolom yang diperlukan tujuan.'
+    },
+    wrong: [
+      { en: 'Event routing alone does not extract a scheduled record set.', id: 'Routing event saja tidak mengambil kumpulan record terjadwal.' },
+      { en: 'DataSync copies files and objects between storage systems.', id: 'DataSync menyalin file dan objek antarsistem storage.' },
+      { en: '', id: '' },
+      { en: 'Transfer Family serves file transfer protocols.', id: 'Transfer Family melayani protokol transfer file.' }
+    ],
+    keywords: [
+      ['weekly', 'tiap minggu', 'Jadwal'],
+      ['Salesforce records', 'record Salesforce', 'Konektor AppFlow']
+    ],
+    tip: {
+      en: 'Distinguish scheduled record extraction from event routing.',
+      id: 'Bedakan pengambilan record terjadwal dan routing event.'
+    }
+  },
+  {
+    id: 'saa-g10',
+    domain: 4,
+    task: '4.1',
+    source: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html',
+    q: {
+      en: 'A company already labels its S3 buckets with a Project tag. Finance wants to group future storage charges by this key in AWS billing reports, but the key has never been enabled for billing. What should the billing administrator do?',
+      id: 'Perusahaan sudah memberi tag Project pada bucket S3. Tim keuangan ingin mengelompokkan biaya storage berikutnya berdasarkan key ini dalam laporan tagihan AWS, tapi key belum pernah diaktifkan untuk tagihan. Apa yang perlu dilakukan admin tagihan?'
+    },
+    options: [
+      { en: 'Create an Organizations tag policy for Project.', id: 'Buat tag policy Organizations untuk Project.' },
+      { en: 'Copy Project tags to individual S3 objects.', id: 'Salin tag Project ke tiap objek S3.' },
+      { en: 'Create a monthly budget for each linked account.', id: 'Buat anggaran bulanan per akun tertaut.' },
+      { en: 'Activate Project as a user-defined cost allocation tag.', id: 'Aktifkan Project sebagai cost allocation tag buatan pengguna.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Billing must activate a user-defined tag key before it can group costs in reports. Allow time for propagation.',
+      id: 'Key tag buatan pengguna perlu diaktifkan di Billing agar bisa mengelompokkan biaya di laporan. Tunggu sampai perubahan berlaku.'
+    },
+    wrong: [
+      { en: 'Tag policies standardize tagging.', id: 'Tag policy menyeragamkan tag.' },
+      { en: 'Object metadata does not activate billing dimensions.', id: 'Metadata objek tidak mengaktifkan dimensi tagihan.' },
+      { en: 'Account budgets do not expose the project key.', id: 'Anggaran akun tidak menampilkan key proyek.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Project tag', 'tag Project', 'Tag pengguna'],
+      ['billing reports', 'laporan tagihan', 'Aktifkan di Billing']
+    ],
+    tip: {
+      en: 'Applying a tag and activating it for billing are separate steps.',
+      id: 'Memasang tag dan mengaktifkannya di Billing adalah dua langkah berbeda.'
+    }
+  },
+  {
+    id: 'saa-g11',
+    domain: 4,
+    task: '4.4',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html',
+    q: {
+      en: 'A lab needs IPv4 address translation for a small private subnet. The same device must forward one inbound TCP port to a test server. The lab accepts patching and failover responsibility to avoid a separate load balancer. Which option supports both functions?',
+      id: 'Lab butuh translasi alamat IPv4 untuk subnet privat kecil. Perangkat yang sama harus meneruskan satu port TCP masuk ke server uji. Lab bersedia mengurus patch dan failover agar tidak perlu load balancer terpisah. Opsi mana yang mendukung keduanya?'
+    },
+    options: [
+      { en: 'A public NAT gateway', id: 'NAT gateway publik' },
+      { en: 'A NAT instance on EC2', id: 'NAT instance di EC2' },
+      { en: 'A private NAT gateway', id: 'NAT gateway privat' },
+      { en: 'An egress-only internet gateway', id: 'Egress-only internet gateway' }
+    ],
+    answer: 1,
+    why: {
+      en: 'A NAT instance allows custom port forwarding. The lab must maintain routing, security and availability itself.',
+      id: 'NAT instance memungkinkan penerusan port kustom. Lab perlu mengelola routing, keamanan dan ketersediaan sendiri.'
+    },
+    wrong: [
+      { en: 'Managed NAT gateways lack custom port forwarding.', id: 'NAT gateway terkelola tidak menyediakan penerusan port kustom.' },
+      { en: '', id: '' },
+      { en: 'Private NAT serves private paths without inbound port mapping.', id: 'NAT privat melayani jalur privat tanpa pemetaan port masuk.' },
+      { en: 'Egress-only gateways handle outbound IPv6.', id: 'Gateway khusus keluar menangani IPv6 keluar.' }
+    ],
+    keywords: [
+      ['forward', 'meneruskan', 'Port forwarding'],
+      ['patching', 'patch', 'Kelola instance']
+    ],
+    tip: {
+      en: 'Check whether translation also needs custom forwarding.',
+      id: 'Cek apakah translasi juga perlu penerusan kustom.'
+    }
+  },
+  {
+    id: 'saa-g12',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html',
+    q: {
+      en: 'A factory needs EC2 workloads to run inside its own building near machinery that cannot move. The team wants AWS to maintain the physical infrastructure and wants to use familiar VPC networking and regional management APIs. Which deployment model fits?',
+      id: 'Pabrik perlu menjalankan workload EC2 di gedungnya sendiri dekat mesin yang tidak bisa dipindah. Tim ingin AWS merawat infrastruktur fisik dan tetap memakai jaringan VPC serta API pengelolaan Regional yang biasa dipakai. Model deployment mana yang sesuai?'
+    },
+    options: [
+      { en: 'AWS Local Zones', id: 'AWS Local Zones' },
+      { en: 'AWS Wavelength', id: 'AWS Wavelength' },
+      { en: 'AWS Outposts', id: 'AWS Outposts' },
+      { en: 'EC2 Dedicated Hosts in a Region', id: 'EC2 Dedicated Hosts di Region' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Outposts extends AWS infrastructure to a customer site and connects it to a parent Region.',
+      id: 'Outposts memperluas infrastruktur AWS ke lokasi pelanggan dan menghubungkannya ke Region induk.'
+    },
+    wrong: [
+      { en: 'Local Zones run at AWS metro locations.', id: 'Local Zones berjalan di lokasi metro AWS.' },
+      { en: 'Wavelength targets carrier networks.', id: 'Wavelength untuk jaringan operator.' },
+      { en: '', id: '' },
+      { en: 'Regional tenancy does not put hardware inside the factory.', id: 'Tenancy Regional tidak menempatkan hardware di pabrik.' }
+    ],
+    keywords: [
+      ['inside its own building', 'di gedungnya sendiri', 'Lokasi pelanggan'],
+      ['physical infrastructure', 'infrastruktur fisik', 'Dikelola AWS']
+    ],
+    tip: {
+      en: 'Identify who hosts the hardware and who maintains it.',
+      id: 'Cek lokasi perangkat dan siapa yang merawatnya.'
+    }
   }
 ];
