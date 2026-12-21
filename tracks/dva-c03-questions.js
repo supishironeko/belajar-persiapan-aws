@@ -3535,5 +3535,421 @@ window.DVA_QUESTIONS = [
       ["TTL", "TTL", "Batas umur"]
     ],
     tip: {"en": "Ask what populates an empty entry.", "id": "Cari pemicu pengisian entri kosong."}
+  },
+  {
+    id: "dva-g01",
+    domain: 1,
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+    q: {"en": "A customer support backend invokes multiple text foundation models on Amazon Bedrock depending on account tier. Developers currently maintain different JSON request and response body parsers for each model provider and want a single consistent API that also supports multi-turn messages, system prompts, and tool definitions. Which Amazon Bedrock Runtime operation should the team adopt?", "id": "Backend layanan pelanggan memanggil beberapa foundation model teks di Amazon Bedrock sesuai paket akun. Developer saat ini memelihara parser body JSON permintaan dan respons yang berbeda untuk tiap penyedia model dan menginginkan satu API konsisten yang juga mendukung pesan multi-giliran, system prompt, serta definisi tool. Operasi Amazon Bedrock Runtime mana yang harus diadopsi tim?"},
+    options: [
+      {"en": "Converse", "id": "Converse"},
+      {"en": "InvokeModel", "id": "InvokeModel"},
+      {"en": "CreateModelInvocationJob", "id": "CreateModelInvocationJob"},
+      {"en": "ApplyGuardrail", "id": "ApplyGuardrail"}
+    ],
+    answer: 0,
+    why: {"en": "Converse provides a unified message schema across supported Bedrock models, including system instructions and tool use. Use ConverseStream when tokens must stream back.", "id": "Converse menyediakan skema pesan seragam untuk model Bedrock yang didukung, termasuk instruksi sistem dan pemakaian tool. Pakai ConverseStream jika token perlu mengalir bertahap."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "InvokeModel requires provider-specific request and response payload formats.", "id": "InvokeModel membutuhkan format payload permintaan dan respons khusus tiap penyedia."},
+      {"en": "CreateModelInvocationJob submits asynchronous batch inference jobs from S3.", "id": "CreateModelInvocationJob menjalankan inferensi batch asinkron dari S3."},
+      {"en": "ApplyGuardrail evaluates text against safety rules without invoking a model.", "id": "ApplyGuardrail mengevaluasi teks terhadap aturan keamanan tanpa memanggil model."}
+    ],
+    keywords: [
+      ["different JSON request", "permintaan dan respons yang berbeda", "Skema seragam"],
+      ["multi-turn messages", "pesan multi-giliran", "API percakapan"]
+    ],
+    tip: {"en": "Look for one schema across different model providers.", "id": "Cari satu skema untuk berbagai penyedia model."}
+  },
+  {
+    id: "dva-g02",
+    domain: 1,
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/",
+    q: {"en": "A checkout Lambda function charges customer cards through a payment processor behind Amazon API Gateway. Mobile clients frequently retry timed-out POST requests with the same client-generated request key. To prevent duplicate charges while returning the original receipt on retries, what should the developer implement?", "id": "Fungsi Lambda checkout menagih kartu pelanggan lewat pemroses pembayaran di belakang Amazon API Gateway. Klien mobile sering mengulang permintaan POST yang timeout dengan kunci permintaan buatan klien yang sama. Untuk mencegah penagihan ganda sekaligus mengembalikan bukti transaksi asli saat retry, apa yang harus diterapkan developer?"},
+    options: [
+      {"en": "Shorten the API Gateway integration timeout", "id": "Persingkat timeout integrasi API Gateway"},
+      {"en": "Record each key conditionally in DynamoDB", "id": "Catat tiap kunci secara bersyarat di DynamoDB"},
+      {"en": "Disable retries in the mobile HTTP client", "id": "Matikan retry pada klien HTTP mobile"},
+      {"en": "Cache completed receipts in Lambda memory", "id": "Simpan bukti selesai di memori Lambda"}
+    ],
+    answer: 1,
+    why: {"en": "An idempotency store in DynamoDB (such as Powertools for AWS Lambda idempotency) uses a conditional write to lock the key, skip duplicate side effects, and return the saved result.", "id": "Penyimpanan idempotensi di DynamoDB (seperti utilitas idempotency Powertools for AWS Lambda) memakai tulis bersyarat untuk mengunci kunci, melewati efek ganda, dan mengembalikan hasil tersimpan."},
+    wrong: [
+      {"en": "Shorter timeouts trigger even more client retries.", "id": "Timeout lebih singkat justru memicu lebih banyak retry klien."},
+      {"en": "", "id": ""},
+      {"en": "Network drops still occur, and callers may still resend requests.", "id": "Gangguan jaringan tetap terjadi dan pemanggil masih bisa mengirim ulang."},
+      {"en": "Lambda memory is local to one environment and lost across instances.", "id": "Memori Lambda lokal pada satu environment dan hilang lintas instance."}
+    ],
+    keywords: [
+      ["same client-generated request key", "kunci permintaan buatan klien yang sama", "Kunci idempotensi"],
+      ["original receipt", "bukti transaksi asli", "Simpan hasil"]
+    ],
+    tip: {"en": "Use shared durable state to guard side effects across retries.", "id": "Pakai state bersama yang tahan lama untuk menjaga efek samping saat retry."}
+  },
+  {
+    id: "dva-g03",
+    domain: 1,
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+    q: {"en": "An internal engineering portal must answer developer questions using Markdown runbooks stored in Amazon S3 and return citations to the source files. The team wants AWS to manage document chunking, embedding generation, vector indexing, retrieval, and grounded response generation with minimal custom glue code. Which Amazon Bedrock capability should the application call?", "id": "Portal engineering internal harus menjawab pertanyaan developer memakai runbook Markdown di Amazon S3 dan menyertakan sitasi ke file sumber. Tim ingin AWS mengelola pemecahan dokumen, pembuatan embedding, pengindeksan vektor, pencarian, dan pembuatan jawaban berlandaskan sumber dengan kode tambahan minimal. Kapabilitas Amazon Bedrock mana yang harus dipanggil aplikasi?"},
+    options: [
+      {"en": "Amazon Bedrock batch inference jobs", "id": "Job inferensi batch Amazon Bedrock"},
+      {"en": "Amazon Bedrock model customization", "id": "Kustomisasi model Amazon Bedrock"},
+      {"en": "Amazon Bedrock Knowledge Bases", "id": "Amazon Bedrock Knowledge Bases"},
+      {"en": "Amazon Bedrock Prompt Management", "id": "Amazon Bedrock Prompt Management"}
+    ],
+    answer: 2,
+    why: {"en": "Amazon Bedrock Knowledge Bases manages ingestion, chunking, embeddings, and retrieval from S3, and RetrieveAndGenerate returns grounded answers with source citations.", "id": "Amazon Bedrock Knowledge Bases mengelola ingest, chunking, embedding, dan pencarian dari S3, lalu RetrieveAndGenerate memberi jawaban berdasar sumber lengkap dengan sitasi."},
+    wrong: [
+      {"en": "Batch inference runs offline prompts from S3 without managing a retrieval pipeline.", "id": "Inferensi batch menjalankan prompt offline dari S3 tanpa mengelola pipeline pencarian."},
+      {"en": "Fine-tuning changes model weights rather than retrieving live runbook citations.", "id": "Fine-tuning mengubah bobot model, bukan mengambil sitasi runbook terkini."},
+      {"en": "", "id": ""},
+      {"en": "Prompt Management versions reusable prompt templates without indexing documents.", "id": "Prompt Management mengelola versi template prompt tanpa mengindeks dokumen."}
+    ],
+    keywords: [
+      ["citations to the source files", "sitasi ke file sumber", "RAG terkelola"],
+      ["document chunking", "pemecahan dokumen", "Pipeline ingest otomatis"]
+    ],
+    tip: {"en": "Choose managed RAG when you need ingestion, vectors, and citations together.", "id": "Pilih RAG terkelola saat butuh ingest, vektor, dan sitasi sekaligus."}
+  },
+  {
+    id: "dva-g04",
+    domain: 1,
+    task: "1.1",
+    source: "https://kiro.dev/docs/steering/",
+    q: {"en": "A backend team uses Kiro across several microservices. Developers keep repeating the same repository rules in every chat session—such as approved logging libraries, error-handling conventions, and API naming patterns. The team wants Kiro to apply these project standards automatically in every session without manual re-prompting. Which Kiro capability should the team configure?", "id": "Tim backend memakai Kiro di beberapa microservice. Developer terus mengulang aturan repositori yang sama di tiap sesi chat—seperti pustaka logging resmi, konvensi penanganan error, dan pola penamaan API. Tim ingin Kiro menerapkan standar proyek ini otomatis di tiap sesi tanpa mengetik ulang prompt. Kapabilitas Kiro mana yang harus dikonfigurasi tim?"},
+    options: [
+      {"en": "A requirements-first feature spec", "id": "Feature spec berbasis persyaratan"},
+      {"en": "An event-driven agent hook", "id": "Agent hook berbasis event"},
+      {"en": "Inline editor code completion", "id": "Pelengkapan kode inline di editor"},
+      {"en": "Workspace steering markdown files", "id": "File markdown steering workspace"}
+    ],
+    answer: 3,
+    why: {"en": "Workspace steering files store persistent project guidelines in Markdown so Kiro consistently follows team libraries, patterns, and conventions across sessions.", "id": "File steering workspace menyimpan panduan proyek persisten dalam Markdown agar Kiro konsisten mengikuti pustaka, pola, dan konvensi tim di setiap sesi."},
+    wrong: [
+      {"en": "Specs plan requirements, design, and tasks for a specific feature.", "id": "Spec merencanakan persyaratan, desain, dan tugas untuk satu fitur tertentu."},
+      {"en": "Hooks trigger automated agent actions on events such as file creation or save.", "id": "Hook memicu aksi agen otomatis saat event seperti pembuatan atau penyimpanan file."},
+      {"en": "Inline completion suggests nearby lines while typing without storing shared repo rules.", "id": "Pelengkapan inline menyarankan baris sekitar saat mengetik tanpa menyimpan aturan repo bersama."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["repeating the same repository rules", "mengulang aturan repositori yang sama", "Panduan persisten"],
+      ["every session", "tiap sesi", "Konteks bersama"]
+    ],
+    tip: {"en": "Match persistent repo guidelines to steering, feature plans to specs, and triggers to hooks.", "id": "Cocokkan panduan repo persisten ke steering, rencana fitur ke spec, dan pemicu ke hook."}
+  },
+  {
+    id: "dva-g05",
+    domain: 1,
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html",
+    q: {"en": "A Node.js Lambda function calls the low-level AWS SDK v3 DynamoDBClient PutItem operation with a plain JavaScript object like { orderId: \"A1\", total: 42 }, and the request fails with a serialization error. The team wants to keep using standard JavaScript objects cleanly without manually writing type descriptors such as { S: \"A1\" } and { N: \"42\" }. What should the developer use?", "id": "Fungsi Lambda Node.js memanggil operasi PutItem tingkat rendah DynamoDBClient di AWS SDK v3 dengan objek JavaScript biasa seperti { orderId: \"A1\", total: 42 }, lalu permintaan gagal dengan error serialisasi. Tim ingin tetap memakai objek JavaScript standar secara rapi tanpa menulis deskriptor tipe manual seperti { S: \"A1\" } dan { N: \"42\" }. Apa yang harus digunakan developer?"},
+    options: [
+      {"en": "The DynamoDB Document Client marshalling layer", "id": "Lapisan marshalling DynamoDB Document Client"},
+      {"en": "Base64 encoding on the entire item payload", "id": "Pengodean Base64 pada seluruh payload item"},
+      {"en": "A DynamoDB Stream with NEW_IMAGE view type", "id": "DynamoDB Stream dengan tipe tampilan NEW_IMAGE"},
+      {"en": "A JSON Schema model on Amazon API Gateway", "id": "Model JSON Schema pada Amazon API Gateway"}
+    ],
+    answer: 0,
+    why: {"en": "The low-level DynamoDB API expects AttributeValue type descriptors ({ S, N, M }). DynamoDBDocumentClient (or SDK marshall/unmarshall utilities) converts native JavaScript objects to and from DynamoDB JSON automatically.", "id": "API tingkat rendah DynamoDB mengharapkan deskriptor tipe AttributeValue ({ S, N, M }). DynamoDBDocumentClient (atau utilitas marshall/unmarshall SDK) mengonversi objek JavaScript native ke dan dari JSON DynamoDB secara otomatis."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Base64 turns the whole object into one binary blob instead of typed DynamoDB attributes.", "id": "Base64 mengubah seluruh objek menjadi satu biner, bukan atribut DynamoDB bertipe."},
+      {"en": "Streams emit change records after items are written and do not format requests.", "id": "Stream memancarkan catatan perubahan setelah tulis dan tidak memformat permintaan."},
+      {"en": "API Gateway models validate HTTP input rather than producing DynamoDB AttributeValue syntax.", "id": "Model API Gateway memvalidasi input HTTP, bukan menghasilkan sintaks AttributeValue DynamoDB."}
+    ],
+    keywords: [
+      ["low-level AWS SDK", "tingkat rendah", "Format AttributeValue"],
+      ["type descriptors", "deskriptor tipe", "Konversi otomatis"]
+    ],
+    tip: {"en": "Low-level DynamoDB APIs need typed descriptors; use DocumentClient or marshall helpers for native JSON.", "id": "API tingkat rendah DynamoDB butuh deskriptor tipe; pakai DocumentClient atau helper marshall untuk JSON biasa."}
+  },
+  {
+    id: "dva-g06",
+    domain: 2,
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    q: {"en": "A legal portal stores confidential client PDFs in a private Amazon S3 bucket. Unauthenticated external partners occasionally need 15-minute download access to one specific PDF without opening the bucket publicly, creating IAM users, or proxying large files through backend servers. Which mechanism meets these requirements?", "id": "Portal hukum menyimpan PDF klien rahasia di bucket Amazon S3 privat. Mitra eksternal tanpa akun kadang membutuhkan akses unduh 15 menit ke satu PDF tertentu tanpa membuka bucket ke publik, membuat IAM user, atau mengalirkan file besar lewat server backend. Mekanisme mana yang memenuhi syarat ini?"},
+    options: [
+      {"en": "A temporary S3 bucket policy allow rule", "id": "Aturan allow sementara di bucket policy S3"},
+      {"en": "An Amazon S3 presigned GET URL", "id": "Presigned GET URL Amazon S3"},
+      {"en": "An Amazon Cognito identity pool role", "id": "Role Amazon Cognito identity pool"},
+      {"en": "An S3 access point for each partner", "id": "S3 access point untuk tiap mitra"}
+    ],
+    answer: 1,
+    why: {"en": "A backend with s3:GetObject permission signs a time-limited S3 presigned URL for that single object key. Anyone holding the link can download directly from S3 until expiration without bucket policy changes.", "id": "Backend berizin s3:GetObject menandatangani S3 presigned URL berbatas waktu untuk satu key objek itu. Pemegang tautan bisa mengunduh langsung dari S3 sampai kedaluwarsa tanpa mengubah bucket policy."},
+    wrong: [
+      {"en": "Bucket policies do not automatically expire per-request links and risk broad exposure.", "id": "Bucket policy tidak otomatis kedaluwarsa per tautan dan berisiko membuka akses terlalu luas."},
+      {"en": "", "id": ""},
+      {"en": "Identity pools issue temporary AWS credentials for SDK calls rather than a single 15-minute browser download link.", "id": "Identity pool menerbitkan kredensial AWS sementara untuk SDK, bukan satu tautan unduh 15 menit."},
+      {"en": "Access points still require IAM authorization for each caller.", "id": "Access point tetap membutuhkan otorisasi IAM bagi tiap pemanggil."}
+    ],
+    keywords: [
+      ["15-minute download", "akses unduh 15 menit", "Akses berbatas waktu"],
+      ["one specific PDF", "satu PDF tertentu", "Satu objek privat"]
+    ],
+    tip: {"en": "Grant direct time-limited object access without changing bucket policies.", "id": "Beri akses objek langsung berbatas waktu tanpa mengubah bucket policy."}
+  },
+  {
+    id: "dva-g07",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html",
+    q: {"en": "A developer is integrating a Lambda function with Amazon Bedrock to summarize support tickets. Security policy requires least privilege so the execution role can invoke only one approved foundation model in us-east-1 and cannot call other models or manage Bedrock control-plane resources. How should the IAM policy be scoped?", "id": "Developer mengintegrasikan fungsi Lambda dengan Amazon Bedrock untuk meringkas tiket dukungan. Kebijakan keamanan mewajibkan least privilege agar execution role hanya bisa memanggil satu foundation model yang disetujui di us-east-1 dan tidak bisa memanggil model lain atau mengelola resource control plane Bedrock. Bagaimana kebijakan IAM harus dibatasi?"},
+    options: [
+      {"en": "Allow bedrock:* on the function ARN", "id": "Izinkan bedrock:* pada ARN fungsi"},
+      {"en": "Allow bedrock:InvokeModel on Resource *", "id": "Izinkan bedrock:InvokeModel pada Resource *"},
+      {"en": "Allow bedrock:InvokeModel on that model ARN", "id": "Izinkan bedrock:InvokeModel pada ARN model itu"},
+      {"en": "Attach AmazonBedrockFullAccess to the role", "id": "Pasang AmazonBedrockFullAccess ke role"}
+    ],
+    answer: 2,
+    why: {"en": "Scoping bedrock:InvokeModel (or bedrock:InvokeModelWithResponseStream if streaming) to the specific foundation model or inference profile ARN enforces least privilege and blocks control-plane or unapproved model calls.", "id": "Membatasi bedrock:InvokeModel (atau InvokeModelWithResponseStream jika streaming) ke ARN foundation model atau inference profile tertentu menegakkan least privilege serta memblokir control plane dan model lain."},
+    wrong: [
+      {"en": "Wildcard actions grant control-plane operations, and the target resource is the model, not the Lambda ARN.", "id": "Aksi wildcard memberi izin control plane, dan resource target adalah model bukan ARN Lambda."},
+      {"en": "Resource * allows invoking every model in the Region.", "id": "Resource * mengizinkan pemanggilan semua model di Region tersebut."},
+      {"en": "", "id": ""},
+      {"en": "Full access permits administrative and unrelated model actions.", "id": "Akses penuh mengizinkan tindakan administratif dan model yang tidak terkait."}
+    ],
+    keywords: [
+      ["only one approved foundation model", "hanya bisa memanggil satu foundation model yang disetujui", "Batasi ARN resource"],
+      ["least privilege", "least privilege", "Izin minimal"]
+    ],
+    tip: {"en": "Restrict both the Bedrock runtime action and the exact model ARN.", "id": "Batasi aksi runtime Bedrock sekaligus ARN model tepatnya."}
+  },
+  {
+    id: "dva-g08",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html",
+    q: {"en": "A regulated healthcare application runs on Amazon ECS tasks inside isolated private VPC subnets with no internet gateway or NAT gateway. The tasks must send patient-summary prompts to Amazon Bedrock using the Converse API over private AWS networking without traversing the public internet. Which endpoint should the developer provision in the VPC?", "id": "Aplikasi kesehatan teregulasi berjalan di task Amazon ECS dalam subnet VPC privat terisolasi tanpa internet gateway atau NAT gateway. Task harus mengirim prompt ringkasan pasien ke Amazon Bedrock lewat Converse API melalui jaringan privat AWS tanpa melewati internet publik. Endpoint mana yang harus disediakan developer di VPC?"},
+    options: [
+      {"en": "A gateway endpoint for Amazon Bedrock", "id": "Gateway endpoint untuk Amazon Bedrock"},
+      {"en": "An interface endpoint for bedrock control plane", "id": "Interface endpoint untuk control plane bedrock"},
+      {"en": "A NAT gateway attached to an internet gateway", "id": "NAT gateway yang terhubung ke internet gateway"},
+      {"en": "An interface endpoint for bedrock-runtime", "id": "Interface endpoint untuk bedrock-runtime"}
+    ],
+    answer: 3,
+    why: {"en": "Converse and InvokeModel run on the bedrock-runtime data-plane endpoint. Creating an AWS PrivateLink interface VPC endpoint for com.amazonaws.<region>.bedrock-runtime keeps inference traffic private inside the AWS network.", "id": "Converse dan InvokeModel berjalan pada endpoint data plane bedrock-runtime. Membuat interface VPC endpoint AWS PrivateLink untuk com.amazonaws.<region>.bedrock-runtime menjaga trafik inferensi tetap privat di jaringan AWS."},
+    wrong: [
+      {"en": "Gateway VPC endpoints exist only for Amazon S3 and Amazon DynamoDB.", "id": "Gateway VPC endpoint hanya tersedia untuk Amazon S3 dan Amazon DynamoDB."},
+      {"en": "The bedrock endpoint serves control-plane management APIs rather than runtime inference calls.", "id": "Endpoint bedrock melayani API manajemen control plane, bukan panggilan inferensi runtime."},
+      {"en": "A NAT gateway routes traffic across the public internet.", "id": "NAT gateway merutekan trafik melalui internet publik."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["Converse API", "Converse API", "Data plane inferensi"],
+      ["private AWS networking", "jaringan privat AWS", "PrivateLink"]
+    ],
+    tip: {"en": "Separate the bedrock control plane from the bedrock-runtime inference endpoint.", "id": "Pisahkan control plane bedrock dari endpoint inferensi bedrock-runtime."}
+  },
+  {
+    id: "dva-g09",
+    domain: 2,
+    task: "2.3",
+    source: "https://aws.amazon.com/bedrock/security-compliance/",
+    q: {"en": "Before approving an Amazon Bedrock integration for internal contract review, a legal officer asks how AWS handles customer prompts and model responses sent to third-party foundation models hosted in Amazon Bedrock. The officer specifically wants to know whether customer prompts are shared with the model provider to improve base models. What is accurate?", "id": "Sebelum menyetujui integrasi Amazon Bedrock untuk peninjauan kontrak internal, pejabat hukum bertanya bagaimana AWS menangani prompt pelanggan dan respons model yang dikirim ke foundation model pihak ketiga yang di-host di Amazon Bedrock. Pejabat ingin memastikan apakah prompt pelanggan dibagikan ke penyedia model untuk meningkatkan base model. Mana yang akurat?"},
+    options: [
+      {"en": "Data is not shared with providers or used to train base models", "id": "Data tidak dibagikan ke penyedia atau dipakai melatih base model"},
+      {"en": "Data trains base models unless the account enables an opt-out flag", "id": "Data melatih base model kecuali akun mengaktifkan flag opt-out"},
+      {"en": "Data stays private only when customers buy Provisioned Throughput", "id": "Data hanya privat jika pelanggan membeli Provisioned Throughput"},
+      {"en": "Providers receive anonymized prompts to calibrate shared safety filters", "id": "Penyedia menerima prompt anonim untuk kalibrasi filter keamanan"}
+    ],
+    answer: 0,
+    why: {"en": "In Amazon Bedrock, customer inputs and outputs are not shared with third-party model providers and are not used to improve the base models, regardless of on-demand or provisioned billing.", "id": "Di Amazon Bedrock, input dan output pelanggan tidak dibagikan ke penyedia model pihak ketiga dan tidak digunakan untuk meningkatkan base model, baik pada on-demand maupun provisioned."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "No separate opt-out flag is required to keep Bedrock prompts out of base-model training.", "id": "Tidak diperlukan flag opt-out terpisah agar prompt Bedrock tidak melatih base model."},
+      {"en": "On-demand Bedrock invocations receive the same data privacy guarantees.", "id": "Invokasi Bedrock on-demand mendapat jaminan privasi data yang sama."},
+      {"en": "Model providers do not receive customer prompts for calibration.", "id": "Penyedia model tidak menerima prompt pelanggan untuk kalibrasi."}
+    ],
+    keywords: [
+      ["third-party foundation models", "foundation model pihak ketiga", "Privasi data Bedrock"],
+      ["improve base models", "meningkatkan base model", "Tidak dipakai melatih"]
+    ],
+    tip: {"en": "Bedrock keeps prompts private by default without sharing them with model providers.", "id": "Bedrock menjaga privasi prompt secara default tanpa membagikannya ke penyedia model."}
+  },
+  {
+    id: "dva-g10",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+    q: {"en": "A retail bank builds an AI customer chat assistant on Amazon Bedrock that switches between two foundation models. Compliance requires blocking any conversation about personalized investment advice or cryptocurrency recommendations consistently across both models, returning a standard refusal message without retraining either model. Which Bedrock Guardrails policy should the developer configure?", "id": "Bank ritel membangun asisten chat AI pelanggan di Amazon Bedrock yang berpindah antara dua foundation model. Kepatuhan mewajibkan pemblokiran semua percakapan tentang saran investasi pribadi atau rekomendasi kripto secara konsisten di kedua model, dengan mengembalikan pesan penolakan standar tanpa melatih ulang model. Kebijakan Bedrock Guardrails mana yang harus dikonfigurasi developer?"},
+    options: [
+      {"en": "Contextual grounding checks", "id": "Pemeriksaan contextual grounding"},
+      {"en": "Denied topics", "id": "Denied topics"},
+      {"en": "Word filters for profanity", "id": "Filter kata untuk umpatan"},
+      {"en": "Sensitive information filters", "id": "Filter informasi sensitif"}
+    ],
+    answer: 1,
+    why: {"en": "Denied topics let you define undesirable business subjects (such as investment advice or cryptocurrency) with natural-language descriptions and sample phrases, blocking matching prompts or responses across models with a configured message.", "id": "Denied topics memungkinkan definisi subjek bisnis yang dilarang (seperti saran investasi atau kripto) dengan deskripsi dan contoh frasa, lalu memblokir prompt atau respons yang cocok lintas model dengan pesan standar."},
+    wrong: [
+      {"en": "Contextual grounding checks verify whether responses stick to provided source text.", "id": "Contextual grounding memeriksa apakah jawaban sesuai teks sumber yang diberikan."},
+      {"en": "", "id": ""},
+      {"en": "Word filters match exact keywords rather than semantic conversation topics.", "id": "Filter kata hanya mencocokkan kata tertentu, bukan topik percakapan semantik."},
+      {"en": "Sensitive information filters detect or mask PII and regex patterns rather than business topics.", "id": "Filter informasi sensitif mendeteksi atau menyamarkan PII dan pola regex, bukan topik bisnis."}
+    ],
+    keywords: [
+      ["personalized investment advice", "saran investasi pribadi", "Topik terlarang"],
+      ["consistently across both models", "secara konsisten di kedua model", "Guardrail terpusat"]
+    ],
+    tip: {"en": "Use denied topics for off-limits business subjects rather than static word lists.", "id": "Pakai denied topics untuk subjek bisnis terlarang, bukan sekadar daftar kata statis."}
+  },
+  {
+    id: "dva-g11",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+    q: {"en": "A customer support workflow sends user-submitted chat messages to Amazon Bedrock for automated ticket categorization. Users occasionally type credit card numbers or government ID numbers into the message. Security requires automatically replacing those identifiers with anonymized placeholders before the model sees them or in model outputs, while allowing the rest of the message through. What should the developer configure?", "id": "Alur dukungan pelanggan mengirim pesan chat pengguna ke Amazon Bedrock untuk kategorisasi tiket otomatis. Pengguna kadang mengetik nomor kartu kredit atau nomor identitas pemerintah di dalam pesan. Keamanan mewajibkan penggantian otomatis pengenal tersebut dengan placeholder anonim sebelum diproses model atau pada output model, sambil tetap meloloskan sisa pesan. Apa yang harus dikonfigurasi developer?"},
+    options: [
+      {"en": "Guardrails denied topics set to block mode", "id": "Denied topics Guardrails dalam mode blokir"},
+      {"en": "Guardrails content filters set to high strength", "id": "Content filters Guardrails pada kekuatan tinggi"},
+      {"en": "Guardrails sensitive information filters set to mask", "id": "Sensitive information filters Guardrails pada mode mask"},
+      {"en": "IAM resource tags on the Bedrock execution role", "id": "Tag resource IAM pada execution role Bedrock"}
+    ],
+    answer: 2,
+    why: {"en": "Sensitive information filters in Amazon Bedrock Guardrails detect built-in PII entities and custom regex patterns, and the Mask action replaces detected values with anonymized placeholders while preserving the rest of the text.", "id": "Sensitive information filters di Amazon Bedrock Guardrails mendeteksi entitas PII bawaan dan pola regex kustom, lalu aksi Mask mengganti nilai terdeteksi dengan placeholder anonim tanpa memblokir seluruh pesan."},
+    wrong: [
+      {"en": "Denied topics block conversations by subject rather than redacting specific identifiers.", "id": "Denied topics memblokir percakapan berdasarkan subjek, bukan menyamarkan pengenal tertentu."},
+      {"en": "Content filters target harmful categories such as hate, insults, or violence.", "id": "Content filters menyaring kategori berbahaya seperti ujaran kebencian atau kekerasan."},
+      {"en": "", "id": ""},
+      {"en": "IAM tags control permissions and metadata rather than inspecting prompt text.", "id": "Tag IAM mengatur izin dan metadata, bukan memeriksa teks prompt."}
+    ],
+    keywords: [
+      ["anonymized placeholders", "placeholder anonim", "Aksi mask PII"],
+      ["allowing the rest of the message", "tetap meloloskan sisa pesan", "Mask bukan block"]
+    ],
+    tip: {"en": "Pick mask mode in sensitive information filters when the rest of the text must still proceed.", "id": "Pilih mode mask pada sensitive information filters saat sisa teks tetap harus diproses."}
+  },
+  {
+    id: "dva-g12",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+    q: {"en": "A SaaS company hosts a multi-tenant AI coding and analysis agent that executes tools and stores temporary working files during multi-step user conversations. Security requires strict compute, memory, and filesystem isolation per active user conversation so cached files or process state from one tenant can never leak into another tenant's turn. How does Amazon Bedrock AgentCore Runtime enforce this isolation?", "id": "Perusahaan SaaS menjalankan agen AI coding dan analisis multi-tenant yang mengeksekusi tool dan menyimpan file kerja sementara selama percakapan multi-langkah. Keamanan mewajibkan isolasi compute, memori, dan filesystem ketat per percakapan aktif agar file sementara atau state proses satu tenant tidak pernah bocor ke tenant lain. Bagaimana Amazon Bedrock AgentCore Runtime menegakkan isolasi ini?"},
+    options: [
+      {"en": "It separates tenants using shared-process memory namespaces", "id": "Memisahkan tenant memakai namespace memori dalam proses bersama"},
+      {"en": "It stores temporary files under prefixed S3 keys per request", "id": "Menyimpan file sementara di key S3 berprefiks tiap permintaan"},
+      {"en": "It applies IAM session tags inside one long-lived container", "id": "Menerapkan tag sesi IAM dalam satu kontainer jangka panjang"},
+      {"en": "It runs each user session inside a dedicated microVM", "id": "Menjalankan tiap sesi pengguna di dalam microVM terdedikasi"}
+    ],
+    answer: 3,
+    why: {"en": "Amazon Bedrock AgentCore Runtime assigns each session its own dedicated microVM with isolated CPU, memory, and filesystem resources, preventing cross-session data leakage while preserving context within the same session.", "id": "Amazon Bedrock AgentCore Runtime memberi tiap sesi microVM khusus dengan CPU, memori, dan filesystem terisolasi, mencegah kebocoran lintas sesi sambil menjaga konteks dalam sesi yang sama."},
+    wrong: [
+      {"en": "Sharing one process risks memory and filesystem crosstalk between tenants.", "id": "Berbagi satu proses berisiko menimbulkan kebocoran memori dan filesystem antar-tenant."},
+      {"en": "S3 key prefixes organize object storage rather than isolating live runtime execution state.", "id": "Prefiks key S3 hanya mengatur penyimpanan objek, bukan mengisolasi state eksekusi runtime."},
+      {"en": "IAM tags restrict AWS API calls without isolating local container memory or disk.", "id": "Tag IAM membatasi panggilan API AWS tanpa mengisolasi memori atau disk lokal kontainer."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["compute, memory, and filesystem isolation", "isolasi compute, memori, dan filesystem", "Isolasi penuh per sesi"],
+      ["AgentCore Runtime", "AgentCore Runtime", "MicroVM khusus"]
+    ],
+    tip: {"en": "AgentCore Runtime isolates every user session in its own dedicated microVM.", "id": "AgentCore Runtime mengisolasi setiap sesi pengguna di dalam microVM tersendiri."}
+  },
+  {
+    id: "dva-g13",
+    domain: 3,
+    task: "3.3",
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
+    q: {"en": "A team runs an API service on Amazon ECS with AWS Fargate using the default rolling update deployment type. Occasionally, a faulty container image fails health checks repeatedly during rollout and leaves the deployment stuck retrying for a long time without restoring the prior stable revision. Which ECS deployment setting detects consecutive task failures and automatically reverts to the last completed revision?", "id": "Tim menjalankan layanan API di Amazon ECS dengan AWS Fargate memakai tipe deployment rolling update standar. Terkadang image kontainer bermasalah gagal health check berulang kali saat rilis sehingga deployment macet mencoba terus tanpa mengembalikan revisi stabil sebelumnya. Pengaturan deployment ECS mana yang mendeteksi kegagalan task beruntun dan otomatis mengembalikan revisi sukses terakhir?"},
+    options: [
+      {"en": "Circuit breaker with automatic rollback", "id": "Circuit breaker dengan rollback otomatis"},
+      {"en": "Maximum healthy percent set to 200", "id": "Maximum healthy percent diatur ke 200"},
+      {"en": "A higher service desired task count", "id": "Jumlah desired task layanan lebih tinggi"},
+      {"en": "Fargate Spot capacity provider strategy", "id": "Strategi capacity provider Fargate Spot"}
+    ],
+    answer: 0,
+    why: {"en": "Enabling the Amazon ECS deployment circuit breaker with rollback stops a failing rolling update once task launch failures cross the threshold and automatically rolls back to the last COMPLETED deployment.", "id": "Mengaktifkan deployment circuit breaker Amazon ECS dengan rollback menghentikan rolling update yang gagal saat kegagalan task melewati ambang dan otomatis mengembalikan deployment COMPLETED terakhir."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Maximum percent controls surge capacity during rollout without triggering automatic rollback.", "id": "Maximum percent mengatur batas lonjakan task saat rilis tanpa memicu rollback otomatis."},
+      {"en": "Raising desired count launches more tasks of the same failing revision.", "id": "Menaikkan desired count hanya menjalankan lebih banyak task dari revisi yang gagal."},
+      {"en": "Capacity providers choose compute pricing rather than verifying deployment stability.", "id": "Capacity provider memilih kapasitas komputasi, bukan memeriksa stabilitas deployment."}
+    ],
+    keywords: [
+      ["rolling update", "rolling update", "Tipe deploy ECS"],
+      ["automatically reverts", "otomatis mengembalikan", "Rollback otomatis"]
+    ],
+    tip: {"en": "Use the ECS deployment circuit breaker with rollback to recover failing rolling updates.", "id": "Pakai deployment circuit breaker ECS dengan rollback untuk memulihkan rolling update yang gagal."}
+  },
+  {
+    id: "dva-g14",
+    domain: 4,
+    task: "4.2",
+    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/ha-resiliency-amazon-eks-apps/probes-checks.html",
+    q: {"en": "A Go microservice running on Amazon EKS occasionally enters an unrecoverable thread deadlock where the container process stays alive but stops responding to an internal /healthz endpoint. Simply removing the pod from Service endpoints never resolves the deadlock; Kubernetes must restart the stuck container automatically. Which Kubernetes probe should the developer configure in the pod specification?", "id": "Microservice Go di Amazon EKS sesekali mengalami deadlock thread yang tidak bisa pulih sendiri: proses kontainer tetap hidup tetapi berhenti merespons endpoint internal /healthz. Sekadar mengeluarkan pod dari endpoint Service tidak menyembuhkan deadlock; Kubernetes harus me-restart kontainer yang macet secara otomatis. Probe Kubernetes mana yang harus dikonfigurasi developer pada spesifikasi pod?"},
+    options: [
+      {"en": "A readiness probe", "id": "Readiness probe"},
+      {"en": "A liveness probe", "id": "Liveness probe"},
+      {"en": "A startup probe", "id": "Startup probe"},
+      {"en": "An ALB target group check", "id": "Cek target group ALB"}
+    ],
+    answer: 1,
+    why: {"en": "When a liveness probe fails repeatedly, kubelet terminates and restarts the stuck container according to the pod restartPolicy, recovering from deadlocks.", "id": "Saat liveness probe gagal berulang kali, kubelet menghentikan dan me-restart kontainer yang macet sesuai restartPolicy pod sehingga pulih dari deadlock."},
+    wrong: [
+      {"en": "Readiness probes stop routing traffic to the pod without restarting the container.", "id": "Readiness probe hanya menghentikan trafik ke pod tanpa me-restart kontainer."},
+      {"en": "", "id": ""},
+      {"en": "Startup probes only guard slow initial boot and stop running once the container starts.", "id": "Startup probe hanya menjaga proses startup lambat dan berhenti setelah kontainer mulai."},
+      {"en": "Load balancer health checks stop forwarding traffic rather than restarting a Kubernetes container.", "id": "Health check load balancer menghentikan pengiriman trafik, bukan me-restart kontainer Kubernetes."}
+    ],
+    keywords: [
+      ["unrecoverable thread deadlock", "deadlock thread yang tidak bisa pulih", "Butuh restart"],
+      ["restart the stuck container", "me-restart kontainer yang macet", "Aksi pemulihan"]
+    ],
+    tip: {"en": "Readiness pauses traffic; liveness restarts a wedged container.", "id": "Readiness menahan trafik; liveness me-restart kontainer yang macet."}
+  },
+  {
+    id: "dva-g15",
+    domain: 4,
+    task: "4.1",
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html",
+    q: {"en": "During a sudden production error spike across API Gateway, Lambda, and DynamoDB, an on-call developer triggers a CloudWatch alarm and wants an AWS generative AI assistant to automatically scan related metrics, logs, and recent deployment events and surface ranked root-cause hypotheses with resource relationships for the team to review. Which Amazon CloudWatch capability provides this?", "id": "Saat lonjakan error produksi mendadak melanda API Gateway, Lambda, dan DynamoDB, developer on-call melihat alarm CloudWatch menyala dan menginginkan asisten AI generatif AWS memindai metrik, log, serta event deployment terkait secara otomatis lalu menampilkan hipotesis akar masalah beserta hubungan resource untuk ditinjau tim. Kapabilitas Amazon CloudWatch mana yang menyediakan ini?"},
+    options: [
+      {"en": "CloudWatch Synthetics canaries", "id": "Canary CloudWatch Synthetics"},
+      {"en": "CloudWatch Contributor Insights", "id": "CloudWatch Contributor Insights"},
+      {"en": "CloudWatch investigations", "id": "CloudWatch investigations"},
+      {"en": "CloudWatch Metric Streams", "id": "CloudWatch Metric Streams"}
+    ],
+    answer: 2,
+    why: {"en": "CloudWatch investigations uses generative AI to correlate telemetry—metrics, logs, and deployment events—across related resources and suggest root-cause hypotheses for human engineers to verify.", "id": "CloudWatch investigations memakai AI generatif untuk mengorelasikan telemetri—metrik, log, dan event deployment—lintas resource terkait serta menyarankan hipotesis akar masalah untuk diverifikasi engineer."},
+    wrong: [
+      {"en": "Synthetics canaries run scheduled scripts to probe endpoints rather than synthesizing root-cause hypotheses.", "id": "Canary Synthetics menjalankan skrip terjadwal untuk menguji endpoint, bukan menyusun hipotesis akar masalah."},
+      {"en": "Contributor Insights ranks top contributors in structured logs or DynamoDB keys.", "id": "Contributor Insights memeringkat kontributor terbesar pada log terstruktur atau key DynamoDB."},
+      {"en": "", "id": ""},
+      {"en": "Metric Streams exports CloudWatch metrics continuously to destinations such as Data Firehose.", "id": "Metric Streams mengekspor metrik CloudWatch terus-menerus ke tujuan seperti Data Firehose."}
+    ],
+    keywords: [
+      ["generative AI assistant", "asisten AI generatif", "Bantuan AI insiden"],
+      ["root-cause hypotheses", "hipotesis akar masalah", "Korelasi telemetri"]
+    ],
+    tip: {"en": "Match AI-guided telemetry correlation and root-cause hypotheses to CloudWatch investigations.", "id": "Cocokkan korelasi telemetri berbasis AI dan hipotesis akar masalah ke CloudWatch investigations."}
+  },
+  {
+    id: "dva-g16",
+    domain: 4,
+    task: "4.3",
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
+    q: {"en": "After analyzing traces and logs for a slow AWS Lambda order processor, an AI-assisted IDE proposes refactoring a DynamoDB table scan into a GSI query, hoisting SDK initialization to module scope, and increasing memory from 256 MB to 1,024 MB. Which validation approach BEST confirms both behavioral correctness and net cost-latency gains before a full production release?", "id": "Setelah menganalisis trace dan log prosesor pesanan AWS Lambda yang lambat, IDE berbantuan AI mengusulkan refactoring scan tabel DynamoDB menjadi query GSI, memindahkan inisialisasi SDK ke tingkat modul, dan menaikkan memori dari 256 MB ke 1.024 MB. Pendekatan validasi mana yang PALING tepat untuk memastikan kebenaran perilaku sekaligus efisiensi biaya-latensi sebelum rilis produksi penuh?"},
+    options: [
+      {"en": "Run local unit tests with mocked DynamoDB clients", "id": "Jalankan unit test lokal dengan klien DynamoDB mock"},
+      {"en": "Check a single invocation duration in the dev console", "id": "Cek durasi satu invokasi di konsol dev"},
+      {"en": "Monitor billed duration only after a full prod cutover", "id": "Pantau durasi tagihan hanya setelah cutover produksi penuh"},
+      {"en": "Run regression tests and benchmark RAM tiers in staging", "id": "Jalankan tes regresi dan benchmark tingkat RAM di staging"}
+    ],
+    answer: 3,
+    why: {"en": "AI-proposed refactors can alter query edge cases and memory-cost tradeoffs. Running regression tests verifies correctness against a real index, while benchmarking memory tiers in staging confirms net latency and cost savings before release.", "id": "Refactor saran AI bisa mengubah kasus tepi query dan kompromi biaya-memori. Tes regresi memverifikasi kebenaran terhadap indeks nyata, sedangkan benchmark tingkat memori di staging memastikan penghematan latensi dan biaya sebelum rilis."},
+    wrong: [
+      {"en": "Mocked unit tests cannot validate real GSI query results or actual Lambda memory-cost tradeoffs.", "id": "Unit test dengan mock tidak memvalidasi hasil query GSI nyata maupun kompromi biaya-memori Lambda."},
+      {"en": "One test run misses warm-versus-cold latency variance and does not verify all query edge cases.", "id": "Satu kali pengujian melewatkan variasi warm/cold dan tidak memverifikasi semua kasus tepi query."},
+      {"en": "Waiting until full production cutover exposes all users to potential logic bugs or cost spikes.", "id": "Menunggu sampai cutover produksi penuh memaparkan semua pengguna pada bug logika atau lonjakan biaya."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["behavioral correctness", "kebenaran perilaku", "Tes regresi"],
+      ["cost-latency gains", "efisiensi biaya-latensi", "Benchmark memori"]
+    ],
+    tip: {"en": "Validate AI optimization suggestions with both regression tests and realistic staging benchmarks.", "id": "Validasi saran optimasi AI dengan tes regresi sekaligus benchmark staging yang realistis."}
   }
 ];
