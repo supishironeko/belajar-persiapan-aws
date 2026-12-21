@@ -3893,850 +3893,875 @@ window.DEA_QUESTIONS = [
     id: 'dea-d4-01',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html',
     q: {
-      en: 'Twenty different analytics teams read and write separate prefixes inside a single shared Amazon S3 data lake bucket. The single S3 bucket policy is approaching its 20 KB size limit and has become difficult to audit and restrict per VPC. Which Amazon S3 feature simplifies per-team access policies cleanly?',
-      id: 'Dua puluh tim analitik berbeda membaca dan menulis prefix terpisah di dalam satu bucket data lake Amazon S3 bersama. Satu S3 bucket policy tunggal hampir menyentuh batas ukuran 20 KB serta sulit diaudit dan dibatasi per VPC. Fitur Amazon S3 mana yang menyederhanakan kebijakan akses per tim secara rapi?'
+      en: 'Twenty analytics teams read and write separate prefixes inside one shared Amazon S3 data lake bucket. The single S3 bucket policy is approaching its 20 KB limit and has become difficult to audit and restrict per VPC. Which Amazon S3 feature simplifies per-team policies cleanly?',
+      id: 'Dua puluh tim analitik membaca dan menulis prefix terpisah di dalam satu bucket data lake Amazon S3 bersama. Satu S3 bucket policy tunggal hampir menyentuh batas 20 KB serta sulit diaudit dan dibatasi per VPC. Fitur Amazon S3 mana yang menyederhanakan kebijakan per tim secara rapi?'
     },
     options: [
-      { en: 'Amazon S3 Transfer Acceleration', id: 'Amazon S3 Transfer Acceleration' },
-      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' },
-      { en: 'Amazon S3 Object Lock', id: 'Amazon S3 Object Lock' },
-      { en: 'Amazon S3 Access Points (each with its own dedicated IAM access point policy and optional VPC origin restriction)', id: 'Amazon S3 Access Points (masing-masing dengan policy akses IAM khusus dan pembatasan asal VPC opsional)' }
+      { en: 'Amazon S3 Bucket ACLs with per-prefix grants', id: 'Amazon S3 Bucket ACLs dengan grant per prefix' },
+      { en: 'Amazon S3 Object Lock with per-team retention', id: 'Amazon S3 Object Lock dengan retensi per tim' },
+      { en: 'Amazon S3 Inventory with per-prefix reports', id: 'Amazon S3 Inventory dengan laporan per prefix' },
+      { en: 'Amazon S3 Access Points with dedicated IAM rules', id: 'Amazon S3 Access Points dengan aturan IAM khusus' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon S3 Access Points let you create dedicated named endpoints on a shared data lake bucket—each with its own tailored access policy and VPC restriction—avoiding giant unmaintainable bucket policies.',
-      id: 'Amazon S3 Access Points memungkinkan pembuatan endpoint bernama khusus di atas satu bucket data lake bersama—tiap tim punya policy akses dan pembatasan VPC sendiri sehingga tidak menumpuk di satu bucket policy raksasa.'
+      en: 'Amazon S3 Access Points create dedicated named endpoints on top of a shared data lake bucket, each with its own access policy and optional VPC origin restriction, avoiding monolithic 20 KB bucket policies.',
+      id: 'Amazon S3 Access Points membuat endpoint bernama khusus di atas satu bucket data lake bersama, masing-masing dengan kebijakan akses sendiri dan pembatasan asal VPC opsional sehingga tidak menumpuk di satu bucket policy 20 KB.'
     },
     wrong: [
-      { en: 'Transfer Acceleration optimizes long-distance upload speed rather than access policy management.', id: 'Transfer Acceleration mempercepat upload jarak jauh, bukan manajemen kebijakan akses per tim.' },
-      { en: 'Intelligent-Tiering manages storage cost tiers, not per-team IAM access boundaries.', id: 'Intelligent-Tiering mengatur tier biaya penyimpanan, bukan batasan izin akses IAM.' },
-      { en: 'S3 Object Lock enforces WORM retention against deletion, not per-team bucket access policies.', id: 'S3 Object Lock mengunci objek WORM dari penghapusan, bukan menyederhanakan policy per tim.' },
+      { en: 'S3 ACLs are legacy coarse-grained controls (disabled on modern buckets by default) and cannot enforce VPC origin restrictions or rich per-prefix IAM policies.', id: 'S3 ACL adalah kontrol kasar lama (default mati di bucket modern) dan tidak bisa menegakkan pembatasan asal VPC atau policy IAM per prefix.' },
+      { en: 'S3 Object Lock enforces immutable WORM retention against deletion, not per-team access policies or VPC scoping.', id: 'S3 Object Lock menegakkan retensi WORM terhadap penghapusan, bukan kebijakan akses per tim atau pembatasan VPC.' },
+      { en: 'S3 Inventory generates scheduled lists of objects and metadata; it does not enforce access policies per team or VPC.', id: 'S3 Inventory hanya membuat daftar objek terjadwal, bukan menegakkan kebijakan akses per tim atau VPC.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['single shared Amazon S3 data lake bucket', 'banyak tim akses satu bucket S3', 'Amazon S3 Access Points'],
-      ['approaching its 20 KB size limit', 'pecah bucket policy besar per tim/VPC', 'S3 Access Points']
+      ['single S3 bucket policy is approaching its 20 KB limit', 'Satu S3 bucket policy tunggal hampir menyentuh batas 20 KB', 'Pecah kebijakan bucket S3 besar -> Amazon S3 Access Points'],
+      ['restrict per VPC', 'dibatasi per VPC', 'Tiap S3 Access Point punya policy akses & batas VPC sendiri']
     ],
     tip: {
-      en: 'Many teams sharing one S3 data lake bucket with complex per-team/VPC policies → Amazon S3 Access Points.',
-      id: 'Banyak tim berbagi satu bucket S3 dengan policy kompleks per tim/VPC → Amazon S3 Access Points.'
+      en: 'Many teams sharing one S3 data lake bucket hitting the 20 KB policy limit -> Amazon S3 Access Points.',
+      id: 'Banyak tim berbagi satu bucket S3 menyentuh batas policy 20 KB -> Amazon S3 Access Points.'
     }
   },
   {
     id: 'dea-d4-02',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html',
     q: {
-      en: 'A security audit finds database passwords stored as plaintext strings inside AWS Glue ETL job parameters for an Amazon Aurora PostgreSQL cluster. Security requires centralized encrypted storage AND automated password rotation every 30 days with zero manual intervention. Which AWS service should be used?',
-      id: 'Audit keamanan menemukan password database tersimpan sebagai teks polos di dalam parameter job AWS Glue ETL untuk cluster Amazon Aurora PostgreSQL. Tim keamanan mewajibkan penyimpanan terenkripsi terpusat DAN rotasi password otomatis setiap 30 hari tanpa campur tangan manual. Layanan AWS mana yang harus dipakai?'
+      en: 'A security audit finds database credentials passed as plaintext parameters to AWS Glue jobs connecting to an Amazon Aurora PostgreSQL cluster. Security requires centralized encrypted credential storage with built-in automatic password rotation every 30 days and zero manual intervention. Which AWS service meets both requirements?',
+      id: 'Audit keamanan menemukan kredensial database dikirim sebagai parameter plaintext ke job AWS Glue yang terhubung ke cluster Amazon Aurora PostgreSQL. Tim keamanan mewajibkan penyimpanan kredensial terenkripsi terpusat dengan rotasi password otomatis bawaan setiap 30 hari tanpa campur tangan manual. Layanan AWS mana yang memenuhi kedua syarat?'
     },
     options: [
-      { en: 'AWS Secrets Manager with automatic 30-day rotation enabled for Aurora PostgreSQL, referenced from the Glue Connection/IAM role', id: 'AWS Secrets Manager dengan rotasi otomatis 30 hari untuk Aurora PostgreSQL, direferensikan dari Glue Connection/IAM role' },
-      { en: 'AWS Systems Manager Parameter Store Standard String', id: 'AWS Systems Manager Parameter Store Standard String' },
-      { en: 'An unencrypted JSON file inside the Glue S3 scripts bucket', id: 'File JSON tanpa enkripsi di dalam bucket skrip S3 Glue' },
-      { en: 'Amazon DynamoDB table tags', id: 'Tag tabel Amazon DynamoDB' }
+      { en: 'AWS Secrets Manager with 30-day rotation referenced by Glue', id: 'AWS Secrets Manager dengan rotasi 30 hari direferensikan Glue' },
+      { en: 'AWS Systems Manager Parameter Store SecureString with automatic 30-day DB rotation', id: 'AWS Systems Manager Parameter Store SecureString dengan rotasi DB otomatis 30 hari' },
+      { en: 'AWS KMS automatic key rotation applied to an encrypted credentials file in S3', id: 'Rotasi kunci otomatis AWS KMS pada file kredensial terenkripsi di S3' },
+      { en: 'IAM database authentication tokens stored as static Glue job parameters', id: 'Token autentikasi database IAM yang disimpan sebagai parameter statis job Glue' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Secrets Manager encrypts database credentials with KMS and provides native, built-in automatic password rotation for Amazon Aurora, RDS, Redshift, and DocumentDB—integrating directly with AWS Glue Connections.',
-      id: 'AWS Secrets Manager mengenkripsi kredensial database dengan KMS dan menyediakan rotasi password otomatis bawaan untuk Aurora, RDS, Redshift, dan DocumentDB—serta terintegrasi langsung dengan AWS Glue Connections.'
+      en: 'AWS Secrets Manager encrypts database credentials with AWS KMS, integrates directly with AWS Glue Connections, and provides built-in automatic rotation for Amazon Aurora, RDS, Redshift, and DocumentDB (via managed rotation or Lambda-based rotation using single-user or alternating-users strategies).',
+      id: 'AWS Secrets Manager mengenkripsi kredensial database dengan AWS KMS, terintegrasi langsung ke AWS Glue Connections, serta menyediakan rotasi otomatis bawaan untuk Aurora, RDS, Redshift, dan DocumentDB (melalui managed rotation atau rotasi berbasis Lambda dengan strategi single-user maupun alternating-users).'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Parameter Store Standard String is unencrypted (SecureString is encrypted), and Parameter Store lacks native built-in database credential rotation.', id: 'Parameter Store Standard String tidak terenkripsi dan Parameter Store tidak memiliki rotasi password DB bawaan otomatis.' },
-      { en: 'Storing plaintext passwords in S3 violates security compliance.', id: 'Menyimpan password plaintext di S3 melanggar standar keamanan.' },
-      { en: 'Resource tags are visible metadata and must never hold passwords or secrets.', id: 'Tag resource adalah metadata terbuka yang tidak boleh berisi password.' }
+      { en: 'SSM Parameter Store encrypts SecureString values with KMS, but it has no built-in automatic database password rotation.', id: 'SSM Parameter Store memang mengenkripsi SecureString dengan KMS, tetapi tidak memiliki rotasi password database otomatis bawaan.' },
+      { en: 'KMS key rotation rotates the cryptographic key material, not the PostgreSQL database password stored inside an S3 file.', id: 'Rotasi kunci KMS hanya memutar materi kunci enkripsi, tidak mengubah password database PostgreSQL di dalam file S3.' },
+      { en: 'IAM database authentication tokens expire after 15 minutes and cannot be stored as static job parameters.', id: 'Token autentikasi database IAM kedaluwarsa dalam 15 menit sehingga tidak bisa disimpan sebagai parameter statis.' }
     ],
     keywords: [
-      ['automated password rotation every 30 days', 'rotasi password DB otomatis bawaan', 'AWS Secrets Manager'],
-      ['Amazon Aurora PostgreSQL', 'integrasi rotasi native RDS/Aurora/Redshift', 'AWS Secrets Manager']
+      ['built-in automatic password rotation every 30 days', 'rotasi password otomatis bawaan setiap 30 hari', 'Rotasi kredensial DB otomatis -> AWS Secrets Manager'],
+      ['Amazon Aurora PostgreSQL cluster', 'cluster Amazon Aurora PostgreSQL', 'Integrasi Secrets Manager + AWS Glue Connection']
     ],
     tip: {
-      en: 'Encrypted DB credentials + automatic rotation → AWS Secrets Manager. Low-cost encrypted config without native rotation → SSM Parameter Store SecureString.',
-      id: 'Kredensial DB terenkripsi + rotasi otomatis → AWS Secrets Manager. Konfigurasi murah tanpa rotasi bawaan → SSM Parameter Store SecureString.'
+      en: 'Encrypted DB credentials + built-in automatic rotation -> AWS Secrets Manager. Static encrypted config -> SSM Parameter Store SecureString.',
+      id: 'Kredensial DB terenkripsi + rotasi otomatis bawaan -> AWS Secrets Manager. Config terenkripsi statis -> SSM Parameter Store SecureString.'
     }
   },
   {
     id: 'dea-d4-03',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/projects.html',
     q: {
-      en: 'A financial enterprise uses Amazon SageMaker Unified Studio across Finance, Marketing, and Risk departments. Governance leads want to separate departmental governance policies, metadata catalogs, and team collaboration workspaces hierarchically so each department manages its own analytics and AI teams cleanly. Which SageMaker Unified Studio hierarchy should they configure?',
-      id: 'Sebuah perusahaan keuangan memakai Amazon SageMaker Unified Studio lintas departemen Finance, Marketing, dan Risk. Tim tata kelola ingin memisahkan kebijakan tata kelola departemen, katalog metadata, dan ruang kerja kolaborasi tim secara hierarkis agar tiap departemen mengelola tim analitik dan AI-nya dengan rapi. Hierarki SageMaker Unified Studio mana yang harus mereka konfigurasi?'
+      en: 'A financial enterprise uses Amazon SageMaker Unified Studio across Finance, Marketing, and Risk departments. Governance leads want to structure departmental policies, metadata ownership, and team workspaces hierarchically so each department manages its own analytics and AI teams cleanly. Which Unified Studio hierarchy should they configure?',
+      id: 'Sebuah perusahaan keuangan memakai Amazon SageMaker Unified Studio lintas departemen Finance, Marketing, dan Risk. Tim tata kelola ingin menyusun kebijakan departemen, kepemilikan metadata, dan ruang kerja tim secara hierarkis agar tiap departemen mengelola tim analitik dan AI-nya dengan rapi. Hierarki Unified Studio mana yang harus mereka konfigurasi?'
     },
     options: [
-      { en: 'Create separate VPC Peering connections between each analyst laptop and S3.', id: 'Buat koneksi VPC Peering terpisah antara tiap laptop analis dan S3.' },
-      { en: 'Organize the enterprise into a SageMaker Unified Studio Domain, subdivide departments using Domain Units, and create Projects for individual team workspaces and tool blueprints.', id: 'Organisasikan perusahaan ke dalam Domain SageMaker Unified Studio, bagi departemen memakai Domain Units, dan buat Projects untuk ruang kerja dan blueprint alat tiap tim.' },
-      { en: 'Put all users into a single AWS IAM root account shared across departments.', id: 'Gabungkan seluruh pengguna ke satu akun root AWS IAM bersama lintas departemen.' },
-      { en: 'Deploy separate Amazon CloudFront distributions per department.', id: 'Pasang distribusi Amazon CloudFront terpisah untuk tiap departemen.' }
+      { en: 'Separate AWS Regions per department linked through Amazon Redshift Data Sharing', id: 'AWS Region terpisah per departemen yang ditautkan lewat Amazon Redshift Data Sharing' },
+      { en: 'One Domain subdivided into departmental Domain Units containing team Projects', id: 'Satu Domain yang dibagi menjadi Domain Units departemen berisi Projects tiap tim' },
+      { en: 'Separate AWS Lake Formation catalogs per user without departmental hierarchy', id: 'Katalog AWS Lake Formation terpisah per pengguna tanpa hierarki departemen' },
+      { en: 'Individual Amazon Athena Workgroups per department with shared IAM roles', id: 'Amazon Athena Workgroups terpisah per departemen dengan IAM role bersama' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon SageMaker Unified Studio organizes governance hierarchically via a top-level Domain, departmental Domain Units (carrying scoped policies and ownership), and Projects (collaborative workspaces with members, blueprints, and data assets).',
-      id: 'Amazon SageMaker Unified Studio mengatur tata kelola secara hierarkis melalui Domain di tingkat teratas, Domain Units untuk pengelompokan departemen/kebijakan, dan Projects sebagai ruang kerja kolaborasi tim beserta aset dan blueprint-nya.'
+      en: 'Amazon SageMaker Unified Studio organizes governance hierarchically through a top-level Domain, departmental Domain Units (carrying scoped governance policies and owners), and Projects (collaborative workspaces with members, tool blueprints, and governed data assets).',
+      id: 'Amazon SageMaker Unified Studio menata tata kelola secara hierarkis lewat Domain di tingkat puncak, Domain Units untuk pengelompokan departemen beserta kebijakan/pemiliknya, dan Projects sebagai ruang kerja kolaborasi tim dengan anggota, blueprint, dan aset data.'
     },
     wrong: [
-      { en: 'VPC Peering is a VPC networking feature and does not organize SageMaker Unified Studio governance.', id: 'VPC Peering adalah fitur jaringan VPC, bukan hierarki tata kelola SageMaker Unified Studio.' },
+      { en: 'Splitting departments across AWS Regions adds cross-Region transfer fees and does not model SageMaker Unified Studio governance hierarchy.', id: 'Memisahkan departemen per AWS Region menambah biaya transfer lintas Region dan bukan hierarki tata kelola SageMaker Unified Studio.' },
       { en: '', id: '' },
-      { en: 'Sharing the AWS root account violates fundamental AWS security principles.', id: 'Berbagi akun root AWS melanggar prinsip keamanan dasar AWS.' },
-      { en: 'CloudFront is a CDN and unrelated to SageMaker Unified Studio workspace governance.', id: 'CloudFront adalah CDN dan tidak terkait dengan tata kelola SageMaker Unified Studio.' }
+      { en: 'Per-user Lake Formation catalogs lack SageMaker Unified Studio’s hierarchical Domain Units and collaborative team Projects.', id: 'Katalog Lake Formation per pengguna tidak menyediakan Domain Units hierarkis maupun Projects kolaboratif di SageMaker Unified Studio.' },
+      { en: 'Athena Workgroups isolate SQL query execution and cost caps; they do not organize departmental policies, catalogs, and AI workspaces.', id: 'Athena Workgroups hanya memisahkan eksekusi dan batas biaya SQL, bukan menyusun kebijakan departemen, katalog, dan ruang kerja AI.' }
     ],
     keywords: [
-      ['Amazon SageMaker Unified Studio', 'hierarki organisasi tata kelola Unified Studio', 'Domain → Domain Units → Projects'],
-      ['separate departmental governance policies', 'sub-unit organisasi & ruang kerja tim', 'Domain Units & Projects']
+      ['Amazon SageMaker Unified Studio', 'Amazon SageMaker Unified Studio', 'Hierarki tata kelola Unified Studio -> Domain -> Domain Units -> Projects'],
+      ['structure departmental policies, metadata ownership, and team workspaces hierarchically', 'menyusun kebijakan departemen, kepemilikan metadata, dan ruang kerja tim secara hierarkis', 'Domain Units untuk departemen, Projects untuk tim']
     ],
     tip: {
-      en: 'SageMaker Unified Studio hierarchy: Domain (org) → Domain Units (departments/policies) → Projects (team workspaces).',
-      id: 'Hierarki SageMaker Unified Studio: Domain (org) → Domain Units (departemen/kebijakan) → Projects (ruang kerja tim).'
+      en: 'SageMaker Unified Studio hierarchy: Domain (org) -> Domain Units (departments/policies) -> Projects (team workspaces).',
+      id: 'Hierarki SageMaker Unified Studio: Domain (organisasi) -> Domain Units (departemen/kebijakan) -> Projects (ruang kerja tim).'
     }
   },
   {
     id: 'dea-d4-04',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html',
     q: {
-      en: 'A healthcare company runs ETL pipelines inside private VPC subnets with no internet gateway. The pipelines must read secrets from AWS Secrets Manager and emit metrics to Amazon CloudWatch strictly over the private AWS backbone while restricting which AWS accounts/resources can be accessed through the network endpoint. What should the data engineer configure?',
-      id: 'Sebuah perusahaan kesehatan menjalankan pipeline ETL di dalam private subnet VPC tanpa internet gateway. Pipeline harus membaca secret dari AWS Secrets Manager dan mengirim metrik ke Amazon CloudWatch ketat melalui backbone privat AWS sambil membatasi akun/resource AWS mana yang boleh diakses lewat endpoint jaringan. Apa yang harus dikonfigurasi data engineer?'
+      en: 'A healthcare company runs ETL pipelines inside isolated VPC subnets with no internet gateway. The jobs must read credentials from AWS Secrets Manager and emit metrics to Amazon CloudWatch strictly over the AWS private network while limiting which AWS accounts and resources are reachable through the network boundary. What should the engineer configure?',
+      id: 'Sebuah perusahaan kesehatan menjalankan pipeline ETL di dalam subnet VPC terisolasi tanpa internet gateway. Job harus membaca kredensial dari AWS Secrets Manager dan mengirim metrik ke Amazon CloudWatch ketat lewat jaringan privat AWS sambil membatasi akun dan resource AWS mana yang dapat dijangkau melalui batas jaringan. Apa yang harus dikonfigurasi engineer?'
     },
     options: [
-      { en: 'Assign public IPv4 addresses to all ETL nodes and add an Internet Gateway.', id: 'Berikan alamat IPv4 publik ke seluruh node ETL dan tambahkan Internet Gateway.' },
-      { en: 'Create Gateway VPC Endpoints for Secrets Manager and CloudWatch.', id: 'Buat Gateway VPC Endpoints untuk Secrets Manager dan CloudWatch.' },
-      { en: 'Create Interface VPC Endpoints (AWS PrivateLink) for Secrets Manager and CloudWatch inside the VPC, and attach least-privilege VPC Endpoint Policies.', id: 'Buat Interface VPC Endpoints (AWS PrivateLink) untuk Secrets Manager dan CloudWatch di dalam VPC, lalu pasang VPC Endpoint Policies sesuai least-privilege.' },
-      { en: 'Open outbound 0.0.0.0/0 on port 80 HTTP in the VPC Security Group.', id: 'Buka outbound 0.0.0.0/0 pada port 80 HTTP di VPC Security Group.' }
+      { en: 'Route isolated subnet egress through a NAT Gateway and Internet Gateway with strict security groups.', id: 'Arahkan trafik keluar subnet terisolasi lewat NAT Gateway dan Internet Gateway dengan security group ketat.' },
+      { en: 'Attach Gateway VPC Endpoints for Secrets Manager and CloudWatch with custom endpoint policies.', id: 'Pasang Gateway VPC Endpoints untuk Secrets Manager dan CloudWatch dengan endpoint policy kustom.' },
+      { en: 'Create PrivateLink Interface Endpoints for both services with endpoint policies.', id: 'Buat Interface Endpoints PrivateLink untuk kedua layanan dengan endpoint policy.' },
+      { en: 'Configure VPC Peering from the isolated VPC directly to the Secrets Manager service CIDR block.', id: 'Konfigurasikan VPC Peering dari VPC terisolasi langsung ke blok CIDR layanan Secrets Manager.' }
     ],
     answer: 2,
     why: {
-      en: 'Interface VPC Endpoints powered by AWS PrivateLink provide private connectivity to Secrets Manager, CloudWatch, Glue, Kinesis, and other AWS services without leaving the AWS backbone, and VPC Endpoint Policies restrict exactly which principals and resources can pass through.',
-      id: 'Interface VPC Endpoints berbasis AWS PrivateLink menyediakan konektivitas privat ke Secrets Manager, CloudWatch, Glue, Kinesis, dan layanan AWS lain tanpa melewati internet publik, sedangkan VPC Endpoint Policies mengunci principal dan resource mana saja yang diizinkan.'
+      en: 'Interface VPC Endpoints powered by AWS PrivateLink connect VPC workloads privately to AWS Secrets Manager, Amazon CloudWatch, AWS Glue, and Kinesis over the AWS backbone without an internet gateway, and VPC Endpoint Policies control exactly which principals and resources can be accessed.',
+      id: 'Interface VPC Endpoints berbasis AWS PrivateLink menghubungkan workload VPC secara privat ke AWS Secrets Manager, Amazon CloudWatch, AWS Glue, dan Kinesis lewat backbone AWS tanpa internet gateway, sementara VPC Endpoint Policies membatasi principal dan resource mana saja yang diizinkan.'
     },
     wrong: [
-      { en: 'Adding an Internet Gateway and public IPs violates the requirement for private-backbone-only traffic.', id: 'Menambahkan Internet Gateway dan IP publik melanggar syarat trafik khusus backbone privat.' },
-      { en: 'Gateway VPC Endpoints only exist for Amazon S3 and Amazon DynamoDB—not Secrets Manager or CloudWatch.', id: 'Gateway VPC Endpoint hanya ada untuk S3 dan DynamoDB, bukan Secrets Manager atau CloudWatch.' },
+      { en: 'Routing through a NAT Gateway and Internet Gateway traverses public internet endpoints, violating the no-internet-gateway private-network constraint.', id: 'Mengarahkan trafik lewat NAT Gateway dan Internet Gateway keluar melalui jalur internet, melanggar syarat tanpa internet gateway.' },
+      { en: 'Gateway VPC Endpoints exist only for Amazon S3 and Amazon DynamoDB, not AWS Secrets Manager or Amazon CloudWatch.', id: 'Gateway VPC Endpoint hanya tersedia untuk Amazon S3 dan Amazon DynamoDB, bukan Secrets Manager atau CloudWatch.' },
       { en: '', id: '' },
-      { en: 'Opening unencrypted HTTP port 80 does not provide private AWS PrivateLink connectivity.', id: 'Membuka port 80 HTTP tidak menciptakan jalur privat PrivateLink.' }
+      { en: 'VPC Peering connects two VPCs; you cannot peer a VPC directly to managed AWS regional API endpoints like Secrets Manager.', id: 'VPC Peering menghubungkan dua VPC dan tidak bisa digunakan untuk langsung terhubung ke API layanan regional AWS.' }
     ],
     keywords: [
-      ['private VPC subnets with no internet gateway', 'akses privat layanan AWS tanpa internet', 'AWS PrivateLink (Interface VPC Endpoints)'],
-      ['restricting which AWS accounts/resources can be accessed through the network endpoint', 'kebijakan kontrol di endpoint VPC', 'VPC Endpoint Policies']
+      ['isolated VPC subnets with no internet gateway', 'subnet VPC terisolasi tanpa internet gateway', 'Koneksi privat ke Secrets Manager & CloudWatch -> Interface VPC Endpoints (PrivateLink)'],
+      ['limiting which AWS accounts and resources are reachable through the network boundary', 'membatasi akun dan resource AWS mana yang dapat dijangkau melalui batas jaringan', 'Pasang VPC Endpoint Policies']
     ],
     tip: {
-      en: 'Private VPC access to S3/DynamoDB → Gateway Endpoint (free). To Secrets Manager/CloudWatch/Glue/Kinesis → Interface Endpoint (PrivateLink) + Endpoint Policy.',
-      id: 'Akses VPC privat ke S3/DynamoDB → Gateway Endpoint (gratis). Ke Secrets Manager/CloudWatch/Glue → Interface Endpoint (PrivateLink) + Endpoint Policy.'
+      en: 'Private VPC access to S3/DynamoDB -> Gateway Endpoint. To Secrets Manager/CloudWatch/Glue/Kinesis -> Interface Endpoint (PrivateLink) + Endpoint Policy.',
+      id: 'Akses VPC privat ke S3/DynamoDB -> Gateway Endpoint. Ke Secrets Manager/CloudWatch/Glue -> Interface Endpoint (PrivateLink) + Endpoint Policy.'
     }
   },
   {
     id: 'dea-d4-05',
     domain: 4,
     task: '4.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'A small data team debates running self-managed Apache Kafka on Amazon EC2 instances (unmanaged) versus Amazon MSK Serverless (managed). Under the AWS Shared Responsibility Model, how do operational and security duties differ between the two?',
-      id: 'Sebuah tim data kecil memperdebatkan antara menjalankan Apache Kafka kelola sendiri di instance Amazon EC2 (unmanaged) versus Amazon MSK Serverless (managed). Menurut AWS Shared Responsibility Model, bagaimana perbedaan tanggung jawab operasional dan keamanan di antara keduanya?'
+      en: 'A small data team compares running self-hosted Apache Kafka on Amazon EC2 instances against using Amazon MSK Serverless. Under the AWS Shared Responsibility Model, how do operational and security duties differ between the unmanaged and managed models?',
+      id: 'Sebuah tim data kecil membandingkan menjalankan Apache Kafka sendiri di instance Amazon EC2 melawan Amazon MSK Serverless. Menurut AWS Shared Responsibility Model, bagaimana perbedaan tanggung jawab operasional dan keamanan antara model unmanaged dan managed?'
     },
     options: [
-      { en: 'With Amazon MSK Serverless, AWS takes over IAM policy design and data classification inside Kafka topics.', id: 'Dengan Amazon MSK Serverless, AWS mengambil alih desain policy IAM dan klasifikasi data di dalam topik Kafka.' },
-      { en: 'With self-managed Kafka on EC2, AWS automatically patches the guest Linux OS and upgrades Kafka broker software.', id: 'Dengan Kafka kelola sendiri di EC2, AWS otomatis melakukan patching OS Linux tamu dan upgrade software broker Kafka.' },
-      { en: 'Both models have identical security responsibilities for OS patching and cluster scaling.', id: 'Kedua model memiliki tanggung jawab keamanan yang sama persis untuk patching OS dan scaling cluster.' },
-      { en: 'With self-managed Kafka on EC2, the customer owns guest OS patching, broker upgrades, HA, and scaling; with managed MSK Serverless, AWS handles infrastructure, OS, broker patching, and scaling while the customer still owns IAM/ACL permissions and topic data security.', id: 'Pada Kafka kelola sendiri di EC2, pelanggan menanggung patching OS tamu, upgrade broker, HA, dan scaling; pada MSK Serverless terkelola, AWS mengurus infrastruktur, OS, patching broker, dan scaling sementara pelanggan tetap bertanggung jawab atas izin IAM/ACL dan keamanan isi data topik.' }
+      { en: 'With MSK Serverless, AWS owns IAM access policy design and data classification inside Kafka topics.', id: 'Pada MSK Serverless, AWS menanggung desain policy IAM dan klasifikasi data di dalam topik Kafka.' },
+      { en: 'With Kafka on EC2, AWS automatically patches the guest Linux OS and upgrades Kafka broker packages.', id: 'Pada Kafka di EC2, AWS otomatis melakukan patching OS Linux tamu dan upgrade paket broker Kafka.' },
+      { en: 'Both options leave guest OS patching, broker upgrades, and capacity scaling entirely to the customer.', id: 'Kedua opsi menyerahkan patching OS tamu, upgrade broker, dan scaling kapasitas sepenuhnya ke pelanggan.' },
+      { en: 'MSK Serverless shifts OS and broker patching to AWS, while customers own IAM and data.', id: 'MSK Serverless memindahkan patching OS dan broker ke AWS, sementara pelanggan urus IAM dan data.' }
     ],
     answer: 3,
     why: {
-      en: 'Managed services shift undifferentiated heavy lifting (OS patching, broker software maintenance, HA, scaling) to AWS, whereas unmanaged workloads on EC2 leave all guest OS and software management with the customer. In both models, the customer always owns data security and access permissions.',
-      id: 'Layanan terkelola (managed) memindahkan beban infrastruktur (patching OS, pemeliharaan software broker, HA, scaling) ke AWS, sedangkan unmanaged di EC2 membuat pelanggan mengurus semuanya sendiri. Di kedua model, pelanggan tetap bertanggung jawab atas keamanan data dan izin akses.'
+      en: 'Moving from unmanaged EC2 to managed Amazon MSK Serverless shifts guest OS patching, Kafka broker upgrades, high availability, and scaling to AWS. In both models, however, the customer always remains responsible for IAM/ACL authorization, encryption settings, and topic data security.',
+      id: 'Beralih dari EC2 unmanaged ke Amazon MSK Serverless terkelola memindahkan patching OS tamu, upgrade broker Kafka, high availability, dan scaling ke AWS. Namun di kedua model, pelanggan selalu bertanggung jawab atas otorisasi IAM/ACL, enkripsi, dan keamanan isi data topik.'
     },
     wrong: [
-      { en: 'Even on managed services, the customer always remains responsible for IAM permissions, access control, and their own data.', id: 'Bahkan di layanan terkelola, pelanggan tetap selalu bertanggung jawab atas izin IAM dan datanya sendiri.' },
-      { en: 'On Amazon EC2, guest OS patching and installed applications are strictly the customer’s responsibility.', id: 'Di Amazon EC2, patching OS tamu dan aplikasi yang terpasang sepenuhnya tanggung jawab pelanggan.' },
-      { en: 'Managed vs unmanaged services intentionally shift OS and engine patching responsibility.', id: 'Managed dan unmanaged service justru berbeda nyata pada siapa yang menanggung patching OS dan engine.' },
+      { en: 'Even on managed services, the customer always owns IAM/ACL permissions and data classification—AWS never manages customer data governance.', id: 'Bahkan di layanan terkelola, pelanggan selalu bertanggung jawab atas izin IAM/ACL dan klasifikasi datanya sendiri.' },
+      { en: 'On Amazon EC2, guest OS patching and installed Kafka broker software are strictly the customer’s responsibility.', id: 'Di Amazon EC2, patching OS tamu dan pemeliharaan software broker Kafka sepenuhnya menjadi tanggung jawab pelanggan.' },
+      { en: 'Managed services like MSK Serverless specifically shift OS patching, broker upgrades, and scaling off the customer onto AWS.', id: 'Layanan terkelola seperti MSK Serverless justru mengambil alih patching OS, upgrade broker, dan scaling dari pelanggan ke AWS.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['self-managed Apache Kafka on Amazon EC2 instances (unmanaged) versus Amazon MSK Serverless (managed)', 'perbedaan managed vs unmanaged service', 'AWS manages OS/broker patching & scaling; customer owns data & IAM'],
-      ['AWS Shared Responsibility Model', 'pembagian tugas keamanan & operasi', 'Customer selalu pegang IAM/ACL & keamanan data']
+      ['self-hosted Apache Kafka on Amazon EC2 instances against using Amazon MSK Serverless', 'menjalankan Apache Kafka sendiri di instance Amazon EC2 melawan Amazon MSK Serverless', 'Managed -> AWS urus OS/broker patching & scaling; Unmanaged -> pelanggan urus sendiri'],
+      ['AWS Shared Responsibility Model', 'AWS Shared Responsibility Model', 'Pelanggan selalu bertanggung jawab atas IAM & data']
     ],
     tip: {
-      en: 'Managed service → AWS patches OS/engine & scales. Unmanaged (EC2) → customer patches OS/engine. Customer ALWAYS owns IAM & data.',
-      id: 'Managed service → AWS urus patching OS/engine & scaling. Unmanaged (EC2) → pelanggan urus sendiri. Pelanggan SELALU urus IAM & data.'
+      en: 'Managed service -> AWS handles OS/engine patching & scaling. Unmanaged EC2 -> customer handles OS/engine. Customer ALWAYS owns IAM & data.',
+      id: 'Managed service -> AWS urus patching OS/engine & scaling. Unmanaged EC2 -> pelanggan urus sendiri. Pelanggan SELALU urus IAM & data.'
     }
   },
   {
     id: 'dea-d4-06',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html',
     q: {
-      en: 'An enterprise data lake on Amazon S3 is queried by Amazon Athena, Amazon Redshift Spectrum, and Amazon EMR. Governance requires hiding the ssn column from marketing analysts, restricting regional managers to rows matching their own region, and sharing specific tables securely with a partner AWS account from one centralized control plane. Which AWS service meets ALL of these requirements?',
-      id: 'Sebuah data lake enterprise di Amazon S3 di-query oleh Amazon Athena, Amazon Redshift Spectrum, dan Amazon EMR. Tata kelola mewajibkan penyembunyian kolom ssn dari analis marketing, membatasi manajer regional hanya pada baris wilayahnya sendiri, serta berbagi tabel tertentu ke akun AWS mitra dari satu control plane terpusat. Layanan AWS mana yang memenuhi SEMUA syarat ini?'
+      en: 'An Amazon S3 data lake is queried by Amazon Athena, Amazon Redshift Spectrum, and Amazon EMR. Governance requires hiding the ssn column from marketing analysts, limiting regional managers to rows for their own region, and sharing selected tables with a partner AWS account from one control plane. Which AWS service meets these requirements?',
+      id: 'Sebuah data lake Amazon S3 di-query oleh Amazon Athena, Amazon Redshift Spectrum, dan Amazon EMR. Tata kelola mewajibkan penyembunyian kolom ssn dari analis marketing, membatasi manajer regional pada baris wilayahnya sendiri, serta berbagi tabel terpilih ke akun AWS mitra dari satu control plane. Layanan AWS mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'AWS Lake Formation with column-level, row-level, and cell-level data filters plus cross-account resource sharing', id: 'AWS Lake Formation dengan filter data level kolom, baris, dan sel ditambah berbagi resource lintas akun' },
-      { en: 'Amazon S3 bucket policies alone', id: 'Amazon S3 bucket policies saja' },
-      { en: 'AWS WAF web ACL rules', id: 'Aturan web ACL AWS WAF' },
-      { en: 'Amazon VPC Network ACLs', id: 'Amazon VPC Network ACLs' }
+      { en: 'AWS Lake Formation data filters with cross-account grants', id: 'Filter data AWS Lake Formation dengan grant lintas akun' },
+      { en: 'Amazon S3 Access Points with prefix policies per team', id: 'Amazon S3 Access Points dengan policy prefix per tim' },
+      { en: 'Amazon Redshift Dynamic Data Masking attached to database roles', id: 'Amazon Redshift Dynamic Data Masking yang dipasang pada role database' },
+      { en: 'AWS Glue Data Catalog cross-account resource policies per role', id: 'Resource policy lintas akun AWS Glue Data Catalog per role' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Lake Formation enforces centralized fine-grained permissions down to database, table, column, row, and cell level consistently across Athena, Redshift Spectrum, EMR, and Glue—and supports seamless cross-account sharing.',
-      id: 'AWS Lake Formation menegakkan izin granular terpusat hingga level database, tabel, kolom, baris, dan sel secara konsisten lintas Athena, Redshift Spectrum, EMR, dan Glue—serta mendukung berbagi lintas akun.'
+      en: 'AWS Lake Formation provides a single centralized governance plane enforcing column-level, row-level, and cell-level data filters consistently across Athena, Redshift Spectrum, EMR, and AWS Glue, plus seamless cross-account table sharing via AWS RAM.',
+      id: 'AWS Lake Formation menyediakan satu control plane tata kelola terpusat yang menegakkan filter level kolom, baris, dan sel secara konsisten lintas Athena, Redshift Spectrum, EMR, dan AWS Glue, serta berbagi tabel lintas akun lewat AWS RAM.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'S3 bucket policies only control object/prefix-level access and cannot restrict individual columns or rows inside Parquet files.', id: 'S3 bucket policy hanya mengatur akses level objek/prefix, tidak bisa membatasi kolom atau baris di dalam Parquet.' },
-      { en: 'AWS WAF inspects HTTP web traffic at Layer 7 and does not enforce SQL table column/row permissions.', id: 'AWS WAF memeriksa trafik web HTTP Layer 7, bukan izin kolom/baris tabel data lake.' },
-      { en: 'VPC NACLs filter network IP packets at the subnet boundary, not SQL rows or columns.', id: 'VPC NACL menyaring paket IP jaringan subnet, bukan baris atau kolom tabel.' }
+      { en: 'S3 Access Points restrict access at the bucket or object-prefix level; they cannot hide individual columns or filter specific rows inside Parquet files.', id: 'S3 Access Points hanya membatasi level bucket atau prefix objek, tidak bisa menyembunyikan kolom tertentu atau memfilter baris dalam Parquet.' },
+      { en: 'Redshift Dynamic Data Masking applies inside Amazon Redshift only and does not govern Amazon Athena or Amazon EMR queries against S3.', id: 'Redshift Dynamic Data Masking hanya berlaku di dalam Amazon Redshift, tidak mengatur query Amazon Athena atau EMR di S3.' },
+      { en: 'Glue Data Catalog resource policies control database/table metadata access but cannot enforce row-level or cell-level filters on S3 data.', id: 'Resource policy Glue Data Catalog hanya mengatur akses metadata tabel/database, tidak bisa memfilter baris atau sel data S3.' }
     ],
     keywords: [
-      ['hiding the ssn column', 'restricting regional managers to rows', 'AWS Lake Formation (izin kolom, baris & sel)'],
-      ['queried by Amazon Athena, Amazon Redshift Spectrum, and Amazon EMR', 'izin terpusat lintas engine data lake', 'AWS Lake Formation + cross-account sharing']
+      ['hiding the ssn column from marketing analysts, limiting regional managers to rows', 'penyembunyian kolom ssn dari analis marketing, membatasi manajer regional pada baris', 'Izin granular kolom, baris & sel di data lake S3 -> AWS Lake Formation'],
+      ['Athena, Amazon Redshift Spectrum, and Amazon EMR', 'Athena, Amazon Redshift Spectrum, dan Amazon EMR', 'Satu control plane lintas engine + berbagi lintas akun -> Lake Formation']
     ],
     tip: {
-      en: 'Centralized column/row/cell permissions across Athena, Redshift Spectrum, EMR & Glue (+ cross-account) → AWS Lake Formation.',
-      id: 'Izin terpusat level kolom/baris/sel lintas Athena, Spectrum, EMR & Glue (+ lintas akun) → AWS Lake Formation.'
+      en: 'Centralized column/row/cell permissions across Athena, Redshift Spectrum, EMR & Glue (+ cross-account) -> AWS Lake Formation.',
+      id: 'Izin terpusat level kolom/baris/sel lintas Athena, Spectrum, EMR & Glue (+ lintas akun) -> AWS Lake Formation.'
     }
   },
   {
     id: 'dea-d4-07',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html',
     q: {
-      en: 'An organization using AWS Lake Formation has grown to 4,000 tables and 50 analyst teams. Managing individual named-resource grants per table is hitting scaling limits and creating administrative bottlenecks whenever a new table is added. How should the data engineer redesign Lake Formation authorization?',
-      id: 'Sebuah organisasi yang memakai AWS Lake Formation telah berkembang hingga 4.000 tabel dan 50 tim analis. Mengelola grant per tabel satu per satu mulai menyentuh batas skala dan menghambat admin tiap kali tabel baru ditambahkan. Bagaimana data engineer harus merancang ulang otorisasi Lake Formation?'
+      en: 'An organization running AWS Lake Formation now manages 4,000 tables across 50 analyst teams. Issuing individual named-resource grants per table is hitting scaling limits and creating bottlenecks whenever a new table is onboarded. How should the data engineer redesign Lake Formation permissions?',
+      id: 'Sebuah organisasi yang memakai AWS Lake Formation kini mengelola 4.000 tabel lintas 50 tim analis. Memberikan grant named-resource satu per satu per tabel menyentuh batas skala dan menghambat operasional setiap kali tabel baru masuk. Bagaimana data engineer merancang ulang izin Lake Formation?'
     },
     options: [
-      { en: 'Switch back to granting s3:* to all 50 teams via IAM managed policies.', id: 'Kembali memberikan s3:* ke seluruh 50 tim lewat IAM managed policy.' },
-      { en: 'Adopt AWS Lake Formation Tag-Based Access Control (LF-TBAC) using LF-Tags (e.g., domain=finance, confidentiality=internal) so permissions automatically apply to any table or column carrying matching LF-Tags.', id: 'Terapkan AWS Lake Formation Tag-Based Access Control (LF-TBAC) memakai LF-Tags (mis. domain=finance, confidentiality=internal) agar izin otomatis berlaku pada setiap tabel atau kolom yang diberi LF-Tag cocok.' },
-      { en: 'Merge all 4,000 tables into one giant unpartitioned CSV file.', id: 'Gabungkan seluruh 4.000 tabel menjadi satu file CSV raksasa tanpa partisi.' },
-      { en: 'Create 4,000 separate AWS accounts—one per table.', id: 'Buat 4.000 akun AWS terpisah—satu akun untuk satu tabel.' }
+      { en: 'Disable Lake Formation fine-grained controls and grant IAM s3:GetObject per team.', id: 'Matikan kontrol granular Lake Formation lalu berikan IAM s3:GetObject per tim.' },
+      { en: 'Adopt Lake Formation Tag-Based Access Control (LF-TBAC) using LF-Tags.', id: 'Terapkan Lake Formation Tag-Based Access Control (LF-TBAC) memakai LF-Tags.' },
+      { en: 'Create a separate AWS Glue Data Catalog database per analyst to isolate named grants.', id: 'Buat database AWS Glue Data Catalog terpisah untuk setiap analis guna memisahkan named grant.' },
+      { en: 'Move all 4,000 tables into Amazon Redshift Serverless to avoid Lake Formation grants.', id: 'Pindahkan seluruh 4.000 tabel ke Amazon Redshift Serverless agar tidak memakai grant Lake Formation.' }
     ],
     answer: 1,
     why: {
-      en: 'Lake Formation LF-Tags (Tag-Based Access Control / TBAC) scale cleanly to thousands of databases, tables, and columns: grant teams access to LF-Tag expressions once, and new tables automatically inherit the right permissions as soon as they are tagged.',
-      id: 'Lake Formation LF-Tags (Tag-Based Access Control / TBAC) sangat skalabel untuk ribuan tabel dan kolom: cukup beri izin pada ekspresi LF-Tag sekali, dan tabel baru otomatis mewarisi izin begitu diberi tag.'
+      en: 'AWS Lake Formation Tag-Based Access Control (LF-TBAC) lets administrators attach LF-Tags (such as domain=finance or sensitivity=internal) to databases, tables, and columns and grant permissions to LF-Tag expressions once—scaling cleanly to thousands of tables with zero grant edits as new tables inherit tags.',
+      id: 'AWS Lake Formation Tag-Based Access Control (LF-TBAC) memungkinkan admin memasang LF-Tags (seperti domain=finance atau sensitivity=internal) pada database, tabel, dan kolom lalu memberi izin ke ekspresi LF-Tag sekali saja, sehingga tabel baru otomatis mewarisi izin saat diberi tag.'
     },
     wrong: [
-      { en: 'Granting s3:* breaks least privilege and bypasses Lake Formation column/row governance.', id: 'Memberikan s3:* melanggar least privilege dan melewati tata kelola kolom/baris Lake Formation.' },
+      { en: 'Falling back to coarse IAM s3:GetObject permissions removes Lake Formation’s column/row governance and weakens least privilege.', id: 'Kembali ke izin IAM s3:GetObject menghilangkan tata kelola kolom/baris Lake Formation dan melemahkan least privilege.' },
       { en: '', id: '' },
-      { en: 'Merging 4,000 tables into one CSV destroys schemas, security isolation, and query performance.', id: 'Menggabungkan 4.000 tabel ke satu CSV merusak skema, keamanan, dan performa query.' },
-      { en: 'Creating 4,000 AWS accounts adds impossible administrative overhead.', id: 'Membuat 4.000 akun AWS menciptakan beban operasional yang mustahil dikelola.' }
+      { en: 'Creating separate catalog databases per analyst multiplies named-resource grant overhead instead of solving the scaling bottleneck.', id: 'Membuat database katalog per analis justru memperbanyak grant named-resource dan memperburuk bottleneck skala.' },
+      { en: 'Migrating 4,000 data lake tables into Redshift incurs heavy storage/migration cost and does not fix Lake Formation’s S3 authorization design.', id: 'Memindahkan 4.000 tabel data lake ke Redshift sangat mahal dan bukan solusi desain otorisasi Lake Formation di S3.' }
     ],
     keywords: [
-      ['4,000 tables and 50 analyst teams', 'skala ribuan tabel di Lake Formation', 'Lake Formation LF-Tags (TBAC)'],
-      ['whenever a new table is added', 'izin otomatis ikut klasifikasi tag', 'LF-TBAC (LF-Tags)']
+      ['4,000 tables across 50 analyst teams', '4.000 tabel lintas 50 tim analis', 'Skala ribuan tabel di Lake Formation -> LF-TBAC (LF-Tags)'],
+      ['hitting scaling limits and creating bottlenecks whenever a new table is onboarded', 'menyentuh batas skala dan menghambat operasional setiap kali tabel baru masuk', 'Izin otomatis ikut LF-Tags yang dipasang di tabel baru']
     ],
     tip: {
-      en: 'Scaling Lake Formation permissions across thousands of tables → LF-Tags (Tag-Based Access Control).',
-      id: 'Skalakan izin Lake Formation lintas ribuan tabel → LF-Tags (Tag-Based Access Control).'
+      en: 'Scale AWS Lake Formation permissions across thousands of tables -> LF-TBAC using LF-Tags.',
+      id: 'Skalakan izin AWS Lake Formation lintas ribuan tabel -> LF-TBAC memakai LF-Tags.'
     }
   },
   {
     id: 'dea-d4-08',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_ROLE.html',
     q: {
-      en: 'A data warehouse administrator manages 150 analysts in Amazon Redshift across Finance, Sales, and Operations. Instead of issuing individual GRANT statements to every user whenever a new table is built or an employee changes teams, how should the admin structure database authorization inside Redshift?',
-      id: 'Seorang admin data warehouse mengelola 150 analis di Amazon Redshift lintas Finance, Sales, dan Operations. Alih-alih menjalankan perintah GRANT satu per satu ke tiap user setiap ada tabel baru atau karyawan pindah tim, bagaimana admin harus menyusun otorisasi database di dalam Redshift?'
+      en: 'A warehouse administrator manages 150 analysts in Amazon Redshift across Finance, Sales, and Operations. Instead of running individual GRANT statements for each user whenever a new table appears or an employee switches departments, how should the admin structure database authorization inside Redshift?',
+      id: 'Seorang admin warehouse mengelola 150 analis di Amazon Redshift lintas Finance, Sales, dan Operations. Alih-alih menjalankan perintah GRANT satu per satu untuk tiap pengguna setiap ada tabel baru atau karyawan pindah departemen, bagaimana admin harus menyusun otorisasi database di dalam Redshift?'
     },
     options: [
-      { en: 'Share the Redshift superuser password with all 150 analysts.', id: 'Bagikan password superuser Redshift ke seluruh 150 analis.' },
-      { en: 'Grant PUBLIC full SELECT and DELETE privileges on every schema.', id: 'Berikan izin penuh SELECT dan DELETE kepada PUBLIC di semua skema.' },
-      { en: 'Use Amazon Redshift Role-Based Access Control (RBAC): create database roles (e.g., finance_reader, sales_analyst), GRANT schema/table privileges to roles (or groups), and assign roles to users.', id: 'Gunakan Amazon Redshift Role-Based Access Control (RBAC): buat database roles (mis. finance_reader, sales_analyst), jalankan GRANT izin skema/tabel ke role (atau grup), lalu tetapkan role ke masing-masing user.' },
-      { en: 'Configure S3 Bucket Policies to enforce SQL table permissions inside local Redshift storage.', id: 'Konfigurasikan S3 Bucket Policies untuk menegakkan izin tabel SQL di dalam penyimpanan lokal Redshift.' }
+      { en: 'Grant SELECT privileges to the built-in PUBLIC group on every analytical schema.', id: 'Berikan izin SELECT ke grup bawaan PUBLIC pada setiap skema analitik.' },
+      { en: 'Create separate Amazon Redshift Serverless workgroups for each individual analyst.', id: 'Buat workgroup Amazon Redshift Serverless terpisah untuk masing-masing analis.' },
+      { en: 'Use Redshift Role-Based Access Control by granting privileges to roles assigned to users.', id: 'Gunakan Redshift Role-Based Access Control dengan memberi izin ke role yang dipasang ke user.' },
+      { en: 'Attach custom Amazon S3 bucket policies to enforce SQL table permissions inside Redshift.', id: 'Pasang S3 bucket policy kustom untuk menegakkan izin tabel SQL di dalam Redshift.' }
     ],
     answer: 2,
     why: {
-      en: 'Redshift supports GRANT/REVOKE to users, groups, and hierarchical Roles (RBAC). Assigning table and schema privileges to job-function roles makes onboarding, offboarding, and team transfers clean and least-privilege.',
-      id: 'Redshift mendukung GRANT/REVOKE ke users, groups, dan Roles (RBAC). Memberikan izin tabel/skema ke role peran kerja membuat onboarding, perpindahan tim, dan least-privilege jauh lebih rapi.'
+      en: 'Amazon Redshift Role-Based Access Control (RBAC) lets admins create job-function database roles (such as finance_reader or sales_analyst), grant schema and table privileges to roles (or groups), and assign or revoke roles on users cleanly whenever people join or change teams.',
+      id: 'Amazon Redshift Role-Based Access Control (RBAC) memungkinkan admin membuat database role sesuai peran kerja (seperti finance_reader atau sales_analyst), memberi GRANT izin skema/tabel ke role tersebut, lalu cukup mengganti penetapan role saat karyawan masuk atau pindah departemen.'
     },
     wrong: [
-      { en: 'Sharing superuser credentials violates least privilege and auditability.', id: 'Berbagi kredensial superuser melanggar least privilege dan audit.' },
-      { en: 'Granting PUBLIC full SELECT/DELETE exposes sensitive data and allows accidental data destruction.', id: 'Memberi PUBLIC izin SELECT/DELETE membuka data sensitif dan berisiko penghapusan data.' },
+      { en: 'Granting SELECT to PUBLIC exposes Finance, Sales, and Operations tables to every database user, breaking departmental isolation.', id: 'Memberi izin SELECT ke PUBLIC membuka semua tabel lintas departemen kepada setiap pengguna database.' },
+      { en: 'Provisioning 150 separate workgroups adds massive operational and cost overhead without solving SQL privilege management.', id: 'Membuat 150 workgroup terpisah sangat mahal dan rumit tanpa menyelesaikan manajemen hak akses SQL.' },
       { en: '', id: '' },
-      { en: 'S3 Bucket Policies do not govern local Amazon Redshift database table privileges.', id: 'S3 Bucket Policies tidak mengatur izin tabel SQL lokal di dalam Redshift.' }
+      { en: 'S3 bucket policies govern S3 object access and do not control internal SQL table grants inside Amazon Redshift.', id: 'S3 bucket policy hanya mengatur akses objek S3, bukan izin tabel SQL lokal di dalam Amazon Redshift.' }
     ],
     keywords: [
-      ['150 analysts in Amazon Redshift', 'kelola izin database Redshift rapi per peran', 'Redshift RBAC (GRANT ke roles/groups)'],
-      ['employee changes teams', 'cukup ubah assignment role user', 'Amazon Redshift RBAC']
+      ['150 analysts in Amazon Redshift across Finance, Sales, and Operations', '150 analis di Amazon Redshift lintas Finance, Sales, dan Operations', 'Kelola hak akses SQL Redshift skala besar -> Redshift RBAC'],
+      ['employee switches departments', 'karyawan pindah departemen', 'GRANT ke database roles lalu assign role ke user']
     ],
     tip: {
-      en: 'Manage Amazon Redshift database privileges cleanly at scale → GRANT to Roles (Redshift RBAC).',
-      id: 'Kelola izin database Amazon Redshift secara rapi → GRANT ke Roles (Redshift RBAC).'
+      en: 'Manage Amazon Redshift database permissions cleanly across teams -> Redshift RBAC (GRANT to roles).',
+      id: 'Kelola izin database Amazon Redshift rapi lintas tim -> Redshift RBAC (GRANT ke roles).'
     }
   },
   {
     id: 'dea-d4-09',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html',
     q: {
-      en: 'An engineering organization frequently spins up new analytics projects. Every AWS Glue job and S3 prefix is tagged with project=<name>, and each engineer’s IAM role carries a matching principal tag project=<name>. The security team wants ONE reusable custom IAM policy that automatically lets engineers access only resources matching their own project tag without editing the IAM policy for every new project. Which authorization model is this?',
-      id: 'Sebuah organisasi engineering sering membuat proyek analitik baru. Tiap job AWS Glue dan prefix S3 diberi tag project=<nama>, dan IAM role tiap engineer memiliki principal tag project=<nama> yang cocok. Tim keamanan menginginkan SATU custom IAM policy reusable yang otomatis mengizinkan engineer mengakses hanya resource yang tag proyeknya sama tanpa mengedit IAM policy setiap ada proyek baru. Model otorisasi apakah ini?'
+      en: 'An engineering group frequently launches new analytics initiatives. Every AWS Glue job and Amazon S3 prefix carries a project tag, and each engineer’s IAM role carries a matching principal tag. Security wants ONE reusable custom IAM policy granting access only to resources matching the engineer’s own tag without editing policies for new initiatives. Which authorization model is this?',
+      id: 'Sebuah grup engineering sering meluncurkan inisiatif analitik baru. Setiap job AWS Glue dan prefix Amazon S3 diberi tag project, dan IAM role tiap engineer membawa principal tag yang cocok. Tim keamanan menginginkan SATU custom IAM policy reusable yang memberi akses hanya ke resource dengan tag cocok tanpa mengedit policy saat inisiatif baru muncul. Model otorisasi apakah ini?'
     },
     options: [
-      { en: 'Discretionary Access Control via public bucket ACLs', id: 'Discretionary Access Control lewat bucket ACL publik' },
-      { en: 'Static IP allowlisting in Network ACLs', id: 'Allowlist IP statis di Network ACLs' },
-      { en: 'Role-Based Access Control (RBAC) using hard-coded resource ARNs per project', id: 'Role-Based Access Control (RBAC) dengan ARN resource ditulis manual per proyek' },
-      { en: 'Attribute-Based Access Control (ABAC) using IAM condition keys comparing aws:PrincipalTag/project to aws:ResourceTag/project', id: 'Attribute-Based Access Control (ABAC) memakai condition key IAM yang mencocokkan aws:PrincipalTag/project dengan aws:ResourceTag/project' }
+      { en: 'Role-Based Access Control (RBAC) with explicit resource ARNs listed per initiative', id: 'Role-Based Access Control (RBAC) dengan ARN resource eksplisit per inisiatif' },
+      { en: 'AWS Organizations Service Control Policies listing allowed Glue job ARNs per account', id: 'AWS Organizations Service Control Policies yang mendaftar ARN job Glue per akun' },
+      { en: 'VPC Endpoint Policies restricting S3 prefixes by subnet CIDR block per engineer', id: 'VPC Endpoint Policies yang membatasi prefix S3 berdasarkan blok CIDR subnet tiap engineer' },
+      { en: 'Attribute-Based Access Control (ABAC) comparing aws:PrincipalTag to aws:ResourceTag', id: 'Attribute-Based Access Control (ABAC) yang membandingkan aws:PrincipalTag dan aws:ResourceTag' }
     ],
     answer: 3,
     why: {
-      en: 'Attribute-Based Access Control (ABAC) in AWS IAM evaluates attributes (tags) dynamically using condition keys like aws:PrincipalTag and aws:ResourceTag, scaling cleanly across rapidly added projects with zero policy edits.',
-      id: 'Attribute-Based Access Control (ABAC) di AWS IAM mengevaluasi atribut (tag) secara dinamis lewat condition key aws:PrincipalTag dan aws:ResourceTag sehingga otomatis skalabel untuk proyek baru tanpa mengedit policy.'
+      en: 'Attribute-Based Access Control (ABAC) in AWS IAM dynamically compares user/role attributes (aws:PrincipalTag/project) against resource attributes (aws:ResourceTag/project), letting one reusable policy scale automatically as new tagged projects are created.',
+      id: 'Attribute-Based Access Control (ABAC) di AWS IAM membandingkan atribut pengguna/role (aws:PrincipalTag/project) dengan atribut resource (aws:ResourceTag/project) secara dinamis, sehingga satu policy reusable otomatis bekerja saat inisiatif bertag baru dibuat.'
     },
     wrong: [
-      { en: 'Public bucket ACLs expose data publicly and do not match principal tags.', id: 'Bucket ACL publik membuka data ke publik dan tidak mencocokkan tag principal.' },
-      { en: 'Network ACLs filter IP addresses and ports, not IAM principal/resource project tags.', id: 'Network ACL menyaring IP dan port, bukan tag proyek IAM.' },
-      { en: 'Hard-coding ARNs per project forces editing policies every time a new project launches—the exact bottleneck ABAC solves.', id: 'Menulis ARN manual per proyek mengharuskan edit policy tiap ada proyek baru—justru masalah yang diselesaikan ABAC.' },
+      { en: 'Listing explicit resource ARNs in RBAC requires modifying IAM policies every time a new initiative launches, violating the no-policy-edit requirement.', id: 'Mencantumkan ARN resource eksplisit di RBAC memaksa edit IAM policy tiap ada inisiatif baru, melanggar syarat tanpa edit policy.' },
+      { en: 'SCPs set maximum organization guardrails and never grant permissions on their own, nor do they replace dynamic tag-matching IAM policies.', id: 'SCP hanya menetapkan batas maksimum organisasi dan tidak pernah memberi izin sendiri.' },
+      { en: 'VPC Endpoint Policies filter by network path or bucket/principal conditions rather than automatically scaling per-engineer project tags.', id: 'VPC Endpoint Policies membatasi akses di jalur jaringan, bukan menyetarakan tag proyek tiap engineer secara dinamis.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['IAM role carries a matching principal tag project=<name>', 'cocokkan tag pengguna dengan tag resource', 'ABAC (aws:PrincipalTag = aws:ResourceTag)'],
-      ['without editing the IAM policy for every new project', 'skala izin dinamis tanpa edit policy', 'Attribute-Based Access Control (ABAC)']
+      ['IAM role carries a matching principal tag', 'IAM role tiap engineer membawa principal tag yang cocok', 'Cocokkan aws:PrincipalTag dengan aws:ResourceTag -> ABAC'],
+      ['without editing policies for new initiatives', 'tanpa mengedit policy saat inisiatif baru muncul', 'Attribute-Based Access Control (ABAC)']
     ],
     tip: {
-      en: 'Match IAM user/role tags to resource tags dynamically without editing policies → ABAC (aws:PrincipalTag / aws:ResourceTag).',
-      id: 'Cocokkan tag IAM role & resource secara dinamis tanpa edit policy → ABAC (aws:PrincipalTag / aws:ResourceTag).'
+      en: 'Dynamic IAM scaling matching principal tags to resource tags with zero policy edits -> ABAC (aws:PrincipalTag / aws:ResourceTag).',
+      id: 'Skala IAM dinamis mencocokkan tag principal & resource tanpa edit policy -> ABAC (aws:PrincipalTag / aws:ResourceTag).'
     }
   },
   {
     id: 'dea-d4-10',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html',
     q: {
-      en: 'A serverless AWS Lambda data pipeline needs to store 20 non-rotating configuration values (S3 target bucket names, batch thresholds, and one encrypted API token for an external partner that does NOT support automated key rotation) at the LOWEST cost. Which AWS service is the MOST cost-effective choice?',
-      id: 'Sebuah pipeline data serverless AWS Lambda perlu menyimpan 20 nilai konfigurasi yang tidak dirotasi (nama bucket S3 target, ambang batch, dan satu API token terenkripsi untuk mitra eksternal yang TIDAK mendukung rotasi kunci otomatis) dengan biaya TERENDAH. Layanan AWS mana yang PALING hemat biaya?'
+      en: 'A serverless AWS Lambda data pipeline must store 20 static configuration values—including S3 target bucket names, batch sizes, and one encrypted external partner API token that does not support automated rotation—at the LOWEST cost. Which AWS service is the MOST cost-effective choice?',
+      id: 'Sebuah pipeline data serverless AWS Lambda harus menyimpan 20 nilai konfigurasi statis, termasuk nama bucket S3 target, ukuran batch, dan satu API token mitra eksternal terenkripsi yang tidak mendukung rotasi otomatis, dengan biaya TERENDAH. Layanan AWS mana yang PALING hemat biaya?'
     },
     options: [
-      { en: 'AWS Systems Manager Parameter Store (Standard tier with SecureString encrypted via AWS KMS for the API token)', id: 'AWS Systems Manager Parameter Store (tier Standard dengan SecureString terenkripsi AWS KMS untuk API token)' },
-      { en: 'AWS Secrets Manager storing 20 separate secrets at per-secret monthly pricing', id: 'AWS Secrets Manager yang menyimpan 20 secret terpisah dengan biaya bulanan per secret' },
-      { en: 'AWS CloudHSM dedicated hardware cluster', id: 'Cluster hardware khusus AWS CloudHSM' },
-      { en: 'Amazon Redshift Provisioned RA3 table', id: 'Tabel Amazon Redshift Provisioned RA3' }
+      { en: 'AWS Systems Manager Parameter Store Standard tier using SecureString for the token', id: 'AWS Systems Manager Parameter Store tier Standard memakai SecureString untuk token' },
+      { en: 'AWS Secrets Manager storing 20 individual secrets billed monthly per secret', id: 'AWS Secrets Manager yang menyimpan 20 secret terpisah dengan tarif bulanan per secret' },
+      { en: 'AWS CloudHSM dedicated single-tenant cluster storing the 20 configuration strings', id: 'Cluster hardware khusus AWS CloudHSM yang menyimpan 20 string konfigurasi' },
+      { en: 'Amazon DynamoDB Provisioned table encrypted with a customer managed KMS key', id: 'Tabel Amazon DynamoDB Provisioned yang dienkripsi memakai customer managed KMS key' }
     ],
     answer: 0,
     why: {
-      en: 'SSM Parameter Store Standard tier stores up to 10,000 parameters—including KMS-encrypted SecureString values—at no per-parameter storage charge, making it far cheaper than Secrets Manager when automated rotation is not required.',
-      id: 'SSM Parameter Store tier Standard menyimpan hingga 10.000 parameter—termasuk SecureString terenkripsi KMS—tanpa biaya bulanan per parameter, jauh lebih hemat dibanding Secrets Manager bila tidak butuh rotasi otomatis.'
+      en: 'AWS Systems Manager Parameter Store Standard tier stores up to 10,000 parameters—including AWS KMS-encrypted SecureString values for the API token—at zero monthly storage cost, making it much cheaper than Secrets Manager when built-in automated rotation is not needed.',
+      id: 'AWS Systems Manager Parameter Store tier Standard menyimpan hingga 10.000 parameter (termasuk nilai SecureString terenkripsi AWS KMS untuk API token) tanpa biaya penyimpanan bulanan, jauh lebih hemat dibanding Secrets Manager ketika rotasi otomatis tidak diperlukan.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Secrets Manager charges per secret per month and is best reserved for credentials needing built-in automated rotation.', id: 'Secrets Manager menagih biaya bulanan per secret sehingga lebih pas untuk kredensial yang butuh rotasi otomatis.' },
-      { en: 'CloudHSM is an expensive dedicated hardware HSM appliance, complete overkill for 20 config strings.', id: 'CloudHSM adalah perangkat keras HSM khusus yang sangat mahal untuk 20 parameter konfigurasi.' },
-      { en: 'Redshift RA3 is an analytical data warehouse, not a serverless config/secret store.', id: 'Redshift RA3 adalah data warehouse, bukan penyimpan konfigurasi/secret.' }
+      { en: 'AWS Secrets Manager charges a monthly per-secret fee for every stored secret, which is unnecessary when automated rotation is not required.', id: 'AWS Secrets Manager mengenakan tarif bulanan per secret sehingga lebih mahal ketika tidak memerlukan rotasi otomatis.' },
+      { en: 'AWS CloudHSM is an expensive dedicated hardware appliance built for strict HSM compliance rather than storing 20 pipeline config values.', id: 'AWS CloudHSM adalah perangkat keras HSM khusus yang mahal, jauh berlebihan untuk 20 parameter konfigurasi.' },
+      { en: 'Provisioned DynamoDB incurs ongoing RCU/WCU charges and lacks built-in hierarchical configuration parameter management.', id: 'DynamoDB Provisioned menimbulkan biaya RCU/WCU berkelanjutan dan bukan layanan manajemen parameter konfigurasi.' }
     ],
     keywords: [
-      ['does NOT support automated key rotation', 'tidak butuh rotasi otomatis', 'SSM Parameter Store (SecureString)'],
-      ['at the LOWEST cost', 'hemat biaya tanpa tarif per secret bulanan', 'AWS Systems Manager Parameter Store Standard']
+      ['does not support automated rotation', 'tidak mendukung rotasi otomatis', 'Config & token terenkripsi tanpa rotasi -> SSM Parameter Store'],
+      ['at the LOWEST cost', 'dengan biaya TERENDAH', 'Parameter Store Standard tier gratis biaya simpan + SecureString KMS']
     ],
     tip: {
-      en: 'Need auto-rotation → Secrets Manager. Encrypted static API token/config at lowest cost → SSM Parameter Store (SecureString).',
-      id: 'Butuh rotasi otomatis → Secrets Manager. Config/token terenkripsi termurah tanpa rotasi → SSM Parameter Store (SecureString).'
+      en: 'Auto-rotating DB secrets -> Secrets Manager. Lowest-cost encrypted static API tokens & config -> SSM Parameter Store Standard (SecureString).',
+      id: 'Secret DB dengan rotasi otomatis -> Secrets Manager. Token statis & config terenkripsi termurah -> SSM Parameter Store Standard (SecureString).'
     }
   },
   {
     id: 'dea-d4-11',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/t_ddm.html',
     q: {
-      en: 'In Amazon Redshift, a customers table contains sensitive credit_card and email columns. Finance auditors need to see full values, while support analysts querying the exact same table must automatically see masked values (e.g., XXXX-XXXX-XXXX-1234) at query time without duplicating tables or maintaining multiple ETL copies. Which Redshift feature solves this?',
-      id: 'Di Amazon Redshift, tabel customers berisi kolom sensitif credit_card dan email. Auditor keuangan harus melihat nilai penuh, sedangkan analis support yang men-query tabel yang sama persis harus otomatis melihat nilai tersamarkan (mis. XXXX-XXXX-XXXX-1234) saat query tanpa menggandakan tabel atau memelihara banyak salinan ETL. Fitur Redshift mana yang menyelesaikan ini?'
+      en: 'In Amazon Redshift, a customers table contains sensitive credit_card and email columns. Finance auditors must see full unmasked values, while support analysts querying the same table must automatically see obfuscated values at query time without duplicating tables or running extra ETL jobs. Which Redshift feature solves this?',
+      id: 'Di Amazon Redshift, tabel customers berisi kolom sensitif credit_card dan email. Auditor keuangan harus melihat nilai asli penuh, sedangkan analis support yang men-query tabel yang sama harus otomatis melihat nilai tersamarkan saat query tanpa menggandakan tabel atau menjalankan job ETL tambahan. Fitur Redshift mana yang menyelesaikan ini?'
     },
     options: [
-      { en: 'Amazon Redshift UNLOAD to separate S3 buckets', id: 'Amazon Redshift UNLOAD ke bucket S3 terpisah' },
-      { en: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY attached to Redshift roles)', id: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY yang dipasang ke role Redshift)' },
-      { en: 'Amazon Redshift Concurrency Scaling', id: 'Amazon Redshift Concurrency Scaling' },
-      { en: 'Amazon Redshift VACUUM DELETE ONLY', id: 'Amazon Redshift VACUUM DELETE ONLY' }
+      { en: 'Amazon Redshift UNLOAD writing scrubbed Parquet copies into separate S3 buckets', id: 'Amazon Redshift UNLOAD yang menulis salinan Parquet tersaring ke bucket S3 terpisah' },
+      { en: 'Amazon Redshift Dynamic Data Masking attaching masking policies to Redshift roles', id: 'Amazon Redshift Dynamic Data Masking yang memasang kebijakan masking ke role Redshift' },
+      { en: 'Amazon Redshift Column-Level Access Control revoking SELECT on the customers table', id: 'Amazon Redshift Column-Level Access Control yang mencabut SELECT pada tabel customers' },
+      { en: 'Amazon Redshift Data Sharing exposing the customers table to a second workgroup', id: 'Amazon Redshift Data Sharing yang mengekspos tabel customers ke workgroup kedua' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon Redshift Dynamic Data Masking applies role-based masking policies dynamically at query time—returning clear values to authorized roles and masked/hashed/null values to restricted roles from one single table.',
-      id: 'Amazon Redshift Dynamic Data Masking menerapkan kebijakan penyamaran berbasis role secara dinamis saat query—menampilkan nilai asli ke role berwenang dan nilai tersamarkan/hash/null ke role terbatas dari satu tabel yang sama.'
+      en: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY / ATTACH MASKING POLICY) dynamically masks, hashes, or partially obscures sensitive columns at query time based on the caller’s Redshift role—serving full values to auditors and masked strings to support analysts from a single table.',
+      id: 'Amazon Redshift Dynamic Data Masking (CREATE MASKING POLICY / ATTACH MASKING POLICY) menyamarkan, me-hash, atau mengaburkan kolom sensitif secara dinamis saat query berdasarkan role Redshift, menyajikan nilai penuh ke auditor dan nilai tersamarkan ke analis support dari satu tabel saja.'
     },
     wrong: [
-      { en: 'UNLOAD duplicates data into S3 rather than dynamically masking live Redshift table columns.', id: 'UNLOAD menggandakan data ke S3, bukan menyamarkan kolom tabel Redshift secara dinamis.' },
+      { en: 'Unloading scrubbed copies to separate S3 buckets duplicates data and adds ETL maintenance, violating the zero-duplication requirement.', id: 'Melakukan UNLOAD salinan ke bucket S3 terpisah menggandakan data dan menambah beban ETL, melanggar syarat tanpa duplikasi.' },
       { en: '', id: '' },
-      { en: 'Concurrency Scaling adds compute capacity for read bursts; it does not mask sensitive columns.', id: 'Concurrency Scaling menambah kapasitas baca, tidak menyamarkan kolom sensitif.' },
-      { en: 'VACUUM DELETE ONLY reclaims deleted disk blocks and does not mask column values.', id: 'VACUUM DELETE ONLY hanya merebut kembali ruang disk terhapus.' }
+      { en: 'Revoking SELECT blocks support analysts from querying those columns entirely instead of returning masked values like last-4 digits.', id: 'Mencabut izin SELECT memblokir akses kolom sepenuhnya alih-alih menampilkan nilai tersamarkan.' },
+      { en: 'Redshift Data Sharing shares live read access across workgroups; by itself it does not mask sensitive column values per role.', id: 'Redshift Data Sharing hanya berbagi akses baca lintas workgroup dan tidak menyamarkan isi kolom sensitif per role.' }
     ],
     keywords: [
-      ['automatically see masked values', 'penyamaran kolom dinamis saat query', 'Amazon Redshift Dynamic Data Masking'],
-      ['without duplicating tables', 'satu tabel, beda tampilan sesuai role', 'Redshift Dynamic Data Masking (CREATE MASKING POLICY)']
+      ['automatically see obfuscated values at query time', 'otomatis melihat nilai tersamarkan saat query', 'Penyamaran kolom dinamis per role -> Redshift Dynamic Data Masking'],
+      ['without duplicating tables', 'tanpa menggandakan tabel', 'CREATE MASKING POLICY + ATTACH ke role Redshift']
     ],
     tip: {
-      en: 'Mask sensitive Redshift columns dynamically per role with zero table copies → Amazon Redshift Dynamic Data Masking.',
-      id: 'Samarkan kolom sensitif Redshift secara dinamis per role tanpa duplikasi tabel → Amazon Redshift Dynamic Data Masking.'
+      en: 'Dynamically obfuscate sensitive Redshift columns per role with zero table copies -> Redshift Dynamic Data Masking.',
+      id: 'Samarkan kolom sensitif Redshift secara dinamis per role tanpa salin tabel -> Redshift Dynamic Data Masking.'
     }
   },
   {
     id: 'dea-d4-12',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html',
     q: {
-      en: 'Account A owns an Amazon S3 data lake bucket encrypted with a customer-managed AWS KMS key (SSE-KMS). An analytics AWS Glue job running in Account B has been granted S3 bucket policy access and an IAM role allowing s3:GetObject and kms:Decrypt, yet the job STILL fails with AccessDenied when reading encrypted objects. What is missing?',
-      id: 'Akun A memiliki bucket data lake Amazon S3 yang dienkripsi memakai customer-managed AWS KMS key (SSE-KMS). Sebuah job analitik AWS Glue di Akun B sudah diberi akses S3 bucket policy dan IAM role yang mengizinkan s3:GetObject dan kms:Decrypt, tetapi job tersebut TETAP gagal dengan AccessDenied saat membaca objek terenkripsi. Apa yang kurang?'
+      en: 'Account A owns an Amazon S3 data lake bucket encrypted with a customer managed AWS KMS key using SSE-KMS. An AWS Glue job in Account B already has S3 bucket policy access and an IAM role allowing s3:GetObject and kms:Decrypt, yet the job fails with AccessDenied when reading encrypted objects. What is missing?',
+      id: 'Akun A memiliki bucket data lake Amazon S3 yang dienkripsi memakai customer managed AWS KMS key dengan SSE-KMS. Sebuah job AWS Glue di Akun B sudah mendapat akses S3 bucket policy dan IAM role yang mengizinkan s3:GetObject dan kms:Decrypt, namun job tetap gagal AccessDenied saat membaca objek terenkripsi. Apa yang kurang?'
     },
     options: [
-      { en: 'Enabling S3 Transfer Acceleration on the bucket in Account A', id: 'Mengaktifkan S3 Transfer Acceleration pada bucket di Akun A' },
-      { en: 'Changing the S3 storage class to S3 Standard-IA', id: 'Mengubah kelas penyimpanan S3 ke S3 Standard-IA' },
-      { en: 'Updating the AWS KMS Key Policy in Account A to explicitly grant Account B (or its Glue IAM role) permission to use kms:Decrypt on that KMS key', id: 'Memperbarui AWS KMS Key Policy di Akun A agar secara eksplisit mengizinkan Akun B (atau IAM role Glue-nya) memakai kms:Decrypt pada kunci KMS tersebut' },
-      { en: 'Creating a second unrelated KMS key inside Account B', id: 'Membuat kunci KMS kedua yang tidak terkait di dalam Akun B' }
+      { en: 'Enabling Amazon S3 Bucket Keys on the encrypted data lake bucket in Account A', id: 'Mengaktifkan Amazon S3 Bucket Keys pada bucket data lake terenkripsi di Akun A' },
+      { en: 'Adding an AWS KMS Key Policy statement in Account B granting kms:Decrypt to Account A', id: 'Menambahkan pernyataan AWS KMS Key Policy di Akun B yang memberi kms:Decrypt ke Akun A' },
+      { en: 'Updating the AWS KMS Key Policy in Account A to allow Account B kms:Decrypt', id: 'Memperbarui AWS KMS Key Policy di Akun A agar mengizinkan Akun B kms:Decrypt' },
+      { en: 'Switching the S3 bucket default encryption from SSE-KMS to SSE-S3 inside Account B', id: 'Mengubah enkripsi default bucket S3 dari SSE-KMS ke SSE-S3 dari dalam Akun B' }
     ],
     answer: 2,
     why: {
-      en: 'Cross-account AWS KMS access requires explicit permission on BOTH sides: the KMS Key Policy in the key-owning account (Account A) AND the IAM policy in the calling account (Account B). An IAM policy in Account B alone is never sufficient.',
-      id: 'Akses AWS KMS lintas akun WAJIB diizinkan di DUA sisi: KMS Key Policy pada akun pemilik kunci (Akun A) DAN IAM policy pada akun pemanggil (Akun B). IAM policy di Akun B saja tidak pernah cukup.'
+      en: 'Cross-account AWS KMS usage requires explicit authorization on BOTH sides: the KMS Key Policy in the key-owning account (Account A) AND the IAM policy in the calling account (Account B). Updating Account A’s KMS Key Policy to allow Account B’s Glue role fixes the AccessDenied error.',
+      id: 'Penggunaan AWS KMS lintas akun wajib mendapat izin eksplisit di DUA sisi: KMS Key Policy di akun pemilik kunci (Akun A) DAN IAM policy di akun pemanggil (Akun B). Memperbarui KMS Key Policy di Akun A untuk mengizinkan role Glue Akun B langsung memperbaiki error AccessDenied.'
     },
     wrong: [
-      { en: 'S3 Transfer Acceleration does not affect KMS cryptographic authorization.', id: 'S3 Transfer Acceleration tidak berpengaruh pada izin dekripsi KMS.' },
-      { en: 'Storage class has nothing to do with cross-account KMS AccessDenied errors.', id: 'Kelas penyimpanan S3 tidak ada kaitannya dengan error AccessDenied KMS lintas akun.' },
+      { en: 'S3 Bucket Keys reduce KMS API request costs; they do not bypass cross-account KMS Key Policy permissions.', id: 'S3 Bucket Keys hanya menghemat biaya panggilan API KMS, tidak melewati kewajiban izin di KMS Key Policy lintas akun.' },
+      { en: 'The KMS key belongs to Account A, not Account B, so editing a key policy in Account B has no effect on Account A’s key.', id: 'Kunci KMS dimiliki oleh Akun A bukan Akun B, sehingga mengubah key policy di Akun B tidak berpengaruh.' },
       { en: '', id: '' },
-      { en: 'A new key in Account B cannot decrypt objects already encrypted by Account A’s KMS key.', id: 'Kunci baru di Akun B tidak bisa mendekripsi objek yang sudah dienkripsi kunci KMS Akun A.' }
+      { en: 'Account B cannot change Account A’s bucket encryption, and changing default encryption does not re-encrypt existing SSE-KMS objects.', id: 'Akun B tidak bisa mengubah enkripsi bucket Akun A, dan mengganti enkripsi default tidak mendekripsi objek SSE-KMS yang sudah ada.' }
     ],
     keywords: [
-      ['Account A owns an Amazon S3 data lake bucket encrypted with a customer-managed AWS KMS key', 'enkripsi SSE-KMS lintas akun', 'Wajib izinkan di KMS Key Policy (Akun A) + IAM Policy (Akun B)'],
-      ['STILL fails with AccessDenied', 'kurang izin di sisi pemilik kunci KMS', 'Update KMS Key Policy di Akun A']
+      ['Account A owns an Amazon S3 data lake bucket encrypted with a customer managed AWS KMS key', 'Akun A memiliki bucket data lake Amazon S3 yang dienkripsi memakai customer managed AWS KMS key', 'Akses KMS lintas akun wajib izin di dua sisi'],
+      ['IAM role allowing s3:GetObject and kms:Decrypt, yet the job fails with AccessDenied', 'IAM role yang mengizinkan s3:GetObject dan kms:Decrypt, namun job tetap gagal AccessDenied', 'Kurang izin di KMS Key Policy Akun A']
     ],
     tip: {
-      en: 'Cross-account AWS KMS decryption ALWAYS requires BOTH: KMS Key Policy (key owner account) + IAM Policy (caller account).',
-      id: 'Dekripsi AWS KMS lintas akun SELALU wajib keduanya: KMS Key Policy (akun pemilik kunci) + IAM Policy (akun pemanggil).'
+      en: 'Cross-account SSE-KMS decryption ALWAYS needs BOTH: KMS Key Policy (key owner account) + IAM Policy (caller account).',
+      id: 'Dekripsi SSE-KMS lintas akun SELALU wajib keduanya: KMS Key Policy (akun pemilik kunci) + IAM Policy (akun pemanggil).'
     }
   },
   {
     id: 'dea-d4-13',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/detect-PII.html',
     q: {
-      en: 'During an AWS Glue Spark ETL job that processes raw customer support exports into a shared analytics zone in Amazon S3, any detected credit card numbers, SSNs, or phone numbers must be automatically redacted or hashed before writing the output Parquet files. Which built-in AWS Glue feature handles this directly inside the ETL job?',
-      id: 'Di dalam job AWS Glue Spark ETL yang memproses ekspor customer support mentah ke zona analitik bersama di Amazon S3, setiap nomor kartu kredit, SSN, atau nomor telepon yang terdeteksi harus otomatis disensor (redact) atau di-hash sebelum menulis file Parquet output. Fitur bawaan AWS Glue mana yang menangani ini langsung di dalam job ETL?'
+      en: 'During an AWS Glue Spark ETL job that transforms customer support exports into a shared Amazon S3 analytics zone, any credit card numbers, SSNs, or phone numbers found in the data must be automatically redacted or hashed inline before writing output Parquet files. Which built-in AWS Glue feature handles this inside the ETL job?',
+      id: 'Saat job AWS Glue Spark ETL mengolah ekspor customer support ke zona analitik Amazon S3 bersama, setiap nomor kartu kredit, SSN, atau nomor telepon yang ditemukan dalam data harus otomatis disensor atau di-hash langsung sebelum menulis file Parquet output. Fitur bawaan AWS Glue mana yang menangani ini di dalam job ETL?'
     },
     options: [
-      { en: 'AWS Glue Job Bookmarks', id: 'AWS Glue Job Bookmarks' },
-      { en: 'AWS Glue Custom Grok Classifier', id: 'AWS Glue Custom Grok Classifier' },
-      { en: 'AWS Glue Partition Indexing', id: 'AWS Glue Partition Indexing' },
-      { en: 'AWS Glue Detect PII transform (DetectSensitiveData) configured to redact, replace, or hash detected PII entities during ETL', id: 'Transformasi AWS Glue Detect PII (DetectSensitiveData) yang dikonfigurasi untuk me-redact, mengganti, atau me-hash entitas PII terdeteksi selama ETL' }
+      { en: 'AWS Glue Job Bookmarks filtering sensitive S3 prefixes automatically', id: 'AWS Glue Job Bookmarks yang menyaring prefix S3 sensitif secara otomatis' },
+      { en: 'AWS Glue Data Quality DQDL rules redacting matching column patterns', id: 'Aturan DQDL AWS Glue Data Quality yang menyensor pola kolom yang cocok' },
+      { en: 'AWS Glue Schema Registry validating credit card fields in Avro schemas', id: 'AWS Glue Schema Registry yang memvalidasi kolom kartu kredit di skema Avro' },
+      { en: 'AWS Glue Detect PII transform redacting or hashing sensitive entities', id: 'Transformasi AWS Glue Detect PII yang menyensor atau me-hash entitas sensitif' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Glue includes built-in PII detection transforms (DetectSensitiveData / Detect PII in Glue Studio and PySpark) that identify sensitive entities (SSNs, credit cards, emails, phone numbers) and redact or mask them inline before writing curated data.',
-      id: 'AWS Glue memiliki transformasi bawaan PII detection (DetectSensitiveData / Detect PII di Glue Studio & PySpark) untuk mendeteksi entitas sensitif (SSN, kartu kredit, email, telepon) dan langsung me-redact atau menyamarkannya saat ETL.'
+      en: 'AWS Glue’s built-in Detect PII (DetectSensitiveData) transform identifies sensitive entities such as credit cards, SSNs, emails, and phone numbers inside Spark ETL jobs and can redact, replace, or hash them inline before writing output Parquet files.',
+      id: 'Transformasi bawaan AWS Glue Detect PII (DetectSensitiveData) mengenali entitas sensitif seperti kartu kredit, SSN, email, dan nomor telepon langsung di dalam job Spark ETL serta menyensor, mengganti, atau me-hash nilainya sebelum menulis file Parquet output.'
     },
     wrong: [
-      { en: 'Job Bookmarks track incremental file processing state; they do not detect or mask PII.', id: 'Job Bookmarks hanya melacak file yang sudah diproses, bukan mendeteksi/menyensor PII.' },
-      { en: 'Custom Grok Classifiers parse log schemas during crawling, not inline PII redaction.', id: 'Custom Grok Classifier hanya mem-parsing skema saat crawling, bukan menyensor PII.' },
-      { en: 'Partition Indexing speeds up Glue Catalog partition filtering and does not inspect column contents for PII.', id: 'Partition Indexing mempercepat filter partisi katalog, bukan mendeteksi PII.' },
+      { en: 'Glue Job Bookmarks track already-processed files for incremental runs; they never inspect or redact PII contents.', id: 'Glue Job Bookmarks hanya melacak file yang sudah diproses secara inkremental, tidak mendeteksi atau menyensor PII.' },
+      { en: 'Glue Data Quality evaluates pass/fail quality metrics and rules; it does not perform entity-level PII redaction or hashing.', id: 'Glue Data Quality mengevaluasi aturan lulus/gagal kualitas data, bukan melakukan penyensoran atau hashing PII level entitas.' },
+      { en: 'Glue Schema Registry governs streaming schema evolution compatibility, not inline PII masking during batch Spark ETL.', id: 'Glue Schema Registry mengatur kompatibilitas evolusi skema streaming, bukan penyamaran PII inline di batch Spark ETL.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['credit card numbers, SSNs, or phone numbers must be automatically redacted or hashed', 'deteksi & masking PII inline saat ETL', 'AWS Glue Detect PII transform'],
-      ['inside the ETL job', 'transformasi bawaan Glue Studio / Spark', 'AWS Glue PII Detection (DetectSensitiveData)']
+      ['credit card numbers, SSNs, or phone numbers found in the data must be automatically redacted or hashed', 'nomor kartu kredit, SSN, atau nomor telepon yang ditemukan dalam data harus otomatis disensor atau di-hash', 'Deteksi & masking PII inline di Glue Spark -> Detect PII transform'],
+      ['inside the ETL job', 'di dalam job ETL', 'AWS Glue Detect PII (DetectSensitiveData)']
     ],
     tip: {
-      en: 'Inline PII detection & redaction/hashing during Spark ETL → AWS Glue Detect PII transform (or DataBrew PII recipes for no-code).',
-      id: 'Deteksi & redaksi/hashing PII inline saat ETL Spark → AWS Glue Detect PII transform (atau DataBrew untuk no-code).'
+      en: 'Inline PII detection and redaction/hashing inside Glue Spark ETL -> AWS Glue Detect PII (DetectSensitiveData).',
+      id: 'Deteksi & redaksi/hashing PII inline di dalam Glue Spark ETL -> AWS Glue Detect PII (DetectSensitiveData).'
     }
   },
   {
     id: 'dea-d4-14',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html',
     q: {
-      en: 'A compliance policy mandates that ALL traffic accessing an Amazon S3 data lake bucket must be encrypted in transit over HTTPS/TLS, and any unencrypted HTTP request must be rejected automatically—even if an IAM role otherwise allows s3:GetObject. How should the data engineer enforce this?',
-      id: 'Kebijakan kepatuhan mewajibkan SELURUH trafik yang mengakses bucket data lake Amazon S3 terenkripsi saat transit lewat HTTPS/TLS, dan permintaan HTTP tanpa enkripsi harus otomatis ditolak—meskipun IAM role sebenarnya mengizinkan s3:GetObject. Bagaimana data engineer menegakkannya?'
+      en: 'A compliance mandate requires all requests accessing an Amazon S3 data lake bucket to use HTTPS/TLS in transit, automatically rejecting any unencrypted HTTP request even when an IAM role otherwise grants s3:GetObject. How should the data engineer enforce this?',
+      id: 'Sebuah aturan kepatuhan mewajibkan semua permintaan yang mengakses bucket data lake Amazon S3 memakai HTTPS/TLS saat transit, serta otomatis menolak permintaan HTTP tanpa enkripsi meskipun IAM role sebenarnya memberi izin s3:GetObject. Bagaimana data engineer menegakkannya?'
     },
     options: [
-      { en: 'Add a Deny statement to the S3 bucket policy with the condition {"Bool": {"aws:SecureTransport": "false"}}.', id: 'Tambahkan pernyataan Deny pada S3 bucket policy dengan kondisi {"Bool": {"aws:SecureTransport": "false"}}.' },
-      { en: 'Enable SSE-KMS default encryption on the S3 bucket, which automatically blocks plaintext HTTP requests.', id: 'Aktifkan enkripsi default SSE-KMS pada bucket S3 agar permintaan HTTP plaintext otomatis diblokir.' },
-      { en: 'Turn on S3 Versioning and S3 Access Logging.', id: 'Aktifkan S3 Versioning dan S3 Access Logging.' },
-      { en: 'Attach an S3 Lifecycle rule moving HTTP requests to Glacier.', id: 'Pasang aturan S3 Lifecycle untuk memindahkan request HTTP ke Glacier.' }
+      { en: 'Add an S3 bucket policy Deny statement with condition aws:SecureTransport set to false.', id: 'Tambahkan pernyataan Deny pada S3 bucket policy dengan kondisi aws:SecureTransport bernilai false.' },
+      { en: 'Enable default SSE-KMS encryption on the S3 bucket so plaintext HTTP calls are rejected.', id: 'Aktifkan enkripsi default SSE-KMS pada bucket S3 agar panggilan HTTP plaintext ditolak.' },
+      { en: 'Enable S3 Block Public Access on the bucket to force TLS on every IAM role request.', id: 'Aktifkan S3 Block Public Access pada bucket untuk memaksa TLS pada setiap request IAM role.' },
+      { en: 'Configure an AWS WAF web ACL directly on the S3 bucket to reject unencrypted HTTP.', id: 'Konfigurasikan web ACL AWS WAF langsung pada bucket S3 untuk menolak HTTP tanpa enkripsi.' }
     ],
     answer: 0,
     why: {
-      en: 'An explicit Deny in the S3 bucket policy when aws:SecureTransport is false overrides any Allow policy and guarantees that all unencrypted HTTP traffic is rejected while HTTPS/TLS traffic succeeds.',
-      id: 'Pernyataan Explicit Deny pada S3 bucket policy saat aws:SecureTransport bernilai false selalu mengalahkan Allow mana pun dan menjamin seluruh request HTTP tak terenkripsi ditolak sementara HTTPS/TLS lolos.'
+      en: 'An explicit Deny in the S3 bucket policy conditioned on Bool {"aws:SecureTransport": "false"} overrides any IAM Allow policy and rejects every unencrypted HTTP request while permitting HTTPS/TLS traffic.',
+      id: 'Explicit Deny pada S3 bucket policy dengan kondisi Bool {"aws:SecureTransport": "false"} selalu mengalahkan IAM Allow mana pun sehingga menolak setiap request HTTP tanpa enkripsi dan hanya meloloskan trafik HTTPS/TLS.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'SSE-KMS encrypts data at rest on S3 disks; it does NOT block unencrypted HTTP requests in transit.', id: 'SSE-KMS hanya mengenkripsi data at rest di disk S3 dan TIDAK memblokir request HTTP tanpa TLS.' },
-      { en: 'Versioning and access logging do not enforce TLS encryption in transit.', id: 'Versioning dan access logging tidak memaksakan enkripsi TLS saat transit.' },
-      { en: 'S3 Lifecycle manages object storage classes, not HTTP/TLS transport enforcement.', id: 'S3 Lifecycle mengelola kelas penyimpanan objek, bukan enkripsi transport HTTP/TLS.' }
+      { en: 'SSE-KMS encrypts objects at rest on S3 storage disks; it does not block unencrypted HTTP requests in transit.', id: 'SSE-KMS hanya mengenkripsi objek at rest di penyimpanan S3 dan tidak memblokir request HTTP tanpa TLS saat transit.' },
+      { en: 'S3 Block Public Access prevents public bucket policies and ACLs; it does not reject HTTP requests made by authenticated IAM roles.', id: 'S3 Block Public Access mencegah akses publik, bukan menolak request HTTP dari IAM role terautentikasi.' },
+      { en: 'AWS WAF attaches to CloudFront, ALB, or API Gateway—not directly to an Amazon S3 bucket.', id: 'AWS WAF dipasang ke CloudFront, ALB, atau API Gateway, tidak dapat dipasang langsung ke bucket Amazon S3.' }
     ],
     keywords: [
-      ['encrypted in transit over HTTPS/TLS', 'wajib HTTPS/TLS ke bucket S3', 'S3 bucket policy Deny aws:SecureTransport = false'],
-      ['unencrypted HTTP request must be rejected automatically', 'tolak HTTP meski IAM mengizinkan', 'Explicit Deny aws:SecureTransport: false']
+      ['use HTTPS/TLS in transit', 'memakai HTTPS/TLS saat transit', 'Enkripsi in-transit S3 -> bucket policy Deny aws:SecureTransport = false'],
+      ['rejecting any unencrypted HTTP request even when an IAM role otherwise grants s3:GetObject', 'menolak permintaan HTTP tanpa enkripsi meskipun IAM role sebenarnya memberi izin s3:GetObject', 'Explicit Deny selalu menang atas IAM Allow']
     ],
     tip: {
-      en: 'Enforce HTTPS-only in transit on S3 → Bucket Policy Explicit Deny when aws:SecureTransport = false.',
-      id: 'Paksa hanya HTTPS saat transit ke S3 → Bucket Policy Explicit Deny saat aws:SecureTransport = false.'
+      en: 'Enforce HTTPS/TLS-only in transit on S3 -> Bucket Policy Explicit Deny when aws:SecureTransport is false.',
+      id: 'Paksa hanya HTTPS/TLS saat transit ke S3 -> Bucket Policy Explicit Deny saat aws:SecureTransport = false.'
     }
   },
   {
     id: 'dea-d4-15',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html',
     q: {
-      en: 'A strict defense regulation requires sensitive payloads produced on-premises to be encrypted BEFORE leaving the client application (before transit) using customer-controlled cryptographic libraries, AND requires that AWS Glue job bookmarks, temporary S3 shuffle outputs, and CloudWatch job logs are encrypted at rest with AWS KMS. Which combination satisfies both requirements?',
-      id: 'Regulasi pertahanan yang ketat mewajibkan payload sensitif dari on-premises dienkripsi SEBELUM meninggalkan aplikasi klien (before transit) memakai library kriptografi kendali pelanggan, DAN mewajibkan Glue job bookmarks, output S3, serta log CloudWatch Glue terenkripsi at rest memakai AWS KMS. Kombinasi mana yang memenuhi kedua syarat?'
+      en: 'A defense regulation requires sensitive files created on-premises to be encrypted before leaving the client application using customer-controlled libraries, and requires AWS Glue job bookmarks, S3 outputs, and CloudWatch job logs to be encrypted at rest with AWS KMS. Which combination satisfies both mandates?',
+      id: 'Sebuah regulasi pertahanan mewajibkan file sensitif dari on-premises dienkripsi sebelum meninggalkan aplikasi klien memakai library kendali pelanggan, dan mewajibkan AWS Glue job bookmarks, output S3, serta log job CloudWatch terenkripsi at rest memakai AWS KMS. Kombinasi mana yang memenuhi kedua mandat?'
     },
     options: [
-      { en: 'Upload plaintext files over HTTP and rely solely on default SSE-S3.', id: 'Unggah file plaintext lewat HTTP dan hanya mengandalkan SSE-S3 default.' },
-      { en: 'Use client-side encryption (e.g., AWS Encryption SDK / S3 Client-Side Encryption) before uploading from on-premises, and attach an AWS Glue Security Configuration enabling KMS encryption for S3 data, job bookmarks, and CloudWatch logs.', id: 'Gunakan client-side encryption (mis. AWS Encryption SDK / S3 Client-Side Encryption) sebelum upload dari on-premises, lalu pasang AWS Glue Security Configuration yang mengaktifkan enkripsi KMS untuk data S3, job bookmarks, dan log CloudWatch.' },
-      { en: 'Store plaintext payloads in Amazon SQS and enable S3 Versioning.', id: 'Simpan payload plaintext di Amazon SQS dan aktifkan S3 Versioning.' },
-      { en: 'Enable Amazon CloudFront caching in front of the on-premises server.', id: 'Aktifkan caching Amazon CloudFront di depan server on-premises.' }
+      { en: 'Upload files over HTTPS with default SSE-S3 and enable KMS encryption on CloudWatch only.', id: 'Unggah file lewat HTTPS dengan SSE-S3 default lalu aktifkan enkripsi KMS pada CloudWatch saja.' },
+      { en: 'Apply S3 Client-Side Encryption locally and attach an AWS Glue Security Configuration.', id: 'Terapkan S3 Client-Side Encryption secara lokal lalu pasang AWS Glue Security Configuration.' },
+      { en: 'Enable SSE-KMS on the S3 landing bucket for client uploads and store bookmarks in DynamoDB.', id: 'Aktifkan SSE-KMS pada bucket landing S3 untuk unggahan klien lalu simpan bookmark di DynamoDB.' },
+      { en: 'Encrypt files with TLS in transit over Direct Connect and enable S3 Versioning on outputs.', id: 'Enkripsi file dengan TLS saat transit lewat Direct Connect lalu aktifkan S3 Versioning pada output.' }
     ],
     answer: 1,
     why: {
-      en: 'Client-Side Encryption encrypts data before transit (before leaving the client/on-prem host), and an AWS Glue Security Configuration centrally enforces AWS KMS encryption across Glue S3 outputs, job bookmarks, and CloudWatch logs.',
-      id: 'Client-Side Encryption mengenkripsi data sebelum transit (sebelum keluar dari aplikasi klien/on-prem), sementara AWS Glue Security Configuration menegakkan enkripsi KMS secara terpusat untuk output S3, job bookmarks, dan log CloudWatch Glue.'
+      en: 'Client-Side Encryption (such as Amazon S3 Client-Side Encryption or AWS Encryption SDK) encrypts data before transit prior to leaving the on-premises application, and an AWS Glue Security Configuration enforces AWS KMS encryption uniformly across Glue S3 data, job bookmarks, and CloudWatch logs.',
+      id: 'Client-Side Encryption (seperti S3 Client-Side Encryption atau AWS Encryption SDK) mengenkripsi data sebelum transit sebelum keluar dari aplikasi on-premises, sementara AWS Glue Security Configuration menegakkan enkripsi AWS KMS serentak pada output S3, job bookmarks, dan log CloudWatch Glue.'
     },
     wrong: [
-      { en: 'Uploading plaintext over HTTP violates both before-transit and in-transit encryption mandates, and SSE-S3 does not encrypt Glue bookmarks or CloudWatch logs.', id: 'Upload plaintext via HTTP melanggar syarat enkripsi sebelum & saat transit, dan SSE-S3 tidak mengenkripsi bookmark/log Glue.' },
+      { en: 'HTTPS with SSE-S3 encrypts in transit and server-side at rest, failing both before-transit client-side encryption and KMS encryption for Glue bookmarks.', id: 'HTTPS dengan SSE-S3 hanya mengenkripsi saat transit dan server-side, gagal memenuhi enkripsi sebelum transit maupun enkripsi KMS untuk Glue bookmarks.' },
       { en: '', id: '' },
-      { en: 'Plaintext SQS and S3 Versioning do not provide client-side encryption or Glue log/bookmark encryption.', id: 'SQS plaintext dan S3 Versioning tidak menyediakan enkripsi client-side maupun enkripsi bookmark/log Glue.' },
-      { en: 'CloudFront caching does not perform client-side encryption or Glue Security Configuration.', id: 'CloudFront tidak melakukan enkripsi client-side maupun enkripsi log/bookmark Glue.' }
+      { en: 'SSE-KMS encrypts on the S3 server after upload rather than before leaving the client, and Glue manages bookmarks internally via Security Configurations.', id: 'SSE-KMS mengenkripsi di sisi server S3 setelah diunggah bukan sebelum keluar dari klien, dan bookmark Glue dienkripsi lewat Security Configuration.' },
+      { en: 'TLS over Direct Connect protects data in transit, not before transit, and S3 Versioning does not encrypt Glue bookmarks or CloudWatch logs.', id: 'TLS lewat Direct Connect melindungi saat transit bukan sebelum transit, dan S3 Versioning tidak mengenkripsi bookmark maupun log CloudWatch.' }
     ],
     keywords: [
-      ['encrypted BEFORE leaving the client application (before transit)', 'enkripsi sebelum data keluar dari klien', 'Client-Side Encryption (AWS Encryption SDK)'],
-      ['AWS Glue job bookmarks, temporary S3 shuffle outputs, and CloudWatch job logs are encrypted', 'enkripsi terpusat komponen Glue', 'AWS Glue Security Configuration']
+      ['encrypted before leaving the client application', 'dienkripsi sebelum meninggalkan aplikasi klien', 'Enkripsi before transit -> Client-Side Encryption'],
+      ['AWS Glue job bookmarks, S3 outputs, and CloudWatch job logs to be encrypted at rest', 'AWS Glue job bookmarks, output S3, serta log job CloudWatch terenkripsi at rest', 'AWS Glue Security Configuration (KMS)']
     ],
     tip: {
-      en: 'Encrypt BEFORE transit → Client-Side Encryption. Encrypt Glue S3 output + bookmarks + CloudWatch logs → Glue Security Configuration.',
-      id: 'Enkripsi SEBELUM transit → Client-Side Encryption. Enkripsi output + bookmark + log Glue → Glue Security Configuration.'
+      en: 'Encrypt BEFORE transit -> Client-Side Encryption. Encrypt Glue S3 outputs + bookmarks + CloudWatch logs -> Glue Security Configuration.',
+      id: 'Enkripsi SEBELUM transit -> Client-Side Encryption. Enkripsi output + bookmark + log Glue -> Glue Security Configuration.'
     }
   },
   {
     id: 'dea-d4-16',
     domain: 4,
     task: '4.4',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html',
     q: {
-      en: 'Internal security auditors must run ad-hoc SQL queries directly over 3 years of immutable AWS CloudTrail API events and AWS Config configuration items across the entire AWS Organization—without setting up or managing S3 buckets, AWS Glue Crawlers, partition scripts, or Amazon Athena tables. Which AWS service is purpose-built for this?',
-      id: 'Auditor keamanan internal harus menjalankan query SQL ad-hoc langsung atas 3 tahun event API AWS CloudTrail dan item konfigurasi AWS Config yang immutable di seluruh AWS Organization—tanpa menyiapkan atau mengelola bucket S3, AWS Glue Crawlers, skrip partisi, atau tabel Amazon Athena. Layanan AWS mana yang dirancang khusus untuk ini?'
+      en: 'Security auditors need to run ad-hoc SQL queries over 3 years of centralized AWS CloudTrail API audit logs across every account in an AWS Organization while paying only for storage and scanned queries with minimal server management. Which architecture should a data engineer deploy for a new organization?',
+      id: 'Auditor keamanan perlu menjalankan query SQL ad-hoc atas 3 tahun log audit API AWS CloudTrail terpusat dari seluruh akun dalam AWS Organization sambil hanya membayar biaya penyimpanan dan query yang dipindai dengan manajemen server minimal. Arsitektur mana yang harus dipasang data engineer untuk organisasi baru?'
     },
     options: [
-      { en: 'Amazon CloudWatch Synthetics', id: 'Amazon CloudWatch Synthetics' },
-      { en: 'Amazon Quick (QuickSight) Q', id: 'Amazon Quick (QuickSight) Q' },
-      { en: 'AWS CloudTrail Lake', id: 'AWS CloudTrail Lake' },
-      { en: 'AWS Glue DataBrew', id: 'AWS Glue DataBrew' }
+      { en: 'Create per-account CloudWatch Log Groups and export logs manually every quarter to EC2.', id: 'Buat CloudWatch Log Groups per akun lalu ekspor log secara manual tiap kuartal ke EC2.' },
+      { en: 'Stream CloudTrail events into a 24/7 Amazon OpenSearch provisioned cluster in every account.', id: 'Alirkan event CloudTrail ke cluster provisioned Amazon OpenSearch 24/7 di setiap akun.' },
+      { en: 'Configure a CloudTrail organization trail to S3 and query logs with Athena.', id: 'Pasang organization trail CloudTrail ke S3 lalu query log memakai Athena.' },
+      { en: 'Use AWS Config snapshots alone to inspect historical IAM API calls across every account.', id: 'Gunakan snapshot AWS Config saja untuk memeriksa riwayat panggilan API IAM lintas akun.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS CloudTrail Lake is a managed, immutable audit data lake that stores CloudTrail events, AWS Config items, and external audit logs (up to 10 years) and lets auditors run SQL queries directly with zero S3/Glue/Athena ETL setup.',
-      id: 'AWS CloudTrail Lake adalah audit data lake terkelola dan immutable yang menyimpan event CloudTrail, item AWS Config, dan log audit eksternal (hingga 10 tahun) sehingga auditor bisa langsung menjalankan query SQL tanpa setup S3/Glue/Athena.'
+      en: 'An AWS CloudTrail organization trail automatically aggregates API logs from all member accounts into one central Amazon S3 bucket (with S3 Lifecycle/Object Lock for 3-year retention), and Amazon Athena queries them serverlessly with SQL at pay-per-scan cost. Note: although the exam guide mentions AWS CloudTrail Lake in skill 4.4.3 as a managed SQL audit store, CloudTrail Lake is closed to new customers, so new deployments should use an organization trail in S3 with Athena.',
+      id: 'AWS CloudTrail organization trail otomatis mengumpulkan log API dari semua akun anggota ke satu bucket Amazon S3 terpusat (dengan S3 Lifecycle/Object Lock untuk retensi 3 tahun), lalu Amazon Athena men-query-nya secara serverless dengan SQL bayar-per-scan. Catatan: meski panduan ujian menyebut AWS CloudTrail Lake di skill 4.4.3, CloudTrail Lake sudah ditutup bagi pelanggan baru sehingga implementasi baru memakai organization trail ke S3 dengan Athena.'
     },
     wrong: [
-      { en: 'CloudWatch Synthetics runs availability canaries against endpoints, not SQL audit queries over CloudTrail.', id: 'CloudWatch Synthetics menjalankan uji endpoint, bukan query SQL audit atas CloudTrail.' },
-      { en: 'Quick (QuickSight) is a BI dashboarding tool, not a managed immutable CloudTrail SQL audit store.', id: 'Quick (QuickSight) adalah alat BI, bukan penyimpan log audit immutable CloudTrail.' },
+      { en: 'Manual quarterly exports to EC2 add server maintenance, break automation, and do not provide centralized serverless SQL queries.', id: 'Ekspor manual tiap kuartal ke EC2 menambah pengelolaan server, tidak otomatis, dan bukan query SQL serverless terpusat.' },
+      { en: 'Running 24/7 provisioned OpenSearch clusters in every account is expensive and fails to centralize audit logs at pay-per-scan cost.', id: 'Menyalakan cluster OpenSearch provisioned 24/7 di tiap akun sangat mahal dan tidak memusatkan log dengan biaya bayar-per-scan.' },
       { en: '', id: '' },
-      { en: 'Glue DataBrew prepares datasets visually rather than querying immutable CloudTrail audit stores.', id: 'Glue DataBrew untuk pembersihan data visual, bukan data lake audit CloudTrail.' }
+      { en: 'AWS Config records resource configuration history rather than complete CloudTrail API call audit trails.', id: 'AWS Config merekam riwayat konfigurasi resource, bukan catatan audit lengkap panggilan API CloudTrail.' }
     ],
     keywords: [
-      ['SQL queries directly over 3 years of immutable AWS CloudTrail API events', 'query SQL terpusat atas log audit immutable', 'AWS CloudTrail Lake'],
-      ['without setting up or managing S3 buckets, AWS Glue Crawlers', 'tanpa bangun pipeline S3+Glue+Athena', 'AWS CloudTrail Lake']
+      ['centralized AWS CloudTrail API audit logs across every account in an AWS Organization', 'log audit API AWS CloudTrail terpusat dari seluruh akun dalam AWS Organization', 'CloudTrail organization trail -> satu bucket S3 terpusat'],
+      ['paying only for storage and scanned queries with minimal server management', 'hanya membayar biaya penyimpanan dan query yang dipindai dengan manajemen server minimal', 'Query SQL serverless di S3 -> Amazon Athena']
     ],
     tip: {
-      en: 'Centralized immutable SQL queries over CloudTrail + Config audit events without S3/Glue/Athena setup → AWS CloudTrail Lake.',
-      id: 'Query SQL terpusat atas log audit immutable CloudTrail + Config tanpa setup S3/Athena → AWS CloudTrail Lake.'
+      en: 'Centralized multi-account CloudTrail SQL audits -> CloudTrail organization trail to S3 + Amazon Athena (CloudTrail Lake is closed to new customers).',
+      id: 'Audit SQL CloudTrail terpusat lintas akun -> organization trail CloudTrail ke S3 + Amazon Athena.'
     }
   },
   {
     id: 'dea-d4-17',
     domain: 4,
     task: '4.4',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html',
     q: {
-      en: 'By default, AWS CloudTrail logs management events (such as CreateBucket or PutBucketPolicy) for a financial data lake, but auditors now require a complete audit trail of EVERY object-level s3:GetObject and s3:PutObject call on the regulated bucket to see who downloaded sensitive Parquet files. What must the data engineer enable?',
-      id: 'Secara default, AWS CloudTrail mencatat management events (seperti CreateBucket atau PutBucketPolicy) untuk data lake keuangan, tetapi auditor sekarang mewajibkan jejak audit lengkap untuk SETIAP panggilan level objek s3:GetObject dan s3:PutObject pada bucket teregulasi guna melihat siapa mengunduh file Parquet sensitif. Apa yang harus diaktifkan data engineer?'
+      en: 'By default, AWS CloudTrail records management events like CreateBucket and PutBucketPolicy on a financial data lake. Auditors now require a complete record of every object-level s3:GetObject and s3:PutObject call on the regulated bucket to see who downloaded sensitive Parquet files. What must the engineer enable?',
+      id: 'Secara default, AWS CloudTrail merekam management events seperti CreateBucket dan PutBucketPolicy di data lake keuangan. Auditor kini mewajibkan catatan lengkap setiap panggilan level objek s3:GetObject dan s3:PutObject pada bucket teregulasi untuk melihat siapa mengunduh file Parquet sensitif. Apa yang harus diaktifkan engineer?'
     },
     options: [
-      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' },
-      { en: 'AWS Config resource recording alone', id: 'Perekaman resource AWS Config saja' },
-      { en: 'Amazon CloudWatch Container Insights', id: 'Amazon CloudWatch Container Insights' },
-      { en: 'AWS CloudTrail Data Events for Amazon S3 on that regulated bucket (plus Log File Integrity Validation)', id: 'AWS CloudTrail Data Events untuk Amazon S3 pada bucket teregulasi tersebut (ditambah Log File Integrity Validation)' }
+      { en: 'AWS CloudTrail Insights tracking management events on the trail', id: 'AWS CloudTrail Insights yang melacak management events pada trail' },
+      { en: 'AWS Config continuous recording for the Amazon S3 bucket resource', id: 'Perekaman kontinu AWS Config untuk resource bucket Amazon S3' },
+      { en: 'Amazon S3 Inventory daily manifest reports for the Parquet prefix', id: 'Laporan manifes harian Amazon S3 Inventory untuk prefix Parquet' },
+      { en: 'AWS CloudTrail Data Events for Amazon S3 on that target bucket', id: 'AWS CloudTrail Data Events untuk Amazon S3 pada bucket target tersebut' }
     ],
     answer: 3,
     why: {
-      en: 'CloudTrail Management Events capture control-plane actions (bucket creation/policies), whereas object-level S3 reads/writes (GetObject, PutObject, DeleteObject) require explicitly enabling CloudTrail Data Events for Amazon S3.',
-      id: 'CloudTrail Management Events hanya mencatat aksi control-plane (buat bucket/policy), sedangkan baca/tulis level objek S3 (GetObject, PutObject, DeleteObject) wajib mengaktifkan CloudTrail Data Events untuk Amazon S3.'
+      en: 'CloudTrail Management Events capture control-plane operations (bucket creation, policy updates), whereas object-level S3 operations (GetObject, PutObject, DeleteObject) require explicitly enabling AWS CloudTrail Data Events on that S3 bucket (ideally paired with Log File Integrity Validation).',
+      id: 'CloudTrail Management Events hanya mencatat operasi control-plane (buat bucket, ubah policy), sedangkan operasi level objek S3 (GetObject, PutObject, DeleteObject) wajib mengaktifkan AWS CloudTrail Data Events pada bucket S3 tersebut.'
     },
     wrong: [
-      { en: 'Intelligent-Tiering moves storage tiers and does not audit object-level S3 downloads.', id: 'Intelligent-Tiering hanya mengatur tier penyimpanan, bukan audit unduhan objek S3.' },
-      { en: 'AWS Config tracks bucket configuration changes, not individual object-level GetObject calls.', id: 'AWS Config melacak perubahan konfigurasi bucket, bukan panggilan GetObject per objek.' },
-      { en: 'Container Insights monitors ECS/EKS metrics, not S3 object-level audit trails.', id: 'Container Insights memantau metrik container ECS/EKS, bukan audit objek S3.' },
+      { en: 'CloudTrail Insights detects unusual spikes in management API call volume; it does not log object-level s3:GetObject or s3:PutObject calls.', id: 'CloudTrail Insights hanya mendeteksi lonjakan anomali panggilan API manajemen, tidak mencatat s3:GetObject atau s3:PutObject level objek.' },
+      { en: 'AWS Config tracks bucket configuration changes over time, not individual object downloads or uploads.', id: 'AWS Config melacak perubahan konfigurasi bucket, bukan unduhan atau unggahan tiap objek.' },
+      { en: 'S3 Inventory lists which objects exist in the bucket daily; it never records which IAM principal downloaded each Parquet file.', id: 'S3 Inventory hanya mendaftar objek yang ada di bucket tiap hari, tidak mencatat siapa yang mengunduh file Parquet.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['EVERY object-level s3:GetObject and s3:PutObject call', 'audit baca/tulis level objek S3', 'AWS CloudTrail Data Events'],
-      ['By default, AWS CloudTrail logs management events', 'bedakan Management Events vs Data Events', 'Aktifkan CloudTrail S3 Data Events']
+      ['every object-level s3:GetObject and s3:PutObject call', 'setiap panggilan level objek s3:GetObject dan s3:PutObject', 'Audit operasi level objek S3 -> CloudTrail Data Events'],
+      ['records management events', 'merekam management events', 'Bedakan Management Events (bucket) vs Data Events (objek S3)']
     ],
     tip: {
-      en: 'Audit bucket/table creation → CloudTrail Management Events. Audit S3 GetObject/PutObject & Lambda invocations → CloudTrail Data Events.',
-      id: 'Audit buat bucket/policy → CloudTrail Management Events. Audit S3 GetObject/PutObject → CloudTrail Data Events.'
+      en: 'Bucket/policy APIs -> CloudTrail Management Events. S3 GetObject/PutObject & Lambda invokes -> CloudTrail Data Events.',
+      id: 'API bucket/policy -> CloudTrail Management Events. S3 GetObject/PutObject & Lambda invoke -> CloudTrail Data Events.'
     }
   },
   {
     id: 'dea-d4-18',
     domain: 4,
     task: '4.4',
+    source: 'https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark.html',
     q: {
-      en: 'A global telecom generates 2 petabytes of raw firewall, DNS, and pipeline audit logs per month stored in Amazon S3. Once a week, security engineers must perform heavy distributed parsing, regex extraction, cross-log session joins, and anomaly feature generation over multi-terabyte log slices to produce compliance reports. Which AWS service handles this petabyte-scale batch log processing BEST?',
-      id: 'Sebuah perusahaan telekomunikasi global menghasilkan 2 petabyte log audit firewall, DNS, dan pipeline mentah per bulan di Amazon S3. Seminggu sekali, security engineer harus melakukan parsing terdistribusi berat, ekstraksi regex, join sesi lintas log, dan pembuatan fitur anomali pada potongan log multi-terabyte untuk laporan kepatuhan. Layanan AWS mana yang PALING baik menangani pemrosesan log batch skala petabyte ini?'
+      en: 'A global telecom stores 2 petabytes per month of raw firewall, DNS, and pipeline audit logs in Amazon S3. Weekly, security engineers run heavy distributed parsing, regex extraction, cross-log session joins, and anomaly feature engineering over multi-terabyte slices to generate compliance reports. Which AWS service handles this petabyte-scale batch workload BEST?',
+      id: 'Sebuah perusahaan telekomunikasi global menyimpan 2 petabyte per bulan log audit firewall, DNS, dan pipeline mentah di Amazon S3. Tiap minggu, security engineer menjalankan parsing terdistribusi berat, ekstraksi regex, join sesi lintas log, dan rekayasa fitur anomali atas potongan multi-terabyte untuk laporan kepatuhan. Layanan AWS mana yang PALING baik menangani beban batch skala petabyte ini?'
     },
     options: [
-      { en: 'Amazon EMR (running distributed Apache Spark jobs on transient clusters with Spot Task nodes reading directly from S3 via EMRFS)', id: 'Amazon EMR (menjalankan job Apache Spark terdistribusi di cluster transient dengan Task nodes Spot membaca langsung dari S3 via EMRFS)' },
-      { en: 'Amazon CloudWatch Logs Insights over a single log group', id: 'Amazon CloudWatch Logs Insights atas satu log group' },
-      { en: 'A single AWS Lambda function with 512 MB memory', id: 'Satu fungsi AWS Lambda dengan memori 512 MB' },
-      { en: 'Amazon DynamoDB scan', id: 'Scan Amazon DynamoDB' }
+      { en: 'Amazon EMR running transient Spark clusters with Spot task nodes over S3', id: 'Amazon EMR yang menjalankan cluster Spark transient dengan task node Spot atas S3' },
+      { en: 'Amazon CloudWatch Logs Insights querying a consolidated log group weekly', id: 'Amazon CloudWatch Logs Insights yang men-query log group gabungan tiap minggu' },
+      { en: 'AWS Lambda functions invoked sequentially to join multi-terabyte S3 logs', id: 'Fungsi AWS Lambda yang dipanggil berurutan untuk men-join log S3 multi-terabyte' },
+      { en: 'Amazon OpenSearch Service indexing all 2 PB monthly for weekly batch joins', id: 'Amazon OpenSearch Service yang mengindeks seluruh 2 PB bulanan untuk join batch mingguan' }
     ],
     answer: 0,
     why: {
-      en: 'When audit log volumes reach multi-terabyte to petabyte scale requiring complex distributed parsing, joins, and ML feature engineering, Amazon EMR (Apache Spark/Hadoop) with EMRFS over S3 delivers unmatched distributed scale and cost efficiency (especially with transient clusters + Spot Task nodes).',
-      id: 'Saat volume log audit mencapai skala multi-terabyte hingga petabyte dengan parsing kompleks, join lintas log, dan ekstraksi fitur, Amazon EMR (Apache Spark/Hadoop) membaca S3 lewat EMRFS memberi skalabilitas terdistribusi dan efisiensi biaya terbaik.'
+      en: 'For multi-terabyte to petabyte-scale batch log parsing, complex regex extraction, cross-log joins, and feature engineering directly on Amazon S3, transient Amazon EMR Apache Spark clusters (with On-Demand primary/core nodes and Spot task nodes reading S3 via EMRFS) deliver massive distributed scale at low cost.',
+      id: 'Untuk parsing log batch skala multi-terabyte hingga petabyte, ekstraksi regex kompleks, join lintas log, dan rekayasa fitur langsung di Amazon S3, cluster Apache Spark transient di Amazon EMR (primary/core On-Demand + task node Spot membaca S3 via EMRFS) memberi skala terdistribusi tertinggi dengan biaya efisien.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'CloudWatch Logs Insights is designed for interactive queries on CloudWatch Log Groups, not multi-petabyte batch ETL joins on S3.', id: 'CloudWatch Logs Insights untuk query interaktif di Log Groups, bukan ETL join batch skala petabyte di S3.' },
-      { en: 'A 512 MB Lambda function (15-min cap) cannot process multi-terabyte/petabyte log joins.', id: 'Fungsi Lambda 512 MB (batas 15 menit) tidak sanggup mengolah join log multi-terabyte.' },
-      { en: 'DynamoDB is an operational key-value database, not a petabyte batch log processing engine.', id: 'DynamoDB adalah database key-value operasional, bukan mesin pemrosesan log petabyte.' }
+      { en: 'CloudWatch Logs Insights queries CloudWatch Log Groups interactively and cannot perform multi-terabyte cross-log Spark ETL joins over S3.', id: 'CloudWatch Logs Insights hanya untuk query interaktif di CloudWatch Log Groups, bukan join ETL Spark multi-terabyte di S3.' },
+      { en: 'AWS Lambda has a 10 GB memory limit and 30-minute standard timeout, making it unsuitable for multi-terabyte distributed cross-log joins.', id: 'AWS Lambda terbatas memori 10 GB dan timeout standar 30 menit, sehingga tidak cocok untuk join log terdistribusi multi-terabyte.' },
+      { en: 'Indexing 2 PB per month into OpenSearch solely for weekly batch joins is prohibitively expensive and not built for large-scale distributed Spark joins.', id: 'Mengindeks 2 PB per bulan ke OpenSearch hanya untuk join batch mingguan sangat mahal dan bukan mesin join Spark skala petabyte.' }
     ],
     keywords: [
-      ['2 petabytes of raw firewall, DNS, and pipeline audit logs', 'volume log sangat masif skala petabyte', 'Amazon EMR (Spark/EMRFS)'],
-      ['heavy distributed parsing, regex extraction, cross-log session joins', 'pemrosesan batch log terdistribusi berat', 'Amazon EMR']
+      ['2 petabytes per month of raw firewall, DNS, and pipeline audit logs', '2 petabyte per bulan log audit firewall, DNS, dan pipeline mentah', 'Pemrosesan log batch skala petabyte -> Amazon EMR (Spark)'],
+      ['heavy distributed parsing, regex extraction, cross-log session joins', 'parsing terdistribusi berat, ekstraksi regex, join sesi lintas log', 'EMR Spark transient + Spot task nodes atas S3']
     ],
     tip: {
-      en: 'Log analysis scale guide: Logs Insights (CloudWatch ad-hoc) · Athena (archived S3 SQL) · OpenSearch (real-time full-text) · EMR (petabyte batch).',
-      id: 'Skala analisis log: Logs Insights (ad-hoc CW) · Athena (SQL S3 arsip) · OpenSearch (full-text real-time) · EMR (batch petabyte).'
+      en: 'Log scale guide: Logs Insights (CW ad-hoc) · Athena (archived S3 SQL) · OpenSearch (real-time search) · EMR (petabyte batch Spark).',
+      id: 'Panduan skala log: Logs Insights (ad-hoc CW) · Athena (SQL arsip S3) · OpenSearch (pencarian real-time) · EMR (batch petabyte).'
     }
   },
   {
     id: 'dea-d4-19',
     domain: 4,
     task: '4.4',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.html',
     q: {
-      en: 'A security team needs to centralize application logs from 20 workload AWS accounts into one dedicated Security Audit account’s CloudWatch Logs / OpenSearch pipeline while encrypting every log group at rest with a KMS customer-managed key and enforcing a 1-year retention period so logs never expire prematurely or linger indefinitely. Which approach meets all requirements?',
-      id: 'Tim keamanan perlu memusatkan log aplikasi dari 20 akun AWS workload ke pipeline CloudWatch Logs / OpenSearch di satu akun Security Audit khusus sambil mengenkripsi tiap log group at rest dengan KMS customer-managed key dan menerapkan retensi 1 tahun agar log tidak hilang dini atau menumpuk selamanya. Pendekatan mana yang memenuhi semua syarat?'
+      en: 'A security team must centralize application logs from 20 workload AWS accounts into one Security Audit account pipeline while encrypting every log group at rest with a customer managed KMS key and enforcing a 365-day retention period. Which CloudWatch Logs architecture meets all three requirements?',
+      id: 'Tim keamanan harus memusatkan log aplikasi dari 20 akun AWS workload ke satu pipeline di akun Security Audit sambil mengenkripsi setiap log group at rest dengan customer managed KMS key dan menegakkan retensi 365 hari. Arsitektur CloudWatch Logs mana yang memenuhi ketiga syarat?'
     },
     options: [
-      { en: 'Leave CloudWatch Logs retention at "Never Expire" without encryption and manually download logs from all 20 accounts.', id: 'Biarkan retensi CloudWatch Logs di "Never Expire" tanpa enkripsi lalu unduh manual log dari 20 akun.' },
-      { en: 'Associate a KMS CMK with each CloudWatch Log Group, configure a 365-day retention policy, and use cross-account CloudWatch Logs Subscription Filters (via a CloudWatch Logs destination / Kinesis or Firehose) into the Security Audit account.', id: 'Kaitkan KMS CMK pada tiap CloudWatch Log Group, atur kebijakan retensi 365 hari, dan gunakan cross-account CloudWatch Logs Subscription Filters (lewat CloudWatch Logs destination / Kinesis atau Firehose) ke akun Security Audit.' },
-      { en: 'Disable CloudWatch Logs in all 20 workload accounts to avoid storing logs.', id: 'Matikan CloudWatch Logs di seluruh 20 akun workload agar tidak perlu menyimpan log.' },
-      { en: 'Store all application logs in public Amazon S3 buckets without KMS.', id: 'Simpan seluruh log aplikasi di bucket Amazon S3 publik tanpa KMS.' }
+      { en: 'Leave log group retention at Never Expire and schedule weekly CreateExportTask copies to S3.', id: 'Biarkan retensi log group di Never Expire lalu jadwalkan salinan CreateExportTask mingguan ke S3.' },
+      { en: 'Attach a customer managed KMS key, set 365-day retention, and add cross-account Subscription Filters.', id: 'Pasang customer managed KMS key, atur retensi 365 hari, lalu tambahkan cross-account Subscription Filters.' },
+      { en: 'Enable CloudWatch cross-account observability with an AWS managed KMS key and default retention.', id: 'Aktifkan CloudWatch cross-account observability dengan AWS managed KMS key dan retensi default.' },
+      { en: 'Configure AWS CloudTrail organization trails to automatically ingest application logs from all 20 accounts.', id: 'Konfigurasikan organization trail AWS CloudTrail untuk otomatis menarik log aplikasi dari semua 20 akun.' }
     ],
     answer: 1,
     why: {
-      en: 'CloudWatch Log Groups natively support KMS CMK encryption, explicit retention periods (e.g., 365 days), and cross-account log delivery via Subscription Filters to a centralized destination in the Security Audit account.',
-      id: 'CloudWatch Log Groups mendukung enkripsi KMS CMK, kebijakan retensi eksplisit (mis. 365 hari), serta pengiriman log lintas akun lewat Subscription Filters menuju destination terpusat di akun Security Audit.'
+      en: 'Amazon CloudWatch Log Groups natively support encrypting stored logs with a customer managed KMS key, configuring an explicit 365-day retention policy so logs neither expire early nor stay forever, and streaming logs centrally across accounts via cross-account Subscription Filters to a CloudWatch Logs destination (Kinesis or Firehose) in the Security Audit account.',
+      id: 'Amazon CloudWatch Log Groups secara native mendukung enkripsi log dengan customer managed KMS key, pengaturan kebijakan retensi 365 hari agar log tidak hilang dini atau menumpuk selamanya, serta pengiriman terpusat lintas akun memakai cross-account Subscription Filters ke destination (Kinesis atau Firehose) di akun Security Audit.'
     },
     wrong: [
-      { en: 'Manual downloads with Never Expire and no KMS violate automation, encryption, and 1-year retention requirements.', id: 'Unduh manual tanpa enkripsi KMS dan Never Expire melanggar syarat otomasi, enkripsi, dan retensi 1 tahun.' },
+      { en: 'Leaving retention at Never Expire violates the 365-day retention policy, and weekly CreateExportTask lacks KMS log-group encryption and real-time centralization.', id: 'Membiarkan retensi Never Expire melanggar syarat 365 hari, dan ekspor mingguan tidak mengenkripsi log group atau memusatkan secara kontinu.' },
       { en: '', id: '' },
-      { en: 'Disabling logging breaks compliance and auditability completely.', id: 'Mematikan logging melanggar seluruh kebutuhan kepatuhan dan audit.' },
-      { en: 'Public unencrypted S3 buckets expose sensitive application logs to the internet.', id: 'Bucket S3 publik tanpa enkripsi membocorkan log aplikasi sensitif ke internet.' }
+      { en: 'CloudWatch OAM lets a monitoring account view logs across accounts, but it does not use a customer managed KMS key or enforce 365-day retention.', id: 'CloudWatch OAM hanya menampilkan log lintas akun; tanpa customer managed KMS key dan retensi 365 hari dua syarat tidak terpenuhi.' },
+      { en: 'AWS CloudTrail captures AWS API audit calls, not custom application logs emitted to CloudWatch Logs.', id: 'AWS CloudTrail hanya merekam panggilan API AWS, bukan log aplikasi yang ditulis ke CloudWatch Logs.' }
     ],
     keywords: [
-      ['centralize application logs from 20 workload AWS accounts', 'agregasi log aplikasi lintas akun', 'Cross-account CloudWatch Logs Subscription Filters'],
-      ['encrypting every log group at rest with a KMS customer-managed key and enforcing a 1-year retention', 'KMS CMK + retention policy CloudWatch Logs', 'CloudWatch Log Group KMS + 365-day retention']
+      ['centralize application logs from 20 workload AWS accounts', 'memusatkan log aplikasi dari 20 akun AWS workload', 'Cross-account CloudWatch Logs Subscription Filters'],
+      ['customer managed KMS key and enforcing a 365-day retention period', 'customer managed KMS key dan menegakkan retensi 365 hari', 'Enkripsi KMS + kebijakan retensi 365 hari pada tiap log group']
     ],
     tip: {
-      en: 'Centralized auditable application logs → CloudWatch Log Groups (KMS CMK + retention) + cross-account Subscription Filters.',
-      id: 'Log aplikasi audit terpusat → CloudWatch Log Groups (KMS CMK + retensi) + cross-account Subscription Filters.'
+      en: 'Centralized encrypted application logs across accounts -> CloudWatch Log Groups (customer managed KMS key + retention) + cross-account Subscription Filters.',
+      id: 'Log aplikasi terenkripsi terpusat lintas akun -> CloudWatch Log Groups (customer managed KMS key + retensi) + cross-account Subscription Filters.'
     }
   },
   {
     id: 'dea-d4-20',
     domain: 4,
     task: '4.4',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html',
     q: {
-      en: 'During a forensic review of an Amazon S3 audit log archive, auditors ask how they can mathematically verify that AWS CloudTrail log files delivered to S3 have NOT been tampered with, modified, or silently deleted after CloudTrail delivered them. Which CloudTrail setting provides this cryptographic proof?',
-      id: 'Saat tinjauan forensik atas arsip log audit Amazon S3, auditor menanyakan bagaimana mereka bisa memverifikasi secara matematis bahwa file log AWS CloudTrail yang dikirim ke S3 TIDAK pernah diubah, dimodifikasi, atau dihapus diam-diam setelah dikirim CloudTrail. Pengaturan CloudTrail mana yang menyediakan bukti kriptografis ini?'
+      en: 'During a forensic audit of an Amazon S3 archive, auditors ask how they can mathematically prove that AWS CloudTrail log files delivered to S3 have never been modified, tampered with, or silently deleted after delivery. Which CloudTrail feature provides this cryptographic proof?',
+      id: 'Saat audit forensik atas arsip Amazon S3, auditor menanyakan bagaimana mereka bisa membuktikan secara matematis bahwa file log AWS CloudTrail yang dikirim ke S3 belum pernah diubah, dimodifikasi, atau dihapus diam-diam setelah pengiriman. Fitur CloudTrail mana yang menyediakan bukti kriptografis ini?'
     },
     options: [
-      { en: 'CloudTrail Multi-Region Trail alone', id: 'CloudTrail Multi-Region Trail saja' },
-      { en: 'Amazon S3 Requester Pays', id: 'Amazon S3 Requester Pays' },
-      { en: 'AWS CloudTrail Log File Integrity Validation (using SHA-256 hashes and RSA-signed digest files verified via aws cloudtrail validate-logs)', id: 'AWS CloudTrail Log File Integrity Validation (memakai hash SHA-256 dan file digest bertanda tangan RSA yang diverifikasi lewat aws cloudtrail validate-logs)' },
-      { en: 'Amazon CloudWatch Anomaly Detection', id: 'Amazon CloudWatch Anomaly Detection' }
+      { en: 'CloudTrail Multi-Region Trail logging across all Regions', id: 'CloudTrail Multi-Region Trail yang mencatat seluruh Region' },
+      { en: 'CloudTrail Insights detecting unusual API call volume', id: 'CloudTrail Insights yang mendeteksi lonjakan panggilan API tak biasa' },
+      { en: 'CloudTrail Log File Integrity Validation with SHA-256 digests', id: 'CloudTrail Log File Integrity Validation dengan digest SHA-256' },
+      { en: 'CloudTrail Data Events recording S3 GetObject API calls', id: 'CloudTrail Data Events yang merekam panggilan API S3 GetObject' }
     ],
     answer: 2,
     why: {
-      en: 'CloudTrail Log File Integrity Validation creates hourly digitally signed digest files containing SHA-256 hashes of every delivered log file, letting auditors prove mathematically whether any log file was altered or deleted after delivery.',
-      id: 'CloudTrail Log File Integrity Validation menghasilkan file digest bertanda tangan digital tiap jam berisi hash SHA-256 dari setiap file log sehingga auditor dapat membuktikan secara matematis apakah ada file log yang diubah atau dihapus setelah dikirim.'
+      en: 'AWS CloudTrail Log File Integrity Validation generates hourly digitally signed (RSA) digest files containing SHA-256 hashes of every delivered log file, letting auditors run aws cloudtrail validate-logs to prove mathematically whether any log file was altered or deleted after delivery.',
+      id: 'AWS CloudTrail Log File Integrity Validation membuat file digest bertanda tangan digital (RSA) tiap jam berisi hash SHA-256 setiap file log, sehingga auditor dapat menjalankan aws cloudtrail validate-logs untuk membuktikan secara matematis apakah ada log yang diubah atau dihapus setelah dikirim.'
     },
     wrong: [
-      { en: 'Multi-Region Trail ensures events from all Regions are captured, but it does not cryptographically validate log file integrity.', id: 'Multi-Region Trail hanya menangkap event dari semua Region, tidak menyediakan validasi hash integritas file.' },
-      { en: 'S3 Requester Pays only changes who pays for S3 data transfer.', id: 'S3 Requester Pays hanya mengatur siapa yang membayar biaya transfer unduhan.' },
+      { en: 'A Multi-Region Trail captures events across all AWS Regions, but it does not produce signed SHA-256 hashes to prove files were unaltered.', id: 'Multi-Region Trail hanya memastikan event dari semua Region terekam, tidak membuat hash SHA-256 bertanda tangan untuk bukti integritas.' },
+      { en: 'CloudTrail Insights flags anomalous management API rates and provides no cryptographic validation of stored S3 log files.', id: 'CloudTrail Insights hanya mendeteksi anomali laju API manajemen, bukan validasi kriptografis keutuhan file log di S3.' },
       { en: '', id: '' },
-      { en: 'CloudWatch Anomaly Detection spots metric pattern deviations, not cryptographic log tampering.', id: 'CloudWatch Anomaly Detection mendeteksi anomali metrik, bukan manipulasi file log kriptografis.' }
+      { en: 'Data Events log object-level S3 calls, but without Log File Integrity Validation there are no signed SHA-256 digest files for mathematical verification.', id: 'Data Events merekam panggilan level objek S3, tetapi tanpa Log File Integrity Validation tidak ada digest SHA-256 bertanda tangan.' }
     ],
     keywords: [
-      ['mathematically verify that AWS CloudTrail log files', 'bukti kriptografis log tidak diubah/dihapus', 'CloudTrail Log File Integrity Validation'],
-      ['NOT been tampered with, modified, or silently deleted', 'SHA-256 digest files + validate-logs', 'Log File Integrity Validation']
+      ['mathematically prove that AWS CloudTrail log files', 'membuktikan secara matematis bahwa file log AWS CloudTrail', 'Bukti kriptografis SHA-256 + RSA -> Log File Integrity Validation'],
+      ['never been modified, tampered with, or silently deleted', 'belum pernah diubah, dimodifikasi, atau dihapus diam-diam', 'CloudTrail Log File Integrity Validation']
     ],
     tip: {
-      en: 'Prove CloudTrail S3 log files were never tampered with or deleted → CloudTrail Log File Integrity Validation.',
-      id: 'Buktikan file log CloudTrail di S3 tidak pernah diubah/dihapus → CloudTrail Log File Integrity Validation.'
+      en: 'Cryptographically verify CloudTrail S3 logs were never altered or deleted -> CloudTrail Log File Integrity Validation.',
+      id: 'Verifikasi kriptografis bahwa file log CloudTrail di S3 tidak pernah diubah/dihapus -> CloudTrail Log File Integrity Validation.'
     }
   },
   {
     id: 'dea-d4-21',
     domain: 4,
     task: '4.5',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html',
     q: {
-      en: 'A corporate analytics team owns a producer Amazon Redshift RA3 cluster containing live curated sales tables. Two other business-unit AWS accounts with their own Redshift Serverless workgroups need instant read access to those exact live tables with ZERO data copying, zero ETL pipelines, and isolated compute billing. Which Redshift feature should they use?',
-      id: 'Tim analitik korporat memiliki cluster producer Amazon Redshift RA3 berisi tabel penjualan olahan live. Dua akun AWS unit bisnis lain dengan workgroup Redshift Serverless sendiri perlu akses baca instan ke tabel live tersebut dengan TANPA salin data, tanpa pipeline ETL, dan tagihan compute terpisah. Fitur Redshift mana yang harus mereka pakai?'
+      en: 'A corporate analytics team owns a producer Amazon Redshift RA3 cluster with live curated sales tables. Two business-unit AWS accounts running their own Redshift Serverless workgroups need instant read access to those exact live tables with zero data copying, zero ETL pipelines, and isolated compute billing. Which Redshift feature should they configure?',
+      id: 'Tim analitik korporat memiliki cluster producer Amazon Redshift RA3 berisi tabel penjualan olahan live. Dua akun AWS unit bisnis yang menjalankan workgroup Redshift Serverless sendiri butuh akses baca instan ke tabel live tersebut tanpa salin data, tanpa pipeline ETL, dan dengan tagihan compute terpisah. Fitur Redshift mana yang harus mereka konfigurasi?'
     },
     options: [
-      { en: 'Schedule nightly Redshift UNLOAD to S3 and COPY into both consumer workgroups.', id: 'Jadwalkan Redshift UNLOAD ke S3 tiap malam lalu COPY ke kedua workgroup konsumen.' },
-      { en: 'Give both external accounts the producer cluster master username and password.', id: 'Berikan username dan password master cluster producer ke kedua akun eksternal.' },
-      { en: 'Use AWS DMS to replicate Redshift tables into Amazon DynamoDB.', id: 'Gunakan AWS DMS untuk mereplikasi tabel Redshift ke Amazon DynamoDB.' },
-      { en: 'Configure Amazon Redshift Data Sharing (CREATE DATASHARE, GRANT USAGE to consumer accounts/namespaces) for live, zero-copy cross-account sharing.', id: 'Konfigurasikan Amazon Redshift Data Sharing (CREATE DATASHARE, GRANT USAGE ke akun/namespace konsumen) untuk berbagi data live lintas akun tanpa menyalin data.' }
+      { en: 'Nightly Redshift UNLOAD jobs to Amazon S3 followed by Redshift COPY into consumer workgroups', id: 'Job Redshift UNLOAD malam ke Amazon S3 diikuti Redshift COPY ke workgroup konsumen' },
+      { en: 'Amazon Redshift Federated Queries pointing each consumer workgroup at the producer cluster', id: 'Amazon Redshift Federated Queries yang mengarahkan tiap workgroup konsumen ke cluster producer' },
+      { en: 'Amazon Redshift Spectrum external tables referencing the producer Redshift managed storage', id: 'External table Amazon Redshift Spectrum yang menunjuk ke managed storage Redshift producer' },
+      { en: 'Amazon Redshift Data Sharing granting cross-account usage of a live producer datashare', id: 'Amazon Redshift Data Sharing yang memberi izin lintas akun atas datashare producer live' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon Redshift Data Sharing provides live, transactionally consistent read access to Redshift tables across clusters, workgroups, AWS accounts, and Regions with zero data copying and full compute isolation.',
-      id: 'Amazon Redshift Data Sharing memberikan akses baca live dan konsisten atas tabel Redshift lintas cluster, workgroup, akun AWS, dan Region tanpa menyalin data sama sekali serta dengan isolasi komputasi penuh.'
+      en: 'Amazon Redshift Data Sharing (CREATE DATASHARE and GRANT USAGE to consumer accounts/namespaces) provides instant, live, transactionally consistent read access across RA3 clusters and Redshift Serverless workgroups across accounts with zero data copying and full compute isolation.',
+      id: 'Amazon Redshift Data Sharing (CREATE DATASHARE dan GRANT USAGE ke akun/namespace konsumen) memberi akses baca instan, live, dan konsisten lintas cluster RA3 serta workgroup Redshift Serverless antar akun tanpa menyalin data dan dengan isolasi biaya compute penuh.'
     },
     wrong: [
-      { en: 'UNLOAD + COPY duplicates data, introduces stale nightly lag, and adds ETL operational overhead.', id: 'UNLOAD + COPY menggandakan data, membuat data basi semalam, dan menambah beban ETL.' },
-      { en: 'Sharing master credentials violates security boundaries and mixes consumer compute load onto the producer cluster.', id: 'Berbagi kredensial master melanggar keamanan dan mencampurkan beban compute ke cluster producer.' },
-      { en: 'DMS to DynamoDB copies data into an unsuitable NoSQL store for Redshift analytics.', id: 'Replikasi ke DynamoDB menyalin data ke NoSQL yang tidak cocok untuk analitik Redshift.' },
+      { en: 'UNLOAD and COPY duplicate data into S3 and consumer storage, introduce nightly staleness, and require ongoing ETL jobs.', id: 'UNLOAD dan COPY menggandakan data, menimbulkan jeda semalam, dan menambah beban pipeline ETL.' },
+      { en: 'Redshift Federated Queries target operational Amazon RDS and Aurora PostgreSQL/MySQL databases, not another Redshift RA3 cluster.', id: 'Redshift Federated Queries menargetkan database operasional RDS dan Aurora PostgreSQL/MySQL, bukan cluster Redshift lain.' },
+      { en: 'Redshift Spectrum queries external files stored in Amazon S3, not live managed storage tables inside another Redshift cluster.', id: 'Redshift Spectrum hanya membaca file eksternal di S3, bukan tabel managed storage live di cluster Redshift lain.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['instant read access to those exact live tables with ZERO data copying', 'berbagi tabel Redshift live tanpa salin data', 'Amazon Redshift Data Sharing'],
-      ['isolated compute billing', 'lintas akun / workgroup Redshift', 'Redshift Data Sharing (CREATE DATASHARE)']
+      ['instant read access to those exact live tables with zero data copying', 'akses baca instan ke tabel live tersebut tanpa salin data', 'Berbagi tabel Redshift live tanpa copy -> Redshift Data Sharing'],
+      ['isolated compute billing', 'tagihan compute terpisah', 'CREATE DATASHARE + GRANT USAGE lintas akun/workgroup']
     ],
     tip: {
-      en: 'Live cross-cluster / cross-account Redshift sharing with ZERO data copy → Amazon Redshift Data Sharing.',
-      id: 'Berbagi tabel Redshift live lintas cluster/akun TANPA salin data → Amazon Redshift Data Sharing.'
+      en: 'Live cross-cluster or cross-account Redshift sharing with zero data copy & isolated compute -> Amazon Redshift Data Sharing.',
+      id: 'Berbagi tabel Redshift live lintas cluster/akun tanpa salin data & compute terpisah -> Amazon Redshift Data Sharing.'
     }
   },
   {
     id: 'dea-d4-22',
     domain: 4,
     task: '4.5',
+    source: 'https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html',
     q: {
-      en: 'External partners periodically drop unverified CSV files into an Amazon S3 data lake landing bucket. Security requires automated discovery of any unexpected PII (such as national IDs, credit cards, or bank accounts) inside those S3 objects and automatically alerting or restricting access in AWS Lake Formation when PII is found. Which service combination solves this?',
-      id: 'Mitra eksternal secara berkala menaruh file CSV yang belum terverifikasi ke bucket landing data lake Amazon S3. Tim keamanan mewajibkan deteksi otomatis bila ada PII tak terduga (seperti nomor KTP/SSN, kartu kredit, atau rekening bank) di dalam objek S3 tersebut serta otomatis memberi alert atau membatasi akses di AWS Lake Formation saat PII ditemukan. Kombinasi layanan mana yang menyelesaikan ini?'
+      en: 'External partners drop unverified CSV files into an Amazon S3 data lake landing bucket. Security requires automated detection of any unexpected PII such as national IDs, credit cards, or bank accounts inside those S3 files, and automatic alerting plus restricting table access in AWS Lake Formation when PII is found. Which combination solves this?',
+      id: 'Mitra eksternal menaruh file CSV yang belum terverifikasi ke bucket landing data lake Amazon S3. Tim keamanan mewajibkan deteksi otomatis bila ada PII tak terduga seperti nomor identitas nasional, kartu kredit, atau rekening bank di dalam file S3 tersebut, sekaligus alert otomatis dan pembatasan akses tabel di AWS Lake Formation saat PII ditemukan. Kombinasi mana yang menyelesaikan ini?'
     },
     options: [
-      { en: 'Enable Amazon Macie sensitive data discovery jobs on the S3 bucket, routing Macie findings through Amazon EventBridge to notify security and invoke Lambda/Step Functions to quarantine files or update AWS Lake Formation permissions/LF-Tags.', id: 'Aktifkan discovery job data sensitif Amazon Macie pada bucket S3, rutekan temuan Macie lewat Amazon EventBridge untuk memberi alert tim keamanan dan memicu Lambda/Step Functions guna mengkarantina file atau memperbarui izin/LF-Tags AWS Lake Formation.' },
-      { en: 'Enable Amazon GuardDuty EKS Runtime Monitoring on the S3 bucket.', id: 'Aktifkan Amazon GuardDuty EKS Runtime Monitoring pada bucket S3.' },
-      { en: 'Use AWS Shield Advanced to scan CSV files for credit card numbers.', id: 'Gunakan AWS Shield Advanced untuk memindai nomor kartu kredit di dalam file CSV.' },
-      { en: 'Run Amazon Route 53 DNSSEC on the landing bucket.', id: 'Jalankan Amazon Route 53 DNSSEC pada bucket landing.' }
+      { en: 'Amazon Macie discovery jobs routing findings via EventBridge to notify and tighten Lake Formation', id: 'Discovery job Amazon Macie merutekan temuan via EventBridge untuk alert dan perketat Lake Formation' },
+      { en: 'AWS Config managed rules scanning CSV row values inside S3 and revoking Lake Formation grants', id: 'Managed rules AWS Config yang memindai isi baris CSV di S3 lalu mencabut grant Lake Formation' },
+      { en: 'IAM Access Analyzer scanning S3 object payloads for credit cards and updating bucket policies', id: 'IAM Access Analyzer yang memindai isi objek S3 untuk kartu kredit lalu memperbarui bucket policy' },
+      { en: 'Amazon GuardDuty S3 Protection redacting sensitive PII columns directly inside landing CSV files', id: 'Amazon GuardDuty S3 Protection yang menyensor kolom PII sensitif langsung di dalam file CSV landing' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon Macie uses ML and pattern matching to automatically discover and classify PII in Amazon S3, publishing findings to EventBridge so automated workflows can quarantine objects or apply restrictive Lake Formation LF-Tags/permissions.',
-      id: 'Amazon Macie menggunakan ML dan pencocokan pola untuk menemukan serta mengklasifikasikan PII di Amazon S3 secara otomatis, lalu mengirim temuan ke EventBridge agar workflow otomatis bisa mengkarantina objek atau memperketat izin/LF-Tags Lake Formation.'
+      en: 'Amazon Macie uses ML and managed/custom data identifiers to discover and classify PII inside Amazon S3 objects, emitting findings to Amazon EventBridge so Lambda or Step Functions can alert security, quarantine files, or update AWS Lake Formation permissions and LF-Tags.',
+      id: 'Amazon Macie menggunakan ML dan pencocokan pola untuk menemukan serta mengklasifikasikan PII di dalam objek Amazon S3, lalu mengirim temuan ke Amazon EventBridge agar Lambda atau Step Functions dapat memberi alert, mengkarantina file, atau memperketat izin/LF-Tags AWS Lake Formation.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'GuardDuty detects account/runtime security threats (compromised credentials, malware), not CSV PII classification.', id: 'GuardDuty mendeteksi ancaman keamanan/serangan, bukan klasifikasi kolom PII di dalam file CSV S3.' },
-      { en: 'AWS Shield Advanced protects against DDoS attacks, not PII inside S3 objects.', id: 'AWS Shield Advanced adalah proteksi DDoS, bukan pemindai PII di S3.' },
-      { en: 'Route 53 DNSSEC secures DNS records and does not inspect S3 files.', id: 'Route 53 DNSSEC mengamankan DNS, bukan memeriksa isi file S3.' }
+      { en: 'AWS Config evaluates AWS resource configurations (such as bucket encryption or public access), not row-level PII text inside CSV files.', id: 'AWS Config hanya mengevaluasi konfigurasi resource AWS (seperti enkripsi/akses publik bucket), bukan isi teks PII dalam CSV.' },
+      { en: 'IAM Access Analyzer checks resource policies for unintended external access; it never scans S3 file contents for PII.', id: 'IAM Access Analyzer memeriksa policy resource terhadap akses eksternal, bukan memindai isi file S3 untuk PII.' },
+      { en: 'GuardDuty S3 Protection detects suspicious API threat activity and malware; it does not classify or redact PII columns in CSVs.', id: 'GuardDuty S3 Protection mendeteksi ancaman API mencurigakan dan malware, bukan mengklasifikasi atau menyensor kolom PII.' }
     ],
     keywords: [
-      ['automated discovery of any unexpected PII', 'deteksi otomatis data sensitif/PII di S3', 'Amazon Macie'],
-      ['restricting access in AWS Lake Formation when PII is found', 'otomatisasi temuan PII ke tata kelola', 'Amazon Macie → EventBridge → Lambda/Lake Formation']
+      ['automated detection of any unexpected PII', 'deteksi otomatis bila ada PII tak terduga', 'Penemuan PII otomatis di S3 -> Amazon Macie'],
+      ['restricting table access in AWS Lake Formation when PII is found', 'pembatasan akses tabel di AWS Lake Formation saat PII ditemukan', 'Macie findings -> EventBridge -> Lambda/Step Functions -> Lake Formation']
     ],
     tip: {
-      en: 'Discover PII automatically in Amazon S3 (+ trigger Lake Formation governance) → Amazon Macie + EventBridge.',
-      id: 'Temukan PII otomatis di Amazon S3 (+ picu tata kelola Lake Formation) → Amazon Macie + EventBridge.'
+      en: 'Discover unexpected PII in Amazon S3 and automate Lake Formation governance -> Amazon Macie + EventBridge.',
+      id: 'Temukan PII tak terduga di Amazon S3 dan otomatisasi tata kelola Lake Formation -> Amazon Macie + EventBridge.'
     }
   },
   {
     id: 'dea-d4-23',
     domain: 4,
     task: '4.5',
+    source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html',
     q: {
-      en: 'Due to strict national data sovereignty laws, a European bank must ensure that NO raw data, Amazon S3 replications, or database backups in its AWS Organizations member accounts can ever be created in or replicated to any AWS Region outside eu-central-1 and eu-west-1. Which preventive guardrail enforces this organization-wide?',
-      id: 'Karena undang-undang kedaulatan data (data sovereignty) yang ketat, sebuah bank Eropa harus memastikan TIDAK ADA data mentah, replikasi Amazon S3, atau backup database di seluruh member account AWS Organizations yang bisa dibuat atau direplikasi ke Region AWS mana pun di luar eu-central-1 dan eu-west-1. Guardrail preventif mana yang menegakkan aturan ini lintas organisasi?'
+      en: 'Under national data sovereignty laws, a European bank must prevent any raw data, Amazon S3 replications, or database backups in its AWS Organizations member accounts from ever being created in or copied to any AWS Region outside eu-central-1 and eu-west-1. Which preventive control enforces this organization-wide?',
+      id: 'Di bawah undang-undang kedaulatan data nasional, sebuah bank Eropa harus mencegah data mentah, replikasi Amazon S3, atau backup database di member account AWS Organizations dibuat atau disalin ke AWS Region mana pun di luar eu-central-1 dan eu-west-1. Kontrol preventif mana yang menegakkan aturan ini lintas organisasi?'
     },
     options: [
-      { en: 'Send an email policy reminder to developers once a year.', id: 'Kirim email pengingat kebijakan ke developer setahun sekali.' },
-      { en: 'Attach an AWS Organizations Service Control Policy (SCP) using an explicit Deny with the aws:RequestedRegion condition blocking all Regions outside eu-central-1 and eu-west-1, paired with strict IAM/S3 policies restricting s3:PutReplicationConfiguration and backup destination Regions.', id: 'Pasang AWS Organizations Service Control Policy (SCP) berisi explicit Deny dengan kondisi aws:RequestedRegion yang memblokir semua Region di luar eu-central-1 dan eu-west-1, dipadukan dengan policy IAM/S3 ketat yang membatasi s3:PutReplicationConfiguration dan Region tujuan backup.' },
-      { en: 'Enable Amazon CloudFront geo-restriction on the bank’s marketing website.', id: 'Aktifkan geo-restriction Amazon CloudFront pada situs web marketing bank.' },
-      { en: 'Turn on S3 Transfer Acceleration in eu-central-1.', id: 'Aktifkan S3 Transfer Acceleration di eu-central-1.' }
+      { en: 'Deploy AWS Config detective rules in eu-central-1 to flag disallowed Regions after creation.', id: 'Pasang aturan detektif AWS Config di eu-central-1 untuk menandai Region terlarang setelah dibuat.' },
+      { en: 'Attach an Organizations SCP denying disallowed AWS Regions via aws:RequestedRegion and blocking cross-Region copies.', id: 'Pasang Organizations SCP yang menolak AWS Region terlarang via aws:RequestedRegion dan memblokir salinan lintas Region.' },
+      { en: 'Enable Amazon S3 Block Public Access on every member account in the organization across all Regions.', id: 'Aktifkan Amazon S3 Block Public Access pada setiap member account di organisasi di seluruh Region.' },
+      { en: 'Attach an IAM Permissions Boundary to one administrator role in the management account.', id: 'Pasang IAM Permissions Boundary pada satu role administrator di management account.' }
     ],
     answer: 1,
     why: {
-      en: 'An AWS Organizations SCP denying actions when aws:RequestedRegion is not in the approved list (combined with strict controls on S3 replication rules and AWS Backup copy destinations) acts as a hard preventive guardrail maintaining data sovereignty.',
-      id: 'AWS Organizations SCP yang menolak aksi saat aws:RequestedRegion di luar daftar Region resmi (dipadukan dengan pembatasan aturan replikasi S3 dan tujuan backup) bertindak sebagai guardrail preventif keras untuk menjaga data sovereignty.'
+      en: 'An AWS Organizations Service Control Policy (SCP) with an explicit Deny conditioned on aws:RequestedRegion blocks API calls in disallowed Regions across all member accounts, and pairing it with strict controls on S3 replication rules (s3:PutReplicationConfiguration) and AWS Backup copy destinations prevents cross-Region data movement.',
+      id: 'Service Control Policy (SCP) AWS Organizations dengan explicit Deny berkondisi aws:RequestedRegion mencegah pembuatan resource di Region terlarang di seluruh member account, dan memadukannya dengan pembatasan aturan replikasi S3 serta tujuan salinan AWS Backup menjaga data sovereignty secara preventif.'
     },
     wrong: [
-      { en: 'Email reminders are not technical preventive controls and cannot block misconfigurations.', id: 'Email pengingat bukan kontrol teknis preventif dan tidak bisa memblokir kesalahan konfigurasi.' },
+      { en: 'AWS Config rules are detective controls that alert only after a resource or backup has already been created in a disallowed Region.', id: 'Aturan AWS Config bersifat detektif yang baru memberi peringatan setelah resource atau backup terlanjur dibuat di Region terlarang.' },
       { en: '', id: '' },
-      { en: 'CloudFront geo-restriction blocks end-user HTTP viewer countries, not AWS engineers creating resources or S3 replications in other Regions.', id: 'Geo-restriction CloudFront hanya memblokir negara pengunjung web, bukan replikasi S3 atau pembuatan resource lintas Region.' },
-      { en: 'S3 Transfer Acceleration speeds up uploads and does not enforce Region boundaries.', id: 'S3 Transfer Acceleration mempercepat upload, tidak membatasi Region penyimpanan.' }
+      { en: 'S3 Block Public Access stops public internet exposure; it does not prevent engineers from creating S3 buckets or replications in non-EU Regions.', id: 'S3 Block Public Access hanya mencegah akses publik internet, tidak memblokir pembuatan bucket atau replikasi ke Region non-EU.' },
+      { en: 'A permissions boundary on one management-account role does not guard member accounts across the organization.', id: 'Permissions boundary pada satu role di management account tidak melindungi seluruh member account lintas organisasi.' }
     ],
     keywords: [
-      ['data sovereignty laws', 'jaga data tetap di Region yang diizinkan', 'AWS Organizations SCP (aws:RequestedRegion)'],
-      ['NO raw data, Amazon S3 replications, or database backups', 'cegah replikasi/backup ke Region terlarang', 'SCP aws:RequestedRegion + batasi S3 replication rules']
+      ['national data sovereignty laws', 'undang-undang kedaulatan data nasional', 'Guardrail preventif batas Region -> AWS Organizations SCP (aws:RequestedRegion)'],
+      ['prevent any raw data, Amazon S3 replications, or database backups', 'mencegah data mentah, replikasi Amazon S3, atau backup database', 'SCP Region + batasi S3 replication & tujuan backup']
     ],
     tip: {
-      en: 'Maintain data sovereignty / block backups & replication to disallowed Regions → AWS Organizations SCP (aws:RequestedRegion) + strict S3 Replication/Backup policies.',
-      id: 'Jaga data sovereignty / cegah backup & replikasi ke Region terlarang → SCP (aws:RequestedRegion) + pembatasan S3 Replication.'
+      en: 'Preventive data sovereignty / block Regions & cross-Region copies -> Organizations SCP (aws:RequestedRegion) + replication/backup restrictions.',
+      id: 'Guardrail preventif data sovereignty / blokir Region & salinan lintas Region -> SCP (aws:RequestedRegion) + batas replikasi/backup.'
     }
   },
   {
     id: 'dea-d4-24',
     domain: 4,
     task: '4.5',
+    source: 'https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html',
     q: {
-      en: 'Compliance auditors ask for a historical timeline showing every configuration change made to an Amazon S3 data lake bucket and an Amazon Redshift cluster over the past 6 months—specifically when encryption or public-access settings were ever modified—and want automated alerts if any resource drifts out of compliance. Which AWS service provides this?',
-      id: 'Auditor kepatuhan meminta linimasa historis yang memperlihatkan setiap perubahan konfigurasi pada bucket data lake Amazon S3 dan cluster Amazon Redshift selama 6 bulan terakhir—khususnya bila pengaturan enkripsi atau akses publik pernah diubah—serta menginginkan alert otomatis jika ada resource menyimpang dari kepatuhan. Layanan AWS mana yang menyediakan ini?'
+      en: 'Compliance auditors request a historical timeline showing every configuration change made to an Amazon S3 data lake bucket and an Amazon Redshift cluster over the past 6 months, specifically when encryption or public-access settings changed, plus automated alerts whenever either drifts out of compliance. Which AWS service provides this?',
+      id: 'Auditor kepatuhan meminta linimasa historis yang menampilkan setiap perubahan konfigurasi pada bucket data lake Amazon S3 dan cluster Amazon Redshift selama 6 bulan terakhir, khususnya saat pengaturan enkripsi atau akses publik berubah, ditambah alert otomatis setiap kali salah satunya menyimpang dari kepatuhan. Layanan AWS mana yang menyediakan ini?'
     },
     options: [
-      { en: 'Amazon Athena Partition Projection', id: 'Amazon Athena Partition Projection' },
-      { en: 'Amazon Kinesis Data Streams', id: 'Amazon Kinesis Data Streams' },
-      { en: 'AWS Config (recording resource configuration history and evaluating managed/custom AWS Config Rules such as s3-bucket-public-read-prohibited and redshift-cluster-configuration-check)', id: 'AWS Config (merekam riwayat konfigurasi resource serta mengevaluasi AWS Config Rules seperti s3-bucket-public-read-prohibited dan redshift-cluster-configuration-check)' },
-      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' }
+      { en: 'AWS CloudTrail Event history alone', id: 'AWS CloudTrail Event history saja' },
+      { en: 'Amazon CloudWatch Metric Alarms', id: 'Amazon CloudWatch Metric Alarms' },
+      { en: 'AWS Config with evaluation rules', id: 'AWS Config dengan aturan evaluasi' },
+      { en: 'Amazon Macie automated discovery', id: 'Penemuan otomatis Amazon Macie' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Config continuously records the configuration state and full change timeline of AWS resources (S3, Redshift, RDS, KMS, IAM) and evaluates compliance against Config Rules, triggering alerts or automated remediation on drift.',
-      id: 'AWS Config terus merekam status dan linimasa perubahan konfigurasi resource AWS (S3, Redshift, RDS, KMS, IAM) serta mengevaluasi kepatuhannya terhadap Config Rules untuk memicu alert atau remediasi saat terjadi drift.'
+      en: 'AWS Config continuously records resource configuration snapshots and change timelines for S3, Redshift, KMS, IAM, and other AWS resources, and evaluates them against managed or custom AWS Config Rules (such as s3-bucket-public-read-prohibited and redshift-cluster-configuration-check) to trigger drift alerts or remediation.',
+      id: 'AWS Config terus merekam snapshot konfigurasi dan linimasa perubahan resource untuk S3, Redshift, KMS, dan IAM serta mengevaluasinya terhadap AWS Config Rules (seperti s3-bucket-public-read-prohibited dan redshift-cluster-configuration-check) untuk memicu alert atau remediasi saat drift.'
     },
     wrong: [
-      { en: 'Athena Partition Projection optimizes S3 partition queries, not AWS resource configuration auditing.', id: 'Athena Partition Projection untuk partisi query S3, bukan audit konfigurasi resource AWS.' },
-      { en: 'Kinesis Data Streams ingests streaming data and does not record AWS resource configuration history.', id: 'Kinesis Data Streams untuk streaming data, bukan riwayat konfigurasi resource.' },
+      { en: 'CloudTrail Event history retains only 90 days of API calls and does not maintain a resource configuration timeline or evaluate continuous compliance rules.', id: 'CloudTrail Event history hanya menyimpan 90 hari panggilan API, tidak membuat linimasa state konfigurasi atau mengevaluasi aturan kepatuhan kontinu.' },
+      { en: 'CloudWatch Metric Alarms monitor numeric telemetry (CPU, disk, throughput), not 6-month S3/Redshift security configuration compliance timelines.', id: 'CloudWatch Metric Alarms hanya memantau metrik angka performa, bukan linimasa kepatuhan konfigurasi keamanan 6 bulan.' },
       { en: '', id: '' },
-      { en: 'Cost Explorer analyzes billing and usage trends rather than configuration compliance history.', id: 'Cost Explorer menganalisis tren biaya, bukan riwayat kepatuhan konfigurasi.' }
+      { en: 'Amazon Macie discovers sensitive PII inside S3 objects rather than tracking 6-month Redshift cluster configuration changes.', id: 'Amazon Macie menemukan PII di dalam objek S3, bukan melacak riwayat perubahan konfigurasi cluster Redshift selama 6 bulan.' }
     ],
     keywords: [
-      ['historical timeline showing every configuration change', 'riwayat perubahan konfigurasi resource', 'AWS Config'],
-      ['automated alerts if any resource drifts out of compliance', 'evaluasi aturan kepatuhan (enkripsi/akses publik)', 'AWS Config Rules']
+      ['historical timeline showing every configuration change', 'linimasa historis yang menampilkan setiap perubahan konfigurasi', 'Riwayat state konfigurasi resource -> AWS Config'],
+      ['automated alerts whenever either drifts out of compliance', 'alert otomatis setiap kali salah satunya menyimpang dari kepatuhan', 'Evaluasi kepatuhan kontinu -> AWS Config Rules']
     ],
     tip: {
-      en: 'Track WHO called an API → CloudTrail. Track resource CONFIGURATION HISTORY & compliance drift → AWS Config.',
-      id: 'Lacak SIAPA panggil API → CloudTrail. Lacak RIWAYAT KONFIGURASI & drift kepatuhan → AWS Config.'
+      en: 'Who called an API -> CloudTrail. Resource configuration timeline & continuous compliance drift -> AWS Config.',
+      id: 'Siapa memanggil API -> CloudTrail. Linimasa konfigurasi resource & drift kepatuhan -> AWS Config.'
     }
   },
   {
     id: 'dea-d4-25',
     domain: 4,
     task: '4.5',
+    source: 'https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/what-is-sagemaker-unified-studio.html',
     q: {
-      en: 'A large company adopts a federated data mesh governance pattern where producer teams publish curated Glue/S3 and Redshift assets, and consumer teams discover those data products, submit business justifications to request access, receive data-owner approval, and automatically get governed read grants provisioned in Lake Formation or Redshift without manual IAM ticket queues. Which AWS capability orchestrates this end-to-end data access governance workflow?',
-      id: 'Sebuah perusahaan besar mengadopsi pola tata kelola data mesh terfederasi di mana tim produser menerbitkan aset Glue/S3 dan Redshift olahan, lalu tim konsumen menemukan produk data tersebut, mengajukan alasan bisnis untuk meminta akses, mendapat persetujuan pemilik data, dan otomatis memperoleh grant baca di Lake Formation atau Redshift tanpa tiket IAM manual. Fitur AWS mana yang mengorkestrasi alur tata kelola akses data end-to-end ini?'
+      en: 'An enterprise adopts a federated data mesh where producer teams publish curated Amazon S3 and Amazon Redshift assets, and consumer teams search those data products, submit business justifications, receive data-owner approval, and automatically obtain governed read grants in Lake Formation or Redshift without manual IAM tickets. Which AWS capability orchestrates this workflow?',
+      id: 'Sebuah perusahaan mengadopsi data mesh terfederasi di mana tim produser menerbitkan aset Amazon S3 dan Amazon Redshift olahan, lalu tim konsumen mencari produk data tersebut, mengirim alasan bisnis, mendapat persetujuan pemilik data, dan otomatis memperoleh grant baca di Lake Formation atau Redshift tanpa tiket IAM manual. Kemampuan AWS mana yang mengorkestrasi alur ini?'
     },
     options: [
-      { en: 'Amazon S3 Requester Pays', id: 'Amazon S3 Requester Pays' },
-      { en: 'AWS Application Discovery Service', id: 'AWS Application Discovery Service' },
-      { en: 'Amazon CloudWatch Logs Insights', id: 'Amazon CloudWatch Logs Insights' },
-      { en: 'Amazon SageMaker Catalog projects (publish assets to catalog → consumer subscription request → owner approval → automated Lake Formation / Redshift access fulfillment)', id: 'Amazon SageMaker Catalog projects (publikasi aset ke katalog → permintaan langganan konsumen → persetujuan pemilik → pemberian izin otomatis Lake Formation / Redshift)' }
+      { en: 'AWS Glue Data Catalog resource policies shared across accounts', id: 'Resource policy AWS Glue Data Catalog yang dibagikan lintas akun' },
+      { en: 'Amazon Redshift Data Sharing managed solely through SQL GRANTs', id: 'Amazon Redshift Data Sharing yang dikelola lewat SQL GRANT saja' },
+      { en: 'Amazon S3 Access Points provisioned per consumer AWS account', id: 'Amazon S3 Access Points yang dibuat untuk tiap akun AWS konsumen' },
+      { en: 'Amazon SageMaker Catalog projects with subscription approvals', id: 'Proyek Amazon SageMaker Catalog dengan persetujuan langganan' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon SageMaker Catalog (built on Amazon DataZone inside SageMaker Unified Studio) powers federated data-mesh sharing via projects: producers publish governed assets, consumers discover and request subscriptions, owners approve, and underlying Lake Formation or Redshift access grants are fulfilled automatically.',
-      id: 'Amazon SageMaker Catalog (dibangun di atas Amazon DataZone di SageMaker Unified Studio) mendukung berbagi data mesh melalui projects: produser mempublikasikan aset, konsumen mencari dan mengajukan langganan, pemilik menyetujui, dan izin Lake Formation/Redshift otomatis diberikan.'
+      en: 'Amazon SageMaker Catalog (built on Amazon DataZone within SageMaker Unified Studio) orchestrates self-service data-mesh sharing via projects: producers publish governed assets, consumers search and request subscriptions with business justifications, owners approve, and Lake Formation or Redshift read grants are fulfilled automatically.',
+      id: 'Amazon SageMaker Catalog (dibangun di atas Amazon DataZone di SageMaker Unified Studio) mengorkestrasi berbagi data mesh self-service lewat projects: produser menerbitkan aset, konsumen mencari dan mengajukan langganan dengan alasan bisnis, pemilik menyetujui, lalu izin Lake Formation atau Redshift terpenuhi otomatis.'
     },
     wrong: [
-      { en: 'S3 Requester Pays shifts download charges to requesters; it has no data catalog or approval workflow.', id: 'S3 Requester Pays hanya memindahkan biaya unduhan, tanpa katalog data atau alur persetujuan.' },
-      { en: 'Application Discovery Service inventories on-premises servers for migration planning.', id: 'Application Discovery Service menginventarisasi server on-premises untuk perencanaan migrasi.' },
-      { en: 'CloudWatch Logs Insights queries application logs and does not manage data-sharing subscriptions.', id: 'CloudWatch Logs Insights hanya men-query log, bukan mengelola langganan berbagi data.' },
+      { en: 'Glue Data Catalog resource policies provide technical catalog sharing without a business discovery portal, approval workflow, or Redshift grant automation.', id: 'Resource policy Glue Data Catalog hanya berbagi katalog teknis tanpa portal penemuan bisnis, alur persetujuan, atau otomasi grant Redshift.' },
+      { en: 'Redshift Data Sharing handles Redshift-to-Redshift sharing via SQL; it does not cover S3/Lake Formation assets or business subscription approval workflows.', id: 'Redshift Data Sharing hanya untuk antar Redshift via SQL, tidak mencakup aset S3/Lake Formation atau alur persetujuan langganan bisnis.' },
+      { en: 'S3 Access Points manage S3 bucket policies and cannot provide business-catalog search, owner approval queues, or Redshift access fulfillment.', id: 'S3 Access Points hanya mengelola policy bucket S3, bukan pencarian katalog bisnis, antrean persetujuan pemilik, atau grant Redshift.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['discover those data products, submit business justifications to request access, receive data-owner approval', 'alur publikasi, permintaan & persetujuan langganan data', 'Amazon SageMaker Catalog projects'],
-      ['automatically get governed read grants provisioned in Lake Formation or Redshift', 'pemenuhan izin otomatis lintas domain data mesh', 'Amazon SageMaker Catalog']
+      ['search those data products, submit business justifications, receive data-owner approval', 'mencari produk data tersebut, mengirim alasan bisnis, mendapat persetujuan pemilik data', 'Alur publikasi & persetujuan langganan data mesh -> SageMaker Catalog projects'],
+      ['automatically obtain governed read grants in Lake Formation or Redshift', 'otomatis memperoleh grant baca di Lake Formation atau Redshift', 'Pemenuhan izin otomatis oleh Amazon SageMaker Catalog']
     ],
     tip: {
-      en: 'Self-service data mesh discovery + subscription approval + automated Lake Formation/Redshift grants → Amazon SageMaker Catalog projects.',
-      id: 'Penemuan data mesh self-service + persetujuan langganan + grant otomatis Lake Formation/Redshift → Amazon SageMaker Catalog projects.'
+      en: 'Self-service data mesh discovery + owner approval + automated Lake Formation/Redshift grants -> Amazon SageMaker Catalog projects.',
+      id: 'Penemuan data mesh self-service + persetujuan pemilik + grant otomatis Lake Formation/Redshift -> Amazon SageMaker Catalog projects.'
     }
   }
 ];
