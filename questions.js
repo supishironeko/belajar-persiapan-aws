@@ -3422,7 +3422,7 @@ window.QUESTIONS = [
     options: [
       { en: "Securing physical access to AWS data center buildings", id: "Mengamankan akses fisik ke gedung pusat data AWS" },
       { en: "Replacing failed physical GPU hardware inside AWS servers", id: "Mengganti hardware GPU fisik yang rusak di server AWS" },
-      { en: "Configuring IAM least-privilege access, encrypting training data, and classifying sensitive prompts", id: "Mengatur IAM least-privilege, enkripsi data latih, dan klasifikasi prompt sensitif" },
+      { en: "Configuring least-privilege IAM access and encrypting training data", id: "Mengatur akses IAM least-privilege dan mengenkripsi data latih" },
       { en: "Patching the underlying managed host operating system and hypervisor for Amazon Bedrock", id: "Melakukan patching OS host dan hypervisor dasar yang dikelola untuk Amazon Bedrock" }
     ],
     answer: 2,
@@ -3930,7 +3930,7 @@ window.QUESTIONS = [
       en: "Industry catalog of LLM app risks (Prompt Injection, Improper Output Handling, Excessive Agency) -> OWASP Top 10 for LLM Applications",
       id: "Katalog industri risiko aplikasi LLM -> OWASP Top 10 for LLM Applications"
     },
-    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    source: "https://aws.amazon.com/blogs/machine-learning/architect-defense-in-depth-security-for-generative-ai-applications-using-the-owasp-top-10-for-llms/"
   },
   {
     id: "d5-16",
@@ -3941,9 +3941,9 @@ window.QUESTIONS = [
       id: "Sebuah organisasi memakai Amazon SageMaker AI untuk eksperimen sekaligus inference produksi. Kebijakan keamanan mewajibkan data scientist dapat melatih model di lingkungan pengembangan tetapi tidak boleh mengubah endpoint produksi aktif. Praktik keamanan mana yang menegakkan pemisahan ini?"
     },
     options: [
-      { en: "Enabling cross-Region inference profiles globally", id: "Mengaktifkan profil cross-Region inference secara global" },
+      { en: "Encrypting endpoint data with AWS KMS keys", id: "Mengenkripsi data endpoint dengan kunci AWS KMS" },
       { en: "Sharing one administrator account across both teams", id: "Berbagi satu akun administrator untuk kedua tim" },
-      { en: "Publishing a Model Card for each experiment", id: "Menerbitkan Model Card untuk setiap eksperimen" },
+      { en: "Logging endpoint changes with AWS CloudTrail", id: "Mencatat perubahan endpoint dengan AWS CloudTrail" },
       { en: "Assigning least-privilege IAM roles per job role", id: "Menetapkan IAM role least-privilege sesuai peran kerja" }
     ],
     answer: 3,
@@ -3952,9 +3952,9 @@ window.QUESTIONS = [
       id: "Menetapkan IAM role least-privilege terpisah sesuai fungsi kerja (misalnya data scientist dibanding MLOps engineer) menegakkan pemisahan tugas sehingga pengguna hanya memiliki izin yang diperlukan pekerjaannya."
     },
     wrong: [
-      { en: "Cross-Region inference profiles distribute Bedrock inference traffic for resilience rather than controlling who can modify SageMaker production endpoints.", id: "Profil cross-Region inference membagi traffic Bedrock demi ketahanan, bukan membatasi siapa yang boleh mengubah endpoint produksi." },
+      { en: "Encryption protects data, but it does not decide who may change a production endpoint.", id: "Enkripsi melindungi data, tetapi tidak menentukan siapa yang boleh mengubah endpoint produksi." },
       { en: "Sharing a single administrator account gives everyone full permissions and violates least-privilege separation of duties.", id: "Berbagi satu akun administrator memberi izin penuh ke semua orang dan melanggar prinsip least privilege." },
-      { en: "Model Cards document model intended use and risks for governance rather than enforcing IAM access boundaries on endpoints.", id: "Model Cards mendokumentasikan tujuan dan risiko model, bukan membatasi izin akses IAM ke endpoint." },
+      { en: "CloudTrail records a change after it happens; it does not prevent the change.", id: "CloudTrail mencatat perubahan setelah terjadi, bukan mencegahnya." },
       { en: "", id: "" }
     ],
     keywords: [
@@ -4642,9 +4642,9 @@ window.QUESTIONS = [
       id: "Sebuah organisasi menerbitkan kebijakan tata kelola AI tertulis, tetapi pemeriksaan kepatuhan berkala sering terlewat dan staf menerapkan penilaian berbeda-beda tanpa panduan. Tindakan mana yang PALING tepat mengubah kebijakan tersebut menjadi rutinitas yang andal?"
     },
     options: [
-      { en: "Increase the foundation model's maximum context window", id: "Perbesar batas maksimum context window foundation model" },
-      { en: "Enable global cross-Region inference routing rules", id: "Aktifkan aturan perutean global cross-Region inference" },
-      { en: "Switch to a foundation model with more parameters", id: "Ganti ke foundation model dengan jumlah parameter lebih besar" },
+      { en: "Rewrite the policy with more detailed legal terms", id: "Tulis ulang kebijakan dengan istilah hukum lebih rinci" },
+      { en: "Publish the policy on the company's public website", id: "Terbitkan kebijakan di situs publik perusahaan" },
+      { en: "Buy a dashboard that shows model usage", id: "Beli dashboard yang menampilkan pemakaian model" },
       { en: "Assign review owners, set a cadence, and train staff", id: "Tetapkan pemilik review, atur jadwal, dan latih staf" }
     ],
     answer: 3,
@@ -4653,9 +4653,9 @@ window.QUESTIONS = [
       id: "Kebijakan tertulis saja tidak menjamin pelaksanaan. Menetapkan penanggung jawab review, jadwal tinjauan rutin, pelatihan staf dengan standar konsisten, dan pencatatan penyelesaian serta pengecualian menjadikan tata kelola AI berjalan nyata."
     },
     wrong: [
-      { en: "A larger context window changes model input capacity and does not resolve missed compliance checks or missing staff training.", id: "Context window lebih besar hanya mengubah kapasitas input model dan tidak membenahi pemeriksaan terlewat atau pelatihan staf." },
-      { en: "Global inference routing manages request capacity across Regions rather than establishing human governance routines.", id: "Perutean global mengelola kapasitas lintas Region, bukan membangun rutinitas tata kelola manusia." },
-      { en: "Switching to a larger model does not replace clear governance ownership, review schedules, and staff training.", id: "Beralih ke model lebih besar tidak menggantikan pemilik review, jadwal rutin, dan pelatihan staf." },
+      { en: "More legal detail does not say who performs the checks, when, or how staff should apply them.", id: "Detail hukum tambahan tidak menentukan siapa yang memeriksa, kapan, atau bagaimana staf menerapkannya." },
+      { en: "Publishing improves transparency, but the checks would still be missed.", id: "Menerbitkan kebijakan menambah transparansi, tetapi pemeriksaannya tetap bisa terlewat." },
+      { en: "A dashboard gives information, but it does not assign responsibility or train staff.", id: "Dashboard memberi informasi, tetapi tidak menetapkan penanggung jawab atau melatih staf." },
       { en: "", id: "" }
     ],
     keywords: [
