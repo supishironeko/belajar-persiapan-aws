@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { checkStyle } = require('./lib/style-rules');
 
 const questionsPath = path.resolve(__dirname, '..', 'tracks', 'clf-c02-questions.js');
 const code = fs.readFileSync(questionsPath, 'utf8');
@@ -209,6 +210,20 @@ console.log(`Total CLF-C02 questions: ${questions.length} (single: ${singleCount
 console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${c} (min ${DOMAIN_MINS[d]})`).join(', '));
 console.log('By task:', ALL_TASKS.map(t => `${t}=${taskCounts[t]}`).join(', '));
 console.log('Single-answer index distribution (0..3):', answerCounts.join(', '));
+
+// CLF rewrite is scheduled for Stage 2; downgrade style errors to WARN for now.
+const styleResult = checkStyle(questions, {
+  exam: 'clf',
+  styleErrors: 'warn'
+});
+
+styleResult.infos.forEach(line => console.log(line));
+if (styleResult.warnings.length > 0) {
+  console.log(`\nStyle warnings (${styleResult.warnings.length}):`);
+  styleResult.warnings.forEach(w => console.log(' ' + w));
+}
+
+errors.push(...styleResult.errors);
 
 if (errors.length > 0) {
   console.error(`\nFAIL: ${errors.length} error(s) found:`);

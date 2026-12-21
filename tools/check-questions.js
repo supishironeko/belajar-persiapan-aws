@@ -4,6 +4,15 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { checkStyle } = require('./lib/style-rules');
+
+// IDs rewritten during Phase 2c must include a verified official AWS `source` URL.
+const REWRITTEN_SOURCE_IDS = [
+];
+
+// Commented allowlist for documented style-checker false positives only.
+const STYLE_ALLOWLIST = {
+};
 
 const questionsPath = path.resolve(__dirname, '..', 'questions.js');
 const code = fs.readFileSync(questionsPath, 'utf8');
@@ -210,6 +219,21 @@ console.log(`Total questions: ${questions.length} (single: ${singleCount}, multi
 console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${c} (min ${DOMAIN_MINS[d]})`).join(', '));
 console.log('By task:', ALL_TASKS.map(t => `${t}=${taskCounts[t]}`).join(', '));
 console.log('Single-answer index distribution (0..3):', answerCounts.join(', '));
+
+const styleResult = checkStyle(questions, {
+  exam: 'aif',
+  styleErrors: 'error',
+  requiredSourceIds: REWRITTEN_SOURCE_IDS,
+  allowlist: STYLE_ALLOWLIST
+});
+
+styleResult.infos.forEach(line => console.log(line));
+if (styleResult.warnings.length > 0) {
+  console.log(`\nStyle warnings (${styleResult.warnings.length}):`);
+  styleResult.warnings.forEach(w => console.log(' ' + w));
+}
+
+errors.push(...styleResult.errors);
 
 if (errors.length > 0) {
   console.error(`\nFAIL: ${errors.length} error(s) found:`);
