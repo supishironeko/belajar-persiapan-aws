@@ -858,8 +858,8 @@ window.SOA_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'Amazon RDS Performance Insights visualizes database load broken down by wait events, top SQL statements, hosts, and users, and surfaces proactive recommendations without external agents. Note that AWS has transitioned the standalone Performance Insights console into Amazon CloudWatch Database Insights while keeping the Performance Insights API and DB load analysis.',
-      id: 'Amazon RDS Performance Insights memvisualisasikan beban database berdasarkan wait events, query SQL terberat, host, dan user beserta saran proaktif tanpa agen eksternal. Catatan: AWS kini memindahkan konsol Performance Insights ke Amazon CloudWatch Database Insights sambil mempertahankan API Performance Insights dan analisis beban DB-nya.'
+      en: 'Amazon RDS Performance Insights visualizes database load broken down by wait events, top SQL statements, hosts, and users, and surfaces proactive recommendations without external agents. Note that AWS ended standalone Performance Insights support on July 31, 2026 and migrated users to Amazon CloudWatch Database Insights, which continues this DB load analysis.',
+      id: 'Amazon RDS Performance Insights memvisualisasikan beban database berdasarkan wait events, query SQL terberat, host, dan user beserta saran proaktif tanpa agen eksternal. Catatan: AWS mengakhiri Performance Insights mandiri pada 31 Juli 2026 dan memigrasikan pengguna ke Amazon CloudWatch Database Insights yang melanjutkan analisis beban DB ini.'
     },
     wrong: [
       { en: '', id: '' },
@@ -4349,6 +4349,962 @@ window.SOA_QUESTIONS = [
     tip: {
       en: 'Hybrid VPN/DX packet loss & RTT -> CloudWatch Network Monitor (Network Synthetic Monitor); public ISP issues -> Internet Monitor.',
       id: 'Packet loss & RTT hybrid VPN/DX -> CloudWatch Network Monitor (Network Synthetic Monitor); gangguan ISP publik -> Internet Monitor.'
+    }
+  },
+
+  // ===================== ADDITIONAL SINGLE-ANSWER GAP QUESTIONS (soa-g01 .. soa-g12) =====================
+  {
+    id: 'soa-g01',
+    domain: 1,
+    task: '1.2',
+    source: 'https://kiro.dev/docs/',
+    q: {
+      en: 'A CloudOps team maintains dozens of Python remediation scripts and Infrastructure as Code templates used during incident response. Engineers want an agentic AI IDE from AWS that applies spec-driven workflows to draft remediation code, generate automated tests, and assist with operational code reviews. Which AWS offering fits BEST?',
+      id: 'Sebuah tim CloudOps merawat puluhan skrip remediasi Python dan template Infrastructure as Code untuk respons insiden. Engineer menginginkan IDE AI agentic dari AWS yang memakai alur berbasis spesifikasi untuk menyusun kode remediasi, membuat tes otomatis, dan membantu code review operasional. Layanan AWS mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Kiro.', id: 'Kiro.' },
+      { en: 'Amazon Inspector.', id: 'Amazon Inspector.' },
+      { en: 'AWS Compute Optimizer.', id: 'AWS Compute Optimizer.' },
+      { en: 'AWS Trusted Advisor.', id: 'AWS Trusted Advisor.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Kiro is the agentic AI IDE from AWS designed around spec-driven development, helping engineers draft and refine operational automation scripts, Infrastructure as Code, automated tests, and code reviews.',
+      id: 'Kiro adalah IDE AI agentic dari AWS dengan pendekatan spec-driven development yang membantu engineer menyusun dan merapikan skrip otomasi operasional, Infrastructure as Code, tes otomatis, serta code review.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon Inspector scans EC2, ECR, and Lambda for software CVEs and network exposure rather than providing an agentic IDE for authoring code.', id: 'Amazon Inspector memindai CVE software dan eksposur jaringan pada EC2/ECR/Lambda, bukan IDE agentic untuk menulis kode.' },
+      { en: 'Compute Optimizer generates compute and storage rightsizing recommendations rather than assisting with spec-driven script development.', id: 'Compute Optimizer memberi rekomendasi ukuran compute/storage, bukan membantu pengembangan skrip berbasis spesifikasi.' },
+      { en: 'Trusted Advisor evaluates AWS account best-practice checks rather than providing an AI IDE for writing and testing remediation code.', id: 'Trusted Advisor menjalankan pemeriksaan best practice akun AWS, bukan IDE AI untuk menulis dan menguji kode remediasi.' }
+    ],
+    keywords: [
+      ['agentic AI IDE from AWS', 'IDE AI agentic dari AWS', 'Kapabilitas tingkat tinggi Kiro'],
+      ['spec-driven workflows to draft remediation code', 'alur berbasis spesifikasi untuk menyusun kode remediasi', 'Gunakan Kiro untuk skrip & IaC operasional']
+    ],
+    tip: {
+      en: 'AWS agentic IDE for spec-driven development, tests, and remediation scripts -> Kiro.',
+      id: 'IDE AI agentic AWS untuk pengembangan berbasis spesifikasi, tes, dan skrip remediasi -> Kiro.'
+    }
+  },
+  {
+    id: 'soa-g02',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html',
+    q: {
+      en: 'An enterprise operates 40 AWS accounts in AWS Organizations. An EC2 instance running a critical queue worker stopped during an AWS scheduled hardware retirement because operators missed the notice. The team wants centralized tracking of upcoming AWS maintenance events across all 40 accounts and automatic alerting before retirement dates. Which setup meets both needs?',
+      id: 'Sebuah perusahaan menjalankan 40 akun AWS di AWS Organizations. Satu instance EC2 worker antrean kritis berhenti saat AWS scheduled hardware retirement karena operator melewatkan pemberitahuannya. Tim butuh pemantauan terpusat untuk jadwal pemeliharaan AWS di ke-40 akun sekaligus alert otomatis sebelum tanggal retirement. Pengaturan mana yang memenuhi keduanya?'
+    },
+    options: [
+      { en: 'Enable AWS CloudTrail Insights across all 40 accounts to detect scheduled EC2 retirements.', id: 'Aktifkan AWS CloudTrail Insights di ke-40 akun untuk mendeteksi jadwal retirement EC2.' },
+      { en: 'Enable AWS Health Dashboard organizational view and route health events via EventBridge to SNS.', id: 'Aktifkan organizational view AWS Health Dashboard lalu rutekan event lewat EventBridge ke SNS.' },
+      { en: 'Configure AWS Trusted Advisor weekly email digests for upcoming maintenance events.', id: 'Konfigurasikan ringkasan email mingguan AWS Trusted Advisor untuk event pemeliharaan mendatang.' },
+      { en: 'Create CloudWatch EC2 StatusCheckFailed alarms in each account to predict future retirements.', id: 'Buat alarm CloudWatch StatusCheckFailed EC2 di tiap akun untuk memprediksi retirement mendatang.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'AWS Health Dashboard organizational view aggregates personalized service health and scheduled maintenance events (such as EC2 instance retirements) across every account in AWS Organizations. Routing AWS Health events through Amazon EventBridge to Amazon SNS or SSM Automation delivers instant proactive alerts and optional automated replacement.',
+      id: 'Organizational view di AWS Health Dashboard mengumpulkan semua event kesehatan layanan dan jadwal pemeliharaan (seperti EC2 retirement) di seluruh akun AWS Organizations. Merutekan event AWS Health lewat Amazon EventBridge ke SNS atau SSM Automation memberi alert proaktif otomatis.'
+    },
+    wrong: [
+      { en: 'CloudTrail Insights flags unusual API management call spikes rather than upcoming AWS scheduled hardware retirements.', id: 'CloudTrail Insights mendeteksi lonjakan panggilan API tak biasa, bukan jadwal hardware retirement dari AWS.' },
+      { en: '', id: '' },
+      { en: 'Trusted Advisor evaluates account configuration best practices rather than aggregating AWS Health scheduled maintenance across an Organization.', id: 'Trusted Advisor mengevaluasi best practice konfigurasi, bukan pusat jadwal pemeliharaan AWS Health lintas organisasi.' },
+      { en: 'StatusCheckFailed alarms fire only after hardware has already failed, not ahead of upcoming scheduled retirements.', id: 'Alarm StatusCheckFailed baru menyala setelah hardware terlanjur bermasalah, bukan sebelum tanggal retirement.' }
+    ],
+    keywords: [
+      ['scheduled hardware retirement', 'scheduled hardware retirement', 'Pantau lewat AWS Health Dashboard'],
+      ['across all 40 accounts and automatic alerting', 'di ke-40 akun sekaligus alert otomatis', 'Organizational view + EventBridge -> SNS']
+    ],
+    tip: {
+      en: 'Centralized AWS maintenance/retirement tracking across Organizations + automated alerts -> AWS Health Dashboard + EventBridge.',
+      id: 'Pantauan terpusat jadwal maintenance/retirement AWS lintas Organizations + alert otomatis -> AWS Health Dashboard + EventBridge.'
+    }
+  },
+  {
+    id: 'soa-g03',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html',
+    q: {
+      en: 'An engineering team operates a generative AI support assistant powered by Amazon Bedrock. CloudOps must trigger automatic alarms when model response times or API throttling spike, and archive complete prompt and response payloads for auditing without adding custom logging libraries to application code. Which native features satisfy BOTH requirements?',
+      id: 'Tim engineering menjalankan asisten dukungan AI generatif memakai Amazon Bedrock. CloudOps wajib memicu alarm otomatis saat waktu respons model atau throttling API melonjak, serta mengarsipkan payload prompt dan respons lengkap untuk audit tanpa menambah pustaka logging kustom di kode aplikasi. Fitur bawaan mana yang memenuhi KEDUA syarat?'
+    },
+    options: [
+      { en: 'AWS CloudTrail management events for Bedrock latency alarms and VPC Flow Logs for prompt archives.', id: 'AWS CloudTrail management events untuk alarm latensi Bedrock dan VPC Flow Logs untuk arsip prompt.' },
+      { en: 'CloudWatch Container Insights for throttling alarms and AWS Config rules for prompt archiving.', id: 'CloudWatch Container Insights untuk alarm throttling dan aturan AWS Config untuk arsip prompt.' },
+      { en: 'CloudWatch alarms on Bedrock runtime metrics plus Bedrock Model Invocation Logging to S3.', id: 'Alarm CloudWatch pada metrik runtime Bedrock ditambah Bedrock Model Invocation Logging ke S3.' },
+      { en: 'Amazon GuardDuty findings for latency alarms and Amazon Macie jobs for prompt logging.', id: 'Temuan Amazon GuardDuty untuk alarm latensi dan job Amazon Macie untuk mencatat prompt.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Bedrock publishes native runtime metrics to Amazon CloudWatch (including InvocationLatency, InvocationThrottles, InputTokenCount, and OutputTokenCount) for real-time alarming. Enabling Bedrock Model Invocation Logging natively captures full prompts, completions, and metadata into Amazon S3 and/or CloudWatch Logs without custom app logging code.',
+      id: 'Amazon Bedrock mengirim metrik runtime langsung ke Amazon CloudWatch (termasuk InvocationLatency, InvocationThrottles, InputTokenCount, dan OutputTokenCount) untuk alarm real-time. Mengaktifkan Bedrock Model Invocation Logging secara native menyimpan prompt dan respons lengkap ke Amazon S3 atau CloudWatch Logs tanpa kode tambahan.'
+    },
+    wrong: [
+      { en: 'CloudTrail records control-plane API calls rather than runtime latency metrics, and VPC Flow Logs capture IP metadata without prompt payloads.', id: 'CloudTrail mencatat panggilan API control-plane bukan metrik latensi runtime, dan VPC Flow Logs tidak merekam isi prompt.' },
+      { en: 'Container Insights tracks ECS/EKS containers and AWS Config evaluates resource settings rather than Bedrock inference metrics or prompts.', id: 'Container Insights untuk kontainer ECS/EKS dan AWS Config mengevaluasi konfigurasi, bukan metrik inferensi atau prompt Bedrock.' },
+      { en: '', id: '' },
+      { en: 'GuardDuty detects security threats and Macie scans S3 for PII rather than measuring Bedrock latency or archiving model prompts.', id: 'GuardDuty mendeteksi ancaman dan Macie memindai PII di S3, bukan mengukur latensi Bedrock atau mencatat prompt.' }
+    ],
+    keywords: [
+      ['Amazon Bedrock', 'Amazon Bedrock', 'Pantau metrik runtime di CloudWatch + Model Invocation Logging'],
+      ['archive complete prompt and response payloads', 'mengarsipkan payload prompt dan respons lengkap', 'Aktifkan Bedrock Model Invocation Logging ke S3 / CloudWatch Logs']
+    ],
+    tip: {
+      en: 'Monitor AI workloads on Amazon Bedrock -> CloudWatch Bedrock runtime metrics + Model Invocation Logging (S3/CloudWatch Logs).',
+      id: 'Pantau workload AI di Amazon Bedrock -> metrik runtime CloudWatch + Model Invocation Logging (S3/CloudWatch Logs).'
+    }
+  },
+  {
+    id: 'soa-g04',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html',
+    q: {
+      en: 'An Amazon EC2 Auto Scaling group scales in every night after business hours. Currently, terminating instances lose up to 10 minutes of local buffered transaction logs before an upload script can copy them to Amazon S3. How should the CloudOps engineer pause termination until the log upload succeeds?',
+      id: 'Sebuah Amazon EC2 Auto Scaling group melakukan scale-in tiap malam setelah jam kerja. Saat ini, instance yang di-terminate kehilangan hingga 10 menit log transaksi lokal sebelum skrip sempat mengunggahnya ke Amazon S3. Bagaimana cara CloudOps engineer menjeda terminasi sampai unggahan log selesai?'
+    },
+    options: [
+      { en: 'Add a termination lifecycle hook invoking SSM Run Command via EventBridge.', id: 'Tambahkan termination lifecycle hook yang memicu SSM Run Command lewat EventBridge.' },
+      { en: 'Enable scale-in instance protection on every EC2 instance to block termination.', id: 'Aktifkan scale-in instance protection di tiap instance EC2 untuk menahan terminasi.' },
+      { en: 'Increase the Auto Scaling health check grace period to 1,800 seconds on the group.', id: 'Naikkan health check grace period Auto Scaling menjadi 1.800 detik pada grup tersebut.' },
+      { en: 'Increase the default cooldown period to 900 seconds on the nightly scale-in policy.', id: 'Naikkan default cooldown period menjadi 900 detik pada kebijakan scale-in malam.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'An EC2 Auto Scaling termination lifecycle hook holds each terminating instance in a Terminating:Wait state while EventBridge triggers an SSM Run Command document or Lambda workflow to flush logs to S3, then calls CompleteLifecycleAction so termination finishes cleanly with zero lost logs.',
+      id: 'Termination lifecycle hook pada EC2 Auto Scaling menahan instance dalam status Terminating:Wait saat EventBridge memicu SSM Run Command atau Lambda untuk mengunggah log ke S3, lalu memanggil CompleteLifecycleAction agar terminasi dilanjutkan tanpa kehilangan log.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Enabling scale-in protection on all instances prevents nightly scale-in completely instead of letting instances drain logs and terminate.', id: 'Mengaktifkan scale-in protection di semua instance menghentikan scale-in malam sepenuhnya alih-alih mengunggah log lalu terminate.' },
+      { en: 'The health check grace period applies only during instance launch initialization, not during scale-in termination.', id: 'Health check grace period hanya berlaku saat startup awal instance, bukan saat terminasi scale-in.' },
+      { en: 'Cooldown pauses subsequent scaling triggers rather than holding an individual terminating instance open for log uploads.', id: 'Cooldown hanya menjeda pemicu scaling berikutnya, bukan menahan instance yang sedang di-terminate untuk unggah log.' }
+    ],
+    keywords: [
+      ['terminating instances lose up to 10 minutes of local buffered transaction logs', 'instance yang di-terminate kehilangan hingga 10 menit log transaksi lokal', 'Tahan proses terminasi dengan lifecycle hook'],
+      ['pause termination until the log upload succeeds', 'menjeda terminasi sampai unggahan log selesai', 'Auto Scaling lifecycle hook (Terminating:Wait) + CompleteLifecycleAction']
+    ],
+    tip: {
+      en: 'Run custom setup on launch or flush logs before EC2 ASG termination -> Auto Scaling lifecycle hooks.',
+      id: 'Jalankan aksi kustom saat launch atau unggah log sebelum terminasi EC2 ASG -> Auto Scaling lifecycle hooks.'
+    }
+  },
+  {
+    id: 'soa-g05',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html',
+    q: {
+      en: 'A SaaS company runs a multi-tier web application in us-east-1 and plans Disaster Recovery in us-west-2. Business continuity requires an RPO of a few minutes and an RTO of 30 minutes, while keeping ongoing secondary-Region compute spend lower than running continuously active scaled-down application servers. Which DR strategy fits BEST?',
+      id: 'Sebuah perusahaan SaaS menjalankan aplikasi web multi-tier di us-east-1 dan merencanakan Disaster Recovery di us-west-2. Kelangsungan bisnis menuntut RPO beberapa menit dan RTO 30 menit, sambil menjaga biaya compute Region sekunder lebih rendah daripada menjalankan server aplikasi versi kecil yang terus aktif. Strategi DR mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Backup and Restore using daily cross-Region snapshots and CloudFormation templates.', id: 'Backup and Restore memakai snapshot harian lintas Region dan template CloudFormation.' },
+      { en: 'Pilot Light replicating core data while leaving application servers switched off.', id: 'Pilot Light yang mereplikasi data inti sementara server aplikasi dimatikan.' },
+      { en: 'Warm Standby running an always-on scaled-down application fleet with continuous replication.', id: 'Warm Standby yang terus menjalankan armada aplikasi skala kecil dengan replikasi kontinu.' },
+      { en: 'Multi-site Active/Active serving live user requests across both Regions simultaneously.', id: 'Multi-site Active/Active yang melayani permintaan aktif pengguna di kedua Region bersamaan.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Pilot Light keeps core data continuously replicated in us-west-2 (achieving an RPO of minutes) while leaving application servers switched off or unprovisioned until failover, meeting a tens-of-minutes RTO at lower ongoing compute cost than Warm Standby.',
+      id: 'Pilot Light menjaga replikasi data inti tetap berjalan di us-west-2 (memenuhi RPO hitungan menit) sementara server aplikasi tetap dimatikan hingga failover, sehingga memenuhi RTO puluhan menit dengan biaya compute lebih hemat daripada Warm Standby.'
+    },
+    wrong: [
+      { en: 'Daily cross-Region snapshots risk up to 24 hours of data loss and hours of rebuild time, missing both the RPO and 30-minute RTO.', id: 'Snapshot harian berisiko kehilangan data hingga 24 jam dan pemulihan berjam-jam, gagal memenuhi RPO dan RTO 30 menit.' },
+      { en: '', id: '' },
+      { en: 'Warm Standby keeps a scaled-down application tier running 24/7, which violates the requirement to pay less than always-on scaled-down app servers.', id: 'Warm Standby menjalankan lapisan aplikasi skala kecil 24/7, melanggar syarat biaya compute lebih rendah daripada server aktif terus.' },
+      { en: 'Multi-site Active/Active incurs full production compute spend in both Regions simultaneously.', id: 'Multi-site Active/Active menanggung biaya compute produksi penuh di kedua Region bersamaan.' }
+    ],
+    keywords: [
+      ['RPO of a few minutes and an RTO of 30 minutes', 'RPO beberapa menit dan RTO 30 menit', 'Replikasi data kontinu + compute aplikasi mati = Pilot Light'],
+      ['lower than running continuously active scaled-down application servers', 'lebih rendah daripada menjalankan server aplikasi versi kecil yang terus aktif', 'Lebih hemat dari Warm Standby -> Pilot Light']
+    ],
+    tip: {
+      en: 'Continuous DB replication + app compute off until failover (minutes RPO, tens-of-minutes RTO) -> Pilot Light.',
+      id: 'Replikasi DB terus jalan + compute aplikasi mati sampai failover (RPO menit, RTO puluhan menit) -> Pilot Light.'
+    }
+  },
+  {
+    id: 'soa-g06',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html',
+    q: {
+      en: 'A CloudOps team routes CloudWatch alarms and deployment changes through Amazon EventBridge. When complex multi-service incidents occur, engineers still spend hours manually correlating metrics, logs, and recent releases before running fixes. Which AWS capability can be triggered automatically by operational events to investigate root causes and propose remediation steps?',
+      id: 'Tim CloudOps merutekan alarm CloudWatch dan perubahan deployment lewat Amazon EventBridge. Saat insiden multi-layanan kompleks terjadi, engineer masih menghabiskan berjam-jam mencocokkan metrik, log, dan rilis terbaru secara manual sebelum memperbaiki. Kapabilitas AWS mana yang bisa dipicu otomatis oleh event operasional untuk menyelidiki akar masalah dan mengusulkan remediasi?'
+    },
+    options: [
+      { en: 'AWS CloudFormation Drift Detection running after every application release.', id: 'AWS CloudFormation Drift Detection yang dijalankan setelah setiap rilis aplikasi.' },
+      { en: 'AWS Systems Manager Inventory collecting OS software lists from EC2 nodes.', id: 'AWS Systems Manager Inventory yang mengumpulkan daftar software OS dari node EC2.' },
+      { en: 'AWS DevOps Agent analyzing telemetry and deployment changes to propose fixes.', id: 'AWS DevOps Agent yang menganalisis telemetri dan perubahan deployment untuk mengusulkan perbaikan.' },
+      { en: 'Amazon EC2 Image Builder validating weekly base AMIs across accounts.', id: 'Amazon EC2 Image Builder yang memvalidasi base AMI mingguan lintas akun.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS DevOps Agent (called AWS Ops Agent in current AWS documentation) integrates with event-driven incident workflows to correlate logs, metrics, code changes, and recent deployments, accelerating root-cause analysis and recommending concrete remediation actions.',
+      id: 'AWS DevOps Agent (kini disebut AWS Ops Agent di dokumentasi AWS terbaru) terintegrasi ke alur insiden event-driven untuk mengorelasikan log, metrik, perubahan kode, dan deployment terbaru agar akar masalah cepat ditemukan beserta saran remediasinya.'
+    },
+    wrong: [
+      { en: 'Drift Detection compares live CloudFormation properties to templates; it does not correlate application logs, metrics, and deployments.', id: 'Drift Detection hanya mengecek beda properti CloudFormation, bukan mengorelasikan log, metrik, dan deployment.' },
+      { en: 'SSM Inventory catalogs installed packages and metadata on managed nodes rather than investigating multi-service operational incidents.', id: 'SSM Inventory hanya mencatat daftar paket terpasang, bukan menyelidiki insiden operasional multi-layanan.' },
+      { en: '', id: '' },
+      { en: 'EC2 Image Builder builds and tests AMIs and container images rather than investigating live event-driven incidents.', id: 'EC2 Image Builder membangun dan menguji AMI/kontainer, bukan menyelidiki insiden operasional live.' }
+    ],
+    keywords: [
+      ['triggered automatically by operational events to investigate root causes', 'dipicu otomatis oleh event operasional untuk menyelidiki akar masalah', 'AWS DevOps Agent untuk otomasi investigasi insiden'],
+      ['correlating metrics, logs, and recent releases', 'mencocokkan metrik, log, dan rilis terbaru', 'AWS DevOps Agent (kini AWS Ops Agent di dokumentasi terbaru)']
+    ],
+    tip: {
+      en: 'Event-driven AI root-cause investigation across telemetry and deployments -> AWS DevOps Agent (AWS Ops Agent in current docs).',
+      id: 'Investigasi akar masalah AI event-driven lintas telemetri dan deployment -> AWS DevOps Agent (kini AWS Ops Agent).'
+    }
+  },
+  {
+    id: 'soa-g07',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html',
+    q: {
+      en: 'A data engineering team keeps 50 TB of shared datasets in Amazon S3. File-based analytics jobs running on Amazon EC2 and AWS Lambda need low-latency POSIX file and directory access directly against those S3 objects without copying data into a separate storage system or running sync pipelines. Which shared storage capability fits BEST?',
+      id: 'Tim data engineering menyimpan 50 TB dataset bersama di Amazon S3. Job analitik berbasis file di Amazon EC2 dan AWS Lambda butuh akses file dan direktori POSIX berlatensi rendah langsung ke objek S3 tersebut tanpa menyalin data ke sistem penyimpanan terpisah atau merawat pipeline sinkronisasi. Kapabilitas shared storage mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon EBS Multi-Attach io2 volumes shared across the EC2 and Lambda tiers.', id: 'Volume Amazon EBS Multi-Attach io2 yang dibagi ke lapisan EC2 dan Lambda.' },
+      { en: 'Amazon EFS Standard paired with hourly AWS DataSync transfers from S3.', id: 'Amazon EFS Standard yang dipasangkan dengan transfer AWS DataSync per jam dari S3.' },
+      { en: 'Amazon FSx for Windows File Server mounted over SMB with manual S3 copies.', id: 'Amazon FSx for Windows File Server yang di-mount lewat SMB dengan salinan manual S3.' },
+      { en: 'Amazon S3 Files presenting the S3 bucket directly as a shared POSIX file system.', id: 'Amazon S3 Files yang menyajikan bucket S3 langsung sebagai shared POSIX file system.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon S3 Files (built on Amazon EFS) exposes data in an Amazon S3 bucket or prefix directly as a low-latency shared POSIX file system for compute services like EC2, ECS, EKS, and Lambda, synchronizing changes automatically without duplicating data or managing external sync jobs.',
+      id: 'Amazon S3 Files (dibangun di atas Amazon EFS) menyajikan data di bucket atau prefix Amazon S3 langsung sebagai shared POSIX file system berlatensi rendah untuk EC2, ECS, EKS, dan Lambda dengan sinkronisasi otomatis tanpa menggandakan data atau merawat pipeline sync.'
+    },
+    wrong: [
+      { en: 'EBS Multi-Attach is single-AZ block storage that cannot attach to AWS Lambda or directly synchronize with an S3 bucket.', id: 'EBS Multi-Attach adalah block storage satu AZ yang tidak bisa dipasang ke Lambda maupun tersinkron langsung dengan S3.' },
+      { en: 'Copying 50 TB into EFS with scheduled DataSync jobs duplicates data into a separate repository and adds sync latency and pipeline overhead.', id: 'Menyalin 50 TB ke EFS dengan DataSync menggandakan data ke storage terpisah dan melanggar syarat tanpa pipeline sync.' },
+      { en: 'FSx for Windows File Server uses SMB for Windows workloads and requires separate data copies rather than direct POSIX S3 access.', id: 'FSx for Windows memakai SMB untuk Windows dan membutuhkan salinan terpisah, bukan akses POSIX langsung ke S3.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['POSIX file and directory access directly against those S3 objects', 'akses file dan direktori POSIX berlatensi rendah langsung ke objek S3', 'Amazon S3 Files'],
+      ['without copying data into a separate storage system', 'tanpa menyalin data ke sistem penyimpanan terpisah', 'S3 Files menyinkronkan perubahan langsung dengan bucket S3']
+    ],
+    tip: {
+      en: 'Direct low-latency shared POSIX file system over Amazon S3 data for EC2/Lambda without extra sync pipelines -> Amazon S3 Files.',
+      id: 'Shared POSIX file system berlatensi rendah langsung di atas data Amazon S3 untuk EC2/Lambda -> Amazon S3 Files.'
+    }
+  },
+  {
+    id: 'soa-g08',
+    domain: 3,
+    task: '3.1',
+    source: 'https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html',
+    q: {
+      en: 'A platform team must rebuild a hardened container image for Amazon ECR and a matching Linux AMI across three AWS Regions every Monday. Each build must pass automated security validation tests before distribution, and failed builds must never promote to the production tag. Which AWS service automates this with the LEAST operational overhead?',
+      id: 'Tim platform harus membangun ulang image kontainer terhardening untuk Amazon ECR dan AMI Linux pasangannya di tiga AWS Region tiap Senin. Setiap build wajib lulus uji validasi keamanan otomatis sebelum didistribusikan, dan build yang gagal tidak boleh naik ke tag produksi. Layanan AWS mana yang mengotomatisasi ini dengan beban operasional PALING kecil?'
+    },
+    options: [
+      { en: 'Amazon Data Lifecycle Manager policies scheduling automated weekly EBS snapshots.', id: 'Kebijakan Amazon Data Lifecycle Manager yang menjadwalkan snapshot EBS mingguan otomatis.' },
+      { en: 'AWS Systems Manager Patch Manager baselines applied across running EC2 fleets.', id: 'Baseline AWS Systems Manager Patch Manager yang diterapkan ke armada EC2 yang berjalan.' },
+      { en: 'AWS CloudFormation StackSets executing custom shell build scripts per Region.', id: 'AWS CloudFormation StackSets yang menjalankan skrip build shell kustom di tiap Region.' },
+      { en: 'Amazon EC2 Image Builder pipelines with recipes, automated tests, and multi-Region publishing.', id: 'Pipeline Amazon EC2 Image Builder dengan recipe, tes otomatis, dan publikasi multi-Region.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon EC2 Image Builder automates scheduled builds of both AMIs and container images using recipes, runs automated security and functional validation tests before promotion, and distributes only passing images across multiple AWS Regions and accounts.',
+      id: 'Amazon EC2 Image Builder mengotomatisasi build terjadwal untuk AMI maupun image kontainer memakai recipe, menjalankan uji validasi otomatis sebelum rilis, lalu mendistribusikan hanya image yang lulus ke berbagai AWS Region dan akun.'
+    },
+    wrong: [
+      { en: 'Data Lifecycle Manager automates EBS snapshots and basic AMIs without container image builds or automated security test gates.', id: 'Data Lifecycle Manager hanya mengurus snapshot EBS dan AMI dasar tanpa build kontainer atau gerbang uji keamanan otomatis.' },
+      { en: 'Patch Manager patches already-running EC2 instances rather than building, validating, and distributing AMIs and ECR container images.', id: 'Patch Manager mem-patch instance EC2 yang sedang berjalan, bukan membangun dan menguji AMI serta image kontainer ECR.' },
+      { en: 'Running custom shell build scripts inside StackSets creates heavy custom code overhead compared to managed image pipelines.', id: 'Menjalankan skrip build kustom di StackSets menambah beban perawatan tinggi dibanding pipeline terkelola.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['hardened container image for Amazon ECR and a matching Linux AMI', 'image kontainer terhardening untuk Amazon ECR dan AMI Linux', 'Pipeline terkelola Amazon EC2 Image Builder'],
+      ['pass automated security validation tests before distribution', 'lulus uji validasi keamanan otomatis sebelum didistribusikan', 'Image Builder menguji build sebelum distribusi multi-Region']
+    ],
+    tip: {
+      en: 'Scheduled, automatically tested, multi-Region AMI and ECR container image builds -> Amazon EC2 Image Builder.',
+      id: 'Build terjadwal, teruji otomatis, dan distribusi multi-Region untuk AMI dan kontainer ECR -> Amazon EC2 Image Builder.'
+    }
+  },
+  {
+    id: 'soa-g09',
+    domain: 4,
+    task: '4.1',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html',
+    q: {
+      en: 'A CloudOps engineer configures an IAM account password policy requiring 16-character complex passwords, 90-day rotation, and blocking reuse of the last five passwords. During an audit, leadership asks which identities in the AWS environment are actually governed by this account password policy. Which scope is accurate?',
+      id: 'Seorang CloudOps engineer mengatur IAM account password policy yang mewajibkan password kompleks 16 karakter, rotasi 90 hari, dan larangan memakai ulang lima password terakhir. Saat audit, manajemen menanyakan identitas mana saja di lingkungan AWS yang benar-benar diatur oleh password policy akun ini. Cakupan mana yang akurat?'
+    },
+    options: [
+      { en: 'The AWS account root user, all IAM users, and federated IAM Identity Center users.', id: 'AWS account root user, seluruh IAM user, dan pengguna terfederasi IAM Identity Center.' },
+      { en: 'Only IAM users inside that specific account, excluding the root user and federated users.', id: 'Hanya IAM user di akun tersebut saja, tidak mencakup root user maupun pengguna terfederasi.' },
+      { en: 'Only IAM users and IAM roles inside that account, including the AWS account root user.', id: 'Hanya IAM user dan IAM role di akun tersebut, termasuk AWS account root user.' },
+      { en: 'All IAM users across every member account automatically when set in the management account.', id: 'Seluruh IAM user di semua member account otomatis saat diatur di management account.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'An IAM account password policy applies strictly to IAM users within that individual AWS account. It never governs the AWS account root user password, IAM roles (which have no passwords), or externally federated users signing in via IAM Identity Center or SAML.',
+      id: 'IAM account password policy hanya berlaku bagi IAM user di dalam satu akun AWS tersebut. Kebijakan ini tidak mengatur password root user, IAM role (tidak memakai password), maupun pengguna terfederasi yang masuk lewat IAM Identity Center atau SAML.'
+    },
+    wrong: [
+      { en: 'An IAM password policy does not control the AWS account root user or external IdP/IAM Identity Center federated users.', id: 'IAM password policy tidak mengontrol root user maupun pengguna terfederasi IdP eksternal/IAM Identity Center.' },
+      { en: '', id: '' },
+      { en: 'IAM roles do not have passwords, and the AWS account root user is never governed by the IAM account password policy.', id: 'IAM role tidak punya password, dan root user tidak pernah tunduk pada IAM account password policy.' },
+      { en: 'IAM password policies are scoped per individual AWS account and do not cascade across AWS Organizations member accounts automatically.', id: 'IAM password policy berlaku per akun AWS individu dan tidak otomatis menurun ke seluruh member account AWS Organizations.' }
+    ],
+    keywords: [
+      ['IAM account password policy', 'IAM account password policy', 'Hanya berlaku untuk IAM users di akun itu sendiri'],
+      ['which identities in the AWS environment are actually governed', 'identitas mana saja di lingkungan AWS yang benar-benar diatur', 'Tidak berlaku bagi root user atau federated users']
+    ],
+    tip: {
+      en: 'IAM account password policy -> applies ONLY to IAM users in that single account (never root user or federated SSO users).',
+      id: 'IAM account password policy -> berlaku HANYA bagi IAM user di satu akun itu (bukan root user atau user SSO terfederasi).'
+    }
+  },
+  {
+    id: 'soa-g10',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-maintenance.html',
+    q: {
+      en: 'A CloudOps team must execute automated disk-cleanup automation and OS kernel updates on 180 production EC2 instances strictly during a Sunday 01:00 to 03:00 AM window. Execution must halt automatically if more than 5% of instances fail and target at most 10% of the fleet at once. Which Systems Manager capability enforces these controls?',
+      id: 'Tim CloudOps harus menjalankan otomasi pembersihan disk dan update kernel OS pada 180 instance EC2 produksi ketat di jendela Minggu pukul 01:00 hingga 03:00. Eksekusi wajib berhenti otomatis jika lebih dari 5% instance gagal dan memproses maksimal 10% armada sekaligus. Fitur Systems Manager mana yang menegakkan kontrol ini?'
+    },
+    options: [
+      { en: 'AWS Systems Manager Maintenance Windows with rate concurrency and error thresholds.', id: 'AWS Systems Manager Maintenance Windows dengan batas concurrency dan ambang error.' },
+      { en: 'AWS Systems Manager Session Manager with S3 session logging and idle timeouts.', id: 'AWS Systems Manager Session Manager dengan logging sesi S3 dan idle timeout.' },
+      { en: 'AWS Systems Manager Parameter Store advanced parameters with TTL policies.', id: 'AWS Systems Manager Parameter Store advanced parameters dengan kebijakan TTL.' },
+      { en: 'AWS Systems Manager Inventory configured with resource data sync to Amazon S3.', id: 'AWS Systems Manager Inventory yang diatur dengan resource data sync ke Amazon S3.' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS Systems Manager Maintenance Windows schedule disruptive tasks (such as Run Command, Automation runbooks, and Patch Manager installs) strictly inside approved time windows, with built-in cutoff times, target concurrency limits (10%), and error thresholds (5%) to halt faulty rollouts safely.',
+      id: 'AWS Systems Manager Maintenance Windows menjadwalkan tugas berdampak seperti Run Command, Automation runbook, dan Patch Manager khusus di jam yang disetujui, lengkap dengan cutoff time, batas concurrency (10%), dan ambang error (5%) agar rollout otomatis berhenti bila banyak error.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Session Manager provides interactive one-to-one shell access rather than scheduled fleet execution with concurrency and error thresholds.', id: 'Session Manager untuk akses shell interaktif 1-ke-1, bukan penjadwalan armada dengan batas concurrency dan ambang error.' },
+      { en: 'Parameter Store manages configuration strings and expiration notifications, not scheduled EC2 maintenance execution.', id: 'Parameter Store menyimpan konfigurasi dan notifikasi kedaluwarsa, bukan menjadwalkan eksekusi pemeliharaan EC2.' },
+      { en: 'SSM Inventory collects OS and software metadata from instances rather than scheduling maintenance tasks with error thresholds.', id: 'SSM Inventory mengumpulkan metadata OS/software, bukan menjadwalkan tugas pemeliharaan dengan ambang error.' }
+    ],
+    keywords: [
+      ['Sunday 01:00 to 03:00 AM window', 'jendela Minggu pukul 01:00 hingga 03:00', 'Jadwalkan dengan SSM Maintenance Windows'],
+      ['halt automatically if more than 5% of instances fail and target at most 10%', 'berhenti otomatis jika lebih dari 5% instance gagal dan memproses maksimal 10%', 'Atur MaxConcurrency dan MaxErrors di Maintenance Windows']
+    ],
+    tip: {
+      en: 'Approved maintenance schedule + MaxConcurrency + MaxErrors safety cutoffs -> SSM Maintenance Windows.',
+      id: 'Jadwal pemeliharaan resmi + batas MaxConcurrency + MaxErrors -> SSM Maintenance Windows.'
+    }
+  },
+  {
+    id: 'soa-g11',
+    domain: 5,
+    task: '5.3',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NetworkFlowMonitor.html',
+    q: {
+      en: 'A platform team runs latency-sensitive services on Amazon EC2 and Amazon EKS that communicate heavily with Amazon S3, Amazon DynamoDB, and another AWS Region. Operations engineers need near real-time visibility into TCP retransmissions and round-trip time across those flows, top contributors, and an indicator of whether an AWS network issue caused degradation. Which CloudWatch feature fits BEST?',
+      id: 'Tim platform menjalankan layanan sensitif latensi di Amazon EC2 dan Amazon EKS yang sering berkomunikasi dengan Amazon S3, Amazon DynamoDB, serta AWS Region lain. Engineer butuh visibilitas hampir real-time atas TCP retransmissions dan round-trip time, kontributor teratas, serta indikator apakah gangguan jaringan AWS penyebabnya. Fitur CloudWatch mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon VPC Reachability Analyzer running scheduled static path analyses.', id: 'Amazon VPC Reachability Analyzer yang menjalankan analisis jalur statis terjadwal.' },
+      { en: 'Amazon CloudWatch Internet Monitor observing public ISP performance.', id: 'Amazon CloudWatch Internet Monitor yang memantau performa ISP internet publik.' },
+      { en: 'Amazon CloudWatch Network Flow Monitor using lightweight instance agents.', id: 'Amazon CloudWatch Network Flow Monitor memakai agen ringan pada instance.' },
+      { en: 'Amazon VPC Flow Logs archived in S3 to inspect network traffic with Athena.', id: 'Amazon VPC Flow Logs yang diarsipkan di S3 untuk memeriksa trafik jaringan di Athena.' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon CloudWatch Network Flow Monitor installs lightweight agents on EC2 and EKS instances to capture near real-time TCP performance metrics (retransmissions, timeouts, round-trip time) for flows between compute hosts, to AWS services like S3 and DynamoDB, and across Regions, identifying top contributors and surfacing AWS network health indicators.',
+      id: 'Amazon CloudWatch Network Flow Monitor memasang agen ringan di instance EC2 dan EKS untuk menangkap metrik performa TCP hampir real-time (retransmissions, timeout, RTT) antar compute, ke S3/DynamoDB, serta lintas Region, lengkap dengan top contributors dan indikator kesehatan jaringan AWS.'
+    },
+    wrong: [
+      { en: 'VPC Reachability Analyzer checks static configuration reachability and never measures live TCP retransmissions or round-trip times.', id: 'VPC Reachability Analyzer hanya mengecek konfigurasi jalur statis dan tidak mengukur TCP retransmission atau RTT live.' },
+      { en: 'Internet Monitor tracks public internet and ISP traffic between end users and AWS rather than internal EC2/EKS flows to S3 or DynamoDB.', id: 'Internet Monitor memantau internet publik dan ISP pengguna, bukan aliran internal EC2/EKS ke S3 atau DynamoDB.' },
+      { en: '', id: '' },
+      { en: 'VPC Flow Logs record IP/port/byte ACCEPT and REJECT metadata rather than live TCP retransmissions, RTT, or AWS network health indicators.', id: 'VPC Flow Logs hanya mencatat metadata IP/port/ACCEPT-REJECT, bukan TCP retransmission, RTT live, atau status jaringan AWS.' }
+    ],
+    keywords: [
+      ['EC2 and Amazon EKS that communicate heavily with Amazon S3, Amazon DynamoDB', 'EC2 dan Amazon EKS yang sering berkomunikasi dengan Amazon S3, Amazon DynamoDB', 'CloudWatch Network Flow Monitor'],
+      ['TCP retransmissions and round-trip time', 'TCP retransmissions dan round-trip time', 'Agen ringan Network Flow Monitor + indikator gangguan jaringan AWS']
+    ],
+    tip: {
+      en: 'Near real-time TCP performance for EC2/EKS flows to S3, DynamoDB, and cross-Region + AWS health indicator -> CloudWatch Network Flow Monitor.',
+      id: 'Performa TCP hampir real-time dari EC2/EKS ke S3, DynamoDB, dan lintas Region + indikator gangguan AWS -> CloudWatch Network Flow Monitor.'
+    }
+  },
+  {
+    id: 'soa-g12',
+    domain: 5,
+    task: '5.3',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-InternetMonitor.html',
+    q: {
+      en: 'Users in Southeast Asia report sudden latency spikes reaching a web app served through Amazon CloudFront and an ALB, while origin CPU and ALB metrics remain healthy. The CloudOps engineer wants to determine whether a local ISP issue is responsible and see AWS estimates of whether adding another Region or edge optimization would improve user latency. Which tool fits BEST?',
+      id: 'Pengguna di Asia Tenggara melaporkan lonjakan latensi mendadak saat mengakses aplikasi web lewat Amazon CloudFront dan ALB, padahal metrik CPU origin dan ALB tetap sehat. CloudOps engineer ingin memastikan apakah gangguan ISP lokal penyebabnya sekaligus melihat estimasi AWS apakah menambah Region atau optimasi edge akan menurunkan latensi. Alat mana yang PALING cocok?'
+    },
+    options: [
+      { en: 'Amazon VPC Flow Logs enabled on the Application Load Balancer interfaces.', id: 'Amazon VPC Flow Logs yang diaktifkan pada antarmuka Application Load Balancer.' },
+      { en: 'Amazon CloudWatch Network Monitor probing hybrid Site-to-Site VPN tunnels.', id: 'Amazon CloudWatch Network Monitor yang memantau tunnel Site-to-Site VPN hybrid.' },
+      { en: 'AWS X-Ray distributed traces inspecting backend database query latency.', id: 'Trace terdistribusi AWS X-Ray yang memeriksa latensi kueri database backend.' },
+      { en: 'Amazon CloudWatch Internet Monitor tracking city-network health and recommendations.', id: 'Amazon CloudWatch Internet Monitor yang melacak kesehatan jaringan kota dan rekomendasinya.' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon CloudWatch Internet Monitor uses AWS global internet measurements to monitor public internet availability and latency per city and ISP network for VPC, CloudFront, and WorkSpaces workloads, and provides optimization suggestions estimating latency improvements from adding AWS Regions or CloudFront.',
+      id: 'Amazon CloudWatch Internet Monitor memanfaatkan data pengukuran internet global AWS untuk memantau ketersediaan dan latensi per kota serta ISP bagi workload VPC dan CloudFront, lengkap dengan saran optimasi estimasi perbaikan latensi bila menambah Region atau CloudFront.'
+    },
+    wrong: [
+      { en: 'VPC Flow Logs record IP/port metadata inside the VPC and have no visibility into local ISP routing issues across Southeast Asia.', id: 'VPC Flow Logs hanya merekam metadata IP/port di VPC dan tidak punya visibilitas ke gangguan ISP lokal di Asia Tenggara.' },
+      { en: 'CloudWatch Network Monitor (Network Synthetic Monitor) monitors private hybrid VPN and Direct Connect links, not public end-user ISPs.', id: 'CloudWatch Network Monitor memantau jalur hybrid privat VPN/Direct Connect, bukan ISP pengguna internet publik.' },
+      { en: 'AWS X-Ray traces internal application and database requests after traffic reaches AWS; it does not diagnose regional ISP routing issues.', id: 'AWS X-Ray melacak permintaan internal aplikasi setelah tiba di AWS dan tidak mendiagnosis gangguan ISP regional.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['whether a local ISP issue is responsible', 'apakah gangguan ISP lokal penyebabnya', 'Amazon CloudWatch Internet Monitor'],
+      ['whether adding another Region or edge optimization would improve user latency', 'apakah menambah Region atau optimasi edge akan menurunkan latensi', 'Fitur rekomendasi optimasi bawaan Internet Monitor']
+    ],
+    tip: {
+      en: 'Diagnose public ISP latency/availability drops + get Region/CloudFront optimization suggestions -> CloudWatch Internet Monitor.',
+      id: 'Diagnosis gangguan ISP publik + saran optimasi Region/CloudFront -> CloudWatch Internet Monitor.'
+    }
+  },
+
+  // ===================== MULTIPLE-RESPONSE QUESTIONS (Select TWO: soa-m01 .. soa-m14) =====================
+  {
+    id: 'soa-m01',
+    domain: 1,
+    task: '1.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html',
+    q: {
+      en: 'An enterprise runs workloads on Amazon EKS across six AWS accounts. The CloudOps team must collect node-level OS memory and pod metrics from each cluster and display live metrics, logs, and alarm states from all six accounts in one central CloudWatch monitoring account without exporting logs to Amazon S3. Which TWO actions meet these requirements? (Select TWO.)',
+      id: 'Sebuah perusahaan menjalankan workload di Amazon EKS pada enam akun AWS. Tim CloudOps harus mengumpulkan metrik memori OS node dan pod dari tiap cluster serta menampilkan metrik, log, dan status alarm secara live dari enam akun dalam satu akun monitoring CloudWatch pusat tanpa mengekspor log ke Amazon S3. Dua aksi mana yang memenuhi syarat ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Deploy the CloudWatch agent with Container Insights on the EKS clusters to collect node and pod metrics.', id: 'Pasang CloudWatch agent dengan Container Insights di cluster EKS untuk mengumpulkan metrik node dan pod.' },
+      { en: 'Enable AWS CloudTrail multi-Region trails across all six accounts to record EKS pod memory usage.', id: 'Aktifkan multi-Region trail AWS CloudTrail di enam akun untuk merekam pemakaian memori pod EKS.' },
+      { en: 'Stream all CloudWatch log groups via Amazon Data Firehose into a central Amazon S3 bucket.', id: 'Alirkan semua log group CloudWatch lewat Amazon Data Firehose ke satu bucket Amazon S3 pusat.' },
+      { en: 'Enable CloudWatch cross-account observability linking all six sources to the monitoring hub.', id: 'Aktifkan CloudWatch cross-account observability yang menautkan enam akun sumber ke pusat monitoring.' },
+      { en: 'Enable EC2 detailed monitoring on EKS worker nodes to collect guest OS memory and container metrics.', id: 'Aktifkan EC2 detailed monitoring pada node worker EKS untuk mengambil memori OS tamu dan metrik kontainer.' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'Installing the CloudWatch agent with Container Insights on Amazon EKS gathers guest OS memory and pod/container telemetry that the EC2 hypervisor cannot see. Configuring CloudWatch cross-account observability natively links all six source accounts to the central monitoring account for live cross-account metrics, logs, and alarms without exporting data to S3.',
+      id: 'Memasang CloudWatch agent dengan Container Insights di EKS mengumpulkan metrik memori OS dan pod yang tak terlihat hypervisor EC2. Mengaktifkan CloudWatch cross-account observability menautkan enam akun sumber ke akun monitoring pusat secara native untuk tampilan live tanpa mengekspor ke S3.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS CloudTrail audits AWS API calls and never captures EKS guest OS memory or pod performance metrics.', id: 'AWS CloudTrail mencatat audit panggilan API AWS dan tidak pernah mengumpulkan memori OS atau metrik pod EKS.' },
+      { en: 'Streaming logs to Amazon S3 via Data Firehose directly violates the no-S3-export requirement and does not show live alarm states.', id: 'Mengalirkan log ke S3 lewat Data Firehose melanggar syarat tanpa ekspor ke S3 dan tidak menampilkan status alarm live.' },
+      { en: '', id: '' },
+      { en: 'EC2 detailed monitoring only reduces hypervisor metric intervals to 1 minute and never collects guest OS memory or pod telemetry.', id: 'EC2 detailed monitoring hanya mempercepat interval metrik hypervisor ke 1 menit, tidak mengumpulkan memori OS atau metrik pod.' }
+    ],
+    keywords: [
+      ['node-level OS memory and pod metrics', 'metrik memori OS node dan pod', 'CloudWatch agent + Container Insights di EKS'],
+      ['one central CloudWatch monitoring account without exporting logs to Amazon S3', 'satu akun monitoring CloudWatch pusat tanpa mengekspor log ke Amazon S3', 'CloudWatch cross-account observability']
+    ],
+    tip: {
+      en: 'EKS OS/pod metrics -> CloudWatch agent + Container Insights; multi-account live central view without S3 -> Cross-account observability.',
+      id: 'Metrik OS/pod EKS -> CloudWatch agent + Container Insights; pantauan pusat live lintas akun -> Cross-account observability.'
+    }
+  },
+  {
+    id: 'soa-m02',
+    domain: 1,
+    task: '1.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html',
+    q: {
+      en: 'A serverless API on AWS Lambda hits high database CPU and max_connections exhaustion against an Amazon RDS for PostgreSQL Multi-AZ instance during bursts. CloudOps must pinpoint which SQL queries and wait events drive peak DB load without third-party agents, and pool Lambda connections while reducing Multi-AZ failover disruption. Which TWO features should they enable? (Select TWO.)',
+      id: 'Sebuah API serverless di AWS Lambda mengalami CPU DB tinggi dan kehabisan max_connections pada Amazon RDS for PostgreSQL Multi-AZ saat lonjakan. CloudOps harus menemukan query SQL dan wait events pemicu beban tertinggi tanpa agen pihak ketiga, sekaligus melakukan pooling koneksi Lambda dan memangkas gangguan failover Multi-AZ. Dua fitur mana yang harus diaktifkan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable Amazon RDS Enhanced Monitoring to identify top SQL statements and database wait events.', id: 'Aktifkan Amazon RDS Enhanced Monitoring untuk mengidentifikasi query SQL teratas dan wait events DB.' },
+      { en: 'Enable Amazon RDS Performance Insights to analyze DB load by SQL statements and wait events.', id: 'Aktifkan Amazon RDS Performance Insights untuk menganalisis beban DB per query SQL dan wait events.' },
+      { en: 'Add Amazon RDS Read Replicas to pool concurrent Lambda write connections and speed primary failover.', id: 'Tambahkan Amazon RDS Read Replicas untuk pooling koneksi tulis Lambda dan mempercepat failover primary.' },
+      { en: 'Deploy Amazon ElastiCache for Memcached to pool open TCP connections and speed write failover.', id: 'Deploy Amazon ElastiCache for Memcached untuk pooling koneksi TCP dan mempercepat failover tulis.' },
+      { en: 'Deploy Amazon RDS Proxy between Lambda and RDS for connection pooling and faster failover.', id: 'Deploy Amazon RDS Proxy di antara Lambda dan RDS untuk pooling koneksi dan failover lebih cepat.' }
+    ],
+    answer: [1, 4],
+    why: {
+      en: 'Amazon RDS Performance Insights (whose functionality AWS migrated into Amazon CloudWatch Database Insights following the July 31, 2026 Performance Insights end of life) pinpoints top SQL statements and wait events without external agents. Amazon RDS Proxy pools connections across concurrent Lambda bursts and preserves client connections to cut Multi-AZ failover disruption.',
+      id: 'Amazon RDS Performance Insights (yang fungsinya kini telah dimigrasikan AWS ke Amazon CloudWatch Database Insights) menemukan query SQL terberat dan wait events tanpa agen eksternal. Amazon RDS Proxy melakukan pooling koneksi Lambda dan mempercepat pemulihan saat failover Multi-AZ.'
+    },
+    wrong: [
+      { en: 'Enhanced Monitoring collects OS-level CPU, memory, and process telemetry, not SQL query breakdowns or database wait events.', id: 'Enhanced Monitoring hanya mengumpulkan metrik level OS, bukan rincian query SQL atau wait events database.' },
+      { en: '', id: '' },
+      { en: 'Read Replicas scale read-only traffic; they do not pool Lambda write connections or shorten primary Multi-AZ failover times.', id: 'Read Replica hanya menskalakan baca, tidak melakukan pooling koneksi tulis Lambda maupun mempercepat failover primary.' },
+      { en: 'ElastiCache caches query responses in memory with custom app logic; it does not pool SQL connections or accelerate DB failover.', id: 'ElastiCache meng-cache hasil baca di memori, bukan pooling koneksi SQL atau mempercepat failover database.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['SQL queries and wait events drive peak DB load', 'query SQL dan wait events pemicu beban tertinggi', 'RDS Performance Insights (kini CloudWatch Database Insights)'],
+      ['pool Lambda connections while reducing Multi-AZ failover disruption', 'pooling koneksi Lambda dan memangkas gangguan failover Multi-AZ', 'Amazon RDS Proxy']
+    ],
+    tip: {
+      en: 'Top SQL & wait events -> RDS Performance Insights (CloudWatch Database Insights); Lambda pooling + fast failover -> RDS Proxy.',
+      id: 'SQL terberat & wait events -> RDS Performance Insights (CloudWatch Database Insights); pooling Lambda + failover cepat -> RDS Proxy.'
+    }
+  },
+  {
+    id: 'soa-m03',
+    domain: 2,
+    task: '2.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html',
+    q: {
+      en: 'A ticketing platform runs web servers in an EC2 Auto Scaling group and stores seat inventory in Amazon DynamoDB. The web tier experiences recurring weekday morning peaks needing proactive capacity ahead of traffic, while DynamoDB faces sudden, completely unpredictable flash-sale write bursts where throttling must be avoided with zero capacity planning. Which TWO configurations fit? (Select TWO.)',
+      id: 'Sebuah platform tiket menjalankan web server di EC2 Auto Scaling group dan menyimpan stok kursi di Amazon DynamoDB. Lapisan web mengalami puncak pagi hari kerja berulang yang butuh kapasitas proaktif sebelum trafik datang, sementara DynamoDB menghadapi lonjakan tulis flash sale tak terduga tanpa throttling dan tanpa capacity planning. Dua konfigurasi mana yang cocok? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable EC2 Auto Scaling predictive scaling to scale out ahead of daily morning peaks.', id: 'Aktifkan EC2 Auto Scaling predictive scaling untuk menambah kapasitas sebelum puncak pagi harian.' },
+      { en: 'Configure EC2 Auto Scaling simple scaling with a 30-minute cooldown for morning peaks.', id: 'Konfigurasikan EC2 Auto Scaling simple scaling dengan cooldown 30 menit untuk puncak pagi.' },
+      { en: 'Configure the Amazon DynamoDB ticket table to use On-Demand capacity mode.', id: 'Konfigurasikan tabel tiket Amazon DynamoDB untuk memakai mode kapasitas On-Demand.' },
+      { en: 'Keep the DynamoDB table in fixed Provisioned capacity mode without Auto Scaling enabled.', id: 'Pertahankan tabel DynamoDB di mode Provisioned tetap tanpa mengaktifkan Auto Scaling.' },
+      { en: 'Add Amazon DynamoDB Accelerator (DAX) in front of the table to prevent write throttling.', id: 'Pasang Amazon DynamoDB Accelerator (DAX) di depan tabel untuk mencegah throttling penulisan.' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'EC2 Auto Scaling predictive scaling uses machine learning on historical load to forecast recurring weekday morning peaks and provision instances before demand hits. DynamoDB On-Demand capacity mode scales instantly for sudden, unpredictable write bursts without capacity planning or throttling.',
+      id: 'Predictive scaling di EC2 Auto Scaling memprediksi pola puncak pagi hari kerja dan menyiapkan instance lebih awal. Mode On-Demand di DynamoDB langsung menyerap lonjakan tulis tak terduga tanpa capacity planning atau throttling.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Simple scaling is reactive only and a 30-minute cooldown delays capacity additions until after traffic has already spiked.', id: 'Simple scaling bersifat reaktif dan cooldown 30 menit membuat penambahan kapasitas terlambat saat trafik sudah melonjak.' },
+      { en: '', id: '' },
+      { en: 'Fixed Provisioned capacity throttles sudden flash-sale bursts once requests exceed the fixed WCU limit.', id: 'Mode Provisioned tetap langsung mengalami throttling begitu lonjakan tulis melampaui batas WCU tetap.' },
+      { en: 'DAX accelerates microsecond reads via in-memory caching; write operations still pass through to DynamoDB and remain subject to write throttling.', id: 'DAX mempercepat pembacaan mikrodetik lewat cache in-memory; penulisan tetap diteruskan ke DynamoDB sehingga masih bisa throttling.' }
+    ],
+    keywords: [
+      ['recurring weekday morning peaks needing proactive capacity', 'puncak pagi hari kerja berulang yang butuh kapasitas proaktif', 'EC2 Auto Scaling predictive scaling'],
+      ['completely unpredictable flash-sale write bursts', 'lonjakan tulis flash sale tak terduga', 'DynamoDB On-Demand capacity mode']
+    ],
+    tip: {
+      en: 'Proactive recurring EC2 scale-out -> Predictive scaling; unpredictable DynamoDB write bursts -> On-Demand capacity mode.',
+      id: 'Scale-out proaktif pola rutin EC2 -> Predictive scaling; lonjakan tulis DynamoDB tak terduga -> mode On-Demand.'
+    }
+  },
+  {
+    id: 'soa-m04',
+    domain: 2,
+    task: '2.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html',
+    q: {
+      en: 'A CloudOps engineer operates a multi-AZ web fleet behind an Application Load Balancer in an EC2 Auto Scaling group, plus a private-subnet internal API needing Route 53 failover without exposing private IPs to the internet. Auto Scaling must replace instances when the web daemon crashes while the OS stays healthy, and Route 53 must detect private API outages securely. Which TWO actions meet both needs? (Select TWO.)',
+      id: 'Seorang CloudOps engineer mengelola armada web multi-AZ di belakang Application Load Balancer dalam EC2 Auto Scaling group, ditambah API internal di private subnet yang butuh failover Route 53 tanpa mengekspos IP privat ke internet. Auto Scaling wajib mengganti instance saat daemon web crash meski OS sehat, dan Route 53 harus mendeteksi gangguan API privat secara aman. Dua aksi mana yang memenuhi keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Keep the Auto Scaling group on default EC2 status checks with a shorter grace period.', id: 'Pertahankan Auto Scaling group di EC2 status checks default dengan grace period lebih pendek.' },
+      { en: 'Enable ELB health checks on the Auto Scaling group so failed ALB targets get replaced.', id: 'Aktifkan ELB health checks pada Auto Scaling group agar target ALB yang gagal diganti otomatis.' },
+      { en: 'Point a standard Route 53 HTTP endpoint health check directly at the private API IP.', id: 'Arahkan HTTP endpoint health check standar Route 53 langsung ke IP privat API tersebut.' },
+      { en: 'Create a Route 53 health check that monitors the state of an Amazon CloudWatch alarm.', id: 'Buat Route 53 health check yang memantau status sebuah alarm Amazon CloudWatch.' },
+      { en: 'Attach Elastic IPs to the private API instances so public Route 53 checkers reach them.', id: 'Pasang Elastic IP ke instance API privat agar pemeriksa publik Route 53 bisa menjangkaunya.' }
+    ],
+    answer: [1, 3],
+    why: {
+      en: 'Switching the Auto Scaling group health check type to ELB ensures Auto Scaling replaces instances marked unhealthy by the ALB when the web daemon crashes. For private VPC endpoints with no internet exposure, a Route 53 health check monitoring a CloudWatch alarm drives automated failover safely.',
+      id: 'Mengaktifkan tipe health check ELB pada Auto Scaling group memastikan instance diganti otomatis saat daemon web crash menurut ALB. Untuk endpoint privat VPC tanpa ekspos internet, Route 53 health check yang memantau status alarm CloudWatch memicu failover dengan aman.'
+    },
+    wrong: [
+      { en: 'EC2 status checks verify only hypervisor and OS reachability; shortening the grace period never detects a crashed web process.', id: 'EC2 status checks hanya memeriksa hypervisor/OS; memperpendek grace period tetap tidak mendeteksi proses web yang crash.' },
+      { en: '', id: '' },
+      { en: 'Public AWS Route 53 endpoint health checkers cannot reach private RFC 1918 IP addresses inside a VPC.', id: 'Pemeriksa endpoint publik Route 53 tidak bisa menjangkau alamat IP privat di dalam VPC.' },
+      { en: '', id: '' },
+      { en: 'Assigning public Elastic IPs violates the requirement not to expose the private API to the internet.', id: 'Memasang Elastic IP publik melanggar syarat untuk tidak mengekspos API privat ke internet.' }
+    ],
+    keywords: [
+      ['web daemon crashes while the OS stays healthy', 'daemon web crash meski OS sehat', 'Aktifkan ELB health checks pada Auto Scaling group'],
+      ['Route 53 failover without exposing private IPs', 'failover Route 53 tanpa mengekspos IP privat', 'Route 53 health check berbasis alarm CloudWatch']
+    ],
+    tip: {
+      en: 'Replace crashed web apps in ASG -> ELB health checks; private-VPC Route 53 failover -> CloudWatch alarm health check.',
+      id: 'Ganti aplikasi crash di ASG -> ELB health checks; failover Route 53 untuk VPC privat -> health check alarm CloudWatch.'
+    }
+  },
+  {
+    id: 'soa-m05',
+    domain: 2,
+    task: '2.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html',
+    q: {
+      en: 'A production platform runs an Application Load Balancer across three Availability Zones and a separate Network Load Balancer across two Availability Zones with unequal target counts per AZ. Operations needs a fast AWS control to move ALB traffic away from one partially impaired AZ during a gray failure, and balanced NLB traffic across all healthy targets. Which TWO settings satisfy both goals? (Select TWO.)',
+      id: 'Sebuah platform produksi menjalankan Application Load Balancer di tiga Availability Zone serta Network Load Balancer terpisah di dua Availability Zone dengan jumlah target tak seimbang per AZ. Tim operasi butuh kontrol AWS cepat untuk mengalihkan trafik ALB keluar dari satu AZ terganggu sebagian saat gray failure, dan trafik NLB merata ke semua target sehat. Dua pengaturan mana yang memenuhi keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Disable cross-zone load balancing on the Application Load Balancer nodes.', id: 'Matikan cross-zone load balancing pada node Application Load Balancer.' },
+      { en: 'Lower the Route 53 alias record TTL for the regional ALB to 10 seconds.', id: 'Turunkan TTL alias record Route 53 untuk ALB regional menjadi 10 detik.' },
+      { en: 'Enable ARC Zonal Shift or Zonal Autoshift on the Application Load Balancer.', id: 'Aktifkan ARC Zonal Shift atau Zonal Autoshift pada Application Load Balancer.' },
+      { en: 'Enable sticky sessions on the Network Load Balancer target groups.', id: 'Aktifkan sticky sessions pada target group Network Load Balancer.' },
+      { en: 'Enable cross-zone load balancing on the Network Load Balancer target groups.', id: 'Aktifkan cross-zone load balancing pada target group Network Load Balancer.' }
+    ],
+    answer: [2, 4],
+    why: {
+      en: 'Amazon Application Recovery Controller (ARC) Zonal Shift and Zonal Autoshift quickly route ALB traffic away from a single impaired AZ during gray failures. Enabling cross-zone load balancing on the NLB target groups (disabled by default on NLB) distributes connections evenly across all healthy targets despite unequal AZ counts.',
+      id: 'Amazon Application Recovery Controller (ARC) Zonal Shift dan Zonal Autoshift segera mengalihkan trafik ALB keluar dari satu AZ terganggu saat gray failure. Mengaktifkan cross-zone load balancing pada target group NLB (default mati di NLB) meratakan koneksi ke seluruh target sehat.'
+    },
+    wrong: [
+      { en: 'Disabling cross-zone load balancing on an ALB does not drain traffic away from the impaired Availability Zone node.', id: 'Mematikan cross-zone load balancing di ALB tidak mengeluarkan trafik klien dari node AZ yang terganggu.' },
+      { en: 'Route 53 failover operates on the regional ALB endpoint rather than shifting individual Availability Zone nodes out of rotation.', id: 'Route 53 bekerja di level endpoint regional ALB, bukan mengeluarkan satu Availability Zone tertentu dari rotasi ALB.' },
+      { en: '', id: '' },
+      { en: 'Sticky sessions pin client IPs to a single target and do not rebalance uneven traffic across Availability Zones.', id: 'Sticky sessions mengikat IP klien ke satu target saja dan tidak meratakan beban timpang antar Availability Zone.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['move ALB traffic away from one partially impaired AZ during a gray failure', 'mengalihkan trafik ALB keluar dari satu AZ terganggu sebagian saat gray failure', 'ARC Zonal Shift / Zonal Autoshift'],
+      ['unequal target counts per AZ', 'jumlah target tak seimbang per AZ', 'Aktifkan cross-zone load balancing pada NLB']
+    ],
+    tip: {
+      en: 'Isolate one gray-failure AZ on ALB -> ARC Zonal Shift/Autoshift; balance uneven NLB targets -> NLB cross-zone load balancing.',
+      id: 'Isolasi satu AZ gray failure di ALB -> ARC Zonal Shift/Autoshift; ratakan target NLB timpang -> NLB cross-zone load balancing.'
+    }
+  },
+  {
+    id: 'soa-m06',
+    domain: 2,
+    task: '2.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html',
+    q: {
+      en: 'A regulated financial firm backs up EBS volumes, DynamoDB tables, and Amazon RDS databases via AWS Backup. Compliance mandates that nobody, including the root user, can delete backups for 7 years and that backups survive primary AWS account compromise. Separately, operators must restore an RDS database to an exact minute before an accidental DROP TABLE. Which TWO controls meet all requirements? (Select TWO.)',
+      id: 'Sebuah lembaga keuangan teregulasi mem-backup volume EBS, tabel DynamoDB, dan database Amazon RDS lewat AWS Backup. Kepatuhan mewajibkan tidak seorang pun termasuk root user bisa menghapus backup selama 7 tahun serta backup selamat jika akun AWS utama diretas. Secara terpisah, operator harus bisa memulihkan RDS ke menit tepat sebelum DROP TABLE tak sengaja. Dua kontrol mana yang memenuhi semua syarat? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Configure AWS Backup Vault Lock in Compliance mode with automated cross-account backup copy.', id: 'Konfigurasikan AWS Backup Vault Lock dalam Compliance mode dengan salinan backup lintas akun.' },
+      { en: 'Configure AWS Backup Vault Lock in Governance mode with same-account cross-Region copy.', id: 'Konfigurasikan AWS Backup Vault Lock dalam Governance mode dengan salinan lintas Region di akun sama.' },
+      { en: 'Disable RDS automated backups and rely on weekly manual snapshots for per-minute recovery.', id: 'Matikan automated backups RDS dan andalkan snapshot manual mingguan untuk pemulihan per menit.' },
+      { en: 'Attach an AWS Backup vault access policy denying delete actions inside the primary account only.', id: 'Pasang vault access policy AWS Backup yang menolak penghapusan di dalam akun utama saja.' },
+      { en: 'Keep RDS automated backups enabled so Point-in-Time Restore launches a recovered DB instance.', id: 'Pertahankan automated backups RDS aktif agar Point-in-Time Restore meluncurkan DB instance terpulihkan.' }
+    ],
+    answer: [0, 4],
+    why: {
+      en: 'AWS Backup Vault Lock in Compliance mode prevents even the root user from deleting recovery points or shortening 7-year retention, and cross-account copy protects backups inside an isolated account. Keeping RDS automated backups active archives transaction logs continuously so Point-in-Time Restore recovers to any exact second into a new DB instance.',
+      id: 'AWS Backup Vault Lock mode Compliance mencegah penghapusan bahkan oleh root user selama 7 tahun, dan salinan lintas akun melindungi backup bila akun utama diretas. Menjaga automated backups RDS tetap aktif menyimpan transaction log kontinu sehingga Point-in-Time Restore bisa pulih tepat ke menit sebelum insiden.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Governance mode still allows privileged users or root to remove the lock, and same-account copies do not isolate against primary account compromise.', id: 'Mode Governance masih memungkinkan user berhak tinggi/root melepas kunci, dan salinan di akun sama tidak terlindung saat akun utama diretas.' },
+      { en: 'Disabling RDS automated backups turns off continuous transaction log archiving and makes Point-in-Time Restore impossible.', id: 'Mematikan automated backups RDS menghentikan pengarsipan transaction log sehingga Point-in-Time Restore tidak bisa dijalankan.' },
+      { en: 'A vault access policy in the primary account can be altered by the root user and offers no cross-account isolation.', id: 'Vault access policy di akun utama masih bisa diubah root user dan tidak memberi isolasi lintas akun.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['nobody, including the root user, can delete backups for 7 years', 'tidak seorang pun termasuk root user bisa menghapus backup selama 7 tahun', 'AWS Backup Vault Lock Compliance mode + cross-account copy'],
+      ['restore an RDS database to an exact minute', 'memulihkan RDS ke menit tepat', 'Pertahankan RDS automated backups untuk Point-in-Time Restore']
+    ],
+    tip: {
+      en: 'Root-proof backups + account compromise defense -> Vault Lock Compliance + cross-account copy; per-minute RDS recovery -> Automated backups + PITR.',
+      id: 'Backup anti-hapus root + tahan akun diretas -> Vault Lock Compliance + cross-account copy; pulih RDS per menit -> Automated backups + PITR.'
+    }
+  },
+  {
+    id: 'soa-m07',
+    domain: 3,
+    task: '3.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html',
+    q: {
+      en: 'A CloudOps team manages production Amazon RDS databases and Amazon S3 buckets with AWS CloudFormation. Management requires two safeguards: previewing whether a template edit will replace or delete live resources before updating, and ensuring that stack deletion automatically snapshots the RDS database while preserving the S3 bucket. Which TWO CloudFormation controls enforce both safeguards? (Select TWO.)',
+      id: 'Tim CloudOps mengelola database Amazon RDS produksi dan bucket Amazon S3 dengan AWS CloudFormation. Manajemen mewajibkan dua pengaman: mempratinjau apakah edit template akan mengganti atau menghapus resource aktif sebelum update, dan memastikan penghapusan stack otomatis membuat snapshot RDS sambil mempertahankan bucket S3. Dua kontrol CloudFormation mana yang menegakkan keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Run cloudformation validate-template via the AWS CLI before executing each stack update.', id: 'Jalankan cloudformation validate-template lewat AWS CLI sebelum mengeksekusi tiap update stack.' },
+      { en: 'Create and review a CloudFormation change set before executing each stack update.', id: 'Buat dan tinjau CloudFormation change set sebelum mengeksekusi tiap update stack.' },
+      { en: 'Set DeletionPolicy to Snapshot on the RDS database and Retain on the S3 bucket.', id: 'Atur DeletionPolicy ke Snapshot pada database RDS dan Retain pada bucket S3.' },
+      { en: 'Run CloudFormation drift detection on the stack right before deleting the stack.', id: 'Jalankan CloudFormation drift detection pada stack tepat sebelum menghapus stack.' },
+      { en: 'Add a DependsOn attribute between the RDS database and S3 bucket inside the template.', id: 'Tambahkan atribut DependsOn di antara database RDS dan bucket S3 dalam template.' }
+    ],
+    answer: [1, 2],
+    why: {
+      en: 'CloudFormation change sets preview exact resource modifications, highlighting Replacement: True or deletions before live changes run. Setting DeletionPolicy to Snapshot on RDS creates a final backup on stack deletion, while Retain preserves the S3 bucket.',
+      id: 'CloudFormation change set mempratinjau dampak update secara persis termasuk penanda Replacement atau penghapusan sebelum dijalankan. Mengatur DeletionPolicy ke Snapshot pada RDS membuat snapshot akhir saat stack dihapus, sementara Retain mempertahankan bucket S3.'
+    },
+    wrong: [
+      { en: 'validate-template checks YAML or JSON syntax only; it never predicts whether live resources will be replaced or deleted.', id: 'validate-template hanya mengecek sintaks YAML/JSON dan tidak pernah memprediksi penggantian atau penghapusan resource.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'Drift detection reports manual out-of-band console edits; it neither previews template updates nor retains/snapshots resources on delete.', id: 'Drift detection hanya melaporkan edit manual di konsol, bukan mempratinjau update atau menahan/snapshot resource saat hapus.' },
+      { en: 'DependsOn controls resource creation and deletion order only; it does not preview updates or snapshot/retain data.', id: 'DependsOn hanya mengatur urutan pembuatan/penghapusan resource, bukan mempratinjau update atau snapshot/retain data.' }
+    ],
+    keywords: [
+      ['previewing whether a template edit will replace or delete live resources', 'mempratinjau apakah edit template akan mengganti atau menghapus resource aktif', 'CloudFormation change set'],
+      ['automatically snapshots the RDS database while preserving the S3 bucket', 'otomatis membuat snapshot RDS sambil mempertahankan bucket S3', 'DeletionPolicy: Snapshot dan Retain']
+    ],
+    tip: {
+      en: 'Preview replacements before CloudFormation update -> Change Sets; preserve data on delete -> DeletionPolicy (Snapshot/Retain).',
+      id: 'Pratinjau replacement sebelum update CloudFormation -> Change Sets; lindungi data saat hapus -> DeletionPolicy (Snapshot/Retain).'
+    }
+  },
+  {
+    id: 'soa-m08',
+    domain: 3,
+    task: '3.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/terraform-aws-provider-best-practices/structure.html',
+    q: {
+      en: 'Five CloudOps engineers manage shared AWS infrastructure using Terraform stored in Git. Concurrent laptop runs of terraform apply recently corrupted shared state, and unreviewed local changes bypassed peer review. Which TWO practices prevent concurrent state corruption and enforce auditable peer-reviewed deployments? (Select TWO.)',
+      id: 'Lima CloudOps engineer mengelola infrastruktur AWS bersama memakai Terraform di Git. Eksekusi terraform apply bersamaan dari laptop baru-baru ini merusak state bersama, dan perubahan lokal tanpa tinjauan lolos tanpa peer review. Dua praktik mana yang mencegah kerusakan state bersamaan dan menegakkan deployment teraudit dengan peer review? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Store state in an encrypted, versioned Amazon S3 remote backend with state locking enabled.', id: 'Simpan state di remote backend Amazon S3 terenkripsi dan berversi dengan state locking aktif.' },
+      { en: 'Commit each engineer local terraform.tfstate file into a personal Git branch after apply.', id: 'Commit file terraform.tfstate lokal tiap engineer ke branch Git pribadi setelah apply.' },
+      { en: 'Disable state locking on the shared backend so multiple engineers deploy in parallel.', id: 'Matikan state locking pada backend bersama agar banyak engineer bisa deploy paralel.' },
+      { en: 'Run terraform plan on Git pull requests and execute terraform apply via a CI/CD pipeline.', id: 'Jalankan terraform plan pada pull request Git dan eksekusi terraform apply lewat pipeline CI/CD.' },
+      { en: 'Store terraform.tfstate in an unversioned S3 bucket without state locking configured.', id: 'Simpan terraform.tfstate di bucket S3 tanpa versioning dan tanpa konfigurasi state locking.' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'An encrypted, versioned Amazon S3 remote backend with state locking prevents simultaneous terraform apply runs from overwriting each other and protects sensitive state history. Running terraform plan on Git pull requests and applying only from a CI/CD pipeline ensures peer review and an auditable deployment trail.',
+      id: 'Remote backend Amazon S3 yang terenkripsi, berversi, dan memakai state locking mencegah dua terraform apply bersamaan merusak state. Menjalankan terraform plan pada pull request Git dan terraform apply lewat pipeline CI/CD menjamin peer review dan jejak audit.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Committing .tfstate to Git branches risks exposing sensitive values in version control and never prevents concurrent apply conflicts.', id: 'Commit .tfstate ke branch Git berisiko membocorkan data sensitif dan tidak mencegah bentrokan apply bersamaan.' },
+      { en: 'Disabling state locking directly causes concurrent applies to overwrite each other and corrupt shared state.', id: 'Mematikan state locking justru membuat eksekusi bersamaan saling menimpa dan merusak state bersama.' },
+      { en: '', id: '' },
+      { en: 'An unversioned S3 bucket without state locking still allows concurrent applies to corrupt state and loses rollback history.', id: 'Bucket S3 tanpa versioning dan tanpa state locking tetap membiarkan apply bersamaan merusak state.' }
+    ],
+    keywords: [
+      ['prevent concurrent state corruption', 'mencegah kerusakan state bersamaan', 'Remote S3 backend terenkripsi, berversi + state locking'],
+      ['enforce auditable peer-reviewed deployments', 'menegakkan deployment teraudit dengan peer review', 'terraform plan di PR Git + terraform apply lewat CI/CD']
+    ],
+    tip: {
+      en: 'Safe team Terraform on AWS -> encrypted versioned S3 remote state with locking + Git PR plan / CI-CD apply.',
+      id: 'Terraform tim yang aman di AWS -> remote state S3 terenkripsi, berversi, dengan locking + plan di PR Git / apply via CI-CD.'
+    }
+  },
+  {
+    id: 'soa-m09',
+    domain: 3,
+    task: '3.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html',
+    q: {
+      en: 'A CloudOps team must simplify two operational tasks without writing custom AWS Lambda code: reformat raw JSON EBS impairment events routed from Amazon EventBridge to Amazon SNS into concise human-readable text alerts, and ensure the CloudWatch agent stays installed and running daily across 200 tagged EC2 instances even if manually stopped. Which TWO features meet both goals? (Select TWO.)',
+      id: 'Tim CloudOps harus menyederhanakan dua tugas operasional tanpa menulis kode AWS Lambda kustom: memformat ulang JSON mentah event gangguan EBS dari Amazon EventBridge ke Amazon SNS menjadi teks ringkas yang mudah dibaca, dan memastikan CloudWatch agent tetap terpasang serta aktif tiap hari di 200 instance EC2 bertag meski dihentikan manual. Dua fitur mana yang memenuhi keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Invoke a custom Python Lambda function from EventBridge to rewrite JSON payloads for SNS.', id: 'Panggil fungsi Lambda Python kustom dari EventBridge untuk menulis ulang payload JSON ke SNS.' },
+      { en: 'Run a one-time SSM Run Command script manually whenever an agent stops reporting.', id: 'Jalankan skrip SSM Run Command satu kali secara manual setiap kali agen berhenti melapor.' },
+      { en: 'Configure an EventBridge Input Transformer on the SNS target with a clean text template.', id: 'Konfigurasikan EventBridge Input Transformer pada target SNS dengan template teks ringkas.' },
+      { en: 'Schedule weekly Amazon EC2 Image Builder runs to restart agents on running instances.', id: 'Jadwalkan eksekusi mingguan Amazon EC2 Image Builder untuk me-restart agen di instance aktif.' },
+      { en: 'Create an AWS Systems Manager State Manager association targeting the 200 EC2 instances by tag.', id: 'Buat association AWS Systems Manager State Manager yang menargetkan 200 instance EC2 lewat tag.' }
+    ],
+    answer: [2, 4],
+    why: {
+      en: 'An EventBridge Input Transformer maps JSON fields into a clean text template natively before delivery to SNS, requiring zero custom Lambda code. An AWS Systems Manager State Manager association runs on a recurring schedule across tag-targeted EC2 fleets to continuously verify and enforce that the CloudWatch agent remains installed and running.',
+      id: 'EventBridge Input Transformer memetakan field JSON ke template teks bersih sebelum dikirim ke SNS tanpa kode Lambda kustom. Association AWS Systems Manager State Manager berjalan rutin pada armada EC2 berbasis tag untuk terus memastikan CloudWatch agent tetap terpasang dan aktif.'
+    },
+    wrong: [
+      { en: 'Writing a custom Python Lambda function violates the requirement to avoid custom Lambda code.', id: 'Menulis fungsi Lambda Python kustom melanggar syarat tanpa menulis kode Lambda kustom.' },
+      { en: 'Running SSM Run Command manually is reactive and one-time rather than continuously enforcing desired agent state daily.', id: 'Menjalankan SSM Run Command manual bersifat satu kali dan reaktif, bukan penegakan konfigurasi rutin otomatis.' },
+      { en: '', id: '' },
+      { en: 'EC2 Image Builder produces new AMIs for future launches and never restarts daemons on already-running instances.', id: 'EC2 Image Builder membuat AMI baru untuk peluncuran mendatang, bukan me-restart agen pada instance yang sedang berjalan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['reformat raw JSON EBS impairment events', 'memformat ulang JSON mentah event gangguan EBS', 'EventBridge Input Transformer tanpa kode kustom'],
+      ['stays installed and running daily across 200 tagged EC2 instances', 'tetap terpasang serta aktif tiap hari di 200 instance EC2 bertag', 'SSM State Manager association berbasis tag']
+    ],
+    tip: {
+      en: 'Zero-code EventBridge JSON formatting -> Input Transformer; continuous EC2 desired-state enforcement -> SSM State Manager.',
+      id: 'Format ulang JSON EventBridge tanpa kode -> Input Transformer; tegakkan kondisi agen EC2 rutin -> SSM State Manager.'
+    }
+  },
+  {
+    id: 'soa-m10',
+    domain: 4,
+    task: '4.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html',
+    q: {
+      en: 'An enterprise with 35 AWS accounts in AWS Organizations wants to replace per-account static IAM users with centralized SSO federated to its corporate SAML 2.0 IdP, and prevent member accounts in a European OU from creating regional resources outside eu-central-1 and eu-west-1 while keeping global services like IAM working. Which TWO controls satisfy both needs? (Select TWO.)',
+      id: 'Sebuah perusahaan dengan 35 akun AWS di AWS Organizations ingin mengganti IAM user statis per akun dengan SSO terpusat yang terfederasi ke IdP SAML 2.0 korporat, serta mencegah akun anggota di OU Eropa membuat resource regional di luar eu-central-1 dan eu-west-1 sambil menjaga layanan global seperti IAM tetap berjalan. Dua kontrol mana yang memenuhi keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Configure separate IAM SAML providers and static IAM users inside all 35 accounts.', id: 'Konfigurasikan IAM SAML provider terpisah dan IAM user statis di seluruh 35 akun.' },
+      { en: 'Enable AWS IAM Identity Center connected to the SAML 2.0 IdP with Permission Sets.', id: 'Aktifkan AWS IAM Identity Center yang terhubung ke IdP SAML 2.0 dengan Permission Sets.' },
+      { en: 'Deploy an AWS Config managed rule to flag resources launched outside eu-central-1 and eu-west-1.', id: 'Deploy aturan terkelola AWS Config untuk menandai resource yang dibuat di luar eu-central-1 dan eu-west-1.' },
+      { en: 'Attach a Deny SCP blocking all actions outside the two EU Regions with no NotAction exemption.', id: 'Pasang SCP Deny yang memblokir semua aksi di luar dua Region EU tanpa pengecualian NotAction.' },
+      { en: 'Attach a Deny SCP on the EU OU using NotAction for IAM and Route 53 with aws:RequestedRegion.', id: 'Pasang SCP Deny pada OU Eropa memakai NotAction untuk IAM dan Route 53 dengan aws:RequestedRegion.' }
+    ],
+    answer: [1, 4],
+    why: {
+      en: 'AWS IAM Identity Center integrates with AWS Organizations and a corporate SAML 2.0 IdP to provide centralized temporary-credential SSO across all 35 accounts via Permission Sets. A Deny SCP conditioned on aws:RequestedRegion with a NotAction list for global services (IAM, Route 53, CloudFront, Support) preventatively enforces EU residency without breaking global control planes.',
+      id: 'AWS IAM Identity Center terintegrasi dengan AWS Organizations dan IdP SAML 2.0 korporat untuk SSO terpusat berkredensial sementara lintas 35 akun. SCP Deny dengan kondisi aws:RequestedRegion dan pengecualian NotAction untuk layanan global mencegah pembuatan resource di luar EU tanpa mematikan layanan global.'
+    },
+    wrong: [
+      { en: 'Duplicating SAML providers and keeping static IAM users across 35 accounts fails centralized SSO and adds heavy toil.', id: 'Menduplikasi SAML provider dan mempertahankan IAM user statis di 35 akun gagal memenuhi SSO terpusat dan menambah beban kerja.' },
+      { en: '', id: '' },
+      { en: 'AWS Config rules are detective controls that report violations after creation rather than preventing non-EU launches upfront.', id: 'Aturan AWS Config bersifat detektif (melapor setelah terbuat), bukan mencegah pembuatan resource di luar EU.' },
+      { en: 'Omitting NotAction for global services blocks IAM, Route 53, and CloudFront calls whose global endpoints run in us-east-1.', id: 'Tanpa NotAction untuk layanan global, panggilan IAM, Route 53, dan CloudFront di us-east-1 ikut terblokir.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['centralized SSO federated to its corporate SAML 2.0 IdP', 'SSO terpusat yang terfederasi ke IdP SAML 2.0 korporat', 'AWS IAM Identity Center + Permission Sets'],
+      ['prevent member accounts in a European OU from creating regional resources', 'mencegah akun anggota di OU Eropa membuat resource regional', 'SCP Deny + NotAction layanan global + aws:RequestedRegion']
+    ],
+    tip: {
+      en: 'Multi-account workforce SSO -> IAM Identity Center; preventative Region lock preserving IAM/Route 53 -> SCP Deny + NotAction + aws:RequestedRegion.',
+      id: 'SSO karyawan multi-akun -> IAM Identity Center; kunci Region preventif tanpa matikan IAM/Route 53 -> SCP Deny + NotAction + aws:RequestedRegion.'
+    }
+  },
+  {
+    id: 'soa-m11',
+    domain: 4,
+    task: '4.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html',
+    q: {
+      en: 'A compliance team stores millions of frequently accessed objects in an Amazon S3 bucket encrypted with a customer managed KMS key. Finance wants to significantly reduce AWS KMS API request charges without switching away from the customer managed KMS key, and Security requires blocking every unencrypted HTTP request to the bucket. Which TWO S3 settings meet both needs? (Select TWO.)',
+      id: 'Tim kepatuhan menyimpan jutaan objek yang sering diakses di bucket Amazon S3 terenkripsi customer managed KMS key. Tim keuangan ingin memangkas biaya permintaan API AWS KMS secara signifikan tanpa mengganti customer managed KMS key, dan tim keamanan mewajibkan penolakan semua request HTTP tak terenkripsi. Dua pengaturan S3 mana yang memenuhi keduanya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable Amazon S3 Bucket Keys on the bucket to cut KMS API call volume.', id: 'Aktifkan Amazon S3 Bucket Keys pada bucket untuk menurunkan volume panggilan KMS.' },
+      { en: 'Change default bucket encryption from SSE-KMS to SSE-S3 managed keys.', id: 'Ubah enkripsi default bucket dari SSE-KMS menjadi kunci terkelola SSE-S3.' },
+      { en: 'Add an Explicit Allow bucket policy statement when aws:SecureTransport equals true.', id: 'Tambahkan pernyataan Explicit Allow di bucket policy saat aws:SecureTransport bernilai true.' },
+      { en: 'Add an Explicit Deny bucket policy statement when aws:SecureTransport equals false.', id: 'Tambahkan pernyataan Explicit Deny di bucket policy saat aws:SecureTransport bernilai false.' },
+      { en: 'Enable S3 Block Public Access on the bucket to block unencrypted HTTP calls.', id: 'Aktifkan S3 Block Public Access pada bucket untuk memblokir panggilan HTTP tak terenkripsi.' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'Amazon S3 Bucket Keys generate a short-lived bucket-level key from your customer managed KMS key, cutting AWS KMS request traffic and costs by up to 99% while keeping SSE-KMS protection. Adding an Explicit Deny bucket policy when aws:SecureTransport is false strictly blocks every unencrypted HTTP request regardless of IAM Allow policies.',
+      id: 'Amazon S3 Bucket Keys memakai kunci level bucket berumur pendek dari customer managed KMS key sehingga memangkas panggilan dan biaya API KMS hingga 99% tanpa melepas SSE-KMS. Explicit Deny saat aws:SecureTransport bernilai false menolak keras semua request HTTP tanpa enkripsi.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Switching to SSE-S3 violates the requirement to keep encrypting with the customer managed KMS key.', id: 'Berpindah ke SSE-S3 melanggar syarat tetap memakai customer managed KMS key.' },
+      { en: 'An Allow statement on aws:SecureTransport true does not block HTTP if an identity policy grants s3:* access.', id: 'Pernyataan Allow pada aws:SecureTransport true tidak memblokir HTTP bila IAM policy memberi akses s3:*.' },
+      { en: '', id: '' },
+      { en: 'S3 Block Public Access prevents public bucket exposure via ACLs/policies, not authenticated unencrypted HTTP requests.', id: 'S3 Block Public Access mencegah akses publik lewat ACL/policy, bukan memblokir request HTTP terautentikasi.' }
+    ],
+    keywords: [
+      ['reduce AWS KMS API request charges without switching away from the customer managed KMS key', 'memangkas biaya permintaan API AWS KMS secara signifikan tanpa mengganti customer managed KMS key', 'Aktifkan Amazon S3 Bucket Keys'],
+      ['blocking every unencrypted HTTP request', 'penolakan semua request HTTP tak terenkripsi', 'Explicit Deny dengan kondisi aws:SecureTransport = false']
+    ],
+    tip: {
+      en: 'Cut S3 SSE-KMS API costs up to 99% -> S3 Bucket Keys; block HTTP -> Explicit Deny aws:SecureTransport=false.',
+      id: 'Pangkas biaya API S3 SSE-KMS hingga 99% -> S3 Bucket Keys; blokir HTTP -> Explicit Deny aws:SecureTransport=false.'
+    }
+  },
+  {
+    id: 'soa-m12',
+    domain: 5,
+    task: '5.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html',
+    q: {
+      en: 'A multi-AZ workload in private subnets across three Availability Zones sends 40 TB/month to Amazon S3 and DynamoDB plus 25 TB/month to external third-party internet APIs. All three private subnets share one NAT Gateway in AZ-a, creating high NAT charges, cross-AZ fees, and a single point of failure. Which TWO changes eliminate per-GB charges for S3/DynamoDB, cut cross-AZ costs, and remove the single point of failure? (Select TWO.)',
+      id: 'Workload multi-AZ di private subnet pada tiga Availability Zone mengirim 40 TB/bulan ke Amazon S3 dan DynamoDB ditambah 25 TB/bulan ke API internet pihak ketiga. Ketiga private subnet berbagi satu NAT Gateway di AZ-a sehingga menimbulkan biaya NAT tinggi, biaya lintas AZ, dan single point of failure. Dua perubahan mana yang menghapus biaya per-GB S3/DynamoDB, menekan biaya lintas AZ, dan menghilangkan single point of failure? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Create Interface VPC Endpoints for S3 and DynamoDB across all three private subnets.', id: 'Buat Interface VPC Endpoints untuk S3 dan DynamoDB di ketiga private subnet.' },
+      { en: 'Create Gateway VPC Endpoints for S3 and DynamoDB in the private subnet route tables.', id: 'Buat Gateway VPC Endpoints untuk S3 dan DynamoDB di route table private subnet.' },
+      { en: 'Deploy one NAT Gateway per AZ and route each private subnet 0.0.0.0/0 locally.', id: 'Deploy satu NAT Gateway per AZ lalu arahkan 0.0.0.0/0 tiap private subnet secara lokal.' },
+      { en: 'Deploy a second NAT Gateway inside AZ-a and split the three subnets across both.', id: 'Deploy NAT Gateway kedua di dalam AZ-a lalu bagi ketiga subnet ke keduanya.' },
+      { en: 'Replace the NAT Gateway with an Egress-Only Internet Gateway for the IPv4 APIs.', id: 'Ganti NAT Gateway dengan Egress-Only Internet Gateway untuk API IPv4 tersebut.' }
+    ],
+    answer: [1, 2],
+    why: {
+      en: 'Gateway VPC Endpoints for S3 and DynamoDB have zero hourly and zero per-GB data processing charges, removing the 40 TB/month from NAT Gateways completely. Deploying one NAT Gateway per Availability Zone with local 0.0.0.0/0 routes eliminates cross-AZ transfer fees for the 25 TB/month of external API traffic and removes the AZ-a single point of failure.',
+      id: 'Gateway VPC Endpoints untuk S3 dan DynamoDB gratis tanpa biaya per jam maupun per GB sehingga 40 TB/bulan langsung keluar dari NAT Gateway. Memasang satu NAT Gateway per AZ dengan rute lokal menghapus biaya transfer lintas AZ untuk 25 TB/bulan API eksternal sekaligus menghilangkan single point of failure di AZ-a.'
+    },
+    wrong: [
+      { en: 'Interface VPC Endpoints still incur hourly per-AZ charges and per-GB data processing charges on 40 TB, failing to eliminate per-GB charges.', id: 'Interface VPC Endpoints tetap mengenakan biaya per jam per AZ dan biaya per GB pada 40 TB sehingga tidak menghapus biaya per GB.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'Putting a second NAT Gateway in AZ-a still incurs cross-AZ fees from AZ-b and AZ-c and still fails during an AZ-a outage.', id: 'Menaruh NAT Gateway kedua di AZ-a tetap terkena biaya lintas AZ dari AZ-b/AZ-c dan tetap gagal saat AZ-a padam.' },
+      { en: 'Egress-Only Internet Gateways work for IPv6 traffic only, not IPv4 external internet API calls.', id: 'Egress-Only Internet Gateway hanya bekerja untuk IPv6, bukan panggilan API eksternal IPv4.' }
+    ],
+    keywords: [
+      ['eliminate per-GB charges for S3/DynamoDB', 'menghapus biaya per-GB S3/DynamoDB', 'Gateway VPC Endpoints (gratis per jam & per GB)'],
+      ['cut cross-AZ costs, and remove the single point of failure', 'menekan biaya lintas AZ, dan menghilangkan single point of failure', 'Satu NAT Gateway per AZ dengan rute lokal']
+    ],
+    tip: {
+      en: 'Zero-fee private S3/DynamoDB routing -> Gateway VPC Endpoints; multi-AZ IPv4 egress HA + no cross-AZ fee -> 1 NAT Gateway per AZ.',
+      id: 'Rute privat S3/DynamoDB gratis -> Gateway VPC Endpoints; HA egress IPv4 multi-AZ tanpa biaya lintas AZ -> 1 NAT Gateway per AZ.'
+    }
+  },
+  {
+    id: 'soa-m13',
+    domain: 5,
+    task: '5.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html',
+    q: {
+      en: 'A CloudOps engineer deploys a static website at app.example.com using Amazon CloudFront backed by a private Amazon S3 bucket encrypted with SSE-KMS in eu-central-1. Direct S3 bucket URLs must be rejected while S3 Block Public Access stays enabled, and CloudFront must serve HTTPS with a public ACM certificate. Which TWO steps are required? (Select TWO.)',
+      id: 'Seorang CloudOps engineer men-deploy situs statis di app.example.com memakai Amazon CloudFront dengan backend bucket Amazon S3 privat terenkripsi SSE-KMS di eu-central-1. URL S3 langsung harus ditolak sambil menjaga S3 Block Public Access aktif, dan CloudFront wajib melayani HTTPS memakai sertifikat publik ACM. Dua langkah mana yang wajib dilakukan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Request and validate the public ACM TLS certificate for app.example.com in us-east-1.', id: 'Minta dan validasi sertifikat TLS publik ACM untuk app.example.com di us-east-1.' },
+      { en: 'Request and validate the public ACM TLS certificate for app.example.com in eu-central-1.', id: 'Minta dan validasi sertifikat TLS publik ACM untuk app.example.com di eu-central-1.' },
+      { en: 'Configure legacy CloudFront Origin Access Identity (OAI) for the SSE-KMS S3 bucket.', id: 'Konfigurasikan CloudFront Origin Access Identity (OAI) lama untuk bucket S3 SSE-KMS.' },
+      { en: 'Enable S3 static website hosting and turn off S3 Block Public Access on the bucket.', id: 'Aktifkan S3 static website hosting dan matikan S3 Block Public Access pada bucket.' },
+      { en: 'Configure CloudFront Origin Access Control (OAC) and restrict the bucket policy with AWS:SourceArn.', id: 'Konfigurasikan CloudFront Origin Access Control (OAC) dan batasi bucket policy dengan AWS:SourceArn.' }
+    ],
+    answer: [0, 4],
+    why: {
+      en: 'Amazon CloudFront requires public ACM TLS certificates to reside in the us-east-1 Region regardless of where the S3 origin lives. CloudFront Origin Access Control (OAC) supports SSE-KMS encrypted private S3 buckets while keeping S3 Block Public Access enabled and limiting the bucket policy to your distribution AWS:SourceArn.',
+      id: 'Amazon CloudFront mewajibkan sertifikat TLS publik ACM berada di Region us-east-1 meskipun bucket origin berada di eu-central-1. CloudFront Origin Access Control (OAC) mendukung bucket S3 privat terenkripsi SSE-KMS sambil menjaga S3 Block Public Access aktif dengan kondisi AWS:SourceArn.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'An ACM certificate issued in eu-central-1 cannot be attached to a global Amazon CloudFront distribution.', id: 'Sertifikat ACM yang dibuat di eu-central-1 tidak bisa dipasang pada distribusi global Amazon CloudFront.' },
+      { en: 'Legacy Origin Access Identity (OAI) does not natively support SSE-KMS encrypted S3 origins; AWS recommends OAC.', id: 'Origin Access Identity (OAI) lama tidak mendukung origin S3 terenkripsi SSE-KMS secara native; AWS merekomendasikan OAC.' },
+      { en: 'Turning off Block Public Access and enabling static website endpoints exposes direct S3 access, violating the requirement.', id: 'Mematikan Block Public Access dan mengaktifkan static website endpoint membuka akses langsung ke S3 sehingga melanggar syarat.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['CloudFront must serve HTTPS with a public ACM certificate', 'CloudFront wajib melayani HTTPS memakai sertifikat publik ACM', 'Buat sertifikat ACM di us-east-1'],
+      ['private Amazon S3 bucket encrypted with SSE-KMS', 'bucket Amazon S3 privat terenkripsi SSE-KMS', 'Gunakan CloudFront OAC + kondisi AWS:SourceArn']
+    ],
+    tip: {
+      en: 'CloudFront custom HTTPS + private SSE-KMS S3 origin -> ACM certificate in us-east-1 + CloudFront OAC (not OAI).',
+      id: 'CloudFront HTTPS kustom + origin S3 privat SSE-KMS -> sertifikat ACM di us-east-1 + CloudFront OAC (bukan OAI).'
+    }
+  },
+  {
+    id: 'soa-m14',
+    domain: 5,
+    task: '5.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html',
+    q: {
+      en: 'A networking team investigates two separate problems: an EC2 instance in VPC-A cannot reach an RDS database in VPC-B across Transit Gateway and engineers must identify the exact blocking security group, NACL, or route without sending live packets, and hybrid users over Site-to-Site VPN and Direct Connect report intermittent packet loss and high RTT that must be tracked without OS agents. Which TWO tools fit? (Select TWO.)',
+      id: 'Tim jaringan menyelidiki dua masalah terpisah: instance EC2 di VPC-A tidak bisa menjangkau RDS di VPC-B lewat Transit Gateway dan engineer wajib menunjuk security group, NACL, atau rute pemblokir tanpa mengirim paket nyata, sementara pengguna hybrid lewat Site-to-Site VPN dan Direct Connect melaporkan packet loss intermiten dan RTT tinggi yang harus dipantau tanpa agen OS. Dua alat mana yang tepat? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable VPC Flow Logs on both VPCs to pinpoint the exact blocking rule without live packets.', id: 'Aktifkan VPC Flow Logs di kedua VPC untuk menunjuk aturan pemblokir tanpa paket nyata.' },
+      { en: 'Deploy CloudWatch Network Flow Monitor agents to monitor hybrid VPN packet loss agentlessly.', id: 'Pasang agen CloudWatch Network Flow Monitor untuk memantau packet loss VPN hybrid tanpa agen.' },
+      { en: 'Run Amazon VPC Reachability Analyzer between the EC2 host and the RDS endpoint.', id: 'Jalankan Amazon VPC Reachability Analyzer antara host EC2 dan endpoint RDS.' },
+      { en: 'Configure Amazon CloudWatch Network Monitor probes across the hybrid VPN and DX paths.', id: 'Konfigurasikan probe Amazon CloudWatch Network Monitor di jalur hybrid VPN dan Direct Connect.' },
+      { en: 'Enable Amazon CloudWatch Internet Monitor to diagnose private VPN and Transit Gateway paths.', id: 'Aktifkan Amazon CloudWatch Internet Monitor untuk mendiagnosis jalur privat VPN dan Transit Gateway.' }
+    ],
+    answer: [2, 3],
+    why: {
+      en: 'Amazon VPC Reachability Analyzer statically evaluates route tables, security groups, NACLs, and Transit Gateway attachments without sending live traffic to name the exact blocking component. Amazon CloudWatch Network Monitor (referred to as Network Synthetic Monitor in current docs) provides fully managed, agentless probes measuring packet loss and RTT across hybrid VPN and Direct Connect links.',
+      id: 'Amazon VPC Reachability Analyzer menganalisis route table, security group, NACL, dan Transit Gateway secara statis tanpa paket nyata untuk menunjuk komponen pemblokir. Amazon CloudWatch Network Monitor (kini disebut Network Synthetic Monitor) memantau packet loss dan RTT pada jalur hybrid VPN dan Direct Connect tanpa agen OS.'
+    },
+    wrong: [
+      { en: 'VPC Flow Logs require live network traffic and show only ACCEPT/REJECT metadata without identifying which SG, NACL, or route rule blocked packets.', id: 'VPC Flow Logs butuh paket live dan hanya mencatat ACCEPT/REJECT tanpa menunjuk aturan SG, NACL, atau rute spesifik.' },
+      { en: 'Network Flow Monitor requires installing lightweight agents on EC2/EKS and focuses on AWS compute/service TCP flows rather than agentless hybrid probes.', id: 'Network Flow Monitor memakai agen di EC2/EKS untuk aliran TCP di dalam AWS, bukan pemantauan hybrid tanpa agen.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'CloudWatch Internet Monitor observes public internet and local ISP weather rather than private Site-to-Site VPN or Transit Gateway routing.', id: 'CloudWatch Internet Monitor memantau internet publik dan ISP lokal, bukan jalur privat VPN atau Transit Gateway.' }
+    ],
+    keywords: [
+      ['identify the exact blocking security group, NACL, or route without sending live packets', 'menunjuk security group, NACL, atau rute pemblokir tanpa mengirim paket nyata', 'Amazon VPC Reachability Analyzer'],
+      ['Site-to-Site VPN and Direct Connect report intermittent packet loss and high RTT', 'Site-to-Site VPN dan Direct Connect melaporkan packet loss intermiten dan RTT tinggi', 'CloudWatch Network Monitor (Network Synthetic Monitor)']
+    ],
+    tip: {
+      en: 'Static VPC/TGW blocking rule check -> VPC Reachability Analyzer; agentless hybrid VPN/DX packet loss & RTT -> CloudWatch Network Monitor.',
+      id: 'Cek aturan pemblokir statis VPC/TGW -> VPC Reachability Analyzer; packet loss & RTT hybrid tanpa agen -> CloudWatch Network Monitor.'
     }
   }
 ];
