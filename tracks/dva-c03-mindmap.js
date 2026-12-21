@@ -77,7 +77,7 @@ window.DVA_MINDMAP = {
           label: 'Enkripsi & Data Sensitif',
           leaves: [
             'AWS KMS: direct Encrypt ≤4 KB · >4 KB wajib Envelope Encryption (kms:GenerateDataKey) · EncryptionContext wajib sama saat Decrypt (InvalidCiphertextException)',
-            'Rotasi KMS: symmetric CMK 90–2.560 hari · material impor simetris on-demand · asimetris manual · AWS managed tahunan · cross-account wajib Key Policy + IAM',
+            'Rotasi KMS: symmetric customer managed key 90–2.560 hari · material impor simetris on-demand · asimetris manual · AWS managed tahunan · cross-account wajib Key Policy + IAM',
             'Client-Side Encryption (S3 Encryption Client / AWS Encryption SDK) vs Server-Side (SSE-S3/SSE-KMS/SSE-C) · HTTPS S3 (Deny aws:SecureTransport=false)',
             'Sertifikat & dev keys: ACM (TLS publik auto-renew; us-east-1 untuk CloudFront/Edge API GW) vs AWS Private CA (mTLS internal) · EC2 private SSH key / SSM Session Manager',
             'Secrets & PII: Secrets Manager (rotasi otomatis RDS/Aurora) vs SSM Parameter Store (SecureString hemat) · cache lewat Parameters & Secrets Lambda Extension · Lambda env vars ≤4 KB (encryption helpers) · masking PII di server'
@@ -92,7 +92,7 @@ window.DVA_MINDMAP = {
             'Bedrock Guardrails: Content Filters (konten berbahaya), Denied Topics (topik bisnis terlarang), Sensitive Information Filters (masking PII/PHI), Prompt Attack Filters',
             'Indirect prompt injection: pertahanan berlapis — Guardrails prompt attack + input tagging dinamis + otorisasi tool least privilege di server',
             'Bedrock AgentCore: Runtime isolasi sesi per microVM terdedikasi · Policy in AgentCore & Identity untuk otorisasi tool deterministik · human-in-the-loop approval untuk aksi sensitif',
-            'Log AI aman: pakai CloudWatch service metrics jika payload logging tidak wajib; jika wajib, enkripsi KMS CMK + batasi IAM + CloudWatch Logs Data Protection Policy (logs:Unmask)'
+            'Log AI aman: pakai CloudWatch service metrics jika payload logging tidak wajib; jika wajib, enkripsi customer managed KMS key + batasi IAM + CloudWatch Logs Data Protection Policy (logs:Unmask)'
           ]
         }
       ]
