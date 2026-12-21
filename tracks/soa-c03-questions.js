@@ -571,7 +571,7 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah tim operasi yang menyelidiki lonjakan latensi produksi berulang ingin memangkas waktu pemulihan dengan memakai agen berbasis AI yang mengorelasikan telemetri observabilitas, deployment terbaru, dan perubahan kode untuk mengusulkan akar masalah serta langkah mitigasi. Kapabilitas AWS mana yang sesuai peran ini?'
     },
     options: [
-      { en: 'AWS DevOps Agent integrated with telemetry tools and deployment pipelines.', id: 'AWS DevOps Agent yang terintegrasi dengan alat telemetri dan pipeline deployment.' },
+      { en: 'AWS DevOps Agent integrated with metrics, logs, and deployment pipelines.', id: 'AWS DevOps Agent yang terintegrasi dengan alat telemetri dan pipeline deployment.' },
       { en: 'AWS Compute Optimizer analyzing historical EC2 and EBS utilization metrics.', id: 'AWS Compute Optimizer yang menganalisis riwayat metrik pemakaian EC2 dan EBS.' },
       { en: 'AWS Trusted Advisor running account best-practice checks across service quotas.', id: 'AWS Trusted Advisor yang menjalankan pemeriksaan best practice akun pada kuota layanan.' },
       { en: 'Amazon Inspector scanning EC2 instances and container images for CVE packages.', id: 'Amazon Inspector yang memindai instance EC2 dan image kontainer untuk paket CVE.' }
@@ -1555,7 +1555,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'AWS Backup with tag-based Backup Plans, Organizations policies, and cross-Region copies.', id: 'AWS Backup dengan Backup Plans berbasis tag, kebijakan Organizations, dan salinan lintas Region.' },
       { en: 'Amazon Data Lifecycle Manager policies deployed across every database and storage tier.', id: 'Kebijakan Amazon Data Lifecycle Manager yang dipasang di setiap layanan database dan storage.' },
-      { en: 'EventBridge schedules triggering custom Lambda snapshot scripts per service.', id: 'Jadwal EventBridge yang memicu skrip snapshot Lambda kustom per layanan.' },
+      { en: 'EventBridge schedules triggering custom cross-Region Lambda snapshot scripts per service.', id: 'Jadwal EventBridge yang memicu skrip snapshot Lambda kustom per layanan.' },
       { en: 'Configure separate native backup policies inside RDS, DynamoDB, and S3 in each account.', id: 'Atur kebijakan backup bawaan secara terpisah di dalam RDS, DynamoDB, dan S3 di tiap akun.' }
     ],
     answer: 0,
@@ -1869,7 +1869,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'AWS DataSync configured to run scheduled transfers from the local SMB server to S3.', id: 'AWS DataSync yang dijadwalkan mentransfer file dari server SMB lokal ke S3.' },
-      { en: 'Amazon S3 File Gateway deployed on premises with a local cache.', id: 'Amazon S3 File Gateway yang dipasang di lokasi lokal dengan cache lokal.' },
+      { en: 'Amazon S3 File Gateway deployed locally with a fast disk cache.', id: 'Amazon S3 File Gateway yang dipasang di lokasi lokal dengan cache lokal.' },
       { en: 'AWS Storage Gateway Volume Gateway in Cached mode exposing iSCSI block volumes.', id: 'AWS Storage Gateway Volume Gateway mode Cached yang menyediakan volume blok iSCSI.' },
       { en: 'Amazon FSx for Windows File Server accessed directly over AWS Site-to-Site VPN.', id: 'Amazon FSx for Windows File Server yang diakses langsung lewat AWS Site-to-Site VPN.' }
     ],
@@ -1907,7 +1907,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'AWS Systems Manager Patch Manager with scheduled maintenance windows.', id: 'AWS Systems Manager Patch Manager dengan jendela pemeliharaan terjadwal.' },
       { en: 'Amazon Data Lifecycle Manager with cross-account snapshot policies.', id: 'Amazon Data Lifecycle Manager dengan kebijakan snapshot lintas akun.' },
-      { en: 'Amazon EC2 Image Builder distributing AMIs and ECR container images.', id: 'Amazon EC2 Image Builder yang mendistribusikan AMI dan image kontainer ECR.' },
+      { en: 'Amazon EC2 Image Builder distributing golden AMIs and ECR artifacts.', id: 'Amazon EC2 Image Builder yang mendistribusikan AMI dan image kontainer ECR.' },
       { en: 'Amazon ECR lifecycle policies paired with AWS Systems Manager Automation snapshots.', id: 'Kebijakan lifecycle Amazon ECR dipasangkan dengan snapshot AWS Systems Manager Automation.' }
     ],
     answer: 2,
@@ -2045,7 +2045,7 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah template CloudFormation meluncurkan instance Amazon EC2 dan memasang software aplikasi saat boot. Saat ini, CloudFormation menandai stack CREATE_COMPLETE begitu instance menyala, meski instalasi software gagal beberapa menit kemudian. Bagaimana cara membuat CloudFormation menunggu instalasi sukses dan rollback jika gagal?'
     },
     options: [
-      { en: 'Add a DependsOn attribute to the EC2 resource pointing to the User Data block.', id: 'Tambahkan atribut DependsOn pada resource EC2 yang menunjuk ke blok User Data.' },
+      { en: 'Add a CloudFormation DependsOn attribute to the EC2 resource pointing to the User Data block.', id: 'Tambahkan atribut DependsOn pada resource EC2 yang menunjuk ke blok User Data.' },
       { en: 'Add an UpdatePolicy attribute on the EC2 resource to pause initial creation.', id: 'Tambahkan atribut UpdatePolicy pada resource EC2 untuk menjeda pembuatan awal.' },
       { en: 'Use AWS::CloudFormation::Init with a CreationPolicy, running cfn-init and cfn-signal.', id: 'Gunakan AWS::CloudFormation::Init dengan CreationPolicy, lalu jalankan cfn-init dan cfn-signal.' },
       { en: 'Attach a DeletionPolicy and enable termination protection on initial creation.', id: 'Pasang DeletionPolicy dan aktifkan termination protection saat pembuatan awal.' }
@@ -2083,7 +2083,7 @@ window.SOA_QUESTIONS = [
       { en: 'Delete the production stack completely and redeploy all stateful resources from backups.', id: 'Hapus stack produksi seluruhnya lalu deploy ulang semua resource stateful dari backup.' },
       { en: 'Run CloudFormation drift detection so the service clears UPDATE_ROLLBACK_FAILED automatically.', id: 'Jalankan CloudFormation drift detection agar layanan otomatis menghapus status UPDATE_ROLLBACK_FAILED.' },
       { en: 'Create and execute a new CloudFormation change set to override the failed rollback state.', id: 'Buat dan eksekusi CloudFormation change set baru untuk menimpa status rollback gagal.' },
-      { en: 'Fix or skip the conflicting resource and run Continue Update Rollback on the stack.', id: 'Perbaiki atau lewati resource yang bentrok lalu jalankan Continue Update Rollback pada stack.' }
+      { en: 'Fix or skip the failing dependency and run Continue Update Rollback on the stack.', id: 'Perbaiki atau lewati resource yang bentrok lalu jalankan Continue Update Rollback pada stack.' }
     ],
     answer: 3,
     why: {
@@ -2327,7 +2327,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'In-place all-at-once deployment shifting 100% traffic immediately.', id: 'Deployment in-place all-at-once yang langsung memindahkan 100% trafik.' },
       { en: 'Blue/Green deployment shifting 100% traffic at cutover after offline tests.', id: 'Blue/Green deployment yang memindahkan 100% trafik saat cutover setelah uji offline.' },
-      { en: 'Canary deployment using CodeDeploy Canary10Percent15Minutes with alarms.', id: 'Canary deployment memakai CodeDeploy Canary10Percent15Minutes beserta alarm.' },
+      { en: 'Canary deployment using CodeDeploy staged traffic shifting with rollback triggers.', id: 'Canary deployment memakai CodeDeploy Canary10Percent15Minutes beserta alarm.' },
       { en: 'Linear deployment shifting equal 10% increments every single minute.', id: 'Linear deployment yang memindahkan porsi 10% rata setiap menit.' }
     ],
     answer: 2,
@@ -2461,7 +2461,7 @@ window.SOA_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html',
     q: {
-      en: 'Security policy forbids bastion hosts, public IP addresses, SSH key pairs, and open inbound TCP port 22 or 3389 rules on all production EC2 instances in private subnets. Engineers still need interactive shell access for emergency troubleshooting with full command session logs saved to Amazon S3 and CloudWatch Logs. Which service meets all requirements?',
+      en: 'Security policy forbids bastion hosts, public IP addresses, SSH key pairs, and open inbound TCP port 22 or 3389 rules on all production EC2 instances in private subnets. Engineers still need interactive shell access for emergency troubleshooting with full interactive command audit logs saved to Amazon S3 and CloudWatch Logs. Which service meets all requirements?',
       id: 'Kebijakan keamanan melarang bastion host, alamat IP publik, SSH key pair, serta aturan inbound port TCP 22 atau 3389 terbuka pada semua EC2 produksi di subnet privat. Engineer tetap butuh akses shell interaktif untuk troubleshooting darurat lengkap dengan log sesi perintah ke Amazon S3 dan CloudWatch Logs. Layanan mana yang memenuhi semua syarat?'
     },
     options: [
@@ -2483,7 +2483,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['forbids bastion hosts, public IP addresses, SSH key pairs', 'melarang bastion host, alamat IP publik, SSH key pair', 'Akses shell aman tanpa port 22 memakai SSM Session Manager'],
-      ['full command session logs saved to Amazon S3 and CloudWatch Logs', 'log sesi perintah ke Amazon S3 dan CloudWatch Logs', 'Fitur logging audit bawaan Session Manager']
+      ['full interactive command audit logs saved to Amazon S3 and CloudWatch Logs', 'log sesi perintah ke Amazon S3 dan CloudWatch Logs', 'Fitur logging audit bawaan Session Manager']
     ],
     tip: {
       en: 'Private EC2 shell access with no bastion, no port 22, no SSH keys, plus audit logs -> SSM Session Manager.',
@@ -2502,7 +2502,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Amazon EC2 Image Builder pipelines rebuilding AMIs every Sunday morning.', id: 'Pipeline Amazon EC2 Image Builder yang membangun ulang AMI tiap Minggu pagi.' },
       { en: 'SSM Run Command triggered manually each Sunday with OS upgrade scripts.', id: 'SSM Run Command yang dijalankan manual tiap Minggu memakai skrip upgrade OS.' },
-      { en: 'SSM State Manager associations upgrading and rebooting all 250 instances at once.', id: 'Association SSM State Manager yang meng-upgrade dan me-reboot 250 instance serentak.' },
+      { en: 'SSM State Manager associations patching all Linux and Windows nodes at once.', id: 'Association SSM State Manager yang meng-upgrade dan me-reboot 250 instance serentak.' },
       { en: 'SSM Patch Manager with Patch Baselines, Patch Groups, and Maintenance Windows.', id: 'SSM Patch Manager dengan Patch Baselines, Patch Groups, dan Maintenance Windows.' }
     ],
     answer: 3,
@@ -2531,11 +2531,11 @@ window.SOA_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html',
     q: {
-      en: 'A CloudOps engineer must run an immediate one-time diagnostic shell script across 120 EC2 instances tagged Role=Web, save command output in Amazon S3, and also ensure a host monitoring daemon stays continuously installed and active every day even if someone stops it. Which pair of Systems Manager capabilities fits each need?',
+      en: 'A CloudOps engineer must run an ad-hoc one-time diagnostic shell script across 120 EC2 instances tagged Role=Web, save script output in Amazon S3, and also ensure a host monitoring daemon stays continuously installed and active every day even if someone stops it. Which pair of Systems Manager capabilities fits each need?',
       id: 'Seorang CloudOps engineer harus menjalankan skrip shell diagnostik satu kali sekarang juga di 120 instance EC2 bertag Role=Web, menyimpan output ke Amazon S3, sekaligus memastikan daemon monitoring host terus terpasang dan aktif setiap hari meski ada yang mematikannya. Pasangan fitur Systems Manager mana yang cocok untuk keduanya?'
     },
     options: [
-      { en: 'SSM Run Command for immediate fleet execution and SSM State Manager for ongoing config.', id: 'SSM Run Command untuk eksekusi armada segera dan SSM State Manager untuk konfigurasi berkelanjutan.' },
+      { en: 'SSM Run Command for on-demand fleet execution and SSM State Manager for ongoing config.', id: 'SSM Run Command untuk eksekusi armada segera dan SSM State Manager untuk konfigurasi berkelanjutan.' },
       { en: 'SSM Parameter Store for fleet script execution and SSM Distributor for S3 output logs.', id: 'SSM Parameter Store untuk eksekusi skrip armada dan SSM Distributor untuk log output S3.' },
       { en: 'SSM Inventory for running the diagnostic script and SSM OpsCenter for keeping daemons running.', id: 'SSM Inventory untuk menjalankan skrip diagnostik dan SSM OpsCenter untuk menjaga daemon aktif.' },
       { en: 'SSM Automation for parallel 120-server runs and SSM Patch Manager for daemon state.', id: 'SSM Automation untuk eksekusi paralel 120 server dan SSM Patch Manager untuk status daemon.' }
@@ -2552,7 +2552,7 @@ window.SOA_QUESTIONS = [
       { en: 'Patch Manager manages OS software patches rather than continuously enforcing that a host monitoring daemon stays running.', id: 'Patch Manager mengelola patch OS, bukan terus menegakkan agar daemon monitoring tetap aktif tiap hari.' }
     ],
     keywords: [
-      ['immediate one-time diagnostic shell script across 120 EC2 instances', 'skrip shell diagnostik satu kali sekarang juga di 120 instance EC2', 'Eksekusi paralel berbasis tag memakai SSM Run Command'],
+      ['ad-hoc one-time diagnostic shell script across 120 EC2 instances', 'skrip shell diagnostik satu kali sekarang juga di 120 instance EC2', 'Eksekusi paralel berbasis tag memakai SSM Run Command'],
       ['stays continuously installed and active every day', 'terus terpasang dan aktif setiap hari', 'Tegakkan konfigurasi berkelanjutan dengan SSM State Manager']
     ],
     tip: {
@@ -2711,7 +2711,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Amazon EC2 running self-managed Logstash paired with Amazon RDS for PostgreSQL.', id: 'Amazon EC2 yang menjalankan Logstash kelola sendiri dipasangkan dengan Amazon RDS for PostgreSQL.' },
-      { en: 'Amazon Data Firehose for streaming Parquet to S3 and Amazon Athena for SQL.', id: 'Amazon Data Firehose untuk streaming Parquet ke S3 dan Amazon Athena untuk SQL.' },
+      { en: 'Amazon Data Firehose for columnar conversion to S3 and Amazon Athena for SQL.', id: 'Amazon Data Firehose untuk streaming Parquet ke S3 dan Amazon Athena untuk SQL.' },
       { en: 'CloudWatch Logs export tasks to S3 paired with Amazon Athena for SQL queries.', id: 'CloudWatch Logs export tasks ke S3 dipasangkan dengan Amazon Athena untuk kueri SQL.' },
       { en: 'S3 Event Notifications invoking Lambda to index raw logs into Amazon DynamoDB.', id: 'S3 Event Notifications yang memanggil Lambda untuk mengindeks log ke Amazon DynamoDB.' }
     ],
@@ -2811,7 +2811,7 @@ window.SOA_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html',
     q: {
-      en: 'An operations team wants to standardize how daily AWS operational events, such as an EBS volume filling up, a GuardDuty finding, or a failed batch job, launch automated remediation across services while eliminating brittle polling scripts. Which pattern follows AWS event-driven automation best practice?',
+      en: 'An operations team wants to standardize how daily AWS operational signals, such as an EBS volume filling up, a GuardDuty finding, or a failed batch job, launch automated remediation across services while eliminating brittle polling scripts. Which pattern follows AWS operational best practice?',
       id: 'Tim operasi ingin menstandarkan bagaimana event operasional harian AWS, seperti volume EBS hampir penuh, temuan GuardDuty, atau batch job gagal, memicu remediasi otomatis lintas layanan sambil menghilangkan skrip polling yang rapuh. Pola mana yang mengikuti best practice otomasi event-driven AWS?'
     },
     options: [
@@ -2883,7 +2883,7 @@ window.SOA_QUESTIONS = [
     task: '4.1',
     source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html',
     q: {
-      en: 'A security audit discovers that an S3 bucket and an IAM role in a production account were unintentionally configured to allow access from an external AWS account. The CloudOps team wants a continuous AWS capability that inspects resource-based policies to flag unintended external sharing and identifies unused IAM permissions across accounts. Which tool should they enable?',
+      en: 'A security audit discovers that an S3 bucket and an IAM role in a production account were unintentionally configured to grant permissions to a third-party AWS account. The CloudOps team wants a continuous AWS capability that inspects resource-based policies for unintended cross-account exposure and flags stale IAM permissions across accounts. Which tool should they enable?',
       id: 'Audit keamanan menemukan sebuah bucket S3 dan IAM role di akun produksi tidak sengaja mengizinkan akses dari akun AWS eksternal. Tim CloudOps butuh fitur AWS berkelanjutan yang memeriksa resource-based policies untuk menandai akses eksternal tak disengaja sekaligus menemukan izin IAM tak terpakai lintas akun. Alat mana yang harus diaktifkan?'
     },
     options: [
@@ -2904,8 +2904,8 @@ window.SOA_QUESTIONS = [
       { en: 'Trusted Advisor checks broad account posture rather than continuously analyzing every resource policy for external sharing and unused IAM actions.', id: 'Trusted Advisor mengecek postur akun umum, bukan menganalisis setiap resource policy untuk akses eksternal dan aksi IAM tak terpakai.' }
     ],
     keywords: [
-      ['flag unintended external sharing', 'menandai akses eksternal tak disengaja', 'IAM Access Analyzer (external access)'],
-      ['identifies unused IAM permissions', 'menemukan izin IAM tak terpakai', 'IAM Access Analyzer (unused access)']
+      ['unintended cross-account exposure', 'menandai akses eksternal tak disengaja', 'IAM Access Analyzer (external access)'],
+      ['flags stale IAM permissions', 'menemukan izin IAM tak terpakai', 'IAM Access Analyzer (unused access)']
     ],
     tip: {
       en: 'Continuous audit of unintended external resource sharing + unused IAM permissions -> IAM Access Analyzer.',
@@ -2957,7 +2957,7 @@ window.SOA_QUESTIONS = [
       id: 'Seorang petugas compliance mewajibkan setiap akun AWS di organisasi diaudit berkelanjutan terhadap paket standar berisi 40 aturan keamanan CIS, lengkap dengan aksi remediasi otomatis yang di-deploy seragam ke semua akun sebagai satu unit terkelola. Fitur AWS Config mana yang membungkus kumpulan aturan dan remediasi untuk deployment multi-akun?'
     },
     options: [
-      { en: 'AWS Config conformance packs deployed across AWS Organizations.', id: 'AWS Config conformance packs yang di-deploy lintas AWS Organizations.' },
+      { en: 'AWS Config conformance packs rolled out across AWS Organizations.', id: 'AWS Config conformance packs yang di-deploy lintas AWS Organizations.' },
       { en: 'AWS Config aggregators collecting multi-account rule compliance data.', id: 'AWS Config aggregators yang mengumpulkan data kepatuhan lintas akun.' },
       { en: 'Individual AWS Config managed rules configured manually per account.', id: 'Aturan terkelola AWS Config terpisah yang dipasang manual di tiap akun.' },
       { en: 'AWS Security Hub security standards enabled without remediation templates.', id: 'Standar keamanan AWS Security Hub tanpa template remediasi terpadu.' }
@@ -3058,7 +3058,7 @@ window.SOA_QUESTIONS = [
     task: '4.1',
     source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html',
     q: {
-      en: 'Due to data residency laws, a European enterprise must prevent member accounts in an AWS Organizations OU from launching EC2 instances or creating S3 buckets outside eu-central-1 and eu-west-1, while keeping global services such as IAM, CloudFront, Route 53, and Support working normally. What is the BEST preventative control?',
+      en: 'Due to data residency laws, a European enterprise must prevent member accounts in an AWS Organizations OU from launching EC2 instances or creating S3 buckets outside eu-central-1 and eu-west-1, while keeping non-regional control plane services such as IAM, CloudFront, Route 53, and Support working normally. What is the BEST preventative control?',
       id: 'Karena aturan residensi data, sebuah perusahaan Eropa harus mencegah akun anggota dalam satu OU AWS Organizations membuat EC2 atau S3 di luar eu-central-1 dan eu-west-1, sambil menjaga layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan normal. Kontrol preventif mana yang TERBAIK?'
     },
     options: [
@@ -3080,7 +3080,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['prevent member accounts in an AWS Organizations OU', 'mencegah akun anggota dalam satu OU AWS Organizations', 'Kontrol preventif memakai SCP'],
-      ['keeping global services such as IAM, CloudFront, Route 53, and Support working', 'menjaga layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan', 'Gunakan NotAction + aws:RequestedRegion']
+      ['keeping non-regional control plane services such as IAM, CloudFront, Route 53, and Support working', 'menjaga layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan', 'Gunakan NotAction + aws:RequestedRegion']
     ],
     tip: {
       en: 'Restrict Regions across an OU without breaking global services -> SCP Deny + NotAction + aws:RequestedRegion.',
@@ -3163,7 +3163,7 @@ window.SOA_QUESTIONS = [
     task: '4.1',
     source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html',
     q: {
-      en: 'A developer gets an AccessDenied error when calling ec2:RunInstances, even though their IAM group policy allows it. The CloudOps engineer needs to inspect the exact API event, error message, principal ARN, and source IP to determine whether an SCP, permission boundary, or explicit deny blocked the request. Which AWS tools should the engineer use FIRST?',
+      en: 'A developer gets an AccessDenied error when calling ec2:RunInstances, even though their IAM group permissions allow it. The CloudOps engineer needs to inspect the exact API event, error message, principal ARN, and source IP to determine whether an SCP, permission boundary, or explicit deny blocked the request. Which AWS tools should the engineer use FIRST?',
       id: 'Seorang developer terkena error AccessDenied saat memanggil ec2:RunInstances, padahal kebijakan IAM group-nya mengizinkan aksi itu. CloudOps engineer perlu memeriksa detail event API, pesan error, principal ARN, dan IP sumber untuk memastikan apakah SCP, permission boundary, atau explicit deny yang memblokirnya. Alat AWS mana yang harus dipakai PERTAMA kali?'
     },
     options: [
@@ -3198,7 +3198,7 @@ window.SOA_QUESTIONS = [
     task: '4.1',
     source: 'https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html',
     q: {
-      en: 'A growing startup needs a compliant multi-account landing zone with automated new-account vending via Account Factory, centralized log archive and audit accounts, and curated preventative SCPs plus detective AWS Config controls, using minimal custom automation. Which AWS service provides this turnkey governance foundation?',
+      en: 'A growing startup needs a compliant multi-account landing zone with automated new-account vending via Account Factory, centralized log archive and audit accounts, and curated preventative and detective governance guardrails, using minimal custom automation. Which AWS service provides this turnkey governance foundation?',
       id: 'Sebuah startup yang berkembang butuh landing zone multi-akun yang patuh dengan pembuatan akun baru otomatis lewat Account Factory, akun log archive dan audit terpusat, serta kontrol preventif SCP dan detektif AWS Config siap pakai dengan skrip kustom minimal. Layanan AWS mana yang menyediakan fondasi tata kelola siap pakai ini?'
     },
     options: [
@@ -3414,7 +3414,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Deploy an AWS Config rule and Lambda function that snapshots, re-encrypts, and swaps unencrypted volumes.', id: 'Deploy aturan AWS Config dan fungsi Lambda yang membuat snapshot, mengenkripsi ulang, lalu menukar volume.' },
       { en: 'Enable EBS encryption by default at the Region level specifying the customer managed KMS key.', id: 'Aktifkan EBS encryption by default di tingkat Region dengan memilih customer managed KMS key.' },
-      { en: 'Update every EC2 launch template manually to include Encrypted: true on all block device mappings.', id: 'Perbarui setiap EC2 launch template secara manual untuk menyertakan Encrypted: true pada semua block device.' },
+      { en: 'Update every EC2 launch template in the Region to specify the customer managed KMS key.', id: 'Perbarui setiap EC2 launch template secara manual untuk menyertakan Encrypted: true pada semua block device.' },
       { en: 'Enable default SSE-KMS encryption on the Amazon S3 bucket that stores EC2 AMI definitions.', id: 'Aktifkan enkripsi default SSE-KMS pada bucket Amazon S3 yang menyimpan definisi AMI EC2.' }
     ],
     answer: 1,
@@ -3443,8 +3443,8 @@ window.SOA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html',
     q: {
-      en: 'A security operations center receives separate alerts from Amazon GuardDuty, Amazon Inspector, Amazon Macie, and AWS Config across 25 AWS accounts. They need one central dashboard that normalizes findings into a standard schema, evaluates AWS Foundational Security Best Practices, and routes findings to EventBridge for remediation. Which service should they enable?',
-      id: 'Sebuah security operations center menerima alert terpisah dari Amazon GuardDuty, Amazon Inspector, Amazon Macie, dan AWS Config di 25 akun AWS. Mereka butuh satu dasbor pusat yang menyeragamkan temuan ke format standar, mengevaluasi AWS Foundational Security Best Practices, dan merutekan temuan ke EventBridge untuk remediasi. Layanan mana yang harus diaktifkan?'
+      en: 'An operations team receives separate alerts from Amazon GuardDuty, Amazon Inspector, Amazon Macie, and AWS Config across 25 AWS accounts. They need one central dashboard that normalizes findings into a standard schema, evaluates AWS foundational compliance benchmarks, and routes findings to EventBridge for remediation. Which service should they enable?',
+      id: 'Sebuah security operations center menerima alert terpisah dari Amazon GuardDuty, Amazon Inspector, Amazon Macie, dan AWS Config di 25 akun AWS. Mereka butuh satu dasbor pusat yang menyeragamkan temuan ke format standar, mengevaluasi AWS foundational compliance benchmarks, dan merutekan temuan ke EventBridge untuk remediasi. Layanan mana yang harus diaktifkan?'
     },
     options: [
       { en: 'AWS Config multi-account multi-Region aggregator.', id: 'AWS Config multi-account multi-Region aggregator.' },
@@ -3465,7 +3465,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['normalizes findings into a standard schema', 'menyeragamkan temuan ke format standar', 'AWS Security Hub (format ASFF)'],
-      ['AWS Foundational Security Best Practices', 'AWS Foundational Security Best Practices', 'Evaluasi standar keamanan bawaan Security Hub']
+      ['AWS foundational compliance benchmarks', 'AWS foundational compliance benchmarks', 'Evaluasi standar keamanan bawaan Security Hub']
     ],
     tip: {
       en: 'Central aggregation of GuardDuty, Inspector, Macie, and Config findings + FSBP checks -> AWS Security Hub.',
@@ -3548,7 +3548,7 @@ window.SOA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html',
     q: {
-      en: 'A security engineering team wants an AI-powered AWS capability that enforces organizational security standards across design documents and code reviews, builds application threat models, and performs on-demand context-aware penetration testing before deployment. Which AWS capability fits this role?',
+      en: 'A CloudOps engineering team wants an AI-powered AWS capability that enforces organizational compliance standards across design documents and code reviews, builds application threat models, and performs on-demand context-aware penetration testing before deployment. Which AWS capability fits this role?',
       id: 'Sebuah tim security engineering menginginkan kapabilitas AWS berbasis AI yang menegakkan standar keamanan organisasi pada dokumen desain dan code review, menyusun threat model aplikasi, serta menjalankan penetration testing berbasis konteks secara on-demand sebelum deployment. Kapabilitas AWS mana yang sesuai peran ini?'
     },
     options: [
@@ -3872,7 +3872,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Associate the Route 53 private hosted zone with a public hosted zone sharing both domains.', id: 'Hubungkan Route 53 private hosted zone dengan public hosted zone yang memuat kedua domain.' },
       { en: 'Deploy a Route 53 Resolver Outbound Endpoint with a Forwarding Rule for both DNS directions.', id: 'Deploy Route 53 Resolver Outbound Endpoint dengan Forwarding Rule untuk kedua arah DNS.' },
-      { en: 'Deploy a Resolver Inbound Endpoint for on-premises queries and an Outbound Endpoint with a Forwarding Rule.', id: 'Deploy Resolver Inbound Endpoint untuk kueri dari lokal serta Outbound Endpoint dengan Forwarding Rule.' },
+      { en: 'Deploy a Resolver Inbound Endpoint for inbound corporate queries and an Outbound Endpoint with a Forwarding Rule.', id: 'Deploy Resolver Inbound Endpoint untuk kueri dari lokal serta Outbound Endpoint dengan Forwarding Rule.' },
       { en: 'Deploy a Resolver Inbound Endpoint alone and add conditional forwarders on the EC2 instances.', id: 'Deploy Resolver Inbound Endpoint saja lalu tambahkan conditional forwarder di tiap instance EC2.' }
     ],
     answer: 2,
@@ -4081,7 +4081,7 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah platform game multiplayer memakai protokol UDP non-HTTP kustom di Amerika Utara, Eropa, dan Asia. Pemain butuh routing rendah jitter di backbone global AWS, mitra meminta dua alamat IP statis untuk allowlist firewall, dan failover lintas Region harus terjadi dalam hitungan detik tanpa tertahan TTL DNS klien. Layanan AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'AWS Global Accelerator providing static Anycast IPs and fast TCP/UDP failover.', id: 'AWS Global Accelerator yang menyediakan IP Anycast statis dan failover TCP/UDP cepat.' },
+      { en: 'AWS Global Accelerator providing fixed Anycast IPs and fast TCP/UDP rerouting.', id: 'AWS Global Accelerator yang menyediakan IP Anycast statis dan failover TCP/UDP cepat.' },
       { en: 'Amazon CloudFront caching UDP traffic across global Edge Locations.', id: 'Amazon CloudFront yang meng-cache trafik UDP di seluruh Edge Locations global.' },
       { en: 'Amazon Route 53 Latency routing paired with regional Network Load Balancers.', id: 'Amazon Route 53 Latency routing yang dipasangkan dengan Network Load Balancer regional.' },
       { en: 'Amazon S3 Transfer Acceleration paired with regional Elastic IP addresses.', id: 'Amazon S3 Transfer Acceleration yang dipasangkan dengan alamat Elastic IP regional.' }
@@ -4252,7 +4252,7 @@ window.SOA_QUESTIONS = [
     task: '5.3',
     source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html',
     q: {
-      en: 'A CloudFront distribution in front of an ALB shows a 4% Cache Hit Ratio because its Cache Policy adds all headers, cookies, and query strings to the Cache Key. The origin varies content only by the currency query string and reads the User-Agent header strictly for analytics without changing cached output. How should the engineer raise the hit ratio?',
+      en: 'A CloudFront distribution in front of an ALB shows a 4% Cache Hit Ratio because its Cache Policy adds all headers, cookies, and query strings to the Cache Key. The backend ALB varies content only by the currency query string and reads the User-Agent header strictly for analytics without changing cached output. How should the engineer raise the hit ratio?',
       id: 'Sebuah distribusi CloudFront di depan ALB hanya mencatat Cache Hit Ratio 4% karena Cache Policy memasukkan semua header, cookie, dan query string ke Cache Key. Origin hanya membedakan konten dari query string currency, sedangkan header User-Agent cuma untuk analitik tanpa mengubah isi cache. Bagaimana cara menaikkan hit ratio?'
     },
     options: [
@@ -4293,7 +4293,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Lower the distribution TTL to 0 seconds today and keep 0-second TTLs for all future images.', id: 'Turunkan TTL distribusi ke 0 detik hari ini dan pertahankan TTL 0 detik untuk semua gambar.' },
       { en: 'Run a wildcard invalidation for /* today and schedule automated wildcard invalidations on every S3 upload.', id: 'Jalankan wildcard invalidation /* hari ini dan jadwalkan wildcard invalidation otomatis di tiap unggahan S3.' },
-      { en: 'Run a targeted invalidation for /promo-banner.jpg today and adopt versioned object filenames long term.', id: 'Jalankan invalidation spesifik untuk /promo-banner.jpg hari ini dan pakai nama file berversi jangka panjang.' },
+      { en: 'Run a targeted single-path invalidation today and adopt versioned object filenames long term.', id: 'Jalankan invalidation spesifik untuk /promo-banner.jpg hari ini dan pakai nama file berversi jangka panjang.' },
       { en: 'Turn off S3 Versioning today and recreate the CloudFront distribution on every major campaign update.', id: 'Matikan S3 Versioning hari ini dan buat ulang distribusi CloudFront pada tiap pembaruan kampanye besar.' }
     ],
     answer: 2,
@@ -4322,7 +4322,7 @@ window.SOA_QUESTIONS = [
     task: '5.3',
     source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html',
     q: {
-      en: 'A global SaaS company faces two network troubleshooting problems in order: hybrid users over AWS Site-to-Site VPN and Direct Connect suffer intermittent packet loss and high round-trip time, and public internet users in one country report slow loads even though origin metrics look healthy. Which two CloudWatch network monitoring services address these issues?',
+      en: 'A global SaaS company faces two network troubleshooting problems in order: hybrid users over AWS Site-to-Site VPN and Direct Connect suffer intermittent packet loss and high round-trip time, and external browser users in one country report slow loads even though origin metrics look healthy. Which two CloudWatch network monitoring services address these issues?',
       id: 'Sebuah perusahaan SaaS global menghadapi dua masalah jaringan secara berurutan: pengguna hybrid lewat AWS Site-to-Site VPN dan Direct Connect mengalami packet loss intermiten dan round-trip time tinggi, sementara pengguna internet publik di satu negara melaporkan akses lambat padahal metrik origin sehat. Dua layanan monitoring jaringan CloudWatch mana yang menangani keduanya?'
     },
     options: [
@@ -4344,7 +4344,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['Site-to-Site VPN and Direct Connect suffer intermittent packet loss and high round-trip time', 'AWS Site-to-Site VPN dan Direct Connect mengalami packet loss intermiten dan round-trip time tinggi', 'CloudWatch Network Monitor (kini Network Synthetic Monitor)'],
-      ['public internet users in one country report slow loads', 'pengguna internet publik di satu negara melaporkan akses lambat', 'CloudWatch Internet Monitor']
+      ['external browser users in one country report slow loads', 'pengguna internet publik di satu negara melaporkan akses lambat', 'CloudWatch Internet Monitor']
     ],
     tip: {
       en: 'Hybrid VPN/DX packet loss & RTT -> CloudWatch Network Monitor (Network Synthetic Monitor); public ISP issues -> Internet Monitor.',
@@ -4504,7 +4504,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Backup and Restore using daily cross-Region snapshots and CloudFormation templates.', id: 'Backup and Restore memakai snapshot harian lintas Region dan template CloudFormation.' },
-      { en: 'Pilot Light replicating core data while leaving application servers switched off.', id: 'Pilot Light yang mereplikasi data inti sementara server aplikasi dimatikan.' },
+      { en: 'Pilot Light replicating core data while leaving application tiers switched off.', id: 'Pilot Light yang mereplikasi data inti sementara server aplikasi dimatikan.' },
       { en: 'Warm Standby running an always-on scaled-down application fleet with continuous replication.', id: 'Warm Standby yang terus menjalankan armada aplikasi skala kecil dengan replikasi kontinu.' },
       { en: 'Multi-site Active/Active serving live user requests across both Regions simultaneously.', id: 'Multi-site Active/Active yang melayani permintaan aktif pengguna di kedua Region bersamaan.' }
     ],
@@ -4540,7 +4540,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'AWS CloudFormation Drift Detection running after every application release.', id: 'AWS CloudFormation Drift Detection yang dijalankan setelah setiap rilis aplikasi.' },
       { en: 'AWS Systems Manager Inventory collecting OS software lists from EC2 nodes.', id: 'AWS Systems Manager Inventory yang mengumpulkan daftar software OS dari node EC2.' },
-      { en: 'AWS DevOps Agent analyzing telemetry and deployment changes to propose fixes.', id: 'AWS DevOps Agent yang menganalisis telemetri dan perubahan deployment untuk mengusulkan perbaikan.' },
+      { en: 'AWS DevOps Agent analyzing telemetry and CI/CD pipelines to recommend fixes.', id: 'AWS DevOps Agent yang menganalisis telemetri dan perubahan deployment untuk mengusulkan perbaikan.' },
       { en: 'Amazon EC2 Image Builder validating weekly base AMIs across accounts.', id: 'Amazon EC2 Image Builder yang memvalidasi base AMI mingguan lintas akun.' }
     ],
     answer: 2,
@@ -4782,7 +4782,7 @@ window.SOA_QUESTIONS = [
     select: 2,
     source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html',
     q: {
-      en: 'An enterprise runs workloads on Amazon EKS across six AWS accounts. The CloudOps team must collect node-level OS memory and pod metrics from each cluster and display live metrics, logs, and alarm states from all six accounts in one central CloudWatch monitoring account without exporting logs to Amazon S3. Which TWO actions meet these requirements? (Select TWO.)',
+      en: 'An enterprise runs workloads on Amazon EKS across six AWS accounts. The CloudOps team must collect node-level OS memory and pod metrics from each cluster and display live metrics, logs, and alarm states from all six accounts in one central CloudWatch monitoring hub without exporting logs to Amazon S3. Which TWO actions meet these requirements? (Select TWO.)',
       id: 'Sebuah perusahaan menjalankan workload di Amazon EKS pada enam akun AWS. Tim CloudOps harus mengumpulkan metrik memori OS node dan pod dari tiap cluster serta menampilkan metrik, log, dan status alarm secara live dari enam akun dalam satu akun monitoring CloudWatch pusat tanpa mengekspor log ke Amazon S3. Dua aksi mana yang memenuhi syarat ini? (Pilih DUA.)'
     },
     options: [
@@ -4806,7 +4806,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['node-level OS memory and pod metrics', 'metrik memori OS node dan pod', 'CloudWatch agent + Container Insights di EKS'],
-      ['one central CloudWatch monitoring account without exporting logs to Amazon S3', 'satu akun monitoring CloudWatch pusat tanpa mengekspor log ke Amazon S3', 'CloudWatch cross-account observability']
+      ['one central CloudWatch monitoring hub without exporting logs to Amazon S3', 'satu akun monitoring CloudWatch pusat tanpa mengekspor log ke Amazon S3', 'CloudWatch cross-account observability']
     ],
     tip: {
       en: 'EKS OS/pod metrics -> CloudWatch agent + Container Insights; multi-account live central view without S3 -> Cross-account observability.',
@@ -4972,7 +4972,7 @@ window.SOA_QUESTIONS = [
     select: 2,
     source: 'https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html',
     q: {
-      en: 'A regulated financial firm backs up EBS volumes, DynamoDB tables, and Amazon RDS databases via AWS Backup. Compliance mandates that nobody, including the root user, can delete backups for 7 years and that backups survive primary AWS account compromise. Separately, operators must restore an RDS database to an exact minute before an accidental DROP TABLE. Which TWO controls meet all requirements? (Select TWO.)',
+      en: 'A regulated financial firm backs up EBS volumes, DynamoDB tables, and Amazon RDS databases via AWS Backup. Auditors mandate that nobody, including the root user, can delete backups for 7 years and that backups survive primary AWS account compromise. Separately, operators must recover an RDS database to an exact minute before an accidental DROP TABLE. Which TWO controls meet all requirements? (Select TWO.)',
       id: 'Sebuah lembaga keuangan teregulasi mem-backup volume EBS, tabel DynamoDB, dan database Amazon RDS lewat AWS Backup. Kepatuhan mewajibkan tidak seorang pun termasuk root user bisa menghapus backup selama 7 tahun serta backup selamat jika akun AWS utama diretas. Secara terpisah, operator harus bisa memulihkan RDS ke menit tepat sebelum DROP TABLE tak sengaja. Dua kontrol mana yang memenuhi semua syarat? (Pilih DUA.)'
     },
     options: [
@@ -4996,7 +4996,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['nobody, including the root user, can delete backups for 7 years', 'tidak seorang pun termasuk root user bisa menghapus backup selama 7 tahun', 'AWS Backup Vault Lock Compliance mode + cross-account copy'],
-      ['restore an RDS database to an exact minute', 'memulihkan RDS ke menit tepat', 'Pertahankan RDS automated backups untuk Point-in-Time Restore']
+      ['recover an RDS database to an exact minute', 'memulihkan RDS ke menit tepat', 'Pertahankan RDS automated backups untuk Point-in-Time Restore']
     ],
     tip: {
       en: 'Root-proof backups + account compromise defense -> Vault Lock Compliance + cross-account copy; per-minute RDS recovery -> Automated backups + PITR.',
