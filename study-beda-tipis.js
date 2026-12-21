@@ -1,4 +1,4 @@
-/* Beda tipis ("Subtle difference") mini-scenario pairs for AIF-C01 and CLF-C02.
+/* Beda tipis ("Subtle difference") mini-scenario pairs for AIF-C01, CLF-C02 and SAA-C03.
    Every fact and official AWS URL comes from the verified research report. */
 (function () {
   'use strict';
@@ -406,6 +406,208 @@
           why: 'Zonal RI memberi diskon tagihan sekaligus mereservasi kapasitas yang sesuai di satu Availability Zone tertentu.'
         },
         source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html'
+      }
+    ],
+    saa: [
+      {
+        id: 'saa-bt-01',
+        bab: 1,
+        task: '1.1',
+        title: 'Permissions boundary vs SCP',
+        prefix: 'Tim platform ingin membatasi izin maksimum ',
+        suffix: '. Kontrol mana yang tepat?',
+        options: ['Trust policy', 'Service control policy', 'Permissions boundary'],
+        caseA: {
+          phrase: 'dari identity policy pada tiap role yang dibuat developer di satu akun',
+          answer: 2,
+          why: 'Boundary ditempel ke role. Wajibkan boundary itu saat developer membuat role.'
+        },
+        caseB: {
+          phrase: 'untuk semua role IAM biasa di akun anggota dalam satu OU',
+          answer: 1,
+          why: 'SCP di OU membatasi akun anggota di bawahnya. Setiap role masih perlu izin IAM.'
+        },
+        source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html'
+      },
+      {
+        id: 'saa-bt-02',
+        bab: 1,
+        task: '1.2',
+        title: 'Security group vs network ACL',
+        prefix: 'Di VPC, tim ingin ',
+        suffix: '. Aturan mana yang dipakai?',
+        options: ['Security group', 'Route table', 'Network ACL'],
+        caseA: {
+          phrase: 'mengizinkan koneksi database dari grup aplikasi dan otomatis membolehkan balasannya',
+          answer: 0,
+          why: 'Security group bisa merujuk grup lain dan melacak koneksi sehingga trafik balasan otomatis diizinkan.'
+        },
+        caseB: {
+          phrase: 'menolak satu blok IP di batas subnet sebelum aturan izin yang lebih luas',
+          answer: 2,
+          why: 'Network ACL mendukung deny bernomor. Taruh deny sebelum allow yang lebih luas dan periksa arah balik.'
+        },
+        source: 'https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html'
+      },
+      {
+        id: 'saa-bt-03',
+        bab: 2,
+        task: '2.1',
+        title: 'SQS vs SNS',
+        prefix: 'Setelah pesanan masuk, sistem perlu ',
+        suffix: '. Layanan mana yang menjalankan fungsi ini?',
+        options: ['Amazon SNS', 'Amazon SQS', 'Amazon EventBridge'],
+        caseA: {
+          phrase: 'menyimpan tugas sampai salah satu worker siap mengambilnya dari antrean bersama',
+          answer: 1,
+          why: 'Worker menarik tugas dari SQS. Worker yang sukses menghapus pesan setelah selesai memprosesnya.'
+        },
+        caseB: {
+          phrase: 'mengirim salinan setiap pesanan melalui satu topik ke semua antrean pelanggan topik itu',
+          answer: 0,
+          why: 'Topik SNS melakukan fan-out. Tiap pelanggan bisa punya antrean SQS sendiri.'
+        },
+        source: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html'
+      },
+      {
+        id: 'saa-bt-04',
+        bab: 2,
+        task: '2.2',
+        title: 'Pilot light vs warm standby',
+        prefix: 'Data terus direplikasi ke Region cadangan. Saat failover tim harus ',
+        suffix: '. Pola DR apa ini?',
+        options: ['Backup and restore', 'Warm standby', 'Pilot light'],
+        caseA: {
+          phrase: 'menyalakan lapisan aplikasi yang belum berjalan sebelum bisa menerima permintaan',
+          answer: 2,
+          why: 'Pilot light menjaga komponen inti tetap aktif. Lapisan aplikasi masih perlu dinyalakan.'
+        },
+        caseB: {
+          phrase: 'menambah kapasitas aplikasi kecil yang sudah bisa melayani permintaan',
+          answer: 1,
+          why: 'Warm standby sudah menjalankan sistem lengkap dalam ukuran kecil.'
+        },
+        source: 'https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html'
+      },
+      {
+        id: 'saa-bt-05',
+        bab: 3,
+        task: '3.1',
+        title: 'DataSync vs S3 File Gateway',
+        prefix: 'Tim memakai file NFS lokal dan S3. Aplikasi perlu ',
+        suffix: '. Pilih layanan yang sesuai.',
+        options: ['AWS DataSync', 'AWS Transfer Family', 'Amazon S3 File Gateway'],
+        caseA: {
+          phrase: 'menyalin perubahan dari server lama ke S3 setiap malam sambil memverifikasi hasil',
+          answer: 0,
+          why: 'DataSync menjalankan tugas transfer terjadwal. Server lama tetap menjadi sumber.'
+        },
+        caseB: {
+          phrase: 'membuka isi bucket sebagai file lewat share NFS dengan cache lokal',
+          answer: 2,
+          why: 'S3 File Gateway menyajikan objek sebagai file dan menyimpan data aktif di cache setempat.'
+        },
+        source: 'https://aws.amazon.com/datasync/faqs/'
+      },
+      {
+        id: 'saa-bt-06',
+        bab: 3,
+        task: '3.2',
+        title: 'Reserved vs provisioned concurrency',
+        prefix: 'Untuk satu fungsi Lambda, tim harus ',
+        suffix: '. Apa yang perlu diatur?',
+        options: ['Provisioned concurrency', 'Reserved concurrency', 'Ephemeral storage'],
+        caseA: {
+          phrase: 'membatasi jumlah eksekusi paralel agar database tidak kewalahan',
+          answer: 1,
+          why: 'Reserved concurrency menetapkan batas atas sekaligus menyisihkan bagian kuota akun untuk fungsi itu.'
+        },
+        caseB: {
+          phrase: 'menyiapkan lingkungan eksekusi yang sudah diinisialisasi sebelum jam sibuk',
+          answer: 0,
+          why: 'Provisioned concurrency menyiapkan lingkungan lebih awal. Trafik di luar kapasitas itu masih bisa mengalami cold start.'
+        },
+        source: 'https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html'
+      },
+      {
+        id: 'saa-bt-07',
+        bab: 3,
+        task: '3.3',
+        title: 'RDS Multi-AZ vs read replica',
+        prefix: 'Tim mempertahankan RDS for MySQL dan perlu ',
+        suffix: '. Pilih perubahan yang tepat.',
+        options: ['RDS Proxy', 'Read replica', 'Multi-AZ DB instance dengan satu standby'],
+        caseA: {
+          phrase: 'menjaga salinan sinkron di AZ lain untuk failover otomatis',
+          answer: 2,
+          why: 'Standby tunggal mengambil alih jika primary gagal. Standby ini tidak melayani laporan.'
+        },
+        caseB: {
+          phrase: 'memisahkan query laporan lewat endpoint baca yang boleh sedikit tertinggal',
+          answer: 1,
+          why: 'Read replica punya endpoint sendiri dan menerima perubahan secara asinkron.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html'
+      },
+      {
+        id: 'saa-bt-08',
+        bab: 3,
+        task: '3.4',
+        title: 'CloudFront vs Global Accelerator',
+        prefix: 'Pemain di banyak negara perlu ',
+        suffix: '. Layanan edge mana yang sesuai?',
+        options: ['Amazon CloudFront', 'AWS Global Accelerator', 'Amazon Route 53'],
+        caseA: {
+          phrase: 'mengunduh paket aset HTTPS yang sama dari cache terdekat',
+          answer: 0,
+          why: 'CloudFront menyimpan salinan konten di edge sehingga unduhan berikutnya bisa menghindari origin.'
+        },
+        caseB: {
+          phrase: 'mengirim paket UDP permainan melalui alamat IP anycast statis ke server sehat',
+          answer: 1,
+          why: 'Global Accelerator mengarahkan koneksi TCP atau UDP melalui jaringan AWS tanpa menyimpan konten.'
+        },
+        source: 'https://aws.amazon.com/global-accelerator/faqs/'
+      },
+      {
+        id: 'saa-bt-09',
+        bab: 4,
+        task: '4.2',
+        title: 'Compute vs EC2 Instance Savings Plans',
+        prefix: 'Tim ingin komitmen pemakaian per jam yang ',
+        suffix: '. Pilih jenis paketnya.',
+        options: ['EC2 Instance Savings Plans', 'Database Savings Plans', 'Compute Savings Plans'],
+        caseA: {
+          phrase: 'tetap berlaku saat aplikasi pindah dari EC2 ke Fargate dan Lambda',
+          answer: 2,
+          why: 'Compute Savings Plans mencakup pemakaian yang memenuhi syarat di ketiga layanan dan lintas Region.'
+        },
+        caseB: {
+          phrase: 'terikat pada satu famili EC2 dalam satu Region tapi ukuran instance bisa berubah',
+          answer: 0,
+          why: 'EC2 Instance Savings Plans mempertahankan fleksibilitas ukuran dalam famili dan Region pilihan.'
+        },
+        source: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html'
+      },
+      {
+        id: 'saa-bt-10',
+        bab: 4,
+        task: '4.4',
+        title: 'NAT gateway vs gateway endpoint',
+        prefix: 'Instance tanpa IP publik di subnet privat IPv4 perlu ',
+        suffix: '. Ke mana trafik diarahkan?',
+        options: ['Internet gateway langsung', 'Gateway VPC endpoint', 'Public NAT gateway'],
+        caseA: {
+          phrase: 'membaca objek S3 di Region yang sama tanpa biaya pemrosesan NAT',
+          answer: 1,
+          why: 'Gateway endpoint memasang rute ke S3 tanpa biaya endpoint tambahan. Kaitkan ke tabel rute subnet.'
+        },
+        caseB: {
+          phrase: 'mengambil pembaruan dari situs publik pihak ketiga lewat translasi alamat terkelola',
+          answer: 2,
+          why: 'Public NAT gateway menyediakan translasi untuk koneksi keluar. Gateway endpoint hanya menjangkau layanan tertentu.'
+        },
+        source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html'
       }
     ]
   };
