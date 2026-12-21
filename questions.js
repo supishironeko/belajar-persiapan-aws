@@ -5933,6 +5933,147 @@ window.QUESTIONS = [
     },
     source: "https://aws.amazon.com/ai/responsible-ai/"
   },
+  // ===================== STAGE 3: DOMAIN 5 EXAM-STYLE ADDITIONS (ag-37..ag-40) =====================
+  {
+    id: "ag-37",
+    domain: 5,
+    task: "5.1",
+    q: {
+      en: "An internal AI assistant queries customer records to draft service replies, and security wants to ensure responses never expose Social Security numbers or bank account details before reaching users. Which runtime safeguard BEST addresses this?",
+      id: "Sebuah asisten AI internal memeriksa catatan pelanggan untuk menyusun draf balasan layanan, dan tim keamanan ingin memastikan respons tidak pernah memaparkan nomor jaminan sosial atau detail rekening bank sebelum sampai ke pengguna. Pengamanan runtime mana yang PALING tepat mengatasi hal ini?"
+    },
+    options: [
+      { en: "Automated output filtering and PII redaction", id: "Penyaringan output otomatis dan penyensoran PII" },
+      { en: "Static encryption of archived logs in S3", id: "Enkripsi statis atas log arsip di S3" },
+      { en: "Vulnerability scanning of container images", id: "Pemindaian kerentanan pada container image" },
+      { en: "Private network routing via a VPC endpoint", id: "Perutean jaringan privat lewat VPC endpoint" }
+    ],
+    answer: 0,
+    why: {
+      en: "Automated output filtering and sensitive-information redaction (for example with Amazon Bedrock Guardrails sensitive information filters) inspect generated replies at runtime and mask or block PII before responses reach end users.",
+      id: "Penyaringan output otomatis dan penyensoran informasi sensitif (misalnya dengan sensitive information filters pada Amazon Bedrock Guardrails) memeriksa balasan secara runtime dan menyamarkan atau memblokir PII sebelum diterima pengguna."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Encrypting archived logs in Amazon S3 protects stored files at rest but does not remove bank account numbers from live chatbot replies.", id: "Enkripsi log arsip di Amazon S3 melindungi data tersimpan, tidak menghapus nomor rekening dari balasan chatbot yang dikirim ke pengguna." },
+      { en: "Scanning container images finds software package vulnerabilities rather than inspecting generated text for sensitive customer data.", id: "Pemindaian container image menemukan celah paket software, bukan memeriksa kebocoran data sensitif pada teks hasil generasi." },
+      { en: "Routing traffic through a private VPC endpoint protects network transit between services without stopping the model from printing PII in replies.", id: "Perutean lewat VPC endpoint melindungi jalur jaringan antar layanan, tidak mencegah model menampilkan PII dalam balasan." }
+    ],
+    keywords: [
+      ["never expose Social Security numbers or bank account details", "tidak memaparkan nomor jaminan sosial atau rekening", "Pencegahan kebocoran PII pada output"],
+      ["before reaching users", "sebelum sampai ke pengguna", "Kontrol runtime -> Automated output filtering and PII redaction"]
+    ],
+    tip: {
+      en: "Stop sensitive PII from leaking in generated AI replies -> Automated output filtering and PII redaction",
+      id: "Cegah kebocoran PII pada balasan AI -> Penyaringan output otomatis dan penyensoran PII (Bedrock Guardrails)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+  },
+  {
+    id: "ag-38",
+    domain: 5,
+    task: "5.1",
+    q: {
+      en: "A compliance team uses a RAG knowledge assistant to draft guidance for clients and wants reviewers to quickly spot fabricated claims before sending replies. Which application capability BEST helps reviewers verify accuracy and catch hallucinations?",
+      id: "Sebuah tim kepatuhan memakai asisten pengetahuan RAG untuk menyusun panduan bagi klien dan ingin para peninjau cepat menemukan klaim karangan sebelum mengirim balasan. Kapabilitas aplikasi mana yang PALING membantu peninjau memverifikasi akurasi dan mendeteksi halusinasi?"
+    },
+    options: [
+      { en: "Encrypting vector indexes with customer-managed keys", id: "Mengenkripsi indeks vektor dengan kunci kelolaan pelanggan" },
+      { en: "Showing inline citations linked to retrieved passages", id: "Menampilkan kutipan sumber langsung yang tertaut ke bagian teks terambil" },
+      { en: "Caching repeated system prompts for lower latency", id: "Meng-cache system prompt berulang demi latensi lebih rendah" },
+      { en: "Setting strict maximum input token length ceilings", id: "Menetapkan batas maksimum panjang input token secara ketat" }
+    ],
+    answer: 1,
+    why: {
+      en: "Displaying inline source citations linked to the exact retrieved passages lets human reviewers compare every statement against the authoritative document, making unsupported claims and hallucinations immediately visible.",
+      id: "Menampilkan kutipan sumber langsung yang tertaut ke bagian dokumen yang diambil memudahkan peninjau membandingkan setiap pernyataan dengan dokumen resmi, sehingga klaim tanpa dasar dan halusinasi langsung terlihat."
+    },
+    wrong: [
+      { en: "Encrypting the vector index protects data confidentiality at rest but does not show reviewers which passage backs a claim.", id: "Enkripsi indeks vektor melindungi kerahasiaan data tersimpan, tidak menunjukkan bagian dokumen mana yang mendukung suatu klaim." },
+      { en: "", id: "" },
+      { en: "Prompt caching reduces latency and token cost for repeated prefixes rather than helping reviewers check factual support.", id: "Prompt caching menurunkan latensi dan biaya token untuk awalan berulang, bukan membantu peninjau memeriksa bukti fakta." },
+      { en: "Limiting input token length restricts how much text is sent to the model and does not verify whether generated claims are factual.", id: "Membatasi panjang input token hanya membatasi jumlah teks yang dikirim, bukan memverifikasi kebenaran klaim hasil generasi." }
+    ],
+    keywords: [
+      ["RAG knowledge assistant", "asisten pengetahuan RAG", "Mengambil bagian teks dari dokumen sumber"],
+      ["quickly spot fabricated claims", "cepat menemukan klaim karangan", "Verifikasi bukti sumber -> Showing inline citations linked to retrieved passages"]
+    ],
+    tip: {
+      en: "Help human reviewers verify RAG outputs and spot hallucinations -> Inline source citations linked to retrieved passages",
+      id: "Bantu peninjau memverifikasi output RAG dan menangkap halusinasi -> Kutipan sumber (citations) tertaut ke bagian dokumen"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+  },
+  {
+    id: "ag-39",
+    domain: 5,
+    task: "5.2",
+    q: {
+      en: "Under a company's AI governance policy, chat transcripts collected for model evaluation must be classified, moved to archive storage as they age, and securely purged once retention expires. Which governance practice covers these stages from collection to disposal?",
+      id: "Berdasarkan kebijakan tata kelola AI perusahaan, transkrip obrolan yang dikumpulkan untuk evaluasi model harus diklasifikasikan, dipindahkan ke penyimpanan arsip seiring bertambahnya usia, dan dihapus secara aman begitu masa retensi berakhir. Praktik tata kelola mana yang mencakup seluruh tahap dari pengumpulan hingga pemusnahan ini?"
+    },
+    options: [
+      { en: "Identity federation controls", id: "Kontrol federasi identitas" },
+      { en: "Application threat modeling", id: "Pemodelan ancaman aplikasi" },
+      { en: "Data lifecycle management", id: "Manajemen siklus hidup data (data lifecycle management)" },
+      { en: "Incident response planning", id: "Perencanaan respons insiden" }
+    ],
+    answer: 2,
+    why: {
+      en: "Data lifecycle management governs how AI datasets are handled across every stage, from collection and classification through active use, archiving, and secure deletion when retention rules expire.",
+      id: "Data lifecycle management mengatur pengelolaan dataset AI di setiap tahap, mulai dari pengumpulan dan klasifikasi, pemakaian aktif, pengarsipan, hingga penghapusan aman saat aturan retensi berakhir."
+    },
+    wrong: [
+      { en: "Identity federation lets users sign in with external corporate credentials rather than governing how evaluation transcripts are archived and purged.", id: "Federasi identitas memungkinkan login memakai kredensial perusahaan, bukan mengatur pengarsipan dan penghapusan transkrip evaluasi." },
+      { en: "Threat modeling identifies potential security attack paths in an application rather than managing data classification, archiving, and disposal schedules.", id: "Pemodelan ancaman memetakan potensi serangan pada aplikasi, bukan mengatur jadwal klasifikasi, arsip, dan pemusnahan data." },
+      { en: "", id: "" },
+      { en: "Incident response planning prepares teams to contain and recover from active security breaches rather than routine retention and purging.", id: "Perencanaan respons insiden menyiapkan tim menangani kebocoran keamanan aktif, bukan siklus retensi dan penghapusan rutin." }
+    ],
+    keywords: [
+      ["classified, moved to archive storage as they age, and securely purged", "diklasifikasikan, diarsipkan, dan dihapus aman", "Seluruh fase pengelolaan data"],
+      ["stages from collection to disposal", "tahap dari pengumpulan hingga pemusnahan", "Definisi -> Data lifecycle management"]
+    ],
+    tip: {
+      en: "Collect -> classify -> use -> archive -> securely purge on schedule -> Data lifecycle management",
+      id: "Kumpulkan -> klasifikasi -> pakai -> arsipkan -> hapus aman sesuai jadwal -> Data lifecycle management"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+  },
+  {
+    id: "ag-40",
+    domain: 5,
+    task: "5.2",
+    q: {
+      en: "A healthcare enterprise is setting up an oversight program to review new generative AI projects before customer release. Which organizational structure BEST supports accountable AI governance?",
+      id: "Sebuah perusahaan layanan kesehatan sedang membentuk program pengawasan untuk meninjau proyek generative AI baru sebelum dirilis ke pelanggan. Struktur organisasi mana yang PALING mendukung tata kelola AI yang akuntabel?"
+    },
+    options: [
+      { en: "Assigning review approval solely to model developers", id: "Menyerahkan persetujuan tinjauan hanya kepada developer model" },
+      { en: "Relying exclusively on automated latency alerts live", id: "Mengandalkan semata-mata peringatan latensi otomatis di produksi" },
+      { en: "Delegating compliance decisions to model vendors", id: "Menyerahkan keputusan kepatuhan kepada vendor model" },
+      { en: "Cross-functional roles, transparency rules, and training", id: "Peran lintas fungsi, standar transparansi, dan pelatihan tim" }
+    ],
+    answer: 3,
+    why: {
+      en: "Effective AI governance combines clear cross-functional roles across legal, security, business, and technical teams, documented transparency standards, and ongoing team training so risk reviews happen consistently before release.",
+      id: "Tata kelola AI yang efektif memadukan peran lintas fungsi yang jelas antara tim hukum, keamanan, bisnis, dan teknis, standar transparansi tertulis, serta pelatihan tim berkelanjutan agar tinjauan risiko berjalan konsisten sebelum rilis."
+    },
+    wrong: [
+      { en: "Letting model developers approve their own releases creates conflicts of interest and misses legal, privacy, and compliance risks.", id: "Membiarkan developer menyetujui rilisnya sendiri menimbulkan konflik kepentingan dan rawan melewatkan risiko hukum serta privasi." },
+      { en: "Automated latency alerts monitor runtime speed after launch and cannot evaluate regulatory compliance or ethical risk before release.", id: "Peringatan latensi otomatis hanya memantau kecepatan setelah rilis, bukan menilai kepatuhan regulasi dan risiko etis sebelum peluncuran." },
+      { en: "Under the shared responsibility model, the deploying healthcare enterprise remains accountable for compliance and cannot outsource governance decisions to vendors.", id: "Dalam model tanggung jawab bersama, perusahaan kesehatan tetap bertanggung jawab atas kepatuhan dan tidak bisa melimpahkannya ke vendor." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["oversight program to review new generative AI projects", "program pengawasan meninjau proyek GenAI baru", "Tata kelola butuh kolaborasi lintas bidang"],
+      ["accountable AI governance", "tata kelola AI yang akuntabel", "Struktur lengkap -> Cross-functional roles, transparency rules, and training"]
+    ],
+    tip: {
+      en: "Accountable AI governance -> Cross-functional roles (legal, security, business, tech) + transparency standards + team training",
+      id: "Tata kelola AI akuntabel -> Peran lintas fungsi (hukum, keamanan, bisnis, teknis) + standar transparansi + pelatihan tim"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+  },
   {
     id: "aq-m01",
     domain: 1,
