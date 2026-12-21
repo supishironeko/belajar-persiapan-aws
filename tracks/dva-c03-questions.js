@@ -1,6 +1,5 @@
 /* AWS Certified Developer - Associate (DVA-C03) - Original Bilingual Practice Question Bank */
 window.DVA_QUESTIONS = [
-  // ===================== DOMAIN 1: Development with AWS Services (44 questions) =====================
   {
     id: 'dva-d1-01',
     domain: 1,
@@ -344,7 +343,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d1-11',
     domain: 1,
-    task: '1.1',
+    task: '1.3',
     q: {
       en: 'A web application behind an Application Load Balancer stores user shopping carts in local server memory. When Auto Scaling scales out or replaces an EC2 instance, users lose their carts. What is the BEST way to make the web tier stateless?',
       id: 'Sebuah aplikasi web di belakang Application Load Balancer menyimpan keranjang belanja pengguna di memori lokal server. Saat Auto Scaling melakukan scale out atau mengganti instance EC2, keranjang pengguna hilang. Apa cara TERBAIK untuk membuat web tier menjadi stateless?'
@@ -547,8 +546,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d1-17',
-    domain: 1,
-    task: '1.2',
+    domain: 4,
+    task: '4.3',
     q: {
       en: 'An AWS Lambda function processes images in a CPU-intensive loop and currently has 256 MB of memory configured. Execution takes 12 seconds per invocation, and the developer wants to reduce execution duration without changing the algorithm. What should the developer do?',
       id: 'Sebuah fungsi AWS Lambda memproses gambar dalam loop berat CPU dan saat ini dikonfigurasi dengan memori 256 MB. Eksekusi memakan waktu 12 detik per invokasi, dan developer ingin mempercepat durasi eksekusi tanpa mengubah algoritma. Apa yang harus dilakukan developer?'
@@ -785,8 +784,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d1-24',
-    domain: 1,
-    task: '1.2',
+    domain: 4,
+    task: '4.3',
     q: {
       en: 'A customer-facing API backed by AWS Lambda experiences occasional 2-second cold starts during morning traffic ramps. The team wants predictable sub-100ms response times on EVERY request during business hours, with zero cold starts. Which feature should they enable?',
       id: 'Sebuah API pelanggan dengan backend AWS Lambda sesekali mengalami cold start 2 detik saat trafik pagi naik. Tim menginginkan waktu respons stabil di bawah 100 ms pada SETIAP request selama jam kerja, tanpa cold start. Fitur mana yang harus mereka aktifkan?'
@@ -819,8 +818,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d1-25',
-    domain: 1,
-    task: '1.2',
+    domain: 4,
+    task: '4.3',
     q: {
       en: 'A developer wants to sharply reduce cold start latency on a supported AWS Lambda runtime that has a heavy framework initialization phase, without paying continuous hourly charges for Provisioned Concurrency. Which AWS Lambda feature is built specifically for this?',
       id: 'Seorang developer ingin memangkas latensi cold start secara tajam pada runtime AWS Lambda yang didukung yang memiliki fase inisialisasi framework berat, tanpa membayar biaya per jam terus-menerus untuk Provisioned Concurrency. Fitur AWS Lambda mana yang dirancang khusus untuk ini?'
@@ -853,8 +852,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d1-26',
-    domain: 1,
-    task: '1.2',
+    domain: 3,
+    task: '3.3',
     q: {
       en: 'A team deploys a new release of an AWS Lambda function and wants to route 10% of production traffic to the new release while keeping 90% on the stable release, without changing the client invocation ARN. How should they configure Lambda?',
       id: 'Sebuah tim merilis pembaruan fungsi AWS Lambda dan ingin mengarahkan 10% trafik produksi ke rilis baru sambil mempertahankan 90% di rilis stabil, tanpa mengubah ARN pemanggilan di klien. Bagaimana mereka harus mengonfigurasi Lambda?'
@@ -955,8 +954,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d1-29',
-    domain: 1,
-    task: '1.2',
+    domain: 4,
+    task: '4.3',
     q: {
       en: 'A developer\'s Python Lambda function creates a new boto3 DynamoDB client and parses a 10 MB reference JSON file from S3 inside the handler function on every invocation, causing high p95 latency. What is the BEST code-level optimization?',
       id: 'Fungsi Lambda Python milik developer membuat klien boto3 DynamoDB baru dan mem-parsing file JSON referensi 10 MB dari S3 di dalam fungsi handler pada setiap invokasi, menyebabkan latensi p95 tinggi. Apa optimasi level kode TERBAIK?'
@@ -1497,7 +1496,6 @@ window.DVA_QUESTIONS = [
       id: 'Full-text / fuzzy / autocomplete / filter facet di samping DynamoDB → Amazon OpenSearch Service.'
     }
   },
-  // ===================== DOMAIN 2: Security (36 questions) =====================
   {
     id: 'dva-d2-01',
     domain: 2,
@@ -1636,8 +1634,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d2-05',
-    domain: 2,
-    task: '2.1',
+    domain: 4,
+    task: '4.1',
     q: {
       en: 'A developer calls an AWS API from a Lambda function and receives an encoded authorization failure message in the AccessDenied exception. Which AWS STS API or CLI command decodes this message so the developer can see which policy caused the denial?',
       id: 'Seorang developer memanggil API AWS dari fungsi Lambda dan menerima pesan kegagalan otorisasi terenkripsi (encoded) pada exception AccessDenied. API atau perintah CLI AWS STS mana yang mendekode pesan tersebut agar developer bisa melihat policy mana yang menolak?'
@@ -1840,8 +1838,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d2-11',
-    domain: 2,
-    task: '2.1',
+    domain: 4,
+    task: '4.1',
     q: {
       en: 'A developer switches between three AWS accounts (dev, staging, prod) from their laptop CLI and wants to verify which IAM role and account ID are currently active before running a destructive deployment script. Which AWS CLI command works reliably without requiring any extra IAM permissions?',
       id: 'Seorang developer sering berpindah antara tiga akun AWS (dev, staging, prod) dari CLI laptopnya dan ingin memastikan IAM role serta account ID mana yang sedang aktif sebelum menjalankan skrip deployment. Perintah AWS CLI mana yang berjalan andal tanpa membutuhkan izin IAM tambahan?'
@@ -2385,7 +2383,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-27',
     domain: 2,
-    task: '2.3',
+    task: '2.2',
     q: {
       en: 'An application connects to an Amazon Aurora PostgreSQL database and must store database credentials securely with built-in automatic password rotation every 30 days without downtime or manual scripting. Which AWS service should the developer choose?',
       id: 'Sebuah aplikasi terhubung ke database Amazon Aurora PostgreSQL dan harus menyimpan kredensial database dengan aman dilengkapi rotasi password otomatis bawaan setiap 30 hari tanpa downtime atau skrip manual. Layanan AWS mana yang harus dipilih developer?'
@@ -2419,7 +2417,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-28',
     domain: 2,
-    task: '2.3',
+    task: '2.2',
     q: {
       en: 'A startup wants to store 40 hierarchical application configuration values (such as /prod/orders/timeout and encrypted API keys) encrypted with KMS at the LOWEST possible cost. Automatic credential rotation is NOT required. Which AWS service is the BEST choice?',
       id: 'Sebuah startup ingin menyimpan 40 nilai konfigurasi aplikasi hierarkis (seperti /prod/orders/timeout dan API key terenkripsi) yang dienkripsi KMS dengan biaya SERENDAH mungkin. Rotasi kredensial otomatis TIDAK dibutuhkan. Layanan AWS mana yang menjadi pilihan TERBAIK?'
@@ -2453,7 +2451,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-29',
     domain: 2,
-    task: '2.3',
+    task: '2.2',
     q: {
       en: 'A developer stores a third-party webhook secret in an AWS Lambda environment variable (total env vars well under 4 KB). By default AWS encrypts environment variables at rest, but the security team also requires that developers viewing the Lambda console cannot see the plaintext value before deployment or in configuration snapshots. What should the developer use?',
       id: 'Seorang developer menyimpan rahasia webhook pihak ketiga di environment variable AWS Lambda (total env vars jauh di bawah 4 KB). Secara default AWS mengenkripsi env vars at rest, tetapi tim keamanan juga mewajibkan agar orang yang melihat konsol Lambda tidak dapat melihat nilai plaintext-nya. Apa yang harus digunakan developer?'
@@ -2487,7 +2485,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-30',
     domain: 2,
-    task: '2.3',
+    task: '2.2',
     q: {
       en: 'A high-traffic Lambda function retrieves a database password from AWS Secrets Manager inside the handler on every single invocation, causing rising Secrets Manager API costs and occasional throttling during spikes. What is the BEST optimization?',
       id: 'Fungsi Lambda bertrafik tinggi mengambil password database dari AWS Secrets Manager di dalam handler pada setiap invokasi, menyebabkan biaya API Secrets Manager melonjak dan sesekali kena throttling saat trafik ramai. Apa optimasi TERBAIK?'
@@ -2555,7 +2553,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-32',
     domain: 2,
-    task: '2.3',
+    task: '2.1',
     q: {
       en: 'A multi-tenant SaaS platform stores records for hundreds of tenants inside one shared Amazon DynamoDB table (partition key = tenantId) and files inside one shared Amazon S3 bucket (prefix = <tenantId>/). How can backend microservices enforce strict tenant isolation at the IAM layer on every request?',
       id: 'Platform SaaS multi-tenant menyimpan record ratusan tenant di dalam satu tabel Amazon DynamoDB bersama (partition key = tenantId) dan file di satu bucket Amazon S3 bersama (prefix = <tenantId>/). Bagaimana microservice backend menegakkan isolasi tenant ketat di lapisan IAM pada setiap request?'
@@ -2622,8 +2620,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d2-34',
-    domain: 2,
-    task: '2.3',
+    domain: 1,
+    task: '1.1',
     q: {
       en: 'A public REST API on Amazon API Gateway is being probed with SQL injection strings, cross-site scripting (XSS) payloads, and rapid HTTP request floods from abusive IP addresses. Which AWS service should the developer associate with the API Gateway stage to block these Layer 7 attacks with minimal code changes?',
       id: 'Sebuah REST API publik di Amazon API Gateway sedang diserang dengan string SQL injection, payload cross-site scripting (XSS), dan banjir request HTTP cepat dari alamat IP mencurigakan. Layanan AWS mana yang harus dihubungkan developer ke stage API Gateway untuk memblokir serangan Layer 7 ini dengan perubahan kode minimal?'
@@ -2657,7 +2655,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d2-35',
     domain: 2,
-    task: '2.3',
+    task: '2.2',
     q: {
       en: 'A customer support API returns user profile JSON objects fetched from DynamoDB. Support agents should see only the last four digits of a customer\'s phone number and must never receive the internal passwordHash field. What is the BEST defense-in-depth practice in application code?',
       id: 'API layanan pelanggan mengembalikan objek JSON profil pengguna dari DynamoDB. Agen support hanya boleh melihat empat digit terakhir nomor telepon pelanggan dan tidak pernah boleh menerima field internal passwordHash. Apa praktik defense-in-depth TERBAIK di dalam kode aplikasi?'
@@ -2690,8 +2688,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d2-36',
-    domain: 2,
-    task: '2.3',
+    domain: 3,
+    task: '3.1',
     q: {
       en: 'A developer is building an AWS Lambda function that needs 12 KB of structured JSON configuration and several sensitive API tokens. Attempting to put all of it into Lambda environment variables fails. Why did it fail and what is the recommended alternative?',
       id: 'Seorang developer membangun fungsi AWS Lambda yang membutuhkan 12 KB konfigurasi JSON terstruktur dan beberapa API token sensitif. Memasukkan semuanya ke dalam environment variables Lambda gagal. Mengapa gagal dan apa alternatif yang direkomendasikan?'
@@ -2722,7 +2720,6 @@ window.DVA_QUESTIONS = [
       id: 'Maks env vars Lambda = 4 KB total. Lebih besar → AppConfig, Parameter Store SecureString, atau Secrets Manager.'
     }
   },
-  // ===================== DOMAIN 3: Deployment (32 questions) =====================
   {
     id: 'dva-d3-01',
     domain: 3,
@@ -2828,7 +2825,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-04',
     domain: 3,
-    task: '3.1',
+    task: '3.3',
     q: {
       en: 'A team hosts its application source code in a Git repository (such as GitHub) and wants every push to the main branch to automatically trigger an AWS CodePipeline workflow without storing long-lived personal access tokens in CodePipeline. How should they connect the repository?',
       id: 'Sebuah tim menyimpan kode sumber aplikasinya di repositori Git (seperti GitHub) dan ingin setiap push ke branch main otomatis memicu workflow AWS CodePipeline tanpa menyimpan personal access token permanen di CodePipeline. Bagaimana mereka harus menghubungkan repositori tersebut?'
@@ -2862,7 +2859,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-05',
     domain: 3,
-    task: '3.1',
+    task: '3.3',
     q: {
       en: 'A developer containerizes a Python API for Amazon ECS on AWS Fargate. During load testing, the container is repeatedly killed with Exit Code 137 (OutOfMemoryError) because it peaks at 1.4 GB RAM while currently assigned 512 MB. Where must the developer adjust the CPU and memory requirements?',
       id: 'Seorang developer mengemas API Python dalam container untuk Amazon ECS di AWS Fargate. Saat load testing, container berulang kali dihentikan dengan Exit Code 137 (OutOfMemoryError) karena puncak RAM-nya 1,4 GB sementara saat ini hanya diberi 512 MB. Di mana developer harus menyesuaikan kebutuhan CPU dan memori?'
@@ -3032,7 +3029,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-10',
     domain: 3,
-    task: '3.2',
+    task: '3.3',
     q: {
       en: 'A developer is modifying an existing AWS CloudFormation template for a staging environment that contains an Amazon RDS database and DynamoDB tables. Before applying the update, the developer wants to preview whether any database resource will be replaced or deleted. Which feature should they use?',
       id: 'Seorang developer memodifikasi template AWS CloudFormation yang sudah ada untuk environment staging yang berisi database Amazon RDS dan tabel DynamoDB. Sebelum menerapkan pembaruan, developer ingin melihat pratinjau apakah ada resource database yang akan diganti atau dihapus. Fitur mana yang harus digunakan?'
@@ -3168,7 +3165,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-14',
     domain: 3,
-    task: '3.2',
+    task: '3.1',
     q: {
       en: 'A team wants to test new endpoints of an Amazon API Gateway REST API in an isolated development endpoint (https://api.example.com/dev) with debug logging enabled, without impacting the live production endpoint (https://api.example.com/prod) that enforces stricter throttling and response caching. How should they structure API Gateway?',
       id: 'Sebuah tim ingin menguji endpoint baru pada Amazon API Gateway REST API di endpoint development terisolasi (https://api.example.com/dev) dengan debug logging aktif, tanpa mengganggu endpoint produksi live (https://api.example.com/prod) yang memakai throttling ketat dan response caching. Bagaimana mereka harus menata API Gateway?'
@@ -3270,7 +3267,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-17',
     domain: 3,
-    task: '3.3',
+    task: '3.2',
     q: {
       en: 'A web team hosts a React frontend on AWS Amplify Hosting and wants every pull request / feature branch pushed to their Git repository to automatically spin up an isolated preview URL for QA integration testing, then tear it down when merged. Which feature provides this out of the box?',
       id: 'Tim web meng-host frontend React di AWS Amplify Hosting dan ingin setiap pull request / feature branch yang di-push ke repositori Git otomatis membuat URL preview terisolasi untuk integration testing QA, lalu menghapusnya saat di-merge. Fitur mana yang menyediakan ini langsung siap pakai?'
@@ -3304,7 +3301,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-18',
     domain: 3,
-    task: '3.3',
+    task: '3.2',
     q: {
       en: 'A QA team runs automated integration tests against a staging environment and insists that the staging Lambda functions must ALWAYS point to a fixed, approved release snapshot so developers pushing experimental code to $LATEST cannot break QA tests. How should the team configure Lambda?',
       id: 'Tim QA menjalankan integration tests otomatis pada environment staging dan mewajibkan fungsi Lambda staging SELALU menunjuk ke snapshot rilis tetap yang sudah disetujui agar kode eksperimen developer di $LATEST tidak merusak tes QA. Bagaimana tim harus mengonfigurasi Lambda?'
@@ -3338,7 +3335,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-19',
     domain: 3,
-    task: '3.3',
+    task: '3.2',
     q: {
       en: 'A developer wants to generate sample JSON test event payloads for Amazon S3, SQS, and API Gateway triggers automatically so they can be committed to Git and run in automated CI tests with AWS SAM. Which SAM CLI command generates these realistic test event JSON payloads?',
       id: 'Seorang developer ingin menghasilkan contoh payload JSON test event untuk pemicu Amazon S3, SQS, dan API Gateway secara otomatis agar dapat di-commit ke Git dan dijalankan pada tes CI otomatis dengan AWS SAM. Perintah SAM CLI mana yang menghasilkan payload JSON test event realistis tersebut?'
@@ -3372,7 +3369,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-20',
     domain: 3,
-    task: '3.3',
+    task: '3.2',
     q: {
       en: 'A small team building containerized microservices wants a streamlined AWS CLI workflow to create and manage isolated test and production container environments without hand-authoring hundreds of lines of raw CloudFormation VPC, ALB, and ECS boilerplate. Which AWS developer CLI tool helps set up containerized environments generically?',
       id: 'Sebuah tim kecil yang membangun microservice containerized menginginkan alur CLI AWS yang ringkas untuk membuat dan mengelola environment container test dan produksi terisolasi tanpa menulis ratusan baris boilerplate CloudFormation VPC, ALB, dan ECS secara manual. Alat CLI developer AWS mana yang membantu menyiapkan environment container secara praktis?'
@@ -3406,7 +3403,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-21',
     domain: 3,
-    task: '3.3',
+    task: '3.2',
     q: {
       en: 'A developer has written a new payment calculation module in Java and wants to accelerate unit and integration test coverage by automatically generating test cases and edge-case assertions inside their IDE before opening a pull request. Which AWS service provides AI-powered automated test generation?',
       id: 'Seorang developer baru selesai menulis modul kalkulasi pembayaran di Java dan ingin mempercepat cakupan unit test serta integration test dengan men-generate test case dan edge-case assertions secara otomatis di IDE sebelum membuka pull request. Layanan AWS mana yang menyediakan pembuatan tes otomatis berbasis AI?'
@@ -3474,7 +3471,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-23',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A developer is authoring a buildspec.yml file for AWS CodeBuild. In what exact order do CodeBuild\'s four build phases execute, and how should the build retrieve a database test password securely from AWS Secrets Manager?',
       id: 'Seorang developer sedang menulis file buildspec.yml untuk AWS CodeBuild. Dalam urutan persis apa keempat fase build CodeBuild dijalankan, dan bagaimana build mengambil password tes database secara aman dari AWS Secrets Manager?'
@@ -3508,7 +3505,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-24',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'An AWS CodeBuild job takes 8 minutes on every commit mostly because it re-downloads 600 MB of npm node_modules dependencies from scratch on each run. What is the simplest buildspec.yml optimization to speed up repeat builds?',
       id: 'Sebuah job AWS CodeBuild memakan waktu 8 menit di setiap commit terutama karena mengunduh ulang 600 MB dependensi npm node_modules dari nol di tiap eksekusi. Apa optimasi buildspec.yml paling sederhana untuk mempercepat build berulang?'
@@ -3542,7 +3539,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-25',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A developer is configuring an AWS CodeDeploy appspec.yml file for an EC2 in-place deployment. Which lifecycle hook execution order is CORRECT?',
       id: 'Seorang developer sedang mengonfigurasi file appspec.yml AWS CodeDeploy untuk deployment EC2 in-place. Urutan eksekusi lifecycle hook mana yang BENAR?'
@@ -3576,7 +3573,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-26',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A serverless team uses AWS SAM and CodeDeploy to shift production traffic to a new AWS Lambda version using Canary10Percent5Minutes. They want to run an automated smoke-test Lambda function BEFORE any live user traffic shifts to the new version, run another verification check AFTER traffic shifts, and roll back automatically if a CloudWatch Error Alarm triggers. What should they configure?',
       id: 'Tim serverless memakai AWS SAM dan CodeDeploy untuk menggeser trafik produksi ke versi AWS Lambda baru memakai Canary10Percent5Minutes. Mereka ingin menjalankan fungsi Lambda smoke-test otomatis SEBELUM trafik live masuk ke versi baru, verifikasi lagi SETELAH trafik berpindah, dan otomatis rollback bila CloudWatch Error Alarm menyala. Apa yang harus mereka konfigurasikan?'
@@ -3610,7 +3607,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-27',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'An enterprise CI/CD pipeline in AWS CodePipeline automatically builds, runs unit tests, and deploys to staging, but compliance policy requires a release manager to explicitly review and click Approve (after receiving an email notification) before deploying to production. How should this be configured in CodePipeline?',
       id: 'Pipeline CI/CD perusahaan di AWS CodePipeline otomatis melakukan build, unit test, dan deploy ke staging, tetapi aturan kepatuhan mewajibkan release manager meninjau dan klik Approve secara eksplisit (setelah mendapat email notifikasi) sebelum deploy ke produksi. Bagaimana ini dikonfigurasi di CodePipeline?'
@@ -3644,7 +3641,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-28',
     domain: 3,
-    task: '3.4',
+    task: '3.1',
     q: {
       en: 'A developer maintains a single Amazon API Gateway REST API with three stages (dev, staging, prod) and wants each stage to invoke its corresponding AWS Lambda alias (dev, staging, prod) dynamically without maintaining three duplicate API definitions. How can this be wired up?',
       id: 'Seorang developer mengelola satu Amazon API Gateway REST API dengan tiga stage (dev, staging, prod) dan ingin tiap stage memanggil alias AWS Lambda pasangannya (dev, staging, prod) secara dinamis tanpa memelihara tiga definisi API terduplikasi. Bagaimana cara menghubungkannya?'
@@ -3678,7 +3675,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-29',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A production web app runs on AWS Elastic Beanstalk. During deployments, the application MUST suffer ZERO downtime, MUST maintain 100% of its serving capacity throughout the update, MUST deploy onto fresh instances (never modifying running instances in place), and MUST support fast rollback if health checks fail—without maintaining a second permanent environment. Which Elastic Beanstalk deployment policy matches BEST?',
       id: 'Aplikasi web produksi berjalan di AWS Elastic Beanstalk. Saat deployment, aplikasi WAJIB ZERO downtime, WAJIB menjaga 100% kapasitas penuh selama update, WAJIB men-deploy ke instance baru (tidak pernah mengubah instance lama di tempat), dan WAJIB mendukung rollback cepat jika health check gagal—tanpa memelihara environment permanen kedua. Kebijakan deployment Elastic Beanstalk mana yang PALING cocok?'
@@ -3712,7 +3709,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-30',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A team running on AWS Elastic Beanstalk wants to test a new release by sending 10% of live user traffic to the newly provisioned instances for 15 minutes while 90% remains on the current version, and automatically shift 100% only if the new instances remain healthy. Which Elastic Beanstalk deployment policy is built for this?',
       id: 'Sebuah tim di AWS Elastic Beanstalk ingin menguji rilis baru dengan mengirim 10% trafik live ke instance baru selama 15 menit sementara 90% tetap di versi lama, dan otomatis mengalihkan 100% hanya jika instance baru tetap sehat. Kebijakan deployment Elastic Beanstalk mana yang dibuat untuk ini?'
@@ -3746,7 +3743,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-31',
     domain: 3,
-    task: '3.4',
+    task: '3.3',
     q: {
       en: 'A company wants true zero-downtime Blue/Green releases on AWS Elastic Beanstalk where the new release runs in a completely separate cloned environment for full verification, and cutover (or instant rollback) happens in seconds without recreating instances. How is Blue/Green performed in Elastic Beanstalk?',
       id: 'Sebuah perusahaan menginginkan rilis Blue/Green zero-downtime sejati di AWS Elastic Beanstalk di mana rilis baru berjalan di environment kloning yang benar-benar terpisah untuk verifikasi penuh, dan cutover (atau rollback instan) terjadi dalam hitungan detik tanpa membuat ulang instance. Bagaimana Blue/Green dilakukan di Elastic Beanstalk?'
@@ -3780,7 +3777,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d3-32',
     domain: 3,
-    task: '3.4',
+    task: '3.1',
     q: {
       en: 'A company exposes two separate Amazon API Gateway APIs—Orders API and Billing API—and wants external clients to call them through clean branded URLs (https://api.company.com/orders and https://api.company.com/billing) using a single TLS certificate. What should the developer configure?',
       id: 'Sebuah perusahaan mengekspos dua Amazon API Gateway API terpisah—Orders API dan Billing API—dan ingin klien eksternal memanggilnya lewat URL bermerek rapi (https://api.company.com/orders dan https://api.company.com/billing) memakai satu sertifikat TLS. Apa yang harus dikonfigurasi developer?'
@@ -3811,7 +3808,6 @@ window.DVA_QUESTIONS = [
       id: 'URL API Gateway bermerek yang memetakan path ke beberapa API/stage → Custom Domain Name + Base Path Mappings + ACM + Route 53 Alias.'
     }
   },
-  // ===================== DOMAIN 4: Troubleshooting and Optimization (24 questions) =====================
   {
     id: 'dva-d4-01',
     domain: 4,
@@ -3883,7 +3879,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d4-03',
     domain: 4,
-    task: '4.1',
+    task: '4.2',
     q: {
       en: 'A production Lambda function emits 5,000 invocations per second and needs to publish a custom business metric (OrdersProcessed and CheckoutLatencyMs) to Amazon CloudWatch WITHOUT adding synchronous PutMetricData network latency or risking API throttling on every invocation. Which approach should the developer implement?',
       id: 'Fungsi Lambda produksi menerima 5.000 invokasi per detik dan perlu mengirim metrik bisnis kustom (OrdersProcessed dan CheckoutLatencyMs) ke Amazon CloudWatch TANPA menambah latensi jaringan panggilan PutMetricData sinkron maupun risiko throttling API di tiap invokasi. Pendekatan mana yang harus diterapkan developer?'
@@ -4257,7 +4253,7 @@ window.DVA_QUESTIONS = [
   {
     id: 'dva-d4-14',
     domain: 4,
-    task: '4.2',
+    task: '4.1',
     q: {
       en: 'A developer enables Active Tracing on an AWS Lambda function and instruments downstream DynamoDB calls using the X-Ray SDK / ADOT, yet NO traces appear in the AWS X-Ray console. What is the MOST likely missing configuration?',
       id: 'Seorang developer mengaktifkan Active Tracing pada fungsi AWS Lambda dan menginstrumentasi panggilan DynamoDB hilir memakai X-Ray SDK / ADOT, tetapi TIDAK ADA trace yang muncul di konsol AWS X-Ray. Konfigurasi apa yang PALING mungkin masih kurang?'
@@ -4392,8 +4388,8 @@ window.DVA_QUESTIONS = [
   },
   {
     id: 'dva-d4-18',
-    domain: 4,
-    task: '4.3',
+    domain: 1,
+    task: '1.2',
     q: {
       en: 'An AWS Lambda function reads records from a DynamoDB Stream via an Event Source Mapping, but it only cares about INSERT events where status = "PRIORITY". Currently Lambda gets invoked for every MODIFY and normal INSERT event, causing unnecessary execution costs. How can the developer filter events BEFORE Lambda is invoked?',
       id: 'Fungsi AWS Lambda membaca record dari DynamoDB Stream lewat Event Source Mapping, tetapi hanya peduli pada event INSERT dengan status = "PRIORITY". Saat ini Lambda dipanggil untuk setiap event MODIFY dan INSERT biasa sehingga menimbulkan biaya eksekusi tak perlu. Bagaimana developer menyaring event SEBELUM Lambda dipanggil?'

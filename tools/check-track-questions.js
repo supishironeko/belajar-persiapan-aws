@@ -7,7 +7,7 @@ const vm = require('vm');
 
 const { checkStyle, summarizeBank } = require('./lib/style-rules');
 
-// Structural minimums stay valid as banks grow. DVA tasks still follow the legacy bank until remapping.
+// Structural minimums stay valid as banks grow.
 const PRESETS = {
   aif: {
     label: 'AIF-C01',
@@ -90,14 +90,14 @@ const PRESETS = {
     label: 'DVA-C03',
     file: 'tracks/dva-c03-questions.js',
     global: 'DVA_QUESTIONS',
-    minTotal: 130,
+    minTotal: 164,
     minTask: 5,
     maxAnswerDiff: 2,
-    domainMins: { 1: 42, 2: 34, 3: 31, 4: 23 },
+    domainMins: { 1: 49, 2: 43, 3: 36, 4: 36 },
     tasks: [
       '1.1', '1.2', '1.3',
       '2.1', '2.2', '2.3',
-      '3.1', '3.2', '3.3', '3.4',
+      '3.1', '3.2', '3.3',
       '4.1', '4.2', '4.3'
     ]
   },
