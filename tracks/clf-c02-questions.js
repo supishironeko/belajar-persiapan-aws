@@ -3306,9 +3306,10 @@ window.CLF_QUESTIONS = [
     id: 'clf-d4-01',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html',
     q: {
-      en: 'A bioinformatics lab runs stateless, fault-tolerant genomic batch jobs that can be paused and resumed at any time. The lab wants the maximum possible discount—up to 90% off On-Demand prices—on Amazon EC2. Which purchasing option should they choose?',
-      id: 'Sebuah lab bioinformatika menjalankan pekerjaan batch genomik yang stateless, tahan gangguan (fault-tolerant), dan bisa dijeda lalu dilanjutkan kapan saja. Lab ingin diskon maksimal—hingga 90% lebih murah dari On-Demand—di Amazon EC2. Opsi pembelian mana yang harus dipilih?'
+      en: 'Which Amazon EC2 purchasing option offers the steepest discount for stateless, fault-tolerant workloads that can handle interruptions?',
+      id: 'Opsi pembelian Amazon EC2 mana yang menawarkan diskon terbesar untuk beban kerja stateless dan fault-tolerant yang dapat menangani interupsi?'
     },
     options: [
       { en: 'Dedicated Hosts', id: 'Dedicated Hosts' },
@@ -3318,31 +3319,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon EC2 Spot Instances let you take advantage of unused EC2 capacity at up to 90% off On-Demand prices. Because AWS can reclaim them with a 2-minute interruption notice, they are ideal for stateless, fault-tolerant, flexible batch workloads.',
-      id: 'Amazon EC2 Spot Instances memanfaatkan kapasitas EC2 menganggur dengan diskon hingga 90% dari harga On-Demand. Karena bisa diinterupsi AWS (notifikasi 2 menit), opsi ini sangat ideal untuk beban batch yang stateless dan fault-tolerant.'
+      en: 'Amazon EC2 Spot Instances use spare EC2 capacity at steep discounts compared to On-Demand pricing. Because AWS can reclaim Spot Instances with short notice, they are ideal for stateless, fault-tolerant, interruptible workloads.',
+      id: 'Amazon EC2 Spot Instances memanfaatkan kapasitas EC2 cadangan dengan diskon sangat besar dibanding harga On-Demand. Karena bisa diambil kembali oleh AWS dengan pemberitahuan singkat, opsi ini ideal untuk beban kerja stateless yang tahan interupsi.'
     },
     wrong: [
-      { en: 'Dedicated Hosts are physical single-tenant servers meant for BYOL compliance and cost significantly more than Spot Instances.', id: 'Dedicated Hosts adalah server fisik single-tenant untuk lisensi BYOL dan jauh lebih mahal daripada Spot Instances.' },
-      { en: 'On-Demand Capacity Reservations reserve capacity at full On-Demand rates rather than giving a 90% discount.', id: 'On-Demand Capacity Reservations mencadangkan kapasitas dengan tarif penuh On-Demand, bukan diskon 90%.' },
+      { en: 'Dedicated Hosts provide physical single-tenant servers for license compliance and cost significantly more than Spot Instances.', id: 'Dedicated Hosts adalah server fisik single-tenant untuk kepatuhan lisensi dan jauh lebih mahal daripada Spot Instances.' },
+      { en: 'On-Demand Capacity Reservations reserve capacity at full On-Demand rates rather than providing deep discounts.', id: 'On-Demand Capacity Reservations mencadangkan kapasitas dengan tarif penuh On-Demand, bukan diskon besar.' },
       { en: '', id: '' },
-      { en: 'Standard Reserved Instances require a 1- or 3-year commitment and offer up to 72% off rather than 90% off for interruptible batch workloads.', id: 'Standard Reserved Instances butuh komitmen 1–3 tahun dengan diskon hingga 72%, bukan 90% untuk beban fleksibel yang tahan interupsi.' }
+      { en: 'Standard Reserved Instances require a 1- or 3-year commitment for steady usage rather than offering the steepest discount for interruptible workloads.', id: 'Standard Reserved Instances memerlukan komitmen 1 atau 3 tahun untuk pemakaian stabil, bukan diskon terdalam untuk beban kerja yang tahan interupsi.' }
     ],
     keywords: [
-      ['stateless, fault-tolerant genomic batch jobs', 'batch stateless & tahan gangguan', 'Cocok untuk Spot Instances'],
-      ['up to 90% off On-Demand', 'hemat hingga 90% dari On-Demand', 'Angka diskon khas EC2 Spot Instances']
+      ['stateless, fault-tolerant workloads', 'beban kerja stateless dan fault-tolerant', 'Cocok untuk Amazon EC2 Spot Instances'],
+      ['handle interruptions', 'dapat menangani interupsi', 'Ciri khas EC2 Spot Instances']
     ],
     tip: {
-      en: 'Stateless + fault-tolerant + interruptible + up to 90% off → Spot Instances',
-      id: 'Stateless + fault-tolerant + bisa diinterupsi + hemat s.d. 90% → Spot Instances'
+      en: 'Stateless + fault-tolerant + interruptible + steepest EC2 discount -> Spot Instances',
+      id: 'Stateless + fault-tolerant + tahan interupsi + diskon EC2 terbesar -> Spot Instances'
     }
   },
   {
     id: 'clf-d4-02',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html',
     q: {
-      en: 'A growing SaaS company has steady baseline compute usage for the next 3 years, but plans to modernize from Amazon EC2 to AWS Fargate and AWS Lambda and may switch AWS Regions during that period. Which purchasing option provides steep discounts while maintaining full flexibility across EC2 families, Regions, Fargate, and Lambda?',
-      id: 'Sebuah perusahaan SaaS yang berkembang memiliki pemakaian compute dasar yang stabil selama 3 tahun ke depan, tetapi berencana beralih dari Amazon EC2 ke AWS Fargate dan AWS Lambda serta mungkin pindah Region selama periode itu. Opsi pembelian mana yang memberi diskon besar sekaligus tetap fleksibel lintas keluarga EC2, Region, Fargate, dan Lambda?'
+      en: 'Which pricing model provides discounts for steady usage across Amazon EC2 families, Regions, AWS Fargate, and AWS Lambda?',
+      id: 'Model harga mana yang memberikan diskon untuk pemakaian stabil lintas keluarga Amazon EC2, Region, AWS Fargate, dan AWS Lambda?'
     },
     options: [
       { en: 'Zonal Reserved Instances', id: 'Zonal Reserved Instances' },
@@ -3352,134 +3354,137 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Compute Savings Plans offer up to 66% savings in exchange for a 1- or 3-year hourly spend commitment and automatically apply across any EC2 instance family, size, OS, tenancy, or Region—as well as AWS Fargate and AWS Lambda.',
-      id: 'Compute Savings Plans memberi diskon besar untuk komitmen belanja 1 atau 3 tahun dan otomatis berlaku fleksibel lintas keluarga/ukuran/OS EC2, lintas Region, serta mencakup AWS Fargate dan AWS Lambda.'
+      en: 'Compute Savings Plans provide flexible discounts in exchange for a 1- or 3-year hourly spend commitment and automatically apply across Amazon EC2 instance families, sizes, Regions, AWS Fargate, and AWS Lambda.',
+      id: 'Compute Savings Plans memberikan diskon fleksibel untuk komitmen belanja 1 atau 3 tahun dan otomatis berlaku lintas keluarga, ukuran, dan Region Amazon EC2 serta mencakup AWS Fargate dan AWS Lambda.'
     },
     wrong: [
-      { en: 'Zonal Reserved Instances lock capacity to a specific Availability Zone and EC2 configuration, and do not cover Fargate or Lambda.', id: 'Zonal Reserved Instances terikat pada satu AZ dan konfigurasi EC2 tertentu serta tidak mencakup Fargate atau Lambda.' },
-      { en: 'EC2 Instance Savings Plans lock you into a specific EC2 instance family in one Region and do not apply to AWS Fargate or Lambda.', id: 'EC2 Instance Savings Plans terikat pada satu keluarga EC2 di satu Region dan tidak berlaku untuk Fargate atau Lambda.' },
-      { en: 'Dedicated Instances isolate EC2 on single-tenant hardware without providing cross-service Savings Plan discounts.', id: 'Dedicated Instances mengisolasi EC2 di hardware single-tenant, bukan rencana diskon lintas layanan.' },
+      { en: 'Zonal Reserved Instances apply to a specific Availability Zone and EC2 configuration and do not cover AWS Fargate or AWS Lambda.', id: 'Zonal Reserved Instances terikat pada satu Availability Zone dan konfigurasi EC2 tertentu serta tidak mencakup AWS Fargate atau AWS Lambda.' },
+      { en: 'EC2 Instance Savings Plans apply to a chosen EC2 instance family in one Region and do not cover AWS Fargate or AWS Lambda.', id: 'EC2 Instance Savings Plans terikat pada satu keluarga EC2 di satu Region dan tidak mencakup AWS Fargate atau AWS Lambda.' },
+      { en: 'Dedicated Instances isolate EC2 on single-tenant hardware rather than providing flexible cross-service Savings Plan discounts.', id: 'Dedicated Instances mengisolasi EC2 di hardware single-tenant, bukan rencana diskon fleksibel lintas layanan.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['steady baseline compute usage for the next 3 years', 'pemakaian stabil 3 tahun', 'Cocok untuk komitmen 1–3 tahun (Savings Plans / RI)'],
-      ['EC2 to AWS Fargate and AWS Lambda', 'lintas EC2, Fargate, dan Lambda', 'Hanya Compute Savings Plans yang mencakup ketiganya'],
-      ['switch AWS Regions', 'pindah AWS Region', 'Fleksibilitas lintas Region khas Compute Savings Plans']
+      ['steady usage across Amazon EC2 families, Regions', 'pemakaian stabil lintas keluarga EC2 dan Region', 'Fleksibilitas lintas keluarga & Region -> Compute Savings Plans'],
+      ['AWS Fargate, and AWS Lambda', 'AWS Fargate dan AWS Lambda', 'Hanya Compute Savings Plans yang mencakup EC2, Fargate, dan Lambda']
     ],
     tip: {
-      en: 'Flexible across EC2 families, Regions, Fargate AND Lambda → Compute Savings Plans',
-      id: 'Fleksibel lintas keluarga EC2, Region, Fargate DAN Lambda → Compute Savings Plans'
+      en: 'Flexible across EC2 families, Regions, Fargate AND Lambda -> Compute Savings Plans',
+      id: 'Fleksibel lintas keluarga EC2, Region, Fargate DAN Lambda -> Compute Savings Plans'
     }
   },
   {
     id: 'clf-d4-03',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html',
     q: {
-      en: 'A company purchases a 3-year Amazon EC2 Reserved Instance in its management account, but expects it may need to exchange the instance family and operating system midway through the term. Which RI type allows this exchange, and what happens to unused RI hours when the company uses AWS Organizations consolidated billing?',
-      id: 'Sebuah perusahaan membeli Amazon EC2 Reserved Instance 3 tahun di akun manajemennya, tetapi memperkirakan mungkin perlu menukar keluarga instance dan sistem operasinya di tengah masa kontrak. Jenis RI mana yang mengizinkan penukaran ini, dan apa yang terjadi pada jam RI yang tidak terpakai saat memakai consolidated billing AWS Organizations?'
+      en: 'Which Amazon EC2 purchasing option lets a company exchange instance families or operating systems during a commitment term?',
+      id: 'Opsi pembelian Amazon EC2 mana yang memungkinkan perusahaan menukar keluarga instance atau sistem operasi selama masa komitmen?'
     },
     options: [
-      { en: 'Convertible RI; unused RI discounts can automatically be shared with matching instances in other member accounts in the organization', id: 'Convertible RI; diskon RI yang tidak terpakai otomatis dapat dibagikan ke instance yang cocok di akun anggota lain dalam organisasi' },
-      { en: 'Standard RI; unused RI hours are refunded as cash at the end of each month', id: 'Standard RI; jam RI yang tidak terpakai dikembalikan dalam bentuk uang tunai setiap akhir bulan' },
-      { en: 'Convertible RI; RI discounts can never cross account boundaries in AWS Organizations', id: 'Convertible RI; diskon RI tidak pernah bisa lintas batas akun di AWS Organizations' },
-      { en: 'Spot RI; unused hours roll over indefinitely after the 3-year term ends', id: 'Spot RI; jam tidak terpakai diakumulasikan selamanya setelah masa 3 tahun berakhir' }
+      { en: 'Convertible Reserved Instances', id: 'Convertible Reserved Instances' },
+      { en: 'Standard Reserved Instances', id: 'Standard Reserved Instances' },
+      { en: 'On-Demand Capacity Reservations', id: 'On-Demand Capacity Reservations' },
+      { en: 'EC2 Instance Savings Plans', id: 'EC2 Instance Savings Plans' }
     ],
     answer: 0,
     why: {
-      en: 'Convertible Reserved Instances allow exchanging for another Convertible RI of equal or greater value with a different instance family, OS, or tenancy. In AWS Organizations consolidated billing (with RI sharing enabled by default), unused RI discounts apply automatically to matching usage in other member accounts.',
-      id: 'Convertible RI memungkinkan penukaran ke keluarga instance, OS, atau tenancy lain selama masa kontrak. Di AWS Organizations consolidated billing, diskon RI yang tersisa otomatis dibagikan ke pemakaian yang cocok di akun anggota lain.'
+      en: 'Convertible Reserved Instances allow you to exchange a Reserved Instance for another Convertible RI of equal or greater value with a different instance family, operating system, or tenancy during the term.',
+      id: 'Convertible Reserved Instances memungkinkan penukaran ke Convertible RI lain bernilai sama atau lebih besar dengan keluarga instance, sistem operasi, atau tenancy berbeda selama masa kontrak.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Standard RIs do not allow changing instance family or OS, and unused RI hours are never refunded as cash.', id: 'Standard RI tidak bisa tukar keluarga instance/OS, dan jam RI yang tidak terpakai tidak pernah dikembalikan tunai.' },
-      { en: 'RI sharing across accounts in AWS Organizations is enabled by default for consolidated billing.', id: 'Pembagian diskon RI lintas akun di AWS Organizations justru aktif secara default.' },
-      { en: 'There is no "Spot RI" product, and unused RI hours do not roll over beyond the hour.', id: 'Tidak ada produk "Spot RI", dan jam RI yang tidak terpakai tidak diakumulasi.' }
+      { en: 'Standard Reserved Instances offer higher discounts but do not allow exchanging the instance family or operating system.', id: 'Standard Reserved Instances memberi diskon lebih tinggi tetapi tidak mengizinkan penukaran keluarga instance atau sistem operasi.' },
+      { en: 'On-Demand Capacity Reservations reserve capacity without a multi-year commitment or RI exchange mechanism.', id: 'On-Demand Capacity Reservations mencadangkan kapasitas tanpa komitmen multi-tahun atau mekanisme penukaran RI.' },
+      { en: 'EC2 Instance Savings Plans lock into one EC2 instance family in a Region rather than exchanging families via RI conversion.', id: 'EC2 Instance Savings Plans terikat pada satu keluarga EC2 di satu Region, bukan menukar keluarga lewat konversi RI.' }
     ],
     keywords: [
-      ['exchange the instance family and operating system', 'menukar keluarga instance & OS', 'Kemampuan khusus Convertible RI'],
-      ['AWS Organizations consolidated billing', 'consolidated billing Organizations', 'Mendukung pembagian diskon RI lintas akun']
+      ['exchange instance families or operating systems', 'menukar keluarga instance atau sistem operasi', 'Kemampuan khusus Convertible Reserved Instances'],
+      ['during a commitment term', 'selama masa komitmen', 'Fleksibilitas RI -> Convertible Reserved Instances']
     ],
     tip: {
-      en: 'Exchange instance family/OS = Convertible RI | Consolidated billing automatically shares RI discounts across accounts',
-      id: 'Tukar keluarga/OS = Convertible RI | Consolidated billing otomatis bagi diskon RI antar akun'
+      en: 'Exchange EC2 instance family or OS during a 1- or 3-year term -> Convertible Reserved Instances',
+      id: 'Tukar keluarga instance atau OS selama kontrak 1 atau 3 tahun -> Convertible Reserved Instances'
     }
   },
   {
     id: 'clf-d4-04',
     domain: 4,
     task: '4.1',
+    source: 'https://aws.amazon.com/ec2/pricing/on-demand/',
     q: {
-      en: 'Which statement accurately describes AWS data transfer pricing?',
-      id: 'Pernyataan mana yang secara akurat menggambarkan aturan biaya data transfer di AWS?'
+      en: 'Which type of data transfer is generally free of charge on AWS?',
+      id: 'Jenis transfer data mana yang umumnya tidak dikenakan biaya di AWS?'
     },
     options: [
-      { en: 'Data transfer IN from the internet is billed at the highest rate, while outbound data transfer to the internet is always free', id: 'Data transfer MASUK dari internet bertarif tertinggi, sedangkan keluar ke internet selalu gratis' },
-      { en: 'Data transfer IN from the internet and within the same AZ via private IP are generally free, while outbound to the internet, inter-Region, and cross-AZ transfers are often charged depending on the service and path', id: 'Data transfer MASUK dari internet dan di dalam AZ yang sama via private IP umumnya gratis, sedangkan keluar ke internet, antar-Region, dan antar-AZ sering berbayar bergantung layanan dan jalurnya' },
-      { en: 'All data transfer across Regions and Availability Zones is always free of charge', id: 'Semua transfer data antar-Region dan antar-AZ selalu gratis' },
-      { en: 'AWS charges a flat monthly data transfer fee regardless of volume or destination', id: 'AWS mengenakan biaya transfer data bulanan tetap tanpa memandang volume atau tujuan' }
+      { en: 'Data transfer out to the public internet', id: 'Transfer data keluar ke internet publik' },
+      { en: 'Data transfer into AWS from the internet', id: 'Transfer data masuk ke AWS dari internet' },
+      { en: 'Data transfer between two AWS Regions', id: 'Transfer data antar dua AWS Region' },
+      { en: 'Data transfer between Availability Zones', id: 'Transfer data antar Availability Zone' }
     ],
     answer: 1,
     why: {
-      en: 'In AWS, inbound data transfer from the internet and same-AZ transfers over private IPs are generally free. Outbound data transfer to the internet, inter-Region transfer, and cross-AZ transfer are often charged depending on the service and path (for example, eligible services include a monthly internet egress allowance, and inter-AZ replication inside Amazon RDS Multi-AZ is free).',
-      id: 'Di AWS, data transfer masuk (inbound) dari internet dan di dalam AZ yang sama lewat private IP umumnya gratis. Data keluar ke internet (outbound), antar-Region, dan antar-AZ sering berbayar bergantung layanan dan jalurnya (misalnya ada kuota gratis egress bulanan untuk layanan tertentu, dan replikasi antar-AZ di RDS Multi-AZ gratis).'
+      en: 'On AWS, inbound data transfer into AWS from the internet is generally free of charge, whereas outbound data transfer to the internet, inter-Region transfer, and cross-AZ transfer are typically charged depending on the service and path.',
+      id: 'Di AWS, transfer data masuk ke AWS dari internet umumnya gratis, sedangkan transfer data keluar ke internet, antar-Region, dan antar-AZ biasanya dikenakan biaya bergantung layanan dan jalurnya.'
     },
     wrong: [
-      { en: 'This is reversed: inbound from the internet is generally free, whereas outbound data transfer to the internet is often charged beyond free allowances.', id: 'Ini terbalik: masuk dari internet umumnya gratis, sedangkan keluar ke internet sering berbayar di luar kuota gratis.' },
+      { en: 'Outbound data transfer to the public internet is generally charged per GB beyond any free monthly allowance.', id: 'Transfer data keluar ke internet publik umumnya dikenakan biaya per GB di luar kuota gratis bulanan.' },
       { en: '', id: '' },
-      { en: 'Inter-Region and cross-AZ transfers are often charged per GB depending on the service and path (not always free).', id: 'Transfer antar-Region maupun antar-AZ sering dikenakan biaya per GB bergantung layanan dan jalurnya (tidak selalu gratis).' },
-      { en: 'AWS data transfer pricing is metered per GB based on service, direction, and destination, not a single flat monthly fee.', id: 'Biaya data transfer AWS dihitung per GB sesuai layanan, arah, dan tujuan, bukan tarif flat bulanan.' }
+      { en: 'Data transfer between different AWS Regions is generally billed per GB.', id: 'Transfer data antar AWS Region yang berbeda umumnya dikenakan biaya per GB.' },
+      { en: 'Data transfer across different Availability Zones is often charged depending on the AWS service and traffic path.', id: 'Transfer data antar Availability Zone yang berbeda sering dikenakan biaya bergantung layanan dan jalur lalu lintasnya.' }
     ],
     keywords: [
-      ['AWS data transfer pricing', 'biaya data transfer AWS', 'Inbound & same-AZ private IP umumnya gratis; outbound/cross-AZ/inter-Region sering berbayar, cek layanan & jalur'],
-      ['accurately describes', 'menggambarkan secara akurat', 'Perhatikan pengecualian seperti kuota egress & replikasi RDS Multi-AZ']
+      ['data transfer', 'transfer data', 'Masuk (inbound) dari internet umumnya gratis'],
+      ['generally free of charge', 'umumnya tidak dikenakan biaya', 'Inbound internet = umumnya gratis; outbound/inter-Region/cross-AZ = umumnya berbayar']
     ],
     tip: {
-      en: 'Inbound internet & same-AZ private IP: generally free | Outbound, cross-AZ, inter-Region: often charged, check service & path',
-      id: 'Inbound internet & same-AZ private IP: umumnya gratis | Outbound, cross-AZ, inter-Region: sering berbayar, cek layanan & jalur'
+      en: 'Inbound data into AWS from the internet -> generally free | Outbound / cross-Region / cross-AZ -> typically charged',
+      id: 'Data masuk ke AWS dari internet -> umumnya gratis | Keluar / antar-Region / antar-AZ -> umumnya berbayar'
     }
   },
   {
     id: 'clf-d4-05',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html',
     q: {
-      en: 'A company must guarantee that 10 specific EC2 instances are immediately available in us-east-1a for a critical 3-week regulatory reporting event, without committing to a 1-year or 3-year Reserved Instance term. Which EC2 purchasing option meets this need?',
-      id: 'Sebuah perusahaan harus menjamin 10 instance EC2 tertentu langsung tersedia di us-east-1a untuk acara pelaporan regulasi penting selama 3 minggu, tanpa mengikat kontrak Reserved Instance 1 atau 3 tahun. Opsi pembelian EC2 mana yang memenuhi kebutuhan ini?'
+      en: 'Which Amazon EC2 purchasing option guarantees available EC2 instances in a specific Availability Zone without a multi-year commitment?',
+      id: 'Opsi pembelian Amazon EC2 mana yang menjamin ketersediaan instance EC2 di satu Availability Zone tertentu tanpa komitmen multi-tahun?'
     },
     options: [
       { en: 'Spot Instances', id: 'Spot Instances' },
       { en: 'Regional Reserved Instances', id: 'Regional Reserved Instances' },
       { en: 'On-Demand Capacity Reservations', id: 'On-Demand Capacity Reservations' },
-      { en: 'AWS Free Tier (new-customer Free plan)', id: 'AWS Free Tier (paket Free pelanggan baru)' }
+      { en: 'AWS Free Tier', id: 'AWS Free Tier' }
     ],
     answer: 2,
     why: {
-      en: 'On-Demand Capacity Reservations let you reserve EC2 compute capacity in a specific Availability Zone for any duration (such as 3 weeks) and cancel anytime with no 1- or 3-year commitment.',
-      id: 'On-Demand Capacity Reservations memungkinkan kamu memesan kapasitas EC2 di Availability Zone tertentu untuk durasi berapa pun (mis. 3 minggu) tanpa komitmen 1 atau 3 tahun.'
+      en: 'On-Demand Capacity Reservations let you reserve Amazon EC2 compute capacity in a specific Availability Zone for any duration and cancel anytime with no 1- or 3-year commitment.',
+      id: 'On-Demand Capacity Reservations memungkinkan kamu memesan kapasitas komputasi Amazon EC2 di Availability Zone tertentu untuk durasi berapa pun dan membatalkannya kapan saja tanpa komitmen 1 atau 3 tahun.'
     },
     wrong: [
-      { en: 'Spot Instances offer no capacity guarantee and can be reclaimed by AWS whenever capacity is needed.', id: 'Spot Instances tidak menjamin ketersediaan kapasitas dan bisa dihentikan AWS sewaktu-waktu.' },
-      { en: 'Regional Reserved Instances require a 1- or 3-year term and do not provide a capacity reservation in a specific AZ.', id: 'Regional Reserved Instances butuh kontrak 1–3 tahun dan tidak mencadangkan kapasitas di satu AZ spesifik.' },
+      { en: 'Spot Instances offer no capacity guarantee and can be reclaimed by AWS whenever capacity is needed.', id: 'Spot Instances tidak menjamin ketersediaan kapasitas dan dapat diambil kembali oleh AWS sewaktu-waktu.' },
+      { en: 'Regional Reserved Instances require a 1- or 3-year commitment and do not reserve capacity in a specific Availability Zone.', id: 'Regional Reserved Instances memerlukan komitmen 1 atau 3 tahun dan tidak mencadangkan kapasitas di satu Availability Zone spesifik.' },
       { en: '', id: '' },
-      { en: 'The current new-customer AWS Free plan runs for up to 6 months or until credits (up to USD 200, including conditional credits) are exhausted, and it never reserves dedicated AZ capacity.', id: 'Paket AWS Free Tier pelanggan baru berlaku hingga 6 bulan atau sampai kredit (s.d. USD 200 termasuk kredit bersyarat) habis, dan tidak pernah mencadangkan kapasitas AZ.' }
+      { en: 'AWS Free Tier provides introductory free usage and credits for eligible accounts rather than reserving dedicated AZ compute capacity.', id: 'AWS Free Tier menyediakan kuota penggunaan gratis dan kredit awal untuk akun yang memenuhi syarat, bukan reservasi kapasitas AZ khusus.' }
     ],
     keywords: [
-      ['guarantee that 10 specific EC2 instances are immediately available in us-east-1a', 'jamin kapasitas di AZ spesifik', 'Butuh reservasi kapasitas AZ'],
-      ['3-week', 'jangka pendek 3 minggu', 'Tanpa komitmen 1–3 tahun → On-Demand Capacity Reservations']
+      ['guarantees available EC2 instances in a specific Availability Zone', 'menjamin ketersediaan instance EC2 di satu AZ tertentu', 'Reservasi kapasitas AZ'],
+      ['without a multi-year commitment', 'tanpa komitmen multi-tahun', 'Tanpa kontrak 1-3 tahun -> On-Demand Capacity Reservations']
     ],
     tip: {
-      en: 'Guarantee EC2 capacity in a specific AZ for short/any duration (no 1-3 yr term) → On-Demand Capacity Reservations',
-      id: 'Jamin kapasitas EC2 di AZ tertentu untuk durasi bebas tanpa kontrak 1–3 thn → On-Demand Capacity Reservations'
+      en: 'Guarantee EC2 capacity in a specific AZ for any duration (no 1-3 yr term) -> On-Demand Capacity Reservations',
+      id: 'Jamin kapasitas EC2 di AZ tertentu untuk durasi bebas tanpa kontrak 1-3 thn -> On-Demand Capacity Reservations'
     }
   },
   {
     id: 'clf-d4-06',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html',
     q: {
-      en: 'Before migrating a three-tier web application to AWS, a solutions architect needs to build an itemized monthly cost estimate for EC2, RDS, S3, and data transfer to present to the CFO—without even opening an AWS account yet. Which tool should the architect use?',
-      id: 'Sebelum memigrasikan aplikasi web three-tier ke AWS, seorang solutions architect perlu menyusun estimasi biaya bulanan rinci untuk EC2, RDS, S3, dan data transfer untuk dipresentasikan ke CFO—bahkan sebelum membuka akun AWS. Alat mana yang harus dipakai?'
+      en: 'Which free AWS tool estimates monthly cloud costs for a planned workload before deploying any resources?',
+      id: 'Alat AWS gratis mana yang memperkirakan biaya cloud bulanan untuk beban kerja yang direncanakan sebelum men-deploy resource apa pun?'
     },
     options: [
       { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' },
@@ -3489,52 +3494,53 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS Pricing Calculator is a free public web tool used to model architectures and estimate monthly AWS costs BEFORE deploying workloads, with no AWS account required.',
-      id: 'AWS Pricing Calculator adalah alat web publik gratis untuk memodelkan arsitektur dan menghitung estimasi biaya bulanan AWS SEBELUM deploy, bahkan tanpa perlu memiliki akun AWS.'
+      en: 'AWS Pricing Calculator is a free public web tool used to model cloud architectures and estimate monthly AWS costs before deploying workloads, with no AWS account required.',
+      id: 'AWS Pricing Calculator adalah alat web publik gratis untuk memodelkan arsitektur cloud dan menghitung estimasi biaya bulanan AWS sebelum men-deploy beban kerja, bahkan tanpa akun AWS.'
     },
     wrong: [
-      { en: 'AWS Cost Explorer analyzes historical and forecasted spending inside an existing active AWS account, not pre-deployment architecture estimates.', id: 'AWS Cost Explorer menganalisis pengeluaran historis di akun AWS yang sudah berjalan, bukan estimasi sebelum deploy.' },
-      { en: 'AWS Budgets sets spending thresholds and alerts on live account costs rather than estimating a brand-new architecture pre-account.', id: 'AWS Budgets memasang batas anggaran dan peringatan pada akun aktif, bukan estimasi arsitektur sebelum punya akun.' },
-      { en: 'AWS CUR exports granular billing line items from actual past AWS usage, not pre-migration estimates.', id: 'AWS CUR mengekspor rincian tagihan dari pemakaian aktual yang sudah terjadi, bukan estimasi awal.' },
+      { en: 'AWS Cost Explorer analyzes historical and forecasted spending inside an existing active AWS account rather than pre-deployment estimates.', id: 'AWS Cost Explorer menganalisis pengeluaran historis di akun AWS yang sudah berjalan, bukan estimasi sebelum deploy.' },
+      { en: 'AWS Budgets sets spending thresholds and alerts on live account costs rather than estimating a planned architecture.', id: 'AWS Budgets memasang batas anggaran dan peringatan pada akun aktif, bukan estimasi arsitektur rencana.' },
+      { en: 'AWS CUR exports granular billing line items from actual past AWS usage rather than pre-deployment estimates.', id: 'AWS CUR mengekspor rincian tagihan dari pemakaian aktual yang sudah terjadi, bukan estimasi awal.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['Before migrating', 'sebelum migrasi / deploy', 'Estimasi biaya awal → AWS Pricing Calculator'],
-      ['monthly cost estimate', 'estimasi biaya bulanan', 'Fungsi inti AWS Pricing Calculator']
+      ['estimates monthly cloud costs', 'memperkirakan biaya cloud bulanan', 'Fungsi inti AWS Pricing Calculator'],
+      ['before deploying any resources', 'sebelum men-deploy resource', 'Estimasi biaya sebelum deploy -> AWS Pricing Calculator']
     ],
     tip: {
-      en: 'Estimate monthly AWS costs BEFORE deploying → AWS Pricing Calculator',
-      id: 'Hitung estimasi biaya bulanan SEBELUM deploy → AWS Pricing Calculator'
+      en: 'Estimate monthly AWS costs BEFORE deploying -> AWS Pricing Calculator',
+      id: 'Hitung estimasi biaya bulanan SEBELUM deploy -> AWS Pricing Calculator'
     }
   },
   {
     id: 'clf-d4-07',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html',
     q: {
-      en: 'A finance manager wants to receive an automatic email notification whenever monthly AWS spending is forecasted to exceed $5,000, while an engineering manager wants to inspect visual charts of the last 12 months of spending broken down by service. Which two tools satisfy these requirements?',
-      id: 'Seorang manajer keuangan ingin menerima notifikasi email otomatis setiap kali pengeluaran AWS bulanan diproyeksikan melewati $5.000, sementara manajer engineering ingin melihat grafik visual pengeluaran 12 bulan terakhir per layanan. Dua alat mana yang memenuhi kedua kebutuhan ini?'
+      en: 'A finance team needs automatic alerts when projected monthly spending exceeds a threshold, plus visual charts of past spending by service. Which two tools fit BEST?',
+      id: 'Sebuah tim keuangan membutuhkan peringatan otomatis ketika proyeksi pengeluaran bulanan melewati batas, ditambah grafik visual pengeluaran sebelumnya per layanan. Dua alat mana yang PALING cocok?'
     },
     options: [
       { en: 'AWS Budgets and AWS Cost Explorer', id: 'AWS Budgets dan AWS Cost Explorer' },
       { en: 'AWS Pricing Calculator and AWS Artifact', id: 'AWS Pricing Calculator dan AWS Artifact' },
       { en: 'AWS Trusted Advisor and Service Quotas', id: 'AWS Trusted Advisor dan Service Quotas' },
-      { en: 'AWS License Manager and AWS Health Dashboard', id: 'AWS License Manager dan AWS Health Dashboard' }
+      { en: 'AWS License Manager and AWS Health', id: 'AWS License Manager dan AWS Health' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Budgets sends automated email/SNS alerts when actual or forecasted costs cross custom thresholds (like $5,000), while AWS Cost Explorer provides interactive graphs of historical spending (default up to 13 months, optional monthly history up to 38 months) and forecasts up to 18 months by service.',
-      id: 'AWS Budgets mengirim notifikasi otomatis saat biaya aktual atau proyeksi melewati batas ($5.000), sedangkan AWS Cost Explorer menampilkan grafik tren pengeluaran historis (bawaan hingga 13 bulan, opsional bulanan hingga 38 bulan) dan proyeksi hingga 18 bulan per layanan.'
+      en: 'AWS Budgets sends automated alerts when actual or forecasted spending exceeds custom thresholds, while AWS Cost Explorer provides interactive visual charts of historical and forecasted spending by service.',
+      id: 'AWS Budgets mengirim peringatan otomatis saat biaya aktual atau proyeksi melewati batas tertentu, sedangkan AWS Cost Explorer menampilkan grafik visual interaktif pengeluaran historis dan proyeksi per layanan.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Pricing Calculator estimates costs pre-deployment and Artifact provides compliance documents—neither tracks live spend or sends budget alerts.', id: 'Pricing Calculator untuk estimasi sebelum deploy dan Artifact untuk laporan kepatuhan, bukan alert anggaran atau grafik historis.' },
-      { en: 'Trusted Advisor checks best practices and Service Quotas manages service limits rather than custom budget alerts and 12-month spend charts.', id: 'Trusted Advisor memeriksa best practice dan Service Quotas mengatur batas layanan, bukan alert anggaran dan grafik belanja 12 bulan.' },
-      { en: 'License Manager tracks software licenses and Health Dashboard shows service outages, not budget alerts or spend graphs.', id: 'License Manager melacak lisensi software dan Health Dashboard menampilkan status layanan, bukan grafik tagihan.' }
+      { en: 'Pricing Calculator estimates pre-deployment costs and Artifact provides compliance documents rather than live budget alerts or spend charts.', id: 'Pricing Calculator untuk estimasi sebelum deploy dan Artifact untuk dokumen kepatuhan, bukan alert anggaran atau grafik historis.' },
+      { en: 'Trusted Advisor checks account best practices and Service Quotas manages service limits rather than budget thresholds and spend graphs.', id: 'Trusted Advisor memeriksa best practice dan Service Quotas mengelola batas layanan, bukan batas anggaran dan grafik pengeluaran.' },
+      { en: 'License Manager tracks software licenses and AWS Health reports service disruptions rather than budget alerts or spend charts.', id: 'License Manager melacak lisensi software dan AWS Health melaporkan gangguan layanan, bukan alert anggaran atau grafik biaya.' }
     ],
     keywords: [
-      ['automatic email notification whenever monthly AWS spending is forecasted to exceed', 'notifikasi otomatis saat proyeksi biaya lewat batas', 'Alert batas anggaran → AWS Budgets'],
-      ['visual charts of the last 12 months of spending', 'grafik visual pengeluaran 12 bulan terakhir', 'Visualisasi tren biaya → AWS Cost Explorer']
+      ['automatic alerts when projected monthly spending exceeds a threshold', 'peringatan otomatis saat proyeksi lewat batas', 'Alert anggaran -> AWS Budgets'],
+      ['visual charts of past spending by service', 'grafik visual pengeluaran sebelumnya per layanan', 'Visualisasi tren biaya -> AWS Cost Explorer']
     ],
     tip: {
       en: 'Threshold alerts (actual/forecast) = AWS Budgets | Visual historical trends & forecast = AWS Cost Explorer',
@@ -3545,67 +3551,69 @@ window.CLF_QUESTIONS = [
     id: 'clf-d4-08',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html',
     q: {
-      en: 'A FinOps team needs the most comprehensive, granular line-item billing dataset delivered to Amazon S3 for SQL analysis in Amazon Athena, broken down by custom Department and Project labels. Which billing report and tagging step are required?',
-      id: 'Sebuah tim FinOps membutuhkan dataset tagihan per baris item yang paling rinci dan lengkap dikirim ke Amazon S3 untuk dianalisis dengan SQL di Amazon Athena, dipisah berdasarkan label custom Department dan Project. Laporan tagihan dan langkah tagging apa yang diperlukan?'
+      en: 'Which AWS tool delivers the most granular line-item cost and usage dataset to Amazon S3 for detailed analysis?',
+      id: 'Alat AWS mana yang mengirimkan dataset biaya dan penggunaan per baris item paling rinci ke Amazon S3 untuk analisis mendalam?'
     },
     options: [
-      { en: 'AWS Pricing Calculator export and IAM groups', id: 'Ekspor AWS Pricing Calculator dan IAM group' },
-      { en: 'AWS Cost and Usage Report (CUR) and activating user-defined cost allocation tags in the Billing console', id: 'AWS Cost and Usage Report (CUR) dan mengaktifkan user-defined cost allocation tags di Billing console' },
-      { en: 'AWS CloudTrail logs and AWS Config rules', id: 'Log AWS CloudTrail dan aturan AWS Config' },
-      { en: 'AWS Trusted Advisor report and Amazon CloudWatch alarms', id: 'Laporan AWS Trusted Advisor dan alarm Amazon CloudWatch' }
+      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' },
+      { en: 'AWS Cost and Usage Reports', id: 'AWS Cost and Usage Reports' },
+      { en: 'AWS Well-Architected Tool', id: 'AWS Well-Architected Tool' },
+      { en: 'AWS Compute Optimizer', id: 'AWS Compute Optimizer' }
     ],
     answer: 1,
     why: {
-      en: 'The AWS Cost and Usage Report (CUR) is the most granular billing dataset available (delivered to S3 in CSV/Parquet for Athena or AWS Quick Sight / formerly QuickSight). To split costs by custom Department/Project labels, apply user-defined tags to resources AND activate them as Cost Allocation Tags in the Billing console.',
-      id: 'AWS Cost and Usage Report (CUR) adalah laporan tagihan paling rinci per baris item (dikirim ke S3 untuk Athena atau AWS Quick Sight / dulu QuickSight). Agar label custom Department/Project muncul di laporan, user-defined cost allocation tags wajib diaktifkan dulu di Billing console.'
+      en: 'AWS Cost and Usage Reports (CUR) provide the most comprehensive, granular line-item cost and usage dataset delivered directly to an Amazon S3 bucket for detailed analysis with tools such as Amazon Athena or Amazon Quick.',
+      id: 'AWS Cost and Usage Reports (CUR) menyediakan dataset biaya dan penggunaan per baris item paling lengkap dan rinci yang dikirim langsung ke bucket Amazon S3 untuk dianalisis memakai Amazon Athena atau Amazon Quick.'
     },
     wrong: [
-      { en: 'Pricing Calculator only estimates hypothetical future costs, and IAM groups manage user permissions rather than resource billing tags.', id: 'Pricing Calculator hanya estimasi sebelum deploy, dan IAM group mengatur izin user, bukan tag tagihan.' },
+      { en: 'AWS Pricing Calculator estimates hypothetical future costs before deployment rather than exporting granular usage line items.', id: 'AWS Pricing Calculator menghitung estimasi biaya sebelum deploy, bukan mengekspor rincian baris penggunaan aktual.' },
       { en: '', id: '' },
-      { en: 'CloudTrail and Config track API calls and resource configuration compliance rather than granular line-item billing datasets.', id: 'CloudTrail dan Config melacak panggilan API dan konfigurasi, bukan dataset tagihan rinci.' },
-      { en: 'Trusted Advisor and CloudWatch do not generate granular line-item S3 billing reports broken down by cost allocation tags.', id: 'Trusted Advisor dan CloudWatch tidak menghasilkan file laporan tagihan rinci di S3.' }
+      { en: 'AWS Well-Architected Tool reviews workloads against architectural best practices rather than delivering billing datasets to S3.', id: 'AWS Well-Architected Tool meninjau arsitektur beban kerja, bukan mengirimkan dataset tagihan ke S3.' },
+      { en: 'AWS Compute Optimizer recommends resource rightsizing rather than exporting comprehensive line-item billing datasets to S3.', id: 'AWS Compute Optimizer memberi saran rightsizing resource, bukan mengekspor dataset tagihan per baris item ke S3.' }
     ],
     keywords: [
-      ['most comprehensive, granular line-item billing dataset', 'dataset tagihan per baris paling rinci', 'Definisi AWS Cost and Usage Report (CUR)'],
-      ['Department and Project labels', 'label custom Department & Project', 'User-defined cost allocation tags (wajib diaktifkan di Billing console)']
+      ['most granular line-item', 'per baris item paling rinci', 'Definisi AWS Cost and Usage Reports (CUR)'],
+      ['dataset to Amazon S3', 'dataset ke Amazon S3', 'Laporan tagihan paling rinci -> AWS Cost and Usage Reports']
     ],
     tip: {
-      en: 'Most granular billing file to S3 → CUR | Track cost by team/project → Activate user-defined Cost Allocation Tags',
-      id: 'Laporan tagihan paling rinci ke S3 → CUR | Pisah biaya per tim → Aktifkan Cost Allocation Tags'
+      en: 'Most granular line-item cost & usage file delivered to S3 -> AWS Cost and Usage Reports (CUR)',
+      id: 'File biaya & pemakaian per baris paling rinci ke S3 -> AWS Cost and Usage Reports (CUR)'
     }
   },
   {
     id: 'clf-d4-09',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html',
     q: {
-      en: 'A holding company owns six subsidiaries, each running its own separate AWS account. By uniting all six accounts under AWS Organizations with Consolidated Billing, what financial advantages does the holding company gain?',
-      id: 'Sebuah perusahaan induk memiliki enam anak perusahaan yang masing-masing menjalankan akun AWS terpisah. Dengan menggabungkan keenam akun di bawah AWS Organizations menggunakan Consolidated Billing, keuntungan finansial apa yang didapat perusahaan induk?'
+      en: 'What is a primary financial benefit of using consolidated billing in AWS Organizations across multiple accounts?',
+      id: 'Apa manfaat finansial utama dari penggunaan consolidated billing di AWS Organizations lintas beberapa akun?'
     },
     options: [
-      { en: 'All Amazon EC2 usage across the six accounts becomes completely free under AWS Free Tier', id: 'Seluruh pemakaian Amazon EC2 di keenam akun menjadi gratis sepenuhnya di bawah AWS Free Tier' },
-      { en: 'AWS automatically deletes unused S3 objects across all member accounts every night', id: 'AWS otomatis menghapus objek S3 yang tidak terpakai di semua akun anggota tiap malam' },
-      { en: 'One combined bill, aggregated usage across all accounts to qualify for volume pricing discounts faster, and RI/Savings Plans sharing', id: 'Satu tagihan gabungan, penggabungan pemakaian lintas akun agar lebih cepat mendapat diskon volume, serta pembagian diskon RI/Savings Plans' },
-      { en: 'Each subsidiary receives a free dedicated Technical Account Manager (TAM)', id: 'Setiap anak perusahaan otomatis mendapat Technical Account Manager (TAM) gratis' }
+      { en: 'Each member account receives free Enterprise Support', id: 'Setiap akun anggota mendapat Enterprise Support gratis' },
+      { en: 'Member accounts automatically share IAM user passwords', id: 'Akun anggota otomatis berbagi password IAM user' },
+      { en: 'Combined usage earns volume discounts and shares RIs', id: 'Pemakaian gabungan meraih diskon volume dan berbagi RI' },
+      { en: 'Outbound internet transfer becomes free for all accounts', id: 'Transfer internet keluar menjadi gratis bagi semua akun' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Organizations Consolidated Billing combines payment into one payer account, pools usage across all member accounts to reach tiered volume discounts (such as S3 and data transfer tiers) sooner, and shares Reserved Instance and Savings Plans discounts across accounts.',
-      id: 'Consolidated Billing di AWS Organizations menggabungkan pembayaran ke satu akun pembayar, menyatukan total pemakaian lintas akun agar lebih cepat mencapai diskon volume, serta membagikan diskon RI dan Savings Plans antar akun.'
+      en: 'AWS Organizations Consolidated Billing provides one combined bill, pools usage across all member accounts to reach volume pricing tiers faster, and shares Reserved Instance and Savings Plans discounts across accounts.',
+      id: 'Consolidated Billing di AWS Organizations menyediakan satu tagihan gabungan, menyatukan pemakaian lintas akun agar lebih cepat mencapai diskon volume, serta membagikan diskon Reserved Instance dan Savings Plans antar akun.'
     },
     wrong: [
-      { en: 'Free Tier applies per organization rather than making all EC2 usage free across six subsidiaries.', id: 'Free Tier justru dihitung bersama per organisasi, bukan membuat semua EC2 gratis.' },
-      { en: 'Consolidated billing never deletes customer S3 data; lifecycle deletion is configured explicitly by customers.', id: 'Consolidated billing tidak pernah menghapus data S3 pelanggan.' },
+      { en: 'AWS Enterprise Support is a paid plan and is not granted automatically for free by enabling consolidated billing.', id: 'AWS Enterprise Support adalah paket berbayar dan tidak otomatis diberikan gratis hanya karena mengaktifkan consolidated billing.' },
+      { en: 'Accounts in AWS Organizations remain security-isolated and never automatically share IAM user passwords.', id: 'Akun-akun di AWS Organizations tetap terisolasi secara keamanan dan tidak pernah otomatis berbagi password IAM user.' },
       { en: '', id: '' },
-      { en: 'A Technical Account Manager (TAM) is part of AWS Enterprise Support, not an automatic free perk of AWS Organizations.', id: 'TAM adalah fitur AWS Enterprise Support, bukan bonus gratis dari AWS Organizations.' }
+      { en: 'Outbound internet data transfer remains billed according to AWS data transfer rates even with consolidated billing.', id: 'Transfer data keluar ke internet tetap dikenakan biaya sesuai tarif AWS meskipun memakai consolidated billing.' }
     ],
     keywords: [
-      ['six subsidiaries, each running its own separate AWS account', 'banyak akun AWS terpisah', 'Gunakan AWS Organizations Consolidated Billing'],
-      ['Consolidated Billing', 'tagihan gabungan', 'Satu tagihan + volume discounts + RI/Savings Plans sharing']
+      ['consolidated billing in AWS Organizations', 'consolidated billing di AWS Organizations', 'Satu tagihan + diskon volume + berbagi diskon RI/SP'],
+      ['primary financial benefit', 'manfaat finansial utama', 'Penggabungan pemakaian meraih volume discounts & berbagi RI']
     ],
     tip: {
-      en: 'AWS Organizations Consolidated Billing = 1 bill + pooled volume discounts + RI/SP sharing',
+      en: 'AWS Organizations Consolidated Billing = 1 bill + pooled volume discounts + RI/Savings Plans sharing',
       id: 'Consolidated Billing = 1 tagihan + gabung volume discount + bagi diskon RI/Savings Plans'
     }
   },
@@ -3613,43 +3621,45 @@ window.CLF_QUESTIONS = [
     id: 'clf-d4-10',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html',
     q: {
-      en: 'A global airline runs mission-critical booking systems on AWS and requires a designated Technical Account Manager (TAM), proactive architecture guidance, and an initial human response target under 15 minutes for business-critical system-down cases. Which AWS Support plan is the minimum tier that fits?',
-      id: 'Sebuah maskapai global menjalankan sistem pemesanan mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus, panduan arsitektur proaktif, serta target respons manusia awal di bawah 15 menit untuk kasus sistem bisnis-kritis yang down. Paket AWS Support minimum mana yang cocok?'
+      en: 'A company runs mission-critical workloads on AWS and requires a designated Technical Account Manager (TAM) and proactive architecture guidance. Which AWS Support plan is the MINIMUM tier needed?',
+      id: 'Sebuah perusahaan menjalankan beban kerja mission-critical di AWS dan membutuhkan Technical Account Manager (TAM) khusus serta panduan arsitektur proaktif. Paket AWS Support mana yang menjadi tingkat MINIMUM yang dibutuhkan?'
     },
     options: [
       { en: 'Basic Support', id: 'Basic Support' },
       { en: 'AWS Business Support+', id: 'AWS Business Support+' },
-      { en: 'AWS re:Post Community', id: 'AWS re:Post Community' },
+      { en: 'AWS re:Post', id: 'AWS re:Post' },
       { en: 'AWS Enterprise Support', id: 'AWS Enterprise Support' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Enterprise Support is the minimum tier with a designated Technical Account Manager (TAM) and an initial human response target under 15 minutes for business/mission-critical system down (compared with <30 min for Business Support+ and <5 min for Unified Operations). Note: AWS Countdown Premium has separate terms; legacy Developer, old Business, and Enterprise On-Ramp end 1 Jan 2027 in commercial Regions.',
-      id: 'AWS Enterprise Support adalah tingkat minimum yang menyertakan designated Technical Account Manager (TAM) dan target respons manusia awal di bawah 15 menit untuk sistem bisnis-kritis down (dibanding <30 menit di Business Support+ dan <5 menit di Unified Operations). Catatan: Countdown Premium memiliki ketentuan terpisah; paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir 1 Jan 2027 di Region komersial.'
+      en: 'AWS Enterprise Support is the minimum AWS Support tier that includes a designated Technical Account Manager (TAM), proactive architecture guidance, and 15-minute response times for business-critical system-down cases.',
+      id: 'AWS Enterprise Support adalah tingkat minimum paket AWS Support yang menyertakan designated Technical Account Manager (TAM), panduan arsitektur proaktif, serta waktu respons 15 menit untuk kasus sistem bisnis-kritis yang down.'
     },
     wrong: [
-      { en: 'Basic Support is free and covers only account/billing inquiries, documentation, and core Trusted Advisor checks—no TAM or technical support cases.', id: 'Basic Support gratis hanya mencakup dukungan akun/tagihan dan dokumentasi, tanpa TAM atau tiket teknis.' },
-      { en: 'AWS Business Support+ provides 24/7 technical support (<30 min critical target) and Health API access, but does not include a designated TAM or <15 min critical response.', id: 'AWS Business Support+ memberi dukungan teknis 24/7 (target kritis <30 menit) dan Health API, tetapi tidak menyertakan TAM khusus atau respons <15 menit.' },
-      { en: 'AWS re:Post is a free community Q&A forum, not a mission-critical support plan with a TAM.', id: 'AWS re:Post adalah forum tanya-jawab komunitas gratis, bukan paket support dengan TAM.' },
+      { en: 'Basic Support is free and covers only account and billing questions, documentation, and core checks, with no TAM or technical support cases.', id: 'Basic Support gratis dan hanya mencakup pertanyaan akun dan tagihan serta dokumentasi, tanpa TAM atau kasus dukungan teknis.' },
+      { en: 'AWS Business Support+ provides 24/7 technical support and full Trusted Advisor checks, but does not include a designated TAM.', id: 'AWS Business Support+ menyediakan dukungan teknis 24/7 dan cek penuh Trusted Advisor, tetapi tidak menyertakan TAM khusus.' },
+      { en: 'AWS re:Post is a free community Q&A and knowledge site rather than a paid AWS Support plan with a TAM.', id: 'AWS re:Post adalah situs tanya-jawab komunitas dan pengetahuan gratis, bukan paket AWS Support dengan TAM.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['designated Technical Account Manager (TAM)', 'TAM khusus', 'Petunjuk utama AWS Enterprise Support'],
-      ['under 15 minutes for business-critical system-down', 'target respons kritis <15 menit', 'Target kritis: Business+ <30m | Enterprise <15m | Unified Ops <5m']
+      ['designated Technical Account Manager (TAM)', 'Technical Account Manager (TAM) khusus', 'Petunjuk utama AWS Enterprise Support'],
+      ['MINIMUM tier needed', 'tingkat MINIMUM yang dibutuhkan', 'Designated TAM dimulai di AWS Enterprise Support']
     ],
     tip: {
-      en: 'Designated TAM + <15-min critical system-down target → AWS Enterprise Support (Business+ <30m; Unified Ops <5m)',
-      id: 'Designated TAM + target kritis <15 menit → AWS Enterprise Support (Business+ <30m; Unified Ops <5m)'
+      en: 'Designated TAM + proactive architecture guidance -> AWS Enterprise Support',
+      id: 'Designated TAM + panduan arsitektur proaktif -> AWS Enterprise Support'
     }
   },
   {
     id: 'clf-d4-11',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html',
     q: {
-      en: 'A growing company runs production workloads on AWS and wants 24/7 technical support via phone, chat, and email, full access to all AWS Trusted Advisor checks, and programmatic access to the AWS Health API—without paying for Enterprise-tier services like a TAM. Which current AWS Support option is MOST cost-effective?',
-      id: 'Sebuah perusahaan yang sedang berkembang menjalankan beban kerja produksi di AWS dan membutuhkan dukungan teknis 24/7 lewat telepon, chat, dan email, akses penuh ke seluruh pemeriksaan AWS Trusted Advisor, serta akses terprogram ke AWS Health API—tanpa membayar layanan kelas Enterprise seperti TAM. Opsi AWS Support saat ini mana yang PALING hemat biaya?'
+      en: 'A company runs production workloads and needs 24/7 technical support and full access to AWS Trusted Advisor checks without paying for a TAM. Which AWS Support plan is MOST cost-effective?',
+      id: 'Sebuah perusahaan menjalankan beban kerja produksi dan membutuhkan dukungan teknis 24/7 serta akses penuh ke pemeriksaan AWS Trusted Advisor tanpa membayar untuk TAM. Paket AWS Support mana yang PALING hemat biaya?'
     },
     options: [
       { en: 'AWS Business Support+', id: 'AWS Business Support+' },
@@ -3659,66 +3669,67 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'In the current CLF-C02 support lineup (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ is the most cost-effective tier that adds 24/7 technical support (under-30-minute critical system-down target, distinct from production down), full Trusted Advisor checks, and the AWS Health API. Legacy Developer, old Business, and Enterprise On-Ramp plans end 1 Jan 2027 in commercial Regions (with a GovCloud US exception).',
-      id: 'Dalam jajaran paket dukungan CLF-C02 terbaru (Basic Support, AWS Business Support+, AWS Enterprise Support, AWS Unified Operations), AWS Business Support+ adalah tingkat paling hemat yang menambah dukungan teknis 24/7 (target kritis <30 menit, dibedakan dari production down), cek penuh Trusted Advisor, dan AWS Health API. Paket lama Developer, Business lama, dan Enterprise On-Ramp berakhir 1 Jan 2027 di Region komersial (pengecualian GovCloud US).'
+      en: 'AWS Business Support+ is the most cost-effective current AWS Support tier providing 24/7 technical support and full AWS Trusted Advisor checks without the higher cost of Enterprise Support or a designated TAM. (Note: legacy Developer, Business, and Enterprise On-Ramp plans reach end of support in commercial Regions on January 1, 2027.)',
+      id: 'AWS Business Support+ adalah paket AWS Support saat ini yang paling hemat biaya dengan dukungan teknis 24/7 dan akses penuh pemeriksaan AWS Trusted Advisor tanpa biaya tinggi Enterprise Support atau TAM. (Catatan: paket lama Developer, Business, dan Enterprise On-Ramp berakhir dukungannya di Region komersial pada 1 Januari 2027.)'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Basic Support is free but does not provide 24/7 technical support cases, full Trusted Advisor checks, or AWS Health API access.', id: 'Basic Support gratis tetapi tidak menyediakan tiket dukungan teknis 24/7, cek penuh Trusted Advisor, maupun AWS Health API.' },
-      { en: 'AWS Enterprise Support includes those features plus a TAM, making it more expensive than necessary here.', id: 'AWS Enterprise Support mencakup fitur tersebut plus TAM sehingga lebih mahal dari yang dibutuhkan.' },
-      { en: 'AWS Unified Operations is the highest operational support tier above Enterprise Support, far exceeding the cost-effective production requirement.', id: 'AWS Unified Operations adalah tingkat dukungan operasional tertinggi di atas Enterprise, jauh lebih mahal dari kebutuhan.' }
+      { en: 'Basic Support is free but does not include 24/7 technical support cases or full AWS Trusted Advisor checks.', id: 'Basic Support gratis tetapi tidak menyertakan kasus dukungan teknis 24/7 atau pemeriksaan penuh AWS Trusted Advisor.' },
+      { en: 'AWS Enterprise Support includes a designated TAM and costs more than necessary when a TAM is not required.', id: 'AWS Enterprise Support menyertakan TAM khusus sehingga biayanya lebih mahal daripada yang dibutuhkan.' },
+      { en: 'AWS Unified Operations is a higher operational support tier above Enterprise Support, far exceeding the cost-effective production requirement.', id: 'AWS Unified Operations adalah tingkat dukungan operasional lebih tinggi di atas Enterprise Support, jauh melebihi kebutuhan hemat biaya.' }
     ],
     keywords: [
-      ['24/7 technical support', 'dukungan teknis 24/7', 'Mulai tersedia di AWS Business Support+'],
-      ['full access to all AWS Trusted Advisor checks', 'cek penuh Trusted Advisor', 'Termasuk di AWS Business Support+'],
-      ['AWS Health API', 'akses API AWS Health', 'Tersedia di AWS Business Support+ ke atas']
+      ['24/7 technical support', 'dukungan teknis 24/7', 'Tersedia mulai AWS Business Support+'],
+      ['full access to AWS Trusted Advisor checks', 'akses penuh pemeriksaan AWS Trusted Advisor', 'Termasuk di AWS Business Support+ tanpa biaya TAM']
     ],
     tip: {
-      en: 'Current support tiers: Basic (free) < Business Support+ (24/7 tech, full TA, Health API) < Enterprise (TAM) < Unified Operations',
-      id: 'Urutan paket Support: Basic (gratis) < Business Support+ (24/7 teknis, TA penuh, Health API) < Enterprise (TAM) < Unified Operations'
+      en: 'Support tiers: Basic (free) < Business Support+ (24/7 tech, full TA) < Enterprise (TAM) < Unified Operations',
+      id: 'Urutan Support: Basic (gratis) < Business Support+ (24/7 teknis, TA penuh) < Enterprise (TAM) < Unified Operations'
     }
   },
   {
     id: 'clf-d4-12',
     domain: 4,
     task: '4.3',
+    source: 'https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html',
     q: {
-      en: 'An operations team wants personalized real-time alerts about scheduled EC2 hardware maintenance and AWS service disruptions that specifically affect their own running resources, integrated automatically with their internal incident management system. Which AWS service and API should they use?',
-      id: 'Sebuah tim operasi ingin peringatan real-time yang dipersonalisasi mengenai jadwal maintenance hardware EC2 dan gangguan layanan AWS yang khusus memengaruhi resource mereka sendiri, lalu terintegrasi otomatis ke sistem manajemen insiden internal. Layanan dan API AWS mana yang harus dipakai?'
+      en: 'Which AWS service provides personalized alerts about scheduled maintenance and service disruptions affecting your specific account resources?',
+      id: 'Layanan AWS mana yang menyediakan peringatan personal tentang jadwal maintenance dan gangguan layanan yang memengaruhi resource akun kamu secara spesifik?'
     },
     options: [
-      { en: 'AWS Cost Explorer API', id: 'AWS Cost Explorer API' },
-      { en: 'AWS Health Dashboard and the AWS Health API', id: 'AWS Health Dashboard dan AWS Health API' },
-      { en: 'AWS Artifact and AWS Audit Manager', id: 'AWS Artifact dan AWS Audit Manager' },
-      { en: 'AWS Pricing Calculator and AWS Budgets', id: 'AWS Pricing Calculator dan AWS Budgets' }
+      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' },
+      { en: 'AWS Health Dashboard', id: 'AWS Health Dashboard' },
+      { en: 'AWS Artifact', id: 'AWS Artifact' },
+      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' }
     ],
     answer: 1,
     why: {
-      en: 'AWS Health Dashboard gives a personalized view of AWS service health, outages, and scheduled maintenance events affecting your specific resources, and the AWS Health API allows programmatic integration into monitoring and ticketing tools.',
-      id: 'AWS Health Dashboard menampilkan status layanan, gangguan, dan jadwal maintenance yang khusus memengaruhi resource akunmu, sementara AWS Health API memungkinkan integrasi otomatis ke sistem monitoring/insiden internal.'
+      en: 'AWS Health Dashboard provides a personalized view of AWS service health, outages, and scheduled maintenance events that specifically impact the resources running in your AWS account.',
+      id: 'AWS Health Dashboard memberikan tampilan personal mengenai status layanan AWS, gangguan, dan jadwal maintenance yang secara khusus berdampak pada resource di akun AWS kamu.'
     },
     wrong: [
-      { en: 'AWS Cost Explorer API analyzes billing and usage costs rather than EC2 hardware maintenance or service outage events.', id: 'AWS Cost Explorer API untuk analisis biaya tagihan, bukan jadwal maintenance EC2 atau gangguan layanan.' },
+      { en: 'AWS Cost Explorer visualizes historical and forecasted billing costs rather than service disruptions or scheduled maintenance.', id: 'AWS Cost Explorer memvisualisasikan riwayat dan proyeksi tagihan, bukan gangguan layanan atau jadwal maintenance.' },
       { en: '', id: '' },
-      { en: 'AWS Artifact and Audit Manager focus on compliance reports and audit evidence, not operational service health alerts.', id: 'AWS Artifact dan Audit Manager berfokus pada laporan kepatuhan dan bukti audit, bukan notifikasi kesehatan layanan.' },
-      { en: 'Pricing Calculator and Budgets manage cost estimation and spending alerts rather than AWS service health events.', id: 'Pricing Calculator dan Budgets untuk estimasi dan batas anggaran, bukan status gangguan layanan AWS.' }
+      { en: 'AWS Artifact provides downloadable compliance reports and agreements rather than operational service health alerts.', id: 'AWS Artifact menyediakan laporan kepatuhan dan perjanjian, bukan peringatan kesehatan layanan operasional.' },
+      { en: 'AWS Pricing Calculator estimates cloud architecture costs before deployment rather than monitoring live service health.', id: 'AWS Pricing Calculator memperkirakan biaya arsitektur sebelum deploy, bukan memantau kesehatan layanan aktif.' }
     ],
     keywords: [
-      ['personalized real-time alerts about scheduled EC2 hardware maintenance', 'notifikasi personal jadwal maintenance & gangguan', 'Fungsi AWS Health Dashboard'],
-      ['integrated automatically with their internal incident management', 'integrasi otomatis sistem insiden', 'Akses terprogram → AWS Health API']
+      ['personalized alerts about scheduled maintenance', 'peringatan personal jadwal maintenance', 'Fungsi utama AWS Health Dashboard'],
+      ['service disruptions affecting your specific account', 'gangguan layanan yang memengaruhi akun spesifik', 'Status kesehatan personal -> AWS Health Dashboard']
     ],
     tip: {
-      en: 'Account-specific service outages & scheduled maintenance → AWS Health Dashboard & AWS Health API',
-      id: 'Gangguan layanan & jadwal maintenance khusus akunmu → AWS Health Dashboard & Health API'
+      en: 'Account-specific service outages & scheduled maintenance -> AWS Health Dashboard',
+      id: 'Gangguan layanan & jadwal maintenance khusus akunmu -> AWS Health Dashboard'
     }
   },
   {
     id: 'clf-d4-13',
     domain: 4,
     task: '4.3',
+    source: 'https://repost.aws/knowledge-center/report-aws-abuse',
     q: {
-      en: 'A security analyst discovers that an external IP address belonging to AWS is launching port scans and phishing attacks against their company website. Which AWS team should the analyst contact to report suspected abuse of AWS resources?',
-      id: 'Seorang analis keamanan menemukan alamat IP eksternal milik AWS sedang melancarkan port scan dan serangan phishing ke situs web perusahaannya. Tim AWS mana yang harus dihubungi analis tersebut untuk melaporkan dugaan penyalahgunaan resource AWS?'
+      en: 'Which AWS team should an organization contact to report suspected phishing or port scanning from AWS resources?',
+      id: 'Tim AWS mana yang harus dihubungi organisasi untuk melaporkan dugaan phishing atau port scanning yang berasal dari resource AWS?'
     },
     options: [
       { en: 'AWS Solutions Architects', id: 'AWS Solutions Architects' },
@@ -3728,57 +3739,57 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'The AWS Trust and Safety team handles reports of suspected abuse originating from AWS resources, including spam, phishing, port scanning, malware distribution, and denial-of-service attacks.',
-      id: 'AWS Trust and Safety team adalah tim resmi AWS yang menangani laporan dugaan penyalahgunaan (abuse) dari resource AWS, seperti spam, phishing, port scanning, malware, dan serangan DDoS.'
+      en: 'The AWS Trust and Safety team investigates reports of suspected abuse originating from AWS resources, including phishing, spam, port scanning, malware, and denial-of-service attacks.',
+      id: 'AWS Trust and Safety team menangani laporan dugaan penyalahgunaan (abuse) dari resource AWS, termasuk phishing, spam, port scanning, malware, dan serangan denial-of-service.'
     },
     wrong: [
-      { en: 'AWS Solutions Architects help customers design well-architected cloud solutions rather than investigating external abuse reports.', id: 'AWS Solutions Architects membantu merancang arsitektur cloud, bukan menangani laporan penyalahgunaan (abuse).' },
-      { en: 'AWS Professional Services is a paid consulting organization for enterprise cloud transformation projects, not an abuse reporting desk.', id: 'AWS Professional Services adalah konsultan proyek transformasi cloud, bukan tim laporan penyalahgunaan.' },
+      { en: 'AWS Solutions Architects help customers design well-architected cloud workloads rather than investigating external abuse reports.', id: 'AWS Solutions Architects membantu merancang arsitektur cloud, bukan menangani laporan penyalahgunaan.' },
+      { en: 'AWS Professional Services is a paid consulting organization for cloud transformation projects, not an abuse reporting team.', id: 'AWS Professional Services adalah organisasi konsultan transformasi cloud, bukan tim laporan penyalahgunaan.' },
       { en: '', id: '' },
-      { en: 'The AWS Partner Network (APN) is the global partner community of ISVs and System Integrators, not the abuse response team.', id: 'AWS Partner Network (APN) adalah komunitas partner (ISV & SI), bukan tim penanganan laporan abuse.' }
+      { en: 'The AWS Partner Network (APN) is the global partner community of software vendors and integrators, not the abuse response team.', id: 'AWS Partner Network (APN) adalah komunitas partner vendor software dan integrator, bukan tim penanganan laporan abuse.' }
     ],
     keywords: [
-      ['launching port scans and phishing attacks', 'serangan port scan & phishing', 'Tindakan penyalahgunaan resource AWS'],
-      ['report suspected abuse of AWS resources', 'lapor dugaan penyalahgunaan resource AWS', 'Hubungi AWS Trust and Safety team']
+      ['phishing or port scanning', 'phishing atau port scanning', 'Tindakan penyalahgunaan resource AWS'],
+      ['report suspected', 'melaporkan dugaan', 'Laporan penyalahgunaan -> AWS Trust and Safety team']
     ],
     tip: {
-      en: 'Report abuse (phishing, spam, port scans, attacks) from AWS resources → AWS Trust and Safety team',
-      id: 'Lapor penyalahgunaan (phishing, spam, port scan) dari IP AWS → AWS Trust and Safety team'
+      en: 'Report abuse (phishing, spam, port scans) from AWS resources -> AWS Trust and Safety team',
+      id: 'Lapor penyalahgunaan (phishing, spam, port scan) dari resource AWS -> AWS Trust and Safety team'
     }
   },
   {
     id: 'clf-d4-14',
     domain: 4,
     task: '4.3',
+    source: 'https://aws.amazon.com/partners/',
     q: {
-      en: 'A company wants to purchase third-party software from Independent Software Vendors (ISVs) with centralized procurement governance, entitlement tracking, and consolidated cost management, while also engaging certified System Integrators (SIs) to help migrate workloads. Which AWS ecosystem resources support these needs?',
-      id: 'Sebuah perusahaan ingin membeli software pihak ketiga dari Independent Software Vendors (ISVs) dengan tata kelola pengadaan terpusat, pelacakan hak pakai (entitlement), dan manajemen biaya terintegrasi, sekaligus menggandeng System Integrators (SIs) tersertifikasi untuk membantu migrasi. Sumber ekosistem AWS mana yang mendukung kebutuhan ini?'
+      en: 'Which global AWS program connects customers with certified Independent Software Vendors and System Integrators for cloud migrations?',
+      id: 'Program global AWS mana yang menghubungkan pelanggan dengan Independent Software Vendors dan System Integrators tersertifikasi untuk migrasi cloud?'
     },
     options: [
-      { en: 'AWS Artifact and AWS CloudTrail', id: 'AWS Artifact dan AWS CloudTrail' },
-      { en: 'AWS Config and Amazon Inspector', id: 'AWS Config dan Amazon Inspector' },
-      { en: 'AWS Snow Family and AWS Outposts', id: 'AWS Snow Family dan AWS Outposts' },
-      { en: 'AWS Marketplace and the AWS Partner Network (APN)', id: 'AWS Marketplace dan AWS Partner Network (APN)' }
+      { en: 'AWS Well-Architected Tool', id: 'AWS Well-Architected Tool' },
+      { en: 'AWS Management Console', id: 'AWS Management Console' },
+      { en: 'AWS Health Dashboard', id: 'AWS Health Dashboard' },
+      { en: 'AWS Partner Network (APN)', id: 'AWS Partner Network (APN)' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Marketplace lets organizations procure ISV software with built-in cost management, governance, and entitlement controls, while the AWS Partner Network (APN) connects customers with certified ISVs and System Integrators (SIs) for migration and implementation.',
-      id: 'AWS Marketplace memudahkan pembelian software ISV lengkap dengan cost management, governance, dan entitlement, sedangkan AWS Partner Network (APN) menghubungkan pelanggan dengan ISV dan System Integrators (SI) tersertifikasi untuk migrasi.'
+      en: 'The AWS Partner Network (APN) is a global community of AWS Partners, including Independent Software Vendors (ISVs) and System Integrators (SIs), that help customers build, migrate, and optimize cloud workloads.',
+      id: 'AWS Partner Network (APN) adalah komunitas global mitra AWS, termasuk Independent Software Vendors (ISV) dan System Integrators (SI), yang membantu pelanggan membangun, memigrasikan, dan mengoptimalkan beban kerja cloud.'
     },
     wrong: [
-      { en: 'AWS Artifact provides AWS compliance reports and CloudTrail logs API calls—neither is a third-party software catalog or partner network.', id: 'AWS Artifact berisi dokumen kepatuhan dan CloudTrail mencatat API, bukan katalog software atau jaringan partner.' },
-      { en: 'AWS Config and Amazon Inspector audit configurations and scan CVEs rather than providing ISV procurement and SI consulting.', id: 'AWS Config dan Amazon Inspector untuk audit konfigurasi dan scan CVE, bukan pengadaan ISV dan konsultan SI.' },
-      { en: 'Snow Family and Outposts are physical hardware services for data transfer and hybrid cloud, not partner ecosystems.', id: 'Snow Family dan Outposts adalah perangkat hardware fisik, bukan katalog software pihak ketiga atau jaringan partner.' },
+      { en: 'AWS Well-Architected Tool reviews workloads against best-practice pillars rather than connecting customers to migration partners.', id: 'AWS Well-Architected Tool meninjau beban kerja terhadap pilar best practice, bukan menghubungkan pelanggan ke mitra migrasi.' },
+      { en: 'The AWS Management Console is the web interface for managing AWS services rather than a partner ecosystem program.', id: 'AWS Management Console adalah antarmuka web untuk mengelola layanan AWS, bukan program ekosistem mitra.' },
+      { en: 'AWS Health Dashboard alerts you to service disruptions and scheduled maintenance rather than matching you with certified partners.', id: 'AWS Health Dashboard memberi peringatan gangguan layanan dan jadwal maintenance, bukan menghubungkan ke mitra tersertifikasi.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['Independent Software Vendors (ISVs)', 'vendor software independen (ISV)', 'Bagian dari AWS Partner Network & AWS Marketplace'],
-      ['governance, entitlement tracking, and consolidated cost management', 'governance, entitlement, & manajemen biaya', 'Fitur utama AWS Marketplace'],
-      ['System Integrators (SIs)', 'partner konsultan/implementasi SI', 'Bagian dari AWS Partner Network (APN)']
+      ['Independent Software Vendors and System Integrators', 'ISV dan System Integrators', 'Mitra ekosistem -> AWS Partner Network (APN)'],
+      ['global AWS program connects customers', 'program global AWS yang menghubungkan pelanggan', 'Komunitas mitra -> AWS Partner Network (APN)']
     ],
     tip: {
-      en: 'ISV software + cost/governance/entitlement = AWS Marketplace | ISVs & System Integrators = AWS Partner Network (APN)',
-      id: 'Software ISV + cost/governance/entitlement = AWS Marketplace | ISV & System Integrator = APN'
+      en: 'Global community of certified ISVs & System Integrators -> AWS Partner Network (APN)',
+      id: 'Komunitas global ISV & System Integrator tersertifikasi -> AWS Partner Network (APN)'
     }
   },
   {
@@ -4417,33 +4428,33 @@ window.CLF_QUESTIONS = [
     task: '4.1',
     source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html',
     q: {
-      en: 'A buyer wants both an Amazon EC2 Reserved Instance billing discount and a guaranteed capacity reservation in one specific Availability Zone. Which purchasing option provides both?',
-      id: 'Seorang pembeli ingin mendapatkan diskon tagihan Amazon EC2 Reserved Instance sekaligus reservasi kapasitas terjamin di satu Availability Zone tertentu. Opsi pembelian mana yang menyediakan keduanya?'
+      en: 'Which Amazon EC2 purchasing option provides both a billing discount and a capacity reservation in one specific Availability Zone?',
+      id: 'Opsi pembelian Amazon EC2 mana yang memberikan diskon tagihan sekaligus reservasi kapasitas di satu Availability Zone tertentu?'
     },
     options: [
       { en: 'Regional Reserved Instance', id: 'Regional Reserved Instance' },
       { en: 'Compute Savings Plans', id: 'Compute Savings Plans' },
-      { en: 'Matching Zonal Reserved Instance', id: 'Matching Zonal Reserved Instance (Zonal RI)' },
-      { en: 'EC2 Spot Instance request', id: 'Permintaan EC2 Spot Instance' }
+      { en: 'Zonal Reserved Instance', id: 'Zonal Reserved Instance' },
+      { en: 'EC2 Spot Instance', id: 'EC2 Spot Instance' }
     ],
     answer: 2,
     why: {
-      en: 'A Zonal Reserved Instance (Zonal RI) applies the billing discount to matching instances in a specific Availability Zone AND reserves EC2 capacity in that AZ. Regional RIs and Savings Plans provide discounts without capacity reservation.',
+      en: 'A Zonal Reserved Instance (Zonal RI) applies the billing discount to matching instances in a specific Availability Zone and reserves EC2 capacity in that AZ. Regional RIs and Savings Plans provide discounts without capacity reservation.',
       id: 'Zonal Reserved Instance (Zonal RI) memberi diskon tagihan sekaligus reservasi kapasitas di satu Availability Zone spesifik. Regional RI dan Savings Plans hanya memberi diskon tanpa reservasi kapasitas.'
     },
     wrong: [
-      { en: 'A Regional RI offers AZ flexibility and instance size flexibility within the Region, but it does NOT reserve capacity in an AZ.', id: 'Regional RI memberi fleksibilitas AZ dan ukuran instance, tetapi TIDAK mereservasi kapasitas di AZ.' },
+      { en: 'A Regional RI offers AZ flexibility and instance size flexibility within the Region, but it does not reserve capacity in an AZ.', id: 'Regional RI memberi fleksibilitas AZ dan ukuran instance, tetapi tidak mereservasi kapasitas di AZ.' },
       { en: 'Compute Savings Plans offer flexible hourly spend discounts across compute services, but they do not include capacity reservations.', id: 'Compute Savings Plans memberi diskon komitmen per jam yang fleksibel, tetapi tidak menyertakan reservasi kapasitas.' },
       { en: '', id: '' },
-      { en: 'Spot Instances use spare EC2 capacity that can be interrupted by AWS and never guarantee reserved capacity.', id: 'Spot Instance memakai kapasitas sisa yang bisa diinterupsi AWS, tidak menjamin kapasitas.' }
+      { en: 'Spot Instances use spare EC2 capacity that can be interrupted by AWS and never guarantee reserved capacity.', id: 'Spot Instance memakai kapasitas sisa yang bisa diinterupsi AWS dan tidak menjamin kapasitas.' }
     ],
     keywords: [
-      ['EC2 Reserved Instance billing discount', 'diskon EC2 Reserved Instance', 'Bandingkan Regional RI vs Zonal RI'],
-      ['guaranteed capacity reservation in one specific Availability Zone', 'reservasi kapasitas di satu AZ spesifik', 'Diskon + kapasitas satu AZ = Zonal RI']
+      ['billing discount', 'diskon tagihan', 'Bandingkan Regional RI vs Zonal RI'],
+      ['capacity reservation in one specific Availability Zone', 'reservasi kapasitas di satu AZ spesifik', 'Diskon + kapasitas satu AZ -> Zonal Reserved Instance']
     ],
     tip: {
-      en: 'RI discount + capacity reservation in one specific AZ -> Zonal RI (Regional RI & Savings Plans do not reserve capacity)',
-      id: 'Diskon RI + kapasitas di satu AZ -> Zonal RI (Regional RI & Savings Plans tidak mereservasi kapasitas)'
+      en: 'RI discount + capacity reservation in one specific AZ -> Zonal Reserved Instance',
+      id: 'Diskon RI + kapasitas di satu AZ -> Zonal Reserved Instance'
     }
   },
   {
@@ -4452,33 +4463,33 @@ window.CLF_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html',
     q: {
-      en: 'A finance team notices that engineers have already attached a Project tag to every AWS resource, yet Cost Explorer still cannot group monthly spending by Project. What must the team do next?',
-      id: 'Tim keuangan melihat para engineer sudah menempelkan tag Project pada setiap resource AWS, tetapi Cost Explorer tetap belum bisa mengelompokkan pengeluaran bulanan berdasarkan Project. Apa yang harus dilakukan tim selanjutnya?'
+      en: 'Engineers have tagged AWS resources by department, but the tags do not appear in monthly cost reports. What must be done next?',
+      id: 'Para engineer sudah memasang tag departemen pada resource AWS, tetapi tag tersebut belum muncul di laporan biaya bulanan. Apa yang harus dilakukan selanjutnya?'
     },
     options: [
-      { en: 'Create a new Service Control Policy (SCP) in AWS Organizations', id: 'Membuat Service Control Policy (SCP) baru di AWS Organizations' },
-      { en: 'Enable AWS CloudTrail data events on all buckets', id: 'Mengaktifkan AWS CloudTrail data events di semua bucket' },
-      { en: 'Purchase Reserved Instances for the tagged resources', id: 'Membeli Reserved Instances untuk resource yang sudah diberi tag' },
-      { en: 'Activate the Project key as a cost allocation tag in Billing, then group by the active tag in Cost Explorer', id: 'Mengaktifkan kunci tag Project sebagai cost allocation tag di Billing, lalu mengelompokkan biaya berdasarkan tag aktif itu di Cost Explorer' }
+      { en: 'Attach a Service Control Policy in Organizations', id: 'Pasang Service Control Policy di Organizations' },
+      { en: 'Enable AWS CloudTrail logs on all accounts', id: 'Aktifkan log AWS CloudTrail di semua akun' },
+      { en: 'Purchase Reserved Instances for tagged servers', id: 'Beli Reserved Instances untuk server bertag' },
+      { en: 'Activate the tags in the Billing console', id: 'Aktifkan tag tersebut di konsol Billing' }
     ],
     answer: 3,
     why: {
-      en: 'User-defined resource tags do not appear in billing reports until you explicitly activate them as cost allocation tags in the Billing and Cost Management console. Once active, Cost Explorer can filter and group spend by that tag going forward.',
-      id: 'Tag buatan pengguna belum muncul di laporan biaya sebelum diaktifkan secara eksplisit sebagai cost allocation tag di konsol Billing. Setelah aktif, barulah Cost Explorer bisa mengelompokkan biaya berdasarkan tag tersebut.'
+      en: 'User-defined resource tags do not appear in billing reports or Cost Explorer until you explicitly activate them as cost allocation tags in the AWS Billing and Cost Management console.',
+      id: 'Tag buatan pengguna belum muncul di laporan tagihan atau Cost Explorer sebelum diaktifkan secara eksplisit sebagai cost allocation tag di konsol AWS Billing and Cost Management.'
     },
     wrong: [
-      { en: 'An SCP sets permission guardrails across accounts and does not activate tags for billing attribution.', id: 'SCP mengatur batas izin akses antar-akun, bukan mengaktifkan tag untuk laporan biaya.' },
-      { en: 'CloudTrail data events log object-level API calls rather than enabling cost allocation tag grouping.', id: 'CloudTrail data events mencatat panggilan API level objek, bukan mengelompokkan tag biaya.' },
-      { en: 'Purchasing Reserved Instances reduces hourly rates but does not make inactive tags visible in Cost Explorer.', id: 'Membeli Reserved Instance menurunkan tarif, tetapi tidak membuat tag yang belum aktif muncul di Cost Explorer.' },
+      { en: 'A Service Control Policy sets permission guardrails across accounts and does not activate tags for billing reports.', id: 'Service Control Policy mengatur batas izin akses antar-akun, bukan mengaktifkan tag untuk laporan tagihan.' },
+      { en: 'AWS CloudTrail logs account API activity rather than activating cost allocation tags for billing reports.', id: 'AWS CloudTrail mencatat aktivitas API akun, bukan mengaktifkan cost allocation tag untuk laporan tagihan.' },
+      { en: 'Purchasing Reserved Instances reduces hourly rates but does not make inactive tags visible in billing reports.', id: 'Membeli Reserved Instance menurunkan tarif, tetapi tidak membuat tag yang belum aktif muncul di laporan tagihan.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['already attached a Project tag', 'sudah menempelkan tag Project', 'Tag ada tapi belum aktif di Billing'],
-      ['Cost Explorer still cannot group monthly spending by Project', 'Cost Explorer belum bisa mengelompokkan biaya', 'Harus aktifkan cost allocation tag dulu']
+      ['tagged AWS resources by department', 'memasang tag departemen pada resource AWS', 'Tag ada tapi belum diaktifkan di Billing'],
+      ['do not appear in monthly cost reports', 'belum muncul di laporan biaya bulanan', 'Harus aktifkan cost allocation tag di konsol Billing']
     ],
     tip: {
-      en: 'Tags exist but missing from Cost Explorer -> Activate the cost allocation tag in Billing first',
-      id: 'Tag sudah dipasang tapi belum muncul di Cost Explorer -> Aktifkan dulu cost allocation tag di Billing'
+      en: 'User-defined tags missing from billing reports -> Activate them as cost allocation tags in Billing',
+      id: 'Tag buatan sendiri belum muncul di laporan tagihan -> Aktifkan sebagai cost allocation tag di Billing'
     }
   },
   {
@@ -4913,7 +4924,7 @@ window.CLF_QUESTIONS = [
       { en: 'Attach a Service Control Policy in AWS Organizations', id: 'Pasang Service Control Policy di AWS Organizations' },
       { en: 'Activate the user-defined cost allocation tag in Billing', id: 'Aktifkan user-defined cost allocation tag di Billing' },
       { en: 'Enable AWS CloudTrail data events for all accounts', id: 'Aktifkan AWS CloudTrail data events untuk semua akun' },
-      { en: 'Group monthly spend by the active tag in Cost Explorer', id: 'Kelompokkan biaya bulanan berdasarkan tag aktif di Cost Explorer' },
+      { en: 'Group spend by the active tag in Cost Explorer', id: 'Kelompokkan biaya berdasarkan tag aktif di Cost Explorer' },
       { en: 'Purchase Reserved Instances for the tagged resources', id: 'Beli Reserved Instances untuk resource yang diberi tag' }
     ],
     answer: [1, 3],
