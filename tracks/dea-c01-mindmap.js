@@ -37,7 +37,7 @@ window.DEA_MINDMAP = {
           leaves: [
             'AWS Glue: serverless Spark/DynamicFrame, Job Bookmarks, Auto Scaling, Flex execution (G.1X & G.2X saja), groupFiles (small files; Glue Ray ditutup)',
             'Amazon EMR: EC2 / EMR on EKS / Serverless · primary & core nodes (HDFS) On-Demand/RI · task nodes Spot · EMRFS ke S3',
-            'Container non-Spark > 30 mnt / > 10 GB RAM tanpa kelola EC2 -> Amazon ECS di AWS Fargate (hingga 16 vCPU / 120 GB RAM)',
+            'Container non-Spark > 30 mnt / > 10 GB RAM tanpa kelola EC2 -> Amazon ECS di AWS Fargate (hingga 32 vCPU / 244 GB RAM)',
             'Format file: CSV/JSON -> Parquet/ORC (kolumnar + Snappy/Zstd) · Avro (row-based streaming) · Iceberg (open table ACID)',
             'Koneksi multi-sumber: JDBC/ODBC via AWS Glue Connections (VPC + self-referencing SG + RDS SG + S3 Gateway Endpoint)',
             'Data API (API Gateway Usage Plans + Lambda/DynamoDB) · 3Vs (Volume, Velocity, Variety) · LLM enrichment (Amazon Bedrock Batch Inference)'
@@ -103,7 +103,7 @@ window.DEA_MINDMAP = {
             'S3 <-> Redshift: COPY paralel (file terkompresi kelipatan slices + JSON MANIFEST) & UNLOAD paralel ke S3 (FORMAT AS PARQUET + PARTITION BY)',
             'S3 Lifecycle: Transition (Standard -> IA/Glacier Instant/Deep Archive) & Expiration + NoncurrentVersionExpiration (untuk S3 Versioning)',
             'Proteksi & auto-delete: S3 Versioning, Object Lock, DynamoDB TTL (gratis WCU best-effort + Streams arsip S3), DynamoDB PITR (1-35 hari selalu ke tabel baru)',
-            'Penghapusan legal (GDPR): Apache Iceberg DELETE/MERGE + VACUUM/expire snapshots · backup terpusat via AWS Backup Plans + Vault Lock Compliance'
+            'Penghapusan legal (GDPR): Apache Iceberg DELETE -> OPTIMIZE -> VACUUM · backup terpusat via AWS Backup Plans + Vault Lock Compliance'
           ]
         },
         {
