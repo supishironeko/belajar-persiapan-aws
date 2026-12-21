@@ -1,21 +1,21 @@
-/* Complete DVA-C02 Exam Mind Map Data */
+/* DVA-C03 Exam Mind Map Data */
 window.DVA_MINDMAP = {
   root: {
-    code: 'DVA-C02',
+    code: 'DVA-C03',
     label: 'AWS Certified Developer - Associate'
   },
   flow: [
-    { id: 'dva-d1', code: 'D1', label: 'Pengembangan AWS (32%)' },
+    { id: 'dva-d1', code: 'D1', label: 'Pengembangan AWS (30%)' },
     { id: 'dva-d2', code: 'D2', label: 'Keamanan (26%)' },
-    { id: 'dva-d3', code: 'D3', label: 'Deployment CI/CD (24%)' },
-    { id: 'dva-d4', code: 'D4', label: 'Troubleshooting & Optimasi (18%)' }
+    { id: 'dva-d3', code: 'D3', label: 'Deployment CI/CD (22%)' },
+    { id: 'dva-d4', code: 'D4', label: 'Troubleshooting & Optimasi (22%)' }
   ],
   loopNote: '↺ Temuan trace X-Ray, log CloudWatch, dan bottleneck performa di D4 menjadi masukan untuk memperbaiki kode, indeks DB, dan caching kembali ke D1',
   domains: [
     {
       id: 'dva-d1',
       code: 'D1',
-      label: 'Pengembangan Aplikasi AWS (32%)',
+      label: 'Pengembangan Aplikasi AWS (30%)',
       en: 'Development with AWS Services',
       tasks: [
         {
@@ -100,7 +100,7 @@ window.DVA_MINDMAP = {
     {
       id: 'dva-d3',
       code: 'D3',
-      label: 'Deployment, CI/CD & IaC (24%)',
+      label: 'Deployment, CI/CD & IaC (22%)',
       en: 'Deployment',
       tasks: [
         {
@@ -149,7 +149,7 @@ window.DVA_MINDMAP = {
     {
       id: 'dva-d4',
       code: 'D4',
-      label: 'Troubleshooting & Optimasi (18%)',
+      label: 'Troubleshooting & Optimasi (22%)',
       en: 'Troubleshooting and Optimization',
       tasks: [
         {

@@ -1,7 +1,7 @@
-/* Data materi AWS Certified Developer - Associate (DVA-C02)
-   Selaras dengan exam-topics-dva-c02.md (4 domain, task 1.1–4.3, dan kamus layanan). */
+/* Data materi AWS Certified Developer - Associate (DVA-C03)
+   Selaras dengan exam-topics-dva-c03.md (4 domain, task 1.1–4.3, dan kamus layanan). */
 window.TRACK_DVA = {
-  code: 'DVA-C02',
+  code: 'DVA-C03',
   name: 'AWS Certified Developer - Associate',
   note: 'Peta 4 domain pengembangan aplikasi AWS tingkat Associate: pengembangan dengan layanan AWS, keamanan aplikasi, deployment CI/CD, serta troubleshooting & optimasi.',
   hero: {
@@ -15,10 +15,10 @@ window.TRACK_DVA = {
       n: 1,
       name: 'Development with AWS Services',
       idn: 'Pengembangan Aplikasi AWS',
-      weight: '32%',
+      weight: '30%',
       one: 'Bangun kode cloud-native, API Gateway, messaging/event (SQS, SNS, EventBridge, Kinesis), fungsi AWS Lambda, serta data store & cache (DynamoDB, DAX, ElastiCache).',
       to: 'Setelah kode, API, Lambda, dan database jalan, kunci autentikasi, enkripsi, dan rahasia aplikasinya di Domain 2.',
-      intro: 'Domain terbesar di DVA-C02 (32%). Fokusnya ke praktik nyata developer: mendesain komponen stateless & loosely coupled, bikin API yang solid, memaksimalkan AWS Lambda (konfigurasi, VPC, error handling, tuning), serta memilih kunci, indeks, kapasitas RCU/WCU, dan cache di DynamoDB maupun data store lain.',
+      intro: 'Domain terbesar di DVA-C03 (30%). Fokusnya ke praktik nyata developer: mendesain komponen stateless & loosely coupled, bikin API yang solid, memaksimalkan AWS Lambda (konfigurasi, VPC, error handling, tuning), serta memilih kunci, indeks, kapasitas RCU/WCU, dan cache di DynamoDB maupun data store lain.',
       from: 'Titik awal siklus hidup aplikasi. Semua aturan keamanan, pipeline CI/CD, dan debugging di domain berikutnya berangkat dari desain kode dan layanan AWS di sini.',
       next: '<b>Domain 2:</b> setiap API, fungsi Lambda, dan koneksi database wajib memakai autentikasi token/IAM role, enkripsi KMS, serta manajemen rahasia yang aman.',
       flows: [
@@ -223,10 +223,10 @@ window.TRACK_DVA = {
       n: 3,
       name: 'Deployment',
       idn: 'Deployment, CI/CD & IaC',
-      weight: '24%',
+      weight: '22%',
       one: 'Siapkan artefak & konfigurasi (CodeArtifact, AppConfig, ECR), uji lokal & staging (SAM, API GW stages), lalu rilis aman lewat CodePipeline, CodeBuild, CodeDeploy, dan Elastic Beanstalk.',
       to: 'Setelah aplikasi ter-deploy ke staging/produksi, pantau log/trace, buru root cause, dan tuning performanya di Domain 4.',
-      intro: 'Domain ketiga (24%) menguji alur hidup rilis developer di AWS: menata paket & konfigurasi dinamis, menguji lokal/staging memakai SAM & CDK, memahami urutan buildspec.yml & appspec.yml, serta memilih strategi rilis aman (canary, linear, blue/green, immutable) lengkap dengan rollback otomatis.',
+      intro: 'Domain ketiga (22%) menguji alur hidup rilis developer di AWS: menata paket & konfigurasi dinamis, menguji lokal/staging memakai SAM & CDK, memahami urutan buildspec.yml & appspec.yml, serta memilih strategi rilis aman (canary, linear, blue/green, immutable) lengkap dengan rollback otomatis.',
       from: '<b>Domain 2:</b> rahasia dan kredensial sudah disimpan aman di Secrets Manager / Parameter Store sehingga pipeline CI/CD tidak pernah menyimpan password di dalam repositori Git.',
       next: '<b>Domain 4:</b> setiap deployment dipantau dengan CloudWatch Alarms & X-Ray; jika ada error pasca-rilis, rollback otomatis aktif dan tim melakukan root cause analysis.',
       flows: [
@@ -335,10 +335,10 @@ window.TRACK_DVA = {
       n: 4,
       name: 'Troubleshooting and Optimization',
       idn: 'Troubleshooting & Optimasi',
-      weight: '18%',
+      weight: '22%',
       one: 'Lacak akar masalah lewat CloudWatch Logs Insights, EMF & X-Ray/ADOT, bangun observabilitas terstruktur, lalu optimalkan memori Lambda, filter event, dan caching.',
       to: 'Temuan bottleneck & error di produksi langsung jadi bahan perbaikan desain kode dan arsitektur di Domain 1.',
-      intro: 'Domain terakhir (18%) berfokus pada kehidupan aplikasi setelah tayang di produksi: menganalisis log/metrik/trace untuk root cause analysis, memasang instrumentasi observabilitas yang benar (structured logs, EMF, X-Ray vs OpenTelemetry/ADOT), serta memangkas latensi dan biaya lewat tuning memori, event filtering, dan caching.',
+      intro: 'Domain terakhir (22%) berfokus pada kehidupan aplikasi setelah tayang di produksi: menganalisis log/metrik/trace untuk root cause analysis, memasang instrumentasi observabilitas yang benar (structured logs, EMF, X-Ray vs OpenTelemetry/ADOT), serta memangkas latensi dan biaya lewat tuning memori, event filtering, dan caching.',
       from: '<b>Domain 3:</b> aplikasi sudah ter-deploy lewat pipeline CI/CD; kini saatnya memastikan kesehatannya terpantau, error cepat ketemu, dan resource tidak boros.',
       next: '<b>↺ Kembali ke Domain 1:</b> data latensi subsegment, hot key, dan cold start yang ditemukan di sini dipakai untuk menyempurnakan kode, indeks database, dan arsitektur aplikasi.',
       flows: [

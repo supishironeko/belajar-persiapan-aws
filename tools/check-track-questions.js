@@ -84,8 +84,8 @@ const PRESETS = {
     ]
   },
   dva: {
-    label: 'DVA-C02',
-    file: 'tracks/dva-c02-questions.js',
+    label: 'DVA-C03',
+    file: 'tracks/dva-c03-questions.js',
     global: 'DVA_QUESTIONS',
     minTotal: 130,
     minTask: 5,

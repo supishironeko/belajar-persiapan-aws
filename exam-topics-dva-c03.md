@@ -1,14 +1,14 @@
-# AWS Certified Developer - Associate (DVA-C02): Exam Topics
+# AWS Certified Developer - Associate (DVA-C03): Exam Topics
 
-Sumber: official study guide (dari pengguna) + bobot domain dari exam guide resmi AWS
-(https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html).
+Daftar topik masih mengikuti versi sebelumnya dan sedang disesuaikan. Bobot domain mengikuti panduan AWS untuk DVA-C03
+(https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html).
 
 | Domain | Bobot |
 |---|---|
-| 1. Development with AWS Services | 32% |
+| 1. Development with AWS Services | 30% |
 | 2. Security | 26% |
-| 3. Deployment | 24% |
-| 4. Troubleshooting and Optimization | 18% |
+| 3. Deployment | 22% |
+| 4. Troubleshooting and Optimization | 22% |
 
 ## Domain 1: Development with AWS Services
 

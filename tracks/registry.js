@@ -145,7 +145,7 @@
     },
     {
       key: 'dva',
-      code: 'DVA-C02',
+      code: 'DVA-C03',
       name: 'AWS Certified Developer - Associate',
       shortName: 'Developer',
       level: 'Associate',
@@ -155,14 +155,15 @@
       studyKey: 'dva_c03_study_v1',
       progressKey: 'dva_c03_progress',
       sim: { total: 65, scored: 50, unscored: 15, minutes: 130, pass: 720, quotas: { 1: 15, 2: 13, 3: 11, 4: 11 } },
+      notice: { type: 'update', text: 'Materi dan soal sedang disesuaikan ke DVA-C03.' },
       scoresKey: 'dva_c02_scores',
       langKey: 'dva_c02_lang',
       searchPlaceholder: 'contoh: Lambda, DynamoDB, API Gateway, X-Ray',
       inline: false,
       scripts: [
-        'tracks/dva-c02.js',
-        'tracks/dva-c02-questions.js',
-        'tracks/dva-c02-mindmap.js'
+        'tracks/dva-c03.js',
+        'tracks/dva-c03-questions.js',
+        'tracks/dva-c03-mindmap.js'
       ],
       globals: {
         data: 'TRACK_DVA',

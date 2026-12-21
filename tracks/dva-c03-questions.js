@@ -1,4 +1,4 @@
-/* AWS Certified Developer - Associate (DVA-C02) - Original Bilingual Practice Question Bank */
+/* AWS Certified Developer - Associate (DVA-C03) - Original Bilingual Practice Question Bank */
 window.DVA_QUESTIONS = [
   // ===================== DOMAIN 1: Development with AWS Services (44 questions) =====================
   {

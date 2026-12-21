@@ -15,7 +15,7 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 | **AWS Certified CloudOps Engineer - Associate (SOA-C03)** | Associate | ✅ Tersedia | Peta 5 domain, 124 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Solutions Architect - Associate (SAA-C03)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Data Engineer - Associate (DEA-C01)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
-| **AWS Certified Developer - Associate (DVA-C02)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
+| **AWS Certified Developer - Associate (DVA-C03)** | Associate | Materi dan soal sedang disesuaikan | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified AI Business Strategist (AIB-C01)** | Business | ✅ Tersedia | Peta 4 domain, 128 latihan soal EN/ID, mind map, kamus konsep & layanan |
 | **AWS Certified Advanced Networking - Specialty (ANS-C01)** | Specialty | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan & protokol |
 
@@ -25,7 +25,7 @@ Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 - **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, **Specialty**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (190 soal AIF-C01, 162 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain (dan per topik untuk AIF & CLF), mendukung pilihan ganda dan soal **Pilih dua** (AIF & CLF), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (190 soal AIF-C01, 162 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C03, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain dan per topik, mendukung pilihan ganda dan soal **Pilih dua** (AIF & CLF), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
@@ -37,14 +37,14 @@ Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages maupun langsu
 
 Seluruh latihan soal di situs ini merupakan soal orisinal yang ditulis untuk mengikuti gaya, cakupan topik, dan tingkat kesulitan panduan ujian resmi AWS (*exam guide*), bukan soal ujian asli.
 
-## Tampilan belajar (AIF & CLF)
+## Tampilan belajar
 
-Jalur **AIF-C01** dan **CLF-C02** memakai tampilan buku catatan belajar (`layout: 'study'` di `tracks/registry.js`, seluruh aturan CSS di `study.css` terisolasi di bawah `body[data-layout="study"]`):
+Kedelapan jalur memakai tampilan buku catatan belajar (`layout: 'study'` di `tracks/registry.js`, seluruh aturan CSS di `study.css` terisolasi di bawah `body[data-layout="study"]`):
 
 - **Navigasi satu tampilan per halaman** lewat hash routing (`#ringkasan`, `#bab-1`…`#bab-N`, `#bab-2/2.3`, `#latihan`, `#simulasi`, `#kartu`, `#beda-tipis`, `#kemajuan`, `#cetak`, `#layanan`, `#sumber`), dengan daftar isi (*sidebar*) menempel di kiri pada desktop dan laci *Daftar isi* di bawah 1024px.
 - **Ringkasan ujian** menampilkan fakta ujian (`examFacts`), batang proporsi bobot tiap bab yang bisa diklik, ringkasan alur antar-bab, progres belajar, dan panduan singkat **Cara belajar yang disarankan**.
 - **Soal Pilih dua (multiple response) & filter topik** di `#latihan`: kotak centang dengan hitungan pilihan aktif, tombol periksa aktif tepat di 2 pilihan, peringatan sopan bila memilih lebih dari 2, dan urutan soal yang belum pernah dicoba tampil lebih dulu.
-- **Simulasi ujian (`#simulasi`)**: 65 soal acak (50 soal dinilai sesuai kuota bobot bab + 15 soal latihan tidak dinilai), penghitung waktu mundur 90 menit yang tetap lanjut saat halaman dimuat ulang, peta nomor soal & tanda tinjau, pengumpulan satu kali tanpa bocoran jawaban di awal, serta pembahasan lengkap dan catatan skala skor AWS 100–1000 di akhir.
+- **Simulasi ujian (`#simulasi`)**: 65 soal acak (50 soal dinilai sesuai kuota bobot bab + 15 soal latihan tidak dinilai), penghitung waktu mundur 90 menit (AIF, CLF), 130 menit (SAA, DVA, SOA, DEA, AIB), atau 170 menit (ANS) yang tetap lanjut saat halaman dimuat ulang, peta nomor soal & tanda tinjau, pengumpulan satu kali tanpa bocoran jawaban di awal, serta pembahasan lengkap dan catatan skala skor AWS 100–1000 di akhir.
 - **Kartu ulang harian (`#kartu`)**: kartu balik otomatis dari jebakan ujian dan kamus layanan dengan jadwal ulang 1, 3, 7, 14 hari (*Lupa* ulang hari ini), filter bab & jatuh tempo, serta hitungan kartu jatuh tempo di sidebar.
 - **Beda tipis (`#beda-tipis`)**: 10 pasangan skenario mirip per ujian (10 AIF, 10 CLF) di mana satu frasa mengubah jawaban — frasa penentu disorot setelah kedua kasus dijawab.
 - **Kemajuan & Cetak ringkasan (`#kemajuan`, `#cetak`)**: checklist per topik (*Dibaca / Dilatih percobaan 1 / Diulang*), sorotan 3 topik terlemah dengan tombol *Latihan topik ini*, riwayat simulasi, tombol **Ekspor progres**, **Impor**, **Reset**, dan **Cetak ringkasan** ramah *Save as PDF*.
@@ -53,7 +53,7 @@ Jalur **AIF-C01** dan **CLF-C02** memakai tampilan buku catatan belajar (`layout
 - **Sumber belajar gratis (`#sumber`)** menghimpun bacaan gratis resmi AWS (exam guide, dokumentasi, whitepaper) yang dikelompokkan berdasarkan jenis, lengkap dengan alasan kegunaan dan bab/topik terkait.
 - **Penyimpanan lokal berversi** (`aif_c01_study_v1` / `clf_c02_study_v1`) dengan cadangan memori bila `localStorage` diblokir, sambil tetap menjaga kunci lama (`progress`, `scores`, `lang`) terbaca.
 - **Tautan layanan terkait** di tiap topik langsung membuka `#layanan` dengan kotak pencarian sudah terisi nama layanan tersebut.
-- Track lain (SOA, SAA, DEA, DVA, AIB, ANS) tetap memakai tampilan lama tanpa perubahan; mengaktifkan tampilan baru untuk track lain cukup menambahkan `layout: 'study'` dan `progressKey` di `tracks/registry.js`.
+- Bagian yang belum memiliki konten, seperti Beda tipis dan Sumber belajar, muncul otomatis setelah datanya tersedia. Untuk AIB yang masih beta, pembagian soal dinilai dan tidak dinilai adalah format simulasi kami.
 
 ## Struktur folder
 
@@ -81,9 +81,9 @@ tracks/saa-c03-mindmap.js       Data mind map SAA-C03 (window.SAA_MINDMAP)
 tracks/dea-c01.js               Data domain & kamus layanan DEA-C01 (window.TRACK_DEA)
 tracks/dea-c01-questions.js     Bank soal DEA-C01 (window.DEA_QUESTIONS)
 tracks/dea-c01-mindmap.js       Data mind map DEA-C01 (window.DEA_MINDMAP)
-tracks/dva-c02.js               Data domain & kamus layanan DVA-C02 (window.TRACK_DVA)
-tracks/dva-c02-questions.js     Bank soal DVA-C02 (window.DVA_QUESTIONS)
-tracks/dva-c02-mindmap.js       Data mind map DVA-C02 (window.DVA_MINDMAP)
+tracks/dva-c03.js               Data domain & kamus layanan DVA-C03 (window.TRACK_DVA)
+tracks/dva-c03-questions.js     Bank soal DVA-C03 (window.DVA_QUESTIONS)
+tracks/dva-c03-mindmap.js       Data mind map DVA-C03 (window.DVA_MINDMAP)
 tracks/aib-c01.js               Data domain & kamus konsep/layanan AIB-C01 (window.TRACK_AIB)
 tracks/aib-c01-questions.js     Bank soal AIB-C01 (window.AIB_QUESTIONS)
 tracks/aib-c01-mindmap.js       Data mind map AIB-C01 (window.AIB_MINDMAP)
@@ -117,7 +117,7 @@ node tools/check-clf-questions.js             # validasi bank soal CLF-C02
 node tools/check-track-questions.js --track soa  # validasi bank soal SOA-C03 (bisa juga aif / clf / saa / dea / dva / aib / ans / custom)
 node tools/check-track-questions.js --track saa  # validasi bank soal SAA-C03
 node tools/check-track-questions.js --track dea  # validasi bank soal DEA-C01
-node tools/check-track-questions.js --track dva  # validasi bank soal DVA-C02
+node tools/check-track-questions.js --track dva  # validasi bank soal DVA-C03
 node tools/check-track-questions.js --track aib  # validasi bank soal AIB-C01
 node tools/check-track-questions.js --track ans  # validasi bank soal ANS-C01
 node backend/test/mock-test.js                # tes backend login (pakai mock, tanpa internet)
