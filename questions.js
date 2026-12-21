@@ -4696,7 +4696,7 @@ window.QUESTIONS = [
     ],
     keywords: [
       ["artificial intelligence, machine learning, deep learning, and generative AI", "AI, ML, deep learning, dan generative AI", "Hirarki bersarang: AI > ML > Deep Learning > Generative AI"],
-      ["relate to each other", "hubungan satu sama lain", "Generative AI berada di dalam deep learning, ML, dan AI"]
+      ["relate to each other", "hubungan antara", "Generative AI berada di dalam deep learning, ML, dan AI"]
     ],
     tip: {
       en: "Nested hierarchy from broadest to narrowest -> AI > Machine Learning > Deep Learning > Generative AI",
@@ -4994,9 +4994,9 @@ window.QUESTIONS = [
       id: "Sebuah perusahaan e-commerce ingin asisten AI-nya memeriksa tanggal pengiriman terbaru di database pesanan dan mengirim pembaruan pengiriman secara otomatis. Kapabilitas mana yang memungkinkan foundation model menjalankan tindakan eksternal tersebut?"
     },
     options: [
-      { en: "Prompt prefix caching", id: "Prompt prefix caching" },
+      { en: "Prompt caching", id: "Prompt caching" },
       { en: "Tool use by an AI agent", id: "Penggunaan tool oleh AI agent" },
-      { en: "Model weight distillation", id: "Model weight distillation" },
+      { en: "Model distillation", id: "Model distillation" },
       { en: "Continued pre-training", id: "Continued pre-training" }
     ],
     answer: 1,
@@ -5005,9 +5005,9 @@ window.QUESTIONS = [
       id: "AI agent memperluas foundation model dengan penggunaan tool agar model dapat memutuskan kapan memanggil API eksternal, memeriksa database pesanan langsung, dan menjalankan tindakan operasional di luar sekadar menulis teks."
     },
     wrong: [
-      { en: "Prompt prefix caching reuses repeated prompt inputs to lower latency and token cost, but it does not call external databases or trigger updates.", id: "Prompt prefix caching hanya memakai ulang awalan prompt berulang demi hemat latensi dan token, bukan memanggil database eksternal." },
+      { en: "Prompt caching reuses repeated prompt inputs to lower latency and token cost, but it does not call external databases or trigger updates.", id: "Prompt caching hanya memakai ulang awalan prompt berulang demi hemat latensi dan token, bukan memanggil database eksternal." },
       { en: "", id: "" },
-      { en: "Model weight distillation transfers knowledge from a larger teacher model to a smaller student model rather than executing external API actions.", id: "Model weight distillation memindahkan kemampuan dari model besar ke model lebih kecil, bukan mengeksekusi tindakan pada sistem eksternal." },
+      { en: "Model distillation transfers knowledge from a larger teacher model to a smaller student model rather than executing external API actions.", id: "Model distillation memindahkan kemampuan dari model besar ke model lebih kecil, bukan mengeksekusi tindakan pada sistem eksternal." },
       { en: "Continued pre-training teaches domain vocabulary from unlabeled text without giving the model runtime access to live order systems.", id: "Continued pre-training melatih kosakata domain dari teks tanpa label tanpa memberi akses runtime ke sistem pesanan langsung." }
     ],
     keywords: [
@@ -5200,8 +5200,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.2",
     q: {
-      en: "A healthcare provider must keep all AI processing inside one local AWS location to meet latency and compliance rules. When shortlisting foundation models in Amazon Bedrock, what should the team verify FIRST?",
-      id: "Sebuah penyedia layanan kesehatan harus menjaga seluruh pemrosesan AI di dalam satu lokasi AWS setempat demi memenuhi aturan latensi dan kepatuhan. Saat menyaring foundation model di Amazon Bedrock, apa yang harus diverifikasi tim PERTAMA KALI?"
+      en: "A healthcare provider must keep all AI processing inside one approved country to meet latency and compliance rules. When shortlisting foundation models in Amazon Bedrock, what should the team verify FIRST?",
+      id: "Sebuah penyedia layanan kesehatan harus menjaga seluruh pemrosesan AI di dalam satu negara yang disetujui demi memenuhi aturan latensi dan kepatuhan. Saat menyaring foundation model di Amazon Bedrock, apa yang harus diverifikasi tim PERTAMA KALI?"
     },
     options: [
       { en: "Support for video generation outputs", id: "Dukungan output pembuatan video" },
@@ -5221,12 +5221,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["keep all AI processing inside one local AWS location", "menjaga pemrosesan AI di satu lokasi AWS setempat", "Syarat geografis dan kepatuhan lokal"],
+      ["keep all AI processing inside one approved country", "menjaga pemrosesan AI di satu negara yang disetujui", "Syarat geografis dan kepatuhan lokal"],
       ["shortlisting foundation models in Amazon Bedrock", "menyaring foundation model di Bedrock", "Cek dulu -> Model availability in the target AWS Region"]
     ],
     tip: {
-      en: "Strict local compliance or latency location -> Verify model availability in the target AWS Region first",
-      id: "Aturan kepatuhan atau latensi satu lokasi -> Cek ketersediaan model di AWS Region target lebih dulu"
+      en: "Processing must stay in one country -> Verify model availability in the target AWS Region first",
+      id: "Pemrosesan harus di satu negara -> Cek ketersediaan model di AWS Region target lebih dulu"
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html"
   },
