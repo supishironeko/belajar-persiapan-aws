@@ -5371,6 +5371,427 @@ window.QUESTIONS = [
     },
     source: "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html"
   },
+  // ===================== STAGE 3: DOMAIN 3 EXAM-STYLE ADDITIONS (ag-21..ag-32) =====================
+  {
+    id: "ag-21",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "An IT helpdesk already uses a RAG assistant to answer policy questions from manuals, and now wants the app to reset user passwords and create support tickets automatically. Why does this upgrade require an AI agent rather than plain RAG?",
+      id: "Tim helpdesk IT sudah memakai asisten RAG untuk menjawab pertanyaan kebijakan dari buku panduan, dan kini ingin aplikasi tersebut juga otomatis mereset kata sandi pengguna serta membuat tiket dukungan. Mengapa peningkatan ini membutuhkan AI agent daripada RAG biasa?"
+    },
+    options: [
+      { en: "An agent can plan steps and call external tools", id: "Agent dapat merencanakan langkah dan memanggil tool eksternal" },
+      { en: "An agent retrains foundation model weights live", id: "Agent melatih ulang bobot foundation model secara langsung" },
+      { en: "An agent removes the need for access guardrails", id: "Agent menghilangkan kebutuhan akan guardrail akses" },
+      { en: "An agent replaces vectors with fixed SQL rules", id: "Agent mengganti vektor dengan aturan SQL tetap" }
+    ],
+    answer: 0,
+    why: {
+      en: "Plain RAG retrieves relevant text passages to ground generated answers, but it does not execute actions. An AI agent adds planning and external tool invocation so the application can reset passwords and create tickets.",
+      id: "RAG biasa mengambil potongan teks relevan untuk mendasari jawaban, tetapi tidak mengeksekusi tindakan. AI agent menambahkan perencanaan langkah dan pemanggilan tool eksternal agar aplikasi dapat mereset kata sandi dan membuat tiket."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "AI agents orchestrate reasoning and tool calls at runtime rather than retraining model weights on live requests.", id: "AI agent mengorkestrasi penalaran dan pemanggilan tool saat runtime, bukan melatih ulang bobot model secara langsung." },
+      { en: "Autonomous actions actually make strict access permissions and guardrails even more important, not unnecessary.", id: "Tindakan otonom justru membuat kontrol izin akses dan guardrail makin penting, bukan dihilangkan." },
+      { en: "Agents can still use vector retrieval alongside tools; they do not replace embeddings with fixed SQL rules.", id: "Agent tetap bisa memakai pencarian vektor bersama tool dan tidak mengganti embedding dengan aturan SQL tetap." }
+    ],
+    keywords: [
+      ["answer policy questions from manuals", "menjawab pertanyaan kebijakan dari panduan", "Tugas baca dokumen cukup dengan RAG biasa"],
+      ["reset user passwords and create support tickets", "reset kata sandi dan buat tiket dukungan", "Eksekusi aksi di sistem luar -> AI agent"]
+    ],
+    tip: {
+      en: "Answer from documents -> RAG | Plan multi-step work and execute actions via APIs -> AI agent",
+      id: "Menjawab dari dokumen -> RAG | Merencanakan langkah dan mengeksekusi aksi lewat API -> AI agent"
+    },
+    source: "https://aws.amazon.com/what-is/ai-agents/"
+  },
+  {
+    id: "ag-22",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "When adapting a foundation model for a business application, which sequence orders customization approaches from LOWEST to HIGHEST cost and operational complexity?",
+      id: "Saat mengadaptasi foundation model untuk aplikasi bisnis, urutan mana yang menyusun pendekatan kustomisasi dari biaya dan kompleksitas operasional TERENDAH ke TERTINGGI?"
+    },
+    options: [
+      { en: "Fine-tuning, prompt engineering, RAG, continued pre-training", id: "Fine-tuning, prompt engineering, RAG, continued pre-training" },
+      { en: "Prompt engineering, RAG, fine-tuning, continued pre-training", id: "Prompt engineering, RAG, fine-tuning, continued pre-training" },
+      { en: "RAG, continued pre-training, prompt engineering, fine-tuning", id: "RAG, continued pre-training, prompt engineering, fine-tuning" },
+      { en: "Continued pre-training, fine-tuning, RAG, prompt engineering", id: "Continued pre-training, fine-tuning, RAG, prompt engineering" }
+    ],
+    answer: 1,
+    why: {
+      en: "Prompt engineering is the fastest and least expensive method because it requires no extra infrastructure or training. RAG adds a retrieval pipeline, fine-tuning updates weights on labeled pairs, and continued pre-training requires the largest unlabeled datasets and compute.",
+      id: "Prompt engineering paling cepat dan murah karena tanpa infrastruktur atau pelatihan tambahan. RAG menambah pipeline retrieval, fine-tuning memperbarui bobot memakai data berlabel, dan continued pre-training membutuhkan dataset tak berlabel serta komputasi terbesar."
+    },
+    wrong: [
+      { en: "Fine-tuning updates model weights and costs far more than prompt engineering or RAG, so it should not come first.", id: "Fine-tuning memperbarui bobot model sehingga jauh lebih mahal dibanding prompt engineering atau RAG." },
+      { en: "", id: "" },
+      { en: "Continued pre-training is the most resource-intensive approach listed and should come last rather than second.", id: "Continued pre-training adalah pendekatan paling berat secara sumber daya sehingga berada di urutan terakhir, bukan kedua." },
+      { en: "This sequence reverses the true order from highest cost and complexity down to lowest.", id: "Urutan ini terbalik, dari biaya dan kompleksitas tertinggi ke terendah." }
+    ],
+    keywords: [
+      ["LOWEST to HIGHEST cost and operational complexity", "biaya dan kompleksitas terendah ke tertinggi", "Urutan mulai dari tanpa training sampai training terbesar"],
+      ["adapting a foundation model", "mengadaptasi foundation model", "Prompt engineering -> RAG -> Fine-tuning -> Continued pre-training"]
+    ],
+    tip: {
+      en: "Lowest to highest customization cost -> Prompt engineering < RAG < Fine-tuning < Continued pre-training",
+      id: "Biaya kustomisasi terendah ke tertinggi -> Prompt engineering < RAG < Fine-tuning < Continued pre-training"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+    id: "ag-23",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "In a Retrieval-Augmented Generation (RAG) application, what is the primary role of a vector store?",
+      id: "Dalam aplikasi Retrieval-Augmented Generation (RAG), apa peran utama dari sebuah vector store?"
+    },
+    options: [
+      { en: "Hosting foundation model weights for text generation", id: "Menghosting bobot foundation model untuk pembuatan teks" },
+      { en: "Managing versioned prompt templates for applications", id: "Mengelola versi templat prompt untuk aplikasi" },
+      { en: "Indexing and searching embeddings by semantic similarity", id: "Mengindeks dan mencari embedding berdasarkan kemiripan makna" },
+      { en: "Filtering harmful language from generated responses", id: "Menyaring bahasa berbahaya dari respons yang dihasilkan" }
+    ],
+    answer: 2,
+    why: {
+      en: "A vector store indexes numerical vector embeddings of document chunks and performs fast similarity searches so a RAG pipeline can retrieve the most semantically relevant passages for a user's query.",
+      id: "Vector store mengindeks embedding vektor numerik dari potongan dokumen dan melakukan pencarian kemiripan dengan cepat agar pipeline RAG dapat mengambil bagian teks yang paling relevan secara makna untuk pertanyaan pengguna."
+    },
+    wrong: [
+      { en: "Foundation model weights are hosted on inference services such as Amazon Bedrock or Amazon SageMaker AI, not inside a vector store.", id: "Bobot foundation model dijalankan di layanan inference seperti Amazon Bedrock atau SageMaker AI, bukan di vector store." },
+      { en: "Versioned prompt templates are managed by tools like Amazon Bedrock Prompt Management rather than a vector store.", id: "Versi templat prompt dikelola oleh fitur seperti Bedrock Prompt Management, bukan vector store." },
+      { en: "", id: "" },
+      { en: "Content safety filtering is handled by safeguards such as Amazon Bedrock Guardrails rather than the vector store.", id: "Penyaringan konten berbahaya ditangani oleh Amazon Bedrock Guardrails, bukan vector store." }
+    ],
+    keywords: [
+      ["Retrieval-Augmented Generation (RAG)", "aplikasi RAG", "Mengambil konteks relevan sebelum model menjawab"],
+      ["primary role of a vector store", "peran utama vector store", "Simpan dan cari vektor -> Indexing and searching embeddings by semantic similarity"]
+    ],
+    tip: {
+      en: "Vector store in RAG -> Stores document embeddings and finds semantically similar passages fast",
+      id: "Vector store di RAG -> Menyimpan embedding dokumen dan mencari bagian teks paling mirip maknanya"
+    },
+    source: "https://aws.amazon.com/what-is/vector-databases/"
+  },
+  {
+    id: "ag-24",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A team tuning a RAG pipeline notices that tiny document slices miss surrounding details, whereas oversized slices pull in unrelated text that dilutes the prompt. What trade-off is the team balancing?",
+      id: "Sebuah tim yang menyetel pipeline RAG menyadari bahwa potongan dokumen terlalu kecil kehilangan detail sekitar, sedangkan potongan terlalu besar membawa teks tidak relevan yang mengencerkan prompt. Trade-off apa yang sedang diseimbangkan tim?"
+    },
+    options: [
+      { en: "Lower model parameter count versus larger context windows", id: "Jumlah parameter model lebih kecil versus context window lebih besar" },
+      { en: "Higher prompt temperature versus stricter token limits", id: "Temperature prompt lebih tinggi versus batas token lebih ketat" },
+      { en: "Faster supervised fine-tuning versus domain pre-training", id: "Supervised fine-tuning lebih cepat versus pre-training domain" },
+      { en: "Focused retrieval precision versus preserving context", id: "Ketepatan pencarian yang terfokus versus menjaga konteks sekitar" }
+    ],
+    answer: 3,
+    why: {
+      en: "Choosing chunk size in RAG balances focused retrieval precision against preserving surrounding context. Smaller chunks match narrow facts precisely but can lose context, while larger chunks retain broader meaning at the risk of adding noise.",
+      id: "Memilih ukuran chunk pada RAG menyeimbangkan ketepatan pencarian yang terfokus dengan menjaga konteks sekitar. Chunk kecil sangat presisi tetapi rawan kehilangan konteks, sedangkan chunk besar menjaga makna lebih utuh namun berisiko membawa teks tidak relevan."
+    },
+    wrong: [
+      { en: "Chunking splits source documents before indexing and does not change a model's parameter count or context window capacity.", id: "Chunking memecah dokumen sumber sebelum diindeks dan tidak mengubah jumlah parameter atau ukuran context window model." },
+      { en: "Temperature and output token limits control text generation sampling rather than how documents are sliced during ingestion.", id: "Temperature dan batas token mengatur sampling generasi teks, bukan cara dokumen dipotong saat ingestion." },
+      { en: "Fine-tuning and continued pre-training modify model weights rather than tuning RAG chunk boundaries.", id: "Fine-tuning dan continued pre-training mengubah bobot model, bukan menyetel ukuran potongan RAG." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["tiny document slices miss surrounding details", "potongan terlalu kecil kehilangan detail sekitar", "Chunk terlalu kecil mengorbankan konteks"],
+      ["oversized slices pull in unrelated text", "potongan terlalu besar membawa teks tidak relevan", "Chunk terlalu besar menurunkan fokus pencarian"]
+    ],
+    tip: {
+      en: "Smaller RAG chunks -> more focused match, less surrounding context | Larger chunks -> fuller context, more noise",
+      id: "Chunk RAG kecil -> pencarian lebih fokus, konteks sempit | Chunk besar -> konteks lebih utuh, lebih banyak noise"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking-parsing.html"
+  },
+  {
+    id: "ag-25",
+    domain: 3,
+    task: "3.1",
+    q: {
+      en: "A customer team wants a foundation model to rewrite short draft emails submitted by staff into a polite, concise tone without referencing any private internal records. Which approach is MOST appropriate?",
+      id: "Sebuah tim layanan pelanggan ingin foundation model menulis ulang draf email singkat dari staf menjadi nada yang sopan dan ringkas tanpa merujuk catatan internal pribadi mana pun. Pendekatan mana yang PALING tepat?"
+    },
+    options: [
+      { en: "Direct prompt engineering without retrieval", id: "Prompt engineering langsung tanpa retrieval" },
+      { en: "A RAG pipeline backed by a vector database", id: "Pipeline RAG yang didukung vector database" },
+      { en: "Continued pre-training on company archives", id: "Continued pre-training pada arsip perusahaan" },
+      { en: "Multi-agent orchestration across APIs", id: "Orkestrasi multi-agent lintas API" }
+    ],
+    answer: 0,
+    why: {
+      en: "Because all needed input text is already provided in the draft email and no external or private facts need to be looked up, direct prompt engineering solves the task cleanly without the cost or complexity of RAG.",
+      id: "Karena seluruh teks yang diperlukan sudah tersedia di draf email dan tidak ada fakta pribadi atau eksternal yang perlu dicari, prompt engineering langsung menyelesaikan tugas ini secara sederhana tanpa biaya dan kerumitan RAG."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "RAG adds indexing and retrieval overhead that is unnecessary when no external documents need to be searched.", id: "RAG menambah kompleksitas indeks dan pencarian yang tidak perlu ketika tidak ada dokumen eksternal yang dirujuk." },
+      { en: "Continued pre-training is costly and intended for teaching specialized domain vocabulary from massive unlabeled corpora.", id: "Continued pre-training sangat mahal dan ditujukan untuk melatih kosakata bidang khusus dari korpus besar tanpa label." },
+      { en: "Multi-agent orchestration is designed for complex multi-step actions across external systems rather than rewriting one short email.", id: "Orkestrasi multi-agent ditujukan untuk aksi multi-langkah di sistem eksternal, bukan sekadar merapikan satu email singkat." }
+    ],
+    keywords: [
+      ["rewrite short draft emails submitted by staff", "tulis ulang draf email singkat", "Semua informasi sudah ada di input pengguna"],
+      ["without referencing any private internal records", "tanpa merujuk catatan internal pribadi", "Tidak butuh pencarian eksternal -> Direct prompt engineering"]
+    ],
+    tip: {
+      en: "All context is in the user's input + no external knowledge lookup needed -> Direct prompt engineering (skip RAG)",
+      id: "Semua teks sudah ada di input + tanpa cari dokumen luar -> Prompt engineering langsung (tidak perlu RAG)"
+    },
+    source: "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+  },
+  {
+    id: "ag-26",
+    domain: 3,
+    task: "3.2",
+    q: {
+      en: "A marketing team sends a vague request asking an LLM to write a launch announcement, and receives generic text in the wrong tone for its buyers. Which prompt engineering practice MOST directly improves output relevance?",
+      id: "Sebuah tim pemasaran mengirim permintaan samar yang meminta LLM menulis pengumuman peluncuran, lalu menerima teks generik dengan nada yang kurang tepat bagi pembelinya. Praktik prompt engineering mana yang PALING langsung meningkatkan relevansi output?"
+    },
+    options: [
+      { en: "Raising temperature to broaden word randomness", id: "Menaikkan temperature untuk memperluas keacakan kata" },
+      { en: "Adding clear instructions, audience, and format", id: "Menambahkan instruksi jelas, target audiens, dan format" },
+      { en: "Placing a stop sequence at the start of input", id: "Menaruh stop sequence di awal teks input" },
+      { en: "Removing system instructions to save tokens", id: "Menghapus instruksi sistem untuk menghemat token" }
+    ],
+    answer: 1,
+    why: {
+      en: "Providing specific instructions, target audience context, desired tone, and output format constraints gives the model clear guidance so its response matches business expectations.",
+      id: "Memberikan instruksi spesifik, konteks audiens sasaran, nada yang diinginkan, dan batasan format output memberi arahan jelas bagi model agar hasilnya sesuai kebutuhan bisnis."
+    },
+    wrong: [
+      { en: "Raising temperature makes word selection more random and creative, which does not tell the model who the buyers are or what tone to use.", id: "Menaikkan temperature membuat pemilihan kata lebih acak, tidak memberi tahu model siapa pembelinya atau nada apa yang diminta." },
+      { en: "", id: "" },
+      { en: "A stop sequence halts generation when a chosen marker appears in the output rather than clarifying vague requirements.", id: "Stop sequence menghentikan generasi teks saat penanda tertentu muncul, bukan memperjelas permintaan yang samar." },
+      { en: "Removing system instructions strips away helpful role and tone guidance, making outputs even more generic.", id: "Menghapus instruksi sistem menghilangkan panduan peran dan nada sehingga hasil justru makin generik." }
+    ],
+    keywords: [
+      ["vague request", "permintaan yang samar", "Kurang konteks dan spesifikasi di prompt"],
+      ["generic text in the wrong tone for its buyers", "teks generik dengan nada keliru", "Perbaiki dengan -> Adding clear instructions, audience, and format"]
+    ],
+    tip: {
+      en: "Vague prompt giving generic off-tone replies -> Add specific instructions, audience context, and format constraints",
+      id: "Prompt samar menghasilkan teks generik -> Tambahkan instruksi spesifik, konteks audiens, dan format output"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+  },
+  {
+    id: "ag-27",
+    domain: 3,
+    task: "3.2",
+    q: {
+      en: "A developer embeds confidential pricing rules directly inside a public chatbot's hidden template, and crafted user inputs cause the model to repeat those rules verbatim. Which security risk occurred?",
+      id: "Seorang developer menanamkan aturan harga rahasia langsung di dalam templat tersembunyi chatbot publik, lalu input pengguna yang direkayasa membuat model mengulangi aturan tersebut kata demi kata. Risiko keamanan mana yang terjadi?"
+    },
+    options: [
+      { en: "Training data poisoning", id: "Training data poisoning" },
+      { en: "Live input data drift", id: "Live input data drift" },
+      { en: "System prompt exposure", id: "System prompt exposure" },
+      { en: "Output token truncation", id: "Output token truncation" }
+    ],
+    answer: 2,
+    why: {
+      en: "System prompt exposure (prompt leakage) occurs when adversarial user inputs trick a model into revealing hidden template instructions or embedded business rules. Sensitive secrets should never be stored inside prompts.",
+      id: "System prompt exposure (kebocoran prompt) terjadi saat input pengguna yang direkayasa memancing model mengungkap instruksi templat tersembunyi atau aturan bisnis di dalamnya. Rahasia sensitif tidak boleh disimpan di dalam prompt."
+    },
+    wrong: [
+      { en: "Training data poisoning manipulates records before model training rather than extracting hidden template instructions at runtime.", id: "Training data poisoning memanipulasi data sebelum pelatihan model, bukan mengekstrak instruksi templat saat runtime." },
+      { en: "Live input data drift reflects natural shifts in real-world data distributions over time rather than revealing secret instructions.", id: "Data drift mencerminkan pergeseran alami pola data di dunia nyata, bukan terbongkarnya instruksi rahasia." },
+      { en: "", id: "" },
+      { en: "Output token truncation cuts off long responses at a token ceiling rather than disclosing confidential template text.", id: "Output token truncation memotong balasan panjang saat mencapai batas token, bukan membocorkan teks templat rahasia." }
+    ],
+    keywords: [
+      ["confidential pricing rules directly inside a public chatbot's hidden template", "aturan rahasia di templat tersembunyi chatbot", "Instruksi tersembunyi berisiko bocor"],
+      ["repeat those rules verbatim", "mengulangi aturan kata demi kata", "Terbongkarnya templat sistem -> System prompt exposure"]
+    ],
+    tip: {
+      en: "Hidden template rules revealed by crafted user inputs -> System prompt exposure (never put secrets in prompts)",
+      id: "Aturan templat tersembunyi terbongkar oleh input pengguna -> System prompt exposure (jangan taruh rahasia di prompt)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+  },
+  {
+    id: "ag-28",
+    domain: 3,
+    task: "3.3",
+    q: {
+      en: "A team prepares labeled examples to customize a foundation model for medical billing notes, but the file contains duplicate rows, messy formatting, and wrong target summaries. What is the MOST likely outcome of fine-tuning on this dataset?",
+      id: "Sebuah tim menyiapkan contoh berlabel untuk mengkustomisasi foundation model bagi catatan tagihan medis, tetapi berkas tersebut berisi baris duplikat, format berantakan, dan ringkasan target yang keliru. Dampak apa yang PALING mungkin terjadi jika fine-tuning dilakukan pada dataset ini?"
+    },
+    options: [
+      { en: "The model automatically detects and drops bad records", id: "Model otomatis mendeteksi dan membuang data buruk" },
+      { en: "Fine-tuning lowers inference latency automatically", id: "Fine-tuning otomatis menurunkan latensi inference" },
+      { en: "The model ignores errors and keeps base behavior", id: "Model mengabaikan kesalahan dan mempertahankan perilaku dasar" },
+      { en: "The customized model learns and repeats those errors", id: "Model yang dikustomisasi mempelajari dan mengulang kesalahan tersebut" }
+    ],
+    answer: 3,
+    why: {
+      en: "Fine-tuning directly adjusts model weights to imitate the provided training examples. Low-quality, duplicated, or inaccurate examples degrade model reliability because the model learns and reproduces those mistakes.",
+      id: "Fine-tuning langsung menyesuaikan bobot model agar meniru contoh latih yang diberikan. Contoh berkualitas rendah, duplikat, atau keliru menurunkan keandalan karena model akan mempelajari dan mengulang kesalahan tersebut."
+    },
+    wrong: [
+      { en: "Fine-tuning jobs do not automatically identify which domain billing summaries are medically incorrect.", id: "Proses fine-tuning tidak otomatis mengenali ringkasan tagihan medis mana yang keliru secara substansi." },
+      { en: "Fine-tuning changes model behavior rather than shrinking architecture size to lower latency automatically.", id: "Fine-tuning mengubah perilaku model, bukan mengecilkan arsitektur untuk menurunkan latensi secara otomatis." },
+      { en: "Because weight updates fit the supplied examples, wrong target summaries actively pull outputs away from good base behavior.", id: "Karena bobot disesuaikan dengan contoh yang diberikan, ringkasan target yang salah justru menarik output menjauh dari perilaku baik." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["duplicate rows, messy formatting, and wrong target summaries", "baris duplikat, format berantakan, ringkasan target keliru", "Kualitas data latih buruk"],
+      ["outcome of fine-tuning on this dataset", "dampak fine-tuning pada dataset ini", "Garbage in, garbage out -> The customized model learns and repeats those errors"]
+    ],
+    tip: {
+      en: "Clean, accurate, curated examples are vital for fine-tuning -> poor data makes the model learn and repeat errors",
+      id: "Data bersih dan akurat sangat penting untuk fine-tuning -> data buruk membuat model belajar dan mengulang kesalahan"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+    id: "ag-29",
+    domain: 3,
+    task: "3.3",
+    q: {
+      en: "A support team building a Q&A assistant over frequently updated product manuals plans to immediately fine-tune a foundation model. According to AWS guidance, which lower-cost approach should the team evaluate FIRST?",
+      id: "Sebuah tim dukungan yang membangun asisten tanya-jawab atas panduan produk yang sering diperbarui berencana langsung melakukan fine-tuning pada foundation model. Menurut panduan AWS, pendekatan berbiaya lebih rendah mana yang harus dievaluasi tim PERTAMA KALI?"
+    },
+    options: [
+      { en: "Prompt engineering and RAG with the base model", id: "Prompt engineering dan RAG memakai base model" },
+      { en: "Continued pre-training on all past support logs", id: "Continued pre-training pada seluruh log dukungan lama" },
+      { en: "Training a brand-new model from scratch on GPUs", id: "Melatih model baru dari nol memakai GPU" },
+      { en: "Model distillation before validating accuracy", id: "Model distillation sebelum memvalidasi akurasi" }
+    ],
+    answer: 0,
+    why: {
+      en: "AWS guidance recommends starting with prompt engineering and RAG on a base model before investing in fine-tuning, especially when source manuals change frequently and need up-to-date retrieval without repeated retraining.",
+      id: "Panduan AWS menyarankan memulai dari prompt engineering dan RAG pada base model sebelum berinvestasi pada fine-tuning, terutama saat panduan produk sering berubah dan butuh pengambilan informasi terkini tanpa melatih ulang terus-menerus."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Continued pre-training is more expensive and complex than fine-tuning and does not keep up with frequently updated manuals.", id: "Continued pre-training lebih mahal dan kompleks daripada fine-tuning serta tidak cocok untuk panduan yang sering berubah." },
+      { en: "Training a foundation model from scratch carries the highest cost, data requirement, and engineering risk.", id: "Melatih foundation model dari nol memiliki biaya, kebutuhan data, dan risiko rekayasa paling tinggi." },
+      { en: "Model distillation optimizes an already-proven large model into a smaller one rather than serving as the first step for dynamic manuals.", id: "Model distillation mengoptimalkan model besar yang sudah terbukti menjadi model lebih kecil, bukan langkah awal untuk panduan dinamis." }
+    ],
+    keywords: [
+      ["frequently updated product manuals", "panduan produk yang sering diperbarui", "Data berubah rutin cocok dengan RAG"],
+      ["lower-cost approach should the team evaluate FIRST", "pendekatan lebih hemat dievaluasi pertama kali", "Mulai dari -> Prompt engineering and RAG with the base model"]
+    ],
+    tip: {
+      en: "Always evaluate prompt engineering and RAG BEFORE fine-tuning, especially for frequently changing documents",
+      id: "Selalu uji prompt engineering dan RAG SEBELUM fine-tuning, khususnya untuk dokumen yang sering berubah"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+    id: "ag-30",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "A team evaluating a RAG assistant wants to determine whether weak answers stem from fetching irrelevant passages or from the model misusing relevant passages. Which two dimensions should the evaluation separate?",
+      id: "Sebuah tim yang mengevaluasi asisten RAG ingin menentukan apakah jawaban lemah berasal dari pengambilan bagian teks yang tidak relevan atau dari model yang salah memanfaatkan bagian teks relevan. Dua dimensi mana yang harus dipisahkan dalam evaluasi?"
+    },
+    options: [
+      { en: "Training loss decay and model parameter count", id: "Penurunan training loss dan jumlah parameter model" },
+      { en: "Retrieval quality and answer generation quality", id: "Kualitas retrieval dan kualitas generasi jawaban" },
+      { en: "Prompt cache hit rate and endpoint concurrency", id: "Rasio hit prompt cache dan konkurensi endpoint" },
+      { en: "Vocabulary size and maximum stop sequence count", id: "Ukuran kosakata dan batas jumlah stop sequence" }
+    ],
+    answer: 1,
+    why: {
+      en: "Effective RAG evaluation isolates retrieval quality (did the retriever find the right relevant passages?) from response generation quality (did the model answer accurately and faithfully using those passages?).",
+      id: "Evaluasi RAG yang efektif memisahkan kualitas retrieval (apakah sistem mengambil bagian dokumen yang tepat?) dari kualitas generasi jawaban (apakah model menjawab akurat dan setia pada bagian tersebut?)."
+    },
+    wrong: [
+      { en: "Training loss and parameter count describe base model training rather than diagnosing RAG retrieval versus generation failures.", id: "Training loss dan jumlah parameter terkait pelatihan model dasar, bukan diagnosis masalah retrieval vs generasi pada RAG." },
+      { en: "", id: "" },
+      { en: "Prompt cache hit rate and concurrency measure runtime efficiency rather than retrieval relevance or answer faithfulness.", id: "Rasio prompt cache dan konkurensi mengukur efisiensi runtime, bukan relevansi retrieval atau ketepatan jawaban." },
+      { en: "Vocabulary size and stop sequences are tokenizer and generation settings, not the two stages of a RAG pipeline.", id: "Ukuran kosakata dan stop sequence adalah pengaturan teknis model, bukan dua tahap evaluasi RAG." }
+    ],
+    keywords: [
+      ["fetching irrelevant passages", "mengambil bagian teks tidak relevan", "Dimensi pertama -> Retrieval quality"],
+      ["model misusing relevant passages", "model salah memanfaatkan bagian relevan", "Dimensi kedua -> Answer generation quality"]
+    ],
+    tip: {
+      en: "Diagnosing RAG failures -> Evaluate retrieval quality separately from answer generation quality",
+      id: "Mendiagnosis kegagalan RAG -> Pisahkan evaluasi kualitas retrieval dan kualitas generasi jawaban"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+  },
+  {
+    id: "ag-31",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "A retail company tests an AI agent that checks warehouse stock and issues customer refunds through backend APIs. Beyond checking response fluency, what should the team measure to verify reliable operation?",
+      id: "Sebuah perusahaan ritel menguji AI agent yang memeriksa stok gudang dan memproses pengembalian dana pelanggan melalui API backend. Selain memeriksa kelancaran bahasa balasan, apa yang harus diukur tim untuk memastikan operasi yang andal?"
+    },
+    options: [
+      { en: "Perplexity on unlabeled public text corpora", id: "Perplexity pada korpus teks publik tanpa label" },
+      { en: "Surface n-gram overlap using BLEU metrics", id: "Kecocokan n-gram permukaan memakai metrik BLEU" },
+      { en: "Task completion and accurate tool selection", id: "Penyelesaian tugas dan ketepatan pemilihan tool" },
+      { en: "Embedding vector dimension count in storage", id: "Jumlah dimensi vektor embedding di penyimpanan" }
+    ],
+    answer: 2,
+    why: {
+      en: "Evaluating an AI agent goes beyond text fluency: teams must verify whether the agent successfully completes end-to-end user goals and selects the right tools with accurate arguments.",
+      id: "Evaluasi AI agent melampaui kelancaran teks: tim harus memastikan apakah agent berhasil menyelesaikan tujuan pengguna secara tuntas dan memilih tool yang tepat dengan argumen akurat."
+    },
+    wrong: [
+      { en: "Perplexity measures next-token prediction uncertainty on text and cannot verify whether refund or stock APIs were called properly.", id: "Perplexity hanya mengukur ketidakpastian prediksi token teks, tidak memeriksa apakah API stok dan refund dipanggil dengan benar." },
+      { en: "BLEU checks word overlap against reference translations rather than testing multi-step task execution or API selection.", id: "BLEU menilai kemiripan kata dengan terjemahan referensi, bukan keberhasilan tugas multi-langkah atau pemilihan tool." },
+      { en: "", id: "" },
+      { en: "Embedding vector dimension count is a storage schema choice, not a measure of agent operational reliability.", id: "Jumlah dimensi vektor embedding adalah pilihan skema penyimpanan, bukan metrik keandalan operasi agent." }
+    ],
+    keywords: [
+      ["checks warehouse stock and issues customer refunds through backend APIs", "cek stok dan proses refund lewat API backend", "Agent mengeksekusi aksi multi-langkah"],
+      ["Beyond checking response fluency", "selain kelancaran bahasa balasan", "Ukur -> Task completion and accurate tool selection"]
+    ],
+    tip: {
+      en: "Evaluating AI agents -> Measure end-to-end task completion and accurate tool selection, not just text fluency",
+      id: "Evaluasi AI agent -> Ukur keberhasilan penyelesaian tugas dan ketepatan pemilihan tool, bukan hanya kelancaran teks"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+  },
+  {
+    id: "ag-32",
+    domain: 3,
+    task: "3.4",
+    q: {
+      en: "A hospitality brand tests a concierge chatbot on 150 curated VIP conversations to judge whether replies feel warm and culturally appropriate. Why should the team include human evaluators rather than relying only on ROUGE or BLEU?",
+      id: "Sebuah merek perhotelan menguji chatbot concierge pada 150 percakapan VIP pilihan untuk menilai apakah balasannya terasa hangat dan sesuai budaya setempat. Mengapa tim harus menyertakan penilai manusia daripada hanya mengandalkan ROUGE atau BLEU?"
+    },
+    options: [
+      { en: "Automatic metrics require fine-tuning before scoring", id: "Metrik otomatis memerlukan fine-tuning sebelum penilaian" },
+      { en: "Human reviewers remove the need for scoring criteria", id: "Penilai manusia menghilangkan kebutuhan kriteria penilaian" },
+      { en: "ROUGE and BLEU only measure response latency and cost", id: "ROUGE dan BLEU hanya mengukur latensi dan biaya respons" },
+      { en: "Word-overlap scores miss subjective tone and nuance", id: "Skor kemiripan kata melewatkan nada subjektif dan nuansa" }
+    ],
+    answer: 3,
+    why: {
+      en: "Automatic overlap metrics like ROUGE and BLEU compare surface n-grams against reference text, so they miss subjective qualities such as warmth, empathy, brand voice, and cultural appropriateness that human evaluators can judge reliably.",
+      id: "Metrik kecocokan kata otomatis seperti ROUGE dan BLEU hanya membandingkan n-gram permukaan terhadap teks referensi, sehingga melewatkan kualitas subjektif seperti kehangatan, empati, gaya merek, dan kesesuaian budaya yang bisa dinilai manusia."
+    },
+    wrong: [
+      { en: "Automatic text metrics run directly on model outputs and reference answers without requiring fine-tuning first.", id: "Metrik teks otomatis langsung dijalankan pada output model dan jawaban referensi tanpa perlu fine-tuning terlebih dahulu." },
+      { en: "Human evaluations still rely on clear scoring rubrics so reviewers rate tone and appropriateness consistently.", id: "Evaluasi manusia tetap membutuhkan rubrik penilaian jelas agar para penilai menilai nada secara konsisten." },
+      { en: "ROUGE and BLEU measure text overlap against references, not operational metrics such as latency or cost.", id: "ROUGE dan BLEU mengukur kecocokan teks terhadap referensi, bukan latensi atau biaya operasional." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["150 curated VIP conversations", "150 percakapan VIP pilihan", "Ukuran kecil cocok untuk tinjauan manusia"],
+      ["warm and culturally appropriate", "hangat dan sesuai budaya", "Nuansa subjektif luput dari ROUGE/BLEU -> Human evaluators"]
+    ],
+    tip: {
+      en: "Subjective brand tone, empathy, and cultural nuance -> Include human evaluation (ROUGE/BLEU miss nuance)",
+      id: "Nada subjektif, empati, dan nuansa budaya -> Libatkan evaluasi manusia (ROUGE/BLEU melewatkan nuansa)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+  },
   {
     id: "aq-m01",
     domain: 1,
