@@ -5,655 +5,675 @@ window.SOA_QUESTIONS = [
     id: 'soa-d1-01',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html',
     q: {
-      en: 'A CloudOps engineer manages 80 Amazon EC2 Linux instances in an Auto Scaling group and needs to monitor OS-level memory utilization, disk space usage, and application log files centrally in Amazon CloudWatch. Which approach is the MOST operationally efficient?',
-      id: 'Seorang CloudOps engineer mengelola 80 instance Amazon EC2 Linux di dalam Auto Scaling group dan perlu memantau pemakaian memori level OS, ruang disk, serta file log aplikasi secara terpusat di Amazon CloudWatch. Pendekatan mana yang PALING efisien secara operasional?'
+      en: 'A CloudOps engineer manages 80 Amazon EC2 Linux instances in an Auto Scaling group and needs to track guest OS memory usage, disk space, and application logs centrally in Amazon CloudWatch. Which approach has the LEAST operational overhead?',
+      id: 'Seorang CloudOps engineer mengelola 80 instance Amazon EC2 Linux dalam satu Auto Scaling group dan perlu memantau pemakaian memori OS, ruang disk, serta log aplikasi secara terpusat di Amazon CloudWatch. Pendekatan mana yang punya beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Install the CloudWatch agent on the AMI, store the agent configuration in AWS Systems Manager Parameter Store, and attach an IAM role with CloudWatchAgentServerPolicy.', id: 'Pasang CloudWatch agent di AMI, simpan konfigurasi agen di AWS Systems Manager Parameter Store, dan pasang IAM role dengan CloudWatchAgentServerPolicy.' },
-      { en: 'Enable CloudWatch detailed monitoring on the EC2 instances and view memory and disk metrics directly in the EC2 console.', id: 'Aktifkan CloudWatch detailed monitoring pada instance EC2 lalu lihat metrik memori dan disk langsung di konsol EC2.' },
-      { en: 'Schedule a cron job on each EC2 instance to push memory and disk metrics to CloudWatch using hardcoded IAM access keys.', id: 'Jadwalkan cron job di tiap instance EC2 untuk mengirim metrik memori dan disk ke CloudWatch memakai IAM access keys yang di-hardcode.' },
-      { en: 'Enable VPC Flow Logs for the EC2 subnets and parse memory utilization events using Amazon Athena.', id: 'Aktifkan VPC Flow Logs untuk subnet EC2 lalu parsing event pemakaian memori memakai Amazon Athena.' }
+      { en: 'Bake the CloudWatch agent into the AMI, store its config in SSM Parameter Store, and attach an IAM role.', id: 'Pasang CloudWatch agent di AMI, simpan konfigurasinya di SSM Parameter Store, lalu tempelkan IAM role.' },
+      { en: 'Enable CloudWatch detailed monitoring on the launch template and review OS memory and disk charts in the EC2 console.', id: 'Aktifkan CloudWatch detailed monitoring pada launch template lalu tinjau grafik memori dan disk OS di konsol EC2.' },
+      { en: 'Run a cron script on every EC2 instance to call PutMetricData every minute using a shared IAM user access key.', id: 'Jalankan skrip cron di setiap instance EC2 untuk memanggil PutMetricData tiap menit memakai access key IAM user bersama.' },
+      { en: 'Turn on Amazon VPC Flow Logs for the EC2 subnets and run scheduled Amazon Athena queries for OS memory metrics.', id: 'Aktifkan Amazon VPC Flow Logs di subnet EC2 lalu jalankan kueri Amazon Athena terjadwal untuk metrik memori OS.' }
     ],
     answer: 0,
     why: {
-      en: 'Memory and disk utilization are guest OS-level metrics that the EC2 hypervisor cannot see by default. Installing the unified CloudWatch agent and storing its JSON config in SSM Parameter Store lets Auto Scaling instances fetch a consistent configuration automatically using an IAM role.',
-      id: 'Pemakaian memori dan disk adalah metrik level OS tamu yang tidak terlihat oleh hypervisor secara default. Memasang CloudWatch agent dan menyimpan konfigurasinya di SSM Parameter Store membuat seluruh instance di Auto Scaling otomatis mengambil konfigurasi seragam dengan IAM role.'
+      en: 'Guest OS memory, disk utilization, and local log files are invisible to the EC2 hypervisor. Baking the unified CloudWatch agent into the AMI, storing its JSON config centrally in Systems Manager Parameter Store, and attaching an IAM role with CloudWatchAgentServerPolicy keeps Auto Scaling instances consistent automatically.',
+      id: 'Memori OS, ruang disk, dan file log lokal tidak terlihat oleh hypervisor EC2. Memasang CloudWatch agent di AMI, menyimpan konfigurasinya di Systems Manager Parameter Store, dan memasang IAM role dengan CloudWatchAgentServerPolicy menjaga seluruh armada Auto Scaling tetap seragam otomatis.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Detailed monitoring only increases default EC2 metric frequency from 5 minutes to 1 minute; it still does not collect guest OS memory or disk space metrics.', id: 'Detailed monitoring hanya mempercepat frekuensi metrik bawaan EC2 dari 5 menit jadi 1 menit, tetap tidak mengumpulkan metrik memori atau disk OS.' },
-      { en: 'Custom cron scripts with hardcoded IAM access keys create security risks and heavy maintenance overhead compared to the unified CloudWatch agent with an IAM role.', id: 'Skrip cron kustom dengan access key yang di-hardcode berisiko keamanan tinggi dan repot dirawat dibanding CloudWatch agent dengan IAM role.' },
-      { en: 'VPC Flow Logs only capture IP network traffic metadata, not operating system memory or disk metrics.', id: 'VPC Flow Logs hanya mencatat metadata lalu lintas jaringan IP, bukan metrik memori atau disk sistem operasi.' }
+      { en: 'Detailed monitoring only reduces default hypervisor metric intervals from 5 minutes to 1 minute; it never reports guest OS memory or disk space.', id: 'Detailed monitoring hanya mempercepat interval metrik hypervisor dari 5 menit ke 1 menit, tetap tidak mengumpulkan memori atau disk OS.' },
+      { en: 'Maintaining custom cron scripts and shared static IAM access keys adds security risk and ongoing scripting overhead.', id: 'Merawat skrip cron kustom dan access key statis bersama menambah risiko keamanan serta beban pemeliharaan.' },
+      { en: 'VPC Flow Logs capture IP traffic metadata only, not operating system memory or application log files.', id: 'VPC Flow Logs hanya merekam metadata trafik IP, bukan memori OS atau file log aplikasi.' }
     ],
     keywords: [
-      ['OS-level memory utilization, disk space', 'memori & disk level OS', 'Metrik OS wajib pakai CloudWatch agent'],
-      ['Auto Scaling group', 'armada dinamis', 'Simpan config agen di SSM Parameter Store agar seragam']
+      ['guest OS memory usage, disk space', 'memori OS, ruang disk', 'Metrik level OS wajib pakai CloudWatch agent'],
+      ['Auto Scaling group', 'Auto Scaling group', 'Simpan config agen di SSM Parameter Store agar seragam']
     ],
     tip: {
-      en: 'EC2 memory/disk metrics + logs at scale → CloudWatch agent + config in SSM Parameter Store',
-      id: 'Metrik memori/disk + log EC2 skala besar → CloudWatch agent + config di SSM Parameter Store'
+      en: 'EC2 memory, disk, and local logs at scale -> CloudWatch agent + config in SSM Parameter Store + IAM role.',
+      id: 'Metrik memori, disk, dan log lokal EC2 skala besar -> CloudWatch agent + config di SSM Parameter Store + IAM role.'
     }
   },
   {
     id: 'soa-d1-02',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html',
     q: {
-      en: 'An engineering team receives separate pager alerts whenever CPU utilization, ALB 5XX errors, and latency alarms trigger during the same outage. The CloudOps engineer wants to reduce alarm noise by sending a single Amazon SNS notification only when both the high CPU alarm and the ALB 5XX alarm are in ALARM state, and also wants to automatically reboot the EC2 instance if that combined condition occurs. What is true about using a CloudWatch composite alarm here?',
-      id: 'Sebuah tim engineering menerima alert terpisah setiap kali alarm CPU, error ALB 5XX, dan latensi menyala bersamaan saat gangguan. CloudOps engineer ingin mengurangi alarm noise dengan mengirim satu notifikasi Amazon SNS hanya saat alarm CPU tinggi DAN alarm ALB 5XX sama-sama ALARM, sekaligus ingin me-reboot EC2 otomatis saat kondisi gabungan itu terjadi. Mana pernyataan yang benar tentang penggunaan CloudWatch composite alarm di sini?'
+      en: 'An operations team receives separate pages whenever high CPU and ALB 5XX alarms fire during the same outage. A CloudOps engineer wants one Amazon SNS alert only when both alarms are in ALARM state, and also wants to reboot the affected EC2 instance automatically. Which statement about CloudWatch composite alarms is correct?',
+      id: 'Tim operasi menerima banyak alert terpisah setiap kali alarm CPU tinggi dan alarm ALB 5XX menyala saat gangguan yang sama. Seorang CloudOps engineer ingin satu notifikasi Amazon SNS hanya saat kedua alarm sama-sama ALARM, sekaligus me-reboot instance EC2 terdampak secara otomatis. Pernyataan mana yang benar tentang CloudWatch composite alarm?'
     },
     options: [
-      { en: 'A composite alarm can directly execute both the SNS notification and the EC2 reboot action without any other service.', id: 'Composite alarm dapat langsung menjalankan notifikasi SNS sekaligus aksi reboot EC2 tanpa layanan lain.' },
-      { en: 'A composite alarm can trigger SNS notifications and Systems Manager OpsItems/incidents, but cannot directly run EC2 actions; use an EventBridge rule that matches the composite alarm state change (or a Lambda function subscribed to the SNS topic) to reboot the instance.', id: 'Composite alarm hanya bisa memicu notifikasi SNS dan Systems Manager OpsItems/incidents, bukan aksi EC2 langsung; pakai EventBridge rule yang menangkap perubahan state composite alarm (atau Lambda yang subscribe ke topik SNS) untuk me-reboot instance.' },
-      { en: 'Composite alarms cannot combine alarms from different AWS namespaces such as EC2 and Application Load Balancer.', id: 'Composite alarm tidak dapat menggabungkan alarm dari namespace AWS yang berbeda seperti EC2 dan Application Load Balancer.' },
-      { en: 'Composite alarms only evaluate metrics at 1-second resolution and require CloudWatch Anomaly Detection to be enabled first.', id: 'Composite alarm hanya mengevaluasi metrik beresolusi 1 detik dan mewajibkan CloudWatch Anomaly Detection aktif terlebih dahulu.' }
+      { en: 'A composite alarm can directly run both the SNS notification and the native EC2 reboot action without another service.', id: 'Composite alarm bisa langsung menjalankan notifikasi SNS sekaligus aksi reboot EC2 bawaan tanpa layanan tambahan.' },
+      { en: 'A composite alarm can notify SNS or invoke an AWS Lambda action, while direct EC2 actions are unsupported.', id: 'Composite alarm bisa mengirim notifikasi SNS atau memanggil aksi AWS Lambda, sedangkan aksi EC2 langsung tidak didukung.' },
+      { en: 'A composite alarm cannot evaluate child alarms that belong to different namespaces such as EC2 and Application Load Balancer.', id: 'Composite alarm tidak bisa menggabungkan alarm anak dari namespace berbeda seperti EC2 dan Application Load Balancer.' },
+      { en: 'A composite alarm evaluates raw 1-second metrics directly and requires CloudWatch Anomaly Detection on every child alarm.', id: 'Composite alarm mengevaluasi metrik mentah 1 detik secara langsung dan mewajibkan CloudWatch Anomaly Detection di tiap alarm anak.' }
     ],
     answer: 1,
     why: {
-      en: 'CloudWatch composite alarms combine multiple child alarms with Boolean logic (AND/OR) to cut alarm noise, but their native actions are limited to Amazon SNS notifications and AWS Systems Manager OpsItems/incidents. They do not support direct EC2 or Auto Scaling actions, so automated EC2 reboot must be triggered via SNS → Lambda or EventBridge.',
-      id: 'CloudWatch composite alarm menggabungkan beberapa alarm dengan logika AND/OR untuk mengurangi alarm noise, namun aksi bawaannya terbatas pada notifikasi SNS dan Systems Manager OpsItems/incidents. Composite alarm tidak bisa langsung menjalankan aksi EC2 atau Auto Scaling, sehingga reboot harus dijalankan lewat SNS → Lambda atau EventBridge.'
+      en: 'CloudWatch composite alarms combine child alarm states with Boolean logic (AND/OR/NOT) to cut alarm noise. Composite alarms support Amazon SNS notifications, AWS Lambda actions, and Systems Manager OpsItems, but they cannot directly execute EC2 or Auto Scaling actions. To reboot the EC2 instance, attach a Lambda action or route the composite alarm state change through EventBridge.',
+      id: 'CloudWatch composite alarm menggabungkan status alarm anak dengan logika AND/OR/NOT untuk menekan alarm noise. Aksi bawaannya mencakup notifikasi SNS, AWS Lambda, dan Systems Manager OpsItems, tetapi tidak mendukung aksi EC2 atau Auto Scaling langsung. Untuk me-reboot EC2, gunakan aksi Lambda atau rutekan perubahan statusnya lewat EventBridge.'
     },
     wrong: [
-      { en: 'Composite alarms do not support direct EC2 or Auto Scaling actions; only standard metric alarms can run EC2 actions directly.', id: 'Composite alarm tidak mendukung aksi EC2 atau Auto Scaling secara langsung; hanya standard metric alarm yang bisa.' },
+      { en: 'Only standard metric alarms support native EC2 reboot, stop, terminate, or recover actions directly.', id: 'Hanya standard metric alarm yang mendukung aksi EC2 langsung seperti reboot, stop, terminate, atau recover.' },
       { en: '', id: '' },
-      { en: 'Composite alarms can combine any alarms within the same Region and account regardless of service namespace.', id: 'Composite alarm bebas menggabungkan alarm dari namespace layanan berbeda dalam satu Region dan akun.' },
-      { en: 'Composite alarms evaluate child alarm states, not 1-second metrics, and do not depend on Anomaly Detection.', id: 'Composite alarm mengevaluasi status alarm anaknya, bukan metrik 1 detik, dan tidak bergantung pada Anomaly Detection.' }
+      { en: 'Composite alarms can reference any alarms in the same account and Region regardless of service namespace.', id: 'Composite alarm bebas menggabungkan alarm dari namespace layanan berbeda dalam akun dan Region yang sama.' },
+      { en: 'Composite alarms evaluate child alarm states only, not raw metric data points, and do not require Anomaly Detection.', id: 'Composite alarm hanya mengevaluasi status alarm anak, bukan titik metrik mentah, dan tidak butuh Anomaly Detection.' }
     ],
     keywords: [
-      ['reduce alarm noise', 'kurangi banjir alert', 'Fungsi utama CloudWatch Composite Alarm'],
-      ['automatically reboot the EC2 instance', 'reboot EC2 otomatis', 'Composite alarm tidak bisa jalankan aksi EC2 langsung']
+      ['both alarms are in ALARM state', 'kedua alarm sama-sama ALARM', 'Gabungkan dengan CloudWatch Composite Alarm'],
+      ['reboot the affected EC2 instance', 'me-reboot instance EC2 terdampak', 'Composite alarm tidak punya aksi EC2 langsung']
     ],
     tip: {
-      en: 'Composite alarm actions = SNS & SSM OpsItems/incidents ONLY (no direct EC2/ASG actions)',
-      id: 'Aksi Composite Alarm = HANYA SNS & SSM OpsItems/incidents (bukan EC2/ASG langsung)'
+      en: 'Composite alarms support SNS, Lambda, and SSM OpsItems, but not direct EC2 or Auto Scaling actions.',
+      id: 'Composite alarm mendukung SNS, Lambda, dan SSM OpsItems, tetapi bukan aksi EC2 atau Auto Scaling langsung.'
     }
   },
   {
     id: 'soa-d1-03',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html',
     q: {
-      en: 'An enterprise runs workloads across 12 AWS accounts in three AWS Regions. The operations center wants a single unified dashboard in a dedicated monitoring account that displays real-time CloudWatch metrics, logs, and alarm states from all 12 accounts without copying log data into S3. Which solution meets this requirement with the LEAST operational overhead?',
-      id: 'Sebuah perusahaan menjalankan workload di 12 akun AWS pada tiga AWS Region. Pusat operasi menginginkan satu dasbor terpadu di akun monitoring khusus yang menampilkan metrik CloudWatch, log, dan status alarm real-time dari seluruh 12 akun tanpa menyalin data log ke S3. Solusi mana yang memenuhi kebutuhan ini dengan beban operasional PALING kecil?'
+      en: 'An enterprise operates production workloads across 12 AWS accounts in three AWS Regions. The operations center needs one central view in a dedicated monitoring account showing live operational metrics, logs, and alarm states from all 12 accounts without exporting log data to Amazon S3. Which solution requires the LEAST operational overhead?',
+      id: 'Sebuah perusahaan menjalankan workload produksi di 12 akun AWS pada tiga AWS Region. Pusat operasi butuh satu tampilan terpusat di akun monitoring khusus yang menampilkan metrik operasional, log, dan status alarm secara live dari 12 akun tanpa mengekspor log ke Amazon S3. Solusi mana yang punya beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Deploy a Lambda function in each member account to export CloudWatch metrics every minute to a DynamoDB table in the monitoring account.', id: 'Deploy fungsi Lambda di tiap member account untuk mengekspor metrik CloudWatch tiap menit ke tabel DynamoDB di akun monitoring.' },
-      { en: 'Create an IAM user in the monitoring account and share its credentials across all 12 accounts to push duplicate custom metrics.', id: 'Buat IAM user di akun monitoring lalu bagikan kredensialnya ke 12 akun untuk mengirim metrik kustom duplikat.' },
-      { en: 'Configure CloudWatch cross-account observability (Observability Access Manager) linking the 12 source accounts to the monitoring account, and build a cross-account, cross-Region CloudWatch dashboard.', id: 'Konfigurasikan CloudWatch cross-account observability (Observability Access Manager) yang menautkan 12 source account ke akun monitoring, lalu buat dasbor CloudWatch lintas akun dan lintas Region.' },
-      { en: 'Stream all CloudWatch Logs via Amazon Data Firehose to an S3 bucket and query them with Amazon Athena every 5 minutes.', id: 'Alirkan semua CloudWatch Logs lewat Amazon Data Firehose ke bucket S3 lalu query dengan Amazon Athena setiap 5 menit.' }
+      { en: 'Deploy a scheduled Lambda function in every account to copy metrics each minute into a central Amazon DynamoDB table.', id: 'Deploy fungsi Lambda terjadwal di tiap akun untuk menyalin metrik setiap menit ke tabel Amazon DynamoDB pusat.' },
+      { en: 'Create an IAM user in the monitoring account and share its access keys so all 12 accounts push duplicate custom metrics.', id: 'Buat IAM user di akun monitoring dan bagikan access key-nya agar semua 12 akun mengirim metrik kustom duplikat.' },
+      { en: 'Enable CloudWatch cross-account observability linking the 12 source accounts, then build a cross-Region CloudWatch dashboard.', id: 'Aktifkan CloudWatch cross-account observability untuk menautkan 12 akun sumber, lalu buat dasbor CloudWatch lintas Region.' },
+      { en: 'Stream every log group through Amazon Data Firehose to Amazon S3 and query the archive every 5 minutes with Amazon Athena.', id: 'Alirkan setiap log group lewat Amazon Data Firehose ke Amazon S3 lalu kueri arsipnya tiap 5 menit dengan Amazon Athena.' }
     ],
     answer: 2,
     why: {
-      en: 'CloudWatch cross-account observability (OAM) links multiple source accounts to a central monitoring account natively, allowing real-time cross-account, cross-Region dashboards, log queries, and alarm views without duplicating or exporting data.',
-      id: 'CloudWatch cross-account observability (OAM) menautkan banyak akun sumber ke satu akun monitoring pusat secara native, sehingga dasbor, query log, dan status alarm lintas akun & lintas Region tampil real-time tanpa menduplikasi data.'
+      en: 'CloudWatch cross-account observability (managed by Observability Access Manager) links source accounts to a central monitoring account natively, letting teams view metrics, logs, traces, and alarms in one cross-account, cross-Region CloudWatch dashboard without duplicating or exporting data.',
+      id: 'CloudWatch cross-account observability (melalui Observability Access Manager) menautkan akun sumber ke satu akun monitoring secara native. Tim bisa melihat metrik, log, trace, dan alarm dalam satu dasbor lintas akun dan lintas Region tanpa menyalin atau mengekspor data.'
     },
     wrong: [
-      { en: 'Building custom Lambda polling and DynamoDB storage adds unnecessary code, cost, and latency.', id: 'Membuat polling Lambda dan tabel DynamoDB kustom menambah kode, biaya, dan keterlambatan yang tidak perlu.' },
-      { en: 'Sharing IAM user credentials violates security best practices and duplicates metric storage costs.', id: 'Berbagi kredensial IAM user melanggar praktik keamanan dan menggandakan biaya penyimpanan metrik.' },
+      { en: 'Custom Lambda polling and DynamoDB storage add code maintenance, latency, and unnecessary storage cost.', id: 'Polling Lambda kustom dan tabel DynamoDB menambah beban kode, latensi, serta biaya penyimpanan.' },
+      { en: 'Sharing IAM user access keys violates least privilege and doubles metric ingestion costs across accounts.', id: 'Berbagi access key IAM user melanggar keamanan dan menggandakan biaya metrik.' },
       { en: '', id: '' },
-      { en: 'Exporting logs to S3 for Athena violates the requirement to avoid copying data to S3 and does not provide real-time alarm dashboards.', id: 'Mengekspor log ke S3 untuk Athena melanggar syarat tanpa salin ke S3 dan tidak menampilkan status alarm real-time.' }
+      { en: 'Exporting logs to S3 violates the no-S3-export constraint and does not display live CloudWatch alarm states.', id: 'Mengekspor log ke S3 melanggar syarat tanpa ekspor ke S3 dan tidak menampilkan status alarm live.' }
     ],
     keywords: [
-      ['12 AWS accounts in three AWS Regions', 'lintas akun & lintas Region', 'Pemicu CloudWatch cross-account observability'],
-      ['single unified dashboard', 'satu dasbor terpusat', 'Cross-account, cross-Region CloudWatch dashboard']
+      ['12 AWS accounts in three AWS Regions', '12 akun AWS pada tiga AWS Region', 'Gunakan CloudWatch cross-account observability'],
+      ['without exporting log data to Amazon S3', 'tanpa mengekspor log ke Amazon S3', 'Tautkan akun sumber langsung ke akun monitoring']
     ],
     tip: {
-      en: 'Central real-time view across accounts & Regions → CloudWatch cross-account observability (OAM) + cross-Region dashboard',
-      id: 'Pantauan real-time lintas akun & Region → CloudWatch cross-account observability (OAM) + dasbor lintas Region'
+      en: 'Central real-time metrics, logs, and alarms across accounts and Regions -> CloudWatch cross-account observability (OAM).',
+      id: 'Pantauan live metrik, log, dan alarm lintas akun dan Region -> CloudWatch cross-account observability (OAM).'
     }
   },
   {
     id: 'soa-d1-04',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html',
     q: {
-      en: 'An application writes structured JSON logs to an Amazon CloudWatch Logs log group. A CloudOps engineer needs to trigger an alert whenever more than 20 HTTP 500 errors appear in the logs within a 5-minute window, and also wants to run ad-hoc interactive queries to find the top 10 failing API paths during incidents. Which combination of CloudWatch features should the engineer use?',
-      id: 'Sebuah aplikasi menulis log JSON terstruktur ke log group Amazon CloudWatch Logs. Seorang CloudOps engineer perlu memicu alert setiap kali muncul lebih dari 20 error HTTP 500 di log dalam jendela 5 menit, sekaligus ingin menjalankan query interaktif ad-hoc untuk mencari 10 path API yang paling sering gagal saat insiden. Kombinasi fitur CloudWatch mana yang harus dipakai?'
+      en: 'An application writes structured JSON logs to an Amazon CloudWatch Logs log group. A CloudOps engineer needs to alert on-call staff whenever more than 20 HTTP 500 errors occur in 5 minutes, and also run ad-hoc queries to rank the top 10 failing API paths during incidents. Which combination of CloudWatch features meets both needs?',
+      id: 'Sebuah aplikasi menulis log JSON terstruktur ke log group Amazon CloudWatch Logs. Seorang CloudOps engineer perlu mengirim alert setiap kali muncul lebih dari 20 error HTTP 500 dalam 5 menit, sekaligus menjalankan kueri ad-hoc untuk mengurutkan 10 path API yang paling sering gagal saat insiden. Kombinasi fitur CloudWatch mana yang memenuhi keduanya?'
     },
     options: [
-      { en: 'CloudWatch Contributor Insights for the alert and CloudWatch Synthetics for the ad-hoc log queries.', id: 'CloudWatch Contributor Insights untuk alert dan CloudWatch Synthetics untuk query log ad-hoc.' },
-      { en: 'CloudWatch Container Insights for the alert and CloudTrail Lake for the ad-hoc application log queries.', id: 'CloudWatch Container Insights untuk alert dan CloudTrail Lake untuk query log aplikasi ad-hoc.' },
-      { en: 'CloudWatch Logs subscription filter to Amazon S3 for the alert and CloudWatch RUM for querying API paths.', id: 'CloudWatch Logs subscription filter ke Amazon S3 untuk alert dan CloudWatch RUM untuk query path API.' },
-      { en: 'A CloudWatch Logs metric filter with a CloudWatch alarm for the 500 error threshold, and CloudWatch Logs Insights for interactive ad-hoc queries.', id: 'CloudWatch Logs metric filter dengan alarm CloudWatch untuk ambang error 500, serta CloudWatch Logs Insights untuk query interaktif ad-hoc.' }
+      { en: 'CloudWatch Contributor Insights for the 500 error alarm and CloudWatch Synthetics for ad-hoc path queries.', id: 'CloudWatch Contributor Insights untuk alarm error 500 dan CloudWatch Synthetics untuk kueri path ad-hoc.' },
+      { en: 'CloudWatch Container Insights for the error threshold and AWS CloudTrail Event history for ad-hoc API queries.', id: 'CloudWatch Container Insights untuk ambang error dan AWS CloudTrail Event history untuk kueri API ad-hoc.' },
+      { en: 'CloudWatch Logs subscription filters to Amazon S3 for alerting and CloudWatch RUM for ranking server API paths.', id: 'CloudWatch Logs subscription filter ke Amazon S3 untuk alert dan CloudWatch RUM untuk mengurutkan path API server.' },
+      { en: 'CloudWatch Logs metric filters with an alarm for the threshold, and CloudWatch Logs Insights for ad-hoc queries.', id: 'CloudWatch Logs metric filter beserta alarm untuk ambang batas, dan CloudWatch Logs Insights untuk kueri ad-hoc.' }
     ],
     answer: 3,
     why: {
-      en: 'CloudWatch Logs metric filters extract numeric counts from log patterns (like HTTP 500) so a CloudWatch alarm can trigger alerts, while CloudWatch Logs Insights provides fast interactive query syntax (filter, stats, sort, limit) directly over log groups.',
-      id: 'CloudWatch Logs metric filter mengekstrak jumlah kemunculan pola log (seperti HTTP 500) menjadi metrik untuk dipasangi alarm, sedangkan CloudWatch Logs Insights menyediakan bahasa query interaktif cepat langsung di atas log group.'
+      en: 'CloudWatch Logs metric filters turn matching JSON log fields (such as status 500) into custom CloudWatch metrics that trigger an alarm, while CloudWatch Logs Insights runs fast ad-hoc queries with filter, stats, sort, and limit directly on the log group.',
+      id: 'CloudWatch Logs metric filter mengubah pola log JSON (seperti status 500) menjadi metrik angka yang bisa dipasangi alarm, sedangkan CloudWatch Logs Insights menjalankan kueri ad-hoc cepat (filter, stats, sort, limit) langsung di atas log group.'
     },
     wrong: [
-      { en: 'CloudWatch Synthetics runs headless canary scripts against endpoints rather than querying application log groups ad hoc.', id: 'CloudWatch Synthetics menjalankan skrip canary terhadap endpoint, bukan melakukan query ad-hoc pada log group.' },
-      { en: 'CloudTrail Lake queries AWS API audit events, not custom application JSON logs stored in CloudWatch Logs.', id: 'CloudTrail Lake untuk query log audit API AWS, bukan log aplikasi kustom di CloudWatch Logs.' },
-      { en: 'CloudWatch RUM monitors client-side browser telemetry rather than querying server-side CloudWatch Logs.', id: 'CloudWatch RUM memantau telemetri browser sisi klien, bukan query log server di CloudWatch Logs.' },
+      { en: 'CloudWatch Synthetics runs scheduled canary scripts against endpoints rather than ad-hoc queries over application logs.', id: 'CloudWatch Synthetics menjalankan skrip canary terjadwal ke endpoint, bukan kueri ad-hoc pada log aplikasi.' },
+      { en: 'Container Insights tracks ECS/EKS cluster telemetry and CloudTrail records AWS API management calls, not custom app HTTP logs.', id: 'Container Insights memantau cluster ECS/EKS dan CloudTrail mencatat panggilan API AWS, bukan log HTTP aplikasi kustom.' },
+      { en: 'Subscription filters forward logs rather than directly firing metric alarms, and CloudWatch RUM captures browser telemetry.', id: 'Subscription filter hanya meneruskan log bukan memicu alarm metrik, dan CloudWatch RUM menangkap telemetri browser.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['more than 20 HTTP 500 errors appear in the logs', 'hitung pola teks di log untuk alarm', 'Gunakan CloudWatch Logs Metric Filter'],
-      ['ad-hoc interactive queries', 'query log cepat saat insiden', 'Gunakan CloudWatch Logs Insights']
+      ['more than 20 HTTP 500 errors', 'lebih dari 20 error HTTP 500', 'Hitung pola log jadi metrik pakai Metric Filter'],
+      ['ad-hoc queries', 'kueri ad-hoc', 'Cari dan urutkan log dengan CloudWatch Logs Insights']
     ],
     tip: {
-      en: 'Alert on log patterns → Metric Filter; Interactive log search → Logs Insights',
-      id: 'Alarm dari teks log → Metric Filter; Query log interaktif → Logs Insights'
+      en: 'Alert on log text patterns -> Metric Filter + Alarm; Ad-hoc log search -> CloudWatch Logs Insights.',
+      id: 'Alarm dari pola teks log -> Metric Filter + Alarm; Kueri log ad-hoc -> CloudWatch Logs Insights.'
     }
   },
   {
     id: 'soa-d1-05',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html',
     q: {
-      en: 'A streaming media platform has strong daily and weekly traffic cycles: traffic is 10x higher on Friday evenings than on Tuesday mornings. Static CloudWatch alarm thresholds either miss real drops during peak hours or fire false alarms every night. Which CloudWatch feature solves this with the LEAST manual tuning?',
-      id: 'Sebuah platform streaming memiliki pola traffic harian dan mingguan yang kontras: traffic Jumat malam 10 kali lebih tinggi dibanding Selasa pagi. Ambang alarm CloudWatch statis sering melewatkan penurunan nyata di jam sibuk atau memicu false alarm setiap malam. Fitur CloudWatch mana yang menyelesaikan ini dengan penyetelan manual PALING sedikit?'
+      en: 'A streaming platform experiences sharp daily and weekly traffic cycles, with Friday evening traffic ten times higher than Tuesday mornings. Static CloudWatch thresholds either miss real drops during peak hours or trigger false alerts overnight. Which CloudWatch capability solves this with the LEAST ongoing tuning?',
+      id: 'Sebuah platform streaming punya pola trafik harian dan mingguan yang tajam, dengan trafik Jumat malam sepuluh kali lebih tinggi daripada Selasa pagi. Ambang statis CloudWatch sering melewatkan penurunan nyata di jam sibuk atau memicu alert palsu tiap malam. Fitur CloudWatch mana yang menyelesaikan ini dengan penyetelan rutin PALING sedikit?'
     },
     options: [
-      { en: 'CloudWatch Anomaly Detection alarms using machine learning bands.', id: 'Alarm CloudWatch Anomaly Detection yang memakai pita prediksi berbasis machine learning.' },
-      { en: 'CloudWatch high-resolution custom metrics published every 1 second.', id: 'Metrik kustom high-resolution CloudWatch yang dikirim setiap 1 detik.' },
-      { en: 'Multiple static alarms adjusted manually by an on-call engineer every Friday.', id: 'Beberapa alarm statis yang diubah manual oleh engineer on-call setiap hari Jumat.' },
-      { en: 'CloudWatch Logs Live Tail attached to the load balancer log group.', id: 'CloudWatch Logs Live Tail yang dihubungkan ke log group load balancer.' }
+      { en: 'Create CloudWatch Anomaly Detection alarms using dynamic machine learning bands.', id: 'Buat alarm CloudWatch Anomaly Detection dengan pita dinamis berbasis machine learning.' },
+      { en: 'Publish high-resolution custom metrics at 1-second intervals with tighter static thresholds.', id: 'Kirim metrik kustom high-resolution per 1 detik dengan ambang statis yang lebih ketat.' },
+      { en: 'Schedule a Lambda function to rewrite static alarm thresholds before every Friday peak.', id: 'Jadwalkan fungsi Lambda untuk mengubah ambang alarm statis setiap sebelum puncak Jumat.' },
+      { en: 'Stream load balancer access logs into CloudWatch Logs Live Tail for real-time review.', id: 'Alirkan log akses load balancer ke CloudWatch Logs Live Tail untuk pemantauan langsung.' }
     ],
     answer: 0,
     why: {
-      en: 'CloudWatch Anomaly Detection applies machine learning to historical metric patterns—automatically modeling daily and weekly seasonality—so alarms trigger only when values fall outside the expected dynamic band.',
-      id: 'CloudWatch Anomaly Detection menerapkan ML pada riwayat metrik untuk otomatis mempelajari pola musiman harian dan mingguan, sehingga alarm hanya menyala jika nilai keluar dari pita normal dinamis.'
+      en: 'CloudWatch Anomaly Detection applies machine learning to historical metric values to model daily and weekly seasonality automatically. Alarms fire only when observed values fall outside the expected dynamic band, eliminating constant manual threshold updates.',
+      id: 'CloudWatch Anomaly Detection memakai machine learning pada riwayat metrik untuk mempelajari pola musiman harian dan mingguan secara otomatis. Alarm hanya menyala jika nilai keluar dari pita normal dinamis tanpa perlu ubah ambang rutin.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Higher metric resolution improves granularity but does not adapt a static threshold to seasonal traffic cycles.', id: 'Resolusi metrik lebih rapat hanya memperhalus data, tetapi tidak membuat ambang statis beradaptasi dengan pola musiman.' },
-      { en: 'Manual weekly threshold edits are error-prone and operationally inefficient.', id: 'Mengubah ambang secara manual tiap minggu rawan salah dan tidak efisien secara operasional.' },
-      { en: 'Live Tail streams raw log lines for real-time debugging rather than seasonal metric alerting.', id: 'Live Tail menampilkan aliran log mentah secara real-time, bukan alarm metrik musiman.' }
+      { en: 'Higher metric resolution improves data granularity but still relies on fixed thresholds that ignore weekly seasonality.', id: 'Resolusi 1 detik hanya memperhalus data, tetapi ambang statis tetap tidak mengikuti pola musiman mingguan.' },
+      { en: 'Scripting threshold edits creates custom code overhead and breaks whenever holiday or weekday patterns shift.', id: 'Skrip ubah ambang menambah beban kode kustom dan mudah meleset saat pola trafik berubah.' },
+      { en: 'Live Tail displays raw streaming log lines for active debugging rather than automated seasonal metric alerting.', id: 'Live Tail menampilkan aliran log mentah untuk debugging langsung, bukan alert metrik musiman otomatis.' }
     ],
     keywords: [
-      ['daily and weekly traffic cycles', 'pola musiman berulang', 'Cocok dengan model ML di Anomaly Detection'],
-      ['Static CloudWatch alarm thresholds', 'ambang statis tidak cocok', 'Ganti ke CloudWatch Anomaly Detection']
+      ['daily and weekly traffic cycles', 'pola trafik harian dan mingguan', 'Cocok untuk pita ML CloudWatch Anomaly Detection'],
+      ['Static CloudWatch thresholds', 'Ambang statis CloudWatch', 'Ganti ambang tetap dengan pita dinamis']
     ],
     tip: {
-      en: 'Seasonal/cyclical metrics where static thresholds fail → CloudWatch Anomaly Detection',
-      id: 'Metrik musiman di mana threshold statis gagal → CloudWatch Anomaly Detection'
+      en: 'Seasonal traffic where fixed thresholds fail -> CloudWatch Anomaly Detection.',
+      id: 'Trafik musiman yang gagal dipantau ambang tetap -> CloudWatch Anomaly Detection.'
     }
   },
   {
     id: 'soa-d1-06',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html',
     q: {
-      en: 'A platform team runs containerized microservices on Amazon EKS and already uses PromQL queries and open-source Grafana dashboards. They want AWS to manage the scaling, availability, and patching of their Prometheus storage and visualization stack. Which AWS services should they adopt?',
-      id: 'Sebuah tim platform menjalankan microservices berbasis container di Amazon EKS dan sudah terbiasa memakai query PromQL serta dasbor Grafana open-source. Mereka ingin AWS mengelola scaling, ketersediaan, dan patching dari stack penyimpanan Prometheus serta visualisasinya. Layanan AWS mana yang sebaiknya mereka pakai?'
+      en: 'A platform team runs containerized workloads on Amazon EKS and already relies on PromQL alert rules and open-source operational dashboards. The team wants AWS to handle scaling, high availability, and patching for the time-series metric store and visualization layer. Which pair of AWS services should they adopt?',
+      id: 'Sebuah tim platform menjalankan workload kontainer di Amazon EKS dan sudah memakai aturan alert PromQL serta dasbor operasional open-source. Tim ingin AWS mengelola scaling, ketersediaan tinggi, dan patching untuk penyimpanan metrik deret waktu serta lapisan visualisasinya. Pasangan layanan AWS mana yang sebaiknya dipilih?'
     },
     options: [
-      { en: 'AWS CloudTrail and Amazon QuickSight.', id: 'AWS CloudTrail dan Amazon QuickSight.' },
-      { en: 'Amazon Managed Service for Prometheus (AMP) and Amazon Managed Grafana.', id: 'Amazon Managed Service for Prometheus (AMP) dan Amazon Managed Grafana.' },
-      { en: 'Amazon CloudWatch Synthetics and AWS X-Ray.', id: 'Amazon CloudWatch Synthetics dan AWS X-Ray.' },
-      { en: 'AWS Config and Amazon Athena.', id: 'AWS Config dan Amazon Athena.' }
+      { en: 'AWS CloudTrail for metric storage and Amazon CloudWatch Dashboards for PromQL visualization.', id: 'AWS CloudTrail untuk penyimpanan metrik dan Amazon CloudWatch Dashboards untuk visualisasi PromQL.' },
+      { en: 'Amazon Managed Service for Prometheus and Amazon Managed Grafana.', id: 'Amazon Managed Service for Prometheus dan Amazon Managed Grafana.' },
+      { en: 'Amazon CloudWatch Synthetics and AWS X-Ray for containerized time-series metrics.', id: 'Amazon CloudWatch Synthetics dan AWS X-Ray untuk metrik deret waktu kontainer.' },
+      { en: 'AWS Config for metric ingestion and Amazon Athena for real-time PromQL alerting.', id: 'AWS Config untuk pengumpulan metrik dan Amazon Athena untuk alert PromQL real-time.' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon Managed Service for Prometheus (AMP) provides a fully managed, Prometheus-compatible monitoring service supporting PromQL, and Amazon Managed Grafana provides managed Grafana workspaces that natively query AMP and CloudWatch.',
-      id: 'Amazon Managed Service for Prometheus (AMP) menyediakan layanan monitoring kompatibel Prometheus (PromQL) terkelola penuh, dan Amazon Managed Grafana menyediakan workspace Grafana terkelola yang langsung terhubung ke AMP dan CloudWatch.'
+      en: 'Amazon Managed Service for Prometheus (AMP) provides fully managed, highly available, Prometheus-compatible metric storage and PromQL alerting for EKS/ECS, while Amazon Managed Grafana provides managed Grafana workspaces that query AMP and CloudWatch natively.',
+      id: 'Amazon Managed Service for Prometheus (AMP) menyediakan penyimpanan metrik dan alert PromQL terkelola yang skalabel untuk EKS/ECS, sementara Amazon Managed Grafana menyediakan workspace Grafana terkelola yang langsung terhubung ke AMP dan CloudWatch.'
     },
     wrong: [
-      { en: 'CloudTrail records AWS API activity and QuickSight is a business intelligence tool, neither of which runs PromQL or Grafana dashboards.', id: 'CloudTrail mencatat audit API AWS dan QuickSight adalah alat BI, keduanya tidak menjalankan PromQL atau dasbor Grafana.' },
+      { en: 'CloudTrail records AWS API audit events, not container time-series metrics or PromQL queries.', id: 'CloudTrail mencatat audit panggilan API AWS, bukan metrik deret waktu kontainer atau PromQL.' },
       { en: '', id: '' },
-      { en: 'Synthetics runs canary endpoint checks and X-Ray performs distributed tracing, not Prometheus time-series metric storage.', id: 'Synthetics menjalankan uji canary endpoint dan X-Ray untuk distributed tracing, bukan penyimpanan metrik Prometheus.' },
-      { en: 'AWS Config tracks resource configuration compliance and Athena queries S3 files with SQL, not Prometheus metrics.', id: 'AWS Config memantau kepatuhan konfigurasi dan Athena menjalankan SQL di S3, bukan metrik Prometheus.' }
+      { en: 'Synthetics monitors endpoints with canary scripts and X-Ray collects distributed traces rather than Prometheus metrics.', id: 'Synthetics memantau endpoint dengan canary dan X-Ray mengumpulkan trace terdistribusi, bukan metrik Prometheus.' },
+      { en: 'AWS Config tracks configuration compliance and Athena runs SQL over S3 files rather than PromQL alerting.', id: 'AWS Config melacak kepatuhan konfigurasi dan Athena menjalankan SQL di S3, bukan alert PromQL.' }
     ],
     keywords: [
-      ['Amazon EKS', 'cluster Kubernetes', 'Umumnya dipantau memakai stack Prometheus'],
-      ['PromQL queries and open-source Grafana', 'PromQL & Grafana terkelola', 'AMP + Amazon Managed Grafana']
+      ['Amazon EKS', 'Amazon EKS', 'Workload kontainer umum dipantau dengan ekosistem Prometheus'],
+      ['PromQL alert rules', 'aturan alert PromQL', 'Gunakan AMP + Amazon Managed Grafana']
     ],
     tip: {
-      en: 'Managed Prometheus + PromQL + Grafana on EKS/ECS → AMP + Amazon Managed Grafana',
-      id: 'Prometheus/PromQL + Grafana terkelola di EKS/ECS → AMP + Amazon Managed Grafana'
+      en: 'Managed PromQL metrics and Grafana dashboards for EKS/ECS -> AMP + Amazon Managed Grafana.',
+      id: 'Metrik PromQL dan dasbor Grafana terkelola untuk EKS/ECS -> AMP + Amazon Managed Grafana.'
     }
   },
   {
     id: 'soa-d1-07',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html',
     q: {
-      en: 'A security auditor asks for a record of who deleted an Amazon S3 bucket and who modified an IAM role policy across all AWS Regions in an account over the past 60 days. Amazon CloudWatch Logs does not contain these events. Which service provides this audit history?',
-      id: 'Seorang auditor keamanan meminta catatan siapa yang menghapus sebuah bucket Amazon S3 dan siapa yang mengubah IAM role policy di semua AWS Region dalam satu akun selama 60 hari terakhir. Amazon CloudWatch Logs tidak memuat kejadian tersebut. Layanan mana yang menyediakan riwayat audit ini?'
+      en: 'A security auditor needs to determine which principal deleted an Amazon S3 bucket and modified an IAM role policy across all AWS Regions over the past 60 days. Standard Amazon CloudWatch application logs do not show these changes. Which AWS service provides this account-wide API audit history?',
+      id: 'Seorang auditor keamanan perlu mengetahui principal mana yang menghapus bucket Amazon S3 dan mengubah policy IAM role di seluruh AWS Region selama 60 hari terakhir. Log aplikasi Amazon CloudWatch tidak mencatat perubahan tersebut. Layanan AWS mana yang menyediakan riwayat audit API lintas Region ini?'
     },
     options: [
-      { en: 'Amazon CloudWatch Metrics.', id: 'Amazon CloudWatch Metrics.' },
-      { en: 'Amazon EventBridge Scheduler.', id: 'Amazon EventBridge Scheduler.' },
-      { en: 'AWS CloudTrail with a multi-Region trail delivering management events to an S3 bucket.', id: 'AWS CloudTrail dengan multi-Region trail yang mengirim management events ke bucket S3.' },
-      { en: 'Amazon VPC Flow Logs.', id: 'Amazon VPC Flow Logs.' }
+      { en: 'Amazon CloudWatch Metrics with detailed monitoring enabled across all AWS Regions.', id: 'Amazon CloudWatch Metrics dengan detailed monitoring aktif di seluruh AWS Region.' },
+      { en: 'Amazon EventBridge Scheduler configured to record hourly IAM and S3 status snapshots.', id: 'Amazon EventBridge Scheduler yang dijadwalkan merekam snapshot status IAM dan S3 tiap jam.' },
+      { en: 'AWS CloudTrail with a multi-Region trail logging management events to Amazon S3.', id: 'AWS CloudTrail dengan multi-Region trail yang mencatat management events ke Amazon S3.' },
+      { en: 'Amazon VPC Flow Logs capturing accepted and rejected connections for every subnet.', id: 'Amazon VPC Flow Logs yang menangkap koneksi diterima dan ditolak di setiap subnet.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS CloudTrail records AWS API management events (such as DeleteBucket and PutRolePolicy) including caller identity, timestamp, and source IP. A multi-Region trail captures activity across all Regions and stores long-term history in S3.',
-      id: 'AWS CloudTrail merekam seluruh management event panggilan API AWS (seperti DeleteBucket dan PutRolePolicy) lengkap dengan identitas pemanggil, waktu, dan IP sumber. Multi-Region trail menangkap aktivitas di semua Region dan menyimpannya jangka panjang di S3.'
+      en: 'AWS CloudTrail records AWS API management events such as DeleteBucket and PutRolePolicy, capturing caller identity, timestamp, and source IP. A multi-Region trail logs activity across all Regions and delivers immutable records to S3 for long-term auditing.',
+      id: 'AWS CloudTrail mencatat management event API AWS seperti DeleteBucket dan PutRolePolicy lengkap dengan identitas pemanggil, waktu, dan IP sumber. Multi-Region trail menangkap aktivitas di semua Region lalu menyimpannya ke S3 untuk audit jangka panjang.'
     },
     wrong: [
-      { en: 'CloudWatch Metrics stores numeric performance time-series data, not API caller audit trails.', id: 'CloudWatch Metrics menyimpan data angka performa, bukan riwayat audit siapa memanggil API.' },
-      { en: 'EventBridge Scheduler triggers scheduled tasks and does not log account API history.', id: 'EventBridge Scheduler menjalankan tugas terjadwal dan tidak mencatat riwayat API akun.' },
+      { en: 'CloudWatch Metrics stores numeric performance telemetry rather than API caller audit logs.', id: 'CloudWatch Metrics menyimpan angka performa, bukan catatan audit siapa yang memanggil API.' },
+      { en: 'EventBridge Scheduler runs scheduled tasks and does not record who called AWS control-plane APIs.', id: 'EventBridge Scheduler menjalankan tugas terjadwal dan tidak mencatat siapa yang memanggil API AWS.' },
       { en: '', id: '' },
-      { en: 'VPC Flow Logs record network packet metadata inside a VPC, not IAM or S3 control-plane API calls.', id: 'VPC Flow Logs mencatat metadata trafik jaringan VPC, bukan panggilan API IAM atau S3.' }
+      { en: 'VPC Flow Logs capture IP packet metadata inside VPCs, not IAM or S3 control-plane calls.', id: 'VPC Flow Logs hanya mencatat metadata paket IP di VPC, bukan panggilan API IAM atau S3.' }
     ],
     keywords: [
-      ['who deleted an Amazon S3 bucket', 'siapa memanggil API apa', 'Ciri khas AWS CloudTrail'],
-      ['across all AWS Regions', 'lintas semua Region', 'Gunakan multi-Region trail']
+      ['which principal deleted', 'principal mana yang menghapus', 'Audit siapa memanggil API apa memakai AWS CloudTrail'],
+      ['across all AWS Regions', 'di seluruh AWS Region', 'Aktifkan multi-Region trail ke S3']
     ],
     tip: {
-      en: 'Who called which AWS API (DeleteBucket, IAM changes) → AWS CloudTrail multi-Region trail',
-      id: 'Siapa memanggil API AWS apa → AWS CloudTrail multi-Region trail'
+      en: 'Who called an AWS API (DeleteBucket, PutRolePolicy) across Regions -> AWS CloudTrail multi-Region trail.',
+      id: 'Siapa memanggil API AWS lintas Region -> AWS CloudTrail multi-Region trail.'
     }
   },
   {
     id: 'soa-d1-08',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/notifications/latest/userguide/what-is-service.html',
     q: {
-      en: 'A CloudOps team wants CloudWatch alarms, AWS Health events, and S3 operational alerts from multiple Regions to be delivered consistently to email, chat channels, and mobile push endpoints without writing custom fan-out logic for every alert source. Which combination BEST fits this notification setup?',
-      id: 'Sebuah tim CloudOps ingin alarm CloudWatch, event AWS Health, dan alert operasional S3 dari beberapa Region terkirim konsisten ke email, kanal chat, dan mobile push tanpa menulis logika fan-out kustom untuk tiap sumber alert. Kombinasi mana yang PALING sesuai?'
+      en: 'A CloudOps team needs CloudWatch alarms, AWS Health alerts, and S3 operational events from multiple Regions delivered consistently to email, chat integrations, and mobile push endpoints without building custom fan-out code for each source. Which setup meets this requirement with the LEAST operational overhead?',
+      id: 'Tim CloudOps ingin alarm CloudWatch, alert AWS Health, dan event operasional S3 dari beberapa Region terkirim konsisten ke email, integrasi chat, dan mobile push tanpa membuat kode fan-out kustom untuk tiap sumber. Pengaturan mana yang punya beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Store every alarm event in Amazon DynamoDB and poll the table from an EC2 instance.', id: 'Simpan setiap event alarm di Amazon DynamoDB lalu lakukan polling dari instance EC2.' },
-      { en: 'Route alerts directly into Amazon SQS standard queues and have engineers inspect the queues in the console.', id: 'Rutekan alert langsung ke Amazon SQS standard queue lalu minta engineer mengecek antrean di konsol.' },
-      { en: 'Send alerts through Amazon Glacier vaults with retrieval notifications enabled.', id: 'Kirim alert melalui vault Amazon Glacier dengan notifikasi retrieval aktif.' },
-      { en: 'Use Amazon SNS topics (and optionally AWS User Notifications as a central notification hub) to fan out alarm and service event notifications to subscribed channels.', id: 'Gunakan topik Amazon SNS (dan opsional AWS User Notifications sebagai pusat notifikasi) untuk menyebarkan notifikasi alarm dan event layanan ke kanal tujuan.' }
+      { en: 'Write every alert into Amazon DynamoDB and run an EC2 worker that polls and emails subscribers.', id: 'Tulis setiap alert ke Amazon DynamoDB lalu jalankan worker EC2 yang melakukan polling dan mengirim email.' },
+      { en: 'Route every alert into Amazon SQS standard queues so operators manually inspect pending messages.', id: 'Rutekan setiap alert ke antrean standar Amazon SQS agar operator memeriksa pesan secara manual.' },
+      { en: 'Store alert files in Amazon S3 Glacier Flexible Retrieval and enable vault retrieval alerts.', id: 'Simpan file alert di Amazon S3 Glacier Flexible Retrieval lalu aktifkan notifikasi retrieval vault.' },
+      { en: 'Use Amazon SNS topics and AWS User Notifications to route alerts across delivery channels.', id: 'Gunakan topik Amazon SNS dan AWS User Notifications untuk merutekan alert ke berbagai kanal tujuan.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon SNS is AWS native pub/sub fan-out service for CloudWatch alarms and service events across email, SMS, HTTPS, and chat integrations, while AWS User Notifications provides a centralized hub to manage and aggregate AWS notifications across accounts and Regions.',
-      id: 'Amazon SNS adalah layanan pub/sub fan-out native AWS untuk alarm CloudWatch dan event layanan ke email, SMS, HTTPS, dan integrasi chat, sedangkan AWS User Notifications menyediakan pusat notifikasi terkelola lintas akun dan Region.'
+      en: 'Amazon SNS provides managed pub/sub fan-out from CloudWatch alarms and AWS services to email, SMS, mobile push, and HTTPS/chat endpoints. AWS User Notifications complements this by providing a centralized notification hub across accounts and Regions without custom code.',
+      id: 'Amazon SNS menyediakan fan-out pub/sub terkelola dari alarm CloudWatch dan layanan AWS ke email, SMS, mobile push, dan endpoint HTTPS/chat. AWS User Notifications melengkapinya sebagai pusat notifikasi terkelola lintas akun dan Region tanpa kode kustom.'
     },
     wrong: [
-      { en: 'Polling DynamoDB from EC2 adds unnecessary infrastructure, cost, and custom code.', id: 'Melakukan polling DynamoDB dari EC2 menambah server, biaya, dan kode kustom yang tidak perlu.' },
-      { en: 'SQS is a pull-based queue for decoupled consumers, not a push notification service for human operators.', id: 'SQS adalah antrean berbasis pull untuk aplikasi, bukan layanan push notifikasi untuk operator manusia.' },
-      { en: 'S3 Glacier is for long-term archival storage, not operational alerting.', id: 'S3 Glacier adalah penyimpanan arsip jangka panjang, bukan layanan alert operasional.' },
+      { en: 'Polling DynamoDB from EC2 adds custom code, server patching, and unnecessary operational effort.', id: 'Polling DynamoDB dari EC2 menambah kode kustom, pengelolaan server, dan beban operasional.' },
+      { en: 'SQS is a pull-based queue for application decoupling rather than push alerts to human operators.', id: 'SQS adalah antrean berbasis pull untuk aplikasi, bukan layanan push alert ke operator manusia.' },
+      { en: 'S3 Glacier is long-term archival storage and is unsuitable for real-time operational alerting.', id: 'S3 Glacier adalah penyimpanan arsip jangka panjang, bukan sistem alert operasional real-time.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['CloudWatch alarms, AWS Health events', 'notifikasi alarm & event AWS', 'Pub/sub alert via Amazon SNS / AWS User Notifications'],
-      ['without writing custom fan-out logic', 'fan-out terkelola', 'Amazon SNS mendukung multi-subscriber secara native']
+      ['CloudWatch alarms, AWS Health alerts', 'alarm CloudWatch, alert AWS Health', 'Kirim alert terkelola via Amazon SNS / AWS User Notifications'],
+      ['without building custom fan-out code', 'tanpa membuat kode fan-out kustom', 'SNS mendukung banyak subscriber secara native']
     ],
     tip: {
-      en: 'Push operational alerts to email/chat/HTTPS → Amazon SNS (+ AWS User Notifications hub)',
-      id: 'Kirim alert operasional ke banyak kanal → Amazon SNS (+ AWS User Notifications)'
+      en: 'Multi-channel operational alerts without custom fan-out code -> Amazon SNS + AWS User Notifications.',
+      id: 'Alert operasional multi-kanal tanpa kode fan-out kustom -> Amazon SNS + AWS User Notifications.'
     }
   },
   {
     id: 'soa-d1-09',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-interface-VPC.html',
     q: {
-      en: 'After installing the CloudWatch agent on an Amazon EC2 instance in a private subnet with no internet access, the CloudOps engineer sees no memory metrics in CloudWatch. The IAM instance profile already has CloudWatchAgentServerPolicy, and the agent config is valid. What is the MOST likely cause?',
-      id: 'Setelah memasang CloudWatch agent di instance Amazon EC2 pada private subnet tanpa akses internet, CloudOps engineer tidak melihat metrik memori di CloudWatch. IAM instance profile sudah memiliki CloudWatchAgentServerPolicy dan konfigurasi agen sudah benar. Apa penyebab PALING mungkin?'
+      en: 'After installing the CloudWatch agent on an Amazon EC2 instance in an isolated private network with no internet route, a CloudOps engineer sees no memory metrics in CloudWatch. The IAM instance profile already has CloudWatchAgentServerPolicy, and the JSON configuration is valid. What is the MOST likely cause?',
+      id: 'Setelah memasang CloudWatch agent di instance Amazon EC2 pada jaringan privat terisolasi tanpa rute internet, seorang CloudOps engineer tidak melihat metrik memori di CloudWatch. IAM instance profile sudah memiliki CloudWatchAgentServerPolicy dan file JSON konfigurasi sudah valid. Apa penyebab PALING mungkin?'
     },
     options: [
-      { en: 'The private subnet has no route to CloudWatch endpoints because there is neither a NAT gateway nor a CloudWatch Monitoring Interface VPC endpoint (AWS PrivateLink).', id: 'Private subnet tidak punya jalur ke endpoint CloudWatch karena tidak ada NAT gateway maupun Interface VPC endpoint (AWS PrivateLink) untuk CloudWatch Monitoring.' },
-      { en: 'The EC2 instance must have an Elastic IP address attached before the CloudWatch agent can start.', id: 'Instance EC2 wajib memiliki Elastic IP address sebelum CloudWatch agent dapat berjalan.' },
-      { en: 'CloudWatchAgentServerPolicy only allows reading logs and cannot put custom metrics.', id: 'CloudWatchAgentServerPolicy hanya mengizinkan baca log dan tidak bisa mengirim metrik kustom.' },
-      { en: 'Amazon CloudWatch does not collect metrics from instances placed in private subnets.', id: 'Amazon CloudWatch tidak dapat mengumpulkan metrik dari instance yang berada di private subnet.' }
+      { en: 'The VPC lacks a NAT gateway or CloudWatch Monitoring interface VPC endpoint for API access.', id: 'VPC belum memiliki NAT gateway atau interface VPC endpoint CloudWatch Monitoring untuk akses API.' },
+      { en: 'The EC2 instance requires an Elastic IPv4 address attached before the agent can publish metrics.', id: 'Instance EC2 wajib dipasangi alamat Elastic IPv4 sebelum agen bisa mengirim metrik.' },
+      { en: 'CloudWatchAgentServerPolicy allows log delivery only and omits permission to publish custom metrics.', id: 'CloudWatchAgentServerPolicy hanya mengizinkan pengiriman log dan tidak memberi izin kirim metrik kustom.' },
+      { en: 'Amazon CloudWatch cannot accept guest OS metrics published from instances without public DNS names.', id: 'Amazon CloudWatch tidak bisa menerima metrik OS tamu dari instance yang tidak punya nama DNS publik.' }
     ],
     answer: 0,
     why: {
-      en: 'The CloudWatch agent sends metrics and logs over HTTPS to regional CloudWatch API endpoints (monitoring and logs). In an isolated private subnet without a NAT gateway, you must create Interface VPC endpoints (PrivateLink) for CloudWatch Monitoring and CloudWatch Logs.',
-      id: 'CloudWatch agent mengirim metrik dan log lewat HTTPS ke endpoint API CloudWatch regional. Di private subnet terisolasi tanpa NAT gateway, kamu harus membuat Interface VPC endpoint (PrivateLink) untuk CloudWatch Monitoring dan CloudWatch Logs.'
+      en: 'The CloudWatch agent pushes metrics and logs over HTTPS to regional CloudWatch endpoints (monitoring and logs). In a private subnet with no internet access, the instance must reach those endpoints through a NAT gateway or AWS PrivateLink interface VPC endpoints for CloudWatch Monitoring and Logs.',
+      id: 'CloudWatch agent mengirim metrik dan log lewat HTTPS ke endpoint regional CloudWatch (monitoring dan logs). Di subnet privat tanpa akses internet, instance membutuhkan NAT gateway atau interface VPC endpoint (AWS PrivateLink) untuk CloudWatch Monitoring dan Logs.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'EC2 instances do not need an Elastic IP to send metrics; they only need network reachability via NAT or VPC endpoints.', id: 'EC2 tidak butuh Elastic IP untuk mengirim metrik; cukup jalur jaringan lewat NAT atau VPC endpoint.' },
-      { en: 'CloudWatchAgentServerPolicy explicitly grants cloudwatch:PutMetricData and logs:PutLogEvents.', id: 'CloudWatchAgentServerPolicy secara resmi sudah menyertakan izin cloudwatch:PutMetricData dan logs:PutLogEvents.' },
-      { en: 'CloudWatch works seamlessly with private-subnet instances as long as endpoint connectivity is configured.', id: 'CloudWatch bekerja normal di private subnet selama konektivitas ke endpoint sudah tersedia.' }
+      { en: 'Instances do not need an Elastic IP; private routing via an interface VPC endpoint or NAT gateway is sufficient.', id: 'Instance tidak butuh Elastic IP; jalur privat lewat interface VPC endpoint atau NAT gateway sudah cukup.' },
+      { en: 'CloudWatchAgentServerPolicy grants both cloudwatch:PutMetricData and logs:PutLogEvents.', id: 'CloudWatchAgentServerPolicy sudah menyertakan izin cloudwatch:PutMetricData dan logs:PutLogEvents.' },
+      { en: 'CloudWatch accepts metrics from private instances without public DNS as long as endpoint connectivity exists.', id: 'CloudWatch menerima metrik dari instance privat tanpa DNS publik selama koneksi ke endpoint tersedia.' }
     ],
     keywords: [
-      ['private subnet with no internet access', 'subnet privat terisolasi', 'Butuh Interface VPC endpoint (PrivateLink) ke CloudWatch'],
-      ['no memory metrics in CloudWatch', 'agen gagal mengirim data', 'Cek konektivitas jaringan ke endpoint monitoring/logs']
+      ['isolated private network with no internet route', 'jaringan privat terisolasi tanpa rute internet', 'Butuh interface VPC endpoint atau NAT gateway'],
+      ['no memory metrics', 'tidak melihat metrik memori', 'Cek jalur jaringan ke endpoint CloudWatch Monitoring']
     ],
     tip: {
-      en: 'CloudWatch agent in isolated private subnet → Interface VPC endpoints (monitoring & logs)',
-      id: 'CloudWatch agent di private subnet tanpa internet → Interface VPC endpoint (monitoring & logs)'
+      en: 'CloudWatch agent in an isolated private subnet -> interface VPC endpoints (monitoring and logs).',
+      id: 'CloudWatch agent di subnet privat terisolasi -> interface VPC endpoint (monitoring dan logs).'
     }
   },
   {
     id: 'soa-d1-10',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-troubleshooting.html',
     q: {
-      en: 'A CloudOps engineer configured an Amazon EventBridge rule to invoke an AWS Lambda remediation function whenever an EC2 instance enters the stopped state. The rule shows MatchedEvents increasing, but FailedInvocations also increases and the Lambda function never runs. What should the engineer check FIRST?',
-      id: 'Seorang CloudOps engineer membuat rule Amazon EventBridge untuk memanggil fungsi AWS Lambda remediasi setiap kali EC2 masuk ke status stopped. Rule menunjukkan MatchedEvents naik, tetapi FailedInvocations juga naik dan fungsi Lambda tidak pernah berjalan. Apa yang harus diperiksa PERTAMA kali?'
+      en: 'A CloudOps engineer creates an Amazon EventBridge rule to run a remediation script in AWS Lambda whenever an Amazon EC2 instance enters the stopped state. CloudWatch shows MatchedEvents increasing, but FailedInvocations rises at the same rate and the downstream Lambda function never executes. What should the engineer check FIRST?',
+      id: 'Seorang CloudOps engineer membuat rule Amazon EventBridge untuk menjalankan skrip remediasi di AWS Lambda setiap kali instance Amazon EC2 masuk ke status stopped. CloudWatch menunjukkan MatchedEvents naik, tetapi FailedInvocations ikut naik dengan laju sama dan fungsi Lambda tujuan tidak pernah berjalan. Apa yang harus diperiksa PERTAMA kali?'
     },
     options: [
-      { en: 'Whether the event pattern JSON is matching the EC2 state-change event format.', id: 'Apakah format JSON event pattern sudah cocok dengan event perubahan status EC2.' },
-      { en: 'Whether the Lambda function resource-based policy grants events.amazonaws.com permission to invoke the function.', id: 'Apakah resource-based policy fungsi Lambda sudah mengizinkan events.amazonaws.com memanggil fungsi tersebut.' },
-      { en: 'Whether CloudTrail data events are enabled for Amazon S3.', id: 'Apakah CloudTrail data events sudah diaktifkan untuk Amazon S3.' },
-      { en: 'Whether the EC2 instance has an Elastic IP address assigned.', id: 'Apakah instance EC2 memiliki Elastic IP address.' }
+      { en: 'Whether the EventBridge event pattern JSON matches the EC2 state-change event schema.', id: 'Apakah JSON event pattern EventBridge sudah cocok dengan skema event perubahan status EC2.' },
+      { en: 'Whether the resource-based policy on the function allows events.amazonaws.com to invoke it.', id: 'Apakah resource-based policy pada fungsi tersebut mengizinkan events.amazonaws.com memanggilnya.' },
+      { en: 'Whether AWS CloudTrail data events are enabled on the account Amazon S3 buckets.', id: 'Apakah AWS CloudTrail data events sudah aktif pada bucket Amazon S3 di akun tersebut.' },
+      { en: 'Whether the stopped EC2 instance has an Elastic IP address associated with its ENI.', id: 'Apakah instance EC2 yang berhenti memiliki alamat Elastic IP yang terpasang di ENI-nya.' }
     ],
     answer: 1,
     why: {
-      en: 'Because MatchedEvents is increasing, the event pattern is already matching correctly. When FailedInvocations rises for a Lambda target, the most common root cause is a missing resource-based policy permission on the Lambda function allowing EventBridge (events.amazonaws.com) to call lambda:InvokeFunction.',
-      id: 'Karena MatchedEvents sudah naik, artinya event pattern sudah cocok. Ketika FailedInvocations naik pada target Lambda, penyebab paling sering adalah resource-based policy di Lambda belum mengizinkan EventBridge (events.amazonaws.com) melakukan lambda:InvokeFunction.'
+      en: 'Because MatchedEvents is rising, the event pattern is already matching EC2 state-change events. When FailedInvocations rises for a Lambda target, the most common cause is a missing resource-based policy on the Lambda function granting events.amazonaws.com permission for lambda:InvokeFunction.',
+      id: 'Naiknya MatchedEvents membuktikan event pattern sudah cocok dengan event perubahan status EC2. Jika FailedInvocations ikut naik pada target Lambda, penyebab tersering adalah resource-based policy di Lambda belum mengizinkan events.amazonaws.com melakukan lambda:InvokeFunction.'
     },
     wrong: [
-      { en: 'MatchedEvents already proves the event pattern matched incoming EC2 state-change events.', id: 'MatchedEvents yang naik sudah membuktikan event pattern berhasil mencocokkan event.' },
+      { en: 'Increasing MatchedEvents proves the event pattern is already matching incoming events.', id: 'MatchedEvents yang terus naik sudah membuktikan event pattern berhasil cocok.' },
       { en: '', id: '' },
-      { en: 'EC2 instance state-change notifications are emitted natively by EC2 to EventBridge and do not require S3 CloudTrail data events.', id: 'Notifikasi perubahan status EC2 dikirim langsung ke EventBridge dan tidak butuh CloudTrail data events S3.' },
-      { en: 'An Elastic IP has no impact on EventBridge invoking a Lambda function.', id: 'Elastic IP tidak ada hubungannya dengan pemanggilan Lambda oleh EventBridge.' }
+      { en: 'EC2 emits instance state-change events directly to EventBridge without requiring S3 CloudTrail data events.', id: 'EC2 mengirim event perubahan status langsung ke EventBridge tanpa butuh CloudTrail data events S3.' },
+      { en: 'An Elastic IP on the EC2 instance has no effect on EventBridge calling a Lambda target.', id: 'Elastic IP pada EC2 tidak memengaruhi pemanggilan target Lambda oleh EventBridge.' }
     ],
     keywords: [
-      ['MatchedEvents increasing, but FailedInvocations also increases', 'pola cocok tapi gagal memanggil target', 'Cek resource-based policy target Lambda'],
-      ['Lambda function never runs', 'gagal invoke Lambda', 'Butuh izin events.amazonaws.com di resource policy Lambda']
+      ['MatchedEvents increasing, but FailedInvocations rises', 'MatchedEvents naik, tetapi FailedInvocations ikut naik', 'Pattern cocok tetapi izin pemanggilan target gagal'],
+      ['downstream Lambda function never executes', 'fungsi Lambda tujuan tidak pernah berjalan', 'Cek resource-based policy Lambda untuk events.amazonaws.com']
     ],
     tip: {
-      en: 'EventBridge MatchedEvents > 0 + FailedInvocations > 0 (Lambda) → missing Lambda resource-based policy',
-      id: 'EventBridge MatchedEvents naik + FailedInvocations naik (Lambda) → cek resource-based policy Lambda'
+      en: 'EventBridge MatchedEvents > 0 and FailedInvocations > 0 on Lambda -> check Lambda resource-based policy.',
+      id: 'EventBridge MatchedEvents > 0 dan FailedInvocations > 0 ke Lambda -> cek resource-based policy Lambda.'
     }
   },
   {
     id: 'soa-d1-11',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html',
     q: {
-      en: 'An operations team sends Amazon EventBridge alerts to an Amazon SNS email topic whenever an EBS volume becomes impaired. Operators complain that the raw JSON payload is hard to read during late-night incidents. What is the MOST operationally efficient way to send a concise, human-readable message containing only the account ID, volume ID, and timestamp?',
-      id: 'Tim operasi mengirim alert Amazon EventBridge ke topik email Amazon SNS setiap kali volume EBS bermasalah. Operator mengeluh payload JSON mentah sulit dibaca saat insiden tengah malam. Cara mana yang PALING efisien secara operasional untuk mengirim pesan ringkas berisi account ID, volume ID, dan timestamp saja?'
+      en: 'An operations team routes EBS impairment alerts to an Amazon SNS email topic. On-call engineers report that raw JSON payloads are slow to read during late-night incidents. What is the MOST operationally efficient way to deliver a concise text alert containing only the account ID, volume ID, and timestamp?',
+      id: 'Tim operasi merutekan alert gangguan EBS ke topik email Amazon SNS. Engineer on-call mengeluhkan payload JSON mentah lambat dibaca saat insiden tengah malam. Cara mana yang PALING efisien secara operasional untuk mengirim alert teks ringkas berisi account ID, volume ID, dan timestamp saja?'
     },
     options: [
-      { en: 'Deploy an EC2 instance running a Python daemon to reformat SNS messages.', id: 'Deploy instance EC2 yang menjalankan daemon Python untuk memformat ulang pesan SNS.' },
-      { en: 'Write a Step Functions state machine to parse the JSON and email operators via Amazon SES.', id: 'Buat state machine Step Functions untuk mem-parsing JSON lalu kirim email via Amazon SES.' },
-      { en: 'Configure an EventBridge Input Transformer on the rule target to map specific JSON fields into a clean text template.', id: 'Konfigurasikan EventBridge Input Transformer pada target rule untuk memetakan field JSON tertentu ke template teks yang rapi.' },
-      { en: 'Enable CloudWatch Logs Metric Filters on the SNS topic to rewrite the JSON output.', id: 'Aktifkan CloudWatch Logs Metric Filters pada topik SNS untuk menulis ulang output JSON.' }
+      { en: 'Run a Python daemon on an Amazon EC2 instance to reformat incoming SNS JSON alerts.', id: 'Jalankan daemon Python di instance Amazon EC2 untuk memformat ulang alert JSON dari SNS.' },
+      { en: 'Build an AWS Step Functions workflow to parse the JSON and email operators via Amazon SES.', id: 'Bangun workflow AWS Step Functions untuk mem-parsing JSON lalu kirim email via Amazon SES.' },
+      { en: 'Configure an EventBridge Input Transformer on the rule target with a custom text template.', id: 'Konfigurasikan EventBridge Input Transformer pada target rule dengan template teks kustom.' },
+      { en: 'Attach a CloudWatch Logs metric filter to the SNS topic to rewrite the JSON payload.', id: 'Pasang CloudWatch Logs metric filter pada topik SNS untuk menulis ulang payload JSON.' }
     ],
     answer: 2,
     why: {
-      en: 'EventBridge Input Transformer is a built-in, zero-code target setting that extracts selected JSON paths from the incoming event and formats them into a custom human-readable string before delivery to SNS.',
-      id: 'EventBridge Input Transformer adalah fitur bawaan tanpa kode pada target rule yang mengambil field JSON tertentu dari event lalu memformatnya menjadi teks rapi sebelum dikirim ke SNS.'
+      en: 'An EventBridge Input Transformer extracts chosen JSON paths from the matched event and populates a clean, human-readable text template before sending it to SNS, with zero custom compute or code to maintain.',
+      id: 'EventBridge Input Transformer mengambil field JSON tertentu dari event lalu memasukkannya ke template teks yang mudah dibaca sebelum dikirim ke SNS, tanpa server atau kode kustom yang perlu dirawat.'
     },
     wrong: [
-      { en: 'Running an EC2 daemon solely to reformat JSON creates unnecessary server management and cost.', id: 'Menjalankan daemon EC2 hanya untuk memformat JSON menambah beban server dan biaya.' },
-      { en: 'Step Functions plus SES adds extra services and complexity when EventBridge supports input transformation natively.', id: 'Step Functions + SES terlalu rumit padahal EventBridge sudah punya Input Transformer bawaan.' },
+      { en: 'Managing an EC2 daemon solely to reformat JSON adds patching overhead and compute cost.', id: 'Mengelola daemon EC2 hanya untuk memformat JSON menambah beban patching dan biaya compute.' },
+      { en: 'Step Functions plus SES adds extra orchestration services when EventBridge transforms payloads natively.', id: 'Step Functions plus SES menambah layanan ekstra padahal EventBridge sudah punya transformasi bawaan.' },
       { en: '', id: '' },
-      { en: 'CloudWatch Metric Filters count log patterns into metrics; they cannot rewrite SNS payloads.', id: 'Metric Filter mengubah pola log menjadi metrik angka, bukan memformat ulang pesan SNS.' }
+      { en: 'Metric filters generate numeric metrics from log lines; they cannot transform SNS message bodies.', id: 'Metric filter membuat metrik angka dari log, bukan mengubah isi pesan SNS.' }
     ],
     keywords: [
-      ['raw JSON payload is hard to read', 'JSON mentah sulit dibaca', 'Rapikan payload di EventBridge'],
-      ['MOST operationally efficient', 'tanpa kode tambahan', 'Gunakan EventBridge Input Transformer']
+      ['raw JSON payloads are slow to read', 'payload JSON mentah lambat dibaca', 'Rapikan payload di EventBridge'],
+      ['MOST operationally efficient', 'PALING efisien secara operasional', 'Gunakan Input Transformer tanpa kode tambahan']
     ],
     tip: {
-      en: 'Reformat/enrich EventBridge JSON before sending to target (no code) → Input Transformer',
-      id: 'Rapikan/perkaya JSON EventBridge sebelum ke target tanpa kode → Input Transformer'
+      en: 'Reformat or enrich EventBridge JSON before delivery with zero code -> EventBridge Input Transformer.',
+      id: 'Rapikan atau perkaya JSON EventBridge tanpa kode -> EventBridge Input Transformer.'
     }
   },
   {
     id: 'soa-d1-12',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html',
     q: {
-      en: 'An EventBridge rule invokes a third-party webhook API destination whenever a critical CloudWatch alarm triggers. Occasionally, the webhook experiences brief outages and events are lost permanently after delivery fails. How should the CloudOps engineer make event delivery reliable?',
-      id: 'Sebuah rule EventBridge memanggil target API destination webhook pihak ketiga setiap kali alarm kritis CloudWatch menyala. Terkadang webhook mengalami gangguan singkat sehingga event hilang permanen setelah pengiriman gagal. Bagaimana CloudOps engineer membuat pengiriman event ini andal?'
+      en: 'An EventBridge rule sends critical alarm events to a third-party webhook API destination. During brief downstream webhook outages, undelivered events are permanently dropped after delivery fails. How should the CloudOps engineer preserve failed events for later recovery?',
+      id: 'Sebuah rule EventBridge mengirim event alarm kritis ke target API destination webhook pihak ketiga. Saat webhook mengalami gangguan singkat, event yang gagal terkirim langsung hilang permanen. Bagaimana cara CloudOps engineer menyimpan event yang gagal agar bisa dipulihkan nanti?'
     },
     options: [
-      { en: 'Switch the EventBridge rule to run on a fixed 1-minute schedule instead of an event pattern.', id: 'Ubah rule EventBridge menjadi jadwal tetap tiap 1 menit alih-alih event pattern.' },
-      { en: 'Disable encryption on the EventBridge rule so failed deliveries are cached in plain text.', id: 'Matikan enkripsi pada rule EventBridge agar pengiriman gagal di-cache sebagai plain text.' },
-      { en: 'Increase the CloudWatch alarm evaluation period to 24 hours so fewer events are generated.', id: 'Perpanjang periode evaluasi alarm CloudWatch menjadi 24 jam agar event lebih sedikit.' },
-      { en: 'Configure a retry policy and attach an Amazon SQS Dead-Letter Queue (DLQ) to the EventBridge rule target so undelivered events are preserved for replay or investigation.', id: 'Konfigurasikan retry policy dan pasang Amazon SQS Dead-Letter Queue (DLQ) pada target rule EventBridge agar event yang gagal terkirim tetap tersimpan untuk diproses ulang atau diinvestigasi.' }
+      { en: 'Switch the EventBridge rule from an event pattern to a fixed 1-minute recurring schedule.', id: 'Ubah rule EventBridge dari event pattern menjadi jadwal berulang tetap tiap 1 menit.' },
+      { en: 'Route the same alarm events to Amazon CloudWatch Logs Live Tail for temporary buffering.', id: 'Rutekan event alarm yang sama ke Amazon CloudWatch Logs Live Tail sebagai buffer sementara.' },
+      { en: 'Extend the CloudWatch alarm evaluation period to 24 hours to lower webhook request volume.', id: 'Perpanjang periode evaluasi alarm CloudWatch menjadi 24 jam agar volume request webhook turun.' },
+      { en: 'Set a retry policy and attach an Amazon SQS dead-letter queue on the rule target.', id: 'Atur retry policy dan pasang Amazon SQS dead-letter queue pada target rule tersebut.' }
     ],
     answer: 3,
     why: {
-      en: 'EventBridge target retry policies retry transient failures with backoff, and attaching an SQS Dead-Letter Queue (DLQ) captures any event that exhausts all retries so no critical operational alerts are lost.',
-      id: 'Retry policy pada target EventBridge mencoba ulang pengiriman saat gangguan sementara, dan memasang SQS Dead-Letter Queue (DLQ) menampung event yang tetap gagal setelah batas retry agar alert penting tidak pernah hilang.'
+      en: 'EventBridge target retry policies retry transient delivery failures with backoff, and attaching an Amazon SQS dead-letter queue (DLQ) preserves any event that still fails after retries are exhausted so operators can inspect or replay it.',
+      id: 'Retry policy pada target EventBridge mencoba ulang pengiriman saat gangguan sementara, dan Amazon SQS dead-letter queue (DLQ) menampung event yang tetap gagal setelah semua percobaan habis agar bisa diperiksa atau diproses ulang.'
     },
     wrong: [
-      { en: 'A fixed schedule does not capture alarm state changes or store failed webhook deliveries.', id: 'Jadwal tetap tidak menangkap perubahan alarm dan tidak menyimpan pengiriman webhook yang gagal.' },
-      { en: 'Encryption settings do not control delivery caching or retry persistence.', id: 'Pengaturan enkripsi tidak memengaruhi penyimpanan ulang event yang gagal terkirim.' },
-      { en: 'Delaying alarm evaluation to 24 hours ruins incident response time and still drops events during outages.', id: 'Menunda evaluasi alarm hingga 24 jam merusak waktu tanggap insiden dan tetap bisa kehilangan event.' },
+      { en: 'A fixed schedule does not capture alarm state transitions or retain undelivered webhook payloads.', id: 'Jadwal tetap tidak menangkap perubahan status alarm maupun menyimpan payload webhook yang gagal.' },
+      { en: 'Live Tail streams real-time log lines to an active viewer and does not buffer or replay EventBridge deliveries.', id: 'Live Tail hanya menampilkan aliran log langsung di layar, bukan menampung atau mengulang pengiriman EventBridge.' },
+      { en: 'A 24-hour evaluation period severely delays incident detection and still drops events during outages.', id: 'Periode evaluasi 24 jam sangat memperlambat deteksi insiden dan tetap menjatuhkan event saat gangguan.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['brief outages and events are lost permanently', 'event hilang saat target error', 'Pasang Retry Policy + SQS DLQ di target EventBridge'],
-      ['make event delivery reliable', 'pengiriman event andal', 'Dead-Letter Queue menyimpan event gagal untuk replay']
+      ['undelivered events are permanently dropped', 'event yang gagal terkirim langsung hilang', 'Pasang retry policy + SQS dead-letter queue'],
+      ['preserve failed events', 'menyimpan event yang gagal', 'DLQ di target EventBridge mencegah kehilangan event']
     ],
     tip: {
-      en: 'Prevent lost EventBridge target deliveries → Retry policy + SQS Dead-Letter Queue (DLQ)',
-      id: 'Cegah event EventBridge hilang saat target gagal → Retry policy + SQS DLQ'
+      en: 'Prevent lost EventBridge target deliveries -> target retry policy + Amazon SQS DLQ.',
+      id: 'Cegah event EventBridge hilang saat target error -> retry policy + Amazon SQS DLQ.'
     }
   },
   {
     id: 'soa-d1-13',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html',
     q: {
-      en: 'A company wants to automatically stop non-production Amazon EC2 instances whenever their average CPU utilization stays below 5% for 4 hours, using an AWS-maintained remediation workflow rather than writing custom code. Which solution is the MOST operationally efficient?',
-      id: 'Sebuah perusahaan ingin otomatis menghentikan instance Amazon EC2 non-produksi jika rata-rata CPU di bawah 5% selama 4 jam, memakai workflow remediasi yang dirawat AWS alih-alih menulis kode kustom. Solusi mana yang PALING efisien secara operasional?'
+      en: 'A company wants to automatically stop idle non-production Amazon EC2 instances whenever average CPU stays below 5% for 4 hours. The team wants an AWS-maintained workflow with no custom code to maintain. Which solution is the MOST operationally efficient?',
+      id: 'Sebuah perusahaan ingin otomatis menghentikan instance Amazon EC2 non-produksi yang menganggur setiap kali rata-rata CPU di bawah 5% selama 4 jam. Tim ingin memakai workflow yang dirawat AWS tanpa kode kustom. Solusi mana yang PALING efisien secara operasional?'
     },
     options: [
-      { en: 'Use a CloudWatch alarm (or EventBridge rule) to invoke the AWS-owned Systems Manager Automation runbook AWS-StopEC2Instance.', id: 'Gunakan alarm CloudWatch (atau EventBridge rule) untuk memanggil AWS-owned Systems Manager Automation runbook AWS-StopEC2Instance.' },
-      { en: 'Write a custom container image on Amazon EKS that polls CloudWatch every 5 minutes and calls StopInstances.', id: 'Buat container image kustom di Amazon EKS yang melakukan polling CloudWatch tiap 5 menit dan memanggil StopInstances.' },
-      { en: 'Create a CloudFormation StackSet that deletes the EC2 instances whenever CPU drops.', id: 'Buat CloudFormation StackSet yang menghapus instance EC2 setiap kali CPU turun.' },
-      { en: 'Configure AWS Config to manually email an administrator to SSH in and run shutdown.', id: 'Konfigurasikan AWS Config untuk mengirim email manual agar admin SSH masuk dan menjalankan shutdown.' }
+      { en: 'Trigger the AWS-owned Systems Manager Automation runbook AWS-StopEC2Instance from an EventBridge rule.', id: 'Picu AWS-owned Systems Manager Automation runbook AWS-StopEC2Instance melalui EventBridge rule.' },
+      { en: 'Run a custom Python container on Amazon EKS that polls CloudWatch every 5 minutes and calls StopInstances.', id: 'Jalankan kontainer Python kustom di Amazon EKS yang memantau CloudWatch tiap 5 menit lalu memanggil StopInstances.' },
+      { en: 'Deploy an AWS CloudFormation StackSet that deletes idle EC2 instances whenever CPU drops below 5%.', id: 'Deploy AWS CloudFormation StackSet yang menghapus instance EC2 menganggur setiap kali CPU turun di bawah 5%.' },
+      { en: 'Use AWS Systems Manager Patch Manager to schedule OS shutdowns during nightly maintenance windows.', id: 'Gunakan AWS Systems Manager Patch Manager untuk menjadwalkan shutdown OS tiap jendela pemeliharaan malam.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Systems Manager Automation includes AWS-owned predefined runbooks such as AWS-StopEC2Instance that can be triggered automatically without writing or maintaining custom code. (A standard CloudWatch alarm can also stop EC2 directly or trigger an SSM Automation runbook via EventBridge.)',
-      id: 'AWS Systems Manager Automation menyediakan runbook bawaan AWS (AWS-owned) seperti AWS-StopEC2Instance yang dapat dipicu otomatis tanpa menulis atau merawat kode kustom.'
+      en: 'AWS Systems Manager Automation provides AWS-owned predefined runbooks such as AWS-StopEC2Instance that execute common operational actions automatically via EventBridge or CloudWatch without writing or maintaining custom code. (A standard CloudWatch alarm can also stop an EC2 instance directly.)',
+      id: 'AWS Systems Manager Automation menyediakan runbook bawaan AWS seperti AWS-StopEC2Instance yang menjalankan aksi operasional umum secara otomatis lewat EventBridge atau CloudWatch tanpa menulis kode kustom.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Running an EKS polling container is massive overkill compared to an AWS-owned SSM Automation runbook.', id: 'Menjalankan container polling di EKS jauh terlalu rumit dibanding runbook bawaan SSM Automation.' },
-      { en: 'StackSets are for multi-account IaC provisioning, not stopping idle instances.', id: 'StackSets untuk deploy IaC lintas akun, bukan menghentikan instance menganggur.' },
-      { en: 'Manual SSH intervention violates the automation requirement and increases operational effort.', id: 'Intervensi SSH manual melanggar kebutuhan otomatisasi dan merepotkan tim operasi.' }
+      { en: 'Maintaining a custom polling container on EKS creates unnecessary code, cluster cost, and operational effort.', id: 'Merawat kontainer polling kustom di EKS menambah kode, biaya cluster, dan beban operasional.' },
+      { en: 'StackSets provision IaC stacks across accounts and deleting stacks terminates instances instead of stopping them.', id: 'StackSets untuk deploy IaC lintas akun, dan menghapus stack akan men-terminate bukan menghentikan instance.' },
+      { en: 'Patch Manager applies OS patches on a schedule rather than stopping instances based on low CPU metrics.', id: 'Patch Manager menerapkan patch OS terjadwal, bukan menghentikan instance berdasarkan metrik CPU rendah.' }
     ],
     keywords: [
-      ['AWS-maintained remediation workflow', 'workflow bawaan AWS', 'Pilih AWS-owned SSM Automation runbook'],
-      ['rather than writing custom code', 'tanpa kode kustom', 'AWS-StopEC2Instance sudah siap pakai']
+      ['AWS-maintained workflow', 'workflow yang dirawat AWS', 'Pilih AWS-owned Systems Manager Automation runbook'],
+      ['no custom code', 'tanpa kode kustom', 'AWS-StopEC2Instance siap pakai tanpa skrip sendiri']
     ],
     tip: {
-      en: 'Common operational action without custom code → AWS-owned SSM Automation runbook',
-      id: 'Aksi operasional umum tanpa kode kustom → AWS-owned SSM Automation runbook'
+      en: 'Common operational remediation without custom code -> AWS-owned Systems Manager Automation runbook.',
+      id: 'Remediasi operasional umum tanpa kode kustom -> AWS-owned Systems Manager Automation runbook.'
     }
   },
   {
     id: 'soa-d1-14',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html',
     q: {
-      en: 'During a memory leak on a legacy application, operators must capture a heap dump to S3, post a ticket to an internal ITSM API using the AWS SDK/Python, and then gracefully restart the service on the affected EC2 instance. No predefined AWS runbook covers all three steps. What should the CloudOps engineer build?',
-      id: 'Saat terjadi memory leak pada aplikasi legacy, operator harus mengambil heap dump ke S3, membuat tiket ke API ITSM internal memakai AWS SDK/Python, lalu me-restart layanan dengan aman di EC2 terdampak. Tidak ada runbook bawaan AWS yang mencakup ketiga langkah tersebut. Apa yang harus dibangun CloudOps engineer?'
+      en: 'When a legacy service suffers a memory leak, operators must upload a heap dump to Amazon S3, open a ticket in an internal ITSM API using Python and the AWS SDK, and gracefully bounce the daemon on the EC2 instance. No predefined AWS workflow covers all three steps. What should the CloudOps engineer build?',
+      id: 'Saat layanan legacy mengalami memory leak, operator harus mengunggah heap dump ke Amazon S3, membuat tiket ke API ITSM internal memakai Python dan AWS SDK, lalu memulai ulang daemon dengan aman di EC2. Tidak ada workflow bawaan AWS yang mencakup ketiganya. Apa yang harus dibuat CloudOps engineer?'
     },
     options: [
-      { en: 'An Amazon CloudWatch composite alarm that directly executes Python scripts on the EC2 instance.', id: 'CloudWatch composite alarm yang langsung mengeksekusi skrip Python di instance EC2.' },
-      { en: 'A custom AWS Systems Manager Automation runbook combining aws:runCommand (to dump/restart) and aws:executeScript (to call the ITSM API), triggered automatically by CloudWatch/EventBridge.', id: 'Custom AWS Systems Manager Automation runbook yang menggabungkan aws:runCommand (dump/restart) dan aws:executeScript (panggil API ITSM), dipicu otomatis oleh CloudWatch/EventBridge.' },
-      { en: 'An AWS Trusted Advisor custom check that restarts EC2 services.', id: 'Custom check AWS Trusted Advisor yang me-restart layanan EC2.' },
-      { en: 'An Amazon Route 53 failover rule that captures heap dumps.', id: 'Aturan failover Amazon Route 53 yang mengambil heap dump.' }
+      { en: 'A CloudWatch composite alarm configured to run Python commands directly on the EC2 operating system.', id: 'CloudWatch composite alarm yang diatur untuk menjalankan perintah Python langsung di OS EC2.' },
+      { en: 'A custom Systems Manager Automation runbook combining aws:runCommand and aws:executeScript steps.', id: 'Custom Systems Manager Automation runbook yang menggabungkan langkah aws:runCommand dan aws:executeScript.' },
+      { en: 'An AWS Trusted Advisor custom check that collects heap dumps and restarts the Linux daemon.', id: 'Pemeriksaan kustom AWS Trusted Advisor yang mengambil heap dump dan memulai ulang daemon Linux.' },
+      { en: 'An Amazon Route 53 calculated health check that posts ITSM tickets and triggers OS scripts.', id: 'Amazon Route 53 calculated health check yang mengirim tiket ITSM dan memicu skrip OS.' }
     ],
     answer: 1,
     why: {
-      en: 'When no AWS-owned runbook matches a company-specific multi-step remediation workflow, creating a custom Systems Manager Automation runbook (YAML/JSON) with aws:runCommand and aws:executeScript (Python/PowerShell + AWS SDK) provides auditable, repeatable, event-driven remediation.',
-      id: 'Saat tidak ada runbook bawaan AWS yang mencakup alur multi-langkah khusus perusahaan, membuat custom Systems Manager Automation runbook dengan aws:runCommand dan aws:executeScript memberikan remediasi otomatis yang konsisten dan teraudit.'
+      en: 'When no AWS-owned runbook matches a custom multi-step workflow, a custom Systems Manager Automation runbook lets you combine aws:runCommand (to capture the heap dump and restart the daemon on EC2) with aws:executeScript (to run Python and AWS SDK calls to the ITSM API) in an auditable, event-driven workflow.',
+      id: 'Jika tidak ada runbook bawaan AWS yang sesuai alur multi-langkah khusus, custom Systems Manager Automation runbook memungkinkan kamu menggabungkan aws:runCommand (ambil heap dump dan restart daemon di EC2) serta aws:executeScript (skrip Python/SDK ke API ITSM) secara otomatis dan teraudit.'
     },
     wrong: [
-      { en: 'Composite alarms cannot run Python scripts on EC2 instances directly.', id: 'Composite alarm tidak dapat menjalankan skrip Python secara langsung di EC2.' },
+      { en: 'Composite alarms evaluate child alarm states and cannot execute OS-level Python scripts on EC2 instances.', id: 'Composite alarm hanya mengevaluasi status alarm anak dan tidak bisa menjalankan skrip Python di OS EC2.' },
       { en: '', id: '' },
-      { en: 'Trusted Advisor provides predefined AWS best-practice checks and does not run custom EC2 remediation scripts.', id: 'Trusted Advisor menyediakan pemeriksaan best practice bawaan dan tidak mengeksekusi skrip remediasi kustom.' },
-      { en: 'Route 53 handles DNS routing and health checks, not OS heap dumps or ITSM calls.', id: 'Route 53 menangani routing DNS dan health check, bukan heap dump OS atau panggilan ITSM.' }
+      { en: 'Trusted Advisor provides predefined AWS best-practice checks and does not run custom EC2 remediation workflows.', id: 'Trusted Advisor menyediakan pemeriksaan best practice bawaan dan tidak menjalankan workflow remediasi kustom.' },
+      { en: 'Route 53 health checks monitor endpoint or alarm health for DNS routing, not OS heap dumps or ITSM integration.', id: 'Health check Route 53 memantau kesehatan endpoint atau alarm untuk DNS, bukan heap dump atau API ITSM.' }
     ],
     keywords: [
-      ['No predefined AWS runbook covers all three steps', 'alur khusus multi-langkah', 'Buat custom SSM Automation runbook'],
-      ['using the AWS SDK/Python', 'skrip Python/SDK', 'Gunakan langkah aws:executeScript di custom runbook']
+      ['No predefined AWS workflow', 'Tidak ada workflow bawaan AWS', 'Buat custom Systems Manager Automation runbook'],
+      ['Python and the AWS SDK', 'Python dan AWS SDK', 'Gunakan langkah aws:executeScript bersama aws:runCommand']
     ],
     tip: {
-      en: 'Company-specific multi-step remediation with scripts/SDK → Custom SSM Automation runbook',
-      id: 'Remediasi multi-langkah khusus dengan skrip/SDK → Custom SSM Automation runbook'
+      en: 'Multi-step custom remediation combining OS commands and Python/SDK -> custom SSM Automation runbook.',
+      id: 'Remediasi kustom multi-langkah gabungan perintah OS dan Python/SDK -> custom SSM Automation runbook.'
     }
   },
   {
     id: 'soa-d1-15',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.html',
     q: {
-      en: 'A security policy forbids any EC2 security group from opening port 22 to 0.0.0.0/0. Whenever someone adds such a rule, the CloudOps team wants the rule automatically revoked within seconds and an audit trail recorded. Which architecture achieves this?',
-      id: 'Kebijakan keamanan melarang security group EC2 mana pun membuka port 22 ke 0.0.0.0/0. Setiap kali ada yang menambahkan rule seperti itu, tim CloudOps ingin rule tersebut otomatis dicabut dalam hitungan detik dan jejak auditnya tercatat. Arsitektur mana yang mencapai hal ini?'
+      en: 'Security policy prohibits any EC2 security group from opening TCP port 22 to 0.0.0.0/0. Whenever someone adds such an ingress rule, the CloudOps team wants the rule automatically revoked within seconds and an API audit trail preserved. Which architecture meets both requirements?',
+      id: 'Kebijakan keamanan melarang security group EC2 mana pun membuka port TCP 22 ke 0.0.0.0/0. Setiap kali ada yang menambah aturan ingress seperti itu, tim CloudOps ingin aturan tersebut dicabut otomatis dalam hitungan detik sambil menyimpan jejak audit API. Arsitektur mana yang memenuhi keduanya?'
     },
     options: [
-      { en: 'Enable VPC Flow Logs and run an Athena query every night to list SSH traffic.', id: 'Aktifkan VPC Flow Logs lalu jalankan query Athena tiap malam untuk mendaftar trafik SSH.' },
-      { en: 'Attach a CloudWatch agent to every EC2 instance to block security group API calls.', id: 'Pasang CloudWatch agent di setiap instance EC2 untuk memblokir panggilan API security group.' },
-      { en: 'Enable CloudTrail management events, create an EventBridge rule matching AuthorizeSecurityGroupIngress API calls, and invoke a Lambda function (or SSM Automation runbook) to revoke the non-compliant rule.', id: 'Aktifkan CloudTrail management events, buat EventBridge rule yang menangkap panggilan API AuthorizeSecurityGroupIngress, lalu panggil fungsi Lambda (atau SSM Automation runbook) untuk mencabut rule tidak patuh tersebut.' },
-      { en: 'Configure Amazon Macie to scan security group configurations every hour.', id: 'Konfigurasikan Amazon Macie untuk memindai konfigurasi security group setiap jam.' }
+      { en: 'Enable Amazon VPC Flow Logs and run nightly Amazon Athena queries to report SSH connections.', id: 'Aktifkan Amazon VPC Flow Logs lalu jalankan kueri Amazon Athena tiap malam untuk melaporkan koneksi SSH.' },
+      { en: 'Deploy the CloudWatch agent on every EC2 instance to reject unauthorized security group edits.', id: 'Pasang CloudWatch agent di setiap instance EC2 untuk menolak perubahan security group tak sah.' },
+      { en: 'Use CloudTrail management events with an EventBridge rule matching AuthorizeSecurityGroupIngress to invoke Lambda.', id: 'Gunakan CloudTrail management events dengan rule EventBridge untuk AuthorizeSecurityGroupIngress yang memanggil Lambda.' },
+      { en: 'Schedule Amazon Macie discovery jobs every hour to scan security groups and remove public ports.', id: 'Jadwalkan job penemuan Amazon Macie tiap jam untuk memindai security group dan menghapus port publik.' }
     ],
     answer: 2,
     why: {
-      en: 'CloudTrail records AuthorizeSecurityGroupIngress API calls for auditing and forwards them in near real time to EventBridge. An EventBridge rule can immediately invoke a Lambda function or SSM Automation runbook to inspect and revoke any 0.0.0.0/0 port 22 ingress rule.',
-      id: 'CloudTrail mencatat panggilan API AuthorizeSecurityGroupIngress untuk audit sekaligus meneruskannya hampir real-time ke EventBridge. Rule EventBridge langsung memanggil Lambda atau SSM Automation runbook untuk mencabut aturan port 22 ke 0.0.0.0/0.'
+      en: 'AWS CloudTrail logs AuthorizeSecurityGroupIngress management events for auditing and delivers them to EventBridge in near real time. An EventBridge rule matching that API call can immediately invoke an AWS Lambda function (or SSM Automation runbook) to revoke the non-compliant port 22 rule.',
+      id: 'AWS CloudTrail mencatat management event AuthorizeSecurityGroupIngress untuk audit sekaligus meneruskannya ke EventBridge hampir real-time. Rule EventBridge langsung memanggil fungsi Lambda (atau SSM Automation runbook) untuk mencabut aturan port 22 yang melanggar.'
     },
     wrong: [
-      { en: 'Nightly Athena queries over VPC Flow Logs are slow, reactive, and do not revoke the security group rule.', id: 'Query Athena tiap malam di VPC Flow Logs terlalu lambat dan tidak mencabut aturan security group.' },
-      { en: 'The CloudWatch agent collects OS metrics/logs and has no control over AWS EC2 security group APIs.', id: 'CloudWatch agent hanya mengumpulkan metrik/log OS dan tidak mengontrol API security group.' },
+      { en: 'Nightly Athena queries over VPC Flow Logs are slow and passive; they never revoke the security group rule.', id: 'Kueri Athena tiap malam pada VPC Flow Logs lambat dan pasif, tidak mencabut aturan security group.' },
+      { en: 'The CloudWatch agent collects guest OS metrics and logs; it cannot block AWS control-plane security group APIs.', id: 'CloudWatch agent hanya mengumpulkan metrik dan log OS, tidak bisa memblokir API security group AWS.' },
       { en: '', id: '' },
-      { en: 'Amazon Macie discovers sensitive data/PII inside S3 buckets, not EC2 security group rules.', id: 'Amazon Macie mencari data sensitif/PII di bucket S3, bukan aturan security group EC2.' }
+      { en: 'Amazon Macie discovers sensitive data in Amazon S3 buckets, not EC2 security group ingress rules.', id: 'Amazon Macie memindai data sensitif di bucket Amazon S3, bukan aturan ingress security group EC2.' }
     ],
     keywords: [
-      ['automatically revoked within seconds', 'remediasi otomatis cepat', 'EventBridge + Lambda / SSM Automation'],
-      ['adds such a rule', 'panggilan API ubah SG', 'Tangkap AuthorizeSecurityGroupIngress dari CloudTrail']
+      ['automatically revoked within seconds', 'dicabut otomatis dalam hitungan detik', 'EventBridge + Lambda / SSM Automation'],
+      ['API audit trail', 'jejak audit API', 'Tangkap AuthorizeSecurityGroupIngress lewat CloudTrail']
     ],
     tip: {
-      en: 'Near-real-time remediation on AWS API changes → CloudTrail → EventBridge → Lambda/SSM Automation',
-      id: 'Remediasi cepat saat ada perubahan API AWS → CloudTrail → EventBridge → Lambda/SSM Automation'
+      en: 'Near-real-time remediation on AWS API changes -> CloudTrail -> EventBridge -> Lambda or SSM Automation.',
+      id: 'Remediasi cepat pada perubahan API AWS -> CloudTrail -> EventBridge -> Lambda atau SSM Automation.'
     }
   },
   {
     id: 'soa-d1-16',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html',
     q: {
-      en: 'A CloudOps engineer uses a Lambda function triggered by CloudWatch alarms to remediate stalled worker processes. During a sudden burst of 500 alarms, the Lambda function starts throwing TooManyRequestsException errors and stops remediating new alarms. Which metric and adjustment should the engineer prioritize?',
-      id: 'Seorang CloudOps engineer memakai fungsi Lambda yang dipicu alarm CloudWatch untuk meremediasi proses worker yang macet. Saat terjadi lonjakan 500 alarm sekaligus, fungsi Lambda mulai memunculkan error TooManyRequestsException dan gagal meremediasi alarm baru. Metrik dan penyesuaian mana yang harus diprioritaskan?'
+      en: 'A CloudOps engineer uses an AWS Lambda function triggered by alarm events to restart stalled worker processes. During a sudden burst of 500 alarms, invocations fail with TooManyRequestsException and remediations stop running. Which diagnostic metrics and adjustment should the engineer prioritize?',
+      id: 'Seorang CloudOps engineer memakai fungsi AWS Lambda yang dipicu event alarm untuk me-restart proses worker yang macet. Saat terjadi lonjakan 500 alarm sekaligus, invokasi gagal dengan TooManyRequestsException dan remediasi berhenti berjalan. Metrik diagnostik dan penyesuaian mana yang harus diprioritaskan?'
     },
     options: [
-      { en: 'Check the Lambda MemorySize metric and attach an EBS gp3 volume to the Lambda function.', id: 'Periksa metrik Lambda MemorySize lalu pasang volume EBS gp3 ke fungsi Lambda.' },
-      { en: 'Check CloudTrail Data Events and disable IAM role session caching.', id: 'Periksa CloudTrail Data Events dan matikan caching sesi IAM role.' },
-      { en: 'Check the EC2 BurstBalance metric and move the Lambda function into a Cluster placement group.', id: 'Periksa metrik EC2 BurstBalance lalu pindahkan fungsi Lambda ke Cluster placement group.' },
-      { en: 'Check the Lambda Throttles and ConcurrentExecutions metrics in CloudWatch, increase reserved/account concurrency as needed, or buffer bursts through an Amazon SQS queue.', id: 'Periksa metrik Lambda Throttles dan ConcurrentExecutions di CloudWatch, tingkatkan reserved/account concurrency bila perlu, atau tampung lonjakan lewat antrean Amazon SQS.' }
+      { en: 'Inspect Lambda Duration metrics and attach an Amazon EBS gp3 volume to increase execution speed.', id: 'Periksa metrik Lambda Duration lalu pasang volume Amazon EBS gp3 untuk mempercepat eksekusi.' },
+      { en: 'Review AWS CloudTrail data events and shorten the IAM execution role session duration.', id: 'Tinjau AWS CloudTrail data events lalu perpendek durasi sesi IAM execution role.' },
+      { en: 'Check EC2 BurstBalance metrics and move the remediation workload into a Cluster placement group.', id: 'Periksa metrik EC2 BurstBalance lalu pindahkan workload remediasi ke Cluster placement group.' },
+      { en: 'Check Lambda Throttles and ConcurrentExecutions metrics, then raise concurrency or buffer bursts with SQS.', id: 'Periksa metrik Lambda Throttles dan ConcurrentExecutions, lalu naikkan concurrency atau tampung lonjakan lewat SQS.' }
     ],
     answer: 3,
     why: {
-      en: 'TooManyRequestsException in Lambda indicates concurrency throttling. Checking CloudWatch Throttles and ConcurrentExecutions confirms whether reserved or account concurrency limits were hit, and raising concurrency or buffering alarm events through SQS prevents dropped remediations.',
-      id: 'TooManyRequestsException di Lambda menandakan concurrency throttling. Memeriksa metrik Throttles dan ConcurrentExecutions di CloudWatch mengonfirmasi batas concurrency yang tercapai, lalu menaikkannya atau menampung lonjakan lewat SQS mencegah remediasi gagal.'
+      en: 'TooManyRequestsException indicates Lambda concurrency throttling. Reviewing the Throttles and ConcurrentExecutions metrics in CloudWatch confirms whether reserved or account concurrency limits were hit. Raising the concurrency limit or buffering spikes through an Amazon SQS queue prevents dropped remediations.',
+      id: 'TooManyRequestsException menandakan throttling concurrency di Lambda. Memeriksa metrik Throttles dan ConcurrentExecutions di CloudWatch memastikan batas concurrency yang tercapai, lalu menaikkan batas atau menampung lonjakan lewat SQS mencegah remediasi terbuang.'
     },
     wrong: [
-      { en: 'Lambda functions cannot attach EBS volumes directly, and TooManyRequestsException is a concurrency limit error rather than disk space.', id: 'Lambda tidak bisa dipasang volume EBS langsung, dan TooManyRequestsException adalah error batas concurrency.' },
-      { en: 'CloudTrail Data Events and IAM role caching do not cause Lambda TooManyRequestsException.', id: 'CloudTrail Data Events dan caching IAM role bukan penyebab TooManyRequestsException pada Lambda.' },
-      { en: 'Placement groups and EBS BurstBalance apply to EC2/EBS, not serverless AWS Lambda functions.', id: 'Placement group dan EBS BurstBalance berlaku untuk EC2/EBS, bukan AWS Lambda.' },
+      { en: 'Lambda functions cannot attach EBS volumes directly, and TooManyRequestsException is a concurrency limit error.', id: 'Lambda tidak bisa dipasang volume EBS langsung, dan TooManyRequestsException adalah error batas concurrency.' },
+      { en: 'CloudTrail data events and IAM session length do not cause Lambda concurrency throttling.', id: 'CloudTrail data events dan durasi sesi IAM tidak menyebabkan throttling concurrency Lambda.' },
+      { en: 'BurstBalance and placement groups apply to EBS and EC2, not serverless AWS Lambda concurrency.', id: 'BurstBalance dan placement group berlaku untuk EBS dan EC2, bukan concurrency AWS Lambda.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['TooManyRequestsException', 'error throttling Lambda', 'Cek metrik Throttles & ConcurrentExecutions'],
-      ['sudden burst of 500 alarms', 'lonjakan eksekusi bersamaan', 'Naikkan concurrency atau buffer dengan SQS']
+      ['TooManyRequestsException', 'TooManyRequestsException', 'Tanda throttling concurrency di AWS Lambda'],
+      ['burst of 500 alarms', 'lonjakan 500 alarm', 'Cek Throttles + ConcurrentExecutions, naikkan concurrency atau buffer SQS']
     ],
     tip: {
-      en: 'Lambda TooManyRequestsException → CloudWatch Throttles + ConcurrentExecutions (raise concurrency or buffer via SQS)',
-      id: 'Lambda TooManyRequestsException → cek Throttles & ConcurrentExecutions (naikkan concurrency / buffer SQS)'
+      en: 'Lambda TooManyRequestsException -> check Throttles and ConcurrentExecutions; raise concurrency or buffer with SQS.',
+      id: 'Lambda TooManyRequestsException -> cek Throttles dan ConcurrentExecutions; naikkan concurrency atau buffer SQS.'
     }
   },
   {
     id: 'soa-d1-17',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html',
     q: {
-      en: 'An operations team investigating recurring production latency spikes wants to reduce mean time to resolution (MTTR) by combining CloudWatch telemetry, CloudTrail change history, and AI-assisted operational investigation tools. Which high-level AWS capability is specifically aligned with AI-assisted operational investigation and remediation workflows?',
-      id: 'Sebuah tim operasi yang menyelidiki lonjakan latensi produksi berulang ingin memangkas mean time to resolution (MTTR) dengan menggabungkan telemetri CloudWatch, riwayat perubahan CloudTrail, dan alat investigasi operasional berbantuan AI. Kapabilitas AWS tingkat tinggi mana yang secara khusus selaras dengan investigasi dan dukungan operasional berbantuan AI?'
+      en: 'An operations team investigating recurring production latency spikes wants to reduce mean time to resolution by using an AI-powered agent that correlates observability telemetry, recent deployments, and code changes to propose root causes and mitigation steps. Which AWS capability matches this role?',
+      id: 'Sebuah tim operasi yang menyelidiki lonjakan latensi produksi berulang ingin memangkas waktu pemulihan dengan memakai agen berbasis AI yang mengorelasikan telemetri observabilitas, deployment terbaru, dan perubahan kode untuk mengusulkan akar masalah serta langkah mitigasi. Kapabilitas AWS mana yang sesuai peran ini?'
     },
     options: [
-      { en: 'AWS DevOps Agent integrated alongside CloudWatch and operational automation tools.', id: 'AWS DevOps Agent yang digunakan berdampingan dengan CloudWatch dan alat otomasi operasional.' },
-      { en: 'Amazon Polly integrated with Amazon S3 Glacier.', id: 'Amazon Polly yang diintegrasikan dengan Amazon S3 Glacier.' },
-      { en: 'AWS Artifact paired with Amazon Route 53 domain registration.', id: 'AWS Artifact yang dipasangkan dengan registrasi domain Amazon Route 53.' },
-      { en: 'AWS Data Exchange paired with Amazon WorkSpaces.', id: 'AWS Data Exchange yang dipasangkan dengan Amazon WorkSpaces.' }
+      { en: 'AWS DevOps Agent integrated with observability tools and deployment pipelines.', id: 'AWS DevOps Agent yang terintegrasi dengan alat observabilitas dan pipeline deployment.' },
+      { en: 'AWS Compute Optimizer analyzing historical EC2 and EBS utilization metrics.', id: 'AWS Compute Optimizer yang menganalisis riwayat metrik pemakaian EC2 dan EBS.' },
+      { en: 'AWS Trusted Advisor running account best-practice checks across service quotas.', id: 'AWS Trusted Advisor yang menjalankan pemeriksaan best practice akun pada kuota layanan.' },
+      { en: 'Amazon Inspector scanning EC2 instances and container images for CVE packages.', id: 'Amazon Inspector yang memindai instance EC2 dan image kontainer untuk paket CVE.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS DevOps Agent is AWS AI-assisted operational agent designed at a high level to support incident investigation and operational workflows alongside telemetry from CloudWatch and CloudTrail.',
-      id: 'AWS DevOps Agent adalah agen operasional berbantuan AI dari AWS yang dirancang untuk membantu investigasi insiden dan alur kerja operasional bersama telemetri CloudWatch dan CloudTrail.'
+      en: 'AWS DevOps Agent (referred to in current AWS documentation as AWS Ops Agent) is an AI-powered operational agent that correlates observability telemetry, code changes, and deployment data to investigate incidents, identify root causes, and suggest actionable mitigation plans.',
+      id: 'AWS DevOps Agent (kini disebut AWS Ops Agent di dokumentasi AWS terbaru) adalah agen operasional berbasis AI yang mengorelasikan telemetri observabilitas, perubahan kode, dan data deployment untuk menyelidiki insiden, menemukan akar masalah, dan mengusulkan rencana mitigasi.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Amazon Polly converts text to speech and S3 Glacier archives data; neither investigates operational incidents.', id: 'Amazon Polly mengubah teks menjadi suara dan S3 Glacier untuk arsip data, bukan investigasi insiden operasional.' },
-      { en: 'AWS Artifact provides compliance documents and Route 53 manages DNS, not AI-assisted incident investigation.', id: 'AWS Artifact menyediakan dokumen compliance dan Route 53 mengelola DNS, bukan investigasi insiden AI.' },
-      { en: 'AWS Data Exchange distributes third-party datasets and WorkSpaces provides virtual desktops.', id: 'AWS Data Exchange untuk langganan dataset pihak ketiga dan WorkSpaces untuk desktop virtual.' }
+      { en: 'Compute Optimizer recommends compute and storage rightsizing rather than investigating live incidents across code and deployments.', id: 'Compute Optimizer merekomendasikan rightsizing resource, bukan menyelidiki insiden produksi lintas kode dan deployment.' },
+      { en: 'Trusted Advisor checks account security, cost, and quotas rather than performing AI-driven root-cause incident investigations.', id: 'Trusted Advisor memeriksa keamanan, biaya, dan kuota akun, bukan investigasi akar masalah insiden berbasis AI.' },
+      { en: 'Amazon Inspector detects software vulnerabilities and network exposure rather than correlating operational latency incidents.', id: 'Amazon Inspector mendeteksi kerentanan software dan eksposur jaringan, bukan mengorelasikan insiden latensi operasional.' }
     ],
     keywords: [
-      ['AI-assisted operational investigation', 'investigasi operasional berbantuan AI', 'Peran tingkat tinggi AWS DevOps Agent'],
-      ['reduce mean time to resolution', 'percepat MTTR', 'Gabungkan CloudWatch, CloudTrail, dan otomasi ops']
+      ['AI-powered agent', 'agen berbasis AI', 'Peran tingkat tinggi AWS DevOps Agent'],
+      ['correlates observability telemetry, recent deployments', 'mengorelasikan telemetri observabilitas, deployment terbaru', 'Investigasi akar masalah & rencana mitigasi otomatis']
     ],
     tip: {
-      en: 'AI-assisted operational investigation & DevOps support → AWS DevOps Agent',
-      id: 'Dukungan investigasi insiden operasional berbantuan AI → AWS DevOps Agent'
+      en: 'AI-powered incident investigation correlating telemetry and deployments -> AWS DevOps Agent (AWS Ops Agent in current docs).',
+      id: 'Investigasi insiden berbasis AI yang mengorelasikan telemetri dan deployment -> AWS DevOps Agent (kini AWS Ops Agent).'
     }
   },
   {
     id: 'soa-d1-18',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html',
     q: {
-      en: 'A CloudOps engineer notices that a database server backed by a 100 GB Amazon EBS gp2 volume experiences severe I/O slowdowns every afternoon during batch jobs. CloudWatch shows BurstBalance dropping to 0% while VolumeQueueLength spikes. What is the MOST cost-effective and operationally efficient fix?',
-      id: 'Seorang CloudOps engineer mendapati server database dengan volume Amazon EBS gp2 100 GB mengalami perlambatan I/O parah tiap sore saat batch job. CloudWatch menunjukkan BurstBalance turun ke 0% sementara VolumeQueueLength melonjak. Perbaikan mana yang PALING hemat biaya dan efisien secara operasional?'
+      en: 'A database server backed by a 100 GiB Amazon EBS gp2 volume suffers severe I/O slowdowns every afternoon during batch jobs. CloudWatch shows BurstBalance dropping to 0% while VolumeQueueLength spikes. Which fix is the MOST cost-effective and operationally efficient?',
+      id: 'Sebuah server database dengan volume Amazon EBS gp2 100 GiB mengalami perlambatan I/O parah tiap sore saat batch job. CloudWatch menunjukkan BurstBalance turun ke 0% sementara VolumeQueueLength melonjak. Perbaikan mana yang PALING hemat biaya dan efisien secara operasional?'
     },
     options: [
-      { en: 'Convert the EBS volume to st1 (Throughput Optimized HDD) to gain higher random IOPS.', id: 'Ubah volume EBS menjadi st1 (Throughput Optimized HDD) untuk mendapat random IOPS lebih tinggi.' },
-      { en: 'Modify the EBS volume online from gp2 to gp3 to get a steady 3,000 IOPS and 125 MiB/s baseline independent of volume size, and tune IOPS/throughput separately if needed.', id: 'Ubah volume EBS secara online dari gp2 ke gp3 agar mendapat baseline stabil 3.000 IOPS dan 125 MiB/s terlepas dari ukuran volume, serta bisa di-tuning terpisah bila perlu.' },
-      { en: 'Resize the gp2 volume to 4 TB solely to earn more baseline IOPS credits.', id: 'Perbesar volume gp2 menjadi 4 TB hanya untuk mendapatkan baseline IOPS lebih tinggi.' },
-      { en: 'Move the database files onto an EC2 Instance Store volume for permanent durability.', id: 'Pindahkan file database ke volume EC2 Instance Store untuk ketahanan permanen.' }
+      { en: 'Convert the EBS volume to st1 to gain higher random database IOPS at lower storage cost.', id: 'Ubah volume EBS menjadi st1 untuk mendapat random IOPS database lebih tinggi dengan biaya lebih murah.' },
+      { en: 'Modify the EBS volume online from gp2 to gp3 for a 3,000 IOPS baseline independent of size.', id: 'Ubah volume EBS secara online dari gp2 ke gp3 agar mendapat baseline 3.000 IOPS tanpa tergantung ukuran.' },
+      { en: 'Expand the existing gp2 volume from 100 GiB to 4 TiB solely to increase baseline IOPS credits.', id: 'Perbesar volume gp2 yang ada dari 100 GiB menjadi 4 TiB hanya untuk menaikkan baseline IOPS.' },
+      { en: 'Move the database data directory onto an EC2 Instance Store volume for durable low-latency I/O.', id: 'Pindahkan direktori data database ke volume EC2 Instance Store agar I/O cepat dan persisten.' }
     ],
     answer: 1,
     why: {
-      en: 'A 100 GB gp2 volume only gets 300 baseline IOPS and relies on burst credits that deplete under sustained load. Migrating online to gp3 via Elastic Volumes immediately delivers 3,000 baseline IOPS and 125 MiB/s independent of size, usually at a lower per-GB cost, with independent IOPS/throughput provisioning.',
-      id: 'Volume gp2 100 GB hanya punya 300 baseline IOPS dan bergantung pada burst credits yang cepat habis saat beban berat. Migrasi online ke gp3 langsung memberi baseline 3.000 IOPS dan 125 MiB/s tanpa perlu memperbesar kapasitas, serta IOPS dan throughput bisa diatur terpisah.'
+      en: 'A 100 GiB gp2 volume gets only 300 baseline IOPS and depends on burst credits that run out under sustained load. Modifying the volume online to gp3 via Elastic Volumes immediately provides a steady 3,000 IOPS and 125 MiB/s baseline regardless of size, with IOPS (up to 80,000) and throughput (up to 2,000 MiB/s) tunable independently.',
+      id: 'Volume gp2 100 GiB hanya mendapat 300 baseline IOPS dan bergantung pada burst credits yang cepat habis saat beban berat. Mengubahnya secara online ke gp3 langsung memberi baseline stabil 3.000 IOPS dan 125 MiB/s tanpa memperbesar ukuran, serta IOPS (hingga 80.000) dan throughput (hingga 2.000 MiB/s) bisa diatur terpisah.'
     },
     wrong: [
-      { en: 'st1 is magnetic HDD designed for sequential throughput, not random database IOPS, and cannot serve as a boot volume.', id: 'st1 adalah HDD untuk throughput sekuensial, tidak cocok untuk random IOPS database dan tidak bisa menjadi boot volume.' },
+      { en: 'st1 is magnetic HDD built for sequential throughput, not random database IOPS, and cannot be a boot volume.', id: 'st1 adalah HDD untuk throughput sekuensial, tidak cocok untuk random IOPS database dan tidak bisa jadi boot volume.' },
       { en: '', id: '' },
-      { en: 'Over-provisioning 4 TB of gp2 storage just for IOPS wastes significant storage cost when gp3 decouples IOPS from size.', id: 'Membeli 4 TB gp2 hanya demi IOPS sangat boros karena gp3 sudah memisahkan IOPS dari ukuran volume.' },
-      { en: 'EC2 Instance Store is ephemeral and loses all data when the instance stops or hardware fails.', id: 'EC2 Instance Store bersifat sementara (ephemeral) dan datanya hilang jika instance berhenti atau hardware rusak.' }
+      { en: 'Over-provisioning 4 TiB of gp2 just for IOPS wastes storage spend when gp3 decouples IOPS from volume size.', id: 'Membeli 4 TiB gp2 hanya demi IOPS memboroskan biaya karena gp3 memisahkan IOPS dari ukuran volume.' },
+      { en: 'EC2 Instance Store is ephemeral and loses all data when the instance stops or underlying hardware fails.', id: 'EC2 Instance Store bersifat sementara dan datanya hilang saat instance berhenti atau hardware rusak.' }
     ],
     keywords: [
-      ['gp2 volume', 'volume gp2 terikat ukuran', 'Baseline gp2 = 3 IOPS/GB, bergantung burst credit'],
-      ['BurstBalance dropping to 0%', 'kredit burst habis', 'Migrasi online ke gp3 (baseline 3.000 IOPS & 125 MiB/s)']
+      ['100 GiB Amazon EBS gp2', 'Amazon EBS gp2 100 GiB', 'Baseline gp2 = 3 IOPS/GiB dan tergantung burst credit'],
+      ['BurstBalance dropping to 0%', 'BurstBalance turun ke 0%', 'Ubah online ke gp3 (baseline 3.000 IOPS dan 125 MiB/s)']
     ],
     tip: {
-      en: 'gp2 BurstBalance hits 0% → migrate online to gp3 (3,000 IOPS & 125 MiB/s baseline independent of size)',
-      id: 'gp2 BurstBalance habis ke 0% → ubah online ke gp3 (baseline 3.000 IOPS & 125 MiB/s independen dari ukuran)'
+      en: 'gp2 BurstBalance hitting 0% -> modify online to gp3 (3,000 IOPS and 125 MiB/s baseline independent of size).',
+      id: 'gp2 BurstBalance habis ke 0% -> ubah online ke gp3 (baseline 3.000 IOPS dan 125 MiB/s tanpa tergantung ukuran).'
     }
   },
   {
     id: 'soa-d1-19',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html',
     q: {
-      en: 'A CloudOps engineer tries to launch a new EC2 instance using an Amazon EBS st1 volume as the root boot volume to save money on a log-processing server, and also needs a separate volume delivering 100,000 IOPS with sub-millisecond latency for a mission-critical OLTP database. Which statement is accurate?',
-      id: 'Seorang CloudOps engineer mencoba meluncurkan instance EC2 baru memakai volume Amazon EBS st1 sebagai root boot volume untuk menghemat biaya server pemroses log, sekaligus membutuhkan volume terpisah dengan 100.000 IOPS dan latensi sub-milidetik untuk database OLTP kritis. Pernyataan mana yang akurat?'
+      en: 'A CloudOps engineer needs to choose Amazon EBS volumes for two requirements: a low-cost root boot volume for a log server, and a separate data volume delivering 100,000 IOPS with sub-millisecond latency for a critical OLTP database. Which configuration meets both requirements?',
+      id: 'Seorang CloudOps engineer harus memilih volume Amazon EBS untuk dua kebutuhan: root boot volume hemat biaya bagi server log, dan volume data terpisah berkapasitas 100.000 IOPS dengan latensi sub-milidetik untuk database OLTP kritis. Konfigurasi mana yang memenuhi keduanya?'
     },
     options: [
-      { en: 'st1 can be used as a boot volume if encrypted with KMS, and gp3 supports 100,000 IOPS.', id: 'st1 bisa dipakai sebagai boot volume asalkan dienkripsi KMS, dan gp3 mendukung 100.000 IOPS.' },
-      { en: 'sc1 should be used as the boot volume instead of st1, and gp2 should be used for 100,000 IOPS.', id: 'sc1 sebaiknya dipakai sebagai boot volume menggantikan st1, dan gp2 untuk 100.000 IOPS.' },
-      { en: 'st1 and sc1 cannot be used as EC2 boot volumes (use SSD such as gp3 for boot), and io2 Block Express is designed for ultra-high IOPS (up to 256,000 IOPS) and sub-millisecond latency.', id: 'st1 dan sc1 tidak bisa dipakai sebagai boot volume EC2 (gunakan SSD seperti gp3 untuk boot), dan io2 Block Express dirancang untuk IOPS sangat tinggi dan latensi sub-milidetik.' },
-      { en: 'All EBS volume types support booting, and Amazon EFS should be attached as the EC2 root volume.', id: 'Semua tipe volume EBS mendukung booting, dan Amazon EFS sebaiknya dipasang sebagai root volume EC2.' }
+      { en: 'Use an encrypted st1 volume as the boot volume and a gp3 volume for the 100,000 IOPS database.', id: 'Gunakan volume st1 terenkripsi sebagai boot volume dan volume gp3 untuk database 100.000 IOPS.' },
+      { en: 'Use an sc1 volume as the boot volume and a gp2 volume for the 100,000 IOPS database.', id: 'Gunakan volume sc1 sebagai boot volume dan volume gp2 untuk database 100.000 IOPS.' },
+      { en: 'Use a gp3 SSD volume for boot and an io2 Block Express volume for the 100,000 IOPS database.', id: 'Gunakan volume SSD gp3 untuk boot dan volume io2 Block Express untuk database 100.000 IOPS.' },
+      { en: 'Use an Amazon EFS file system as the boot volume and an st1 volume for the 100,000 IOPS database.', id: 'Gunakan file system Amazon EFS sebagai boot volume dan volume st1 untuk database 100.000 IOPS.' }
     ],
     answer: 2,
     why: {
-      en: 'HDD-backed EBS volumes (st1 and sc1) cannot be used as EC2 boot volumes—root volumes must be SSD (gp3, gp2, io1, io2) or magnetic standard. For extreme database workloads needing 100,000+ IOPS and sub-millisecond latency, io2 Block Express is the right EBS volume type.',
-      id: 'Volume EBS berbasis HDD (st1 dan sc1) tidak dapat dipakai sebagai boot volume EC2—gunakan SSD seperti gp3 untuk root. Untuk database kritis yang butuh 100.000+ IOPS dan latensi sub-milidetik, pilih io2 Block Express.'
+      en: 'HDD-backed EBS volumes (st1 and sc1) cannot be used as EC2 boot volumes, so an SSD volume such as gp3 is the right choice for root storage. Because gp3 tops out at 80,000 IOPS per volume, a 100,000 IOPS sub-millisecond database requires io2 Block Express (which supports up to 256,000 IOPS and 4,000 MiB/s).',
+      id: 'Volume EBS berbasis HDD (st1 dan sc1) tidak bisa dipakai sebagai boot volume EC2, jadi SSD seperti gp3 tepat untuk root. Karena batas gp3 adalah 80.000 IOPS per volume, database 100.000 IOPS berlatensi sub-milidetik membutuhkan io2 Block Express (mendukung hingga 256.000 IOPS dan 4.000 MiB/s).'
     },
     wrong: [
-      { en: 'KMS encryption does not make st1 bootable, and gp3 maxes out at 16,000 IOPS per volume.', id: 'Enkripsi KMS tidak membuat st1 bisa boot, dan batas maksimal gp3 adalah 16.000 IOPS per volume.' },
-      { en: 'Neither st1 nor sc1 can be a boot volume, and gp2 cannot deliver 100,000 IOPS.', id: 'Baik st1 maupun sc1 tidak bisa jadi boot volume, dan gp2 tidak mampu menyediakan 100.000 IOPS.' },
+      { en: 'KMS encryption does not make st1 bootable, and gp3 supports up to 80,000 IOPS per volume, below 100,000 IOPS.', id: 'Enkripsi KMS tidak membuat st1 bisa boot, dan batas maksimal gp3 adalah 80.000 IOPS per volume.' },
+      { en: 'Neither sc1 nor st1 can serve as a boot volume, and gp2 cannot deliver 100,000 IOPS.', id: 'Baik sc1 maupun st1 tidak bisa menjadi boot volume, dan gp2 tidak mampu memberi 100.000 IOPS.' },
       { en: '', id: '' },
-      { en: 'st1/sc1 are non-bootable, and EFS is a network file system that cannot be used as an EC2 root volume.', id: 'st1/sc1 tidak bisa boot, dan EFS adalah network file system yang tidak bisa jadi root volume EC2.' }
+      { en: 'Amazon EFS is a network file system that cannot be an EC2 root volume, and st1 cannot deliver 100,000 IOPS.', id: 'Amazon EFS adalah network file system yang tidak bisa jadi root volume EC2, dan st1 tidak mampu memberi 100.000 IOPS.' }
     ],
     keywords: [
-      ['st1 volume as the root boot volume', 'st1 untuk boot', 'st1 dan sc1 TIDAK bisa menjadi boot volume'],
-      ['100,000 IOPS with sub-millisecond latency', 'IOPS ekstrem & latensi sub-ms', 'Gunakan EBS io2 Block Express']
+      ['root boot volume', 'root boot volume', 'st1/sc1 tidak bisa boot; pakai SSD seperti gp3'],
+      ['100,000 IOPS', '100.000 IOPS', 'Melebihi batas gp3 (80.000 IOPS); pilih io2 Block Express']
     ],
     tip: {
-      en: 'st1/sc1 cannot be boot volumes; extreme IOPS + sub-ms latency → io2 Block Express',
-      id: 'st1/sc1 tidak bisa boot volume; IOPS ekstrem + latensi sub-ms → io2 Block Express'
+      en: 'st1/sc1 are non-bootable; >80,000 IOPS with sub-millisecond latency -> io2 Block Express.',
+      id: 'st1/sc1 tidak bisa jadi boot volume; >80.000 IOPS latensi sub-milidetik -> io2 Block Express.'
     }
   },
   {
     id: 'soa-d1-20',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html',
     q: {
-      en: 'An operations team wants to reduce EC2 and EBS spending across 300 instances without risking performance degradation. They have already installed the CloudWatch agent to capture memory metrics and applied environment tags. Which AWS tool analyzes historical CloudWatch metrics with ML to generate rightsizing recommendations for EC2, Auto Scaling groups, EBS volumes, ECS, and Lambda?',
-      id: 'Sebuah tim operasi ingin menekan biaya EC2 dan EBS di 300 instance tanpa mengorbankan performa. Mereka sudah memasang CloudWatch agent untuk metrik memori dan memberi tag environment. Alat AWS mana yang menganalisis riwayat metrik CloudWatch dengan ML untuk memberi rekomendasi rightsizing bagi EC2, Auto Scaling group, EBS, ECS, dan Lambda?'
+      en: 'An operations team wants to reduce EC2 and EBS spend across 300 instances without hurting performance. The team already installed the CloudWatch agent to collect memory metrics and tagged workloads by environment. Which AWS service uses machine learning on CloudWatch metrics to recommend optimal sizing for EC2, EBS, ECS, and Lambda?',
+      id: 'Tim operasi ingin menekan biaya EC2 dan EBS di 300 instance tanpa menurunkan performa. Tim sudah memasang CloudWatch agent untuk metrik memori dan memberi tag per environment. Layanan AWS mana yang memakai machine learning pada metrik CloudWatch untuk merekomendasikan ukuran optimal EC2, EBS, ECS, dan Lambda?'
     },
     options: [
       { en: 'AWS CloudFormation Drift Detection.', id: 'AWS CloudFormation Drift Detection.' },
@@ -663,133 +683,137 @@ window.SOA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS Compute Optimizer uses machine learning to analyze CloudWatch utilization metrics (including CloudWatch agent memory metrics when available) and recommends optimal instance families, sizes, and EBS/ECS/Lambda configurations to eliminate over- or under-provisioning.',
-      id: 'AWS Compute Optimizer memakai machine learning untuk menganalisis metrik CloudWatch (termasuk metrik memori dari CloudWatch agent) dan memberi rekomendasi ukuran optimal untuk EC2, ASG, EBS, ECS, dan Lambda.'
+      en: 'AWS Compute Optimizer analyzes historical CloudWatch metrics—including guest OS memory metrics from the CloudWatch agent—using machine learning to identify over-provisioned or under-provisioned EC2 instances, Auto Scaling groups, EBS volumes, ECS services, and Lambda functions.',
+      id: 'AWS Compute Optimizer menganalisis riwayat metrik CloudWatch, termasuk metrik memori dari CloudWatch agent, dengan machine learning untuk menemukan EC2, Auto Scaling group, EBS, ECS, dan Lambda yang kebesaran atau kekecilan.'
     },
     wrong: [
-      { en: 'Drift Detection identifies manual changes against a CloudFormation template, not compute rightsizing.', id: 'Drift Detection mendeteksi perubahan manual terhadap template CloudFormation, bukan rightsizing compute.' },
-      { en: 'Amazon Inspector scans for software vulnerabilities (CVEs) and network exposure, not compute sizing.', id: 'Amazon Inspector memindai kerentanan CVE dan eksposur jaringan, bukan ukuran compute.' },
-      { en: 'AWS Config Conformance Packs evaluate compliance rules, not ML performance rightsizing.', id: 'AWS Config Conformance Packs mengevaluasi aturan kepatuhan, bukan rightsizing performa berbasis ML.' },
+      { en: 'Drift Detection finds manual changes outside a CloudFormation template rather than sizing recommendations.', id: 'Drift Detection mendeteksi perubahan manual di luar template CloudFormation, bukan rekomendasi ukuran resource.' },
+      { en: 'Amazon Inspector scans workloads for CVE vulnerabilities and network reachability, not compute sizing.', id: 'Amazon Inspector memindai kerentanan CVE dan eksposur jaringan, bukan ukuran compute.' },
+      { en: 'Conformance Packs bundle AWS Config compliance rules rather than ML rightsizing recommendations.', id: 'Conformance Packs menggabungkan aturan kepatuhan AWS Config, bukan rekomendasi rightsizing ML.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['rightsizing recommendations', 'rekomendasi ukuran pas', 'Fungsi utama AWS Compute Optimizer'],
-      ['historical CloudWatch metrics with ML', 'analisis ML metrik CloudWatch', 'Compute Optimizer memanfaatkan metrik CPU + memori agen']
+      ['recommend optimal sizing', 'merekomendasikan ukuran optimal', 'Fungsi inti AWS Compute Optimizer'],
+      ['machine learning on CloudWatch metrics', 'machine learning pada metrik CloudWatch', 'Compute Optimizer memanfaatkan metrik CPU dan memori agen']
     ],
     tip: {
-      en: 'ML rightsizing for EC2, ASG, EBS, ECS, Lambda using CloudWatch metrics → AWS Compute Optimizer',
-      id: 'Rightsizing ML untuk EC2, ASG, EBS, ECS, Lambda dari metrik CloudWatch → AWS Compute Optimizer'
+      en: 'ML rightsizing for EC2, ASG, EBS, ECS, and Lambda from CloudWatch metrics -> AWS Compute Optimizer.',
+      id: 'Rightsizing ML untuk EC2, ASG, EBS, ECS, dan Lambda dari metrik CloudWatch -> AWS Compute Optimizer.'
     }
   },
   {
     id: 'soa-d1-21',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html',
     q: {
-      en: 'A financial trading system runs 6 critical EC2 instances per Availability Zone. To minimize the blast radius of a single hardware rack failure, each instance in an AZ must run on completely distinct underlying hardware. Which EC2 placement group strategy satisfies this requirement?',
-      id: 'Sebuah sistem trading finansial menjalankan 6 instance EC2 kritis per Availability Zone. Untuk meminimalkan dampak kegagalan satu rack hardware fisik, setiap instance dalam satu AZ wajib berjalan di hardware fisik yang benar-benar terpisah. Strategi EC2 placement group mana yang memenuhi syarat ini?'
+      en: 'A trading platform runs six critical Amazon EC2 nodes per Availability Zone. To minimize simultaneous outages from a single underlying hardware rack failure, each node in an Availability Zone must reside on completely separate physical hardware. Which EC2 placement strategy satisfies this requirement?',
+      id: 'Sebuah platform trading menjalankan enam node Amazon EC2 kritis per Availability Zone. Untuk meminimalkan gangguan serentak akibat kegagalan satu rack hardware fisik, setiap node di satu Availability Zone wajib berjalan di hardware fisik yang benar-benar terpisah. Strategi penempatan EC2 mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'Spread placement group (which supports up to 7 running instances per AZ per group).', id: 'Spread placement group (yang mendukung hingga 7 instance aktif per AZ per group).' },
+      { en: 'Spread placement group.', id: 'Spread placement group.' },
       { en: 'Cluster placement group.', id: 'Cluster placement group.' },
-      { en: 'Auto Scaling warm pool.', id: 'Auto Scaling warm pool.' },
-      { en: 'Dedicated Instance with default placement.', id: 'Dedicated Instance dengan penempatan default.' }
+      { en: 'Partition placement group with one partition.', id: 'Partition placement group dengan satu partisi.' },
+      { en: 'Dedicated Instances with default placement.', id: 'Dedicated Instances dengan penempatan default.' }
     ],
     answer: 0,
     why: {
-      en: 'A Spread placement group places every instance on distinct underlying hardware racks to reduce simultaneous failures, with a strict limit of 7 running instances per AZ per group—making 6 instances per AZ an exact fit.',
-      id: 'Spread placement group menempatkan setiap instance pada rack hardware fisik terpisah untuk mencegah kegagalan bersamaan, dengan batas maksimal 7 instance aktif per AZ per group—cocok persis untuk 6 instance per AZ.'
+      en: 'A Spread placement group places every instance on distinct underlying hardware to minimize correlated failures. It supports up to 7 running instances per Availability Zone per group, making six nodes per AZ an exact fit.',
+      id: 'Spread placement group menempatkan setiap instance di hardware fisik terpisah untuk mencegah kegagalan bersamaan. Batasnya hingga 7 instance aktif per Availability Zone per group, sehingga enam node per AZ pas.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Cluster placement groups pack instances close together inside a single AZ for low-latency HPC networking, increasing shared hardware risk.', id: 'Cluster placement group justru merapatkan instance di satu AZ demi latensi rendah HPC, bukan memisahkan rack.' },
-      { en: 'Warm pools pre-initialize instances for faster scale-out and do not control physical rack separation.', id: 'Warm pool mempercepat booting saat scale-out dan tidak mengatur pemisahan rack fisik.' },
-      { en: 'Dedicated Instances isolate hardware from other AWS customers but do not guarantee separate racks among your own 6 instances.', id: 'Dedicated Instance memisahkan hardware dari pelanggan lain, bukan menjamin pemisahan rack antar 6 instance milikmu sendiri.' }
+      { en: 'Cluster placement groups pack instances close together inside one AZ for low-latency HPC networking, increasing shared hardware risk.', id: 'Cluster placement group justru merapatkan instance di satu AZ demi latensi rendah HPC, bukan memisahkan rack.' },
+      { en: 'A single partition places all six instances in the same logical rack group instead of isolating each node.', id: 'Satu partisi menempatkan keenam instance dalam grup rack yang sama, bukan memisahkan tiap node.' },
+      { en: 'Dedicated Instances isolate hardware from other AWS accounts but do not guarantee separate racks among your own six nodes.', id: 'Dedicated Instances memisahkan hardware dari akun AWS lain, tetapi tidak menjamin rack terpisah antar enam node milikmu.' }
     ],
     keywords: [
-      ['6 critical EC2 instances per Availability Zone', 'maks 7 instance aktif per AZ', 'Batas resmi Spread placement group'],
-      ['distinct underlying hardware', 'rack fisik terpisah', 'Spread placement group meminimalkan kegagalan serentak']
+      ['six critical Amazon EC2 nodes', 'enam node Amazon EC2 kritis', 'Spread mendukung hingga 7 instance aktif per AZ'],
+      ['separate physical hardware', 'hardware fisik yang benar-benar terpisah', 'Pilih Spread placement group']
     ],
     tip: {
-      en: 'Cluster = low-latency HPC; Spread = distinct racks (max 7 running/AZ); Partition = big distributed racks (Kafka/Hadoop)',
-      id: 'Cluster = latensi rendah HPC; Spread = rack terpisah (maks 7 aktif/AZ); Partition = grup rack besar (Kafka/Hadoop)'
+      en: 'Cluster = low-latency HPC; Spread = distinct racks (max 7 running/AZ); Partition = large distributed fleets.',
+      id: 'Cluster = HPC latensi rendah; Spread = rack terpisah (maks 7 aktif/AZ); Partition = armada terdistribusi besar.'
     }
   },
   {
     id: 'soa-d1-22',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html',
     q: {
-      en: 'An analytics pipeline uploads 20,000 objects per second into a single Amazon S3 bucket prefix and begins receiving HTTP 503 Slow Down errors. Separately, field offices overseas upload 5 GB video files to S3 over unreliable links and frequently experience failed uploads. Which two optimizations solve both issues?',
-      id: 'Sebuah pipeline analitik mengunggah 20.000 objek per detik ke satu prefix bucket Amazon S3 dan mulai menerima error HTTP 503 Slow Down. Secara terpisah, kantor cabang luar negeri mengunggah file video 5 GB ke S3 lewat koneksi kurang stabil dan sering gagal di tengah jalan. Dua optimasi mana yang menyelesaikan kedua masalah tersebut?'
+      en: 'An analytics pipeline writes 20,000 objects per second under one Amazon S3 bucket key path and starts receiving HTTP 503 Slow Down errors. Separately, remote branch offices push 5 GB video files to S3 over long-distance links and experience frequent timeouts. Which solution resolves both issues?',
+      id: 'Sebuah pipeline analitik menulis 20.000 objek per detik di bawah satu jalur key bucket Amazon S3 dan mulai menerima error HTTP 503 Slow Down. Secara terpisah, kantor cabang jarak jauh mengirim file video 5 GB ke S3 dan sering mengalami timeout. Solusi mana yang mengatasi kedua masalah tersebut?'
     },
     options: [
-      { en: 'Enable S3 Versioning for the 503 errors and switch the bucket to S3 Glacier Deep Archive for the 5 GB uploads.', id: 'Aktifkan S3 Versioning untuk error 503 dan ubah bucket ke S3 Glacier Deep Archive untuk upload 5 GB.' },
-      { en: 'Distribute objects across multiple prefixes (each prefix supports ~3,500 PUT and 5,500 GET req/sec) and use Multipart Upload (recommended >100 MB) with S3 Transfer Acceleration for the overseas 5 GB files.', id: 'Sebar objek ke beberapa prefix (tiap prefix mendukung ~3.500 PUT dan 5.500 GET req/dtk) lalu gunakan Multipart Upload (disarankan >100 MB) bersama S3 Transfer Acceleration untuk file 5 GB dari luar negeri.' },
-      { en: 'Create a separate AWS account for every 1,000 objects and use single-part PUT requests with larger TCP timeouts.', id: 'Buat akun AWS terpisah untuk setiap 1.000 objek dan pakai single-part PUT dengan timeout TCP lebih lama.' },
-      { en: 'Attach an Application Load Balancer in front of S3 and disable HTTPS encryption.', id: 'Pasang Application Load Balancer di depan S3 dan matikan enkripsi HTTPS.' }
+      { en: 'Enable S3 Versioning for the 503 errors and send the 5 GB video files straight to S3 Glacier Deep Archive.', id: 'Aktifkan S3 Versioning untuk error 503 dan kirim file video 5 GB langsung ke S3 Glacier Deep Archive.' },
+      { en: 'Spread object uploads across multiple S3 prefixes and use Multipart Upload with S3 Transfer Acceleration.', id: 'Sebar unggahan objek ke beberapa prefix S3 lalu gunakan Multipart Upload bersama S3 Transfer Acceleration.' },
+      { en: 'Create a separate AWS account per 1,000 objects and send single-part PUT requests with longer TCP timeouts.', id: 'Buat akun AWS terpisah per 1.000 objek dan kirim single-part PUT dengan timeout TCP lebih panjang.' },
+      { en: 'Place an Application Load Balancer in front of S3 and disable TLS inspection on branch firewalls.', id: 'Pasang Application Load Balancer di depan S3 dan matikan inspeksi TLS di firewall cabang.' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon S3 scales to ~3,500 PUT/COPY/POST/DELETE and ~5,500 GET/HEAD requests per second per partitioned prefix, so spreading 20,000 PUTs/sec across multiple prefixes eliminates 503 Slow Down errors. For 5 GB overseas uploads, Multipart Upload (recommended above 100 MB) enables parallel upload and resuming failed parts, while Transfer Acceleration routes traffic through nearby CloudFront edge locations.',
-      id: 'Amazon S3 mendukung sekitar 3.500 PUT dan 5.500 GET request per detik per prefix, sehingga menyebar 20.000 PUT/dtk ke beberapa prefix menghilangkan error 503 Slow Down. Untuk file 5 GB jarak jauh, Multipart Upload (>100 MB) memungkinkan upload paralel & resume bagian gagal, sementara Transfer Acceleration mempercepat jalur lewat Edge Location.'
+      en: 'Amazon S3 scales to at least 3,500 PUT/COPY/POST/DELETE and 5,500 GET/HEAD requests per second per partitioned prefix, so distributing 20,000 writes/sec across multiple prefixes eliminates 503 Slow Down errors. For 5 GB remote uploads, Multipart Upload (recommended for objects over 100 MB) enables parallel resilient uploads, while S3 Transfer Acceleration routes traffic over nearby CloudFront edge locations.',
+      id: 'Amazon S3 mendukung minimal 3.500 PUT/COPY/POST/DELETE dan 5.500 GET/HEAD per detik per prefix, jadi menyebar 20.000 penulisan per detik ke beberapa prefix menghilangkan 503 Slow Down. Untuk file 5 GB jarak jauh, Multipart Upload (disarankan di atas 100 MB) memungkinkan upload paralel dan resume bagian gagal, sementara S3 Transfer Acceleration mempercepat jalur lewat edge CloudFront.'
     },
     wrong: [
-      { en: 'S3 Versioning does not increase prefix request rate limits, and Glacier Deep Archive is for archival storage, not upload resilience.', id: 'S3 Versioning tidak menaikkan batas request per prefix, dan Glacier Deep Archive untuk arsip, bukan ketahanan upload.' },
+      { en: 'S3 Versioning does not increase prefix request throughput, and Glacier Deep Archive is for cold archival storage.', id: 'S3 Versioning tidak menaikkan kapasitas request per prefix, dan Glacier Deep Archive untuk arsip dingin.' },
       { en: '', id: '' },
-      { en: 'Splitting AWS accounts is unnecessary overhead, and single-part PUT fails completely on a single network blip (and maxes out at 5 GB).', id: 'Memecah akun AWS tidak perlu, dan single-part PUT gagal total saat koneksi putus sejenak.' },
-      { en: 'ALBs cannot front S3 buckets to increase S3 prefix limits, and disabling HTTPS violates security best practices.', id: 'ALB tidak bisa menaikkan batas prefix S3, dan mematikan HTTPS tidak aman.' }
+      { en: 'Splitting AWS accounts adds overhead, and single-part PUT fails completely on a drop and caps at 5 GB.', id: 'Memecah akun AWS tidak perlu, dan single-part PUT gagal total saat koneksi putus serta mentok di 5 GB.' },
+      { en: 'An ALB does not raise S3 prefix limits, and weakening firewall security does not fix long-distance transfer reliability.', id: 'ALB tidak menaikkan batas prefix S3, dan melemahkan firewall tidak memperbaiki keandalan transfer jarak jauh.' }
     ],
     keywords: [
-      ['20,000 objects per second into a single Amazon S3 bucket prefix', 'melebihi ~3.500 PUT/dtk per prefix', 'Sebar ke beberapa prefix S3'],
-      ['5 GB video files to S3 over unreliable links', 'file >100 MB jarak jauh', 'Gunakan Multipart Upload + S3 Transfer Acceleration']
+      ['20,000 objects per second under one Amazon S3 bucket key path', '20.000 objek per detik di bawah satu jalur key', 'Sebar ke banyak prefix (batas ~3.500 PUT/dtk per prefix)'],
+      ['5 GB video files to S3 over long-distance links', 'file video 5 GB ke S3', 'Pakai Multipart Upload + S3 Transfer Acceleration']
     ],
     tip: {
-      en: 'S3 limits: ~3,500 PUT & ~5,500 GET/sec per prefix; >100 MB → Multipart Upload; long distance → Transfer Acceleration',
-      id: 'Batas S3: ~3.500 PUT & ~5.500 GET/dtk/prefix; >100 MB → Multipart Upload; jarak jauh → Transfer Acceleration'
+      en: 'S3 prefix rates (~3,500 PUT / 5,500 GET/s) -> spread prefixes; large remote uploads -> Multipart Upload + Transfer Acceleration.',
+      id: 'Batas prefix S3 (~3.500 PUT / 5.500 GET/dtk) -> sebar prefix; upload besar jarak jauh -> Multipart Upload + Transfer Acceleration.'
     }
   },
   {
     id: 'soa-d1-23',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/efs/latest/ug/performance.html',
     q: {
-      en: 'A web platform runs Linux EC2 instances across three Availability Zones that must share a POSIX file system containing user uploads. Most files are accessed heavily during the first 14 days and rarely afterward, and traffic bursts unpredictably. Which shared storage configuration optimizes both performance and cost?',
-      id: 'Sebuah platform web menjalankan instance EC2 Linux di tiga Availability Zone yang harus berbagi file system POSIX berisi file unggahan pengguna. Sebagian besar file sering diakses dalam 14 hari pertama lalu jarang diakses sesudahnya, dengan lonjakan traffic yang sulit diprediksi. Konfigurasi shared storage mana yang paling mengoptimalkan performa dan biaya?'
+      en: 'Linux EC2 instances across three Availability Zones must share a POSIX file system for user uploads. Most files see heavy activity for the first 14 days and remain cold afterward, while overall traffic spikes unpredictably. Which shared storage setup balances performance and cost?',
+      id: 'Instance EC2 Linux di tiga Availability Zone harus berbagi file system POSIX untuk unggahan pengguna. Sebagian besar file ramai dipakai selama 14 hari pertama lalu jarang disentuh setelahnya, sementara total trafik melonjak tak menentu. Konfigurasi shared storage mana yang menyeimbangkan performa dan biaya?'
     },
     options: [
-      { en: 'Amazon EBS Multi-Attach gp3 volume mounted across all three Availability Zones.', id: 'Volume Amazon EBS Multi-Attach gp3 yang di-mount ke ketiga Availability Zone.' },
-      { en: 'Amazon FSx for Windows File Server using SMB shares.', id: 'Amazon FSx for Windows File Server dengan share SMB.' },
-      { en: 'Amazon EFS with Elastic throughput mode and an EFS Lifecycle policy transitioning files not accessed for 14 days to EFS Infrequent Access (IA).', id: 'Amazon EFS dengan mode throughput Elastic serta EFS Lifecycle policy yang memindahkan file tidak diakses selama 14 hari ke EFS Infrequent Access (IA).' },
-      { en: 'Amazon S3 Glacier Instant Retrieval mounted directly as an ext4 disk.', id: 'Amazon S3 Glacier Instant Retrieval yang di-mount langsung sebagai disk ext4.' }
+      { en: 'An Amazon EBS Multi-Attach gp3 volume mounted across all three Availability Zones simultaneously.', id: 'Volume Amazon EBS Multi-Attach gp3 yang di-mount ke ketiga Availability Zone secara bersamaan.' },
+      { en: 'An Amazon FSx for Windows File Server file system mounted on Linux with SMB protocol shares.', id: 'File system Amazon FSx for Windows File Server yang di-mount di Linux memakai share protokol SMB.' },
+      { en: 'Amazon EFS with Elastic throughput mode and a 14-day lifecycle policy to EFS Infrequent Access.', id: 'Amazon EFS dengan mode throughput Elastic serta lifecycle policy 14 hari ke EFS Infrequent Access.' },
+      { en: 'An Amazon S3 Glacier Instant Retrieval bucket mounted directly as an ext4 block device.', id: 'Bucket Amazon S3 Glacier Instant Retrieval yang di-mount langsung sebagai perangkat blok ext4.' }
     ],
     answer: 2,
     why: {
-      en: 'Amazon EFS provides multi-AZ shared Linux NFS/POSIX storage. Elastic throughput automatically scales throughput up and down for unpredictable spiky workloads without provisioning capacity, and an EFS Lifecycle policy (14 days) automatically moves older cold files to the lower-cost EFS IA storage class.',
-      id: 'Amazon EFS menyediakan shared Linux NFS/POSIX multi-AZ. Mode Elastic throughput otomatis menaik-turunkan throughput untuk beban tak terduga tanpa capacity planning, dan EFS Lifecycle policy (14 hari) otomatis memindahkan file lama ke kelas EFS IA yang jauh lebih hemat.'
+      en: 'Amazon EFS delivers multi-AZ shared POSIX NFS storage for Linux. Elastic throughput automatically scales throughput up and down for unpredictable traffic without capacity planning, and a 14-day EFS Lifecycle policy automatically tiers older cold files into lower-cost EFS Infrequent Access.',
+      id: 'Amazon EFS menyediakan penyimpanan POSIX NFS bersama multi-AZ untuk Linux. Mode Elastic throughput menaik-turunkan throughput otomatis untuk lonjakan tak terduga tanpa capacity planning, dan EFS Lifecycle policy 14 hari otomatis memindahkan file dingin ke kelas EFS Infrequent Access yang lebih hemat.'
     },
     wrong: [
-      { en: 'EBS volumes (including Multi-Attach, which is only for io1/io2, not gp3) are bound to a single AZ and require a cluster-aware file system.', id: 'Volume EBS (Multi-Attach hanya di io1/io2, bukan gp3) hanya berlaku di satu AZ dan butuh file system cluster-aware.' },
-      { en: 'FSx for Windows File Server uses SMB designed for Windows/AD environments rather than Linux POSIX NFS.', id: 'FSx for Windows File Server memakai SMB khusus ekosistem Windows/AD, bukan Linux POSIX NFS.' },
+      { en: 'EBS volumes are confined to a single AZ, and Multi-Attach supports io1/io2 only, not gp3.', id: 'Volume EBS hanya berada di satu AZ, dan Multi-Attach hanya mendukung io1/io2, bukan gp3.' },
+      { en: 'FSx for Windows File Server targets Windows/Active Directory SMB workloads rather than native Linux NFS with EFS tiering.', id: 'FSx for Windows File Server ditujukan untuk SMB Windows/Active Directory, bukan Linux NFS dengan tiering EFS.' },
       { en: '', id: '' },
-      { en: 'Amazon S3 is object storage and cannot be mounted directly as a native ext4 block file system.', id: 'Amazon S3 adalah object storage yang tidak bisa di-mount langsung sebagai disk ext4.' }
+      { en: 'Amazon S3 is object storage and cannot be mounted directly as an ext4 block device.', id: 'Amazon S3 adalah object storage yang tidak bisa di-mount langsung sebagai perangkat blok ext4.' }
     ],
     keywords: [
-      ['Linux EC2 instances across three Availability Zones', 'Linux shared file multi-AZ', 'Pilih Amazon EFS'],
-      ['rarely afterward, and traffic bursts unpredictably', 'akses dingin + lonjakan tak terduga', 'EFS Lifecycle (IA) + Elastic throughput']
+      ['three Availability Zones', 'tiga Availability Zone', 'Linux shared POSIX multi-AZ -> Amazon EFS'],
+      ['spikes unpredictably', 'melonjak tak menentu', 'Gunakan Elastic throughput + EFS Lifecycle ke IA']
     ],
     tip: {
-      en: 'Multi-AZ Linux shared files + spiky load + aging files → EFS Elastic throughput + EFS Lifecycle to IA/Archive',
-      id: 'Shared file Linux multi-AZ + beban acak + file lama → EFS Elastic throughput + Lifecycle ke IA/Archive'
+      en: 'Multi-AZ Linux POSIX files + spiky load + aging files -> EFS Elastic throughput + Lifecycle policy to IA.',
+      id: 'File POSIX Linux multi-AZ + beban acak + file menua -> EFS Elastic throughput + Lifecycle policy ke IA.'
     }
   },
   {
     id: 'soa-d1-24',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html',
     q: {
-      en: 'A research team runs a high-performance computing (HPC) machine learning workload on EC2 that requires sub-millisecond shared POSIX storage with hundreds of GB/s throughput and direct synchronization with a training dataset stored in Amazon S3. Which shared storage service is the BEST fit?',
-      id: 'Sebuah tim riset menjalankan workload HPC machine learning di EC2 yang membutuhkan shared POSIX storage berlatensi sub-milidetik dengan throughput ratusan GB/dtk serta sinkronisasi langsung dengan dataset latih di Amazon S3. Layanan shared storage mana yang PALING tepat?'
+      en: 'A research team runs a high-performance computing machine learning workload on EC2 that requires sub-millisecond shared POSIX storage, hundreds of GB/s of throughput, and native bi-directional data synchronization with a training dataset in Amazon S3. Which shared storage service fits BEST?',
+      id: 'Sebuah tim riset menjalankan workload machine learning HPC di EC2 yang butuh shared POSIX storage berlatensi sub-milidetik, throughput ratusan GB/dtk, dan sinkronisasi data dua arah secara native dengan dataset latih di Amazon S3. Layanan shared storage mana yang PALING tepat?'
     },
     options: [
       { en: 'Amazon FSx for Windows File Server.', id: 'Amazon FSx for Windows File Server.' },
@@ -799,31 +823,32 @@ window.SOA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Amazon FSx for Lustre is purpose-built for compute-intensive HPC and ML workloads, delivering sub-millisecond latencies, hundreds of GB/s throughput, and native bi-directional data repository integration with Amazon S3.',
-      id: 'Amazon FSx for Lustre dibuat khusus untuk workload HPC dan ML yang haus komputasi, menawarkan latensi sub-milidetik, throughput ratusan GB/dtk, serta integrasi repositori data dua arah secara native dengan Amazon S3.'
+      en: 'Amazon FSx for Lustre is built specifically for compute-intensive HPC and machine learning workloads, providing sub-millisecond latencies, hundreds of GB/s throughput, and native bi-directional data repository integration with Amazon S3.',
+      id: 'Amazon FSx for Lustre dibuat khusus untuk workload HPC dan machine learning yang haus komputasi, menawarkan latensi sub-milidetik, throughput ratusan GB/dtk, serta sinkronisasi repositori data dua arah secara native dengan Amazon S3.'
     },
     wrong: [
-      { en: 'FSx for Windows File Server targets Windows SMB shares and Active Directory workloads, not Linux HPC with S3 integration.', id: 'FSx for Windows File Server ditujukan untuk SMB Windows/AD, bukan HPC Linux terintegrasi S3.' },
-      { en: 'EFS One Zone-IA is optimized for low-cost infrequently accessed files, not ultra-high-throughput HPC.', id: 'EFS One Zone-IA untuk file murah yang jarang diakses, bukan HPC ber-throughput sangat tinggi.' },
-      { en: 'Storage Gateway Volume Gateway connects on-premises servers to iSCSI block volumes backed by AWS.', id: 'Storage Gateway Volume Gateway menghubungkan server on-premises ke volume iSCSI di AWS.' },
+      { en: 'FSx for Windows File Server provides SMB shares for Windows and Active Directory, not Linux HPC with S3 sync.', id: 'FSx for Windows File Server menyediakan share SMB untuk Windows/AD, bukan HPC Linux terintegrasi S3.' },
+      { en: 'EFS One Zone-IA optimizes cost for infrequently accessed files rather than extreme HPC throughput.', id: 'EFS One Zone-IA menghemat biaya file jarang diakses, bukan untuk throughput HPC ekstrem.' },
+      { en: 'Volume Gateway presents cloud-backed iSCSI block volumes to on-premises servers, not parallel HPC storage.', id: 'Volume Gateway menyediakan volume blok iSCSI untuk server lokal, bukan storage paralel HPC.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['high-performance computing (HPC)', 'komputasi HPC/ML', 'Pemicu kuat Amazon FSx for Lustre'],
-      ['direct synchronization with a training dataset stored in Amazon S3', 'sinkronisasi native dengan S3', 'Keunggulan khas FSx for Lustre']
+      ['high-performance computing', 'HPC', 'Pemicu kuat Amazon FSx for Lustre'],
+      ['synchronization with a training dataset in Amazon S3', 'sinkronisasi data dua arah secara native dengan dataset latih di Amazon S3', 'Integrasi repositori data native FSx for Lustre']
     ],
     tip: {
-      en: 'FSx variants: Windows (SMB/AD) · Lustre (HPC/ML + S3) · NetApp ONTAP (multiprotocol) · OpenZFS (low-latency Linux ZFS)',
-      id: 'Varian FSx: Windows (SMB) · Lustre (HPC + S3) · NetApp ONTAP (multiprotokol) · OpenZFS (Linux ZFS cepat)'
+      en: 'HPC/ML POSIX storage with hundreds of GB/s and native S3 sync -> Amazon FSx for Lustre.',
+      id: 'Storage POSIX HPC/ML ratusan GB/dtk dengan sinkronisasi S3 native -> Amazon FSx for Lustre.'
     }
   },
   {
     id: 'soa-d1-25',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html',
     q: {
-      en: 'An Amazon RDS for PostgreSQL database shows 95% CPU utilization every morning, causing slow checkout times. The CloudOps engineer needs to identify which specific SQL queries and database wait events are consuming the most DB load, and see proactive tuning recommendations without installing third-party agents. Which feature should the engineer use?',
-      id: 'Database Amazon RDS for PostgreSQL menunjukkan pemakaian CPU 95% tiap pagi sehingga checkout melambat. CloudOps engineer perlu mengetahui query SQL spesifik dan database wait events mana yang paling membebani DB, serta melihat rekomendasi tuning proaktif tanpa memasang agen pihak ketiga. Fitur mana yang harus dipakai?'
+      en: 'An Amazon RDS for PostgreSQL instance hits 95% CPU every morning, slowing checkout requests. The CloudOps engineer needs to pinpoint which SQL statements and wait events drive the highest database load, and review proactive tuning advice without installing third-party agents. Which feature should the engineer use?',
+      id: 'Instance Amazon RDS for PostgreSQL menyentuh CPU 95% tiap pagi sehingga checkout melambat. CloudOps engineer perlu menemukan pernyataan SQL dan wait events mana yang memicu beban DB tertinggi, serta melihat saran tuning proaktif tanpa memasang agen pihak ketiga. Fitur mana yang harus dipakai?'
     },
     options: [
       { en: 'Amazon RDS Performance Insights.', id: 'Amazon RDS Performance Insights.' },
@@ -833,90 +858,92 @@ window.SOA_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'Amazon RDS Performance Insights visualizes database load (DB Load) broken down by wait events, top SQL statements, hosts, and users, and surfaces proactive recommendations to diagnose and resolve RDS bottlenecks.',
-      id: 'Amazon RDS Performance Insights menampilkan visualisasi beban database (DB Load) berdasarkan wait events, query SQL terberat, host, dan user, lengkap dengan proactive recommendations untuk mengurai bottleneck RDS.'
+      en: 'Amazon RDS Performance Insights visualizes database load broken down by wait events, top SQL statements, hosts, and users, and surfaces proactive recommendations without external agents. Note that AWS has transitioned the standalone Performance Insights console into Amazon CloudWatch Database Insights while keeping the Performance Insights API and DB load analysis.',
+      id: 'Amazon RDS Performance Insights memvisualisasikan beban database berdasarkan wait events, query SQL terberat, host, dan user beserta saran proaktif tanpa agen eksternal. Catatan: AWS kini memindahkan konsol Performance Insights ke Amazon CloudWatch Database Insights sambil mempertahankan API Performance Insights dan analisis beban DB-nya.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'CloudTrail Insights detects unusual AWS API management activity, not SQL query wait events inside PostgreSQL.', id: 'CloudTrail Insights mendeteksi anomali panggilan API AWS, bukan wait events query SQL di PostgreSQL.' },
-      { en: 'VPC Reachability Analyzer diagnoses network path connectivity between VPC endpoints, not database queries.', id: 'VPC Reachability Analyzer menganalisis jalur konektivitas VPC, bukan query database.' },
-      { en: 'Compute Optimizer provides compute/storage rightsizing recommendations rather than SQL-level wait-event analysis.', id: 'Compute Optimizer memberi rekomendasi ukuran resource, bukan analisis wait events per query SQL.' }
+      { en: 'CloudTrail Insights flags unusual AWS API management call spikes, not PostgreSQL query wait events.', id: 'CloudTrail Insights mendeteksi anomali panggilan API AWS, bukan wait events query PostgreSQL.' },
+      { en: 'VPC Reachability Analyzer checks static network path connectivity, not relational database queries.', id: 'VPC Reachability Analyzer menganalisis jalur konektivitas jaringan VPC, bukan query database.' },
+      { en: 'Compute Optimizer provides compute and EBS rightsizing recommendations rather than SQL-level wait analysis.', id: 'Compute Optimizer memberi rekomendasi ukuran compute/EBS, bukan analisis wait events per query SQL.' }
     ],
     keywords: [
-      ['specific SQL queries and database wait events', 'top SQL & wait events DB', 'Fungsi utama RDS Performance Insights'],
-      ['proactive tuning recommendations', 'rekomendasi proaktif DB', 'Fitur bawaan RDS Performance Insights']
+      ['SQL statements and wait events', 'pernyataan SQL dan wait events', 'Analisis beban DB di RDS Performance Insights / Database Insights'],
+      ['proactive tuning advice', 'saran tuning proaktif', 'Fitur rekomendasi proaktif bawaan']
     ],
     tip: {
-      en: 'Find slow SQL queries & DB wait events on RDS/Aurora → RDS Performance Insights',
-      id: 'Cari query SQL lambat & wait events di RDS/Aurora → RDS Performance Insights'
+      en: 'Top SQL queries and DB wait events on RDS -> RDS Performance Insights (now in CloudWatch Database Insights).',
+      id: 'Query SQL berat dan wait events di RDS -> RDS Performance Insights (kini di CloudWatch Database Insights).'
     }
   },
   {
     id: 'soa-d1-26',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html',
     q: {
-      en: 'An event-driven API built on AWS Lambda connects directly to an Amazon RDS for MySQL Multi-AZ database. During traffic surges, hundreds of concurrent Lambda invocations exhaust the database max_connections limit, and during RDS failovers the application experiences 45-second connection outages. Which AWS solution addresses BOTH issues with minimal code changes?',
-      id: 'Sebuah API event-driven di AWS Lambda terhubung langsung ke database Amazon RDS for MySQL Multi-AZ. Saat traffic melonjak, ratusan eksekusi Lambda bersamaan menghabiskan batas max_connections database, dan saat failover RDS aplikasi mengalami putus koneksi 45 detik. Solusi AWS mana yang mengatasi KEDUA masalah ini dengan perubahan kode minimal?'
+      en: 'An API built on AWS Lambda connects directly to an Amazon RDS for MySQL Multi-AZ instance. During traffic bursts, hundreds of concurrent Lambda invocations exhaust max_connections, and Multi-AZ failovers cause 45-second connection outages. Which AWS solution fixes BOTH issues with minimal code changes?',
+      id: 'Sebuah API di AWS Lambda terhubung langsung ke instance Amazon RDS for MySQL Multi-AZ. Saat lonjakan trafik, ratusan eksekusi Lambda bersamaan menghabiskan max_connections, dan failover Multi-AZ memicu putus koneksi 45 detik. Solusi AWS mana yang mengatasi KEDUA masalah ini dengan perubahan kode minimal?'
     },
     options: [
-      { en: 'Add an Amazon ElastiCache for Memcached cluster in front of the Lambda functions to pool TCP connections.', id: 'Tambahkan cluster Amazon ElastiCache for Memcached di depan Lambda untuk melakukan pooling koneksi TCP.' },
-      { en: 'Deploy Amazon RDS Proxy between the Lambda functions and the RDS database to pool and share database connections and reduce failover disruption.', id: 'Deploy Amazon RDS Proxy di antara fungsi Lambda dan database RDS untuk melakukan pooling/berbagi koneksi serta memangkas waktu gangguan failover.' },
-      { en: 'Increase Lambda memory to 10 GB so each invocation closes connections faster.', id: 'Naikkan memori Lambda ke 10 GB agar tiap eksekusi menutup koneksi lebih cepat.' },
-      { en: 'Switch RDS from Multi-AZ to Single-AZ so failovers no longer occur.', id: 'Ubah RDS dari Multi-AZ ke Single-AZ agar failover tidak pernah terjadi.' }
+      { en: 'Deploy an Amazon ElastiCache for Memcached cluster to pool open TCP connections to MySQL.', id: 'Deploy cluster Amazon ElastiCache for Memcached untuk melakukan pooling koneksi TCP ke MySQL.' },
+      { en: 'Place Amazon RDS Proxy between Lambda and RDS to pool connections and speed up failover.', id: 'Pasang Amazon RDS Proxy di antara Lambda dan RDS untuk pooling koneksi dan mempercepat failover.' },
+      { en: 'Raise Lambda memory to 10,240 MB so each invocation finishes and closes sockets faster.', id: 'Naikkan memori Lambda ke 10.240 MB agar tiap invokasi selesai dan menutup socket lebih cepat.' },
+      { en: 'Convert the RDS instance from Multi-AZ to Single-AZ so automatic failovers stop happening.', id: 'Ubah instance RDS dari Multi-AZ ke Single-AZ agar failover otomatis tidak lagi terjadi.' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon RDS Proxy is a fully managed, highly available database proxy that pools and shares established DB connections—preventing serverless Lambda bursts from exhausting max_connections—and preserves application connections while routing traffic rapidly to the new primary during failovers.',
-      id: 'Amazon RDS Proxy adalah proxy database terkelola yang melakukan pooling & berbagi koneksi sehingga lonjakan Lambda tidak menghabiskan max_connections, sekaligus mempercepat pengalihan koneksi ke primary baru saat failover.'
+      en: 'Amazon RDS Proxy is a managed, highly available proxy that pools and shares database connections across concurrent serverless invocations, preventing max_connections exhaustion, while preserving client connections and cutting failover disruption time significantly.',
+      id: 'Amazon RDS Proxy adalah proxy terkelola yang melakukan pooling dan berbagi koneksi antar-invokasi serverless sehingga max_connections tidak habis, sekaligus menjaga koneksi aplikasi dan memangkas waktu gangguan saat failover.'
     },
     wrong: [
-      { en: 'ElastiCache caches read results in memory; it does not pool SQL connections or accelerate RDS write-primary failover.', id: 'ElastiCache meng-cache hasil baca di memori; bukan melakukan pooling koneksi SQL atau mempercepat failover RDS.' },
+      { en: 'ElastiCache caches query results in memory; it does not pool SQL connections or speed up write-primary failover.', id: 'ElastiCache menyimpan cache hasil baca di memori, bukan pooling koneksi SQL atau mempercepat failover primary.' },
       { en: '', id: '' },
-      { en: 'Raising Lambda memory does not solve high concurrent connection counts from hundreds of simultaneous Lambda containers.', id: 'Menaikkan memori Lambda tidak mengatasi ratusan koneksi bersamaan yang dibuka saat lonjakan concurrency.' },
-      { en: 'Disabling Multi-AZ destroys High Availability and creates much longer outages during hardware or AZ failures.', id: 'Mematikan Multi-AZ menghancurkan High Availability dan justru membuat downtime jauh lebih lama saat gangguan AZ.' }
+      { en: 'Increasing Lambda memory does not prevent hundreds of simultaneous execution environments from opening separate DB connections.', id: 'Menaikkan memori Lambda tidak mencegah ratusan lingkungan eksekusi membuka koneksi DB terpisah secara bersamaan.' },
+      { en: 'Removing Multi-AZ eliminates High Availability and leads to much longer outages if the AZ fails.', id: 'Menghapus Multi-AZ menghilangkan High Availability dan menyebabkan downtime jauh lebih lama saat gangguan AZ.' }
     ],
     keywords: [
-      ['concurrent Lambda invocations exhaust the database max_connections', 'koneksi Lambda membludak ke RDS', 'Gunakan Amazon RDS Proxy (connection pooling)'],
-      ['45-second connection outages', 'failover lebih cepat', 'RDS Proxy memangkas waktu failover aplikasi']
+      ['exhaust max_connections', 'menghabiskan max_connections', 'Atasi dengan connection pooling Amazon RDS Proxy'],
+      ['Multi-AZ failovers cause 45-second', 'failover Multi-AZ memicu putus koneksi 45 detik', 'RDS Proxy mempercepat pengalihan koneksi ke primary baru']
     ],
     tip: {
-      en: 'Lambda/serverless exhausting RDS connections + faster failover → Amazon RDS Proxy',
-      id: 'Lambda menghabiskan koneksi RDS + butuh failover lebih cepat → Amazon RDS Proxy'
+      en: 'Serverless Lambda bursts exhausting RDS connections + faster failover -> Amazon RDS Proxy.',
+      id: 'Lonjakan Lambda menghabiskan koneksi RDS + failover lebih cepat -> Amazon RDS Proxy.'
     }
   },
   {
     id: 'soa-d1-27',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html',
     q: {
-      en: 'A media company needs to migrate 80 TB of active files from an on-premises NFS server to Amazon S3 over a 1 Gbps AWS Direct Connect link with automated scheduling, bandwidth throttling during business hours, and built-in data integrity verification. Which AWS service is the MOST operationally efficient choice?',
-      id: 'Sebuah perusahaan media perlu memindahkan 80 TB file aktif dari server NFS on-premises ke Amazon S3 lewat koneksi AWS Direct Connect 1 Gbps dengan penjadwalan otomatis, pembatasan bandwidth di jam kerja, dan verifikasi integritas data bawaan. Layanan AWS mana yang PALING efisien secara operasional?'
+      en: 'A media company must migrate 80 TB of active video assets from an on-premises NFS file server to Amazon S3 over a 1 Gbps AWS Direct Connect link. The operations team needs automated recurring runs, business-hour rate throttling, and automatic end-to-end data verification. Which AWS service is the MOST operationally efficient?',
+      id: 'Sebuah perusahaan media harus memigrasikan 80 TB aset video aktif dari server file NFS lokal ke Amazon S3 lewat koneksi AWS Direct Connect 1 Gbps. Tim operasi butuh eksekusi berulang otomatis, pembatasan kecepatan di jam kerja, dan verifikasi data menyeluruh secara otomatis. Layanan AWS mana yang PALING efisien secara operasional?'
     },
     options: [
-      { en: 'Run a custom rsync script inside a cron job on an on-premises Linux box.', id: 'Jalankan skrip rsync kustom di dalam cron job pada server Linux on-premises.' },
-      { en: 'Use Amazon S3 Transfer Acceleration from a single developer laptop.', id: 'Gunakan Amazon S3 Transfer Acceleration dari satu laptop developer.' },
-      { en: 'Use AWS DataSync with an on-premises DataSync agent, scheduled tasks, and bandwidth limits.', id: 'Gunakan AWS DataSync dengan agen DataSync on-premises, jadwal tugas, dan pembatasan bandwidth.' },
-      { en: 'Use AWS Database Migration Service (DMS) to copy the NFS files to S3.', id: 'Gunakan AWS Database Migration Service (DMS) untuk menyalin file NFS ke S3.' }
+      { en: 'Schedule a custom rsync script in cron on an on-premises Linux server with rate flags.', id: 'Jadwalkan skrip rsync kustom di cron pada server Linux lokal lengkap dengan opsi batas kecepatan.' },
+      { en: 'Enable Amazon S3 Transfer Acceleration and upload files via the AWS CLI from a workstation.', id: 'Aktifkan Amazon S3 Transfer Acceleration lalu unggah file memakai AWS CLI dari satu workstation.' },
+      { en: 'Deploy an AWS DataSync agent with scheduled tasks, bandwidth limits, and checksum checks.', id: 'Deploy agen AWS DataSync dengan tugas terjadwal, batas bandwidth, dan pemeriksaan checksum.' },
+      { en: 'Configure AWS Database Migration Service tasks to replicate the NFS directory into Amazon S3.', id: 'Konfigurasikan tugas AWS Database Migration Service untuk mereplikasi direktori NFS ke Amazon S3.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS DataSync automates high-speed online transfers between on-premises NFS/SMB/HDFS storage and AWS storage (S3, EFS, FSx), including built-in scheduling, bandwidth throttling, encryption in transit, and automatic end-to-end integrity checks.',
-      id: 'AWS DataSync mengotomatisasi transfer data online berkecepatan tinggi antara NFS/SMB on-premises dan S3/EFS/FSx, lengkap dengan penjadwalan, pembatasan bandwidth, enkripsi in transit, serta verifikasi integritas otomatis.'
+      en: 'AWS DataSync automates high-speed online transfers between on-premises NFS/SMB storage and S3, EFS, or FSx, offering native scheduling, network bandwidth limits, encryption in transit, and automatic end-to-end data integrity verification.',
+      id: 'AWS DataSync mengotomatisasi transfer online berkecepatan tinggi antara NFS/SMB lokal dan S3, EFS, atau FSx, lengkap dengan penjadwalan, pembatasan bandwidth, enkripsi in transit, dan verifikasi integritas data otomatis.'
     },
     wrong: [
-      { en: 'Manual rsync scripts lack native S3 optimization, managed integrity reporting, and easy bandwidth governance.', id: 'Skrip rsync manual tidak teroptimasi ke S3 dan merepotkan untuk dikelola serta diverifikasi.' },
-      { en: 'Transfer Acceleration speeds internet uploads via Edge Locations, not automated Direct Connect NFS migrations with scheduling.', id: 'Transfer Acceleration mempercepat upload internet lewat Edge, bukan migrasi NFS terjadwal lewat Direct Connect.' },
+      { en: 'Custom rsync scripts lack native S3 optimization, managed scheduling, and automated integrity reporting.', id: 'Skrip rsync kustom tidak teroptimasi ke S3 dan merepotkan untuk penjadwalan serta verifikasi integritas.' },
+      { en: 'Transfer Acceleration speeds internet uploads via edge locations rather than automated Direct Connect NFS transfers.', id: 'Transfer Acceleration mempercepat upload internet lewat edge, bukan migrasi NFS terjadwal lewat Direct Connect.' },
       { en: '', id: '' },
-      { en: 'AWS DMS migrates relational/NoSQL databases, not POSIX NFS file systems.', id: 'AWS DMS untuk migrasi database, bukan file system NFS.' }
+      { en: 'AWS DMS migrates relational and NoSQL databases, not POSIX NFS file shares.', id: 'AWS DMS untuk migrasi database, bukan share file POSIX NFS.' }
     ],
     keywords: [
-      ['on-premises NFS server to Amazon S3', 'migrasi file online ke S3', 'Gunakan AWS DataSync'],
-      ['bandwidth throttling during business hours, and built-in data integrity verification', 'jadwal + batasi bandwidth + cek integritas', 'Fitur native AWS DataSync']
+      ['on-premises NFS file server to Amazon S3', 'server file NFS lokal ke Amazon S3', 'Transfer file online terkelola pakai AWS DataSync'],
+      ['business-hour rate throttling, and automatic end-to-end data verification', 'pembatasan kecepatan di jam kerja, dan verifikasi data menyeluruh secara otomatis', 'Fitur bawaan AWS DataSync']
     ],
     tip: {
-      en: 'Automated online NFS/SMB transfer to S3/EFS/FSx with throttling & integrity check → AWS DataSync',
-      id: 'Migrasi file online NFS/SMB ke S3/EFS/FSx terjadwal + throttle + verifikasi → AWS DataSync'
+      en: 'Automated online NFS/SMB migration to S3/EFS/FSx with throttling and integrity checks -> AWS DataSync.',
+      id: 'Migrasi file online NFS/SMB ke S3/EFS/FSx dengan throttle dan verifikasi integritas -> AWS DataSync.'
     }
   },
 
