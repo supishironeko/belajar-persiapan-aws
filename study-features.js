@@ -1597,11 +1597,183 @@
     };
   }
 
+  /* =========================================================
+     BEDA TIPIS (#beda-tipis)
+     ========================================================= */
+  function initBedaTipisView(opts) {
+    var container = opts.container;
+    var track = opts.track;
+    var data = opts.data;
+    var pairs = Array.isArray(opts.pairs) ? opts.pairs : [];
+    var studyKey = track.studyKey || (track.key + '_study_v1');
+
+    if (!container) return null;
+
+    var filterBab = 'all';
+
+    function loadState() {
+      return window.StudyStorage
+        ? window.StudyStorage.load(studyKey, data.code)
+        : { version: 1, examCode: data.code, attempts: {}, simulasi: { active: null, history: [] }, cards: {}, bedaTipis: {}, taskRetries: {} };
+    }
+
+    function saveState(st) {
+      if (window.StudyStorage) window.StudyStorage.save(studyKey, st);
+    }
+
+    function renderStem(pair, whichCase, revealed) {
+      var phraseHtml = revealed
+        ? '<mark class="bt-deciding-phrase" data-bt-phrase="' + whichCase + '">' + esc(pair[whichCase].phrase) + '</mark>'
+        : esc(pair[whichCase].phrase);
+      return esc(pair.prefix) + phraseHtml + esc(pair.suffix);
+    }
+
+    function render() {
+      var st = loadState();
+      var btMap = (st && st.bedaTipis) || {};
+      var doneCount = 0;
+      pairs.forEach(function (p) {
+        if (btMap[p.id] && btMap[p.id].revealed) doneCount++;
+      });
+
+      var babs = [];
+      pairs.forEach(function (p) {
+        if (babs.indexOf(p.bab) === -1) babs.push(p.bab);
+      });
+      babs.sort(function (a, b) { return a - b; });
+
+      var filtered = filterBab === 'all'
+        ? pairs
+        : pairs.filter(function (p) { return String(p.bab) === String(filterBab); });
+
+      var babButtons = '<button type="button" class="sim-filter-btn' + (filterBab === 'all' ? ' is-active' : '') + '" data-bt-bab="all">Semua (' + pairs.length + ')</button>' +
+        babs.map(function (b) {
+          var cnt = pairs.filter(function (p) { return p.bab === b; }).length;
+          return '<button type="button" class="sim-filter-btn' + (String(filterBab) === String(b) ? ' is-active' : '') + '" data-bt-bab="' + b + '">Bab ' + b + ' (' + cnt + ')</button>';
+        }).join('');
+
+      var cardsHtml = filtered.map(function (pair, idx) {
+        var saved = btMap[pair.id] || { a: null, b: null, revealed: false };
+        var revealed = Boolean(saved.revealed);
+        var aCorrect = saved.a === pair.caseA.answer;
+        var bCorrect = saved.b === pair.caseB.answer;
+
+        function renderCaseBox(label, caseKey, chosenVal, isCorrect) {
+          var optsHtml = pair.options.map(function (optText, oi) {
+            var isPicked = chosenVal === oi;
+            var isKey = pair[caseKey].answer === oi;
+            var cls = 'bt-opt-btn';
+            if (revealed) {
+              if (isKey) cls += ' is-correct';
+              else if (isPicked) cls += ' is-wrong';
+            } else if (isPicked) {
+              cls += ' is-selected';
+            }
+            return '<button type="button" class="' + cls + '" data-bt-pick="' + esc(pair.id) + '" data-bt-case="' + caseKey + '" data-bt-opt="' + oi + '" aria-pressed="' + String(isPicked) + '"' + (revealed ? ' disabled' : '') + '>' +
+              esc(optText) +
+            '</button>';
+          }).join('');
+
+          return '<div class="bt-case">' +
+            '<p class="bt-case-lbl">' + esc(label) + (revealed ? (' · <span class="' + (isCorrect ? 'ok-txt' : 'err-txt') + '">' + (isCorrect ? 'Benar' : 'Kurang tepat') + '</span>') : '') + '</p>' +
+            '<p class="bt-case-stem">' + renderStem(pair, caseKey, revealed) + '</p>' +
+            '<div class="bt-opts" role="group" aria-label="Pilihan ' + esc(label) + '">' + optsHtml + '</div>' +
+            (revealed
+              ? '<p class="bt-case-why"><b>Kunci: ' + esc(pair.options[pair[caseKey].answer]) + '.</b> ' + esc(pair[caseKey].why) + '</p>'
+              : '') +
+          '</div>';
+        }
+
+        return '<article class="bt-card' + (revealed ? ' is-revealed' : '') + '" data-bt-pair="' + esc(pair.id) + '">' +
+          '<header class="bt-card-head">' +
+            '<div>' +
+              '<span class="q-badge">Bab ' + pair.bab + ' · Topik ' + esc(pair.task) + '</span>' +
+              '<h2 class="bt-card-title">' + (idx + 1) + '. ' + esc(pair.title) + '</h2>' +
+            '</div>' +
+            (revealed ? '<button type="button" class="kem-mini-btn" data-bt-reset="' + esc(pair.id) + '">Coba lagi</button>' : '') +
+          '</header>' +
+          '<div class="bt-grid">' +
+            renderCaseBox('Kasus A', 'caseA', saved.a, aCorrect) +
+            renderCaseBox('Kasus B', 'caseB', saved.b, bCorrect) +
+          '</div>' +
+          (revealed
+            ? '<div class="bt-reveal-foot" aria-live="polite">' +
+                '<p class="bt-reveal-note"><b>Frasa pembeda disorot di atas:</b> "' + esc(pair.caseA.phrase) + '" vs "' + esc(pair.caseB.phrase) + '". ' +
+                  (pair.source ? '<a class="study-trap-src" href="' + esc(pair.source) + '" target="_blank" rel="noopener">Sumber AWS</a>' : '') +
+                '</p>' +
+              '</div>'
+            : '<p class="bt-hint">Jawab Kasus A dan Kasus B untuk membuka frasa pembeda dan penjelasannya.</p>') +
+        '</article>';
+      }).join('');
+
+      container.innerHTML =
+        '<div class="study-content study-content-wide">' +
+          '<header class="bt-head">' +
+            '<p class="study-kicker">Beda tipis · ' + esc(data.code) + '</p>' +
+            '<h1>Latihan beda tipis</h1>' +
+            '<p class="study-lead">Dua skenario nyaris sama di mana SATU frasa mengubah jawabannya (' + doneCount + '/' + pairs.length + ' pasangan selesai). Jawab kedua kasus dulu untuk melihat frasa penentunya.</p>' +
+          '</header>' +
+          '<div class="sim-filter-tabs bt-filters" role="group" aria-label="Filter bab beda tipis">' + babButtons + '</div>' +
+          '<div class="bt-list">' + cardsHtml + '</div>' +
+        '</div>';
+    }
+
+    container.addEventListener('click', function (e) {
+      var babBtn = e.target.closest('[data-bt-bab]');
+      if (babBtn) {
+        filterBab = babBtn.getAttribute('data-bt-bab') || 'all';
+        render();
+        return;
+      }
+
+      var resetBtn = e.target.closest('[data-bt-reset]');
+      if (resetBtn) {
+        var rid = resetBtn.getAttribute('data-bt-reset');
+        var stR = loadState();
+        if (stR.bedaTipis && stR.bedaTipis[rid]) {
+          delete stR.bedaTipis[rid];
+          saveState(stR);
+          render();
+        }
+        return;
+      }
+
+      var pickBtn = e.target.closest('[data-bt-pick]');
+      if (pickBtn) {
+        var pid = pickBtn.getAttribute('data-bt-pick');
+        var which = pickBtn.getAttribute('data-bt-case');
+        var optIdx = Number(pickBtn.getAttribute('data-bt-opt'));
+        if (!pid || (which !== 'caseA' && which !== 'caseB')) return;
+        var stP = loadState();
+        if (!stP.bedaTipis) stP.bedaTipis = {};
+        var entry = stP.bedaTipis[pid] || { a: null, b: null, revealed: false, at: 0 };
+        if (entry.revealed) return;
+        if (which === 'caseA') entry.a = optIdx;
+        else entry.b = optIdx;
+        if (Number.isInteger(entry.a) && Number.isInteger(entry.b)) {
+          entry.revealed = true;
+          entry.at = Date.now();
+        }
+        stP.bedaTipis[pid] = entry;
+        saveState(stP);
+        render();
+      }
+    });
+
+    render();
+
+    return {
+      totalPairs: pairs.length,
+      refresh: render
+    };
+  }
+
   window.StudyFeatures = {
     SIM_SCORED_NOTE: SIM_SCORED_NOTE,
     buildFlashcards: buildFlashcards,
     initSimulasiView: initSimulasiView,
     initKemajuanView: initKemajuanView,
-    initKartuView: initKartuView
+    initKartuView: initKartuView,
+    initBedaTipisView: initBedaTipisView
   };
 })();

@@ -3190,6 +3190,167 @@ body[data-layout="study"] .kartu-session-note {
 }
 
 /* =========================================================
+   Beda tipis (#beda-tipis)
+   ========================================================= */
+body[data-layout="study"] .bt-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+body[data-layout="study"] .bt-filters {
+  margin-bottom: 18px;
+}
+
+body[data-layout="study"] .bt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+body[data-layout="study"] .bt-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+body[data-layout="study"] .bt-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+body[data-layout="study"] .bt-card-title {
+  font-size: 19px;
+  margin: 6px 0 0;
+}
+
+body[data-layout="study"] .bt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  body[data-layout="study"] .bt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body[data-layout="study"] .bt-case {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body[data-layout="study"] .bt-case-lbl {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .bt-case-stem {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .bt-deciding-phrase {
+  background: var(--mark);
+  color: inherit;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+body[data-layout="study"] .bt-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body[data-layout="study"] .bt-opt-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14.5px/1.35 Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+body[data-layout="study"] .bt-opt-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+
+body[data-layout="study"] .bt-opt-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] .bt-opt-btn.is-selected {
+  border-color: var(--ink);
+  background: var(--soft);
+  font-weight: 600;
+}
+
+body[data-layout="study"] .bt-opt-btn.is-correct {
+  border-color: var(--ok);
+  border-left: 3px solid var(--ok);
+  background: var(--ok-bg);
+  font-weight: 600;
+}
+
+body[data-layout="study"] .bt-opt-btn.is-wrong {
+  border-color: var(--err);
+  border-left: 3px solid var(--err);
+  background: var(--err-bg);
+}
+
+body[data-layout="study"] .bt-opt-btn:disabled {
+  cursor: default;
+}
+
+body[data-layout="study"] .bt-case-why {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .bt-hint {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .bt-reveal-foot {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+body[data-layout="study"] .bt-reveal-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* =========================================================
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */
 @media (max-width: 900px) {
