@@ -44,10 +44,10 @@ const PRESETS = {
     label: 'SOA-C03',
     file: 'tracks/soa-c03-questions.js',
     global: 'SOA_QUESTIONS',
-    minTotal: 120,
-    minTask: 4,
+    minTotal: 150,
+    minTask: 5,
     maxAnswerDiff: 2,
-    domainMins: { 1: 26, 2: 26, 3: 26, 4: 20, 5: 22 },
+    domainMins: { 1: 33, 2: 33, 3: 33, 4: 24, 5: 27 },
     tasks: [
       '1.1', '1.2', '1.3',
       '2.1', '2.2', '2.3',
