@@ -1,4 +1,4 @@
-/* Beda tipis ("Subtle difference") mini-scenario pairs for AIF-C01, CLF-C02 and SAA-C03.
+/* Beda tipis ("Subtle difference") mini-scenario pairs for AIF-C01, CLF-C02, SOA-C03, SAA-C03, DEA-C01 and DVA-C03.
    Every fact and official AWS URL comes from the verified research report. */
 (function () {
   'use strict';
@@ -1012,6 +1012,208 @@
           why: 'CloudWatch Internet Monitor memantau ketersediaan dan performa internet publik/ISP per kota beserta saran optimasi Region.'
         },
         source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-InternetMonitor.html'
+      }
+    ],
+    dea: [
+      {
+        id: 'dea-bt-01',
+        bab: 1,
+        task: '1.1',
+        title: 'Kinesis Data Streams vs Amazon Data Firehose',
+        prefix: 'Tim data membangun ingest streaming dari aplikasi produksi dan ingin ',
+        suffix: '. Layanan streaming mana yang paling sesuai?',
+        options: ['Amazon Data Firehose', 'Amazon Kinesis Data Streams', 'Amazon MSK'],
+        caseA: {
+          phrase: 'menyimpan event hingga 7 hari untuk replay dengan banyak konsumer sub-detik dan ukuran record sampai 10 MiB',
+          answer: 1,
+          why: 'Kinesis Data Streams mendukung replay 24 jam sampai 365 hari, banyak konsumer paralel (termasuk Enhanced Fan-Out), dan record hingga 10 MiB.'
+        },
+        caseB: {
+          phrase: 'mengirim langsung event di bawah 1.000 KiB ke Amazon S3 dalam format Parquet secara serverless tanpa mengelola shard atau replay',
+          answer: 0,
+          why: 'Amazon Data Firehose bersifat serverless penuh dengan buffering otomatis, konversi Parquet/ORC bawaan, dan pengiriman langsung ke S3.'
+        },
+        source: 'https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html'
+      },
+      {
+        id: 'dea-bt-02',
+        bab: 1,
+        task: '1.1',
+        title: 'Redshift Zero-ETL vs AWS DMS CDC',
+        prefix: 'Tim analitik perlu menyinkronkan data transaksi hampir real-time ke Amazon Redshift dengan kondisi ',
+        suffix: '. Pendekatan mana yang tepat?',
+        options: ['Amazon AppFlow', 'AWS DMS (CDC)', 'Redshift Zero-ETL integration'],
+        caseA: {
+          phrase: 'sumbernya Amazon Aurora PostgreSQL dan tim ingin replikasi otomatis ke Redshift tanpa membuat atau merawat pipeline ETL',
+          answer: 2,
+          why: 'Integrasi Zero-ETL Redshift mereplikasi perubahan dari Aurora/RDS/DynamoDB secara otomatis dalam hitungan detik tanpa tugas ETL terpisah.'
+        },
+        caseB: {
+          phrase: 'sumbernya database Oracle on-premises yang perlu filter tabel dan transformasi kolom ringan saat replikasi berkelanjutan',
+          answer: 1,
+          why: 'AWS DMS dengan mode Change Data Capture (CDC) mendukung sumber heterogen on-premises seperti Oracle beserta aturan seleksi dan transformasi.'
+        },
+        source: 'https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html'
+      },
+      {
+        id: 'dea-bt-03',
+        bab: 1,
+        task: '1.3',
+        title: 'Step Functions Standard vs Express Workflows',
+        prefix: 'Data engineer mengorkestrasi alur ETL dengan AWS Step Functions untuk beban yang ',
+        suffix: '. Tipe workflow mana yang dipilih?',
+        options: ['Step Functions Standard Workflow', 'AWS Glue Workflows', 'Step Functions Express Workflow'],
+        caseA: {
+          phrase: 'berjalan 3 jam untuk mengoordinasikan Glue, EMR, dan Redshift dengan eksekusi tepat sekali dan riwayat visual 90 hari',
+          answer: 0,
+          why: 'Standard Workflows mendukung durasi hingga 1 tahun, jaminan eksekusi exactly-once, dan riwayat eksekusi visual di konsol.'
+        },
+        caseB: {
+          phrase: 'menerima puluhan ribu event mikro per detik dengan durasi tiap eksekusi di bawah 10 detik dan biaya serendah mungkin',
+          answer: 2,
+          why: 'Express Workflows dirancang untuk volume event tinggi berdurasi maksimal 5 menit (async at-least-once, sync at-most-once) dengan biaya lebih hemat.'
+        },
+        source: 'https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html'
+      },
+      {
+        id: 'dea-bt-04',
+        bab: 2,
+        task: '2.1',
+        title: 'Redshift Spectrum vs Redshift Federated Queries',
+        prefix: 'Analis di Amazon Redshift ingin menggabungkan tabel dimensi warehouse dengan data eksternal tanpa menyalinnya lebih dulu, saat data eksternal tersebut ',
+        suffix: '. Fitur Redshift mana yang dipakai?',
+        options: ['Redshift Federated Queries', 'Redshift Data Sharing', 'Redshift Spectrum'],
+        caseA: {
+          phrase: 'berupa ratusan TB arsip Parquet di Amazon S3 yang terdaftar sebagai external table di AWS Glue Data Catalog',
+          answer: 2,
+          why: 'Redshift Spectrum menjalankan kueri paralel langsung ke file terbuka (Parquet/ORC/JSON/CSV) di Amazon S3 lewat Glue Data Catalog.'
+        },
+        caseB: {
+          phrase: 'berupa tabel transaksi live di database Amazon RDS PostgreSQL dan Amazon Aurora MySQL',
+          answer: 0,
+          why: 'Redshift Federated Queries men-query tabel operasional live di RDS/Aurora PostgreSQL dan MySQL secara langsung dari SQL Redshift.'
+        },
+        source: 'https://docs.aws.amazon.com/redshift/latest/dg/federated-overview.html'
+      },
+      {
+        id: 'dea-bt-05',
+        bab: 2,
+        task: '2.1',
+        title: 'Indeks HNSW vs IVFFlat (Aurora pgvector)',
+        prefix: 'Tim menyimpan embedding vektor di Amazon Aurora PostgreSQL (pgvector) dan perlu memilih indeks saat prioritas utamanya adalah ',
+        suffix: '. Tipe indeks mana yang sesuai?',
+        options: ['Amazon S3 Vectors', 'Indeks HNSW (pgvector)', 'Indeks IVFFlat (pgvector)'],
+        caseA: {
+          phrase: 'kecepatan kueri dan recall setinggi mungkin tanpa tahap training awal meski butuh memori lebih besar dan waktu build lebih lama',
+          answer: 1,
+          why: 'HNSW membangun graf berlapis yang memberi kecepatan kueri dan recall tinggi tanpa training awal, dengan trade-off pemakaian memori dan waktu build lebih besar.'
+        },
+        caseB: {
+          phrase: 'waktu pembuatan indeks cepat dan pemakaian memori rendah lewat pembagian klaster centroid setelah data awal tersedia',
+          answer: 2,
+          why: 'IVFFlat mengelompokkan vektor ke daftar klaster (lists) sehingga build cepat dan hemat RAM, tetapi butuh data awal untuk training dan recall lebih rendah dari HNSW.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html'
+      },
+      {
+        id: 'dea-bt-06',
+        bab: 2,
+        task: '2.2',
+        title: 'AWS Glue Data Catalog vs Amazon SageMaker Catalog',
+        prefix: 'Perusahaan membangun tata kelola katalog data di AWS dan butuh komponen untuk ',
+        suffix: '. Katalog mana yang paling tepat?',
+        options: ['AWS Glue Data Catalog', 'Amazon SageMaker Catalog', 'AWS Glue Schema Registry'],
+        caseA: {
+          phrase: 'menyimpan metadata teknis tabel, skema kolom, dan partisi S3 agar dibaca oleh Athena, Redshift Spectrum, Glue, dan EMR',
+          answer: 0,
+          why: 'AWS Glue Data Catalog adalah katalog metadata teknis (kompatibel Hive Metastore) yang menjadi sumber kebenaran lokasi, skema, dan partisi mesin analitik.'
+        },
+        caseB: {
+          phrase: 'menyediakan glosarium bisnis, pencarian aset data lintas tim, pelacakan lineage, dan alur persetujuan langganan data antar-proyek',
+          answer: 1,
+          why: 'Amazon SageMaker Catalog (berbasis Amazon DataZone di SageMaker Unified Studio) adalah katalog data bisnis untuk penemuan aset, glosarium, dan tata kelola langganan.'
+        },
+        source: 'https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/what-is-sagemaker-unified-studio.html'
+      },
+      {
+        id: 'dea-bt-07',
+        bab: 3,
+        task: '3.3',
+        title: 'CloudWatch Logs Insights vs Amazon Athena',
+        prefix: 'Engineer operasional perlu menyelidiki log pipeline data dengan cepat saat log tersebut ',
+        suffix: '. Layanan analitik mana yang dipilih?',
+        options: ['Amazon Athena', 'CloudWatch Logs Insights', 'Amazon OpenSearch Service'],
+        caseA: {
+          phrase: 'berada langsung di CloudWatch Logs (log worker MWAA, Lambda, dan Glue) dan butuh kueri ad-hoc seketika tanpa ekspor ke S3',
+          answer: 1,
+          why: 'CloudWatch Logs Insights langsung men-query log group CloudWatch secara interaktif (filter, stats, sort) tanpa memindahkan log dulu.'
+        },
+        caseB: {
+          phrase: 'berupa arsip berbulan-bulan file CloudTrail dan ALB log berformat terkompresi di bucket Amazon S3 yang perlu di-query memakai SQL standar',
+          answer: 0,
+          why: 'Amazon Athena menjalankan kueri SQL serverless langsung atas log historis berukuran terabyte di Amazon S3 tanpa klaster yang menyala terus.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html'
+      },
+      {
+        id: 'dea-bt-08',
+        bab: 3,
+        task: '3.4',
+        title: 'AWS Glue Data Quality vs AWS Glue DataBrew',
+        prefix: 'Tim ingin menjaga kualitas dataset di Amazon S3 dan butuh layanan yang ',
+        suffix: '. Layanan mana yang paling sesuai?',
+        options: ['Amazon Macie', 'AWS Glue DataBrew', 'AWS Glue Data Quality'],
+        caseA: {
+          phrase: 'menjalankan aturan deklaratif DQDL inline di dalam job ETL Glue Spark untuk mengkarantina baris gagal otomatis sebelum dimuat',
+          answer: 2,
+          why: 'AWS Glue Data Quality mengevaluasi aturan DQDL (seperti IsComplete, IsUnique, ColumnValues) langsung di pipeline Glue ETL maupun tabel Glue Catalog.'
+        },
+        caseB: {
+          phrase: 'memungkinkan analis non-teknis memprofilkan distribusi data secara visual dan membersihkan dataset memakai 250+ recipe tanpa menulis kode',
+          answer: 1,
+          why: 'AWS Glue DataBrew menyediakan antarmuka visual tanpa kode untuk Data Profile jobs, deteksi anomali/PII, dan pembersihan berbasis recipe.'
+        },
+        source: 'https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html'
+      },
+      {
+        id: 'dea-bt-09',
+        bab: 4,
+        task: '4.2',
+        title: 'AWS Secrets Manager vs SSM Parameter Store',
+        prefix: 'Pipeline ETL menyimpan kredensial dan konfigurasi terenkripsi AWS KMS dengan kebutuhan ',
+        suffix: '. Layanan mana yang dipilih?',
+        options: ['AWS KMS', 'AWS Secrets Manager', 'SSM Parameter Store (SecureString)'],
+        caseA: {
+          phrase: 'password Amazon Redshift dan Aurora harus berotasi otomatis sesuai jadwal menggunakan managed rotation bawaan',
+          answer: 1,
+          why: 'AWS Secrets Manager menyediakan rotasi kredensial otomatis bawaan (termasuk managed rotation tanpa Lambda) dan integrasi native ke RDS, Aurora, dan Redshift.'
+        },
+        caseB: {
+          phrase: 'menyimpan parameter konfigurasi dan kunci API kecil secara hierarkis dengan enkripsi KMS tanpa biaya penyimpanan dan tanpa rotasi otomatis',
+          answer: 2,
+          why: 'SSM Parameter Store tier Standard (tipe SecureString dengan KMS) tidak mengenakan biaya penyimpanan untuk parameter konfigurasi sederhana tanpa rotasi bawaan.'
+        },
+        source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html'
+      },
+      {
+        id: 'dea-bt-10',
+        bab: 4,
+        task: '4.3',
+        title: 'Amazon Macie vs AWS Glue Detect PII',
+        prefix: 'Tim keamanan data menangani kolom PII di data lake Amazon S3 dengan sasaran ',
+        suffix: '. Layanan mana yang tepat?',
+        options: ['Amazon Macie', 'AWS Lake Formation', 'AWS Glue Detect PII'],
+        caseA: {
+          phrase: 'memindai dan menemukan bucket S3 mana saja yang diam-diam berisi data kartu kredit atau KTP lalu menerbitkan temuan ke EventBridge',
+          answer: 0,
+          why: 'Amazon Macie memakai ML untuk menemukan dan mengklasifikasikan PII di Amazon S3 serta menghasilkan temuan audit, tetapi tidak memodifikasi isi file.'
+        },
+        caseB: {
+          phrase: 'menyamarkan atau mengganti nilai email dan nomor kartu kredit di dalam baris dataset secara otomatis saat proses ETL menuju zona kurasi',
+          answer: 2,
+          why: 'Transformasi Detect PII di AWS Glue secara aktif mendeteksi dan menyensor (redact/hash/mask) entitas sensitif di dalam aliran data selama ETL berlangsung.'
+        },
+        source: 'https://docs.aws.amazon.com/glue/latest/dg/detect-PII.html'
       }
     ]
   };
