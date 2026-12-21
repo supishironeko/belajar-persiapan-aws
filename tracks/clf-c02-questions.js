@@ -3767,9 +3767,9 @@ window.CLF_QUESTIONS = [
       id: 'Program global AWS mana yang menghubungkan pelanggan dengan Independent Software Vendors dan System Integrators tersertifikasi untuk migrasi cloud?'
     },
     options: [
-      { en: 'AWS Well-Architected Tool', id: 'AWS Well-Architected Tool' },
-      { en: 'AWS Management Console', id: 'AWS Management Console' },
-      { en: 'AWS Health Dashboard', id: 'AWS Health Dashboard' },
+      { en: 'AWS re:Post', id: 'AWS re:Post' },
+      { en: 'AWS Professional Services', id: 'AWS Professional Services' },
+      { en: 'AWS Training and Certification', id: 'AWS Training and Certification' },
       { en: 'AWS Partner Network (APN)', id: 'AWS Partner Network (APN)' }
     ],
     answer: 3,
@@ -3778,9 +3778,9 @@ window.CLF_QUESTIONS = [
       id: 'AWS Partner Network (APN) adalah komunitas global mitra AWS, termasuk Independent Software Vendors (ISV) dan System Integrators (SI), yang membantu pelanggan membangun, memigrasikan, dan mengoptimalkan beban kerja cloud.'
     },
     wrong: [
-      { en: 'AWS Well-Architected Tool reviews workloads against best-practice pillars rather than connecting customers to migration partners.', id: 'AWS Well-Architected Tool meninjau beban kerja terhadap pilar best practice, bukan menghubungkan pelanggan ke mitra migrasi.' },
-      { en: 'The AWS Management Console is the web interface for managing AWS services rather than a partner ecosystem program.', id: 'AWS Management Console adalah antarmuka web untuk mengelola layanan AWS, bukan program ekosistem mitra.' },
-      { en: 'AWS Health Dashboard alerts you to service disruptions and scheduled maintenance rather than matching you with certified partners.', id: 'AWS Health Dashboard memberi peringatan gangguan layanan dan jadwal maintenance, bukan menghubungkan ke mitra tersertifikasi.' },
+      { en: 'AWS re:Post is a community site for questions and answers rather than a partner program.', id: 'AWS re:Post adalah situs komunitas tanya jawab, bukan program partner.' },
+      { en: 'AWS Professional Services is AWS\'s own consulting team, not a network of outside companies.', id: 'AWS Professional Services adalah tim konsultan milik AWS sendiri, bukan jaringan perusahaan luar.' },
+      { en: 'AWS Training and Certification teaches and tests cloud skills rather than connecting customers with vendors.', id: 'AWS Training and Certification mengajarkan dan menguji keahlian cloud, bukan menghubungkan pelanggan dengan vendor.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -4463,33 +4463,33 @@ window.CLF_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html',
     q: {
-      en: 'Engineers have tagged AWS resources by department, but the tags do not appear in monthly cost reports. What must be done next?',
-      id: 'Para engineer sudah memasang tag departemen pada resource AWS, tetapi tag tersebut belum muncul di laporan biaya bulanan. Apa yang harus dilakukan selanjutnya?'
+      en: 'Which AWS feature lets a company categorize its AWS costs by department or project?',
+      id: 'Fitur AWS mana yang memungkinkan perusahaan mengelompokkan biaya AWS per departemen atau proyek?'
     },
     options: [
-      { en: 'Attach a Service Control Policy in Organizations', id: 'Pasang Service Control Policy di Organizations' },
-      { en: 'Enable AWS CloudTrail logs on all accounts', id: 'Aktifkan log AWS CloudTrail di semua akun' },
-      { en: 'Purchase Reserved Instances for tagged servers', id: 'Beli Reserved Instances untuk server bertag' },
-      { en: 'Activate the tags in the Billing console', id: 'Aktifkan tag tersebut di konsol Billing' }
+      { en: 'AWS Budgets alerts', id: 'Peringatan AWS Budgets' },
+      { en: 'Service control policies', id: 'Service control policies' },
+      { en: 'Consolidated billing', id: 'Consolidated billing' },
+      { en: 'Cost allocation tags', id: 'Cost allocation tags' }
     ],
     answer: 3,
     why: {
-      en: 'User-defined resource tags do not appear in billing reports or Cost Explorer until you explicitly activate them as cost allocation tags in the AWS Billing and Cost Management console.',
-      id: 'Tag buatan pengguna belum muncul di laporan tagihan atau Cost Explorer sebelum diaktifkan secara eksplisit sebagai cost allocation tag di konsol AWS Billing and Cost Management.'
+      en: 'Cost allocation tags are labels attached to resources, such as Department or Project. After they are activated in the Billing console, cost reports can group spending by those labels.',
+      id: 'Cost allocation tags adalah label yang dipasang pada resource, misalnya Department atau Project. Setelah diaktifkan di konsol Billing, laporan biaya bisa mengelompokkan pengeluaran menurut label itu.'
     },
     wrong: [
-      { en: 'A Service Control Policy sets permission guardrails across accounts and does not activate tags for billing reports.', id: 'Service Control Policy mengatur batas izin akses antar-akun, bukan mengaktifkan tag untuk laporan tagihan.' },
-      { en: 'AWS CloudTrail logs account API activity rather than activating cost allocation tags for billing reports.', id: 'AWS CloudTrail mencatat aktivitas API akun, bukan mengaktifkan cost allocation tag untuk laporan tagihan.' },
-      { en: 'Purchasing Reserved Instances reduces hourly rates but does not make inactive tags visible in billing reports.', id: 'Membeli Reserved Instance menurunkan tarif, tetapi tidak membuat tag yang belum aktif muncul di laporan tagihan.' },
+      { en: 'AWS Budgets warns when spending passes a limit, but it does not label resources by department.', id: 'AWS Budgets memberi peringatan saat pengeluaran melewati batas, tetapi tidak memberi label departemen pada resource.' },
+      { en: 'Service control policies limit permissions in member accounts and do not organize costs.', id: 'Service control policies membatasi izin di akun anggota dan tidak mengelompokkan biaya.' },
+      { en: 'Consolidated billing combines the bills of several accounts into one; it does not label individual resources.', id: 'Consolidated billing menggabungkan tagihan beberapa akun jadi satu, bukan memberi label pada tiap resource.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['tagged AWS resources by department', 'memasang tag departemen pada resource AWS', 'Tag ada tapi belum diaktifkan di Billing'],
-      ['do not appear in monthly cost reports', 'belum muncul di laporan biaya bulanan', 'Harus aktifkan cost allocation tag di konsol Billing']
+      ['categorize its AWS costs', 'mengelompokkan biaya AWS', 'Pengelompokan biaya -> cost allocation tags'],
+      ['by department or project', 'per departemen atau proyek', 'Label pada resource']
     ],
     tip: {
-      en: 'User-defined tags missing from billing reports -> Activate them as cost allocation tags in Billing',
-      id: 'Tag buatan sendiri belum muncul di laporan tagihan -> Aktifkan sebagai cost allocation tag di Billing'
+      en: 'Group costs by department or project -> Cost allocation tags (activate them in Billing)',
+      id: 'Kelompokkan biaya per departemen atau proyek -> Cost allocation tags (aktifkan di Billing)'
     }
   },
   {
