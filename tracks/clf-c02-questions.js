@@ -5159,6 +5159,41 @@ window.CLF_QUESTIONS = [
     }
   },
   {
+    id: 'cg-20',
+    domain: 4,
+    task: '4.3',
+    source: 'https://aws.amazon.com/prescriptive-guidance/',
+    q: {
+      en: 'Which AWS resource offers a self-service collection of time-tested strategies, guides, and patterns for cloud migration and modernization?',
+      id: 'Sumber daya AWS mana yang menawarkan koleksi mandiri berupa strategi, panduan, dan pola teruji untuk migrasi serta modernisasi cloud?'
+    },
+    options: [
+      { en: 'AWS Knowledge Center', id: 'AWS Knowledge Center' },
+      { en: 'AWS re:Post', id: 'AWS re:Post' },
+      { en: 'AWS Professional Services', id: 'AWS Professional Services' },
+      { en: 'AWS Prescriptive Guidance', id: 'AWS Prescriptive Guidance' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Prescriptive Guidance provides a curated, self-service collection of time-tested strategies, guides, and repeatable patterns created by AWS experts and AWS Partners to accelerate cloud migration, modernization, and optimization.',
+      id: 'AWS Prescriptive Guidance menyediakan koleksi mandiri berisi strategi, panduan, dan pola teruji yang disusun oleh pakar AWS serta AWS Partner untuk mempercepat migrasi, modernisasi, dan optimasi cloud.'
+    },
+    wrong: [
+      { en: 'AWS Knowledge Center publishes FAQ articles and troubleshooting steps for common support questions rather than full migration and modernization patterns.', id: 'AWS Knowledge Center menerbitkan artikel FAQ dan langkah troubleshooting masalah umum, bukan kumpulan pola migrasi dan modernisasi.' },
+      { en: 'AWS re:Post is a community-driven Q&A forum for asking technical questions rather than a curated library of prescriptive migration guides and patterns.', id: 'AWS re:Post adalah forum tanya-jawab komunitas untuk pertanyaan teknis, bukan pustaka panduan dan pola migrasi yang terkurasi.' },
+      { en: 'AWS Professional Services is a paid global consulting team that works directly with enterprise customers rather than a self-service library of guides and patterns.', id: 'AWS Professional Services adalah tim konsultan global berbayar untuk pendampingan langsung, bukan pustaka panduan dan pola mandiri.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['self-service collection of time-tested strategies, guides, and patterns', 'koleksi mandiri berupa strategi, panduan, dan pola teruji', 'Pustaka pola teruji AWS -> AWS Prescriptive Guidance'],
+      ['cloud migration and modernization', 'migrasi serta modernisasi cloud', 'Akselerasi migrasi & modernisasi -> AWS Prescriptive Guidance']
+    ],
+    tip: {
+      en: 'Curated migration & modernization guides/patterns -> AWS Prescriptive Guidance | Support FAQs -> Knowledge Center | Community Q&A -> re:Post',
+      id: 'Panduan & pola migrasi/modernisasi -> AWS Prescriptive Guidance | FAQ dukungan -> Knowledge Center | Forum komunitas -> re:Post'
+    }
+  },
+  {
     id: 'cq-m01',
     domain: 1,
     task: '1.1',
