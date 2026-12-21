@@ -1474,7 +1474,7 @@
           '<header class="kartu-head">' +
             '<p class="study-kicker">Kartu ulang · ' + esc(data.code) + '</p>' +
             '<h1>Kartu ulang harian</h1>' +
-            '<p class="study-lead">Dibangun otomatis dari jebakan ujian dan kamus layanan (' + allCards.length + ' kartu · ' + totalDue + ' jatuh tempo hari ini). Ketuk kartu atau tekan Spasi untuk membalik, lalu pilih Lupa atau Ingat.</p>' +
+            '<p class="study-lead">Dibangun otomatis dari ' + (allCards.some(function (card) { return card.kind === 'trap'; }) ? 'jebakan ujian dan ' : '') + 'kamus layanan (' + allCards.length + ' kartu · ' + totalDue + ' jatuh tempo hari ini). Ketuk kartu atau tekan Spasi untuk membalik, lalu pilih Lupa atau Ingat.</p>' +
           '</header>' +
           '<div class="kartu-controls">' +
             '<div class="q-field">' +

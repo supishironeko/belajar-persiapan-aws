@@ -490,6 +490,12 @@ body[data-layout="study"] .study-main {
   min-width: 0;
 }
 
+/* Long AWS exception names and object paths can exceed a phone's content width. */
+body[data-layout="study"] .study-quiz-view,
+body[data-layout="study"] .study-sim-view {
+  overflow-wrap: anywhere;
+}
+
 body[data-layout="study"] .study-view[hidden] {
   display: none;
 }

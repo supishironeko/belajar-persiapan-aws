@@ -1402,7 +1402,7 @@
   let aifInitialized = false;
   let lastActiveTrackKey = null;
 
-  function renderStudyTopNav(el, domains, hasQuestions, hasServices, hasResources) {
+  function renderStudyTopNav(el, domains, hasQuestions, hasServices, hasResources, hasPairs) {
     if (!el || !Array.isArray(domains)) return;
     let html = '<a href="#ringkasan" data-study-nav="ringkasan">Ringkasan</a>';
     domains.forEach(function (d) {
@@ -1413,7 +1413,7 @@
       html += '<a href="#simulasi" data-study-nav="simulasi">Simulasi ujian</a>';
     }
     html += '<a href="#kartu" data-study-nav="kartu">Kartu ulang</a>';
-    html += '<a href="#beda-tipis" data-study-nav="beda-tipis">Beda tipis</a>';
+    if (hasPairs) html += '<a href="#beda-tipis" data-study-nav="beda-tipis">Beda tipis</a>';
     html += '<a href="#kemajuan" data-study-nav="kemajuan">Kemajuan</a>';
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
     if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
@@ -1515,7 +1515,7 @@
     return total;
   }
 
-  function renderStudyRingkasan(track, data) {
+  function renderStudyRingkasan(track, data, hasPairs) {
     const domains = Array.isArray(data.domains) ? data.domains : [];
     const totalTasks = countAllTasks(domains);
     const sim = track.sim;
@@ -1575,7 +1575,9 @@
         '<ol class="study-guide-list">' +
           '<li><b>Baca bab &amp; tandai paham</b> — baca materi per bab, lalu klik <i>Tandai sudah paham</i> di setiap topik.</li>' +
           '<li><b>Latihan soal per topik</b> — uji pemahaman lewat <a href="#latihan">Latihan soal</a> dan fokus ke topik yang masih keliru.</li>' +
-          '<li><b>Kartu ulang harian &amp; beda tipis</b> — ulang <a href="#kartu">Kartu ulang</a> tiap hari dan latih pasangan <a href="#beda-tipis">Beda tipis</a> biar konsep mirip tidak tertukar.</li>' +
+          (hasPairs
+            ? '<li><b>Kartu ulang harian &amp; beda tipis</b> — ulang <a href="#kartu">Kartu ulang</a> tiap hari dan latih pasangan <a href="#beda-tipis">Beda tipis</a> biar konsep mirip tidak tertukar.</li>'
+            : '<li><b>Kartu ulang harian</b> — buka <a href="#kartu">Kartu ulang</a> tiap hari untuk mengingat fungsi layanan.</li>') +
           '<li><b>Simulasi ujian saat siap</b> — coba ' + sim.total + ' soal dalam ' + sim.minutes + ' menit di <a href="#simulasi">Simulasi ujian</a>, lalu cek peta kelemahan di <a href="#kemajuan">Kemajuan</a>.</li>' +
         '</ol>' +
       '</section>' +
@@ -1949,7 +1951,9 @@
     const bedaTipisPairs = (window.STUDY_BEDA_TIPIS && Array.isArray(window.STUDY_BEDA_TIPIS[track.key]))
       ? window.STUDY_BEDA_TIPIS[track.key]
       : [];
-    const bedaTipisViewHtml = '<section class="study-view study-bt-view" data-view="beda-tipis" id="' + prefix + 'beda-tipis-view" hidden></section>';
+    const bedaTipisViewHtml = bedaTipisPairs.length
+      ? '<section class="study-view study-bt-view" data-view="beda-tipis" id="' + prefix + 'beda-tipis-view" hidden></section>'
+      : '';
     const kemajuanViewHtml = '<section class="study-view study-kem-view" data-view="kemajuan" id="' + prefix + 'kemajuan-view" hidden></section>';
     const cetakViewHtml = '<section class="study-view study-print-view" data-view="cetak" id="' + prefix + 'cetak-view" hidden></section>';
 
@@ -2003,7 +2007,7 @@
             (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
             (questions.length > 0 ? '<a class="study-toc-link" href="#simulasi" data-route="simulasi">Simulasi ujian</a>' : '') +
             '<a class="study-toc-link study-toc-kartu" href="#kartu" data-route="kartu"><span>Kartu ulang</span> <span class="study-toc-due" data-kartu-due-badge>(0)</span></a>' +
-            '<a class="study-toc-link" href="#beda-tipis" data-route="beda-tipis">Beda tipis</a>' +
+            (bedaTipisPairs.length ? '<a class="study-toc-link" href="#beda-tipis" data-route="beda-tipis">Beda tipis</a>' : '') +
             '<a class="study-toc-link" href="#kemajuan" data-route="kemajuan">Kemajuan</a>' +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
             (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
@@ -2012,7 +2016,7 @@
         '</aside>' +
         '<main class="study-main">' +
           '<section class="study-view" data-view="ringkasan">' +
-            renderStudyRingkasan(track, data) +
+            renderStudyRingkasan(track, data, bedaTipisPairs.length > 0) +
           '</section>' +
           babViewsHtml +
           quizViewHtml +
@@ -2211,6 +2215,8 @@
       }
       if (!matched) {
         targetView = 'ringkasan';
+        parsed = parseStudyHash('#ringkasan', domains.length);
+        safeSetHash('#ringkasan', true);
         for (let i = 0; i < views.length; i++) {
           views[i].hidden = views[i].getAttribute('data-view') !== 'ringkasan';
         }
@@ -2406,7 +2412,7 @@
       });
     }
 
-    if (window.StudyFeatures && typeof window.StudyFeatures.initBedaTipisView === 'function') {
+    if (bedaTipisPairs.length && window.StudyFeatures && typeof window.StudyFeatures.initBedaTipisView === 'function') {
       btCtrl = window.StudyFeatures.initBedaTipisView({
         container: document.getElementById(prefix + 'beda-tipis-view'),
         track: track,
@@ -2494,6 +2500,7 @@
       hasQuestions: questions.length > 0,
       hasServices: services.length > 0,
       hasResources: resources.length > 0,
+      hasPairs: bedaTipisPairs.length > 0,
       prefix: prefix,
       isStudy: true
     };
@@ -2542,7 +2549,7 @@
     const meta = trackMeta[track.key];
     if (isStudyTrack(track) && meta && meta.isStudy && Array.isArray(meta.domains) && meta.domains.length > 0) {
       if (navLinksEl) {
-        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices, meta.hasResources);
+        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices, meta.hasResources, meta.hasPairs);
         navLinksEl.hidden = false;
       }
       if (navFallbackEl) {
