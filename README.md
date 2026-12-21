@@ -15,7 +15,7 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 | **AWS Certified CloudOps Engineer - Associate (SOA-C03)** | Associate | ✅ Tersedia | Peta 5 domain, 124 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Solutions Architect - Associate (SAA-C03)** | Associate | ✅ Tersedia | Peta 4 domain, 160 latihan EN/ID (148 pilihan tunggal, 12 Pilih dua), 10 pasangan Beda tipis, mind map, kamus dan 18 sumber belajar |
 | **AWS Certified Data Engineer - Associate (DEA-C01)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
-| **AWS Certified Developer - Associate (DVA-C03)** | Associate | Materi dan soal sedang disesuaikan | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
+| **AWS Certified Developer - Associate (DVA-C03)** | Associate | ✅ Tersedia | Peta 4 domain (12 task), 167 latihan EN/ID (152 pilihan tunggal, 15 Pilih dua), 10 pasangan Beda tipis, mind map, kamus dan 16 sumber belajar |
 | **AWS Certified AI Business Strategist (AIB-C01)** | Business | ✅ Tersedia | Peta 4 domain, 128 latihan soal EN/ID, mind map, kamus konsep & layanan |
 | **AWS Certified Advanced Networking - Specialty (ANS-C01)** | Specialty | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan & protokol |
 
@@ -25,7 +25,7 @@ Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 - **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, **Specialty**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (190 soal AIF-C01, 162 soal CLF-C02, 124 soal SOA-C03, 160 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C03, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain dan per topik, mendukung pilihan ganda dan soal **Pilih dua** (AIF, CLF dan SAA), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (190 soal AIF-C01, 162 soal CLF-C02, 124 soal SOA-C03, 160 soal SAA-C03, 136 soal DEA-C01, 167 soal DVA-C03, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain dan per topik, mendukung pilihan ganda dan soal **Pilih dua** (AIF, CLF, SAA dan DVA), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
@@ -46,12 +46,12 @@ Kedelapan jalur memakai tampilan buku catatan belajar (`layout: 'study'` di `tra
 - **Soal Pilih dua (multiple response) & filter topik** di `#latihan`: kotak centang dengan hitungan pilihan aktif, tombol periksa aktif tepat di 2 pilihan, peringatan sopan bila memilih lebih dari 2, dan urutan soal yang belum pernah dicoba tampil lebih dulu.
 - **Simulasi ujian (`#simulasi`)**: 65 soal acak (50 soal dinilai sesuai kuota bobot bab + 15 soal latihan tidak dinilai), penghitung waktu mundur 90 menit (AIF, CLF), 130 menit (SAA, DVA, SOA, DEA, AIB), atau 170 menit (ANS) yang tetap lanjut saat halaman dimuat ulang, peta nomor soal & tanda tinjau, pengumpulan satu kali tanpa bocoran jawaban di awal, serta pembahasan lengkap dan catatan skala skor AWS 100–1000 di akhir.
 - **Kartu ulang harian (`#kartu`)**: kartu balik otomatis dari jebakan ujian dan kamus layanan dengan jadwal ulang 1, 3, 7, 14 hari (*Lupa* ulang hari ini), filter bab & jatuh tempo, serta hitungan kartu jatuh tempo di sidebar.
-- **Beda tipis (`#beda-tipis`)**: 10 pasangan skenario mirip per ujian (10 AIF, 10 CLF dan 10 SAA) di mana satu frasa mengubah jawaban — frasa penentu disorot setelah kedua kasus dijawab.
+- **Beda tipis (`#beda-tipis`)**: 10 pasangan skenario mirip per ujian (10 AIF, 10 CLF, 10 SAA dan 10 DVA) di mana satu frasa mengubah jawaban — frasa penentu disorot setelah kedua kasus dijawab.
 - **Kemajuan & Cetak ringkasan (`#kemajuan`, `#cetak`)**: checklist per topik (*Dibaca / Dilatih percobaan 1 / Diulang*), sorotan 3 topik terlemah dengan tombol *Latihan topik ini*, riwayat simulasi, tombol **Ekspor progres**, **Impor**, **Reset**, dan **Cetak ringkasan** ramah *Save as PDF*.
 - **Jebakan ujian** di setiap topik menyajikan poin jebakan umum ujian (kalimat singkat bahasa Indonesia, petunjuk bahasa Inggris, dan tautan sumber resmi AWS) agar konsep beda tipis lebih mudah diingat.
 - **Status siklus hidup layanan** (*lifecycle badges*) tampil ringkas di kamus layanan dan daftar layanan terkait pada pelajaran untuk menandai layanan yang tidak menerima pelanggan baru, akan berakhir, sudah dihentikan, atau berganti nama beserta tautan resminya.
 - **Sumber belajar gratis (`#sumber`)** menghimpun bacaan gratis resmi AWS (exam guide, dokumentasi, whitepaper) yang dikelompokkan berdasarkan jenis, lengkap dengan alasan kegunaan dan bab/topik terkait.
-- **Penyimpanan lokal berversi** (`aif_c01_study_v1` / `clf_c02_study_v1` / `saa_c03_study_v1`) dengan cadangan memori bila `localStorage` diblokir, sambil tetap menjaga kunci lama (`progress`, `scores`, `lang`) terbaca.
+- **Penyimpanan lokal berversi** (`aif_c01_study_v1` / `clf_c02_study_v1` / `saa_c03_study_v1` / `dva_c03_study_v1`) dengan cadangan memori bila `localStorage` diblokir, sambil tetap menjaga kunci lama (`progress`, `scores`, `lang`) terbaca.
 - **Tautan layanan terkait** di tiap topik langsung membuka `#layanan` dengan kotak pencarian sudah terisi nama layanan tersebut.
 - Bagian yang belum memiliki konten, seperti Beda tipis dan Sumber belajar, muncul otomatis setelah datanya tersedia. Untuk AIB yang masih beta, pembagian soal dinilai dan tidak dinilai adalah format simulasi kami.
 
@@ -61,7 +61,7 @@ Kedelapan jalur memakai tampilan buku catatan belajar (`layout: 'study'` di `tra
 index.html                      Halaman utama (shell, tema, data peta & kamus AIF-C01)
 study.css                       Gaya tampilan belajar (scoped di bawah body[data-layout="study"]) + @media print
 study-storage.js                Penyimpanan lokal berversi per ujian dengan fallback memori & ekspor/impor tervalidasi
-study-beda-tipis.js             Data Beda tipis untuk AIF-C01, CLF-C02 dan SAA-C03 (masing-masing 10 pasangan)
+study-beda-tipis.js             Data Beda tipis untuk AIF-C01, CLF-C02, SAA-C03 dan DVA-C03 (masing-masing 10 pasangan)
 study-features.js               Tampilan Simulasi ujian, Kemajuan, Kartu ulang, Beda tipis, dan Cetak ringkasan
 app.js                          Tema, renderer generik & tampilan belajar, lazy loader & retry UI per track
 auth.js                         Layar pembuka, login, pemilih materi berbasis registry, pindah track
