@@ -959,7 +959,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Lower the health check grace period to 60 seconds and switch health checks to EC2 status.', id: 'Turunkan health check grace period menjadi 60 detik dan ubah health check ke status EC2.' },
-      { en: 'Replace dynamic policies with manual scaling and launch servers in a Cluster placement group.', id: 'Ganti kebijakan dinamis dengan manual scaling lalu luncurkan server di Cluster placement group.' },
+      { en: 'Add a step scaling policy with a 60-second cooldown and disable ELB health checks on the group.', id: 'Tambahkan kebijakan step scaling dengan cooldown 60 detik dan matikan ELB health checks pada grup.' },
       { en: 'Enable scale-in instance protection on every server and lower the Auto Scaling minimum size.', id: 'Aktifkan scale-in instance protection pada tiap server dan turunkan ukuran minimum Auto Scaling.' },
       { en: 'Raise the health check grace period beyond the startup window and add an Auto Scaling warm pool.', id: 'Naikkan health check grace period melewati waktu startup dan tambahkan Auto Scaling warm pool.' }
     ],
@@ -970,7 +970,7 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'A 60-second grace period is shorter than the 6-minute startup time and worsens premature termination.', id: 'Grace period 60 detik jauh lebih singkat dari 6 menit dan memperparah terminasi dini.' },
-      { en: 'Manual scaling cannot handle sudden bursts automatically, and Cluster placement groups do not speed up boot time.', id: 'Manual scaling tidak merespons lonjakan otomatis, dan Cluster placement group tidak mempercepat booting.' },
+      { en: 'Step scaling does not shorten the 6-minute boot time, and disabling ELB health checks stops detecting crashed web services.', id: 'Step scaling tidak mempercepat boot 6 menit, dan mematikan ELB health checks menghentikan deteksi layanan web yang crash.' },
       { en: 'Scale-in protection prevents removal during scale-in rather than speeding up boot or fixing startup health checks.', id: 'Scale-in protection hanya menahan penghapusan saat scale-in, bukan memperbaiki startup lambat atau health check awal.' },
       { en: '', id: '' }
     ],
@@ -995,8 +995,8 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Combine predictive scaling with a target tracking scaling policy on average CPU.', id: 'Gabungkan predictive scaling dengan kebijakan target tracking berdasarkan rata-rata CPU.' },
       { en: 'Configure simple scaling policies with a 30-minute default cooldown on every alarm.', id: 'Konfigurasikan kebijakan simple scaling dengan cooldown default 30 menit di setiap alarm.' },
-      { en: 'Maintain maximum peak capacity across all Availability Zones without dynamic scaling.', id: 'Pertahankan kapasitas puncak maksimum di semua Availability Zone tanpa dynamic scaling.' },
-      { en: 'Schedule AWS Compute Optimizer recommendations to launch instances before 08:30 AM.', id: 'Jadwalkan rekomendasi AWS Compute Optimizer untuk meluncurkan instance sebelum 08:30.' }
+      { en: 'Configure scheduled scaling alone to double capacity every weekday at 08:30 AM.', id: 'Konfigurasikan scheduled scaling saja untuk menggandakan kapasitas tiap hari kerja pukul 08:30.' },
+      { en: 'Use a single target tracking scaling policy on average CPU without proactive scaling.', id: 'Gunakan satu kebijakan target tracking berdasarkan rata-rata CPU tanpa scaling proaktif.' }
     ],
     answer: 0,
     why: {
@@ -1006,8 +1006,8 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: '', id: '' },
       { en: 'Simple scaling is reactive only, and a 30-minute cooldown delays response to sharp bursts.', id: 'Simple scaling bersifat reaktif dan cooldown 30 menit membuat reaksi terhadap lonjakan sangat lambat.' },
-      { en: 'Running peak capacity 24/7 wastes compute spend during quiet periods and eliminates elasticity.', id: 'Menjalankan kapasitas puncak 24/7 memboroskan biaya di jam sepi dan menghilangkan elastisitas.' },
-      { en: 'Compute Optimizer recommends instance sizing; it does not launch or auto-scale EC2 fleets.', id: 'Compute Optimizer hanya memberi rekomendasi ukuran instance, bukan meluncurkan armada Auto Scaling.' }
+      { en: 'Scheduled scaling alone handles fixed morning peaks but cannot react automatically to unplanned afternoon promotional bursts.', id: 'Scheduled scaling saja hanya menangani puncak pagi terjadwal dan tidak bereaksi otomatis terhadap lonjakan promo sore tak terduga.' },
+      { en: 'Target tracking alone is purely reactive, so new instances launch only after the 08:30 AM surge has already arrived.', id: 'Target tracking saja bersifat reaktif sehingga instance baru baru diluncurkan setelah lonjakan 08:30 sudah terjadi.' }
     ],
     keywords: [
       ['predictable weekday traffic surges', 'lonjakan trafik rutin setiap pagi', 'Siapkan kapasitas lebih awal dengan Predictive / Scheduled scaling'],
@@ -1028,10 +1028,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah situs berita dengan Amazon RDS for MySQL mengalami beban CPU tinggi saat berita viral karena 90% permintaan membaca artikel tren yang sama serta sesi pengguna aktif. CloudOps engineer ingin mengurangi beban baca berulang dan menyimpan state web stateless dengan latensi sub-milidetik. Layanan AWS mana yang sebaiknya ditambahkan?'
     },
     options: [
-      { en: 'Amazon S3 Glacier Flexible Retrieval for hot trending article payloads.', id: 'Amazon S3 Glacier Flexible Retrieval untuk payload artikel tren yang ramai diakses.' },
+      { en: 'Amazon RDS Read Replicas deployed across two Availability Zones.', id: 'Amazon RDS Read Replicas yang dipasang di dua Availability Zone.' },
       { en: 'Amazon ElastiCache for Valkey or Redis OSS as an in-memory cache.', id: 'Amazon ElastiCache for Valkey atau Redis OSS sebagai cache in-memory.' },
       { en: 'Amazon DynamoDB Accelerator for offloading MySQL SQL read queries.', id: 'Amazon DynamoDB Accelerator untuk mengurangi kueri baca SQL MySQL.' },
-      { en: 'AWS DataSync configured to replicate hot MySQL tables into Amazon S3.', id: 'AWS DataSync yang dikonfigurasi mereplikasi tabel MySQL aktif ke Amazon S3.' }
+      { en: 'Amazon RDS Proxy placed in front of the MySQL primary instance.', id: 'Amazon RDS Proxy yang dipasang di depan instance primary MySQL.' }
     ],
     answer: 1,
     why: {
@@ -1039,10 +1039,10 @@ window.SOA_QUESTIONS = [
       id: 'Amazon ElastiCache (Valkey, Redis OSS, atau Memcached) menyediakan cache in-memory sub-milidetik untuk meringankan beban baca berulang di Amazon RDS sekaligus menyimpan sesi bersama bagi web server stateless.'
     },
     wrong: [
-      { en: 'S3 Glacier Flexible Retrieval is cold archival storage with minutes-to-hours retrieval latency.', id: 'S3 Glacier Flexible Retrieval adalah arsip dingin dengan waktu ambil menit hingga jam.' },
+      { en: 'RDS Read Replicas offload SQL reads to disk-backed databases, but do not deliver sub-millisecond in-memory caching or a dedicated session store.', id: 'RDS Read Replica membagi baca SQL ke DB lain, tetapi tidak memberi cache in-memory sub-milidetik atau penyimpanan sesi cepat.' },
       { en: '', id: '' },
       { en: 'DynamoDB Accelerator (DAX) only accelerates Amazon DynamoDB tables, not Amazon RDS for MySQL.', id: 'DynamoDB Accelerator (DAX) hanya bekerja untuk Amazon DynamoDB, bukan Amazon RDS for MySQL.' },
-      { en: 'AWS DataSync moves files between storage systems rather than caching relational queries or web sessions.', id: 'AWS DataSync memindahkan file antar penyimpanan, bukan meng-cache kueri database atau sesi web.' }
+      { en: 'RDS Proxy pools database connections and speeds failover, but does not cache query results or store stateless web sessions in memory.', id: 'RDS Proxy melakukan pooling koneksi dan mempercepat failover, bukan meng-cache hasil kueri atau menyimpan sesi web di memori.' }
     ],
     keywords: [
       ['90% of requests fetch the same trending articles', '90% permintaan membaca artikel tren yang sama', 'Kurangi beban baca RDS dengan cache in-memory'],
@@ -1066,7 +1066,7 @@ window.SOA_QUESTIONS = [
       { en: 'Amazon ElastiCache for Memcached with custom application cache-aside logic.', id: 'Amazon ElastiCache for Memcached dengan logika cache-aside kustom di aplikasi.' },
       { en: 'Amazon CloudFront configured to point straight at the DynamoDB table endpoint.', id: 'Amazon CloudFront yang diarahkan langsung ke endpoint tabel DynamoDB.' },
       { en: 'Amazon DynamoDB Accelerator (DAX) in front of the table.', id: 'Amazon DynamoDB Accelerator (DAX) di depan tabel tersebut.' },
-      { en: 'Amazon RDS Read Replicas synchronized from the leaderboard database.', id: 'Amazon RDS Read Replicas yang disinkronkan dari database papan skor.' }
+      { en: 'Amazon DynamoDB On-Demand capacity mode with Global Tables enabled.', id: 'Mode kapasitas On-Demand Amazon DynamoDB dengan Global Tables aktif.' }
     ],
     answer: 2,
     why: {
@@ -1077,7 +1077,7 @@ window.SOA_QUESTIONS = [
       { en: 'ElastiCache requires writing and maintaining custom cache lookup, population, and invalidation code.', id: 'ElastiCache mengharuskan tim menulis dan merawat logika cache-aside sendiri di aplikasi.' },
       { en: 'CloudFront caches HTTP web responses and cannot speak the native DynamoDB SDK API directly.', id: 'CloudFront meng-cache respons HTTP dan tidak berbicara langsung memakai protokol SDK DynamoDB.' },
       { en: '', id: '' },
-      { en: 'RDS Read Replicas scale relational Amazon RDS databases rather than DynamoDB tables.', id: 'RDS Read Replica untuk database relasional RDS, bukan tabel DynamoDB.' }
+      { en: 'On-Demand capacity and Global Tables scale throughput across Regions but still deliver single-digit millisecond latency, not microsecond caching.', id: 'Mode On-Demand dan Global Tables menskalakan throughput lintas Region, tetapi tetap berlatensi milidetik bukan mikrodetik.' }
     ],
     keywords: [
       ['Amazon DynamoDB', 'Amazon DynamoDB', 'Cache in-memory khusus DynamoDB adalah DAX'],
@@ -1099,9 +1099,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Point the business intelligence dashboards directly at the Multi-AZ standby DB instance.', id: 'Arahkan dasbor analitik langsung ke instance standby Multi-AZ.' },
-      { en: 'Disable RDS automated backups and transaction logging during daily reporting windows.', id: 'Matikan automated backups dan pencatatan log transaksi RDS selama jam pelaporan harian.' },
-      { en: 'Change the storage type on the primary PostgreSQL instance to throughput-optimized HDD.', id: 'Ubah tipe penyimpanan pada instance PostgreSQL utama ke HDD teroptimasi throughput.' },
-      { en: 'Create Amazon RDS Read Replicas and point the reporting workload to the replica endpoint.', id: 'Buat Amazon RDS Read Replicas lalu arahkan beban pelaporan ke endpoint replica tersebut.' }
+      { en: 'Deploy Amazon RDS Proxy in front of the primary instance to separate reporting load.', id: 'Pasang Amazon RDS Proxy di depan instance primary untuk memisahkan beban laporan.' },
+      { en: 'Scale the primary DB instance vertically to a larger compute class for all queries.', id: 'Naikkan kelas compute instance DB primary secara vertikal untuk menampung semua kueri.' },
+      { en: 'Create Amazon RDS Read Replicas and point the reporting queries to the replica endpoint.', id: 'Buat Amazon RDS Read Replicas lalu arahkan kueri pelaporan ke endpoint replica tersebut.' }
     ],
     answer: 3,
     why: {
@@ -1110,8 +1110,8 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'A standard RDS Multi-AZ DB instance standby serves automatic failover only and cannot accept read queries.', id: 'Standby pada RDS Multi-AZ DB instance standar hanya untuk failover otomatis dan tidak menerima kueri baca.' },
-      { en: 'Disabling automated backups risks data loss and does not isolate heavy reporting CPU load.', id: 'Mematikan backup otomatis membahayakan data dan tidak memisahkan beban CPU laporan.' },
-      { en: 'RDS does not use st1 HDD for PostgreSQL OLTP storage, and disk swaps do not separate reporting CPU load.', id: 'RDS tidak memakai HDD st1 untuk OLTP PostgreSQL dan ganti disk tidak memisahkan beban CPU laporan.' },
+      { en: 'RDS Proxy pools connections to the same primary database and does not isolate heavy SELECT CPU load from checkout writes.', id: 'RDS Proxy hanya melakukan pooling koneksi ke primary yang sama dan tidak memisahkan beban CPU kueri SELECT dari transaksi tulis.' },
+      { en: 'Vertical scaling keeps reporting queries competing with checkout writes on the same primary instance and causes brief downtime during resize.', id: 'Scaling vertikal tetap mencampur kueri laporan dengan transaksi tulis di primary yang sama dan memicu gangguan singkat saat resize.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -1170,8 +1170,8 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Keep fixed Provisioned capacity on the game table and switch the steady inventory table to On-Demand.', id: 'Pertahankan Provisioned tetap di tabel game dan ubah tabel inventaris yang stabil ke On-Demand.' },
       { en: 'Use On-Demand mode for the spiky game table and Provisioned mode with Auto Scaling for inventory.', id: 'Pakai mode On-Demand untuk tabel game yang melonjak dan Provisioned dengan Auto Scaling untuk inventaris.' },
-      { en: 'Migrate both DynamoDB tables into Amazon S3 Standard buckets to eliminate read and write limits.', id: 'Migrasikan kedua tabel DynamoDB ke bucket Amazon S3 Standard agar tidak ada batas baca tulis.' },
-      { en: 'Turn on DynamoDB Point-in-Time Recovery on both tables to absorb spikes without throttling.', id: 'Aktifkan DynamoDB Point-in-Time Recovery di kedua tabel untuk menyerap lonjakan tanpa throttling.' }
+      { en: 'Use Provisioned mode with Auto Scaling on both tables to absorb the viral spikes.', id: 'Pakai mode Provisioned dengan Auto Scaling di kedua tabel untuk menyerap lonjakan viral.' },
+      { en: 'Use On-Demand mode on both tables and add DynamoDB Accelerator to the inventory table.', id: 'Pakai mode On-Demand di kedua tabel dan tambahkan DynamoDB Accelerator ke tabel inventaris.' }
     ],
     answer: 1,
     why: {
@@ -1181,8 +1181,8 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: 'Fixed Provisioned mode caused the viral throttling, and On-Demand costs more for steady predictable load.', id: 'Provisioned tetap justru penyebab throttling saat viral, dan On-Demand lebih mahal untuk beban stabil.' },
       { en: '', id: '' },
-      { en: 'Amazon S3 is object storage and cannot replace DynamoDB low-latency transactional key-value operations.', id: 'Amazon S3 adalah object storage dan tidak bisa menggantikan operasi key-value transaksional DynamoDB.' },
-      { en: 'Point-in-Time Recovery handles continuous backups for data restoration; it does not prevent throughput throttling.', id: 'Point-in-Time Recovery hanya untuk backup pemulihan data, bukan mencegah throttling kapasitas.' }
+      { en: 'Provisioned Auto Scaling adjusts capacity over several minutes, which can still throttle sharp, erratic viral game bursts.', id: 'Auto Scaling pada mode Provisioned butuh beberapa menit untuk menyesuaikan sehingga masih bisa throttling saat lonjakan viral mendadak.' },
+      { en: 'Running On-Demand plus DAX on a steady, predictable internal inventory table adds unnecessary ongoing cost.', id: 'Memakai On-Demand ditambah DAX pada tabel inventaris internal yang stabil menambah biaya berjalan yang tidak perlu.' }
     ],
     keywords: [
       ['ThrottledRequests spiking', 'ThrottledRequests melonjak', 'Pindahkan beban tak menentu ke DynamoDB On-Demand'],
@@ -1238,9 +1238,9 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah tim engineering menjalankan layanan Amazon ECS di AWS Fargate di belakang Application Load Balancer. Trafik melonjak tak terduga saat flash sale, dan tim ingin jumlah task aktif naik dan turun otomatis mengikuti volume permintaan HTTP masuk per target. Pengaturan scaling mana yang harus dikonfigurasi?'
     },
     options: [
-      { en: 'ECS Scheduled Scaling configured to double task count on the first day of each month.', id: 'ECS Scheduled Scaling yang diatur menggandakan jumlah task tiap awal bulan.' },
-      { en: 'EC2 Auto Scaling warm pools attached to the Fargate cluster for faster launches.', id: 'EC2 Auto Scaling warm pools yang dipasang ke cluster Fargate untuk peluncuran cepat.' },
-      { en: 'AWS Compute Optimizer configured to launch extra Fargate tasks during traffic bursts.', id: 'AWS Compute Optimizer yang diatur meluncurkan task Fargate tambahan saat trafik melonjak.' },
+      { en: 'ECS Scheduled Scaling configured to raise desired task counts during business hours.', id: 'ECS Scheduled Scaling yang diatur menaikkan jumlah task aktif selama jam kerja.' },
+      { en: 'EC2 Auto Scaling target tracking attached to an EC2 capacity provider on the cluster.', id: 'Target tracking EC2 Auto Scaling yang dipasang pada EC2 capacity provider di cluster.' },
+      { en: 'ECS Service Auto Scaling with a Target Tracking policy on ECSServiceAverageMemoryUtilization.', id: 'ECS Service Auto Scaling dengan kebijakan Target Tracking pada ECSServiceAverageMemoryUtilization.' },
       { en: 'ECS Service Auto Scaling with a Target Tracking policy using ALBRequestCountPerTarget.', id: 'ECS Service Auto Scaling dengan kebijakan Target Tracking memakai ALBRequestCountPerTarget.' }
     ],
     answer: 3,
@@ -1249,9 +1249,9 @@ window.SOA_QUESTIONS = [
       id: 'ECS Service Auto Scaling mendukung kebijakan Target Tracking dengan metrik bawaan ALBRequestCountPerTarget untuk menambah task Fargate saat flash sale dan menguranginya lagi saat trafik turun.'
     },
     wrong: [
-      { en: 'Monthly scheduled scaling cannot react to unpredictable flash sales.', id: 'Scheduled scaling bulanan tidak bisa merespons flash sale yang tak terduga.' },
-      { en: 'Warm pools belong to EC2 Auto Scaling and do not apply to serverless AWS Fargate tasks.', id: 'Warm pool adalah fitur EC2 Auto Scaling dan tidak berlaku untuk task serverless AWS Fargate.' },
-      { en: 'Compute Optimizer recommends CPU and memory sizing rather than dynamically scaling live ECS task counts.', id: 'Compute Optimizer memberi rekomendasi ukuran CPU/memori, bukan auto-scaling jumlah task ECS.' },
+      { en: 'Scheduled scaling follows fixed calendars and cannot react automatically to unpredictable flash sales.', id: 'Scheduled scaling mengikuti jadwal tetap dan tidak bisa merespons flash sale tak terduga.' },
+      { en: 'EC2 Auto Scaling capacity providers manage EC2 container hosts, not serverless AWS Fargate tasks.', id: 'EC2 capacity provider mengelola host EC2, bukan task serverless AWS Fargate.' },
+      { en: 'Scaling on memory utilization does not directly track incoming HTTP request volume per target as required.', id: 'Scaling berdasarkan pemakaian memori tidak langsung mengikuti volume permintaan HTTP masuk per target.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -1275,8 +1275,8 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'The ASG still relies on EC2 status checks; change the ASG health check type to ELB.', id: 'ASG masih mengandalkan EC2 status check; ubah tipe health check ASG menjadi ELB.' },
       { en: 'The ALB deregistration delay is too short; increase the draining timeout to 3,600 seconds.', id: 'Deregistration delay ALB terlalu singkat; naikkan batas waktu pengurasan menjadi 3.600 detik.' },
-      { en: 'Cross-zone load balancing is disabled on the ALB; turn it on to trigger ASG replacement.', id: 'Cross-zone load balancing mati di ALB; aktifkan agar ASG mengganti instance yang crash.' },
-      { en: 'The EC2 instances lack public IPv4 addresses; assign Elastic IPs so ASG detects daemon failures.', id: 'Instance EC2 tidak punya IPv4 publik; pasang Elastic IP agar ASG mendeteksi crash daemon.' }
+      { en: 'The ASG health check grace period is too long; lower the grace period to 10 seconds.', id: 'Health check grace period ASG terlalu panjang; turunkan grace period menjadi 10 detik.' },
+      { en: 'The ASG default cooldown is blocking replacements; lower the cooldown period to 30 seconds.', id: 'Default cooldown ASG menghalangi penggantian; turunkan periode cooldown menjadi 30 detik.' }
     ],
     answer: 0,
     why: {
@@ -1286,8 +1286,8 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: '', id: '' },
       { en: 'Deregistration delay controls connection draining when removing a target, not whether Auto Scaling detects failed apps.', id: 'Deregistration delay mengatur lama pengurasan koneksi saat target dicabut, bukan deteksi aplikasi mati.' },
-      { en: 'Cross-zone load balancing is always enabled for ALB and does not control ASG instance replacement.', id: 'Cross-zone load balancing selalu aktif di ALB dan tidak mengatur penggantian instance oleh ASG.' },
-      { en: 'Private-subnet instances work normally with ALB and ELB health checks without public IPs.', id: 'Instance di subnet privat bekerja normal dengan ALB dan ELB health check tanpa IP publik.' }
+      { en: 'The health check grace period only delays checks right after instance launch; EC2 status checks still miss a crashed web daemon.', id: 'Grace period hanya menunda pengecekan saat startup awal; EC2 status check tetap tidak mendeteksi daemon web yang crash.' },
+      { en: 'The default cooldown pauses simple scaling policies and does not prevent Auto Scaling from replacing failed instances.', id: 'Default cooldown hanya menjeda kebijakan simple scaling dan tidak menghalangi penggantian instance yang gagal.' }
     ],
     keywords: [
       ['web daemon crashes inside an instance while the Linux OS remains responsive', 'daemon web crash di dalam instance sementara OS Linux tetap responsif', 'EC2 status check tetap sehat'],
@@ -1343,10 +1343,10 @@ window.SOA_QUESTIONS = [
       id: 'Seorang CloudOps engineer butuh failover routing Amazon Route 53 untuk layanan internal di dalam private subnet VPC tanpa alamat IP publik. Pemeriksaan endpoint standar Route 53 gagal karena pemeriksa eksternal Route 53 tidak bisa menjangkau IP privat lewat internet. Bagaimana cara memantau endpoint ini dengan aman?'
     },
     options: [
-      { en: 'Attach an Internet Gateway and assign Elastic IP addresses to the private internal servers.', id: 'Pasang Internet Gateway dan berikan alamat Elastic IP ke server internal privat tersebut.' },
-      { en: 'Disable Route 53 health checks and let client DNS caches expire before switching records.', id: 'Matikan health check Route 53 dan biarkan cache DNS klien kedaluwarsa sebelum mengganti record.' },
+      { en: 'Configure Route 53 Resolver inbound endpoints so public health checkers reach private IPs.', id: 'Konfigurasikan Route 53 Resolver inbound endpoint agar health checker publik menjangkau IP privat.' },
+      { en: 'Create a Route 53 calculated health check combining two private-IP TCP endpoint checks.', id: 'Buat Route 53 calculated health check yang menggabungkan dua TCP endpoint check ke IP privat.' },
       { en: 'Create a Route 53 health check that monitors the state of a CloudWatch alarm.', id: 'Buat Route 53 health check yang memantau status sebuah alarm CloudWatch.' },
-      { en: 'Establish VPC peering between the private VPC and the public Route 53 checker network.', id: 'Buat VPC peering antara VPC privat dengan jaringan pemeriksa publik Route 53.' }
+      { en: 'Attach a NAT gateway to the private subnet so Route 53 checkers can initiate probes.', id: 'Pasang NAT gateway di private subnet agar pemeriksa Route 53 bisa memulai probe.' }
     ],
     answer: 2,
     why: {
@@ -1354,10 +1354,10 @@ window.SOA_QUESTIONS = [
       id: 'Route 53 mendukung health check yang memantau status alarm Amazon CloudWatch. Karena CloudWatch menerima metrik dari resource privat tanpa ekspos ke internet, menghubungkan health check Route 53 ke alarm CloudWatch memungkinkan failover privat secara aman.'
     },
     wrong: [
-      { en: 'Assigning public Elastic IPs breaks private network isolation and exposes internal services to the internet.', id: 'Memberi Elastic IP publik merusak isolasi jaringan privat dan mengekspos layanan internal ke internet.' },
-      { en: 'Without a health check, Route 53 failover routing cannot detect outages or switch to the secondary record.', id: 'Tanpa health check, Route 53 failover tidak bisa mendeteksi gangguan untuk berpindah ke record sekunder.' },
+      { en: 'Route 53 Resolver inbound endpoints forward DNS queries from on-premises networks, not external HTTP or TCP health check probes.', id: 'Route 53 Resolver inbound endpoint hanya meneruskan kueri DNS dari jaringan lokal, bukan probe health check eksternal.' },
+      { en: 'Child endpoint health checks still probe from public AWS checkers and cannot reach private VPC IP addresses.', id: 'Child endpoint health check tetap memeriksa dari jaringan publik AWS sehingga tidak bisa menjangkau IP privat VPC.' },
       { en: '', id: '' },
-      { en: 'Customers cannot create VPC peering connections to AWS public Route 53 health checker infrastructure.', id: 'Pelanggan tidak bisa membuat VPC peering ke infrastruktur health checker publik Route 53.' }
+      { en: 'A NAT gateway allows outbound-initiated traffic only and blocks unsolicited inbound probes from public Route 53 checkers.', id: 'NAT gateway hanya mengizinkan koneksi keluar dari subnet privat dan memblokir probe masuk dari pemeriksa Route 53.' }
     ],
     keywords: [
       ['private VPC subnet with no public IP', 'private subnet VPC tanpa alamat IP publik', 'Route 53 tidak bisa ping IP privat lewat internet'],
@@ -1378,9 +1378,9 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah platform kritis bergantung pada tiga microservice terpisah: auth, catalog, dan checkout. Record failover Route 53 harus menandai Region utama tidak sehat hanya jika minimal dua dari tiga pemeriksaan microservice gagal bersamaan. Konfigurasi Route 53 mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'A single TCP endpoint health check pointed exclusively at the checkout load balancer.', id: 'Satu TCP endpoint health check yang diarahkan khusus ke load balancer checkout.' },
-      { en: 'Route 53 Resolver Query Logging configured to count DNS failures across the VPC.', id: 'Route 53 Resolver Query Logging yang diatur menghitung kegagalan DNS di seluruh VPC.' },
-      { en: 'Route 53 Geolocation routing with separate records configured for each microservice.', id: 'Route 53 Geolocation routing dengan record terpisah untuk masing-masing microservice.' },
+      { en: 'A single HTTPS endpoint health check pointed exclusively at the checkout load balancer.', id: 'Satu HTTPS endpoint health check yang diarahkan khusus ke load balancer checkout.' },
+      { en: 'Three separate Route 53 endpoint health checks attached directly to one failover record.', id: 'Tiga Route 53 endpoint health check terpisah yang ditempel langsung pada satu record failover.' },
+      { en: 'A Route 53 calculated health check combining all three child checks with threshold 1.', id: 'Route 53 calculated health check yang menggabungkan ketiga child check dengan ambang 1.' },
       { en: 'A Route 53 calculated health check combining all three child checks with threshold 2.', id: 'Route 53 calculated health check yang menggabungkan ketiga child check dengan ambang 2.' }
     ],
     answer: 3,
@@ -1390,8 +1390,8 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'Checking only checkout cannot evaluate combined failures across auth and catalog.', id: 'Memeriksa checkout saja tidak bisa menilai kegagalan gabungan pada auth dan catalog.' },
-      { en: 'Resolver Query Logging logs VPC DNS queries and does not drive Route 53 failover health checks.', id: 'Resolver Query Logging hanya mencatat kueri DNS VPC dan tidak menggerakkan health check failover.' },
-      { en: 'Geolocation routing selects records by user geography rather than evaluating combined service health.', id: 'Geolocation routing memilih record dari lokasi pengguna, bukan gabungan kesehatan layanan.' },
+      { en: 'A Route 53 record can associate with only one health check ID at a time, requiring a parent calculated health check to combine three.', id: 'Satu record Route 53 hanya bisa dihubungkan ke satu ID health check, jadi harus memakai parent calculated health check.' },
+      { en: 'With threshold 1, the parent stays healthy as long as one service passes, failing over only when all three fail instead of two.', id: 'Dengan ambang 1, parent tetap sehat selama satu layanan lulus, sehingga baru failover jika ketiganya gagal bukan dua.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -1414,9 +1414,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Amazon Application Recovery Controller Zonal Shift and Zonal Autoshift.', id: 'Amazon Application Recovery Controller Zonal Shift dan Zonal Autoshift.' },
-      { en: 'AWS CloudFormation Drift Detection running across the production stacks.', id: 'AWS CloudFormation Drift Detection yang dijalankan di seluruh stack produksi.' },
-      { en: 'Amazon S3 Cross-Region Replication configured on static application buckets.', id: 'Amazon S3 Cross-Region Replication yang aktif pada bucket statis aplikasi.' },
-      { en: 'AWS Systems Manager Patch Manager executing an emergency maintenance window.', id: 'AWS Systems Manager Patch Manager yang menjalankan jendela pemeliharaan darurat.' }
+      { en: 'Amazon Route 53 failover routing configured across the three AZ subnets.', id: 'Amazon Route 53 failover routing yang diatur di ketiga subnet AZ.' },
+      { en: 'AWS Global Accelerator traffic dials adjusted across the three AZs.', id: 'Traffic dial AWS Global Accelerator yang diatur di ketiga AZ tersebut.' },
+      { en: 'Disabling cross-zone load balancing on the Application Load Balancer.', id: 'Mematikan cross-zone load balancing pada Application Load Balancer.' }
     ],
     answer: 0,
     why: {
@@ -1425,9 +1425,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Drift Detection reports template configuration drift and does not shift load balancer traffic between AZs.', id: 'Drift Detection melaporkan perubahan konfigurasi template, bukan mengalihkan trafik load balancer antar AZ.' },
-      { en: 'S3 Cross-Region Replication copies objects between Regions and has no effect on ALB zonal traffic routing.', id: 'S3 Cross-Region Replication menyalin objek antar Region dan tidak memengaruhi routing zonal ALB.' },
-      { en: 'Patch Manager applies OS updates rather than shifting live traffic away from an impaired Availability Zone.', id: 'Patch Manager memasang pembaruan OS, bukan mengalihkan trafik keluar dari Availability Zone terganggu.' }
+      { en: 'Route 53 failover operates at the regional ALB DNS record level with DNS TTL caching rather than shifting individual ALB AZ nodes instantly.', id: 'Route 53 failover bekerja di level DNS regional ALB dengan cache TTL, bukan menggeser node AZ ALB secara instan.' },
+      { en: 'Global Accelerator traffic dials control traffic weights between regional endpoint groups, not individual AZs behind a single ALB.', id: 'Traffic dial Global Accelerator mengatur porsi trafik antar endpoint group Region, bukan per AZ di dalam satu ALB.' },
+      { en: 'Disabling cross-zone load balancing does not drain client traffic away from the impaired AZ node.', id: 'Mematikan cross-zone load balancing tidak mengeluarkan trafik klien dari node AZ yang sedang terganggu.' }
     ],
     keywords: [
       ['move traffic away from that single AZ', 'mengalihkan trafik keluar dari satu AZ', 'Amazon Application Recovery Controller (ARC) Zonal Shift'],
@@ -1518,9 +1518,9 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah tim men-deploy Network Load Balancer di dua Availability Zone. AZ-a menjalankan dua instance EC2 dan AZ-b menjalankan delapan instance EC2. CloudWatch menunjukkan dua instance di AZ-a ber-CPU 90% sementara delapan instance di AZ-b hanya 22%. Perbaikan mana yang PALING efisien secara operasional?'
     },
     options: [
-      { en: 'Terminate six instances in AZ-b manually so both zones hold two instances.', id: 'Hapus manual enam instance di AZ-b agar kedua zona sama-sama berisi dua instance.' },
-      { en: 'Replace the Network Load Balancer with Amazon Route 53 Simple routing.', id: 'Ganti Network Load Balancer dengan Amazon Route 53 Simple routing.' },
-      { en: 'Increase the NLB target health check interval from 30 seconds to 300 seconds.', id: 'Naikkan interval health check target NLB dari 30 detik menjadi 300 detik.' },
+      { en: 'Replace the Network Load Balancer with an Application Load Balancer using least requests.', id: 'Ganti Network Load Balancer dengan Application Load Balancer bermode least requests.' },
+      { en: 'Enable sticky sessions on the Network Load Balancer target groups to rebalance traffic.', id: 'Aktifkan sticky sessions pada target group Network Load Balancer untuk meratakan trafik.' },
+      { en: 'Lower the NLB target health check interval from 30 seconds to 10 seconds in both zones.', id: 'Turunkan interval health check target NLB dari 30 detik menjadi 10 detik di kedua zona.' },
       { en: 'Enable cross-zone load balancing on the Network Load Balancer target groups.', id: 'Aktifkan cross-zone load balancing pada target group Network Load Balancer.' }
     ],
     answer: 3,
@@ -1529,8 +1529,8 @@ window.SOA_QUESTIONS = [
       id: 'Pada Network Load Balancer, cross-zone load balancing mati secara default sehingga tiap AZ menerima 50% trafik dan hanya membaginya ke target lokal (25% per instance di AZ-a vs 6,25% di AZ-b). Mengaktifkan cross-zone load balancing meratakan koneksi ke seluruh 10 instance sehat (dan menyeimbangkan ASG antar AZ membantu menghindari biaya transfer lintas AZ).'
     },
     wrong: [
-      { en: 'Terminating six instances removes fleet capacity and makes CPU overload worse.', id: 'Menghapus enam instance mengurangi kapasitas armada dan memperparah beban CPU.' },
-      { en: 'Route 53 Simple routing lacks real-time Layer 4 connection balancing and fast health failover.', id: 'Route 53 Simple routing tidak memiliki penyeimbangan koneksi Layer 4 real-time.' },
+      { en: 'Replacing the NLB with an ALB adds migration overhead and breaks Layer 4 workloads when a single NLB setting fixes the imbalance.', id: 'Mengganti NLB dengan ALB menambah kerja migrasi dan tidak cocok untuk workload Layer 4 padahal satu pengaturan NLB sudah cukup.' },
+      { en: 'Sticky sessions pin client IPs to the same target and do not distribute traffic evenly across Availability Zones.', id: 'Sticky sessions mengikat IP klien ke target yang sama dan tidak meratakan trafik lintas Availability Zone.' },
       { en: 'Changing health check intervals does not alter how an NLB splits traffic between AZs.', id: 'Mengubah interval health check tidak mengubah pembagian trafik NLB antar AZ.' },
       { en: '', id: '' }
     ],
@@ -1556,7 +1556,7 @@ window.SOA_QUESTIONS = [
       { en: 'AWS Backup with tag-based Backup Plans, Organizations policies, and cross-Region copies.', id: 'AWS Backup dengan Backup Plans berbasis tag, kebijakan Organizations, dan salinan lintas Region.' },
       { en: 'Amazon Data Lifecycle Manager policies deployed across every database and storage tier.', id: 'Kebijakan Amazon Data Lifecycle Manager yang dipasang di setiap layanan database dan storage.' },
       { en: 'EventBridge schedules triggering custom Lambda snapshot scripts per service.', id: 'Jadwal EventBridge yang memicu skrip snapshot Lambda kustom per layanan.' },
-      { en: 'Weekly console snapshots archived manually to an EC2 server in the DR Region.', id: 'Snapshot konsol mingguan yang diarsipkan manual ke server EC2 di Region DR.' }
+      { en: 'Configure separate native backup policies inside RDS, DynamoDB, and S3 in each account.', id: 'Atur kebijakan backup bawaan secara terpisah di dalam RDS, DynamoDB, dan S3 di tiap akun.' }
     ],
     answer: 0,
     why: {
@@ -1567,7 +1567,7 @@ window.SOA_QUESTIONS = [
       { en: '', id: '' },
       { en: 'Data Lifecycle Manager manages only EBS snapshots and EBS-backed AMIs, not RDS, DynamoDB, EFS, or S3.', id: 'Data Lifecycle Manager hanya mengurus snapshot EBS dan AMI, bukan RDS, DynamoDB, EFS, atau S3.' },
       { en: 'Maintaining separate Lambda snapshot scripts across services and accounts creates heavy ongoing code overhead.', id: 'Merawat skrip Lambda terpisah untuk tiap layanan dan akun menambah beban kode yang berat.' },
-      { en: 'Manual weekly console snapshots do not meet daily automated multi-account requirements.', id: 'Snapshot konsol mingguan secara manual tidak memenuhi syarat otomatisasi harian multi-akun.' }
+      { en: 'Managing per-service backup policies in every account misses unified tag-based governance for EBS and EFS and adds heavy operational overhead.', id: 'Mengelola kebijakan backup terpisah per layanan di tiap akun tidak mencakup tata kelola tag terpusat untuk EBS/EFS dan menambah beban operasional.' }
     ],
     keywords: [
       ['EBS volumes, RDS databases, DynamoDB tables, EFS file systems, and S3 buckets', 'volume Amazon EBS, database RDS, tabel DynamoDB, file system EFS, dan bucket S3', 'Backup terpusat lintas layanan memakai AWS Backup'],
@@ -1588,10 +1588,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah lembaga keuangan teregulasi menyimpan recovery point kritis di vault AWS Backup. Regulator mewajibkan bahwa setelah tersimpan, tidak seorang pun termasuk root user bisa menghapus atau memperpendek masa retensi 7 tahun, dan backup harus tetap selamat jika akun AWS utama diretas. Pasangan fitur AWS Backup mana yang memenuhi KEDUA syarat ini?'
     },
     options: [
-      { en: 'AWS Backup cold storage tiering transitions and EBS fast snapshot restore.', id: 'Transisi penyimpanan dingin AWS Backup dan EBS fast snapshot restore.' },
+      { en: 'AWS Backup Vault Lock in Governance mode and cross-account backup copy.', id: 'AWS Backup Vault Lock dalam Governance mode dan salinan backup lintas akun.' },
       { en: 'AWS Backup Vault Lock in Compliance mode and cross-account backup copy.', id: 'AWS Backup Vault Lock dalam Compliance mode dan salinan backup lintas akun.' },
-      { en: 'IAM account password policies and Amazon S3 Transfer Acceleration.', id: 'Kebijakan password akun IAM dan Amazon S3 Transfer Acceleration.' },
-      { en: 'CloudWatch Logs retention settings and AWS KMS automatic key rotation.', id: 'Pengaturan retensi CloudWatch Logs dan rotasi kunci otomatis AWS KMS.' }
+      { en: 'AWS Backup Vault Lock in Compliance mode and cross-Region copy in the same account.', id: 'AWS Backup Vault Lock dalam Compliance mode dan salinan lintas Region di akun sama.' },
+      { en: 'An AWS Backup vault access policy denying deletes and cross-account backup copy.', id: 'Vault access policy AWS Backup yang menolak hapus dan salinan backup lintas akun.' }
     ],
     answer: 1,
     why: {
@@ -1599,10 +1599,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS Backup Vault Lock (Compliance mode) menegakkan sifat WORM sehingga tidak ada yang bisa menghapus recovery point atau memperpendek retensi termasuk root user. Salinan otomatis lintas akun ke akun backup terisolasi melindungi data meski akun utama diretas.'
     },
     wrong: [
-      { en: 'Cold storage tiering lowers cost and fast snapshot restore speeds EBS recovery, but neither prevents deletion or account compromise.', id: 'Transisi cold storage menghemat biaya dan fast snapshot restore mempercepat EBS, bukan mencegah penghapusan atau peretasan akun.' },
+      { en: 'Governance mode still lets privileged IAM users or the root user remove the vault lock and delete recovery points.', id: 'Governance mode masih memungkinkan IAM user berhak tinggi atau root user melepas kunci vault dan menghapus recovery point.' },
       { en: '', id: '' },
-      { en: 'Password policies and Transfer Acceleration do not lock backup retention or isolate backups in another account.', id: 'Password policy dan Transfer Acceleration tidak mengunci retensi backup maupun mengisolasinya di akun lain.' },
-      { en: 'CloudWatch Logs retention and KMS key rotation do not prevent deletion of AWS Backup vaults or recovery points.', id: 'Retensi CloudWatch Logs dan rotasi KMS tidak mencegah penghapusan vault atau recovery point AWS Backup.' }
+      { en: 'Copying backups within the same AWS account does not isolate recovery points if the primary account itself is compromised.', id: 'Menyalin backup di akun AWS yang sama tidak melindungi recovery point bila akun utama sendiri yang diretas.' },
+      { en: 'A vault access policy can be modified or removed by the root user or a privileged admin, failing the immutability rule.', id: 'Vault access policy masih bisa diubah atau dihapus oleh root user atau admin berhak tinggi sehingga gagal memenuhi aturan tak bisa dihapus.' }
     ],
     keywords: [
       ['including the root user, can delete', 'termasuk root user bisa menghapus', 'Kunci WORM memakai AWS Backup Vault Lock (Compliance mode)'],
@@ -1658,9 +1658,9 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah skrip rilis bermasalah menimpa ribuan item di tabel produksi Amazon DynamoDB 20 menit lalu. Backup berkelanjutan melalui Point-in-Time Recovery sudah aktif pada tabel tersebut. Bagaimana cara CloudOps engineer memulihkan data dari 25 menit lalu dengan usaha minimal?'
     },
     options: [
-      { en: 'Replay item writes with a custom script that parses Amazon VPC Flow Logs.', id: 'Putar ulang penulisan item memakai skrip kustom yang membaca Amazon VPC Flow Logs.' },
-      { en: 'Run an AWS CloudTrail lookup to roll back overwritten DynamoDB item attributes.', id: 'Jalankan pencarian AWS CloudTrail untuk membatalkan atribut item DynamoDB yang tertimpa.' },
-      { en: 'Enable Amazon DynamoDB Accelerator on the table to undo recent table mutations.', id: 'Aktifkan Amazon DynamoDB Accelerator di tabel tersebut untuk membatalkan perubahan terbaru.' },
+      { en: 'Restore the latest on-demand DynamoDB backup in place over the production table.', id: 'Pulihkan backup on-demand DynamoDB terbaru secara in-place menimpa tabel produksi.' },
+      { en: 'Run DynamoDB PITR to roll back overwritten items in place inside the existing table.', id: 'Jalankan DynamoDB PITR untuk membatalkan item tertimpa di tempat pada tabel yang sama.' },
+      { en: 'Export the current DynamoDB table to S3 and re-import it to undo recent writes.', id: 'Ekspor tabel DynamoDB saat ini ke S3 lalu impor ulang untuk membatalkan penulisan terbaru.' },
       { en: 'Run DynamoDB PITR to recover the earlier timestamp into a new table and cut over.', id: 'Jalankan DynamoDB PITR untuk memulihkan timestamp sebelumnya ke tabel baru lalu alihkan aplikasi.' }
     ],
     answer: 3,
@@ -1669,9 +1669,9 @@ window.SOA_QUESTIONS = [
       id: 'DynamoDB Point-in-Time Recovery (PITR) menjaga backup berkelanjutan per detik (hingga 35 hari) dan memulihkan kondisi tabel di timestamp mana pun ke tabel DynamoDB baru tanpa mengganggu performa produksi.'
     },
     wrong: [
-      { en: 'VPC Flow Logs capture IP network metadata only and never record DynamoDB item contents.', id: 'VPC Flow Logs hanya merekam metadata jaringan IP, tidak pernah menyimpan isi item DynamoDB.' },
-      { en: 'CloudTrail logs API call metadata and does not store full prior DynamoDB item snapshots for restoration.', id: 'CloudTrail mencatat metadata panggilan API dan tidak menyimpan snapshot isi item lama untuk restore.' },
-      { en: 'DAX is an in-memory read cache and cannot roll back committed writes in DynamoDB.', id: 'DAX adalah cache baca in-memory dan tidak bisa membatalkan penulisan di DynamoDB.' },
+      { en: 'On-demand backups must be manually created beforehand (not per-second continuous) and DynamoDB never restores in place.', id: 'Backup on-demand harus dibuat manual sebelumnya (bukan per detik) dan DynamoDB tidak pernah restore in-place.' },
+      { en: 'DynamoDB PITR cannot roll back or overwrite an existing table in place; it always restores into a new table.', id: 'DynamoDB PITR tidak bisa rollback atau menimpa tabel yang ada di tempat; ia selalu membuat tabel baru.' },
+      { en: 'Exporting the current table captures the already-overwritten items and adds unnecessary S3 round-trip effort.', id: 'Mengekspor tabel saat ini hanya mengambil data yang sudah tertimpa dan menambah langkah S3 yang tidak perlu.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -1694,9 +1694,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Enable S3 Versioning together with S3 Object Lock or MFA Delete.', id: 'Aktifkan S3 Versioning bersama S3 Object Lock atau MFA Delete.' },
-      { en: 'Enable S3 Transfer Acceleration together with S3 Intelligent-Tiering.', id: 'Aktifkan S3 Transfer Acceleration bersama S3 Intelligent-Tiering.' },
-      { en: 'Enable S3 Server Access Logging together with Requester Pays billing.', id: 'Aktifkan S3 Server Access Logging bersama penagihan Requester Pays.' },
-      { en: 'Create an S3 Lifecycle rule that expires current object versions daily.', id: 'Buat aturan S3 Lifecycle yang menghapus versi objek aktif setiap hari.' }
+      { en: 'Enable S3 Versioning alone with a bucket policy denying s3:DeleteObject.', id: 'Aktifkan S3 Versioning saja dengan bucket policy yang menolak s3:DeleteObject.' },
+      { en: 'Enable S3 Cross-Region Replication to another bucket in the same account.', id: 'Aktifkan S3 Cross-Region Replication ke bucket lain di dalam akun yang sama.' },
+      { en: 'Enable S3 Block Public Access together with S3 Lifecycle rules to Glacier.', id: 'Aktifkan S3 Block Public Access bersama aturan S3 Lifecycle ke Glacier.' }
     ],
     answer: 0,
     why: {
@@ -1705,9 +1705,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Transfer Acceleration speeds uploads and Intelligent-Tiering optimizes storage tiers; neither recovers deleted versions.', id: 'Transfer Acceleration mempercepat upload dan Intelligent-Tiering mengatur kelas storage, bukan memulihkan versi terhapus.' },
-      { en: 'Server Access Logging audits requests and Requester Pays shifts transfer charges; neither prevents overwrites or deletion.', id: 'Server Access Logging mencatat permintaan dan Requester Pays memindah tagihan, bukan melindungi versi objek.' },
-      { en: 'Expiring current object versions daily removes contracts faster instead of protecting them.', id: 'Menghapus versi objek setiap hari justru mempercepat hilangnya kontrak.' }
+      { en: 'Without Object Lock or MFA Delete, compromised admin IAM credentials can still edit the bucket policy and delete object versions permanently.', id: 'Tanpa Object Lock atau MFA Delete, kredensial IAM admin yang diretas tetap bisa mengubah bucket policy lalu menghapus versi secara permanen.' },
+      { en: 'Replicating to another bucket in the same account without Object Lock still allows compromised IAM credentials to delete versions in both buckets.', id: 'Replikasi ke bucket lain di akun sama tanpa Object Lock tetap memungkinkan kredensial IAM yang diretas menghapus versi di kedua bucket.' },
+      { en: 'Block Public Access stops public exposure and Lifecycle changes storage class; neither keeps overwritten versions or blocks compromised IAM deletes.', id: 'Block Public Access mencegah akses publik dan Lifecycle memindah kelas storage, bukan menyimpan versi lama atau memblokir hapus dari IAM terkompromi.' }
     ],
     keywords: [
       ['accidentally overwritten or deleted contracts', 'kontrak yang tak sengaja tertimpa atau terhapus', 'Aktifkan S3 Versioning'],
@@ -1728,10 +1728,10 @@ window.SOA_QUESTIONS = [
       id: 'Karyawan menyimpan spreadsheet departemen bersama di Amazon FSx for Windows File Server. Saat seseorang tidak sengaja merusak file, pengguna ingin mengembalikan salinan dari waktu lebih awal di hari yang sama langsung dari Windows File Explorer tanpa membuat tiket IT. Fitur bawaan FSx mana yang memungkinkan ini?'
     },
     options: [
-      { en: 'Amazon S3 Object Lock configured in Governance mode.', id: 'Amazon S3 Object Lock yang diatur dalam mode Governance.' },
+      { en: 'FSx for Windows File Server automatic daily backups.', id: 'Backup harian otomatis pada FSx for Windows File Server.' },
       { en: 'Volume Shadow Copies enabled on the FSx file system.', id: 'Volume Shadow Copies yang diaktifkan pada file system FSx.' },
-      { en: 'Amazon EC2 Instance Store automated volume snapshots.', id: 'Snapshot volume otomatis pada Amazon EC2 Instance Store.' },
-      { en: 'Amazon Route 53 Multivalue Answer routing policies.', id: 'Kebijakan routing Amazon Route 53 Multivalue Answer.' }
+      { en: 'AWS Backup automated restore jobs for Amazon FSx.', id: 'Job restore otomatis AWS Backup untuk Amazon FSx.' },
+      { en: 'Data Deduplication enabled on the FSx file system.', id: 'Data Deduplication yang diaktifkan pada file system FSx.' }
     ],
     answer: 1,
     why: {
@@ -1739,10 +1739,10 @@ window.SOA_QUESTIONS = [
       id: 'Amazon FSx for Windows File Server secara native mendukung Windows Volume Shadow Copies (Previous Versions), sehingga pengguna bisa melihat dan mengembalikan versi file sebelumnya langsung dari Windows File Explorer tanpa bantuan IT.'
     },
     wrong: [
-      { en: 'S3 Object Lock protects Amazon S3 object versions rather than FSx for Windows SMB shares.', id: 'S3 Object Lock melindungi objek S3, bukan share SMB di FSx for Windows.' },
+      { en: 'FSx automatic daily backups restore an entire new file system via admin actions, not self-service per-file rollback in File Explorer.', id: 'Backup harian otomatis FSx memulihkan seluruh file system lewat admin, bukan pemulihan file mandiri di File Explorer.' },
       { en: '', id: '' },
-      { en: 'EC2 Instance Store is ephemeral block storage that supports neither snapshots nor Windows file versioning.', id: 'EC2 Instance Store adalah blok penyimpanan sementara yang tidak mendukung snapshot maupun versioning Windows.' },
-      { en: 'Route 53 Multivalue Answer handles DNS responses, not file version recovery.', id: 'Route 53 Multivalue Answer untuk respons DNS, bukan pemulihan versi file.' }
+      { en: 'AWS Backup restore jobs require an IT administrator to initiate recovery rather than letting users restore earlier versions themselves.', id: 'Job restore AWS Backup memerlukan admin IT untuk menjalankan pemulihan, bukan pemulihan mandiri oleh pengguna.' },
+      { en: 'Data Deduplication saves disk space by removing duplicate data blocks; it does not keep previous file versions for recovery.', id: 'Data Deduplication hanya menghemat ruang disk dengan menghapus blok duplikat, bukan menyimpan versi file sebelumnya.' }
     ],
     keywords: [
       ['Amazon FSx for Windows File Server', 'Amazon FSx for Windows File Server', 'Mendukung Windows Shadow Copies'],
@@ -1759,8 +1759,8 @@ window.SOA_QUESTIONS = [
     task: '2.3',
     source: 'https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html',
     q: {
-      en: 'A retail company runs a critical storefront in us-east-1 and plans a Disaster Recovery architecture in us-west-2. Leadership sets an RTO of 15 minutes and an RPO under 5 minutes, while requiring lower standby compute spend than running full production capacity in both Regions. Which DR strategy fits BEST?',
-      id: 'Sebuah perusahaan ritel menjalankan toko online kritis di us-east-1 dan merancang arsitektur Disaster Recovery di us-west-2. Manajemen menetapkan RTO 15 menit dan RPO di bawah 5 menit, sambil mewajibkan biaya compute standby lebih rendah daripada menjalankan kapasitas produksi penuh di kedua Region. Strategi DR mana yang PALING pas?'
+      en: 'A retail company runs a critical storefront in us-east-1 and plans a Disaster Recovery architecture in us-west-2. Leadership sets an RTO of 15 minutes and an RPO under 5 minutes, while requiring lower secondary-Region compute spend than running full production capacity in both Regions. Which DR strategy fits BEST?',
+      id: 'Sebuah perusahaan ritel menjalankan toko online kritis di us-east-1 dan merancang arsitektur Disaster Recovery di us-west-2. Manajemen menetapkan RTO 15 menit dan RPO di bawah 5 menit, sambil mewajibkan biaya compute Region sekunder lebih rendah daripada menjalankan kapasitas produksi penuh di kedua Region. Strategi DR mana yang PALING pas?'
     },
     options: [
       { en: 'Backup and Restore using cross-Region snapshots and CloudFormation templates.', id: 'Backup and Restore memakai snapshot lintas Region dan template CloudFormation.' },
@@ -1781,7 +1781,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['RTO of 15 minutes and an RPO under 5 minutes', 'RTO 15 menit dan RPO di bawah 5 menit', 'Butuh stack kecil yang sudah siap scale-up'],
-      ['lower standby compute spend than running full production capacity', 'biaya compute standby lebih rendah daripada menjalankan kapasitas produksi penuh', 'Pilih Warm Standby bukan Active/Active']
+      ['lower secondary-Region compute spend than running full production capacity', 'biaya compute Region sekunder lebih rendah daripada menjalankan kapasitas produksi penuh', 'Pilih Warm Standby bukan Active/Active']
     ],
     tip: {
       en: 'DR ladder: Backup & Restore (hrs) -> Pilot Light (tens of min) -> Warm Standby (min) -> Active/Active (near-zero).',
@@ -1868,10 +1868,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah pabrik menyimpan 40 TB gambar CAD historis di lokasi lokal. Para engineer butuh akses SMB lokal berlatensi rendah untuk 2 TB file terbaru, sementara seluruh 40 TB harus tersimpan tahan lama sebagai objek di Amazon S3 tanpa mengubah aplikasi desktop lama. Layanan AWS mana yang menyediakan arsitektur storage hybrid ini?'
     },
     options: [
-      { en: 'AWS DataSync configured to run monthly scheduled transfers to S3.', id: 'AWS DataSync yang dijadwalkan mentransfer file ke S3 setiap bulan.' },
+      { en: 'AWS DataSync configured to run scheduled transfers from the local SMB server to S3.', id: 'AWS DataSync yang dijadwalkan mentransfer file dari server SMB lokal ke S3.' },
       { en: 'Amazon S3 File Gateway deployed on premises with a local cache.', id: 'Amazon S3 File Gateway yang dipasang di lokasi lokal dengan cache lokal.' },
-      { en: 'Amazon Elastic Block Store volumes mounted remotely over the internet.', id: 'Volume Amazon Elastic Block Store yang di-mount jarak jauh lewat internet.' },
-      { en: 'Amazon DynamoDB Global Tables replicated to an on-premises server.', id: 'Amazon DynamoDB Global Tables yang direplikasi ke server lokal.' }
+      { en: 'AWS Storage Gateway Volume Gateway in Cached mode exposing iSCSI block volumes.', id: 'AWS Storage Gateway Volume Gateway mode Cached yang menyediakan volume blok iSCSI.' },
+      { en: 'Amazon FSx for Windows File Server accessed directly over AWS Site-to-Site VPN.', id: 'Amazon FSx for Windows File Server yang diakses langsung lewat AWS Site-to-Site VPN.' }
     ],
     answer: 1,
     why: {
@@ -1881,8 +1881,8 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: 'DataSync runs scheduled bulk transfers rather than presenting a continuously cached local SMB share backed by S3.', id: 'DataSync hanya mentransfer data berkala, bukan menyediakan share SMB lokal dengan cache transparan ke S3.' },
       { en: '', id: '' },
-      { en: 'EBS volumes attach only to EC2 instances inside AWS and cannot be mounted directly from on premises.', id: 'Volume EBS hanya bisa dipasang ke instance EC2 di AWS dan tidak bisa di-mount dari lokasi lokal.' },
-      { en: 'DynamoDB is a NoSQL database, not a cached SMB file share for 40 TB of CAD files.', id: 'DynamoDB adalah database NoSQL, bukan share file SMB bercache untuk 40 TB file CAD.' }
+      { en: 'Volume Gateway exposes iSCSI block volumes backed by EBS snapshots rather than storing files as native S3 objects over SMB.', id: 'Volume Gateway menyediakan volume blok iSCSI ber-backup EBS snapshot, bukan menyimpan file sebagai objek S3 native lewat SMB.' },
+      { en: 'FSx for Windows stores files in AWS without a local on-premises cache and does not store them directly as S3 objects.', id: 'FSx for Windows menyimpan file di AWS tanpa cache lokal on-premises dan tidak menyimpannya langsung sebagai objek S3.' }
     ],
     keywords: [
       ['low-latency local SMB access', 'akses SMB lokal berlatensi rendah', 'Cache lokal + protokol SMB memakai S3 File Gateway'],
