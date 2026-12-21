@@ -5792,6 +5792,147 @@ window.QUESTIONS = [
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
   },
+  // ===================== STAGE 3: DOMAIN 4 EXAM-STYLE ADDITIONS (ag-33..ag-36) =====================
+  {
+    id: "ag-33",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "A travel advisory chatbot occasionally invents visa requirements using confident wording, causing travelers to miss flights and lose faith in the airline. Which Responsible AI dimension is MOST directly compromised?",
+      id: "Sebuah chatbot saran perjalanan sesekali mengarang syarat visa dengan kalimat meyakinkan, sehingga penumpang ketinggalan pesawat dan kehilangan kepercayaan pada maskapai. Dimensi Responsible AI mana yang PALING langsung terganggu?"
+    },
+    options: [
+      { en: "Veracity", id: "Veracity" },
+      { en: "Privacy", id: "Privacy" },
+      { en: "Controllability", id: "Controllability" },
+      { en: "Sustainability", id: "Sustainability" }
+    ],
+    answer: 0,
+    why: {
+      en: "Veracity refers to producing accurate, truthful, and reliable outputs even when queries are tricky. Fabricating visa rules undermines veracity directly and erodes customer trust.",
+      id: "Veracity merujuk pada kemampuan sistem AI menghasilkan informasi yang akurat, benar, dan dapat dipercaya. Mengarang syarat visa langsung merusak veracity dan mengikis kepercayaan pelanggan."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Privacy focuses on protecting personal and sensitive user data from unauthorized collection or exposure rather than fabricated travel advice.", id: "Privacy berfokus melindungi data pribadi dan sensitif pengguna dari paparan tidak sah, bukan nasihat perjalanan yang dikarang." },
+      { en: "Controllability refers to mechanisms that let operators steer, monitor, or intervene in an AI system's behavior rather than factual accuracy itself.", id: "Controllability merujuk pada mekanisme operator untuk mengendalikan atau mengintervensi sistem AI, bukan ketepatan fakta itu sendiri." },
+      { en: "Sustainability focuses on minimizing energy usage and environmental impact of AI workloads rather than truthfulness of answers.", id: "Sustainability berfokus menekan konsumsi energi dan dampak lingkungan beban kerja AI, bukan kebenaran jawaban." }
+    ],
+    keywords: [
+      ["invents visa requirements using confident wording", "mengarang syarat visa dengan yakin", "Keluaran tidak akurat / halusinasi"],
+      ["lose faith in the airline", "kehilangan kepercayaan pada maskapai", "Ketidakakuratan merusak kepercayaan -> Veracity"]
+    ],
+    tip: {
+      en: "Truthfulness, factual accuracy, and customer trust against fabricated claims -> Veracity",
+      id: "Kebenaran fakta dan kepercayaan pelanggan terhadap klaim karangan -> Veracity"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+  },
+  {
+    id: "ag-34",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "Before training a support classifier across five product lines, a team finds that 85% of historical tickets come from one legacy product while four newer lines have very few records. Which data preparation practice BEST addresses this?",
+      id: "Sebelum melatih pengklasifikasi dukungan lintas lima lini produk, tim menemukan 85% tiket historis berasal dari satu produk lama sedangkan empat lini baru memiliki sangat sedikit catatan. Praktik persiapan data mana yang PALING tepat mengatasi hal ini?"
+    },
+    options: [
+      { en: "Drop the four newer lines from model testing", id: "Hapus keempat lini baru dari pengujian model" },
+      { en: "Curate balanced and diverse labeled examples", id: "Kurasi contoh berlabel yang seimbang dan beragam" },
+      { en: "Run extra training epochs on the raw tickets", id: "Jalankan epoch pelatihan tambahan pada tiket mentah" },
+      { en: "Raise inference temperature during deployment", id: "Naikkan temperature inference saat deployment" }
+    ],
+    answer: 1,
+    why: {
+      en: "Skewed training data causes models to favor the dominant category and perform poorly on underrepresented ones. Curating balanced, diverse labeled examples across all five product lines reduces representation bias before training.",
+      id: "Data latih yang timpang membuat model berat sebelah pada kategori dominan dan buruk pada kategori minoritas. Mengkurasi contoh berlabel yang seimbang dan beragam lintas lima lini produk menekan bias representasi sebelum pelatihan."
+    },
+    wrong: [
+      { en: "Dropping the four newer lines from testing hides poor performance instead of fixing the underlying dataset imbalance.", id: "Menghapus empat lini baru dari pengujian hanya menyembunyikan performa buruk tanpa memperbaiki ketimpangan data." },
+      { en: "", id: "" },
+      { en: "Running more epochs on the same skewed tickets reinforces over-representation of the legacy product and risks overfitting.", id: "Menambah epoch pada data timpang yang sama justru memperkuat dominasi produk lama dan memicu overfitting." },
+      { en: "Inference temperature adjusts generative text randomness and does not correct an imbalanced training dataset for a classifier.", id: "Temperature mengatur keacakan teks generatif, bukan memperbaiki ketimpangan dataset latih pada classifier." }
+    ],
+    keywords: [
+      ["85% of historical tickets come from one legacy product", "85% tiket berasal dari satu produk lama", "Dataset sangat timpang (imbalanced)"],
+      ["four newer lines have very few records", "empat lini baru sangat sedikit catatan", "Solusi sebelum training -> Curate balanced and diverse labeled examples"]
+    ],
+    tip: {
+      en: "Heavily skewed training data -> Curate balanced, diverse, representative datasets before training",
+      id: "Data latih sangat timpang -> Kurasi dataset yang seimbang, beragam, dan representatif sebelum training"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+  },
+  {
+    id: "ag-35",
+    domain: 4,
+    task: "4.1",
+    q: {
+      en: "An enterprise wants to lower the energy consumption and carbon footprint of its generative AI knowledge assistant while keeping answers current as policies evolve. Which architecture choice BEST supports sustainability?",
+      id: "Sebuah perusahaan ingin menurunkan konsumsi energi dan jejak karbon asisten pengetahuan generative AI-nya sambil menjaga jawaban tetap mutakhir saat kebijakan berubah. Pilihan arsitektur mana yang PALING mendukung keberlanjutan (sustainability)?"
+    },
+    options: [
+      { en: "Pre-train a new foundation model from scratch monthly", id: "Melatih foundation model baru dari nol setiap bulan" },
+      { en: "Keep dedicated GPU clusters running during idle hours", id: "Menyalakan terus cluster GPU khusus saat jam sepi" },
+      { en: "Reuse a pre-trained model with RAG for policy updates", id: "Memakai ulang model pra-latih dengan RAG untuk pembaruan kebijakan" },
+      { en: "Route simple FAQ queries to the largest frontier model", id: "Mengarahkan pertanyaan FAQ sederhana ke frontier model terbesar" }
+    ],
+    answer: 2,
+    why: {
+      en: "Pre-training foundation models from scratch consumes massive compute and energy. Reusing an existing pre-trained model and updating facts through RAG avoids repeated energy-intensive training cycles while keeping answers current.",
+      id: "Melatih foundation model dari nol menghabiskan komputasi dan energi sangat besar. Memakai ulang model pra-latih yang sudah ada dan memperbarui fakta lewat RAG menghindari pelatihan ulang yang boros energi sambil menjaga jawaban tetap mutakhir."
+    },
+    wrong: [
+      { en: "Monthly pre-training from scratch wastes enormous compute energy and carbon emissions just to reflect policy edits.", id: "Pre-training bulanan dari nol memboroskan energi komputasi dan emisi karbon sangat besar hanya demi pembaruan kebijakan." },
+      { en: "Leaving dedicated GPU clusters active during idle hours burns electricity continuously with no useful output.", id: "Menyalakan cluster GPU khusus saat jam sepi membuang listrik terus-menerus tanpa menghasilkan pekerjaan." },
+      { en: "", id: "" },
+      { en: "Sending simple FAQ queries to the largest available model increases per-request compute and energy usage unnecessarily.", id: "Mengirim pertanyaan FAQ sederhana ke model terbesar meningkatkan penggunaan komputasi dan energi secara tidak perlu." }
+    ],
+    keywords: [
+      ["lower the energy consumption and carbon footprint", "menurunkan konsumsi energi dan jejak karbon", "Tujuan keberlanjutan (sustainability)"],
+      ["keeping answers current as policies evolve", "menjaga jawaban mutakhir saat kebijakan berubah", "Hindari training berulang -> Reuse a pre-trained model with RAG"]
+    ],
+    tip: {
+      en: "Sustainable GenAI with changing policies -> Reuse a pre-trained model with RAG instead of repeated retraining",
+      id: "GenAI berkelanjutan saat kebijakan berubah -> Pakai ulang model pra-latih + RAG, bukan training ulang terus-menerus"
+    },
+    source: "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01-bp01.html"
+  },
+  {
+    id: "ag-36",
+    domain: 4,
+    task: "4.2",
+    q: {
+      en: "A bank adds a generative AI chat widget to its public website to help visitors compare mortgage options. To follow Responsible AI transparency principles, what should the bank clearly communicate at the start of each conversation?",
+      id: "Sebuah bank menambahkan widget chat generative AI di situs web publiknya untuk membantu pengunjung membandingkan opsi KPR. Agar mengikuti prinsip transparansi Responsible AI, apa yang harus disampaikan bank secara jelas di awal setiap percakapan?"
+    },
+    options: [
+      { en: "The internal neural weights and architecture of the model", id: "Bobot jaringan saraf internal dan arsitektur model" },
+      { en: "The private IAM policies protecting the backend service", id: "Kebijakan IAM privat yang melindungi layanan backend" },
+      { en: "The raw vector embeddings stored for mortgage documents", id: "Embedding vektor mentah yang disimpan untuk dokumen KPR" },
+      { en: "That the chat is powered by AI along with its limitations", id: "Bahwa chat dijalankan oleh AI beserta keterbatasannya" }
+    ],
+    answer: 3,
+    why: {
+      en: "AI transparency means clearly informing end users when they are interacting with an AI system, what it can and cannot do, and where human review is needed so users can make informed decisions.",
+      id: "Transparansi AI berarti memberi tahu pengguna secara jelas ketika mereka berinteraksi dengan sistem AI, apa kemampuan dan batasannya, serta kapan butuh tinjauan manusia agar pengguna dapat mengambil keputusan secara sadar."
+    },
+    wrong: [
+      { en: "Exposing proprietary neural weights does not help everyday mortgage shoppers understand that they are talking to an AI or how reliable its answers are.", id: "Membagikan bobot jaringan saraf tidak membantu pengunjung memahami bahwa mereka berbicara dengan AI atau batasan akurasinya." },
+      { en: "Private IAM policies are internal security controls that should never be exposed to public website visitors.", id: "Kebijakan IAM privat adalah kontrol keamanan internal yang tidak boleh dibuka kepada pengunjung situs publik." },
+      { en: "Raw numeric vector embeddings are meaningless to customers and do not clarify AI involvement or decision limits.", id: "Embedding vektor numerik mentah tidak bermakna bagi nasabah dan tidak menjelaskan keterlibatan atau batas AI." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["generative AI chat widget to its public website", "widget chat generative AI di situs publik", "Pengguna berinteraksi langsung dengan AI"],
+      ["Responsible AI transparency principles", "prinsip transparansi Responsible AI", "Beritahu pengguna -> That the chat is powered by AI along with its limitations"]
+    ],
+    tip: {
+      en: "User-facing AI transparency -> Disclose clearly that users are talking to AI and state its limitations",
+      id: "Transparansi AI ke pengguna -> Informasikan dengan jelas bahwa mereka berbicara dengan AI beserta batasannya"
+    },
+    source: "https://aws.amazon.com/ai/responsible-ai/"
+  },
   {
     id: "aq-m01",
     domain: 1,
