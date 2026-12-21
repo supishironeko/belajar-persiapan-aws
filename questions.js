@@ -841,34 +841,35 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.1",
     q: {
-      en: "A help desk portal wants to search internal troubleshooting articles by meaning rather than exact keyword matches—for example, matching 'laptop will not turn on' with 'notebook power failure'. Which GenAI concept makes this semantic similarity search possible?",
-      id: "Portal help desk ingin mencari artikel troubleshooting internal berdasarkan makna, bukan kecocokan kata persis—misalnya 'laptop tidak mau menyala' cocok dengan 'kegagalan daya notebook'. Konsep GenAI mana yang memungkinkan pencarian kemiripan makna ini?"
+      en: "A help desk portal needs to search troubleshooting articles by meaning rather than exact keywords, matching 'laptop will not turn on' with 'notebook power failure'. Which concept enables this semantic search?",
+      id: "Portal help desk perlu mencari artikel pemecahan masalah berdasarkan makna, bukan kecocokan kata persis, misalnya mencocokkan 'laptop tidak mau menyala' dengan 'kegagalan daya notebook'. Konsep mana yang memungkinkan pencarian semantik ini?"
     },
     options: [
       { en: "Negative prompting", id: "Negative prompting" },
-      { en: "Tokenization", id: "Tokenization" },
-      { en: "Embeddings and vector representations", id: "Embeddings dan representasi vektor" },
+      { en: "Text tokenization", id: "Text tokenization" },
+      { en: "Vector embeddings", id: "Vector embeddings" },
       { en: "Stop sequences", id: "Stop sequences" }
     ],
     answer: 2,
     why: {
-      en: "Embeddings convert text into dense numerical vectors where semantically similar phrases lie close together in vector space. Searching by vector distance retrieves articles with the same meaning even when different words are used.",
-      id: "Embeddings mengubah teks menjadi deretan vektor angka di mana kalimat bermakna mirip berada saling berdekatan. Pencarian berbasis jarak vektor membuat artikel dengan makna serupa tetap ditemukan meski katanya berbeda."
+      en: "Vector embeddings convert text into numerical vectors where semantically similar phrases lie close together in vector space. Searching by vector distance retrieves articles with the same meaning even when different words are used.",
+      id: "Vector embeddings mengubah teks menjadi vektor angka di mana frasa yang bermakna mirip berada saling berdekatan. Pencarian berdasarkan jarak vektor menemukan artikel dengan makna serupa meskipun kata yang dipakai berbeda."
     },
     wrong: [
-      { en: "Negative prompting tells a generative model what to exclude from generated output, not how to compare text meaning.", id: "Negative prompting memberi tahu model apa yang tidak boleh muncul di output, bukan untuk mencari kemiripan makna." },
-      { en: "Tokenization splits text into words or subword token IDs for model processing, but token IDs alone do not encode semantic closeness between different synonyms like 'laptop' and 'notebook'.", id: "Tokenization memecah teks menjadi potongan token atau ID kata untuk diproses model, tetapi tidak menyimpan jarak kemiripan makna antara kata berbeda seperti 'laptop' dan 'notebook'." },
+      { en: "Negative prompting tells a generative model what to exclude from generated output, not how to compare text meaning.", id: "Negative prompting memberi tahu model apa yang harus dihindari di output, bukan cara membandingkan makna teks." },
+      { en: "Text tokenization splits text into word or subword IDs for model processing, but token IDs alone do not encode semantic closeness between synonyms.", id: "Text tokenization memecah teks menjadi ID token untuk diproses model, tetapi tidak menyimpan kedekatan makna antar sinonim." },
       { en: "", id: "" },
       { en: "Stop sequences tell a text model where to stop generating tokens.", id: "Stop sequences hanya menentukan teks penanda agar model berhenti menghasilkan jawaban." }
     ],
     keywords: [
-      ["search internal troubleshooting articles by meaning", "cari berdasarkan makna", "Kemiripan makna = semantic similarity"],
-      ["semantic similarity", "kemiripan makna", "Diwujudkan lewat embeddings & vektor angka"]
+      ["search troubleshooting articles by meaning", "cari berdasarkan makna", "Kemiripan makna = semantic search"],
+      ["semantic search", "pencarian semantik", "Diwujudkan lewat vector embeddings"]
     ],
     tip: {
-      en: "Search by meaning (semantic similarity) → Embeddings / vectors",
-      id: "Cari berdasarkan kemiripan makna → Embeddings / vektor"
-    }
+      en: "Search by meaning rather than exact keywords -> Vector embeddings",
+      id: "Cari berdasarkan makna bukan kecocokan kata persis -> Vector embeddings"
+    },
+    source: "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
   },
   {
     id: "d2-03",
@@ -909,8 +910,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.1",
     q: {
-      en: "A support AI assistant already has a clear, well-written system instruction, yet it keeps giving generic answers because it lacks the customer's recent order history, retrieved policy snippets, and relevant tool definitions in its input window. Which practice specifically addresses deciding what information enters the model's context?",
-      id: "Asisten AI support sudah punya instruksi sistem yang jelas dan rapi, tapi jawabannya masih terlalu umum karena tidak dilengkapi riwayat pesanan pelanggan, potongan kebijakan yang diambil, dan definisi tool di jendela inputnya. Praktik mana yang khusus mengatur informasi apa saja yang masuk ke context model?"
+      en: "A support assistant has clear instructions yet gives generic answers because it lacks recent order history, policy excerpts, and tool definitions at inference time. Which practice focuses on curating this runtime input?",
+      id: "Asisten support sudah memiliki instruksi yang jelas tetapi tetap memberi jawaban umum karena tidak dilengkapi riwayat pesanan terbaru, kutipan kebijakan, dan definisi tool saat inference. Praktik mana yang berfokus menyusun informasi masukan saat runtime ini?"
     },
     options: [
       { en: "Model distillation", id: "Model distillation" },
@@ -920,57 +921,59 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "Context engineering focuses on dynamically curating and structuring everything provided in the model's context window—such as retrieved RAG chunks, conversation memory, user state, and tool schemas—so the FM has the right facts at inference time.",
-      id: "Context engineering adalah praktik memilih dan menyusun seluruh informasi yang dimasukkan ke context window model—seperti dokumen RAG, memori percakapan, data user, dan definisi tools—berbeda dari sekadar merapikan kalimat instruksi."
+      en: "Context engineering dynamically curates and structures everything supplied in the model's input window at runtime, including retrieved RAG excerpts, conversation memory, user state, and tool schemas.",
+      id: "Context engineering secara dinamis memilih dan menyusun seluruh informasi yang dimasukkan ke jendela input model saat runtime, termasuk cuplikan RAG, memori percakapan, data pengguna, dan definisi tool."
     },
     wrong: [
-      { en: "Model distillation trains a smaller student model from a larger teacher model rather than curating runtime context.", id: "Model distillation melatih model kecil dari model besar, bukan mengatur isi context saat inference." },
-      { en: "Supervised fine-tuning updates model weights offline using labeled examples, rather than dynamically injecting per-customer order history, retrieved policies, and tool schemas into the runtime input window.", id: "Supervised fine-tuning mengubah bobot model dengan data berlabel saat training, bukan memilih riwayat pesanan, potongan kebijakan, dan definisi tool yang masuk ke context saat runtime." },
+      { en: "Model distillation trains a smaller student model from a larger teacher model rather than curating runtime input data.", id: "Model distillation melatih model kecil dari model besar, bukan menyusun informasi masukan saat runtime." },
+      { en: "Supervised fine-tuning updates model weights offline using labeled examples rather than supplying per-customer runtime facts and tool definitions.", id: "Supervised fine-tuning mengubah bobot model saat training dengan data berlabel, bukan menyusun fakta pelanggan dan definisi tool saat runtime." },
       { en: "", id: "" },
-      { en: "Continued pre-training trains model weights on large unlabeled domain corpora rather than supplying per-customer runtime data.", id: "Continued pre-training melatih bobot model dengan data domain, bukan memasukkan riwayat pesanan tiap pelanggan saat runtime." }
+      { en: "Continued pre-training adapts weights on large unlabeled domain text rather than assembling per-request runtime information.", id: "Continued pre-training melatih bobot model pada teks domain tak berlabel, bukan merakit data tiap permintaan saat runtime." }
     ],
     keywords: [
-      ["lacks the customer's recent order history, retrieved policy snippets, and relevant tool definitions", "kurang memori, data RAG, dan tools di context", "Menyusun isi context = Context engineering"],
-      ["what information enters the model's context", "informasi apa yang masuk ke context", "Definisi langsung Context engineering"]
+      ["recent order history, policy excerpts, and tool definitions", "riwayat pesanan, kutipan kebijakan, dan definisi tool", "Menyusun informasi yang masuk ke jendela model"],
+      ["curating this runtime input", "menyusun informasi masukan runtime", "Definisi Context engineering"]
     ],
     tip: {
-      en: "Curating RAG snippets, memory, user state & tools in the input window → Context engineering",
-      id: "Memilih isi context (RAG, memori, tools) → Context engineering"
-    }
+      en: "Curating RAG snippets, user state, memory, and tool schemas at inference time -> Context engineering",
+      id: "Menyusun cuplikan RAG, memori, data user, dan definisi tool saat inference -> Context engineering"
+    },
+    source: "https://aws.amazon.com/what-is/agentic-ai/"
   },
   {
     id: "d2-05",
     domain: 2,
     task: "2.1",
     q: {
-      en: "An enterprise builds several specialized AI agents that all need to query internal ticketing systems, CRM APIs, and databases. Instead of writing custom integration code for every agent-and-tool pair, the architects adopt an open standard protocol for connecting agents to external tools and data sources. Which protocol is this?",
-      id: "Sebuah perusahaan membangun beberapa AI agent yang sama-sama perlu mengakses sistem tiket internal, API CRM, dan database. Daripada menulis kode integrasi khusus untuk tiap pasangan agent dan tool, arsitek mengadopsi standar protokol terbuka untuk menghubungkan agent ke tools dan sumber data eksternal. Protokol apa ini?"
+      en: "A company builds several AI agents that must access internal ticketing systems, CRM records, and databases without custom connectors for each pair. Which open standard connects AI agents to external tools and data sources?",
+      id: "Sebuah perusahaan membangun beberapa AI agent yang harus mengakses sistem tiket internal, data CRM, dan database tanpa membuat konektor khusus untuk tiap pasangan. Standar terbuka mana yang menghubungkan AI agent ke tool dan sumber data eksternal?"
     },
     options: [
-      { en: "OAuth 2.0 authorization protocol", id: "Protokol otorisasi OAuth 2.0" },
+      { en: "OpenID Connect (OIDC)", id: "OpenID Connect (OIDC)" },
       { en: "Model Context Protocol (MCP)", id: "Model Context Protocol (MCP)" },
       { en: "Agent-to-Agent (A2A) protocol", id: "Protokol Agent-to-Agent (A2A)" },
-      { en: "gRPC (Remote Procedure Call protocol)", id: "gRPC (protokol Remote Procedure Call)" }
+      { en: "Hypertext Transfer Protocol (HTTP)", id: "Hypertext Transfer Protocol (HTTP)" }
     ],
     answer: 1,
     why: {
-      en: "Model Context Protocol (MCP) is an open standard that provides a consistent interface for connecting AI models and agents to external tools, APIs, and data sources without building brittle one-off connectors for each combination.",
-      id: "Model Context Protocol (MCP) adalah standar terbuka yang menyediakan antarmuka seragam untuk menghubungkan AI agent ke tools, API, dan sumber data eksternal tanpa harus bikin konektor manual satu per satu."
+      en: "Model Context Protocol (MCP) is an open standard that provides a uniform interface for connecting AI models and agents to external tools and data sources without building one-off integrations for every pair.",
+      id: "Model Context Protocol (MCP) adalah standar terbuka yang menyediakan antarmuka seragam untuk menghubungkan model dan AI agent ke tool serta sumber data eksternal tanpa membangun konektor terpisah untuk tiap kombinasi."
     },
     wrong: [
-      { en: "OAuth 2.0 handles delegated authentication and access tokens for APIs, rather than providing an AI agent standard for discovering and invoking external tools and data sources.", id: "OAuth 2.0 adalah protokol otorisasi dan token akses API, bukan standar penghubung AI agent ke skema tools dan sumber data." },
+      { en: "OpenID Connect (OIDC) is an authentication layer for verifying user identity rather than a standard for exposing external tools and context to AI agents.", id: "OpenID Connect (OIDC) adalah lapisan autentikasi identitas pengguna, bukan standar untuk menghubungkan AI agent ke tool dan sumber data." },
       { en: "", id: "" },
-      { en: "The Agent-to-Agent (A2A) protocol focuses on peer-to-peer communication and task delegation between separate AI agents rather than standardizing how agents connect to external tools and databases.", id: "Protokol Agent-to-Agent (A2A) berfokus pada komunikasi antar AI agent yang berbeda, bukan standar konektor dari agent ke tools, API CRM, dan database eksternal." },
-      { en: "gRPC is a general-purpose high-performance RPC transport protocol for microservices, not an open AI-specific standard for exposing tool definitions and context to agents.", id: "gRPC adalah protokol komunikasi RPC umum antar microservice, bukan standar khusus AI untuk menghubungkan agent ke tools dan konteks data." }
+      { en: "The Agent-to-Agent (A2A) protocol focuses on communication and task delegation between separate AI agents rather than connecting agents to external tools and databases.", id: "Protokol Agent-to-Agent (A2A) berfokus pada komunikasi dan delegasi tugas antar AI agent, bukan standar konektor ke tool dan database eksternal." },
+      { en: "HTTP is a general web transport protocol rather than an AI standard for discovering and invoking external agent tools.", id: "HTTP adalah protokol transport web umum, bukan standar AI untuk menemukan dan memanggil tool eksternal dari agent." }
     ],
     keywords: [
-      ["specialized AI agents", "beberapa AI agent", "Ekosistem agentic AI"],
-      ["open standard protocol for connecting agents to external tools", "standar protokol menghubungkan agent ke tools luar", "Definisi tepat Model Context Protocol (MCP)"]
+      ["without custom connectors for each pair", "tanpa konektor khusus tiap pasangan", "Butuh antarmuka standar seragam untuk tool agent"],
+      ["connects AI agents to external tools and data sources", "menghubungkan AI agent ke tool dan data eksternal", "Definisi Model Context Protocol (MCP)"]
     ],
     tip: {
-      en: "Standard protocol connecting AI agents to external tools & systems → MCP (Model Context Protocol)",
-      id: "Standar konektor AI agent ke tools & sistem luar → MCP"
-    }
+      en: "Open standard connecting AI agents to external tools and data sources -> Model Context Protocol (MCP)",
+      id: "Standar terbuka penghubung AI agent ke tool dan sumber data luar -> Model Context Protocol (MCP)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
   },
   {
     id: "d2-06",
@@ -1079,138 +1082,140 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.2",
     q: {
-      en: "A medical compliance board asks an engineering team to trace the exact mathematical reason an LLM chose one clinical phrasing over another. The engineers explain that because the model has billions of neural network parameters, tracing exact internal reasoning is very difficult. Which disadvantage of GenAI is highlighted here?",
-      id: "Dewan kepatuhan medis meminta tim engineering melacak alasan matematis persis mengapa LLM memilih satu kalimat klinis dibanding kalimat lain. Engineer menjelaskan bahwa karena model punya miliaran parameter neural network, melacak alasan internalnya sangat sulit. Kekurangan GenAI mana yang disorot di sini?"
+      en: "A healthcare review board asks why an LLM chose one clinical phrasing over another, and the team cannot trace the exact internal reasoning behind the output. Which limitation does this illustrate?",
+      id: "Dewan peninjau layanan kesehatan menanyakan mengapa LLM memilih satu kalimat klinis dibanding kalimat lain, dan tim tidak dapat melacak alasan internal persis di balik hasil tersebut. Keterbatasan mana yang digambarkan di sini?"
     },
     options: [
       { en: "Hallucination", id: "Hallucination" },
       { en: "Nondeterminism", id: "Nondeterminism" },
-      { en: "Prompt sensitivity", id: "Sensitivitas prompt (prompt sensitivity)" },
-      { en: "Low interpretability", id: "Interpretability rendah (sulit dijelaskan)" }
+      { en: "Context window limits", id: "Batas context window" },
+      { en: "Low interpretability", id: "Interpretability rendah" }
     ],
     answer: 3,
     why: {
-      en: "Large foundation models operate like black boxes with billions of interacting weights, giving them low interpretability compared to simpler traditional ML models like decision trees.",
-      id: "Foundation model besar bekerja seperti black box dengan miliaran parameter yang saling berinteraksi, sehingga punya interpretability rendah dibanding model sederhana seperti decision tree."
+      en: "Large foundation models behave like black boxes, giving them low interpretability compared to simpler models such as decision trees where decision paths are easy for humans to inspect.",
+      id: "Foundation model berukuran besar bekerja seperti kotak hitam (black box), sehingga memiliki interpretability rendah dibanding model yang lebih sederhana seperti decision tree yang alur keputusannya mudah ditelusuri manusia."
     },
     wrong: [
-      { en: "Hallucination describes a model confidently fabricating false information, not the inability to trace exact internal mathematical reasoning.", id: "Hallucination adalah saat model mengarang fakta palsu, bukan sulitnya melacak alasan matematis di dalam jaringan saraf model." },
-      { en: "Nondeterminism causes varied wording across repeated runs of the same prompt, rather than opacity of the model's internal weight calculations.", id: "Nondeterminism menyebabkan variasi jawaban pada prompt yang sama, bukan ketertutupan cara kerja miliaran parameter internal." },
-      { en: "Prompt sensitivity means small wording tweaks in a prompt can change output quality, not the inability to audit internal neural network reasoning.", id: "Prompt sensitivity berarti perubahan kecil di teks prompt bisa mengubah hasil, bukan soal sulitnya melacak logika matematis internal model." },
+      { en: "Hallucination refers to confidently fabricating false information rather than difficulty tracing internal model reasoning.", id: "Hallucination adalah mengarang informasi palsu dengan percaya diri, bukan sulitnya menelusuri alasan internal model." },
+      { en: "Nondeterminism means repeated identical prompts can yield slightly varied wording rather than explaining why internal decision logic is opaque.", id: "Nondeterminism berarti prompt identik dapat menghasilkan variasi kata, bukan ketertutupan logika internal model." },
+      { en: "Context window limits restrict how much input and output text a model can process at once, not how transparent its reasoning is.", id: "Batas context window membatasi jumlah teks yang bisa diproses sekaligus, bukan transparansi alasan keputusan model." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["billions of neural network parameters", "miliaran parameter neural network", "Model kompleks bersifat black box"],
-      ["tracing exact internal reasoning is very difficult", "sulit melacak alasan internal", "Low interpretability"]
+      ["cannot trace the exact internal reasoning", "tidak dapat melacak alasan internal", "Model black box = low interpretability"],
+      ["healthcare review board", "peninjau kepatuhan medis", "Lingkungan teregulasi menuntut penjelasan jelas"]
     ],
     tip: {
-      en: "Hard to trace why an LLM produced a specific output → Low interpretability (black box)",
-      id: "Sulit menjelaskan alasan keputusan LLM → Low interpretability"
-    }
+      en: "Cannot trace why an LLM produced a specific answer -> Low interpretability (black box)",
+      id: "Tidak bisa melacak alasan jawaban LLM -> Low interpretability (black box)"
+    },
+    source: "https://aws.amazon.com/what-is/explainable-ai/"
   },
   {
     id: "d2-10",
     domain: 2,
     task: "2.2",
     q: {
-      en: "A global e-commerce company is choosing a foundation model for a live customer chat widget serving buyers in 12 languages. Replies must appear within one second, fit within a tight budget per chat, and comply with regional privacy laws. Which set of factors should guide model selection?",
-      id: "Perusahaan e-commerce global sedang memilih foundation model untuk live chat pelanggan dalam 12 bahasa. Balasan harus muncul di bawah satu detik, masuk anggaran ketat per chat, dan patuh aturan privasi wilayah. Faktor apa saja yang harus memandu pemilihan model?"
+      en: "An e-commerce company is choosing a foundation model for a customer chat assistant serving buyers in 12 languages with sub-second response times. Which model characteristics should the company evaluate FIRST?",
+      id: "Sebuah perusahaan e-commerce memilih foundation model untuk asisten chat pelanggan yang melayani pembeli dalam 12 bahasa dengan waktu respons di bawah satu detik. Karakteristik model mana yang harus dievaluasi PERTAMA KALI?"
     },
     options: [
-      { en: "Latency, multilingual capability, cost, compliance, and model complexity", id: "Latency, kemampuan multibahasa, biaya, compliance, dan kompleksitas model" },
-      { en: "Total parameter count, general English reasoning benchmarks, and maximum context window size", id: "Jumlah parameter total, benchmark penalaran bahasa Inggris, dan ukuran context window maksimal" },
-      { en: "Multimodal vision and audio support, fine-tuning epoch speed, and custom container compatibility", id: "Dukungan multimodal gambar/audio, kecepatan epoch fine-tuning, dan kompatibilitas container custom" },
-      { en: "Pre-training corpus size, model release date, and code generation benchmark scores", id: "Ukuran data pre-training, tanggal rilis model, dan skor benchmark pembuatan kode" }
+      { en: "Latency and multilingual support", id: "Latency dan dukungan multibahasa" },
+      { en: "Parameter count and training corpus size", id: "Jumlah parameter dan ukuran data pelatihan" },
+      { en: "Context window size and model release date", id: "Ukuran context window dan tanggal rilis model" },
+      { en: "Image generation and fine-tuning speed", id: "Generasi gambar dan kecepatan fine-tuning" }
     ],
     answer: 0,
     why: {
-      en: "Selecting a GenAI model requires balancing business and technical constraints: latency (sub-second responses), multilingual capability (12 languages), cost, compliance requirements, and right-sized model complexity rather than blindly picking the largest model.",
-      id: "Memilih FM harus menyeimbangkan kebutuhan nyata: latensi cepat (<1 detik), dukungan multibahasa, biaya, kepatuhan regulasi (compliance), dan ukuran/kompleksitas model yang pas—bukan asal pilih model terbesar."
+      en: "Foundation model selection should match actual workload requirements. Serving buyers in 12 languages with sub-second replies makes low latency and strong multilingual support the primary selection criteria.",
+      id: "Pemilihan foundation model harus sesuai kebutuhan nyata beban kerja. Melayani pembeli dalam 12 bahasa dengan balasan di bawah satu detik menjadikan latensi rendah dan dukungan multibahasa kriteria utama."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Focusing on parameter count, English-only benchmarks, and huge context windows ignores sub-second latency, 12-language support, per-chat budget, and regional privacy compliance.", id: "Fokus pada jumlah parameter, benchmark bahasa Inggris, dan context window besar mengabaikan latensi <1 detik, 12 bahasa, anggaran ketat, dan aturan privasi wilayah." },
-      { en: "Vision/audio support and custom training containers are aimed at multimodal or self-hosted training workloads, not a fast, low-cost multilingual text chat widget.", id: "Dukungan gambar/audio dan container training custom relevan untuk beban kerja multimodal atau training sendiri, bukan live chat teks multibahasa yang cepat dan hemat." },
-      { en: "Pre-training corpus size, release date, and coding benchmarks do not guarantee sub-second latency, low cost, 12-language fluency, or regional privacy compliance.", id: "Ukuran korpus pre-training, tanggal rilis, dan skor coding tidak menjamin latensi cepat, biaya hemat, kualitas 12 bahasa, atau kepatuhan privasi." }
+      { en: "Larger parameter counts and training corpora do not guarantee fast sub-second responses or quality across all 12 languages.", id: "Jumlah parameter dan data latih yang lebih besar tidak menjamin respons di bawah satu detik atau kualitas di 12 bahasa." },
+      { en: "Context window size and release date do not directly address sub-second chat speed or multilingual accuracy.", id: "Ukuran context window dan tanggal rilis tidak langsung menjawab syarat respons cepat atau akurasi multibahasa." },
+      { en: "Image generation and fine-tuning speed are unrelated to a fast multilingual text chat assistant.", id: "Generasi gambar dan kecepatan fine-tuning tidak relevan untuk asisten chat teks multibahasa yang cepat." }
     ],
     keywords: [
-      ["12 languages", "12 bahasa", "Faktor multilingual capability"],
-      ["within one second", "di bawah satu detik", "Faktor latency & model size"],
-      ["tight budget", "anggaran ketat", "Faktor cost"],
-      ["regional privacy laws", "aturan privasi wilayah", "Faktor compliance"]
+      ["12 languages", "12 bahasa", "Kebutuhan dukungan multibahasa (multilingual)"],
+      ["sub-second response times", "respons di bawah satu detik", "Kebutuhan latensi rendah (latency)"]
     ],
     tip: {
-      en: "Never just pick the biggest FM—balance latency, cost, modality, multilingual & compliance",
-      id: "Jangan asal pilih FM terbesar—seimbangkan latency, cost, multilingual & compliance"
-    }
+      en: "Match FM criteria directly to requirements: fast replies + many languages -> Latency and multilingual support",
+      id: "Cocokkan kriteria FM dengan kebutuhan: balasan cepat + banyak bahasa -> Latency dan dukungan multibahasa"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html"
   },
   {
     id: "d2-11",
     domain: 2,
     task: "2.2",
     q: {
-      en: "An online retailer deployed a generative AI shopping assistant. The CFO asks the product team to demonstrate direct commercial impact rather than purely technical NLP scores. Which metrics BEST measure business value?",
-      id: "Sebuah toko online merilis asisten belanja GenAI. CFO meminta tim produk membuktikan dampak komersial langsung, bukan sekadar skor teknis NLP. Metrik mana yang PALING tepat mengukur nilai bisnis?"
+      en: "An online retailer launched a generative AI shopping assistant. Leadership wants to measure the assistant's direct commercial impact rather than technical model quality. Which metrics BEST measure business value?",
+      id: "Sebuah toko online meluncurkan asisten belanja generative AI. Pimpinan ingin mengukur dampak komersial langsung asisten tersebut, bukan kualitas teknis model. Metrik mana yang PALING tepat mengukur nilai bisnis?"
     },
     options: [
-      { en: "ROUGE score, BLEU score, BERTScore, and perplexity", id: "ROUGE score, BLEU score, BERTScore, dan perplexity" },
-      { en: "Conversion rate, average revenue per user (ARPU), customer lifetime value (CLV), and ROI", id: "Conversion rate, average revenue per user (ARPU), customer lifetime value (CLV), dan ROI" },
-      { en: "Time to first token (TTFT), tokens per second, p99 latency, and API error rate", id: "Time to first token (TTFT), tokens per second, p99 latency, dan API error rate" },
-      { en: "Precision, recall, F1 score, and Area Under the ROC Curve (AUC)", id: "Precision, recall, F1 score, dan Area Under the ROC Curve (AUC)" }
+      { en: "Text similarity scores and response readability", id: "Skor kemiripan teks dan keterbacaan jawaban" },
+      { en: "Conversion rate, revenue per user, and ROI", id: "Conversion rate, pendapatan per pengguna, dan ROI" },
+      { en: "Response latency, throughput, and error rate", id: "Latensi respons, throughput, dan tingkat error" },
+      { en: "Classification precision, recall, and F1 score", id: "Precision, recall, dan F1 score klasifikasi" }
     ],
     answer: 1,
     why: {
-      en: "Business value for GenAI applications is measured using commercial outcomes such as conversion rate, average revenue per user (ARPU), customer lifetime value (CLV), efficiency gains, and return on investment (ROI).",
-      id: "Nilai bisnis aplikasi GenAI diukur dari dampak komersialnya seperti conversion rate, ARPU (rata-rata pendapatan per user), customer lifetime value (CLV), efisiensi, dan ROI."
+      en: "Business value for generative AI applications is measured through commercial outcomes such as conversion rate, average revenue per user (ARPU), customer lifetime value (CLV), efficiency gains, and return on investment (ROI).",
+      id: "Nilai bisnis aplikasi generative AI diukur lewat hasil komersial seperti conversion rate, rata-rata pendapatan per pengguna (ARPU), customer lifetime value (CLV), efisiensi, dan ROI."
     },
     wrong: [
-      { en: "ROUGE, BLEU, BERTScore, and perplexity are technical NLP text-generation metrics—exactly the technical scores the CFO said are insufficient to prove commercial impact.", id: "ROUGE, BLEU, BERTScore, dan perplexity adalah metrik teknis kualitas teks NLP—justru bukan bukti dampak komersial yang diminta CFO." },
+      { en: "Text similarity scores and readability measure technical output quality rather than revenue or commercial impact.", id: "Skor kemiripan teks dan keterbacaan mengukur kualitas teknis bahasa, bukan pendapatan atau dampak komersial." },
       { en: "", id: "" },
-      { en: "TTFT, tokens per second, p99 latency, and error rate measure operational inference performance and reliability rather than sales or revenue outcomes.", id: "TTFT, tokens per second, p99 latency, dan error rate mengukur kecepatan serta keandalan sistem inference, bukan pendapatan bisnis." },
-      { en: "Precision, recall, F1 score, and AUC evaluate classification accuracy rather than direct commercial impact like revenue or ROI.", id: "Precision, recall, F1 score, dan AUC adalah metrik akurasi klasifikasi ML, bukan ukuran dampak komersial atau ROI." }
+      { en: "Latency, throughput, and error rate measure operational system performance rather than commercial sales outcomes.", id: "Latensi, throughput, dan tingkat error mengukur performa operasional sistem, bukan hasil penjualan bisnis." },
+      { en: "Precision, recall, and F1 score evaluate classification accuracy rather than business revenue or return on investment.", id: "Precision, recall, dan F1 score menilai akurasi klasifikasi, bukan pendapatan bisnis atau ROI." }
     ],
     keywords: [
-      ["direct commercial impact", "dampak komersial langsung", "Menunjuk ke metrik bisnis"],
-      ["business value", "nilai bisnis", "Conversion rate, ARPU, CLV, dan ROI"]
+      ["direct commercial impact", "dampak komersial langsung", "Menunjuk ke KPI bisnis nyata"],
+      ["business value", "nilai bisnis", "Conversion rate, revenue per user, dan ROI"]
     ],
     tip: {
-      en: "GenAI business value metrics → ROI, conversion rate, ARPU, CLV, efficiency",
-      id: "Metrik bisnis GenAI → ROI, conversion rate, ARPU, CLV, efisiensi"
-    }
+      en: "GenAI business value -> Conversion rate, revenue per user (ARPU), CLV, and ROI",
+      id: "Nilai bisnis GenAI -> Conversion rate, pendapatan per pengguna (ARPU), CLV, dan ROI"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
   },
   {
     id: "d2-12",
     domain: 2,
     task: "2.2",
     q: {
-      en: "A media company wants one underlying AI model that can draft marketing copy, summarize interview transcripts, and power a conversational subscriber Q&A bot without training three separate task-specific models. Which core advantage of foundation models enables this?",
-      id: "Sebuah perusahaan media ingin satu model AI dasar yang bisa menulis draf iklan, merangkum transkrip wawancara, sekaligus menjadi bot tanya-jawab pelanggan tanpa melatih tiga model terpisah. Keunggulan inti foundation model mana yang memungkinkan hal ini?"
+      en: "A media company wants one foundation model to draft marketing copy, summarize interview transcripts, and answer subscriber questions instead of training three separate models. Which foundation model strength enables this?",
+      id: "Sebuah perusahaan media ingin satu foundation model menulis draf pemasaran, merangkum transkrip wawancara, dan menjawab pertanyaan pelanggan alih-alih melatih tiga model terpisah. Keunggulan foundation model mana yang memungkinkan hal ini?"
     },
     options: [
-      { en: "Inherent white-box interpretability across every neural network layer", id: "Interpretability white-box alami di setiap lapisan neural network" },
-      { en: "Deterministic, identical outputs for every repeated prompt by default", id: "Output deterministik yang selalu identik untuk prompt yang diulang secara default" },
-      { en: "Automatic real-time retraining of model weights during every user conversation", id: "Pelatihan ulang bobot model otomatis secara real-time di setiap percakapan user" },
-      { en: "Adaptability and conversational content generation across diverse tasks", id: "Adaptability dan kemampuan membuat konten percakapan lintas banyak tugas" }
+      { en: "Built-in white-box explainability across tasks", id: "Explainability white-box bawaan lintas tugas" },
+      { en: "Identical outputs for every repeated prompt", id: "Output identik untuk setiap prompt yang diulang" },
+      { en: "Automatic weight updates during each user chat", id: "Pembaruan bobot otomatis di setiap chat pengguna" },
+      { en: "Broad adaptability across many text tasks", id: "Adaptabilitas luas lintas berbagai tugas teks" }
     ],
     answer: 3,
     why: {
-      en: "Foundation models are pre-trained on vast, diverse datasets, making them highly adaptable across many language tasks—such as drafting, summarization, and conversation—using a single model.",
-      id: "Foundation model dilatih dengan data yang sangat besar dan beragam sehingga sangat adaptif: satu model saja bisa dipakai untuk menulis draf, merangkum, dan percakapan sekaligus."
+      en: "Foundation models are pre-trained on vast, diverse datasets, giving them broad adaptability so a single model can handle drafting, summarization, and question answering without building separate models for each task.",
+      id: "Foundation model dilatih pada data yang sangat besar dan beragam sehingga memiliki adaptabilitas luas: satu model dapat menangani penulisan draf, ringkasan, dan tanya-jawab tanpa membangun model terpisah."
     },
     wrong: [
-      { en: "Foundation models actually have low interpretability (black-box behavior), and interpretability is not what enables one model to handle multiple writing and Q&A tasks.", id: "Foundation model justru bersifat black box (interpretability rendah), dan hal itu tidak menjelaskan kemampuan menangani banyak tugas sekaligus." },
-      { en: "Foundation models are probabilistic and nondeterministic by default, and determinism does not explain multi-task versatility.", id: "Foundation model bersifat probabilistik/nondeterministic secara default, bukan selalu identik, dan itu tidak menjelaskan fleksibilitas lintas tugas." },
-      { en: "Model weights remain frozen during inference; FMs handle diverse tasks thanks to broad pre-training adaptability, not live weight retraining per chat.", id: "Bobot FM tetap diam saat inference (tidak melatih ulang otomatis di tiap chat); kemampuannya berasal dari pre-training luas yang adaptif." },
+      { en: "Foundation models have low interpretability rather than built-in white-box explainability.", id: "Foundation model justru memiliki interpretability rendah, bukan explainability white-box bawaan." },
+      { en: "Foundation models are probabilistic and nondeterministic by default, and identical outputs do not explain multi-task versatility.", id: "Foundation model bersifat probabilistik secara bawaan, dan output identik tidak menjelaskan kemampuan lintas tugas." },
+      { en: "Model weights remain fixed during normal inference; versatility comes from broad pre-training rather than live weight updates per chat.", id: "Bobot model tetap diam saat inference; fleksibilitas berasal dari pre-training luas, bukan pembaruan bobot tiap chat." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["one underlying AI model", "satu model dasar", "Kekuatan FM serbaguna"],
-      ["draft marketing copy, summarize interview transcripts, and power a conversational", "banyak tugas konten & percakapan", "Adaptability & conversational content generation"]
+      ["one foundation model", "satu foundation model", "Satu model menangani banyak kebutuhan"],
+      ["instead of training three separate models", "alih-alih melatih tiga model terpisah", "Keunggulan inti = adaptabilitas luas lintas tugas"]
     ],
     tip: {
-      en: "One model handling many writing/summary/chat tasks → FM adaptability",
-      id: "Satu model untuk berbagai tugas teks & chat → Adaptability dari FM"
-    }
+      en: "One model handling drafting, summarizing, and Q&A -> Foundation model adaptability",
+      id: "Satu model untuk menulis, merangkum, dan tanya-jawab -> Adaptabilitas foundation model"
+    },
+    source: "https://aws.amazon.com/what-is/foundation-models/"
   },
   {
     id: "d2-13",
@@ -1285,34 +1290,35 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A large enterprise that is a new AWS customer wants a ready-to-use AI workspace so business teams across HR, sales, and operations can ask questions across internal data, generate BI insights, and automate routine office work. Which AWS service is the current choice for new enterprise adoption?",
-      id: "Perusahaan besar yang merupakan pelanggan baru AWS ingin ruang kerja AI siap pakai agar tim bisnis di HR, sales, dan operasional bisa mencari jawaban dari data internal, membuat insight BI, dan mengotomatiskan pekerjaan rutin. Layanan AWS mana yang menjadi pilihan terkini untuk adopsi baru?"
+      en: "An enterprise wants a ready-to-use AI workspace where HR, sales, and operations teams can ask questions about internal data, view BI dashboards, and automate routine work. Which AWS service meets this need?",
+      id: "Sebuah perusahaan menginginkan ruang kerja AI siap pakai agar tim HR, penjualan, dan operasional dapat bertanya tentang data internal, melihat dashboard BI, dan mengotomatiskan pekerjaan rutin. Layanan AWS mana yang memenuhi kebutuhan ini?"
     },
     options: [
       { en: "Kiro", id: "Kiro" },
-      { en: "Amazon Kendra", id: "Amazon Kendra" },
-      { en: "AWS Quick (formerly Amazon Quick / Quick Suite)", id: "AWS Quick (dulu Amazon Quick / Quick Suite)" },
+      { en: "Amazon Comprehend", id: "Amazon Comprehend" },
+      { en: "Amazon Quick", id: "Amazon Quick" },
       { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" }
     ],
     answer: 2,
     why: {
-      en: "AWS Quick (renamed from Amazon Quick / Quick Suite in November 2026; listed as Amazon Quick in the exam guide) is AWS's current AI workspace for business teams—combining research, BI (AWS Quick Sight), and workflow automation. Note: Amazon Q Business is closed to new customers (existing deployments continue).",
-      id: "AWS Quick (berganti nama dari Amazon Quick / Quick Suite pada Nov 2026; di exam guide tertulis Amazon Quick) adalah ruang kerja AI terkini untuk tim bisnis—menggabungkan riset, BI (AWS Quick Sight), dan otomatisasi kerja. Catatan: Amazon Q Business sudah tidak menerima pelanggan baru (khusus pelanggan lama)."
+      en: "Amazon Quick (also branded AWS Quick / AWS Quick Suite, with AWS Quick Sight for BI, formerly Amazon QuickSight) is AWS's AI workspace for business teams combining enterprise Q&A, BI insights, and workplace automation. Note: Amazon Q Business is closed to new customers.",
+      id: "Amazon Quick (juga disebut AWS Quick / AWS Quick Suite, bersama AWS Quick Sight untuk BI yang sebelumnya Amazon QuickSight) adalah ruang kerja AI bagi tim bisnis yang menggabungkan tanya-jawab internal, insight BI, dan otomatisasi kerja. Catatan: Amazon Q Business tidak lagi menerima pelanggan baru."
     },
     wrong: [
-      { en: "Kiro is an AI IDE built for software developers doing spec-driven coding, not an enterprise AI workspace for HR and sales teams.", id: "Kiro adalah IDE AI khusus developer untuk coding berbasis spesifikasi, bukan ruang kerja AI untuk tim HR dan sales." },
-      { en: "Amazon Kendra is an enterprise search engine (in maintenance for existing customers) that returns ranked passages rather than a new-customer business AI workspace.", id: "Amazon Kendra adalah mesin pencari enterprise (khusus pelanggan lama) yang mengembalikan cuplikan dokumen, bukan ruang kerja AI bisnis untuk pelanggan baru." },
+      { en: "Kiro is an AI IDE built for software developers rather than an enterprise AI workspace for HR and sales teams.", id: "Kiro adalah IDE AI khusus developer, bukan ruang kerja AI enterprise untuk tim HR dan penjualan." },
+      { en: "Amazon Comprehend is a managed NLP API for text sentiment, entities, and PII rather than a turnkey business AI workspace.", id: "Amazon Comprehend adalah API NLP untuk analisis sentimen, entitas, dan PII, bukan ruang kerja AI siap pakai." },
       { en: "", id: "" },
-      { en: "Amazon Bedrock Knowledge Bases is a developer RAG building block for custom applications, requiring teams to build their own end-user workspace UI.", id: "Amazon Bedrock Knowledge Bases adalah komponen RAG untuk developer membangun aplikasi custom, bukan ruang kerja AI siap pakai untuk tim bisnis." }
+      { en: "Amazon Bedrock Knowledge Bases is a developer RAG component for custom apps rather than a ready-to-use end-user workspace.", id: "Amazon Bedrock Knowledge Bases adalah komponen RAG bagi developer, bukan ruang kerja siap pakai untuk pengguna bisnis." }
     ],
     keywords: [
-      ["new AWS customer wants a ready-to-use AI workspace", "pelanggan baru butuh ruang kerja AI bisnis", "Adopsi baru tim bisnis → AWS Quick (Amazon Quick)"],
-      ["ask questions across internal data, generate BI insights", "tanya data internal & insight BI", "AWS Quick mencakup riset & AWS Quick Sight (Q Business khusus pelanggan lama)"]
+      ["ready-to-use AI workspace", "ruang kerja AI siap pakai", "Ruang kerja AI bisnis = Amazon Quick"],
+      ["view BI dashboards, and automate routine work", "dashboard BI dan otomatisasi kerja", "Cakupan Amazon Quick (AWS Quick / Quick Sight)"]
     ],
     tip: {
-      en: "New enterprise AI workspace for business teams → AWS Quick (Amazon Quick); Amazon Q Business is closed to new customers",
-      id: "Ruang kerja AI bisnis untuk adopsi baru → AWS Quick (Amazon Quick); Amazon Q Business khusus pelanggan lama"
-    }
+      en: "Ready-to-use AI workspace for business Q&A, BI dashboards, and office automation -> Amazon Quick",
+      id: "Ruang kerja AI siap pakai untuk tanya-jawab bisnis, BI, dan otomatisasi -> Amazon Quick"
+    },
+    source: "https://aws.amazon.com/quick/"
   },
   {
     id: "d2-16",
@@ -1353,34 +1359,35 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A financial platform runs a supported foundation model in Amazon Bedrock with steady, predictable, high-volume traffic 24 hours a day and wants reserved model-unit throughput capacity rather than shared on-demand quotas. Which Bedrock pricing option is MOST appropriate?",
-      id: "Platform keuangan menjalankan foundation model yang didukung di Amazon Bedrock dengan traffic tinggi, stabil, dan terprediksi 24 jam sehari, serta ingin memesan kapasitas throughput (model units) khusus alih-alih kuota on-demand bersama. Opsi harga Bedrock mana yang PALING tepat?"
+      en: "A financial platform runs a supported foundation model in Amazon Bedrock with steady, high-volume traffic all day and wants dedicated reserved capacity instead of shared on-demand quotas. Which Bedrock pricing option fits BEST?",
+      id: "Sebuah platform keuangan menjalankan foundation model yang didukung di Amazon Bedrock dengan traffic tinggi dan stabil sepanjang hari, serta menginginkan kapasitas terdedikasi alih-alih kuota on-demand bersama. Opsi harga Bedrock mana yang PALING sesuai?"
     },
     options: [
-      { en: "On-demand token pricing", id: "Harga token on-demand" },
+      { en: "On-demand pricing", id: "Harga on-demand" },
       { en: "Provisioned Throughput", id: "Provisioned Throughput" },
       { en: "Amazon Bedrock Batch Inference", id: "Amazon Bedrock Batch Inference" },
       { en: "Amazon Bedrock Custom Model Import", id: "Amazon Bedrock Custom Model Import" }
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput lets customers reserve dedicated model units (hourly with no commitment, or 1-month/6-month commitments) for a supported model to supply specified throughput capacity. Note: model units describe throughput capacity, not a per-request latency guarantee.",
-      id: "Amazon Bedrock Provisioned Throughput memungkinkan kamu memesan kapasitas model unit khusus (per jam tanpa komitmen, atau komitmen 1/6 bulan) bagi model yang didukung untuk kapasitas throughput tertentu. Catatan: model unit menyatakan kapasitas throughput, bukan jaminan latensi per request."
+      en: "Amazon Bedrock Provisioned Throughput reserves dedicated model units (hourly or with 1-month/6-month commitments) for supported models to provide consistent high-volume capacity. Note: model units reserve throughput capacity, not a per-request latency guarantee.",
+      id: "Amazon Bedrock Provisioned Throughput memesan model unit khusus (per jam atau komitmen 1/6 bulan) bagi model yang didukung untuk menyediakan kapasitas volume tinggi secara konsisten. Catatan: model unit memesan kapasitas throughput, bukan jaminan latensi per permintaan."
     },
     wrong: [
-      { en: "On-demand pricing is best for variable or lower-volume traffic and does not reserve dedicated model-unit throughput capacity.", id: "On-demand cocok untuk traffic berubah-ubah/kecil dan tidak memesan kapasitas throughput model unit khusus." },
+      { en: "On-demand pricing is best for variable or lower-volume traffic and shares capacity rather than reserving dedicated model units.", id: "On-demand cocok untuk traffic fluktuatif dan memakai kapasitas bersama, bukan kapasitas model unit terdedikasi." },
       { en: "", id: "" },
-      { en: "Amazon Bedrock Batch Inference processes large deferrable offline collections of prompts asynchronously from S3 at a discount, rather than serving live 24/7 traffic.", id: "Amazon Bedrock Batch Inference memproses kumpulan prompt besar secara offline dan asinkron dari S3, bukan melayani traffic produksi real-time 24/7." },
-      { en: "Custom Model Import lets you bring externally trained model weights into Bedrock for serving, rather than reserving throughput capacity.", id: "Custom Model Import dipakai untuk mengimpor bobot model yang dilatih di luar Bedrock, bukan opsi reservasi kapasitas throughput." }
+      { en: "Amazon Bedrock Batch Inference processes large deferrable offline prompt collections from S3 rather than live 24/7 traffic.", id: "Amazon Bedrock Batch Inference memproses kumpulan prompt offline dari S3, bukan melayani traffic langsung sepanjang hari." },
+      { en: "Custom Model Import brings externally trained model weights into Bedrock rather than reserving dedicated capacity.", id: "Custom Model Import mengimpor bobot model eksternal ke Bedrock, bukan memesan kapasitas terdedikasi." }
     ],
     keywords: [
-      ["steady, predictable, high-volume traffic 24 hours a day", "traffic tinggi, stabil, terprediksi", "Beban stabil & besar → Provisioned Throughput"],
-      ["reserved model-unit throughput capacity", "kapasitas throughput model unit khusus", "Model unit = kapasitas throughput (bukan jaminan latensi per request)"]
+      ["steady, high-volume traffic all day", "traffic tinggi dan stabil sepanjang hari", "Beban stabil dan besar -> Provisioned Throughput"],
+      ["dedicated reserved capacity", "kapasitas terdedikasi yang dipesan", "Reservasi model unit = Provisioned Throughput"]
     ],
     tip: {
-      en: "Supported model + steady high volume + reserved throughput units → Provisioned Throughput (throughput, not a latency SLA)",
-      id: "Model didukung + traffic stabil + kapasitas throughput khusus → Provisioned Throughput (bukan jaminan latensi per request)"
-    }
+      en: "Steady high-volume Bedrock traffic + dedicated reserved capacity -> Provisioned Throughput",
+      id: "Traffic Bedrock tinggi & stabil + kapasitas khusus -> Provisioned Throughput"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
   },
   {
     id: "d2-18",
@@ -1421,308 +1428,315 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.1",
     q: {
-      en: "A global logistics firm automates complex shipment disruption recovery. A supervisor agent breaks down each incident and delegates subtasks to three specialized agents—one for carrier rebooking, one for customs compliance, and one for customer notifications—while coordinating shared state and tool calls. Which agentic AI design pattern is being used?",
-      id: "Perusahaan logistik global mengotomatiskan penanganan gangguan pengiriman yang rumit. Satu supervisor agent memecah tiap insiden dan membagi subtugas ke tiga agent spesialis—satu untuk ubah jadwal kurir, satu untuk kepatuhan bea cukai, dan satu untuk notifikasi pelanggan—sambil mengoordinasikan memori bersama dan pemanggilan tools. Pola desain agentic AI mana yang digunakan?"
+      en: "A logistics firm automates shipment recovery. One coordinating AI agent breaks down each incident and delegates carrier rebooking, customs checks, and customer updates to three specialist agents. Which agentic pattern is this?",
+      id: "Sebuah perusahaan logistik mengotomatiskan pemulihan pengiriman. Satu AI agent koordinator memecah setiap insiden lalu mendelegasikan pemesanan ulang kurir, pemeriksaan bea cukai, dan pembaruan pelanggan ke tiga agent spesialis. Pola agentic mana ini?"
     },
     options: [
-      { en: "Zero-shot prompt chaining without tool access", id: "Zero-shot prompt chaining tanpa akses tool" },
-      { en: "Single-model static RAG retrieval", id: "Pengambilan RAG statis dengan satu model" },
-      { en: "Multi-agent system with supervisor workflow orchestration", id: "Sistem multi-agent dengan orkestrasi alur kerja supervisor" },
-      { en: "Model distillation from teacher to student models", id: "Model distillation dari model teacher ke model student" }
+      { en: "Zero-shot prompt chaining without tools", id: "Zero-shot prompt chaining tanpa tools" },
+      { en: "Single-model retrieval with a vector store", id: "Pengambilan dokumen tunggal dengan vector store" },
+      { en: "Supervisor-led multi-agent orchestration", id: "Orkestrasi multi-agent dipimpin supervisor" },
+      { en: "Teacher-student model distillation", id: "Model distillation teacher ke student" }
     ],
     answer: 2,
     why: {
-      en: "A multi-agent system splits complex goals across specialized collaborating agents using structured communication and workflow orchestration patterns (such as a supervisor coordinating worker agents), sharing memory and invoking domain-specific tools.",
-      id: "Sistem multi-agent membagi tujuan kompleks ke beberapa agent spesialis yang saling berkomunikasi lewat pola orkestrasi (seperti supervisor yang mengatur agent pekerja) sambil berbagi memori dan memanggil tools masing-masing."
+      en: "In supervisor-led multi-agent orchestration, a coordinating supervisor agent decomposes complex tasks and delegates specialized subtasks to dedicated collaborator agents, combining their results.",
+      id: "Pada orkestrasi multi-agent dipimpin supervisor, satu agent koordinator memecah tugas kompleks lalu mendelegasikan subtugas ke agent spesialis dan menggabungkan hasilnya."
     },
     wrong: [
-      { en: "Zero-shot prompt chaining without tool access only passes text between static prompts and cannot delegate autonomous tool-calling subtasks across specialist agents.", id: "Zero-shot prompt chaining tanpa akses tool hanya menyambung teks antar prompt statis, bukan mendelegasikan aksi tool ke beberapa agent spesialis." },
-      { en: "Static RAG only retrieves documents to augment a single model's answer rather than coordinating multiple autonomous specialist agents.", id: "RAG statis hanya mengambil dokumen referensi untuk satu model, bukan mengoordinasikan banyak agent spesialis yang bertindak otonom." },
+      { en: "Zero-shot prompt chaining passes text between static prompts without autonomous delegation to specialist tool-using agents.", id: "Zero-shot prompt chaining hanya meneruskan teks antar prompt statis tanpa delegasi otonom ke agent spesialis." },
+      { en: "Single-model retrieval augments one model with documents rather than coordinating multiple collaborating agents.", id: "Pengambilan dokumen tunggal hanya memperkaya satu model dengan referensi, bukan mengoordinasikan beberapa agent." },
       { en: "", id: "" },
-      { en: "Model distillation is an offline training technique that compresses a large model's knowledge into a smaller model, not a runtime agent coordination pattern.", id: "Model distillation adalah teknik training untuk melatih model kecil dari model besar, bukan pola kolaborasi agent saat runtime." }
+      { en: "Model distillation compresses a large teacher model into a smaller student model during training rather than orchestrating agents at runtime.", id: "Model distillation melatih model kecil dari model besar saat training, bukan mengoordinasikan agent saat runtime." }
     ],
     keywords: [
-      ["supervisor agent breaks down each incident", "agent supervisor membagi tugas", "Pola koordinasi multi-agent"],
-      ["delegates subtasks to three specialized agents", "mendelegasikan ke tiga agent spesialis", "Kolaborasi banyak agent = Multi-agent system"],
-      ["coordinating shared state and tool calls", "koordinasi memori & pemanggilan tools", "Workflow orchestration pada agentic AI"]
+      ["coordinating AI agent breaks down each incident", "agent koordinator memecah insiden", "Peran koordinator = supervisor agent"],
+      ["delegates carrier rebooking, customs checks, and customer updates to three specialist agents", "delegasi subtugas ke tiga agent spesialis", "Kolaborasi banyak agent = multi-agent orchestration"]
     ],
     tip: {
-      en: "Coordinator delegating subtasks to specialist tool-using agents → Multi-agent system & workflow orchestration",
-      id: "Supervisor membagi subtugas ke beberapa agent spesialis → Multi-agent system & workflow orchestration"
-    }
+      en: "One coordinating agent delegating subtasks to specialist agents -> Supervisor-led multi-agent orchestration",
+      id: "Satu agent koordinator mendelegasikan subtugas ke agent spesialis -> Orkestrasi multi-agent (supervisor)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html"
   },
   {
     id: "d2-20",
     domain: 2,
     task: "2.1",
     q: {
-      en: "An insurance claims app lets policyholders upload photos of car damage, a short dashcam video clip, and a written description of the accident, and expects a single foundation model to analyze all three inputs together to draft a claim summary. Which category of foundation model is required?",
-      id: "Aplikasi klaim asuransi memungkinkan nasabah mengunggah foto kerusakan mobil, potongan video dashcam singkat, dan deskripsi tertulis kecelakaan, lalu mengharapkan satu foundation model menganalisis ketiga jenis input sekaligus untuk membuat ringkasan klaim. Kategori foundation model mana yang dibutuhkan?"
+      en: "An insurance claims app lets customers upload photos of vehicle damage, a short video clip, and a written accident report for one model to analyze together. Which type of model is required?",
+      id: "Aplikasi klaim asuransi memungkinkan nasabah mengunggah foto kerusakan kendaraan, klip video singkat, dan laporan kecelakaan tertulis agar dianalisis bersama oleh satu model. Jenis model mana yang dibutuhkan?"
     },
     options: [
       { en: "Multimodal foundation model", id: "Multimodal foundation model" },
-      { en: "Text-only autoregressive LLM", id: "LLM autoregressive khusus teks" },
-      { en: "Unimodal text embedding model", id: "Model embedding khusus teks" },
-      { en: "Tabular gradient-boosted tree model", id: "Model gradient-boosted tree untuk data tabel" }
+      { en: "Text-only language model", id: "Model bahasa khusus teks" },
+      { en: "Text-only embedding model", id: "Model embedding khusus teks" },
+      { en: "Tabular classification model", id: "Model klasifikasi data tabel" }
     ],
     answer: 0,
     why: {
-      en: "Multimodal foundation models (such as Amazon Nova Lite or Nova Pro) can natively process and reason across multiple data modalities—including text, images, and video—within a single unified model.",
-      id: "Multimodal foundation model (seperti Amazon Nova Lite atau Nova Pro) mampu memproses dan menalar lebih dari satu jenis data—teks, gambar, dan video—sekaligus dalam satu model."
+      en: "Multimodal foundation models (such as Amazon Nova Lite or Nova Pro) natively process and reason across multiple input types, including text, images, and video, within a single model.",
+      id: "Multimodal foundation model (seperti Amazon Nova Lite atau Nova Pro) mampu memproses dan menalar berbagai jenis input sekaligus, termasuk teks, gambar, dan video, dalam satu model."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "A text-only LLM accepts only text tokens and cannot directly inspect uploaded photos or dashcam video frames.", id: "LLM khusus teks hanya menerima input teks dan tidak bisa membaca foto atau video secara langsung." },
-      { en: "A unimodal text embedding model converts text into numerical vectors for similarity search rather than generating claim summaries from images and videos.", id: "Model embedding khusus teks hanya mengubah teks jadi vektor angka untuk pencarian kemiripan, bukan merangkum foto dan video." },
-      { en: "A tabular tree model operates on structured spreadsheet columns and cannot natively interpret raw photos, videos, and free-form accident narratives.", id: "Model tree tabular hanya bekerja pada tabel terstruktur, tidak bisa membaca foto, video, dan teks bebas." }
+      { en: "A text-only language model accepts only text input and cannot inspect uploaded photos or video clips.", id: "Model bahasa khusus teks hanya menerima input teks dan tidak dapat menganalisis foto atau video." },
+      { en: "A text-only embedding model converts text into numerical vectors for similarity search rather than analyzing images and video.", id: "Model embedding khusus teks hanya mengubah teks menjadi vektor angka untuk pencarian kemiripan, bukan menganalisis foto dan video." },
+      { en: "A tabular classification model operates on structured spreadsheet columns and cannot directly analyze raw images, video, and free text.", id: "Model klasifikasi tabel hanya bekerja pada kolom data terstruktur, bukan foto, video, dan teks bebas." }
     ],
     keywords: [
-      ["photos of car damage, a short dashcam video clip, and a written description", "gabungan foto, video, dan teks", "Lebih dari satu jenis input = Multimodal"],
-      ["single foundation model to analyze all three inputs together", "satu FM memproses banyak modalitas", "Ciri utama Multimodal foundation model"]
+      ["photos of vehicle damage, a short video clip, and a written accident report", "gabungan foto, video, dan teks", "Beragam jenis data = multimodal"],
+      ["one model to analyze together", "satu model menganalisis bersama", "Multimodal foundation model"]
     ],
     tip: {
-      en: "Single FM handling text + images + video/audio together → Multimodal foundation model",
-      id: "Satu FM memproses teks + gambar + video/audio sekaligus → Multimodal model"
-    }
+      en: "Single model processing text, images, and video together -> Multimodal foundation model",
+      id: "Satu model memproses teks, gambar, dan video sekaligus -> Multimodal foundation model"
+    },
+    source: "https://aws.amazon.com/nova/"
   },
   {
     id: "d2-21",
     domain: 2,
     task: "2.2",
     q: {
-      en: "A SaaS startup needs a generative AI feature to classify incoming short support tickets into eight routing categories in real time. Both a compact, lightweight foundation model and a frontier reasoning model achieve 96% accuracy in testing, but the compact model responds 5x faster at a fraction of the per-token cost. Which model selection principle supports choosing the compact model?",
-      id: "Startup SaaS butuh fitur GenAI untuk mengklasifikasikan tiket support singkat ke delapan kategori secara real-time. Model FM kecil yang ringan dan model penalaran frontier sama-sama mencapai akurasi 96% saat uji coba, tetapi model kecil merespons 5x lebih cepat dengan biaya per token jauh lebih murah. Prinsip pemilihan model mana yang mendukung memilih model kecil?"
+      en: "A startup classifies short support tickets into eight categories in real time. A compact foundation model and a large reasoning model both score 96%, but the compact model is faster and cheaper. Which principle applies?",
+      id: "Sebuah startup mengklasifikasikan tiket dukungan singkat ke delapan kategori secara real-time. Foundation model ringkas dan model penalaran besar sama-sama meraih akurasi 96%, tetapi model ringkas lebih cepat dan murah. Prinsip mana yang berlaku?"
     },
     options: [
-      { en: "Always select the model with the largest parameter count to future-proof accuracy", id: "Selalu pilih model dengan jumlah parameter terbesar demi jaminan akurasi masa depan" },
-      { en: "Prioritize maximum context window length even for short single-sentence tickets", id: "Prioritaskan panjang context window maksimal meski tiketnya hanya satu kalimat" },
-      { en: "Choose the model requiring continued pre-training so routing rules live in custom weights", id: "Pilih model yang butuh continued pre-training agar aturan routing tersimpan di bobot custom" },
-      { en: "Right-size model complexity to balance accuracy, latency, and cost requirements", id: "Sesuaikan kompleksitas model (right-sizing) untuk menyeimbangkan akurasi, latensi, dan biaya" }
+      { en: "Always choose the largest model for future accuracy", id: "Selalu pilih model terbesar demi akurasi masa depan" },
+      { en: "Maximize context window size for every workload", id: "Maksimalkan ukuran context window untuk setiap beban kerja" },
+      { en: "Use continued pre-training to store routing rules", id: "Pakai continued pre-training untuk menyimpan aturan routing" },
+      { en: "Right-size model complexity for cost and latency", id: "Sesuaikan kompleksitas model demi biaya dan latensi" }
     ],
     answer: 3,
     why: {
-      en: "When selecting a GenAI model, you should match model size and complexity to the task's actual requirements—balancing accuracy, latency, and cost. Choosing a smaller model that meets the 96% accuracy bar improves responsiveness and slashes token expenses.",
-      id: "Saat memilih FM, sesuaikan ukuran dan kompleksitas model dengan kebutuhan tugasnya—seimbangkan akurasi, latensi, dan biaya. Memilih model lebih kecil yang sudah mencapai akurasi 96% membuat respons jauh lebih cepat dan hemat biaya."
+      en: "Right-sizing matches foundation model complexity to the workload. When a smaller model achieves the required 96% accuracy, choosing it reduces latency and token cost without sacrificing quality.",
+      id: "Right-sizing menyesuaikan kompleksitas foundation model dengan beban kerja. Jika model yang lebih kecil sudah mencapai akurasi 96%, memilihnya akan menekan latensi dan biaya token tanpa mengorbankan kualitas."
     },
     wrong: [
-      { en: "Picking the largest model by default wastes money and adds unnecessary latency when a smaller model already matches its 96% accuracy.", id: "Asal memilih model terbesar hanya memboroskan biaya dan menambah latensi padahal model kecil sudah menyamai akurasi 96%." },
-      { en: "A massive context window adds no benefit for short support tickets and often comes with higher cost and latency.", id: "Context window raksasa tidak berguna untuk tiket singkat dan biasanya lebih mahal serta lambat." },
-      { en: "Continued pre-training is expensive and meant for teaching large unlabeled domain vocabularies, unnecessary for simple 8-category ticket routing.", id: "Continued pre-training mahal dan dipakai untuk kosakata domain tak berlabel, tidak perlu untuk klasifikasi tiket 8 kategori." },
+      { en: "Choosing the largest model by default wastes budget and adds latency when a smaller model already matches its accuracy.", id: "Selalu memilih model terbesar memboroskan biaya dan menambah latensi saat model kecil sudah menyamai akurasinya." },
+      { en: "Maximizing context window size brings no benefit for short support tickets and typically increases cost.", id: "Memaksimalkan context window tidak berguna bagi tiket singkat dan umumnya menaikkan biaya." },
+      { en: "Continued pre-training is costly and designed for unlabeled domain vocabularies rather than simple ticket classification.", id: "Continued pre-training mahal dan ditujukan untuk kosakata domain tak berlabel, bukan klasifikasi tiket sederhana." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["both a compact, lightweight foundation model and a frontier reasoning model achieve 96% accuracy", "akurasi sama 96%", "Model kecil sudah memenuhi target kualitas"],
-      ["responds 5x faster at a fraction of the per-token cost", "lebih cepat dan jauh lebih murah", "Right-size model complexity untuk latency & cost"]
+      ["both score 96%", "akurasi sama 96%", "Model kecil sudah memenuhi target kualitas"],
+      ["faster and cheaper", "lebih cepat dan murah", "Pilih ukuran model yang pas = right-size complexity"]
     ],
     tip: {
-      en: "Match model complexity to the task: pick the smallest, fastest, cheapest FM that hits your quality target",
-      id: "Sesuaikan ukuran FM dengan tugas: pilih model terkecil, tercepat, termurah yang sudah mencapai target kualitas"
-    }
+      en: "Smaller FM hits the same quality bar faster and cheaper -> Right-size model complexity",
+      id: "FM lebih kecil mencapai kualitas sama dengan lebih cepat dan murah -> Right-size model complexity"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html"
   },
   {
     id: "d2-22",
     domain: 2,
     task: "2.3",
     q: {
-      en: "An e-commerce company wants to generate SEO-friendly summaries for 500,000 product catalog items stored in Amazon S3 once a week. The job runs overnight, does not require real-time answers, and the team wants the lowest inference cost on Amazon Bedrock without buying reserved hourly capacity. Which Bedrock pricing option BEST fits?",
-      id: "Perusahaan e-commerce ingin membuat ringkasan SEO untuk 500.000 item katalog produk di Amazon S3 seminggu sekali. Prosesnya berjalan semalaman, tidak butuh respons real-time, dan tim menginginkan biaya inference paling hemat di Amazon Bedrock tanpa menyewa kapasitas tetap per jam. Opsi harga Bedrock mana yang PALING cocok?"
+      en: "An online store wants to generate weekly product descriptions for a large catalog stored in Amazon S3. The job runs overnight with no real-time requirement. Which Amazon Bedrock option lowers cost MOST?",
+      id: "Sebuah toko online ingin membuat deskripsi produk mingguan untuk katalog besar yang tersimpan di Amazon S3. Pekerjaan berjalan semalaman tanpa kebutuhan real-time. Opsi Amazon Bedrock mana yang PALING menekan biaya?"
     },
     options: [
       { en: "Amazon Bedrock Provisioned Throughput", id: "Amazon Bedrock Provisioned Throughput" },
       { en: "Amazon Bedrock Batch Inference", id: "Amazon Bedrock Batch Inference" },
-      { en: "Amazon Bedrock On-Demand real-time API calls", id: "Panggilan API real-time On-Demand Amazon Bedrock" },
+      { en: "Amazon Bedrock On-Demand inference", id: "Amazon Bedrock On-Demand inference" },
       { en: "Amazon Bedrock Cross-Region Inference", id: "Amazon Bedrock Cross-Region Inference" }
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock Batch Inference asynchronously processes large collections of prompts stored in Amazon S3 and delivers outputs back to S3 at a substantial discount (up to 50% lower than on-demand pricing), making it ideal for non-urgent overnight bulk workloads.",
-      id: "Amazon Bedrock Batch Inference memproses kumpulan prompt besar dari Amazon S3 secara asinkron dengan diskon biaya besar (hingga 50% lebih murah dari on-demand), sangat pas untuk pekerjaan massal offline semalaman."
+      en: "Amazon Bedrock Batch Inference processes large collections of prompts asynchronously from Amazon S3 at a substantial discount compared to on-demand pricing, making it ideal for overnight non-urgent bulk jobs.",
+      id: "Amazon Bedrock Batch Inference memproses kumpulan prompt besar secara asinkron dari Amazon S3 dengan diskon besar dibanding on-demand, sangat ideal untuk pekerjaan massal semalaman tanpa kebutuhan real-time."
     },
     wrong: [
-      { en: "Provisioned Throughput reserves dedicated model units billed continuously by the hour, which is cost-ineffective for a job that only runs once a week.", id: "Provisioned Throughput menyewa kapasitas khusus per jam yang boros untuk pekerjaan yang cuma jalan seminggu sekali." },
+      { en: "Provisioned Throughput bills continuously for reserved model units, which is wasteful for a weekly overnight job.", id: "Provisioned Throughput menagih kapasitas khusus terus-menerus sehingga boros untuk pekerjaan mingguan." },
       { en: "", id: "" },
-      { en: "On-demand real-time API calls pay full per-token rates and require managing rate limits across 500,000 sequential requests, costing more than Batch Inference.", id: "Panggilan on-demand real-time membayar tarif penuh per token dan lebih mahal dibanding diskon Batch Inference untuk 500.000 item offline." },
-      { en: "Cross-Region Inference improves throughput resilience for live traffic spikes by routing requests across Regions, rather than offering an offline bulk S3 discount.", id: "Cross-Region Inference merutekan traffic real-time lintas Region demi ketahanan kapasitas, bukan diskon proses file massal offline dari S3." }
+      { en: "On-Demand inference charges standard per-token rates and costs more than Batch Inference for large offline S3 jobs.", id: "On-Demand inference mengenakan tarif penuh per token dan lebih mahal dibanding Batch Inference untuk beban S3 offline." },
+      { en: "Cross-Region Inference routes live traffic across Regions for throughput resilience rather than offering an offline bulk discount.", id: "Cross-Region Inference merutekan traffic langsung lintas Region demi ketahanan, bukan diskon pekerjaan massal offline." }
     ],
     keywords: [
-      ["500,000 product catalog items stored in Amazon S3 once a week", "data massal di S3 seminggu sekali", "Beban offline massal = Batch Inference"],
-      ["does not require real-time answers", "tidak butuh real-time", "Cocok untuk asinkron dengan diskon Bedrock Batch Inference"]
+      ["large catalog stored in Amazon S3", "katalog besar di Amazon S3", "Input massal dari S3 -> Batch Inference"],
+      ["no real-time requirement", "tanpa kebutuhan real-time", "Beban offline asinkron paling hemat dengan Batch Inference"]
     ],
     tip: {
-      en: "Large offline prompt jobs from S3 at a discount → Amazon Bedrock Batch Inference",
-      id: "Proses prompt massal offline dari S3 dengan diskon → Amazon Bedrock Batch Inference"
-    }
+      en: "Large offline S3 prompt jobs with lowest cost -> Amazon Bedrock Batch Inference",
+      id: "Pekerjaan prompt massal offline dari S3 paling hemat -> Amazon Bedrock Batch Inference"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
   },
   {
     id: "d2-23",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A financial analytics team finishes fine-tuning a foundation model in Amazon Bedrock using proprietary labeled earnings call datasets, creating a Bedrock custom model. The model will serve steady production traffic around the clock, and the team needs dedicated, guaranteed inference capacity for it inside Amazon Bedrock. Which option should they purchase?",
-      id: "Tim analitik keuangan selesai melakukan fine-tuning foundation model di Amazon Bedrock dengan dataset berlabel milik sendiri sehingga menghasilkan custom model Bedrock. Model ini akan melayani traffic produksi yang stabil sepanjang hari, dan tim butuh kapasitas inference khusus yang terjamin di Amazon Bedrock. Opsi mana yang harus dibeli?"
+      en: "A finance team fine-tunes a custom model in Amazon Bedrock for steady, round-the-clock production traffic and needs dedicated reserved inference capacity inside Bedrock. Which option should the team purchase?",
+      id: "Tim keuangan melakukan fine-tuning custom model di Amazon Bedrock untuk traffic produksi stabil sepanjang hari dan membutuhkan kapasitas inference khusus yang dipesan di Bedrock. Opsi mana yang harus dibeli tim?"
     },
     options: [
-      { en: "Standard On-Demand token pricing only", id: "Harga token On-Demand standar saja" },
+      { en: "Standard On-Demand pricing", id: "Harga On-Demand standar" },
       { en: "Amazon SageMaker Serverless Inference", id: "Amazon SageMaker Serverless Inference" },
       { en: "Amazon Bedrock Provisioned Throughput", id: "Amazon Bedrock Provisioned Throughput" },
       { en: "Amazon Bedrock Prompt Caching", id: "Amazon Bedrock Prompt Caching" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Bedrock Provisioned Throughput buys dedicated model units so a supported custom model (from fine-tuning, continued pre-training, or distillation) gets specified throughput capacity (note: model units define throughput, not a per-request latency guarantee). Eligible custom models can also use on-demand custom model deployment when dedicated capacity is not required.",
-      id: "Amazon Bedrock Provisioned Throughput membeli model unit khusus agar custom model yang didukung mendapat kapasitas throughput tertentu (model unit menyatakan throughput, bukan jaminan latensi per request). Beberapa custom model yang memenuhi syarat juga mendukung on-demand deployment jika tidak butuh kapasitas khusus."
+      en: "Amazon Bedrock Provisioned Throughput lets teams reserve dedicated model units for supported custom models (from fine-tuning, continued pre-training, or distillation) to guarantee steady throughput capacity.",
+      id: "Amazon Bedrock Provisioned Throughput memungkinkan tim memesan model unit khusus bagi custom model yang didukung (hasil fine-tuning, continued pre-training, atau distillation) demi kapasitas throughput yang stabil."
     },
     wrong: [
-      { en: "On-demand is pay-per-use with shared capacity. It does not reserve dedicated capacity, and many custom models cannot use it at all.", id: "On-demand itu bayar per pemakaian dengan kapasitas bersama. Tidak ada kapasitas khusus yang dijamin, dan banyak custom model memang tidak bisa memakainya." },
-      { en: "SageMaker Serverless Inference hosts models deployed on Amazon SageMaker AI endpoints, not custom models hosted inside Amazon Bedrock.", id: "SageMaker Serverless Inference adalah opsi hosting di Amazon SageMaker AI, bukan untuk custom model di Amazon Bedrock." },
+      { en: "Standard On-Demand pricing uses shared capacity and does not reserve dedicated capacity for steady custom-model traffic.", id: "Harga On-Demand standar memakai kapasitas bersama dan tidak memesan kapasitas khusus." },
+      { en: "SageMaker Serverless Inference hosts endpoints in Amazon SageMaker AI rather than custom models inside Amazon Bedrock.", id: "SageMaker Serverless Inference melayani endpoint di Amazon SageMaker AI, bukan custom model di Amazon Bedrock." },
       { en: "", id: "" },
-      { en: "Prompt Caching caches repeated input prefixes to lower cost and latency, rather than provisioning inference capacity for a fine-tuned custom model.", id: "Prompt Caching hanya menyimpan cache awalan prompt yang berulang, bukan mode kapasitas untuk menjalankan custom model." }
+      { en: "Prompt Caching caches repeated prompt prefixes to lower cost and latency rather than reserving dedicated model capacity.", id: "Prompt Caching menyimpan cache awalan prompt berulang, bukan memesan kapasitas model khusus." }
     ],
     keywords: [
-      ["fine-tuning a foundation model in Amazon Bedrock", "fine-tuning FM di Bedrock", "Menghasilkan custom model Bedrock"],
-      ["dedicated, guaranteed inference capacity", "kapasitas inference khusus yang terjamin", "Kapasitas khusus untuk custom model = Provisioned Throughput"]
+      ["fine-tunes a custom model in Amazon Bedrock", "fine-tuning custom model di Bedrock", "Menghasilkan custom model Bedrock"],
+      ["dedicated reserved inference capacity", "kapasitas inference khusus yang dipesan", "Kapasitas terdedikasi di Bedrock = Provisioned Throughput"]
     ],
     tip: {
-      en: "Bedrock custom model + dedicated guaranteed capacity → Provisioned Throughput",
-      id: "Custom model Bedrock + kapasitas khusus terjamin → Provisioned Throughput"
-    }
+      en: "Bedrock custom model + dedicated reserved capacity -> Amazon Bedrock Provisioned Throughput",
+      id: "Custom model Bedrock + kapasitas khusus -> Amazon Bedrock Provisioned Throughput"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
   },
   {
     id: "d2-24",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A retail chatbot powered by Amazon Bedrock experiences sudden, unpredictable traffic surges during major flash sales, causing throttling errors in its primary AWS Region. The team wants AWS to automatically distribute inference requests across multiple AWS Regions within a geographic area for higher throughput and resilience without extra code. Which Bedrock feature solves this?",
-      id: "Chatbot ritel yang memakai Amazon Bedrock mengalami lonjakan traffic mendadak saat flash sale besar sehingga terkena error throttling di Region AWS utamanya. Tim ingin AWS otomatis membagi permintaan inference ke beberapa AWS Region dalam satu area geografis demi kapasitas lebih tinggi dan ketahanan tanpa kode tambahan. Fitur Bedrock mana yang menyelesaikan ini?"
+      en: "A retail chatbot on Amazon Bedrock faces sudden traffic spikes during flash sales and hits throttling limits. The team wants AWS to route requests automatically across multiple locations for higher resilience. Which feature helps?",
+      id: "Chatbot ritel di Amazon Bedrock mengalami lonjakan traffic mendadak saat flash sale hingga terkena batas throttling. Tim ingin AWS merutekan permintaan secara otomatis ke beberapa lokasi demi ketahanan lebih tinggi. Fitur mana yang membantu?"
     },
     options: [
-      { en: "Amazon Bedrock Cross-Region Inference (via inference profiles)", id: "Amazon Bedrock Cross-Region Inference (lewat inference profiles)" },
+      { en: "Amazon Bedrock Cross-Region Inference", id: "Amazon Bedrock Cross-Region Inference" },
       { en: "Amazon Bedrock Batch Inference", id: "Amazon Bedrock Batch Inference" },
       { en: "Amazon Bedrock Prompt Management", id: "Amazon Bedrock Prompt Management" },
-      { en: "Amazon Bedrock Model Distillation", id: "Amazon Bedrock Model Distillation" }
+      { en: "Amazon Bedrock Provisioned Throughput", id: "Amazon Bedrock Provisioned Throughput" }
     ],
     answer: 0,
     why: {
-      en: "Amazon Bedrock Cross-Region Inference uses system-defined inference profiles to seamlessly route inference requests across multiple AWS Regions within a geography (such as US or EU), absorbing peak traffic spikes and improving resilience without managing multi-Region failover logic yourself.",
-      id: "Amazon Bedrock Cross-Region Inference memakai inference profile untuk merutekan request secara otomatis lintas beberapa AWS Region dalam satu wilayah geografis, sehingga lonjakan traffic tertangani dan sistem lebih tangguh tanpa kode failover manual."
+      en: "Amazon Bedrock Cross-Region Inference uses inference profiles to automatically distribute live inference requests across multiple AWS Regions within a geographic area, absorbing peak spikes and improving resilience without custom failover code.",
+      id: "Amazon Bedrock Cross-Region Inference menggunakan inference profile untuk otomatis mendistribusikan permintaan inference langsung ke beberapa AWS Region dalam satu wilayah geografis, sehingga meredam lonjakan traffic dan meningkatkan ketahanan tanpa kode failover manual."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Batch Inference processes offline S3 prompt files asynchronously and cannot serve live flash-sale customer chat requests.", id: "Batch Inference hanya untuk pemrosesan file prompt offline secara asinkron dari S3, bukan live chat saat flash sale." },
-      { en: "Prompt Management stores and versions reusable prompt templates rather than routing live inference traffic across AWS Regions.", id: "Prompt Management menyimpan dan memberi versi prompt, bukan merutekan traffic inference lintas Region." },
-      { en: "Model Distillation trains a smaller student model from a larger teacher model, rather than dynamically routing live API calls across multiple Regions during traffic surges.", id: "Model Distillation melatih model kecil dari model besar, bukan membagi traffic API real-time ke banyak Region saat terjadi lonjakan." }
+      { en: "Batch Inference processes offline S3 prompt files asynchronously and cannot serve live flash-sale chat requests.", id: "Batch Inference memproses file prompt offline secara asinkron dari S3, bukan chat langsung saat flash sale." },
+      { en: "Prompt Management stores and versions reusable prompt templates rather than routing live requests across locations.", id: "Prompt Management menyimpan dan memberi versi templat prompt, bukan merutekan permintaan lintas lokasi." },
+      { en: "Provisioned Throughput reserves fixed hourly capacity in a single Region rather than automatically distributing sudden surges across multiple locations.", id: "Provisioned Throughput memesan kapasitas tetap per jam di satu Region, bukan membagi lonjakan mendadak secara otomatis ke beberapa lokasi." }
     ],
     keywords: [
-      ["sudden, unpredictable traffic surges", "lonjakan traffic mendadak", "Butuh elastisitas kapasitas lintas Region"],
-      ["automatically distribute inference requests across multiple AWS Regions", "rute request lintas AWS Region otomatis", "Definisi langsung Bedrock Cross-Region Inference"]
+      ["sudden traffic spikes", "lonjakan traffic mendadak", "Butuh distribusi kapasitas otomatis"],
+      ["route requests automatically across multiple locations", "rutekan permintaan otomatis ke beberapa lokasi", "Definisi Cross-Region Inference"]
     ],
     tip: {
-      en: "Absorb peak Bedrock traffic spikes & boost resilience across Regions → Cross-Region Inference",
-      id: "Tangani lonjakan traffic Bedrock & tingkatkan ketahanan lintas Region → Cross-Region Inference"
-    }
+      en: "Absorb sudden Bedrock traffic spikes across locations automatically -> Cross-Region Inference",
+      id: "Redam lonjakan traffic Bedrock lintas lokasi otomatis -> Cross-Region Inference"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
   },
   {
     id: "d2-25",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A company is running a half-day internal AI literacy workshop for non-technical employees in HR and marketing. Organizers want attendees to experiment with prompts, chain foundation model widgets visually, and share fun prototype generative AI apps in minutes without writing any code or setting up an AWS account. Which AWS tool is designed for this?",
-      id: "Sebuah perusahaan mengadakan workshop literasi AI setengah hari untuk karyawan non-teknis di divisi HR dan marketing. Panitia ingin peserta mencoba prompt, merangkai widget foundation model secara visual, dan membagikan prototipe aplikasi GenAI dalam hitungan menit tanpa menulis kode atau menyiapkan akun AWS. Alat AWS mana yang dirancang untuk ini?"
+      en: "A media company using Amazon Bedrock wants an AWS-built family of foundation models that spans fast text responses, multimodal document understanding, and image or video generation. Which AWS offering fits BEST?",
+      id: "Sebuah perusahaan media yang memakai Amazon Bedrock menginginkan keluarga foundation model buatan AWS yang mencakup respons teks cepat, pemahaman dokumen multimodal, serta pembuatan gambar atau video. Layanan AWS mana yang PALING sesuai?"
     },
     options: [
-      { en: "Amazon SageMaker Studio", id: "Amazon SageMaker Studio" },
-      { en: "Amazon Q Developer", id: "Amazon Q Developer" },
+      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
+      { en: "Amazon Bedrock AgentCore", id: "Amazon Bedrock AgentCore" },
       { en: "Strands Agents", id: "Strands Agents" },
-      { en: "AWS PartyRock", id: "AWS PartyRock" }
+      { en: "Amazon Nova", id: "Amazon Nova" }
     ],
     answer: 3,
     why: {
-      en: "AWS PartyRock is a fast, no-code generative AI app-building playground powered by Amazon Bedrock. Anyone can experiment with prompts, connect widgets visually, and share working GenAI prototype apps in minutes with zero coding or AWS console setup.",
-      id: "AWS PartyRock adalah playground GenAI no-code yang ditenagai Amazon Bedrock. Siapa saja bisa bereksperimen dengan prompt, merangkai widget secara visual, dan membagikan prototipe aplikasi dalam menit tanpa coding atau setup akun AWS."
+      en: "Amazon Nova is AWS's own generation of foundation models available in Amazon Bedrock, covering fast text-only models (Micro), multimodal understanding models (Lite, Pro), and creative image and video generation models (Canvas, Reel).",
+      id: "Amazon Nova adalah keluarga foundation model buatan AWS di Amazon Bedrock yang mencakup model teks cepat (Micro), pemahaman multimodal (Lite, Pro), serta pembuatan gambar dan video (Canvas, Reel)."
     },
     wrong: [
-      { en: "Amazon SageMaker Studio is a full IDE environment for data scientists and ML engineers building custom models inside an AWS account.", id: "Amazon SageMaker Studio adalah lingkungan kerja teknis untuk data scientist dan ML engineer di akun AWS." },
-      { en: "Amazon Q Developer is a software engineering coding assistant inside IDEs, not a no-code prompt playground for non-technical staff.", id: "Amazon Q Developer adalah asisten coding di IDE untuk developer, bukan playground no-code untuk karyawan non-teknis." },
-      { en: "Strands Agents is a code-first open-source Python SDK for developers building AI agents, not a no-code visual workshop playground.", id: "Strands Agents adalah SDK open-source berbasis kode untuk developer, bukan playground visual tanpa kode." },
+      { en: "Amazon SageMaker JumpStart is a catalog hub for deploying third-party and open-weight models in SageMaker AI, not an AWS-built foundation model family in Bedrock.", id: "Amazon SageMaker JumpStart adalah hub katalog model di SageMaker AI, bukan keluarga foundation model buatan AWS." },
+      { en: "Amazon Bedrock AgentCore provides managed runtime, memory, identity, and gateway infrastructure for operating AI agents rather than being a family of foundation models.", id: "Amazon Bedrock AgentCore adalah infrastruktur runtime dan pengelolaan AI agent, bukan keluarga foundation model." },
+      { en: "Strands Agents is an open-source SDK for building AI agents in code rather than a family of foundation models.", id: "Strands Agents adalah SDK open-source untuk membangun AI agent di kode, bukan keluarga foundation model." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["non-technical employees", "karyawan non-teknis", "Alat belajar & coba GenAI tanpa coding"],
-      ["experiment with prompts", "eksperimen dengan prompt", "Playground prompt berbasis Bedrock = PartyRock"],
-      ["without writing any code or setting up an AWS account", "tanpa kode dan tanpa akun AWS", "Ciri khas AWS PartyRock"]
+      ["AWS-built family of foundation models", "keluarga foundation model buatan AWS", "Keluarga FM buatan AWS di Bedrock = Amazon Nova"],
+      ["multimodal document understanding, and image or video generation", "pemahaman multimodal serta gambar dan video", "Cakupan model Amazon Nova"]
     ],
     tip: {
-      en: "No-code Bedrock playground to experiment with prompts & build quick prototype apps → AWS PartyRock",
-      id: "Playground no-code berbasis Bedrock untuk coba prompt & prototipe cepat → AWS PartyRock"
-    }
+      en: "AWS-built FM family for text, multimodal understanding, image, and video in Bedrock -> Amazon Nova",
+      id: "Keluarga FM buatan AWS untuk teks, multimodal, gambar, dan video di Bedrock -> Amazon Nova"
+    },
+    source: "https://aws.amazon.com/nova/"
   },
   {
     id: "d2-26",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A Python developer wants an open-source, code-first SDK backed by AWS to rapidly build custom model-driven AI agents in a few lines of code, define custom Python tools, and connect to Model Context Protocol (MCP) servers before deploying them to production. Which tool is built specifically for this?",
-      id: "Seorang developer Python menginginkan SDK open-source berbasis kode yang didukung AWS untuk membangun AI agent berbasis model dengan cepat dalam beberapa baris kode, mendefinisikan tool Python custom, dan terhubung ke server Model Context Protocol (MCP) sebelum deploy ke produksi. Alat mana yang khusus dibuat untuk ini?"
+      en: "A development team wants an open-source, code-first framework backed by AWS to build model-driven AI assistants with custom tools and Model Context Protocol (MCP) connections. Which offering fits BEST?",
+      id: "Sebuah tim pengembang menginginkan framework open-source berbasis kode yang didukung AWS untuk membangun asisten AI berbasis model dengan tool khusus serta koneksi Model Context Protocol (MCP). Layanan mana yang PALING sesuai?"
     },
     options: [
-      { en: "Amazon Q Business", id: "Amazon Q Business" },
+      { en: "Amazon Quick", id: "Amazon Quick" },
       { en: "Strands Agents", id: "Strands Agents" },
-      { en: "AWS PartyRock", id: "AWS PartyRock" },
+      { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" },
       { en: "Amazon SageMaker Canvas", id: "Amazon SageMaker Canvas" }
     ],
     answer: 1,
     why: {
-      en: "Strands Agents is an open-source, model-driven SDK for building and running AI agents in code, supporting custom tools, multi-agent patterns, and native MCP server integration (and can be deployed onto Amazon Bedrock AgentCore for production).",
-      id: "Strands Agents adalah SDK open-source untuk membangun AI agent lewat kode secara cepat, mendukung custom tools, pola multi-agent, dan koneksi MCP (serta bisa dijalankan di produksi dengan Bedrock AgentCore)."
+      en: "Strands Agents is an open-source, code-first SDK backed by AWS for building model-driven AI agents with custom tools, multi-agent workflows, and native MCP server connections.",
+      id: "Strands Agents adalah SDK open-source berbasis kode yang didukung AWS untuk membangun AI agent berbasis model dengan tool khusus, alur multi-agent, dan koneksi MCP."
     },
     wrong: [
-      { en: "Amazon Q Business is a turnkey enterprise assistant web app for employees querying company documents, not an open-source Python agent SDK.", id: "Amazon Q Business adalah aplikasi asisten enterprise siap pakai untuk karyawan, bukan SDK open-source untuk membuat agent di kode." },
+      { en: "Amazon Quick is a ready-to-use AI workspace for business teams rather than an open-source code-first agent SDK.", id: "Amazon Quick adalah ruang kerja AI siap pakai untuk tim bisnis, bukan SDK open-source berbasis kode." },
       { en: "", id: "" },
-      { en: "AWS PartyRock is a no-code visual playground for simple prompt apps rather than a Python SDK for building MCP-connected agents in code.", id: "AWS PartyRock adalah playground visual no-code, bukan SDK Python untuk membangun agent dengan MCP." },
-      { en: "Amazon SageMaker Canvas is a no-code ML workspace for business analysts rather than a code-first open-source AI agent SDK.", id: "Amazon SageMaker Canvas adalah workspace ML tanpa kode untuk analis bisnis, bukan SDK open-source pembuat AI agent." }
+      { en: "Amazon Bedrock Knowledge Bases manages RAG document indexing and retrieval rather than providing an open-source SDK to author AI agents.", id: "Amazon Bedrock Knowledge Bases mengelola pipeline RAG dan retrieval dokumen, bukan SDK open-source pembuat AI agent." },
+      { en: "Amazon SageMaker Canvas is a no-code visual ML workspace for business analysts rather than a code-first developer framework.", id: "Amazon SageMaker Canvas adalah ruang kerja ML visual tanpa kode bagi analis bisnis, bukan framework berbasis kode." }
     ],
     keywords: [
-      ["open-source, code-first SDK", "SDK open-source berbasis kode", "SDK open-source pembuat agent AWS = Strands Agents"],
-      ["connect to Model Context Protocol (MCP) servers", "terhubung ke MCP & custom tools", "Kemampuan inti Strands Agents"]
+      ["open-source, code-first framework backed by AWS", "framework open-source berbasis kode dari AWS", "SDK open-source pembuat agent = Strands Agents"],
+      ["custom tools and Model Context Protocol (MCP) connections", "tool khusus dan koneksi MCP", "Fitur utama Strands Agents"]
     ],
     tip: {
-      en: "Open-source SDK to build AI agents in code → Strands Agents; Managed production runtime → Bedrock AgentCore",
-      id: "SDK open-source buat AI agent di kode → Strands Agents; Infrastruktur produksinya → Bedrock AgentCore"
-    }
+      en: "Open-source code-first SDK for building AI agents with tools and MCP -> Strands Agents",
+      id: "SDK open-source berbasis kode untuk membuat AI agent dengan tool dan MCP -> Strands Agents"
+    },
+    source: "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/"
   },
   {
     id: "d2-27",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A software team wants an AI-powered IDE built around spec-driven development—turning plain-language product requirements into structured specifications, design plans, and implementation tasks—to move cleanly from prototype to production code. Which AWS GenAI developer tool from the AIF-C01 exam guide fits this description?",
-      id: "Sebuah tim software menginginkan IDE bertenaga AI yang berfokus pada spec-driven development—mengubah kebutuhan produk bahasa biasa menjadi spesifikasi terstruktur, rencana desain, dan tugas implementasi—agar transisi dari prototipe ke kode produksi lebih rapi. Alat developer GenAI AWS mana dari panduan ujian AIF-C01 yang sesuai?"
+      en: "A software team wants an AI-powered IDE that turns plain-language requirements into structured specifications, design plans, and implementation tasks from prototype to production. Which AWS developer tool meets this requirement?",
+      id: "Sebuah tim software menginginkan IDE bertenaga AI yang mengubah kebutuhan bahasa biasa menjadi spesifikasi terstruktur, rencana desain, dan tugas implementasi dari prototipe hingga produksi. Alat pengembang AWS mana yang memenuhi kebutuhan ini?"
     },
     options: [
-      { en: "AWS Quick (formerly Amazon Quick)", id: "AWS Quick (dulu Amazon Quick)" },
-      { en: "Amazon Q Business", id: "Amazon Q Business" },
+      { en: "Amazon Quick", id: "Amazon Quick" },
+      { en: "Strands Agents", id: "Strands Agents" },
       { en: "Kiro", id: "Kiro" },
       { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" }
     ],
     answer: 2,
     why: {
-      en: "Kiro is an agentic AI IDE designed for spec-driven software development, helping developers convert requirements into structured specs, architectural designs, and verified implementation tasks from prototype to production—and is AWS's current IDE choice for new adoption.",
-      id: "Kiro adalah IDE AI untuk developer yang mengusung spec-driven development, membantu mengubah kebutuhan jadi spesifikasi terstruktur, desain, dan langkah implementasi dari prototipe hingga produksi—sekaligus pilihan IDE baru AWS."
+      en: "Kiro is AWS's agentic AI IDE built around spec-driven development, turning plain-language requirements into structured specifications, design plans, and implementation tasks from prototype to production.",
+      id: "Kiro adalah IDE AI agentic dari AWS yang mengusung spec-driven development, mengubah kebutuhan bahasa biasa menjadi spesifikasi terstruktur, rencana desain, dan tugas implementasi dari prototipe ke produksi."
     },
     wrong: [
-      { en: "AWS Quick (formerly Amazon Quick / Quick Suite) is an AI workspace focused on business users for research, BI insights, and workplace automation, rather than a spec-driven developer IDE.", id: "AWS Quick (dulu Amazon Quick / Quick Suite) adalah ruang kerja AI untuk tim bisnis (riset, BI, otomatisasi), bukan IDE developer untuk spec-driven coding." },
-      { en: "Amazon Q Business (closed to new customers) is an enterprise assistant for existing deployments searching internal documents, not a spec-driven developer IDE.", id: "Amazon Q Business (khusus pelanggan lama) adalah asisten enterprise untuk mencari data perusahaan, bukan IDE pemrograman." },
+      { en: "Amazon Quick (also branded AWS Quick / AWS Quick Sight) is an AI workspace for business teams doing research, BI, and office automation rather than a developer IDE.", id: "Amazon Quick (juga disebut AWS Quick / AWS Quick Sight) adalah ruang kerja AI untuk tim bisnis, bukan IDE developer." },
+      { en: "Strands Agents is an open-source SDK for building AI agents in code rather than a spec-driven AI IDE.", id: "Strands Agents adalah SDK open-source pembuat AI agent, bukan IDE AI berbasis spesifikasi." },
       { en: "", id: "" },
-      { en: "Amazon Bedrock Knowledge Bases is a managed RAG pipeline for retrieving documents into foundation models, not an AI IDE.", id: "Amazon Bedrock Knowledge Bases adalah layanan RAG terkelola untuk mengambil dokumen, bukan IDE AI." }
+      { en: "Amazon Bedrock Knowledge Bases is a managed RAG service for retrieving documents into foundation models, not a software development IDE.", id: "Amazon Bedrock Knowledge Bases adalah layanan RAG terkelola untuk mengambil dokumen, bukan IDE pengembangan software." }
     ],
     keywords: [
-      ["AI-powered IDE", "IDE bertenaga AI", "Alat AI IDE di exam guide AIF-C01 = Kiro"],
-      ["spec-driven development", "pengembangan berbasis spesifikasi", "Ciri khas utama Kiro"]
+      ["AI-powered IDE", "IDE bertenaga AI", "IDE AI AWS untuk developer = Kiro"],
+      ["structured specifications, design plans, and implementation tasks", "spesifikasi terstruktur dan rencana desain", "Ciri khas spec-driven development di Kiro"]
     ],
     tip: {
-      en: "Spec-driven AI IDE for developers → Kiro; AI workspace for business teams → AWS Quick (Amazon Quick)",
-      id: "IDE AI spec-driven untuk developer → Kiro; Ruang kerja AI untuk tim bisnis → AWS Quick (Amazon Quick)"
-    }
+      en: "Spec-driven AI IDE for software developers -> Kiro; Business AI workspace -> Amazon Quick",
+      id: "IDE AI spec-driven untuk developer -> Kiro; Ruang kerja AI bisnis -> Amazon Quick"
+    },
+    source: "https://kiro.dev/"
   },
   // ===================== DOMAIN 3: Applications of Foundation Models =====================
   {
@@ -4054,33 +4068,33 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.1",
     q: {
-      en: "A customer-service AI agent built on Amazon Bedrock AgentCore already tracks turns within the current chat session, and now needs to extract and recall each user's preferred language and contact style when they return next month. Which AgentCore Memory capability addresses cross-session persistence?",
-      id: "AI agent layanan pelanggan di Amazon Bedrock AgentCore sudah mencatat giliran percakapan di sesi saat ini, dan sekarang perlu mengekstrak serta mengingat bahasa dan gaya kontak pilihan pengguna saat mereka kembali bulan depan. Kemampuan AgentCore Memory mana yang menangani penyimpanan lintas sesi ini?"
+      en: "A customer-service AI agent tracks messages within the current chat and now needs to recall each user's preferred language and contact style when they return next month. Which capability enables cross-session recall?",
+      id: "AI agent layanan pelanggan sudah mencatat pesan dalam obrolan saat ini dan kini perlu mengingat bahasa serta gaya kontak pilihan pengguna saat mereka kembali bulan depan. Kapabilitas mana yang memungkinkan ingatan lintas sesi?"
     },
     options: [
       { en: "AgentCore long-term memory", id: "AgentCore long-term memory" },
-      { en: "Prompt caching alone", id: "Prompt caching saja" },
-      { en: "Increasing top-k during token sampling", id: "Menaikkan top-k saat sampling token" },
-      { en: "Model distillation", id: "Model distillation" }
+      { en: "Amazon Bedrock prompt caching", id: "Amazon Bedrock prompt caching" },
+      { en: "Amazon Bedrock model distillation", id: "Amazon Bedrock model distillation" },
+      { en: "AgentCore short-term memory", id: "AgentCore short-term memory" }
     ],
     answer: 0,
     why: {
-      en: "In Amazon Bedrock AgentCore Memory, short-term memory records turns within a single session, while long-term memory extracts structured insights and user preferences reusable across future sessions—requiring explicit decisions on what may persist.",
-      id: "Di Amazon Bedrock AgentCore Memory, short-term memory mencatat riwayat dalam satu sesi, sedangkan long-term memory mengekstrak wawasan dan preferensi pengguna agar bisa dipakai ulang lintas sesi di masa mendatang."
+      en: "In Amazon Bedrock AgentCore Memory, short-term memory records turns within a single session, while long-term memory extracts structured user preferences and insights that persist across future sessions.",
+      id: "Di Amazon Bedrock AgentCore Memory, short-term memory mencatat riwayat satu sesi, sedangkan long-term memory mengekstrak preferensi dan wawasan pengguna agar tetap tersimpan di sesi mendatang."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Prompt caching temporarily caches repeated prompt prefixes for latency and cost savings and expires quickly; it is not cross-session user preference memory.", id: "Prompt caching hanya menyimpan sementara prefix prompt berulang demi efisiensi dan cepat kedaluwarsa, bukan memori preferensi pengguna lintas bulan." },
-      { en: "Top-k changes how many candidate tokens are sampled at inference time and has nothing to do with remembering user preferences across sessions.", id: "Top-k hanya membatasi jumlah kandidat token saat generasi teks, tidak menyimpan memori pengguna lintas sesi." },
-      { en: "Model distillation compresses a large teacher model into a smaller student model rather than storing per-user session preferences.", id: "Model distillation melatih model kecil dari model besar, bukan menyimpan preferensi tiap pengguna." }
+      { en: "Prompt caching temporarily reuses repeated prompt prefixes for speed and cost savings; it does not store user preferences across months.", id: "Prompt caching hanya menyimpan sementara awalan prompt berulang demi efisiensi, bukan menyimpan preferensi pengguna lintas bulan." },
+      { en: "Model distillation trains a smaller student model from a larger teacher model rather than persisting user preferences.", id: "Model distillation melatih model kecil dari model besar, bukan menyimpan preferensi tiap pengguna." },
+      { en: "AgentCore short-term memory only tracks conversation turns within the active session and does not persist across separate sessions.", id: "AgentCore short-term memory hanya menyimpan giliran obrolan dalam sesi aktif, tidak bertahan lintas sesi." }
     ],
     keywords: [
-      ["recall each user's preferred language and contact style when they return next month", "ingat preferensi pengguna lintas sesi", "Lintas sesi = AgentCore long-term memory (sesi ini = short-term)"],
-      ["Amazon Bedrock AgentCore", "AgentCore Memory", "Pisahkan riwayat sesi dari memori jangka panjang"]
+      ["within the current chat", "dalam obrolan saat ini", "Sesi aktif ditangani short-term memory"],
+      ["return next month", "kembali bulan depan", "Ingatan lintas sesi = AgentCore long-term memory"]
     ],
     tip: {
-      en: "Current session turns → AgentCore short-term memory; Reusable insights across sessions → AgentCore long-term memory",
-      id: "Riwayat sesi saat ini → short-term memory; Preferensi tersimpan lintas sesi → long-term memory"
+      en: "Active session turns -> AgentCore short-term memory; Cross-session preferences -> AgentCore long-term memory",
+      id: "Riwayat sesi aktif -> short-term memory; Preferensi lintas sesi -> long-term memory"
     },
     source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
   },
@@ -4089,8 +4103,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.1",
     q: {
-      en: "An AI agent needs to invoke an existing internal AWS Lambda function through a standardized Model Context Protocol (MCP) tool interface, while Policy in AgentCore enforces which actions are permitted. Which AgentCore component exposes the Lambda function as an MCP tool?",
-      id: "Sebuah AI agent perlu memanggil fungsi AWS Lambda internal yang sudah ada melalui antarmuka tool Model Context Protocol (MCP) standar, sementara Policy in AgentCore membatasi aksi apa saja yang diizinkan. Komponen AgentCore mana yang mengekspos fungsi Lambda sebagai tool MCP?"
+      en: "An AI agent needs to invoke an internal AWS Lambda function through a standardized Model Context Protocol (MCP) tool interface, while Policy in AgentCore enforces which actions are permitted. Which AgentCore component exposes the Lambda function as an MCP tool?",
+      id: "Sebuah AI agent perlu memanggil fungsi AWS Lambda internal melalui antarmuka tool Model Context Protocol (MCP) standar, sementara Policy in AgentCore membatasi aksi yang diizinkan. Komponen AgentCore mana yang mengekspos fungsi Lambda sebagai tool MCP?"
     },
     options: [
       { en: "AgentCore Memory", id: "AgentCore Memory" },
@@ -4100,8 +4114,8 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock AgentCore Gateway exposes existing APIs and AWS Lambda functions as standardized MCP-compatible tools that agents can discover and call, while AgentCore Identity supplies credentials and Policy in AgentCore separately enforces action authorization.",
-      id: "Amazon Bedrock AgentCore Gateway mengekspos API dan fungsi AWS Lambda yang sudah ada sebagai tool berstandar MCP agar bisa dipanggil agent, sementara Identity mengelola kredensial dan Policy membatasi izin aksinya secara terpisah."
+      en: "Amazon Bedrock AgentCore Gateway exposes internal APIs and AWS Lambda functions as standardized MCP-compatible tools that agents can discover and call, while AgentCore Identity supplies credentials and Policy in AgentCore enforces action authorization.",
+      id: "Amazon Bedrock AgentCore Gateway mengekspos API internal dan fungsi AWS Lambda sebagai tool berstandar MCP agar bisa dipanggil agent, sementara Identity mengelola kredensial dan Policy membatasi izin aksinya."
     },
     wrong: [
       { en: "AgentCore Memory manages short-term session history and long-term cross-session insights rather than exposing Lambda functions as MCP tools.", id: "AgentCore Memory mengelola memori sesi dan jangka panjang, bukan mengekspos fungsi Lambda sebagai tool MCP." },
@@ -4110,12 +4124,12 @@ window.QUESTIONS = [
       { en: "Bedrock Prompt Management stores and versions reusable prompt templates rather than serving as an MCP tool gateway.", id: "Bedrock Prompt Management untuk menyimpan dan memberi versi templat prompt, bukan gerbang tool MCP." }
     ],
     keywords: [
-      ["existing internal AWS Lambda function", "fungsi Lambda internal sebagai alat", "Diekspos menjadi tool agent via AgentCore Gateway"],
+      ["internal AWS Lambda function", "fungsi Lambda internal", "Diekspos menjadi tool agent via AgentCore Gateway"],
       ["standardized Model Context Protocol (MCP) tool interface", "antarmuka tool MCP", "Gateway menghubungkan tool; Policy membatasi izin aksi"]
     ],
     tip: {
-      en: "Expose APIs/Lambda as MCP tools → AgentCore Gateway; Authorize actions → Policy in AgentCore",
-      id: "Ekspos API/Lambda sebagai tool MCP → AgentCore Gateway; Batasi izin aksi → Policy in AgentCore"
+      en: "Expose APIs/Lambda as MCP tools -> AgentCore Gateway; Authorize actions -> Policy in AgentCore",
+      id: "Ekspos API/Lambda sebagai tool MCP -> AgentCore Gateway; Batasi izin aksi -> Policy in AgentCore"
     },
     source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
   },
@@ -4125,102 +4139,102 @@ window.QUESTIONS = [
     task: "2.2",
     q: {
       en: "A regional e-commerce team tests a cheaper LLM that raises average global order value across English shoppers, yet fails most Indonesian customer support requests. Which evaluation approach BEST verifies launch readiness across all markets?",
-      id: "Tim e-commerce regional menguji LLM lebih murah yang menaikkan rata-rata penjualan global untuk pembeli berbahasa Inggris, tetapi gagal pada sebagian besar permintaan pelanggan berbahasa Indonesia. Pendekatan evaluasi mana yang PALING tepat untuk memeriksa kesiapan rilis lintas pasar?"
+      id: "Tim e-commerce regional menguji LLM lebih murah yang menaikkan rata-rata nilai pesanan global untuk pembeli berbahasa Inggris, tetapi gagal pada sebagian besar permintaan dukungan pelanggan berbahasa Indonesia. Pendekatan evaluasi mana yang PALING tepat untuk memeriksa kesiapan rilis lintas pasar?"
     },
     options: [
-      { en: "Compare only the parameter count of both models", id: "Bandingkan hanya jumlah parameter kedua model" },
-      { en: "Track only total global token consumption per day", id: "Lacak hanya total konsumsi token global per hari" },
-      { en: "Measure task completion per language alongside cost per completed order", id: "Ukur tingkat penyelesaian tugas per bahasa bersamaan dengan biaya per pesanan tuntas" },
-      { en: "Compare only average prompt character length", id: "Bandingkan hanya rata-rata panjang karakter prompt" }
+      { en: "Compare the parameter counts of both models", id: "Bandingkan jumlah parameter kedua model" },
+      { en: "Track only total daily global token consumption", id: "Lacak hanya total konsumsi token global harian" },
+      { en: "Measure per-language task completion and cost", id: "Ukur penyelesaian tugas dan biaya per bahasa" },
+      { en: "Compare average prompt lengths across regions", id: "Bandingkan rata-rata panjang prompt lintas wilayah" }
     ],
     answer: 2,
     why: {
-      en: "High aggregate averages can mask severe failures in a specific language or market segment. Measuring per-language task completion together with business economics (cost per completed order) reveals whether the cheaper model truly succeeds across every required market.",
-      id: "Angka rata-rata global yang tinggi bisa menyembunyikan kegagalan parah di satu bahasa atau segmen. Mengukur keberhasilan per bahasa bersama biaya per kasus tuntas memastikan model benar-benar siap di seluruh pasar."
+      en: "High global averages can mask severe failures in one language or market. Measuring task completion per language together with cost per completed interaction confirms the model succeeds across every market.",
+      id: "Rata-rata global yang tinggi dapat menyembunyikan kegagalan parah di satu bahasa atau pasar. Mengukur penyelesaian tugas per bahasa bersama biaya per interaksi memastikan model siap di seluruh pasar."
     },
     wrong: [
-      { en: "Parameter count says nothing about whether the model completes Indonesian support orders accurately.", id: "Jumlah parameter tidak menunjukkan apakah model mampu menyelesaikan pesanan berbahasa Indonesia dengan baik." },
-      { en: "Global token count alone ignores whether requests in Indonesian actually succeeded.", id: "Total token global saja tidak mengukur apakah permintaan berbahasa Indonesia berhasil tuntas." },
+      { en: "Parameter count does not show whether the model completes Indonesian support requests accurately.", id: "Jumlah parameter tidak menunjukkan apakah model mampu menyelesaikan permintaan berbahasa Indonesia dengan baik." },
+      { en: "Total daily token consumption ignores whether requests in Indonesian actually succeeded.", id: "Total konsumsi token harian tidak mengukur apakah permintaan berbahasa Indonesia berhasil tuntas." },
       { en: "", id: "" },
-      { en: "Average prompt length measures input verbosity rather than cross-language quality or business outcome.", id: "Rata-rata panjang prompt hanya mengukur panjang input, bukan kualitas lintas bahasa atau hasil bisnis." }
+      { en: "Average prompt length measures input verbosity rather than cross-language quality or business outcomes.", id: "Rata-rata panjang prompt hanya mengukur panjang input, bukan kualitas lintas bahasa atau hasil bisnis." }
     ],
     keywords: [
       ["raises average global order value", "rata-rata global tinggi", "Rata-rata gabungan bisa menyembunyikan kegagalan segmen"],
-      ["fails most Indonesian customer support requests", "gagal di permintaan bahasa Indonesia", "Wajib ukur per bahasa & biaya per kasus tuntas"]
+      ["fails most Indonesian customer support requests", "gagal di permintaan bahasa Indonesia", "Wajib ukur per bahasa dan biaya per kasus tuntas"]
     ],
     tip: {
-      en: "Check performance by language/segment + cost per resolved task (never trust a single global average)",
-      id: "Nilai keberhasilan per bahasa/segmen + biaya per kasus tuntas (jangan tertipu rata-rata global)"
+      en: "Evaluate task completion per language + cost (never rely on a single global average)",
+      id: "Ukur penyelesaian tugas per bahasa + biaya (jangan hanya mengandalkan rata-rata global)"
     },
-    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
   },
   {
     id: "aq-08",
     domain: 2,
     task: "2.2",
     q: {
-      en: "A subscription streaming company introduces a GenAI retention assistant and wants a business KPI that measures the total expected revenue generated over each customer's entire multi-year relationship with the company. Which metric should leadership track?",
-      id: "Perusahaan streaming berlangganan memperkenalkan asisten retensi GenAI dan ingin KPI bisnis yang mengukur total perkiraan pendapatan sepanjang seluruh hubungan multi-tahun tiap pelanggan dengan perusahaan. Metrik mana yang harus dipantau pimpinan?"
+      en: "A subscription streaming company introduces a GenAI retention assistant and wants a business KPI that measures total expected revenue across each subscriber's entire multi-year relationship. Which metric should leadership track?",
+      id: "Perusahaan streaming berlangganan memperkenalkan asisten retensi GenAI dan menginginkan KPI bisnis yang mengukur total perkiraan pendapatan sepanjang seluruh hubungan multi-tahun tiap pelanggan. Metrik mana yang harus dipantau pimpinan?"
     },
     options: [
       { en: "One-session conversion rate", id: "Conversion rate satu sesi" },
-      { en: "Response latency in milliseconds", id: "Latensi respons dalam milidetik" },
+      { en: "Average response latency", id: "Rata-rata latensi respons" },
       { en: "Monthly average revenue per user (ARPU)", id: "Pendapatan rata-rata bulanan per pengguna (ARPU)" },
       { en: "Customer lifetime value (CLV)", id: "Customer lifetime value (CLV)" }
     ],
     answer: 3,
     why: {
-      en: "Customer lifetime value (CLV) measures the total expected revenue or value across a customer's entire relationship horizon, making it the right KPI for long-term retention initiatives.",
-      id: "Customer lifetime value (CLV) mengukur perkiraan nilai pendapatan sepanjang seluruh hubungan pelanggan, sehingga paling tepat untuk mengevaluasi strategi retensi jangka panjang."
+      en: "Customer lifetime value (CLV) measures the total expected revenue generated across a subscriber's entire relationship horizon, making it the right KPI for long-term retention initiatives.",
+      id: "Customer lifetime value (CLV) mengukur total perkiraan pendapatan sepanjang seluruh hubungan pelanggan, sehingga paling tepat untuk mengevaluasi inisiatif retensi jangka panjang."
     },
     wrong: [
-      { en: "Conversion rate measures an immediate single action (such as clicking buy) rather than multi-year relationship value.", id: "Conversion rate hanya mengukur tindakan langsung sesaat, bukan nilai hubungan pelanggan jangka panjang." },
-      { en: "Response latency is a technical performance metric, not a multi-year customer revenue KPI.", id: "Response latency adalah metrik performa teknis, bukan KPI pendapatan pelanggan." },
-      { en: "Monthly ARPU measures average revenue per user in a single month rather than cumulative value over the entire customer relationship.", id: "ARPU bulanan hanya melihat rata-rata pendapatan satu bulan, bukan nilai akumulasi sepanjang hubungan pelanggan." },
+      { en: "Conversion rate measures a single immediate action rather than multi-year relationship value.", id: "Conversion rate hanya mengukur tindakan langsung sesaat, bukan nilai hubungan jangka panjang." },
+      { en: "Average response latency is a technical performance metric, not a multi-year revenue KPI.", id: "Rata-rata latensi respons adalah metrik performa teknis, bukan KPI pendapatan jangka panjang." },
+      { en: "Monthly ARPU measures average revenue in a single month rather than cumulative value over the full relationship.", id: "ARPU bulanan hanya mengukur rata-rata pendapatan satu bulan, bukan akumulasi sepanjang hubungan pelanggan." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["total expected revenue generated over each customer's entire multi-year relationship", "nilai sepanjang hubungan pelanggan", "Nilai jangka panjang pelanggan = Customer lifetime value (CLV)"],
+      ["entire multi-year relationship", "seluruh hubungan multi-tahun", "Nilai jangka panjang pelanggan = Customer lifetime value (CLV)"],
       ["business KPI", "KPI bisnis jangka panjang", "Bedakan conversion sesaat, ARPU bulanan, dan CLV"]
     ],
     tip: {
-      en: "Immediate action → Conversion | Period average → ARPU | Entire relationship value → Customer lifetime value (CLV)",
-      id: "Aksi langsung → Conversion | Rata-rata periode → ARPU | Nilai sepanjang hubungan → CLV"
+      en: "Immediate action -> Conversion | Monthly average -> ARPU | Full relationship value -> Customer lifetime value (CLV)",
+      id: "Aksi langsung -> Conversion | Rata-rata bulanan -> ARPU | Nilai seluruh hubungan -> CLV"
     },
-    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
   },
   {
     id: "aq-09",
     domain: 2,
     task: "2.3",
     q: {
-      en: "A regulated European bank requires that all Amazon Bedrock inference processing stays strictly inside one approved AWS Region with no cross-Region routing. Which invocation choice respects this residency constraint?",
-      id: "Sebuah bank Eropa teregulasi mewajibkan seluruh pemrosesan inference Amazon Bedrock tetap berada ketat di dalam satu AWS Region yang disetujui tanpa perutean lintas Region. Pilihan pemanggilan mana yang mematuhi batasan residensi ini?"
+      en: "A regulated European bank requires all Amazon Bedrock model processing to stay strictly inside one AWS Region with no cross-Region routing. Which deployment choice meets this residency rule?",
+      id: "Sebuah bank Eropa yang teregulasi mewajibkan seluruh pemrosesan model Amazon Bedrock tetap ketat di dalam satu AWS Region tanpa perutean lintas Region. Pilihan deployment mana yang mematuhi aturan residensi ini?"
     },
     options: [
-      { en: "Use a supported in-Region invocation verified for that single approved Region", id: "Gunakan pemanggilan in-Region yang didukung dan diverifikasi khusus untuk satu Region tersebut" },
-      { en: "Use a global inference profile so requests route worldwide", id: "Gunakan global inference profile agar permintaan dirutekan ke seluruh dunia" },
-      { en: "Use a broad geographic inference profile without checking destination Regions", id: "Gunakan profil geografis luas tanpa memeriksa daftar Region tujuannya" },
-      { en: "Switch to batch inference without reviewing where processing occurs", id: "Beralih ke batch inference tanpa memeriksa lokasi pemrosesannya" }
+      { en: "Use a single-Region endpoint verified for that location", id: "Gunakan endpoint satu Region terverifikasi untuk lokasi tersebut" },
+      { en: "Use a global inference profile spanning any Region", id: "Gunakan global inference profile lintas Region mana saja" },
+      { en: "Use a geographic inference profile across multiple Regions", id: "Gunakan profil inferensi geografis lintas beberapa Region" },
+      { en: "Use batch inference without checking destination Regions", id: "Gunakan batch inference tanpa memeriksa Region tujuan" }
     ],
     answer: 0,
     why: {
-      en: "Even a geographic inference profile (such as EU or US) can route requests across multiple AWS Regions within that geography. When a strict single-Region residency rule applies, you must verify and use a supported in-Region invocation in that specific Region.",
-      id: "Profil geografis sekalipun (misalnya EU atau US) tetap dapat memproses permintaan di beberapa AWS Region dalam geografi tersebut. Jika aturan mewajibkan satu Region saja, verifikasi dan gunakan pemanggilan in-Region yang didukung pada Region tersebut."
+      en: "Even a geographic inference profile (such as EU or US) can route requests across multiple AWS Regions within that geography. Strict single-Region residency requires a supported in-Region endpoint verified for that single Region.",
+      id: "Profil inferensi geografis (seperti EU atau US) tetap dapat merutekan permintaan ke beberapa AWS Region di wilayah tersebut. Aturan ketat satu Region membutuhkan pemanggilan in-Region yang didukung dan terverifikasi pada Region tersebut."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "A global inference profile can route requests across Regions worldwide, violating the single-Region residency requirement.", id: "Global inference profile merutekan permintaan lintas Region global sehingga melanggar syarat satu Region." },
-      { en: "Geographic inference profiles still span multiple Regions within a geography, so every destination Region must be checked before accepting a single-Region mandate.", id: "Satu profil geografis tetap mencakup beberapa Region sehingga bisa melanggar syarat ketat satu Region." },
-      { en: "Batch mode changes scheduling and pricing, not single-Region processing verification.", id: "Mode batch hanya mengubah penjadwalan dan harga, tidak otomatis menjamin verifikasi satu Region." }
+      { en: "A global inference profile can route requests worldwide, violating the single-Region residency constraint.", id: "Global inference profile dapat merutekan permintaan ke seluruh dunia sehingga melanggar syarat satu Region." },
+      { en: "Geographic inference profiles span multiple Regions within a geography, which violates a strict single-Region rule.", id: "Profil geografis mencakup beberapa Region dalam satu wilayah sehingga melanggar syarat ketat satu Region." },
+      { en: "Batch inference changes execution mode and pricing rather than verifying single-Region processing.", id: "Batch inference hanya mengubah mode eksekusi dan harga, tidak menjamin verifikasi satu Region." }
     ],
     keywords: [
-      ["strictly inside one approved AWS Region", "pemrosesan wajib satu Region saja", "Cek semua Region tujuan; profil geografis bisa lintas beberapa Region"],
-      ["no cross-Region routing", "tanpa perutean lintas Region", "Pakai in-Region invocation terverifikasi"]
+      ["strictly inside one AWS Region", "ketat di dalam satu AWS Region", "Profil geografis tetap bisa lintas Region; verifikasi in-Region"],
+      ["no cross-Region routing", "tanpa perutean lintas Region", "Pakai endpoint satu Region terverifikasi"]
     ],
     tip: {
-      en: "Strict single-Region residency → Verify in-Region invocation (a geographic inference profile can still process in multiple Regions)",
-      id: "Syarat ketat satu Region → Verifikasi pemanggilan in-Region (satu profil geografis bisa mencakup beberapa Region)"
+      en: "Strict single-Region residency -> Verify in-Region endpoint (geographic inference profiles still span multiple Regions)",
+      id: "Syarat ketat satu Region -> Verifikasi endpoint in-Region (profil geografis tetap mencakup beberapa Region)"
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
   },
@@ -4697,7 +4711,7 @@ window.QUESTIONS = [
     options: [
       { en: "Amazon Bedrock prompt caching", id: "Amazon Bedrock prompt caching" },
       { en: "AgentCore short-term memory", id: "AgentCore short-term memory" },
-      { en: "Amazon Bedrock model distillation", id: "Amazon Bedrock model distillation" },
+      { en: "AgentCore Gateway", id: "AgentCore Gateway" },
       { en: "Amazon Bedrock Guardrails", id: "Amazon Bedrock Guardrails" },
       { en: "AgentCore long-term memory", id: "AgentCore long-term memory" }
     ],
@@ -4709,17 +4723,17 @@ window.QUESTIONS = [
     wrong: [
       { en: "Prompt caching speeds up repeated prompt prefixes temporarily; it does not persist user preferences across sessions.", id: "Prompt caching hanya meng-cache awalan prompt berulang sementara, bukan menyimpan preferensi lintas sesi." },
       { en: "", id: "" },
-      { en: "Model distillation trains a smaller student model from a teacher rather than storing user session history.", id: "Model distillation melatih model lebih kecil dari model besar, bukan penyimpan riwayat sesi." },
+      { en: "AgentCore Gateway exposes external APIs and Lambda functions as MCP tools rather than storing session history or user preferences.", id: "AgentCore Gateway mengekspos API dan fungsi Lambda sebagai tool MCP, bukan menyimpan riwayat sesi atau preferensi pengguna." },
       { en: "Bedrock Guardrails filters unsafe content and checks grounding rather than storing conversation memory.", id: "Bedrock Guardrails menyaring konten dan memeriksa grounding, bukan menyimpan memori percakapan." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["turns in the active chat", "giliran dalam sesi chat aktif", "Riwayat satu sesi → Short-term memory"],
-      ["seat preference next month", "preferensi saat kembali bulan depan", "Tersimpan lintas sesi → Long-term memory"]
+      ["turns in the active chat", "giliran dalam sesi chat aktif", "Riwayat satu sesi -> Short-term memory"],
+      ["seat preference next month", "preferensi saat kembali bulan depan", "Tersimpan lintas sesi -> Long-term memory"]
     ],
     tip: {
-      en: "Active session turns → AgentCore short-term memory | Cross-session preferences → AgentCore long-term memory",
-      id: "Riwayat sesi aktif → short-term memory | Preferensi lintas sesi → long-term memory"
+      en: "Active session turns -> AgentCore short-term memory | Cross-session preferences -> AgentCore long-term memory",
+      id: "Riwayat sesi aktif -> short-term memory | Preferensi lintas sesi -> long-term memory"
     },
     source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
   },
@@ -4729,7 +4743,7 @@ window.QUESTIONS = [
     task: "2.1",
     select: 2,
     q: {
-      en: "An AI agent needs to call an existing AWS Lambda refund function as an MCP tool while enforcing action permissions outside the prompt. Which Amazon Bedrock AgentCore capabilities meet these requirements? (Select TWO.)",
+      en: "An AI agent needs to call an AWS Lambda refund function as an MCP tool while enforcing action permissions outside the prompt. Which Amazon Bedrock AgentCore capabilities meet these requirements? (Select TWO.)",
       id: "Sebuah AI agent perlu memanggil fungsi refund AWS Lambda sebagai tool MCP sambil menegakkan izin aksi di luar prompt. Kapabilitas Amazon Bedrock AgentCore mana yang memenuhi syarat ini? (Pilih DUA.)"
     },
     options: [
@@ -4741,7 +4755,7 @@ window.QUESTIONS = [
     ],
     answer: [0, 2],
     why: {
-      en: "AgentCore Gateway exposes existing APIs and AWS Lambda functions as MCP tools for agents, while Policy in AgentCore checks and authorizes agent actions at the gateway independently of conversational prompts.",
+      en: "AgentCore Gateway exposes internal APIs and AWS Lambda functions as MCP tools for agents, while Policy in AgentCore checks and authorizes agent actions at the gateway independently of conversational prompts.",
       id: "AgentCore Gateway mengekspos API dan fungsi Lambda sebagai tool MCP, sedangkan Policy in AgentCore memeriksa izin tindakan di gateway secara terpisah dari instruksi percakapan."
     },
     wrong: [
@@ -4752,12 +4766,12 @@ window.QUESTIONS = [
       { en: "AgentCore Memory retains session and cross-session context rather than authorizing API actions.", id: "AgentCore Memory menyimpan konteks percakapan, bukan memberi izin eksekusi API." }
     ],
     keywords: [
-      ["AWS Lambda refund function as an MCP tool", "ekspos Lambda sebagai tool MCP", "Gerbang alat MCP → AgentCore Gateway"],
-      ["enforcing action permissions outside the prompt", "pemeriksaan izin aksi di luar prompt", "Pemeriksaan izin di gateway → Policy in AgentCore"]
+      ["AWS Lambda refund function as an MCP tool", "ekspos Lambda sebagai tool MCP", "Gerbang alat MCP -> AgentCore Gateway"],
+      ["enforcing action permissions outside the prompt", "pemeriksaan izin aksi di luar prompt", "Pemeriksaan izin di gateway -> Policy in AgentCore"]
     ],
     tip: {
-      en: "Expose Lambda as MCP tool → AgentCore Gateway | Authorize actions outside the prompt → Policy in AgentCore",
-      id: "Ekspos Lambda jadi tool MCP → AgentCore Gateway | Cek izin aksi di luar prompt → Policy in AgentCore"
+      en: "Expose Lambda as MCP tool -> AgentCore Gateway | Authorize actions outside the prompt -> Policy in AgentCore",
+      id: "Ekspos Lambda jadi tool MCP -> AgentCore Gateway | Cek izin aksi di luar prompt -> Policy in AgentCore"
     },
     source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
   },
@@ -4767,35 +4781,35 @@ window.QUESTIONS = [
     task: "2.3",
     select: 2,
     q: {
-      en: "A media company is budgeting monthly Amazon Bedrock spend for an overnight job that summarizes deferrable articles stored in Amazon S3. Which cost and execution practices align with AWS guidance? (Select TWO.)",
-      id: "Sebuah perusahaan media menganggarkan biaya bulanan Amazon Bedrock untuk pekerjaan malam yang meringkas artikel di Amazon S3 yang boleh menunggu. Praktik biaya dan eksekusi mana yang sesuai panduan AWS? (Pilih DUA.)"
+      en: "A media company is budgeting monthly Amazon Bedrock spend for an overnight job that summarizes non-urgent news stories in Amazon S3. Which cost and execution practices follow AWS guidance? (Select TWO.)",
+      id: "Sebuah perusahaan media menganggarkan biaya bulanan Amazon Bedrock untuk pekerjaan malam yang meringkas berita non-mendesak di Amazon S3. Praktik biaya dan eksekusi mana yang mengikuti panduan AWS? (Pilih DUA.)"
     },
     options: [
-      { en: "Budget monthly spend using only the maximum output limit", id: "Hitung anggaran bulanan hanya dari batas output maksimum" },
-      { en: "Estimate input and output tokens separately from observed lengths", id: "Estimasi token masuk dan keluar terpisah dari panjang aktual" },
-      { en: "Buy Provisioned Throughput to guarantee fixed per-request latency", id: "Beli Provisioned Throughput demi jaminan latensi tetap per permintaan" },
-      { en: "Use Amazon Bedrock batch inference for deferrable S3 articles", id: "Gunakan Amazon Bedrock batch inference untuk artikel S3 yang bisa menunggu" },
-      { en: "Use a geographic inference profile for strict single-Region residency", id: "Gunakan profil inferensi geografis untuk syarat ketat satu Region" }
+      { en: "Budget spend using only the maximum output token limit", id: "Hitung anggaran hanya dari batas output token maksimum" },
+      { en: "Estimate input and output tokens separately from typical lengths", id: "Estimasi token masuk dan keluar terpisah dari panjang tipikal" },
+      { en: "Buy Provisioned Throughput for a fixed per-request latency SLA", id: "Beli Provisioned Throughput demi jaminan latensi tetap per permintaan" },
+      { en: "Run asynchronous batch inference for offline S3 workloads", id: "Jalankan batch inference asinkron untuk beban S3 offline" },
+      { en: "Use a geographic inference profile for strict single-Region rules", id: "Gunakan profil inferensi geografis untuk aturan ketat satu Region" }
     ],
     answer: [1, 3],
     why: {
-      en: "Text models in Bedrock bill input and output tokens at separate rates—so budgets should use observed lengths for both—and Batch inference handles deferrable bulk S3 workloads efficiently.",
-      id: "Model teks Bedrock memisahkan tarif token masuk dan keluar sehingga anggaran perlu dihitung dari panjang aktual keduanya, dan Batch inference cocok untuk beban massal S3 yang boleh menunggu."
+      en: "Text models in Amazon Bedrock bill input and output tokens at separate rates, so budgets should use typical observed lengths for both, and Batch inference handles non-urgent bulk S3 workloads at lower cost.",
+      id: "Model teks Amazon Bedrock memisahkan tarif input dan output token sehingga anggaran perlu dihitung dari panjang tipikal keduanya, dan Batch inference menangani beban massal S3 non-mendesak dengan biaya lebih hemat."
     },
     wrong: [
-      { en: "Maximum output tokens is only a ceiling and ignores separate input-token rates and observed response lengths.", id: "Batas output maksimum hanyalah plafon, mengabaikan tarif input token dan panjang jawaban aktual." },
+      { en: "Maximum output tokens is only a ceiling and ignores separate input-token rates and typical response lengths.", id: "Batas output maksimum hanyalah plafon dan mengabaikan tarif input token serta panjang jawaban aktual." },
       { en: "", id: "" },
-      { en: "Provisioned Throughput purchases model throughput capacity rather than a fixed per-request latency guarantee.", id: "Provisioned Throughput menyediakan kapasitas throughput, bukan jaminan latensi tetap per permintaan." },
+      { en: "Provisioned Throughput reserves throughput capacity rather than guaranteeing a fixed per-request latency SLA.", id: "Provisioned Throughput memesan kapasitas throughput, bukan menjamin SLA latensi tetap per permintaan." },
       { en: "", id: "" },
-      { en: "Geographic inference profiles can route processing across multiple Regions, which can violate single-Region rules.", id: "Profil geografis dapat merutekan proses ke beberapa Region sehingga berisiko melanggar syarat satu Region." }
+      { en: "Geographic inference profiles can route processing across multiple Regions, violating strict single-Region rules.", id: "Profil geografis dapat merutekan proses ke beberapa Region sehingga melanggar aturan ketat satu Region." }
     ],
     keywords: [
-      ["budgeting monthly Amazon Bedrock spend", "hitung anggaran token Bedrock", "Pisahkan estimasi input & output dari panjang aktual"],
-      ["deferrable articles stored in Amazon S3", "artikel S3 yang boleh menunggu", "Beban offline massal → Batch inference"]
+      ["budgeting monthly Amazon Bedrock spend", "menganggarkan biaya Bedrock", "Pisahkan estimasi input dan output token"],
+      ["non-urgent news stories in Amazon S3", "berita non-mendesak di S3", "Beban offline massal -> Batch inference"]
     ],
     tip: {
-      en: "Token budgeting → separate input & output using observed lengths | Deferrable S3 bulk job → Bedrock batch inference",
-      id: "Anggaran token → pisahkan input & output pakai panjang aktual | Pekerjaan S3 bisa menunggu → Batch inference"
+      en: "Token budgeting -> separate input and output from typical lengths | Non-urgent S3 bulk job -> Batch inference",
+      id: "Anggaran token -> pisahkan input dan output dari panjang tipikal | Beban S3 non-mendesak -> Batch inference"
     },
     source: "https://aws.amazon.com/bedrock/pricing/"
   },
