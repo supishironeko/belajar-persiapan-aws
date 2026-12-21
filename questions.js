@@ -3174,9 +3174,9 @@ window.QUESTIONS = [
       id: "Sebuah bank memakai model ML untuk membantu meninjau pengajuan pinjaman. Regulator mewajibkan petugas kredit menunjukkan faktor input pemohon mana yang paling memengaruhi skor individu tersebut. Kapabilitas Responsible AI mana yang menjawab kebutuhan ini?"
     },
     options: [
-      { en: "Prompt caching for repeated text", id: "Prompt caching untuk teks berulang" },
-      { en: "Model distillation into smaller weights", id: "Model distillation ke bobot lebih kecil" },
-      { en: "Automated synthetic data generation", id: "Pembuatan data sintetis otomatis" },
+      { en: "Toxicity filtering of outputs", id: "Penyaringan toxicity pada output" },
+      { en: "Redaction of personal data", id: "Penyensoran data pribadi" },
+      { en: "Robustness testing with noisy data", id: "Pengujian robustness dengan data berisik" },
       { en: "Feature-level model explainability", id: "Explainability model tingkat fitur" }
     ],
     answer: 3,
@@ -3185,9 +3185,9 @@ window.QUESTIONS = [
       id: "Explainability model (seperti metode kontribusi fitur lokal di Amazon SageMaker AI / Clarify) menunjukkan seberapa besar tiap input pemohon memengaruhi prediksi tertentu. Ingat bahwa atribusi fitur menjelaskan perilaku model, tetapi tidak otomatis membuktikan hubungan sebab-akibat."
     },
     wrong: [
-      { en: "Prompt caching reuses repeated prompt prefixes for latency and cost savings rather than explaining loan score inputs.", id: "Prompt caching hanya meng-cache awalan prompt berulang, bukan menjelaskan kontribusi input skor pinjaman." },
-      { en: "Model distillation compresses a large teacher model into a smaller student model rather than explaining individual predictions.", id: "Model distillation melatih model kecil dari model besar, bukan menjelaskan prediksi individu." },
-      { en: "Synthetic data generation creates artificial training samples rather than showing which applicant inputs influenced a loan score.", id: "Pembuatan data sintetis menghasilkan data latih tambahan, bukan menunjukkan pengaruh input pemohon pada skor." },
+      { en: "Toxicity filtering blocks harmful language, but it does not explain how a score was reached.", id: "Penyaringan toxicity memblokir bahasa berbahaya, tetapi tidak menjelaskan asal sebuah skor." },
+      { en: "Redaction protects private information, but it does not show which inputs influenced the score.", id: "Penyensoran melindungi data pribadi, tetapi tidak menunjukkan input mana yang memengaruhi skor." },
+      { en: "Robustness testing checks behavior on unusual inputs, not the reasons behind one applicant's score.", id: "Pengujian robustness memeriksa perilaku pada input yang tidak biasa, bukan alasan di balik skor satu pemohon." },
       { en: "", id: "" }
     ],
     keywords: [
@@ -3281,8 +3281,8 @@ window.QUESTIONS = [
     options: [
       { en: "Toxicity, mitigated with Bedrock Guardrails content filters", id: "Toxicity, dimitigasi dengan content filters Bedrock Guardrails" },
       { en: "Hallucination, mitigated using Bedrock Guardrails contextual grounding checks", id: "Hallucination, dimitigasi memakai contextual grounding check di Bedrock Guardrails" },
-      { en: "Intellectual property infringement, mitigated using Bedrock Prompt Caching", id: "Pelanggaran hak cipta (IP), dimitigasi memakai Bedrock Prompt Caching" },
-      { en: "Overfitting, mitigated using Bedrock Provisioned Throughput", id: "Overfitting, dimitigasi memakai Bedrock Provisioned Throughput" }
+      { en: "Privacy exposure, mitigated with Bedrock Guardrails sensitive information filters", id: "Kebocoran privasi, dimitigasi dengan sensitive information filters Bedrock Guardrails" },
+      { en: "Off-topic replies, mitigated with Bedrock Guardrails denied topics", id: "Jawaban melenceng, dimitigasi dengan denied topics Bedrock Guardrails" }
     ],
     answer: 0,
     why: {
@@ -3292,8 +3292,8 @@ window.QUESTIONS = [
     wrong: [
       { en: "", id: "" },
       { en: "Hallucination involves fabricating false facts not grounded in a source document, rather than generating insults, profanity, or hate speech.", id: "Hallucination adalah mengarang fakta palsu yang tak ada di sumber, bukan menghasilkan hinaan, kata kasar, atau ujaran kebencian." },
-      { en: "Prompt Caching reuses repeated prompt prefixes for lower latency and cost; it does not filter toxic speech or handle copyright infringement.", id: "Prompt Caching hanya menyimpan cache prefix prompt untuk hemat biaya/latensi, tidak memfilter ujaran kasar maupun pelanggaran hak cipta." },
-      { en: "Provisioned Throughput reserves dedicated inference capacity and has nothing to do with overfitting or blocking abusive language.", id: "Provisioned Throughput adalah reservasi kapasitas inference dan tidak terkait dengan overfitting maupun pemblokiran ujaran kasar." }
+      { en: "Sensitive information filters mask or block personal data such as phone numbers, not insults or hate speech.", id: "Sensitive information filters menyamarkan atau memblokir data pribadi seperti nomor telepon, bukan hinaan atau ujaran kebencian." },
+      { en: "Denied topics block chosen subjects such as investment advice; abusive language is handled by content filters.", id: "Denied topics memblokir topik tertentu seperti saran investasi; bahasa kasar ditangani oleh content filters." }
     ],
     keywords: [
       ["insults, profanity, or hate speech", "hinaan, kata kotor, ujaran kebencian", "Bahasa kasar/kebencian = Toxicity"],
@@ -3314,9 +3314,9 @@ window.QUESTIONS = [
       id: "Sebuah model pengenalan suara meraih akurasi keseluruhan 94%. Saat engineer memeriksa akurasi secara terpisah menurut kelompok usia dan aksen daerah, akurasi turun menjadi 68% bagi penutur lansia yang kurang terwakili di data latih. Praktik evaluasi mana yang mengungkap kesenjangan ini?"
     },
     options: [
-      { en: "Prompt caching on test inputs", id: "Prompt caching pada input uji" },
+      { en: "Data drift monitoring", id: "Pemantauan data drift" },
       { en: "Overall perplexity scoring", id: "Penilaian perplexity keseluruhan" },
-      { en: "Raising inference temperature", id: "Menaikkan temperature inference" },
+      { en: "Cross-validation on all records", id: "Cross-validation pada seluruh data" },
       { en: "Demographic subgroup analysis", id: "Subgroup analysis demografis" }
     ],
     answer: 3,
@@ -3325,9 +3325,9 @@ window.QUESTIONS = [
       id: "Akurasi keseluruhan sering menyembunyikan kesenjangan keadilan pada kelompok kurang terwakili. Subgroup analysis demografis memecah evaluasi akurasi dan galat secara terpisah per irisan (seperti usia dan aksen) agar ketimpangan terdeteksi."
     },
     wrong: [
-      { en: "Prompt caching optimizes repeated prompt prefixes for latency and cost rather than auditing fairness across user groups.", id: "Prompt caching hanya menghemat latensi dan biaya awalan prompt berulang, bukan mengevaluasi keadilan antar kelompok." },
+      { en: "Data drift monitoring compares live inputs with training data over time; it does not compare accuracy between user groups.", id: "Pemantauan data drift membandingkan input live dengan data latih dari waktu ke waktu, bukan membandingkan akurasi antar kelompok pengguna." },
       { en: "Overall perplexity reports one combined language fluency score and hides disparities just like aggregate accuracy.", id: "Perplexity keseluruhan hanya memberi satu skor gabungan sehingga tetap menyembunyikan ketimpangan antar kelompok." },
-      { en: "Raising inference temperature increases token sampling randomness rather than diagnosing demographic accuracy gaps.", id: "Menaikkan temperature menambah keacakan sampling token, bukan mendiagnosis kesenjangan akurasi demografis." },
+      { en: "Cross-validation estimates overall performance on different data splits, so a weak result for one group can still be averaged away.", id: "Cross-validation memperkirakan performa keseluruhan di beberapa pembagian data, sehingga hasil buruk pada satu kelompok bisa tertutup rata-rata." },
       { en: "", id: "" }
     ],
     keywords: [
@@ -4467,10 +4467,10 @@ window.QUESTIONS = [
       id: "Chatbot RAG layanan pelanggan menerima pertanyaan tentang lama pengiriman internasional, tetapi membalas dengan mengutip akurat kebijakan pengembalian 30 hari dari buku panduan yang diambil. Pada contextual grounding check Amazon Bedrock Guardrails, skor mana yang seharusnya turun?"
     },
     options: [
-      { en: "Model throughput", id: "Throughput model" },
-      { en: "Training label balance", id: "Keseimbangan label training" },
+      { en: "Toxicity", id: "Toxicity" },
+      { en: "Prompt attack", id: "Prompt attack" },
       { en: "Relevance", id: "Relevance" },
-      { en: "Grounding solely because the answer is off topic", id: "Grounding semata-mata karena jawabannya melenceng" }
+      { en: "Grounding", id: "Grounding" }
     ],
     answer: 2,
     why: {
@@ -4478,10 +4478,10 @@ window.QUESTIONS = [
       id: "Contextual grounding di Bedrock Guardrails menilai dua hal terpisah: Grounding memeriksa dukungan bukti di sumber, sedangkan Relevance memeriksa apakah jawaban benar-benar menjawab pertanyaan pengguna. Kutipan refund didukung sumber, tetapi melenceng dari pertanyaan pengiriman sehingga skor Relevance yang turun."
     },
     wrong: [
-      { en: "Model throughput measures token processing capacity, not whether an answer addresses the user's question.", id: "Throughput mengukur kapasitas pemrosesan token, bukan kesesuaian jawaban dengan pertanyaan." },
-      { en: "Training label balance is a dataset preparation property, not a Bedrock Guardrails contextual grounding check score.", id: "Keseimbangan label adalah sifat dataset latih, bukan skor pemeriksaan contextual grounding." },
+      { en: "Toxicity is about harmful language and is handled by content filters. The refund quote is polite.", id: "Toxicity menyangkut bahasa berbahaya dan ditangani content filters. Kutipan refund ini sopan." },
+      { en: "Prompt attack detection looks for attempts to override instructions, not for answers that miss the question.", id: "Deteksi prompt attack mencari upaya menimpa instruksi, bukan jawaban yang tidak sesuai pertanyaan." },
       { en: "", id: "" },
-      { en: "Grounding specifically checks factual support in the provided source passage—here the quote accurately reflects the handbook, so Relevance (not grounding) flags the off-topic reply.", id: "Grounding khusus memeriksa apakah isi jawaban didukung sumber—kutipan di sini akurat sesuai buku panduan, jadi yang menangkap jawaban melenceng adalah Relevance." }
+      { en: "Grounding checks whether the answer is supported by the source. The quote matches the handbook, so this score stays high.", id: "Grounding memeriksa apakah jawaban didukung sumber. Kutipan ini sesuai buku panduan, jadi skornya tetap tinggi." }
     ],
     keywords: [
       ["accurately quoting the company's 30-day refund policy", "kutipan didukung sumber", "Didukung sumber = Grounding tinggi"],
