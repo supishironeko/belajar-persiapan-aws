@@ -1565,7 +1565,17 @@
         '<div class="study-actions">' +
           '<a class="study-btn primary" data-study-continue href="' + firstTaskHref + '">Lanjutkan belajar</a>' +
           '<a class="study-btn" href="#latihan">Latihan soal</a>' +
+          '<a class="study-btn" href="#simulasi">Simulasi ujian</a>' +
         '</div>' +
+      '</section>' +
+      '<section class="study-guide-section" aria-labelledby="study-guide-heading-' + esc(track.key) + '">' +
+        '<h2 class="study-section-label" id="study-guide-heading-' + esc(track.key) + '">Cara belajar yang disarankan</h2>' +
+        '<ol class="study-guide-list">' +
+          '<li><b>Baca bab &amp; tandai paham</b> — baca materi per bab, lalu klik <i>Tandai sudah paham</i> di setiap topik.</li>' +
+          '<li><b>Latihan soal per topik</b> — uji pemahaman lewat <a href="#latihan">Latihan soal</a> dan fokus ke topik yang masih keliru.</li>' +
+          '<li><b>Kartu ulang harian &amp; beda tipis</b> — ulang <a href="#kartu">Kartu ulang</a> tiap hari dan latih pasangan <a href="#beda-tipis">Beda tipis</a> biar konsep mirip tidak tertukar.</li>' +
+          '<li><b>Simulasi ujian saat siap</b> — coba 65 soal dalam 90 menit di <a href="#simulasi">Simulasi ujian</a>, lalu cek peta kelemahan di <a href="#kemajuan">Kemajuan</a>.</li>' +
+        '</ol>' +
       '</section>' +
     '</div>';
   }
