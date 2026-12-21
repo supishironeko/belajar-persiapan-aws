@@ -3868,33 +3868,33 @@ window.CLF_QUESTIONS = [
     task: '1.3',
     source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html',
     q: {
-      en: 'In an AWS CAF migration, one team trains staff on cloud skills while another builds a standardized multi-account landing environment. Which AWS CAF perspectives cover these two workstreams?',
-      id: 'Dalam migrasi AWS CAF, satu tim melatih staf tentang keterampilan cloud sementara tim lain membangun landing environment multi-akun yang terstandar. Perspektif AWS CAF mana yang mencakup kedua pekerjaan ini?'
+      en: 'Which AWS CAF perspective helps ensure that cloud services are delivered at a level that meets business needs?',
+      id: 'Perspektif AWS CAF mana yang membantu memastikan layanan cloud berjalan pada tingkat yang memenuhi kebutuhan bisnis?'
     },
     options: [
-      { en: 'Business and Governance', id: 'Business dan Governance' },
-      { en: 'Governance and Operations', id: 'Governance dan Operations' },
-      { en: 'People and Platform', id: 'People dan Platform' },
-      { en: 'Business and Operations', id: 'Business dan Operations' }
+      { en: 'Governance', id: 'Governance' },
+      { en: 'People', id: 'People' },
+      { en: 'Operations', id: 'Operations' },
+      { en: 'Platform', id: 'Platform' }
     ],
     answer: 2,
     why: {
-      en: 'The People perspective focuses on workforce readiness, culture, and closing skills gaps, while the Platform perspective builds the enterprise-grade technical foundation such as multi-account landing zones.',
-      id: 'Perspektif People fokus pada kesiapan SDM, budaya, dan pelatihan, sedangkan perspektif Platform membangun fondasi teknis seperti landing environment multi-akun.'
+      en: 'The Operations perspective covers running cloud workloads day to day, including monitoring, incident management, and availability, so that services meet the needs of the business.',
+      id: 'Perspektif Operations mencakup pengelolaan beban kerja cloud sehari-hari, termasuk pemantauan, penanganan insiden, dan ketersediaan, supaya layanan memenuhi kebutuhan bisnis.'
     },
     wrong: [
-      { en: 'Business aligns cloud investments with business value and Governance orchestrates compliance, risk, and financial controls.', id: 'Business menyelaraskan nilai bisnis dan Governance mengatur tata kelola, risiko, serta kontrol keuangan.' },
-      { en: 'Operations focuses on day-to-day workload health and observability rather than closing staff training gaps or building the landing platform.', id: 'Operations fokus menjaga kesehatan operasional harian, bukan pelatihan SDM dan arsitektur fondasi teknis.' },
+      { en: 'Governance manages cloud initiatives, benefits, and risk rather than daily service delivery.', id: 'Governance mengatur inisiatif cloud, manfaat, dan risiko, bukan penyediaan layanan sehari-hari.' },
+      { en: 'People focuses on culture, leadership, and workforce skills.', id: 'People berfokus pada budaya, kepemimpinan, dan keterampilan karyawan.' },
       { en: '', id: '' },
-      { en: 'Business and Operations do not cover workforce skills development or platform architecture foundations.', id: 'Business dan Operations tidak mencakup pengembangan keahlian SDM maupun pembangunan fondasi teknis.' }
+      { en: 'Platform focuses on building the cloud environment and modernizing workloads rather than operating them.', id: 'Platform berfokus membangun lingkungan cloud dan memodernisasi beban kerja, bukan mengoperasikannya.' }
     ],
     keywords: [
-      ['trains staff on cloud skills', 'melatih staf tentang keterampilan cloud', 'Pelatihan dan SDM -> People perspective'],
-      ['standardized multi-account landing environment', 'landing environment multi-akun terstandar', 'Fondasi teknis -> Platform perspective']
+      ['cloud services are delivered at a level', 'layanan cloud berjalan pada tingkat', 'Menjalankan layanan sehari-hari -> Operations'],
+      ['meets business needs', 'memenuhi kebutuhan bisnis', 'Tingkat layanan sesuai kebutuhan -> Operations']
     ],
     tip: {
-      en: 'CAF skills/training -> People | Technical landing foundation -> Platform',
-      id: 'CAF pelatihan SDM -> People | Fondasi teknis landing zone -> Platform'
+      en: 'CAF running and supporting services -> Operations | Skills -> People | Building the environment -> Platform',
+      id: 'CAF menjalankan layanan -> Operations | Keterampilan -> People | Membangun lingkungan -> Platform'
     }
   },
   {
