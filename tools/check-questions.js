@@ -20,7 +20,10 @@ const REWRITTEN_SOURCE_IDS = [
   'd3-30', 'd3-31', 'd3-32', 'aq-10', 'aq-12', 'aq-13', 'aq-m06', 'aq-m07', 'aq-m08', 'aq-m09',
   // Domain 4
   'd4-02', 'd4-04', 'd4-07', 'd4-08', 'd4-10', 'd4-11', 'd4-12', 'd4-13', 'd4-14', 'd4-15',
-  'd4-16', 'aq-17', 'aq-m10', 'aq-m11'
+  'd4-16', 'aq-17', 'aq-m10', 'aq-m11',
+  // Domain 5
+  'd5-02', 'd5-04', 'd5-06', 'd5-14', 'd5-07', 'd5-09', 'd5-10', 'd5-12', 'd5-13', 'd5-15',
+  'd5-16', 'aq-18', 'aq-19', 'aq-20', 'aq-m12'
 ];
 
 // Commented allowlist for documented style-checker false positives only.

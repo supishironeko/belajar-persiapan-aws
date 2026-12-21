@@ -3447,34 +3447,35 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.1",
     q: {
-      en: "An ML engineering team needs to ensure that an automated training job on Amazon SageMaker AI can read ONLY one specific Amazon S3 bucket—nothing else—and that all training files stored in S3 are encrypted at rest using customer-controlled encryption keys. Which two AWS services should they combine?",
-      id: "Tim ML engineering perlu memastikan job training otomatis di Amazon SageMaker AI hanya bisa membaca SATU bucket Amazon S3 tertentu—tidak yang lain—dan semua file training di S3 terenkripsi saat disimpan (at rest) memakai kunci enkripsi yang dikelola pelanggan. Dua layanan AWS mana yang harus digabungkan?"
+      en: "An ML team wants a SageMaker AI training job to read only one Amazon S3 bucket and encrypt all stored training files with customer-managed keys. Which two AWS services should they combine?",
+      id: "Tim ML ingin job pelatihan SageMaker AI hanya bisa membaca satu bucket Amazon S3 tertentu dan mengenkripsi semua file pelatihan yang tersimpan dengan kunci yang dikelola pelanggan. Dua layanan AWS mana yang harus digabungkan?"
     },
     options: [
-      { en: "AWS Certificate Manager (ACM) and Amazon GuardDuty", id: "AWS Certificate Manager (ACM) dan Amazon GuardDuty" },
+      { en: "Amazon Inspector and AWS Config", id: "Amazon Inspector dan AWS Config" },
       { en: "AWS Secrets Manager and AWS CloudTrail", id: "AWS Secrets Manager dan AWS CloudTrail" },
-      { en: "Amazon Macie and AWS Shield", id: "Amazon Macie dan AWS Shield" },
-      { en: "AWS IAM (least-privilege role) and AWS KMS", id: "AWS IAM (role least-privilege) dan AWS KMS" }
+      { en: "Amazon Macie and AWS Artifact", id: "Amazon Macie dan AWS Artifact" },
+      { en: "AWS IAM and AWS KMS", id: "AWS IAM dan AWS KMS" }
     ],
     answer: 3,
     why: {
-      en: "AWS IAM enforces least-privilege access by assigning the SageMaker job a role scoped strictly to that single S3 bucket, while AWS Key Management Service (AWS KMS) creates and manages customer-controlled encryption keys for encryption at rest.",
-      id: "AWS IAM menerapkan prinsip least privilege dengan memberi role yang hanya boleh membaca satu bucket S3 tersebut, sementara AWS KMS mengelola kunci enkripsi untuk mengamankan data at rest."
+      en: "AWS IAM enforces least-privilege access by assigning a role scoped strictly to that single S3 bucket, while AWS Key Management Service (AWS KMS) creates and manages customer-managed keys for encrypting stored training files at rest.",
+      id: "AWS IAM menerapkan akses least privilege dengan role yang dibatasi ketat ke satu bucket S3 tersebut, sedangkan AWS Key Management Service (AWS KMS) mengelola kunci enkripsi milik pelanggan untuk melindungi data at rest."
     },
     wrong: [
-      { en: "ACM manages TLS/SSL certificates for encryption in transit (not S3 keys at rest), and GuardDuty detects account threats rather than enforcing least-privilege S3 bucket access.", id: "ACM mengelola sertifikat TLS/SSL untuk enkripsi in transit (bukan kunci enkripsi S3 at rest), dan GuardDuty mendeteksi ancaman bukan membatasi izin bucket." },
-      { en: "Secrets Manager stores and rotates credentials like passwords/API keys (not S3 encryption keys), and CloudTrail logs API calls rather than enforcing IAM bucket permissions.", id: "Secrets Manager menyimpan/merotasi password & API key (bukan kunci enkripsi S3), dan CloudTrail hanya mencatat log API bukan membatasi izin akses." },
-      { en: "Macie discovers sensitive PII in S3 buckets and AWS Shield protects against DDoS attacks; neither scopes SageMaker S3 access nor manages customer-controlled encryption keys.", id: "Macie menemukan PII di S3 dan Shield melindungi dari DDoS; keduanya tidak mengatur role akses S3 atau kunci enkripsi at rest." },
+      { en: "Amazon Inspector scans compute workloads for software vulnerabilities and AWS Config tracks resource configuration history rather than scoping S3 permissions or managing encryption keys.", id: "Amazon Inspector memindai kerentanan software dan AWS Config melacak konfigurasi resource, bukan membatasi akses S3 atau mengelola kunci enkripsi." },
+      { en: "AWS Secrets Manager rotates credentials like passwords and CloudTrail logs API activity rather than enforcing least-privilege S3 roles and managing encryption keys at rest.", id: "AWS Secrets Manager merotasi kredensial dan CloudTrail mencatat log API, bukan mengatur role S3 atau kunci enkripsi at rest." },
+      { en: "Amazon Macie discovers sensitive PII in S3 buckets and AWS Artifact provides AWS compliance reports rather than granting least-privilege access or managing encryption keys.", id: "Amazon Macie memindai PII di S3 dan AWS Artifact menyediakan laporan kepatuhan AWS, bukan mengatur izin akses atau kunci enkripsi." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["read ONLY one specific Amazon S3 bucket", "akses seminimal mungkin (least privilege)", "Kontrol akses minimal = AWS IAM"],
-      ["encrypted at rest using customer-controlled encryption keys", "enkripsi at rest dengan kunci terkontrol", "Kelola kunci enkripsi = AWS KMS"]
+      ["read only one Amazon S3 bucket", "hanya membaca satu bucket S3", "Prinsip least privilege -> AWS IAM"],
+      ["encrypt all stored training files with customer-managed keys", "enkripsi data at rest dengan kunci pelanggan", "Manajemen kunci enkripsi -> AWS KMS"]
     ],
     tip: {
-      en: "Least-privilege access → AWS IAM; Manage encryption keys at rest → AWS KMS",
-      id: "Akses seminimal mungkin → IAM; Kelola kunci enkripsi → KMS"
-    }
+      en: "Least-privilege access -> AWS IAM; Customer-managed encryption keys at rest -> AWS KMS",
+      id: "Akses seminimal mungkin -> AWS IAM; Kunci enkripsi data at rest -> AWS KMS"
+    },
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
   },
   {
     id: "d5-03",
@@ -3515,35 +3516,35 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.1",
     q: {
-      en: "A regulated hospital runs an AI application inside an Amazon VPC and invokes Amazon Bedrock APIs. Strict security policy forbids any API traffic containing patient notes from traversing the public internet. Which AWS networking feature keeps Bedrock traffic strictly on the private AWS network?",
-      id: "Rumah sakit yang diawasi regulasi ketat menjalankan aplikasi AI di dalam Amazon VPC dan memanggil API Amazon Bedrock. Kebijakan keamanan melarang keras traffic API yang berisi catatan pasien melewati internet publik. Fitur jaringan AWS mana yang menjaga traffic Bedrock tetap lewat jaringan privat AWS?"
+      en: "A hospital runs an AI application inside an Amazon VPC and sends patient notes to Amazon Bedrock. Security policy forbids this traffic from crossing the public internet. Which AWS networking feature keeps traffic on the private AWS network?",
+      id: "Sebuah rumah sakit menjalankan aplikasi AI di dalam Amazon VPC dan mengirim catatan pasien ke Amazon Bedrock. Kebijakan keamanan melarang traffic ini melintasi internet publik. Fitur jaringan AWS mana yang menjaga traffic tetap berada di jaringan privat AWS?"
     },
     options: [
-      { en: "AWS PrivateLink (VPC interface endpoint)", id: "AWS PrivateLink (VPC interface endpoint)" },
-      { en: "An Internet Gateway", id: "Internet Gateway" },
-      { en: "A NAT Gateway", id: "NAT Gateway" },
-      { en: "VPC Peering", id: "VPC Peering" }
+      { en: "AWS PrivateLink", id: "AWS PrivateLink" },
+      { en: "Internet Gateway", id: "Internet Gateway" },
+      { en: "NAT Gateway", id: "NAT Gateway" },
+      { en: "Amazon CloudFront", id: "Amazon CloudFront" }
     ],
     answer: 0,
     why: {
-      en: "AWS PrivateLink lets applications inside an Amazon VPC connect privately to supported AWS services like Amazon Bedrock via a VPC interface endpoint so traffic never leaves the Amazon network or crosses the public internet.",
-      id: "AWS PrivateLink (lewat VPC interface endpoint) memungkinkan aplikasi di dalam VPC terhubung ke Amazon Bedrock secara privat penuh tanpa pernah melewati internet publik."
+      en: "AWS PrivateLink connects an Amazon VPC privately to supported AWS services such as Amazon Bedrock via a VPC interface endpoint so traffic never traverses the public internet.",
+      id: "AWS PrivateLink menghubungkan Amazon VPC secara privat ke layanan AWS seperti Amazon Bedrock melalui VPC interface endpoint sehingga traffic tidak pernah melintasi internet publik."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "An Internet Gateway explicitly routes VPC traffic onto the public internet, violating the hospital's policy.", id: "Internet Gateway justru menghubungkan VPC ke internet publik, melanggar kebijakan rumah sakit." },
-      { en: "A NAT Gateway lets instances in private subnets initiate outbound traffic to the public internet, so Bedrock API calls would still traverse the public internet.", id: "NAT Gateway memungkinkan subnet privat mengirim traffic keluar ke internet publik, sehingga panggilan Bedrock tetap melewati internet publik." },
-      { en: "VPC Peering privately connects two customer VPCs to each other, rather than providing a private endpoint from a VPC to an AWS-managed service API like Amazon Bedrock.", id: "VPC Peering menghubungkan dua VPC secara privat, bukan menyediakan endpoint privat dari VPC ke layanan AWS seperti Amazon Bedrock." }
+      { en: "An Internet Gateway routes VPC traffic onto the public internet, violating the hospital's privacy policy.", id: "Internet Gateway merutekan traffic VPC ke internet publik, melanggar kebijakan privasi rumah sakit." },
+      { en: "A NAT Gateway allows private subnets to initiate outbound traffic over the public internet rather than keeping Bedrock traffic private.", id: "NAT Gateway memungkinkan subnet privat mengirim traffic keluar lewat internet publik, bukan menjaganya di jaringan privat." },
+      { en: "Amazon CloudFront is a global content delivery network for public edge caching rather than a private VPC connection to Amazon Bedrock.", id: "Amazon CloudFront adalah jaringan distribusi konten global di edge, bukan koneksi privat dari VPC ke Amazon Bedrock." }
     ],
     keywords: [
-      ["inside an Amazon VPC", "di dalam VPC", "Koneksi dari VPC ke layanan AWS"],
-      ["from traversing the public internet", "melewati internet publik", "Larangan lewat internet → AWS PrivateLink"],
-      ["private AWS network", "jaringan privat AWS", "Koneksi privat tanpa internet = AWS PrivateLink"]
+      ["inside an Amazon VPC", "di dalam Amazon VPC", "Koneksi dari VPC ke layanan AWS"],
+      ["forbids this traffic from crossing the public internet", "melarang traffic melewati internet publik", "Koneksi privat tanpa internet = AWS PrivateLink"]
     ],
     tip: {
-      en: "Private VPC connection to Bedrock/AWS services with no public internet → AWS PrivateLink",
-      id: "Koneksi privat dari VPC ke Bedrock tanpa internet publik → AWS PrivateLink"
-    }
+      en: "Private VPC connection to Amazon Bedrock without public internet -> AWS PrivateLink",
+      id: "Koneksi privat VPC ke Amazon Bedrock tanpa internet publik -> AWS PrivateLink"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
   },
   {
     id: "d5-05",
@@ -3585,103 +3586,105 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.1",
     q: {
-      en: "An enterprise deploys autonomous customer-service AI agents into production. Security architects must ensure every agent has a verified identity, accesses downstream CRM tools strictly on behalf of the signed-in user, and obeys centrally enforced authorization boundaries on which actions it can execute. Which AWS capabilities are specifically built for securing agents this way?",
-      id: "Perusahaan men-deploy AI agent layanan pelanggan otonom ke produksi. Arsitek keamanan wajib memastikan setiap agent punya identitas terverifikasi, mengakses tool CRM hanya atas nama user yang sedang login, dan mematuhi batas otorisasi terpusat soal aksi apa yang boleh dijalankan. Fitur AWS mana yang khusus dibuat untuk mengamankan agent seperti ini?"
+      en: "An enterprise deploys autonomous AI agents to production. Security requires verified agent credentials, delegated access to CRM tools on behalf of signed-in users, and central rules restricting permitted actions. Which AWS capabilities secure agents this way?",
+      id: "Sebuah perusahaan men-deploy AI agent otonom ke produksi. Tim keamanan mewajibkan kredensial agent terverifikasi, akses delegasi ke tool CRM atas nama pengguna yang login, dan aturan terpusat yang membatasi aksi yang diizinkan. Kapabilitas AWS mana yang mengamankan agent dengan cara ini?"
     },
     options: [
-      { en: "Amazon Bedrock Guardrails and Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Guardrails dan Amazon Bedrock Knowledge Bases" },
-      { en: "Amazon Bedrock AgentCore Identity and Policy in AgentCore", id: "Amazon Bedrock AgentCore Identity dan Policy in AgentCore" },
-      { en: "Amazon Bedrock Prompt Management and Amazon Bedrock Model Evaluation", id: "Amazon Bedrock Prompt Management dan Amazon Bedrock Model Evaluation" },
+      { en: "Amazon Bedrock Guardrails and Knowledge Bases", id: "Amazon Bedrock Guardrails dan Knowledge Bases" },
+      { en: "AgentCore Identity and Policy in AgentCore", id: "AgentCore Identity dan Policy in AgentCore" },
+      { en: "Bedrock Prompt Management and Model Evaluation", id: "Bedrock Prompt Management dan Model Evaluation" },
       { en: "Amazon Macie and AWS Artifact", id: "Amazon Macie dan AWS Artifact" }
     ],
     answer: 1,
     why: {
-      en: "Amazon Bedrock AgentCore Identity manages secure agent identities and delegated user/tool credentials, while Policy in AgentCore enforces fine-grained boundaries governing which tools and actions an agent is permitted to perform.",
-      id: "Amazon Bedrock AgentCore Identity mengatur identitas agent serta akses atas nama user ke tools, sementara Policy in AgentCore menegakkan aturan izin terpusat tentang aksi apa saja yang boleh dilakukan agent."
+      en: "Amazon Bedrock AgentCore Identity manages verified agent identities and delegated user credentials for downstream tools, while Policy in AgentCore centrally enforces boundaries on which actions an agent may execute.",
+      id: "Amazon Bedrock AgentCore Identity mengelola identitas agent terverifikasi dan kredensial delegasi pengguna ke tool, sedangkan Policy in AgentCore menegakkan batas aturan terpusat atas aksi yang boleh dijalankan agent."
     },
     wrong: [
-      { en: "Bedrock Guardrails filters harmful text/PII and Knowledge Bases manages RAG document retrieval; neither issues verified agent identities or enforces delegated CRM tool authorization boundaries.", id: "Bedrock Guardrails memfilter teks berbahaya/PII dan Knowledge Bases mengelola RAG; keduanya tidak mengatur identitas agent atau batas otorisasi aksi CRM." },
+      { en: "Bedrock Guardrails filters harmful text and PII while Knowledge Bases handles RAG retrieval; neither manages agent identities or delegated CRM action boundaries.", id: "Bedrock Guardrails menyaring teks berbahaya/PII dan Knowledge Bases mengelola RAG, bukan identitas agent atau batas aksi CRM." },
       { en: "", id: "" },
-      { en: "Prompt Management versions prompt templates and Model Evaluation benchmarks model quality, rather than securing agent identities and downstream tool action boundaries.", id: "Prompt Management memberi versi prompt dan Model Evaluation menilai kualitas model, bukan mengatur identitas agent dan izin aksi tool." },
-      { en: "Macie scans S3 buckets for PII and Artifact provides AWS compliance reports, rather than governing runtime AI agent identities and authorized actions.", id: "Macie memindai PII di S3 dan Artifact menyediakan laporan compliance AWS, bukan mengamankan identitas dan otorisasi aksi AI agent." }
+      { en: "Prompt Management versions prompt templates and Model Evaluation scores model quality rather than enforcing agent credentials and action rules.", id: "Prompt Management memberi versi templat prompt dan Model Evaluation menilai kualitas model, bukan kredensial dan aturan aksi agent." },
+      { en: "Amazon Macie scans S3 buckets for PII and AWS Artifact provides compliance reports rather than securing runtime AI agent identities and permissions.", id: "Amazon Macie memindai PII di S3 dan AWS Artifact menyediakan laporan kepatuhan, bukan mengamankan identitas dan izin AI agent." }
     ],
     keywords: [
-      ["autonomous customer-service AI agents", "AI agent otonom", "Keamanan khusus agent di produksi → Bedrock AgentCore"],
-      ["verified identity", "identitas terverifikasi", "AgentCore Identity"],
-      ["centrally enforced authorization boundaries", "batas izin aksi terpusat", "Policy in AgentCore"]
+      ["verified agent credentials, delegated access", "kredensial agent terverifikasi dan akses delegasi", "Identitas agent -> AgentCore Identity"],
+      ["central rules restricting permitted actions", "aturan terpusat membatasi aksi", "Otorisasi aksi -> Policy in AgentCore"]
     ],
     tip: {
-      en: "Secure AI agent identity & action authorization boundaries → Bedrock AgentCore Identity & Policy",
-      id: "Atur identitas & batas izin aksi AI agent → Bedrock AgentCore Identity & Policy"
-    }
+      en: "Verified agent credentials + delegated user access + central action rules -> AgentCore Identity and Policy in AgentCore",
+      id: "Kredensial agent + akses delegasi + batas aksi terpusat -> AgentCore Identity dan Policy in AgentCore"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
   },
   {
     id: "d5-14",
     domain: 5,
     task: "5.1",
     q: {
-      en: "A generative AI agent calls third-party weather and payment APIs that require API keys and database passwords. Security policy prohibits hard-coding credentials in source code and requires automatic periodic credential rotation. Which AWS service should store and rotate these credentials?",
-      id: "Sebuah AI agent memanggil API pihak ketiga yang membutuhkan API key dan password database. Kebijakan keamanan melarang keras menyimpan kredensial di dalam kode sumber dan mewajibkan rotasi kredensial otomatis secara berkala. Layanan AWS mana yang harus dipakai untuk menyimpan dan merotasi kredensial ini?"
+      en: "An AI application connects to external payment services and databases that require private credentials. Security policy prohibits storing credentials inside application files and requires automatic periodic rotation. Which AWS service should manage these credentials?",
+      id: "Sebuah aplikasi AI terhubung ke layanan pembayaran eksternal dan database yang memerlukan kredensial rahasia. Kebijakan keamanan melarang penyimpanan kredensial di dalam file aplikasi dan mewajibkan rotasi berkala otomatis. Layanan AWS mana yang harus mengelola kredensial ini?"
     },
     options: [
       { en: "AWS Secrets Manager", id: "AWS Secrets Manager" },
       { en: "AWS Key Management Service (AWS KMS)", id: "AWS Key Management Service (AWS KMS)" },
-      { en: "AWS Certificate Manager (ACM)", id: "AWS Certificate Manager (ACM)" },
+      { en: "Amazon Macie", id: "Amazon Macie" },
       { en: "AWS Identity and Access Management (IAM)", id: "AWS Identity and Access Management (IAM)" }
     ],
     answer: 0,
     why: {
-      en: "AWS Secrets Manager securely encrypts, stores, retrieves, and automatically rotates sensitive credentials such as database passwords and third-party API keys without hard-coding them into application code.",
-      id: "AWS Secrets Manager menyimpan, mengenkripsi, dan otomatis merotasi password database maupun API key secara aman sehingga tidak perlu pernah ditulis langsung (hard-code) di dalam kode."
+      en: "AWS Secrets Manager securely encrypts, stores, retrieves, and automatically rotates sensitive credentials such as database passwords and external service keys without embedding them in application code.",
+      id: "AWS Secrets Manager mengenkripsi, menyimpan, mengambil, dan otomatis merotasi kredensial rahasia seperti kata sandi database dan kunci layanan eksternal tanpa menyimpannya di kode aplikasi."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "AWS KMS creates and manages cryptographic encryption keys for encrypting data, rather than storing and automatically rotating database passwords and third-party API keys.", id: "AWS KMS mengelola kunci kriptografi untuk mengenkripsi data, bukan menyimpan dan merotasi otomatis password database serta API key pihak ketiga." },
-      { en: "AWS Certificate Manager provisions and renews SSL/TLS certificates for encrypted HTTPS traffic, not storing or rotating API keys and database passwords.", id: "AWS Certificate Manager mengelola sertifikat SSL/TLS untuk koneksi HTTPS, bukan menyimpan dan merotasi API key atau password database." },
-      { en: "AWS IAM controls users, roles, and permissions for AWS resources, rather than acting as a secret vault that stores and rotates third-party API keys and database passwords.", id: "AWS IAM mengatur user, role, dan izin akses resource AWS, bukan brankas untuk menyimpan dan merotasi API key eksternal serta password database." }
+      { en: "AWS KMS manages cryptographic keys for encrypting data rather than storing and rotating database passwords or external service credentials.", id: "AWS KMS mengelola kunci kriptografi untuk enkripsi data, bukan menyimpan dan merotasi kata sandi database." },
+      { en: "Amazon Macie discovers sensitive PII inside Amazon S3 buckets rather than acting as a credential vault with automatic rotation.", id: "Amazon Macie menemukan PII di bucket S3, bukan brankas kredensial dengan rotasi otomatis." },
+      { en: "AWS IAM controls AWS user and role permissions rather than storing and rotating third-party payment credentials or database passwords.", id: "AWS IAM mengatur izin pengguna dan role AWS, bukan menyimpan dan merotasi kredensial eksternal serta kata sandi database." }
     ],
     keywords: [
-      ["API keys and database passwords", "API key & password database", "Kredensial rahasia → AWS Secrets Manager"],
-      ["automatic periodic credential rotation", "rotasi kredensial otomatis", "Fitur andalan AWS Secrets Manager"]
+      ["prohibits storing credentials inside application files", "larangan menyimpan kredensial di file aplikasi", "Brankas kredensial aman -> AWS Secrets Manager"],
+      ["automatic periodic rotation", "rotasi berkala otomatis", "Fitur inti AWS Secrets Manager"]
     ],
     tip: {
-      en: "Store and automatically rotate API keys & database passwords → AWS Secrets Manager",
-      id: "Simpan & rotasi otomatis API key / password → AWS Secrets Manager"
-    }
+      en: "Store and automatically rotate passwords and external credentials -> AWS Secrets Manager",
+      id: "Simpan dan rotasi otomatis kata sandi serta kredensial -> AWS Secrets Manager"
+    },
+    source: "https://aws.amazon.com/secrets-manager/"
   },
   {
     id: "d5-07",
     domain: 5,
     task: "5.2",
     q: {
-      en: "A security analyst notices an unexpected spike in Amazon Bedrock API calls overnight and needs an audit trail showing exactly WHICH IAM user or role invoked the API, at what timestamp, and from which source IP address. Which AWS service provides this audit log?",
-      id: "Seorang security analyst melihat lonjakan tak terduga panggilan API Amazon Bedrock semalam dan butuh jejak audit yang menunjukkan persis user atau role IAM MANA yang memanggil API tersebut, jam berapa, dan dari alamat IP mana. Layanan AWS mana yang menyediakan log audit ini?"
+      en: "A security analyst notices an unexpected spike in Amazon Bedrock usage overnight and needs an audit trail showing which user or role performed each action and when. Which AWS service provides this record?",
+      id: "Seorang analis keamanan melihat lonjakan tak terduga pada pemakaian Amazon Bedrock semalam dan memerlukan jejak audit yang menunjukkan pengguna atau role mana yang melakukan setiap tindakan serta waktunya. Layanan AWS mana yang menyediakan catatan ini?"
     },
     options: [
-      { en: "Amazon CloudWatch Alarms", id: "Amazon CloudWatch Alarms" },
+      { en: "Amazon CloudWatch", id: "Amazon CloudWatch" },
       { en: "AWS Trusted Advisor", id: "AWS Trusted Advisor" },
       { en: "AWS CloudTrail", id: "AWS CloudTrail" },
       { en: "Amazon Inspector", id: "Amazon Inspector" }
     ],
     answer: 2,
     why: {
-      en: "AWS CloudTrail records an audit trail of AWS API calls and account activity, capturing who (IAM user/role) performed which action, when it happened, and from which IP address.",
-      id: "AWS CloudTrail mencatat log audit semua panggilan API di akun AWS—menunjukkan siapa (user/role IAM), memanggil API apa, kapan, dan dari IP mana."
+      en: "AWS CloudTrail records an audit trail of AWS account activity, capturing which IAM user or role performed an action, when it happened, and where the request originated.",
+      id: "AWS CloudTrail mencatat jejak audit aktivitas akun AWS, termasuk pengguna atau role IAM mana yang melakukan tindakan, kapan terjadi, dan dari mana asalnya."
     },
     wrong: [
-      { en: "Amazon CloudWatch monitors performance metrics, application logs, and alarms, whereas CloudTrail tracks API governance/who-did-what audit events.", id: "Amazon CloudWatch memantau metrik performa, log aplikasi, dan alarm, bukan jejak audit 'siapa memanggil API apa'." },
-      { en: "AWS Trusted Advisor gives best-practice recommendations on cost, security, and performance, not API call logs.", id: "AWS Trusted Advisor memberi rekomendasi best practice, bukan log panggilan API." },
+      { en: "Amazon CloudWatch monitors performance metrics, logs, and alarms rather than providing a governance audit trail of who invoked each AWS action.", id: "Amazon CloudWatch memantau metrik performa, log, dan alarm, bukan jejak audit tata kelola tentang siapa melakukan tindakan AWS." },
+      { en: "AWS Trusted Advisor gives best-practice recommendations across cost, security, and performance rather than logging user activity.", id: "AWS Trusted Advisor memberi rekomendasi best practice, bukan catatan aktivitas pengguna." },
       { en: "", id: "" },
-      { en: "Amazon Inspector scans compute workloads for software vulnerabilities rather than logging API callers.", id: "Amazon Inspector memindai kerentanan software, bukan mencatat pemanggil API." }
+      { en: "Amazon Inspector scans compute workloads for software vulnerabilities rather than recording account activity audit trails.", id: "Amazon Inspector memindai kerentanan software di beban kerja compute, bukan merekam jejak audit aktivitas akun." }
     ],
     keywords: [
-      ["WHICH IAM user or role invoked the API", "siapa memanggil API apa", "Who did what di AWS = AWS CloudTrail"],
-      ["audit trail", "jejak audit API", "Fungsi utama AWS CloudTrail"]
+      ["which user or role performed each action and when", "siapa melakukan tindakan apa dan kapan", "Audit aktivitas akun = AWS CloudTrail"],
+      ["audit trail", "jejak audit", "Fungsi utama AWS CloudTrail"]
     ],
     tip: {
-      en: "Who made an AWS API call, when, and from where → AWS CloudTrail (metrics/alarms → CloudWatch)",
-      id: "Siapa memanggil API apa & kapan → AWS CloudTrail (metrik/alarm → CloudWatch)"
-    }
+      en: "Audit trail of who performed an AWS action and when -> AWS CloudTrail (metrics/alarms -> CloudWatch)",
+      id: "Jejak audit siapa melakukan tindakan AWS dan kapan -> AWS CloudTrail (metrik/alarm -> CloudWatch)"
+    },
+    source: "https://aws.amazon.com/cloudtrail/"
   },
   {
     id: "d5-08",
@@ -3722,8 +3725,8 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.2",
     q: {
-      en: "A governance team wants continuous automated tracking of AWS resource configurations—such as recording historical changes to Amazon S3 training buckets and immediately flagging if any bucket loses encryption or becomes publicly readable. Which AWS service should they enable?",
-      id: "Tim tata kelola ingin pelacakan otomatis terus-menerus atas konfigurasi resource AWS—seperti merekam riwayat perubahan bucket training Amazon S3 dan langsung menandai jika ada bucket yang enkripsinya mati atau berubah jadi publik. Layanan AWS mana yang harus diaktifkan?"
+      en: "A governance team wants continuous automated tracking of AWS resource settings, recording historical changes to Amazon S3 training buckets and flagging whenever a bucket loses encryption or becomes publicly readable. Which AWS service should they enable?",
+      id: "Tim tata kelola menginginkan pelacakan otomatis terus-menerus atas pengaturan resource AWS, merekam riwayat perubahan bucket pelatihan Amazon S3, serta menandai bila enkripsi bucket dimatikan atau menjadi publik. Layanan AWS mana yang harus diaktifkan?"
     },
     options: [
       { en: "AWS CloudTrail", id: "AWS CloudTrail" },
@@ -3733,57 +3736,59 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "AWS Config continuously records AWS resource configurations and their change history, evaluating them against desired compliance rules (like enforcing S3 bucket encryption and blocking public access).",
-      id: "AWS Config secara terus-menerus merekam konfigurasi resource AWS beserta riwayat perubahannya dan mengevaluasi apakah masih sesuai aturan kepatuhan (misalnya wajib enkripsi & tidak publik)."
+      en: "AWS Config continuously records AWS resource settings and their change history, evaluating them against compliance rules such as requiring S3 encryption and blocking public access.",
+      id: "AWS Config terus merekam pengaturan resource AWS beserta riwayat perubahannya dan mengevaluasinya terhadap aturan kepatuhan seperti kewajiban enkripsi S3 dan pemblokiran akses publik."
     },
     wrong: [
-      { en: "AWS CloudTrail logs who called which AWS API and when, rather than maintaining resource configuration snapshots and continuously evaluating S3 encryption/public-access compliance rules.", id: "AWS CloudTrail mencatat siapa memanggil API apa dan kapan, bukan melacak riwayat konfigurasi resource dan mengevaluasi aturan kepatuhan bucket secara terus-menerus." },
+      { en: "AWS CloudTrail logs who called which AWS action rather than maintaining resource state histories and continuously checking bucket compliance rules.", id: "AWS CloudTrail mencatat siapa memanggil tindakan AWS, bukan melacak riwayat pengaturan resource dan mengevaluasi aturan kepatuhan." },
       { en: "", id: "" },
-      { en: "Amazon CloudWatch collects operational metrics, application logs, and alarms, rather than recording resource configuration histories and compliance rules.", id: "Amazon CloudWatch memantau metrik performa, log, dan alarm, bukan merekam riwayat konfigurasi resource dan aturan kepatuhan." },
-      { en: "AWS Artifact provides downloadable AWS compliance certification reports (such as SOC and ISO), rather than monitoring configuration drift in your S3 buckets.", id: "AWS Artifact untuk mengunduh laporan compliance resmi AWS (SOC/ISO), bukan melacak perubahan konfigurasi bucket S3 milikmu." }
+      { en: "Amazon CloudWatch collects operational metrics, logs, and alarms rather than tracking resource state history against compliance rules.", id: "Amazon CloudWatch mengumpulkan metrik performa, log, dan alarm, bukan riwayat pengaturan resource dan aturan kepatuhan." },
+      { en: "AWS Artifact provides downloadable AWS compliance reports rather than monitoring changes in your S3 buckets.", id: "AWS Artifact menyediakan laporan kepatuhan resmi AWS, bukan memantau perubahan pada bucket S3 milikmu." }
     ],
     keywords: [
-      ["continuous automated tracking of AWS resource configurations", "rekam & cek konfigurasi resource AWS", "Track konfigurasi resource = AWS Config"],
-      ["recording historical changes", "riwayat perubahan konfigurasi", "Ciri khas AWS Config"]
+      ["continuous automated tracking of AWS resource settings", "pelacakan otomatis pengaturan resource AWS", "Lacak pengaturan resource = AWS Config"],
+      ["recording historical changes", "merekam riwayat perubahan", "Fungsi utama AWS Config"]
     ],
     tip: {
-      en: "Track & evaluate AWS resource configuration changes over time → AWS Config",
-      id: "Rekam & cek kepatuhan konfigurasi resource AWS → AWS Config"
-    }
+      en: "Record and evaluate AWS resource setting changes over time -> AWS Config",
+      id: "Rekam dan evaluasi perubahan pengaturan resource AWS -> AWS Config"
+    },
+    source: "https://aws.amazon.com/config/"
   },
   {
     id: "d5-10",
     domain: 5,
     task: "5.2",
     q: {
-      en: "An ML platform team self-hosts custom model-serving containers on Amazon EKS and Amazon EC2. The security team needs automated, continuous vulnerability scanning of the OS packages, container images, and software libraries for known CVEs and unintended network exposure. Which AWS service is purpose-built for this?",
-      id: "Tim platform ML melakukan self-host container model di Amazon EKS dan Amazon EC2. Tim keamanan butuh pemindaian kerentanan otomatis terus-menerus pada paket OS, image container, dan library software untuk mendeteksi CVE yang dikenal serta paparan jaringan yang tak disengaja. Layanan AWS mana yang khusus dibuat untuk ini?"
+      en: "An ML team hosts custom model containers on Amazon EKS and Amazon EC2 and wants continuous automated scanning for known software vulnerabilities across compute workloads. Which AWS service meets this requirement?",
+      id: "Tim ML menghosting container model khusus di Amazon EKS dan Amazon EC2 serta menginginkan pemindaian otomatis berkelanjutan untuk kerentanan software yang dikenal di seluruh beban kerja compute. Layanan AWS mana yang memenuhi kebutuhan ini?"
     },
     options: [
-      { en: "Amazon GuardDuty", id: "Amazon GuardDuty" },
+      { en: "AWS CloudTrail", id: "AWS CloudTrail" },
       { en: "Amazon Macie", id: "Amazon Macie" },
       { en: "Amazon Inspector", id: "Amazon Inspector" },
-      { en: "Amazon Detective", id: "Amazon Detective" }
+      { en: "AWS Secrets Manager", id: "AWS Secrets Manager" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Inspector is an automated vulnerability management service that continuously scans Amazon EC2 instances, container images (ECR), and Lambda functions for known software vulnerabilities (CVEs) and unintended network exposure.",
-      id: "Amazon Inspector adalah layanan manajemen kerentanan otomatis yang terus memindai instance EC2, container image, dan fungsi Lambda untuk menemukan celah keamanan software (CVE) dan paparan jaringan."
+      en: "Amazon Inspector is an automated vulnerability management service that continuously scans Amazon EC2 instances, container images, and AWS Lambda functions for known software vulnerabilities and unintended network exposure.",
+      id: "Amazon Inspector adalah layanan manajemen kerentanan otomatis yang terus memindai instance Amazon EC2, image container, dan fungsi AWS Lambda untuk menemukan kerentanan software dan paparan jaringan."
     },
     wrong: [
-      { en: "Amazon GuardDuty detects active runtime and account threats (such as compromised credentials or unusual network behavior) from logs, rather than scanning OS packages and container images for known CVEs.", id: "Amazon GuardDuty mendeteksi ancaman aktif dari log akun/jaringan, bukan memindai paket OS dan container image untuk celah CVE." },
-      { en: "Amazon Macie discovers sensitive data and PII inside Amazon S3 buckets, not scanning EC2 or container images for software CVEs.", id: "Amazon Macie menemukan data sensitif/PII di bucket Amazon S3, bukan memindai kerentanan CVE di EC2 atau container." },
+      { en: "AWS CloudTrail records account API activity logs rather than scanning compute instances and containers for software vulnerabilities.", id: "AWS CloudTrail mencatat log aktivitas akun, bukan memindai instance dan container untuk kerentanan software." },
+      { en: "Amazon Macie discovers sensitive data and PII stored in Amazon S3 buckets rather than scanning compute workloads for software flaws.", id: "Amazon Macie menemukan data sensitif/PII di Amazon S3, bukan memindai beban kerja compute untuk celah software." },
       { en: "", id: "" },
-      { en: "Amazon Detective helps analysts visually investigate the root cause of security findings rather than performing automated CVE vulnerability scans.", id: "Amazon Detective membantu menginvestigasi akar masalah temuan keamanan, bukan melakukan scan kerentanan CVE otomatis." }
+      { en: "AWS Secrets Manager stores and rotates credentials rather than scanning EC2 instances and containers for vulnerabilities.", id: "AWS Secrets Manager menyimpan dan merotasi kredensial, bukan memindai kerentanan di EC2 dan container." }
     ],
     keywords: [
-      ["continuous vulnerability scanning", "scan kerentanan otomatis", "Vulnerability scanning = Amazon Inspector"],
-      ["known CVEs and unintended network exposure", "CVE software dan paparan jaringan", "Fungsi inti Amazon Inspector"]
+      ["continuous automated scanning", "pemindaian otomatis berkelanjutan", "Pemindaian kerentanan terkelola = Amazon Inspector"],
+      ["known software vulnerabilities", "kerentanan software yang dikenal", "Fungsi inti Amazon Inspector"]
     ],
     tip: {
-      en: "Automated software CVE & network vulnerability scanning (EC2, containers, Lambda) → Amazon Inspector",
-      id: "Scan kerentanan software (CVE) otomatis di EC2/container → Amazon Inspector"
-    }
+      en: "Continuous automated software vulnerability scanning for EC2, containers, and Lambda -> Amazon Inspector",
+      id: "Pemindaian kerentanan software otomatis di EC2, container, dan Lambda -> Amazon Inspector"
+    },
+    source: "https://aws.amazon.com/inspector/"
   },
   {
     id: "d5-11",
@@ -3824,136 +3829,140 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.2",
     q: {
-      en: "A CISO wants a structured AWS governance framework to evaluate how the company's security responsibilities expand across five levels—from using consumer AI apps (Scope 1) and enterprise AI apps (Scope 2), to building with pre-trained models (Scope 3), fine-tuned models (Scope 4), and self-trained models from scratch (Scope 5). Which framework is this?",
-      id: "Seorang CISO ingin framework tata kelola AWS yang terstruktur untuk menilai bagaimana tanggung jawab keamanan perusahaan meluas di lima level—mulai dari memakai aplikasi AI konsumen (Scope 1) dan aplikasi enterprise (Scope 2), hingga memakai model pre-trained (Scope 3), fine-tuned (Scope 4), sampai melatih model sendiri dari nol (Scope 5). Framework mana ini?"
+      en: "A risk leader wants an AWS framework showing how customer protection duties expand across five levels, from consumer AI apps (Scope 1) and enterprise apps (Scope 2) to fine-tuned (Scope 4) and self-trained models (Scope 5). Which framework is this?",
+      id: "Seorang pimpinan risiko menginginkan framework AWS yang menunjukkan bagaimana tanggung jawab perlindungan pelanggan meluas di lima tingkatan, dari aplikasi AI konsumen (Scope 1) dan aplikasi enterprise (Scope 2) hingga model fine-tuned (Scope 4) dan model yang dilatih sendiri (Scope 5). Framework mana ini?"
     },
     options: [
-      { en: "AWS Well-Architected Framework", id: "AWS Well-Architected Framework" },
+      { en: "AWS Well-Architected Machine Learning Lens", id: "AWS Well-Architected Machine Learning Lens" },
       { en: "AWS Generative AI Security Scoping Matrix", id: "AWS Generative AI Security Scoping Matrix" },
       { en: "AWS Shared Responsibility Model", id: "AWS Shared Responsibility Model" },
       { en: "AWS Cloud Adoption Framework (AWS CAF)", id: "AWS Cloud Adoption Framework (AWS CAF)" }
     ],
     answer: 1,
     why: {
-      en: "The AWS Generative AI Security Scoping Matrix categorizes generative AI deployments into 5 scopes (1: consumer app, 2: enterprise app, 3: pre-trained model, 4: fine-tuned model, 5: self-trained model), clarifying that as the scope increases, customer security ownership and governance obligations grow.",
-      id: "AWS Generative AI Security Scoping Matrix membagi penggunaan GenAI menjadi 5 scope (1 consumer app → 2 enterprise app → 3 pre-trained → 4 fine-tuned → 5 self-trained). Semakin tinggi levelnya, semakin besar tanggung jawab keamanan yang harus kamu pegang."
+      en: "The AWS Generative AI Security Scoping Matrix divides generative AI usage into five scopes (consumer app, enterprise app, pre-trained model, fine-tuned model, and self-trained model), clarifying how customer security ownership grows at higher scopes.",
+      id: "AWS Generative AI Security Scoping Matrix membagi adopsi generative AI menjadi lima scope (aplikasi konsumen, aplikasi enterprise, model pre-trained, model fine-tuned, dan model dilatih sendiri), memperjelas bertambahnya tanggung jawab keamanan pelanggan pada scope lebih tinggi."
     },
     wrong: [
-      { en: "The AWS Well-Architected Framework provides general cloud architecture best practices across six pillars (security, reliability, cost, etc.), rather than the 5-scope GenAI deployment matrix.", id: "AWS Well-Architected Framework adalah panduan best practice arsitektur cloud umum dalam 6 pilar, bukan matriks 5 scope keamanan GenAI." },
+      { en: "The Well-Architected Machine Learning Lens provides ML architecture best practices rather than the five-scope GenAI deployment responsibility matrix.", id: "Well-Architected Machine Learning Lens memberi panduan arsitektur ML, bukan matriks 5 scope tanggung jawab GenAI." },
       { en: "", id: "" },
-      { en: "The AWS Shared Responsibility Model broadly separates AWS's 'of the cloud' duties from the customer's 'in the cloud' duties, rather than categorizing GenAI adoption into Scopes 1 through 5.", id: "AWS Shared Responsibility Model membagi tanggung jawab umum AWS vs pelanggan secara luas, bukan membaginya ke 5 scope GenAI dari consumer app hingga self-trained model." },
-      { en: "AWS CAF guides broad organizational cloud migration and transformation readiness across business and governance perspectives, not a 5-scope GenAI security matrix.", id: "AWS CAF memandu kesiapan migrasi cloud organisasi secara menyeluruh, bukan matriks 5 level tanggung jawab keamanan GenAI." }
+      { en: "The AWS Shared Responsibility Model separates AWS and customer cloud duties broadly rather than categorizing GenAI adoption into Scopes 1 through 5.", id: "AWS Shared Responsibility Model membagi tanggung jawab cloud secara umum, bukan membaginya ke Scope 1 sampai 5." },
+      { en: "AWS CAF guides broad cloud transformation readiness across organizational perspectives rather than a five-scope GenAI security matrix.", id: "AWS CAF memandu kesiapan transformasi cloud organisasi, bukan matriks 5 tingkatan keamanan GenAI." }
     ],
     keywords: [
-      ["five levels—from using consumer AI apps (Scope 1)", "5 level tanggung jawab GenAI", "5 Scope tanggung jawab = Generative AI Security Scoping Matrix"],
-      ["self-trained models from scratch (Scope 5)", "sampai melatih model sendiri (Scope 5)", "Makin tinggi scope, makin besar tanggung jawab keamananmu"]
+      ["expand across five levels", "meluas di lima tingkatan", "Matriks 5 scope GenAI = Generative AI Security Scoping Matrix"],
+      ["self-trained models (Scope 5)", "model yang dilatih sendiri (Scope 5)", "Scope makin tinggi -> tanggung jawab keamanan makin besar"]
     ],
     tip: {
-      en: "5 levels of GenAI security ownership (Consumer → Enterprise → Pre-trained → Fine-tuned → Self-trained) → Generative AI Security Scoping Matrix",
-      id: "5 level tanggung jawab keamanan GenAI → Generative AI Security Scoping Matrix"
-    }
+      en: "5 GenAI ownership scopes (Consumer -> Enterprise -> Pre-trained -> Fine-tuned -> Self-trained) -> Generative AI Security Scoping Matrix",
+      id: "5 tingkatan kepemilikan GenAI (Scope 1 sampai 5) -> Generative AI Security Scoping Matrix"
+    },
+    source: "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
   },
   {
     id: "d5-13",
     domain: 5,
     task: "5.2",
     q: {
-      en: "A regulated financial firm already uses an existing AWS Audit Manager deployment to map internal account evidence to PCI-DSS and GDPR, and now wants a separate AWS service that inspects its environment and provides automated best-practice checks across cost optimization, security, performance, fault tolerance, service quotas, and operational excellence. Which AWS service provides those best-practice checks?",
-      id: "Perusahaan keuangan teregulasi sudah memakai deployment AWS Audit Manager lama untuk mengumpulkan bukti audit internal PCI-DSS dan GDPR, dan kini butuh layanan AWS terpisah yang memeriksa lingkungannya serta memberi rekomendasi best practice otomatis di bidang biaya, keamanan, performa, fault tolerance, service quotas, dan operational excellence. Layanan AWS mana yang menyediakan pemeriksaan best practice tersebut?"
+      en: "A financial firm running AI workloads on AWS wants an automated service that inspects its environment and recommends best-practice improvements across cost, security, performance, and service quotas. Which AWS service fits BEST?",
+      id: "Sebuah perusahaan keuangan yang menjalankan beban kerja AI di AWS menginginkan layanan otomatis yang memeriksa lingkungannya dan merekomendasikan perbaikan best practice untuk biaya, keamanan, performa, dan kuota layanan. Layanan AWS mana yang PALING sesuai?"
     },
     options: [
       { en: "AWS Artifact", id: "AWS Artifact" },
       { en: "AWS CloudTrail", id: "AWS CloudTrail" },
       { en: "AWS Trusted Advisor", id: "AWS Trusted Advisor" },
-      { en: "Amazon Inspector", id: "Amazon Inspector" }
+      { en: "AWS Secrets Manager", id: "AWS Secrets Manager" }
     ],
     answer: 2,
     why: {
-      en: "AWS Trusted Advisor inspects your AWS environment and provides automated best-practice checks across six categories (cost optimization, performance, security, fault tolerance, service quotas, and operational excellence). Note: AWS Audit Manager is in maintenance (existing users continue), and AWS Artifact only provides AWS's own third-party compliance reports—never substituting as an automatic internal evidence collector.",
-      id: "AWS Trusted Advisor memeriksa lingkungan AWS-mu dan memberi rekomendasi best practice otomatis di 6 kategori (biaya, performa, keamanan, fault tolerance, kuota layanan, operational excellence). Catatan: Audit Manager berstatus maintenance (khusus pelanggan lama), sedangkan AWS Artifact hanya menyediakan laporan kepatuhan milik AWS dan bukan pengumpul bukti internal otomatis."
+      en: "AWS Trusted Advisor continuously inspects your AWS environment and provides automated best-practice checks and recommendations across cost optimization, performance, security, fault tolerance, service quotas, and operational excellence.",
+      id: "AWS Trusted Advisor memeriksa lingkungan AWS secara otomatis dan memberikan rekomendasi best practice pada kategori optimasi biaya, performa, keamanan, fault tolerance, kuota layanan, dan operational excellence."
     },
     wrong: [
-      { en: "AWS Artifact provides AWS's own downloadable third-party compliance reports (such as SOC and ISO) and agreements—it does not inspect your account for best-practice gaps or collect internal evidence.", id: "AWS Artifact hanya menyediakan laporan kepatuhan resmi milik AWS (SOC, ISO) dan perjanjian, bukan pemeriksa best practice akunmu maupun pengumpul bukti internal." },
-      { en: "AWS CloudTrail logs API activity for governance and auditing rather than issuing automated best-practice checks across cost and security.", id: "AWS CloudTrail mencatat log panggilan API untuk audit, bukan memberi saran best practice biaya dan keamanan." },
+      { en: "AWS Artifact provides downloadable third-party AWS compliance reports (such as SOC and ISO) rather than inspecting your account for best-practice recommendations.", id: "AWS Artifact menyediakan laporan kepatuhan resmi AWS (SOC, ISO), bukan memeriksa akunmu untuk rekomendasi best practice." },
+      { en: "AWS CloudTrail logs account API activity for auditing rather than issuing best-practice optimization recommendations.", id: "AWS CloudTrail mencatat log aktivitas akun untuk audit, bukan memberi saran best practice." },
       { en: "", id: "" },
-      { en: "Amazon Inspector scans compute workloads for software vulnerabilities (CVEs) and unintended network exposure, rather than providing six-category cost, quota, and operational best-practice checks.", id: "Amazon Inspector memindai kerentanan software (CVE) dan paparan jaringan, bukan pemeriksaan best practice 6 kategori termasuk biaya dan kuota layanan." }
+      { en: "AWS Secrets Manager stores and rotates credentials rather than evaluating account cost, security, and quota best practices.", id: "AWS Secrets Manager menyimpan dan merotasi kredensial, bukan memeriksa best practice biaya, keamanan, dan kuota." }
     ],
     keywords: [
-      ["existing AWS Audit Manager deployment", "Audit Manager yang sudah ada", "Audit Manager khusus pelanggan lama; Artifact hanya laporan AWS"],
-      ["automated best-practice checks across cost optimization, security, performance", "pemeriksaan best practice 6 kategori", "Rekomendasi best practice = AWS Trusted Advisor"]
+      ["inspects its environment and recommends best-practice improvements", "memeriksa lingkungan dan merekomendasikan best practice", "Rekomendasi best practice AWS = AWS Trusted Advisor"],
+      ["cost, security, performance, and service quotas", "biaya, keamanan, performa, dan kuota layanan", "Kategori pemeriksaan AWS Trusted Advisor"]
     ],
     tip: {
-      en: "Automated 6-category best-practice checks → AWS Trusted Advisor (AWS reports → Artifact; existing internal evidence → Audit Manager, maintenance)",
-      id: "Saran best practice 6 kategori → Trusted Advisor (Laporan AWS → Artifact; bukti internal lama → Audit Manager khusus pelanggan lama)"
-    }
+      en: "Automated best-practice checks across cost, security, performance, and quotas -> AWS Trusted Advisor",
+      id: "Pemeriksaan best practice otomatis untuk biaya, keamanan, performa, dan kuota -> AWS Trusted Advisor"
+    },
+    source: "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
   },
   {
     id: "d5-15",
     domain: 5,
     task: "5.1",
     q: {
-      en: "An application security team is performing a threat model for a new customer-facing LLM agent that queries databases and renders HTML responses. They want an industry-recognized security reference catalog specifically documenting LLM application vulnerabilities such as Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency. Which security framework should they consult?",
-      id: "Tim keamanan aplikasi sedang membuat threat model untuk LLM agent baru yang membaca database dan menampilkan respons HTML. Mereka menginginkan referensi keamanan industri yang khusus mendokumentasikan kerentanan aplikasi LLM seperti Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, dan Excessive Agency. Framework keamanan mana yang harus mereka rujuk?"
+      en: "A security team is threat-modeling a customer-facing LLM agent. They want an industry catalog of LLM application risks such as Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency. Which reference should they consult?",
+      id: "Tim keamanan sedang memodelkan ancaman untuk LLM agent yang melayani pelanggan. Mereka menginginkan katalog industri berisi risiko aplikasi LLM seperti Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, dan Excessive Agency. Referensi mana yang harus mereka rujuk?"
     },
     options: [
       { en: "AWS Cloud Adoption Framework (AWS CAF)", id: "AWS Cloud Adoption Framework (AWS CAF)" },
-      { en: "OWASP Top 10 for Large Language Model Applications", id: "OWASP Top 10 for Large Language Model Applications" },
+      { en: "OWASP Top 10 for LLM Applications", id: "OWASP Top 10 for LLM Applications" },
       { en: "AWS Well-Architected Cost Optimization Pillar", id: "Pilar Cost Optimization AWS Well-Architected" },
       { en: "AWS Shared Responsibility Model", id: "AWS Shared Responsibility Model" }
     ],
     answer: 1,
     why: {
-      en: "The OWASP Top 10 for LLM Applications is the widely adopted industry reference cataloging critical security risks unique to generative AI and LLM apps—including Prompt Injection, Sensitive Information Disclosure, Data and Model Poisoning, Improper Output Handling, System Prompt Leakage, and Excessive Agency.",
-      id: "OWASP Top 10 for LLM Applications adalah daftar referensi keamanan industri untuk risiko khas aplikasi LLM—termasuk Prompt Injection, Sensitive Information Disclosure, Data & Model Poisoning, Improper Output Handling, System Prompt Leakage, dan Excessive Agency."
+      en: "The OWASP Top 10 for Large Language Model Applications is the widely recognized industry catalog of critical LLM application risks, including Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency.",
+      id: "OWASP Top 10 for Large Language Model Applications adalah katalog industri yang luas dipakai untuk risiko utama aplikasi LLM, termasuk Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, dan Excessive Agency."
     },
     wrong: [
-      { en: "AWS CAF guides broad organizational cloud transformation and migration readiness rather than cataloging LLM application security vulnerabilities.", id: "AWS CAF memandu kesiapan migrasi cloud organisasi, bukan katalog kerentanan keamanan aplikasi LLM." },
+      { en: "AWS CAF guides broad cloud transformation readiness rather than cataloging LLM application security vulnerabilities.", id: "AWS CAF memandu kesiapan transformasi cloud organisasi, bukan katalog kerentanan aplikasi LLM." },
       { en: "", id: "" },
-      { en: "The Cost Optimization Pillar focuses on spending efficiency and rightsizing cloud workloads rather than LLM threat modeling for Prompt Injection and Excessive Agency.", id: "Pilar Cost Optimization berfokus pada efisiensi biaya cloud, bukan pemodelan ancaman kerentanan aplikasi LLM." },
-      { en: "The AWS Shared Responsibility Model defines the security boundary between AWS and the customer, rather than enumerating LLM-specific application vulnerabilities like Improper Output Handling and Excessive Agency.", id: "AWS Shared Responsibility Model membagi tanggung jawab keamanan AWS vs pelanggan, bukan daftar kerentanan khusus aplikasi LLM seperti Improper Output Handling dan Excessive Agency." }
+      { en: "The Cost Optimization Pillar focuses on spending efficiency rather than threat-modeling LLM security vulnerabilities.", id: "Pilar Cost Optimization berfokus pada efisiensi biaya cloud, bukan pemodelan ancaman kerentanan LLM." },
+      { en: "The AWS Shared Responsibility Model separates AWS and customer security duties rather than listing LLM-specific application risks.", id: "AWS Shared Responsibility Model membagi tanggung jawab keamanan AWS vs pelanggan, bukan katalog risiko khas aplikasi LLM." }
     ],
     keywords: [
-      ["LLM application vulnerabilities", "kerentanan keamanan aplikasi LLM", "Daftar risiko keamanan LLM = OWASP Top 10 for LLMs"],
-      ["Prompt Injection, Sensitive Information Disclosure, Improper Output Handling, and Excessive Agency", "daftar kategori kerentanan khas LLM", "Kategori inti dalam OWASP Top 10 for LLM Applications"]
+      ["industry catalog of LLM application risks", "katalog industri risiko aplikasi LLM", "Referensi risiko aplikasi LLM = OWASP Top 10 for LLM Applications"],
+      ["Prompt Injection, Sensitive Information Disclosure, Improper Output Handling", "daftar kerentanan khas LLM", "Kategori inti OWASP Top 10 for LLM Applications"]
     ],
     tip: {
-      en: "Catalog of LLM app security risks (Prompt Injection, Improper Output Handling, Excessive Agency, etc.) → OWASP Top 10 for LLMs",
-      id: "Daftar risiko keamanan aplikasi LLM (Prompt Injection, Improper Output Handling, Excessive Agency) → OWASP Top 10 for LLMs"
-    }
+      en: "Industry catalog of LLM app risks (Prompt Injection, Improper Output Handling, Excessive Agency) -> OWASP Top 10 for LLM Applications",
+      id: "Katalog industri risiko aplikasi LLM -> OWASP Top 10 for LLM Applications"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
   },
   {
     id: "d5-16",
     domain: 5,
     task: "5.1",
     q: {
-      en: "A security administrator maintaining an existing Amazon SageMaker AI environment wants to enforce least-privilege IAM permissions tailored to specific ML personas—such as data scientists running experiments versus MLOps engineers deploying endpoints—using the installed SageMaker persona-role tool. Which feature is this?",
-      id: "Seorang administrator keamanan yang mengelola lingkungan Amazon SageMaker AI yang sudah ada ingin menerapkan izin IAM least-privilege khusus untuk persona tim ML—seperti data scientist yang menjalankan eksperimen vs MLOps engineer yang men-deploy endpoint—memakai alat persona-role terpasang di SageMaker. Fitur mana ini?"
+      en: "An organization uses Amazon SageMaker AI for both experimentation and production inference. Security requires that data scientists can train models in development but cannot modify live production endpoints. Which security practice enforces this separation?",
+      id: "Sebuah organisasi memakai Amazon SageMaker AI untuk eksperimen sekaligus inference produksi. Kebijakan keamanan mewajibkan data scientist dapat melatih model di lingkungan pengembangan tetapi tidak boleh mengubah endpoint produksi aktif. Praktik keamanan mana yang menegakkan pemisahan ini?"
     },
     options: [
-      { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
-      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" },
-      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
-      { en: "Amazon SageMaker Role Manager", id: "Amazon SageMaker Role Manager" }
+      { en: "Enabling cross-Region inference profiles globally", id: "Mengaktifkan profil cross-Region inference secara global" },
+      { en: "Sharing one administrator account across both teams", id: "Berbagi satu akun administrator untuk kedua tim" },
+      { en: "Publishing a Model Card for each experiment", id: "Menerbitkan Model Card untuk setiap eksperimen" },
+      { en: "Assigning least-privilege IAM roles per job role", id: "Menetapkan IAM role least-privilege sesuai peran kerja" }
     ],
     answer: 3,
     why: {
-      en: "In existing SageMaker environments, Amazon SageMaker Role Manager streamlines creating least-privilege IAM roles tailored to ML personas (data scientists, MLOps engineers) and specific activities. Note: Role Manager is in maintenance (closed to new customers; existing users continue)—the underlying best practice is always least-privilege IAM.",
-      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Role Manager mempermudah pembuatan IAM role least-privilege khusus persona tim ML (data scientist, MLOps engineer). Catatan: Role Manager berstatus maintenance (khusus pelanggan lama)—prinsip intinya tetap IAM least privilege."
+      en: "Assigning separate least-privilege IAM roles tailored to each job function (such as data scientists versus MLOps engineers) enforces separation of duties so users receive only the permissions needed for their tasks.",
+      id: "Menetapkan IAM role least-privilege terpisah sesuai fungsi kerja (misalnya data scientist dibanding MLOps engineer) menegakkan pemisahan tugas sehingga pengguna hanya memiliki izin yang diperlukan pekerjaannya."
     },
     wrong: [
-      { en: "SageMaker Model Cards document a model's intended use, training details, and risks rather than generating least-privilege IAM roles for ML personas.", id: "SageMaker Model Cards untuk dokumentasi tata kelola model, bukan membuat role IAM untuk peran tim ML." },
-      { en: "SageMaker Debugger inspects live training jobs for gradient or hardware anomalies rather than managing IAM permissions.", id: "SageMaker Debugger untuk memantau anomali saat training, bukan mengatur izin IAM." },
-      { en: "SageMaker Clarify detects dataset/model bias and generates SHAP explanations rather than provisioning persona-based IAM roles.", id: "SageMaker Clarify untuk deteksi bias dan explainability SHAP, bukan pembuatan IAM role per persona." },
+      { en: "Cross-Region inference profiles distribute Bedrock inference traffic for resilience rather than controlling who can modify SageMaker production endpoints.", id: "Profil cross-Region inference membagi traffic Bedrock demi ketahanan, bukan membatasi siapa yang boleh mengubah endpoint produksi." },
+      { en: "Sharing a single administrator account gives everyone full permissions and violates least-privilege separation of duties.", id: "Berbagi satu akun administrator memberi izin penuh ke semua orang dan melanggar prinsip least privilege." },
+      { en: "Model Cards document model intended use and risks for governance rather than enforcing IAM access boundaries on endpoints.", id: "Model Cards mendokumentasikan tujuan dan risiko model, bukan membatasi izin akses IAM ke endpoint." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["existing Amazon SageMaker AI environment", "lingkungan SageMaker yang sudah ada", "Role Manager berstatus khusus pelanggan lama"],
-      ["least-privilege IAM permissions tailored to specific ML personas", "izin IAM least-privilege per persona ML", "Template peran IAM ML → SageMaker Role Manager"]
+      ["train models in development but cannot modify live production endpoints", "boleh melatih di dev tetapi tidak boleh ubah produksi", "Pemisahan izin per fungsi kerja"],
+      ["enforces this separation", "menegakkan pemisahan ini", "Kontrol akses minimal = least-privilege IAM roles"]
     ],
     tip: {
-      en: "Least-privilege IAM roles for ML personas in existing SageMaker workflows → Role Manager (maintenance; core rule: least-privilege IAM)",
-      id: "Role IAM least-privilege per persona ML di alur SageMaker lama → Role Manager (khusus pelanggan lama)"
-    }
+      en: "Separate development and production ML permissions by job function -> Least-privilege IAM roles",
+      id: "Pisahkan izin pengembangan dan produksi ML sesuai peran kerja -> Least-privilege IAM roles"
+    },
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
   },
   // ===================== ADDITIONAL VERIFIED SCENARIOS (AQ01–AQ20) =====================
   {
@@ -4556,33 +4565,33 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.1",
     q: {
-      en: "A security team already uses AWS CloudTrail to see which IAM principal called the Amazon Bedrock Converse API, but auditors now require capturing the actual supported prompt inputs and generated responses going forward with strict read restrictions. What should the team configure?",
-      id: "Tim keamanan sudah memakai AWS CloudTrail untuk melihat principal IAM mana yang memanggil API Converse di Amazon Bedrock, tetapi auditor kini mewajibkan pencatatan isi permintaan (prompt) dan jawaban model yang didukung ke depannya dengan pembatasan akses baca yang ketat. Apa yang harus dikonfigurasi tim?"
+      en: "A security team already uses AWS CloudTrail to see who invoked an AWS foundation model service, but auditors now require recording prompt inputs and generated replies with strict read controls. What should the team enable?",
+      id: "Tim keamanan sudah memakai AWS CloudTrail untuk melihat siapa yang memanggil layanan foundation model AWS, tetapi auditor kini mewajibkan pencatatan input prompt dan balasan model dengan pembatasan akses baca ketat. Apa yang harus diaktifkan tim?"
     },
     options: [
-      { en: "Rely on AWS CloudTrail event history alone", id: "Andalkan riwayat event AWS CloudTrail saja" },
-      { en: "Enable Amazon Bedrock model invocation logging and restrict access to the destination logs", id: "Aktifkan Amazon Bedrock model invocation logging dan batasi izin akses ke log tujuannya" },
-      { en: "Enable AWS Config configuration snapshots", id: "Aktifkan snapshot konfigurasi AWS Config" },
-      { en: "Download reports from AWS Artifact", id: "Unduh laporan dari AWS Artifact" }
+      { en: "AWS CloudTrail management event history alone", id: "Riwayat management event AWS CloudTrail saja" },
+      { en: "Model invocation logging with restricted access", id: "Model invocation logging dengan akses terbatas" },
+      { en: "AWS Config automated configuration history logs", id: "Log riwayat konfigurasi otomatis AWS Config" },
+      { en: "AWS Artifact downloadable compliance assessments", id: "Laporan kepatuhan unduhan AWS Artifact" }
     ],
     answer: 1,
     why: {
-      en: "AWS CloudTrail records API control/call metadata (who called Converse and when), whereas Amazon Bedrock model invocation logging separately captures supported model request and response payloads to S3 or CloudWatch Logs—and those logs must be strictly access-controlled because they may contain sensitive user inputs.",
-      id: "AWS CloudTrail mencatat metadata panggilan API (siapa memanggil API dan kapan), sedangkan Amazon Bedrock model invocation logging secara terpisah merekam isi prompt dan jawaban model ke S3/CloudWatch—dan akses ke log ini wajib dibatasi ketat karena bisa memuat data sensitif."
+      en: "AWS CloudTrail records caller identity and activity metadata, whereas Amazon Bedrock model invocation logging separately captures supported prompt inputs and model responses to S3 or CloudWatch Logs with restricted access controls.",
+      id: "AWS CloudTrail mencatat identitas pemanggil dan metadata aktivitas, sedangkan Amazon Bedrock model invocation logging secara terpisah merekam input prompt dan balasan model ke S3 atau CloudWatch Logs dengan kontrol akses ketat."
     },
     wrong: [
-      { en: "CloudTrail event history records API metadata (caller identity, timestamp, API name) rather than full model prompt and response content.", id: "CloudTrail hanya mencatat jejak panggilan API (siapa & kapan), bukan isi percakapan prompt dan jawaban model." },
+      { en: "CloudTrail management events record who called a service and when rather than capturing prompt and response contents.", id: "Event CloudTrail mencatat siapa memanggil layanan dan kapan, bukan merekam isi prompt dan jawaban model." },
       { en: "", id: "" },
-      { en: "AWS Config tracks AWS resource configuration changes over time, not model invocation prompt/response payloads.", id: "AWS Config melacak perubahan konfigurasi resource AWS, bukan isi prompt dan jawaban model." },
-      { en: "AWS Artifact provides AWS's own third-party compliance reports rather than logging your application's Bedrock prompts and outputs.", id: "AWS Artifact berisi laporan kepatuhan resmi AWS, bukan pencatat interaksi prompt/jawaban aplikasimu." }
+      { en: "AWS Config tracks resource configuration changes over time rather than recording prompt and response payloads.", id: "AWS Config melacak perubahan konfigurasi resource, bukan isi prompt dan balasan model." },
+      { en: "AWS Artifact provides AWS third-party compliance reports rather than logging application prompts and replies.", id: "AWS Artifact menyediakan laporan kepatuhan AWS, bukan mencatat prompt dan balasan aplikasimu." }
     ],
     keywords: [
-      ["already uses AWS CloudTrail to see which IAM principal called", "CloudTrail hanya catat siapa memanggil API", "Jejak API berbeda dari isi interaksi"],
-      ["capturing the actual supported prompt inputs and generated responses", "merekam isi prompt dan jawaban model", "Aktifkan Bedrock model invocation logging + batasi akses"]
+      ["already uses AWS CloudTrail to see who invoked", "CloudTrail mencatat siapa pemanggil layanan", "Jejak aktivitas berbeda dari isi percakapan"],
+      ["recording prompt inputs and generated replies", "merekam input prompt dan balasan model", "Aktifkan model invocation logging + batasi akses"]
     ],
     tip: {
-      en: "Who called Bedrock API → CloudTrail | Capture prompt & response content → Bedrock model invocation logging (restrict access!)",
-      id: "Siapa panggil API → CloudTrail | Rekam isi prompt & jawaban → Bedrock model invocation logging (batasi akses!)"
+      en: "Who called the service -> AWS CloudTrail | Record prompt and response content -> Bedrock model invocation logging (restrict access)",
+      id: "Siapa memanggil layanan -> AWS CloudTrail | Rekam isi prompt dan jawaban -> Bedrock model invocation logging (batasi akses)"
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
   },
@@ -4591,8 +4600,8 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.2",
     q: {
-      en: "A company transitions its generative AI application from invoking an existing pre-trained third-party foundation model via API to fine-tuning that model on proprietary company datasets. Under the AWS Generative AI Security Scoping Matrix, which scope transition applies?",
-      id: "Sebuah perusahaan memindahkan aplikasi GenAI-nya dari sekadar memanggil foundation model pihak ketiga pre-trained lewat API menjadi melakukan fine-tuning model tersebut dengan dataset internal perusahaan. Dalam AWS Generative AI Security Scoping Matrix, perpindahan scope mana yang terjadi?"
+      en: "A company moves its generative AI application from consuming a pre-trained third-party foundation model to fine-tuning that model on proprietary company data. Under the AWS Generative AI Security Scoping Matrix, which scope transition occurs?",
+      id: "Sebuah perusahaan memindahkan aplikasi generative AI-nya dari memakai foundation model pre-trained pihak ketiga menjadi melakukan fine-tuning model tersebut pada data internal perusahaan. Dalam AWS Generative AI Security Scoping Matrix, perpindahan scope mana yang terjadi?"
     },
     options: [
       { en: "Scope 1 to Scope 2", id: "Scope 1 ke Scope 2" },
@@ -4602,22 +4611,22 @@ window.QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: "In the Generative AI Security Scoping Matrix, Scope 3 covers building an application that invokes an existing pre-trained model, Scope 4 covers customizing/fine-tuning a model with your own data, and Scope 5 covers training a model from scratch—so moving from invoking to fine-tuning is Scope 3 to Scope 4, requiring a security responsibility reassessment.",
-      id: "Dalam Generative AI Security Scoping Matrix, Scope 3 adalah memakai model pre-trained di aplikasimu, Scope 4 adalah mengkustomisasi/fine-tuning model dengan data sendiri, dan Scope 5 adalah melatih dari nol—jadi peralihan ke fine-tuning adalah Scope 3 ke Scope 4."
+      en: "In the Generative AI Security Scoping Matrix, Scope 3 covers building an application that uses a pre-trained model, Scope 4 covers customizing or fine-tuning a model with your own data, and Scope 5 covers training a model from scratch.",
+      id: "Dalam Generative AI Security Scoping Matrix, Scope 3 mencakup aplikasi yang memakai model pre-trained, Scope 4 mencakup kustomisasi atau fine-tuning dengan data sendiri, dan Scope 5 mencakup pelatihan model dari nol."
     },
     wrong: [
-      { en: "Scope 1 (consumer app) to Scope 2 (enterprise app) involves off-the-shelf SaaS/enterprise apps rather than building and fine-tuning models.", id: "Scope 1 (consumer app) ke Scope 2 (enterprise app) adalah aplikasi siap pakai, bukan memanggil lalu fine-tuning model." },
-      { en: "Scope 5 applies to training a foundation model from scratch, not fine-tuning an existing third-party model.", id: "Scope 5 berlaku untuk melatih model dari nol (self-trained), bukan fine-tuning model yang sudah ada." },
+      { en: "Scope 1 (consumer app) to Scope 2 (enterprise app) covers off-the-shelf applications rather than building with and fine-tuning models.", id: "Scope 1 (consumer app) ke Scope 2 (enterprise app) mencakup aplikasi siap pakai, bukan memakai lalu fine-tuning model." },
+      { en: "Scope 5 applies to training a foundation model from scratch rather than fine-tuning a pre-trained model.", id: "Scope 5 berlaku untuk melatih foundation model dari nol, bukan fine-tuning model pre-trained." },
       { en: "", id: "" },
-      { en: "The company started at Scope 3 (using an existing pre-trained model) and moved to Scope 4 (fine-tuning), not from Scope 4 to Scope 5.", id: "Perusahaan berangkat dari Scope 3 (memakai model pre-trained) menuju Scope 4 (fine-tuning), bukan dari 4 ke 5." }
+      { en: "The company started at Scope 3 (pre-trained model) and moved to Scope 4 (fine-tuning), not from Scope 4 to Scope 5.", id: "Perusahaan berangkat dari Scope 3 (model pre-trained) ke Scope 4 (fine-tuning), bukan dari 4 ke 5." }
     ],
     keywords: [
-      ["invoking an existing pre-trained third-party foundation model", "memakai model pre-trained yang sudah ada", "Scope 3 pada Scoping Matrix"],
-      ["fine-tuning that model on proprietary company datasets", "fine-tuning dengan data sendiri", "Scope 4 → peralihan Scope 3 ke Scope 4"]
+      ["consuming a pre-trained third-party foundation model", "memakai foundation model pre-trained", "Scope 3 pada Scoping Matrix"],
+      ["fine-tuning that model on proprietary company data", "fine-tuning dengan data internal", "Scope 4 -> peralihan Scope 3 ke Scope 4"]
     ],
     tip: {
-      en: "Scoping Matrix: Scope 3 = consume pre-trained FM → Scope 4 = fine-tune/customize FM → Scope 5 = train from scratch",
-      id: "Scoping Matrix: Scope 3 = pakai model jadi → Scope 4 = fine-tune → Scope 5 = latih dari nol"
+      en: "Scoping Matrix: Scope 3 = pre-trained FM -> Scope 4 = fine-tuned FM -> Scope 5 = self-trained from scratch",
+      id: "Scoping Matrix: Scope 3 = model pre-trained -> Scope 4 = fine-tuned -> Scope 5 = dilatih dari nol"
     },
     source: "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
   },
@@ -4626,33 +4635,33 @@ window.QUESTIONS = [
     domain: 5,
     task: "5.2",
     q: {
-      en: "An organization published a written AI data governance policy, but scheduled compliance reviews are routinely missed and reviewers apply inconsistent judgment because they were never trained. Which governance action BEST turns the policy into a reliable routine?",
-      id: "Sebuah organisasi sudah menerbitkan dokumen kebijakan data governance AI, tetapi tinjauan kepatuhan berkala sering terlewat dan para peninjau menerapkan standar berbeda-beda karena belum pernah dilatih. Tindakan tata kelola mana yang PALING tepat mengubah kebijakan itu menjadi rutinitas yang andal?"
+      en: "An organization published a written AI governance policy, yet scheduled compliance checks are routinely missed and staff apply inconsistent judgment without guidance. Which action BEST turns the policy into a reliable routine?",
+      id: "Sebuah organisasi menerbitkan kebijakan tata kelola AI tertulis, tetapi pemeriksaan kepatuhan berkala sering terlewat dan staf menerapkan penilaian berbeda-beda tanpa panduan. Tindakan mana yang PALING tepat mengubah kebijakan tersebut menjadi rutinitas yang andal?"
     },
     options: [
-      { en: "Increase the LLM context window length", id: "Perbesar panjang context window LLM" },
-      { en: "Enable global cross-Region inference routing", id: "Aktifkan perutean global cross-Region inference" },
+      { en: "Increase the foundation model's maximum context window", id: "Perbesar batas maksimum context window foundation model" },
+      { en: "Enable global cross-Region inference routing rules", id: "Aktifkan aturan perutean global cross-Region inference" },
       { en: "Switch to a foundation model with more parameters", id: "Ganti ke foundation model dengan jumlah parameter lebih besar" },
-      { en: "Assign a review owner with a fixed cadence, train reviewers, and record completions and exceptions", id: "Tetapkan penanggung jawab review beserta jadwal rutin, latih para peninjau, serta catat penyelesaian dan pengecualian" }
+      { en: "Assign review owners, set a cadence, and train staff", id: "Tetapkan pemilik review, atur jadwal, dan latih staf" }
     ],
     answer: 3,
     why: {
-      en: "Written policies alone do not ensure governance compliance. Naming a clear review owner, enforcing a review cadence, training reviewers on consistent standards, and recording completions and exceptions turns policy into operational practice.",
-      id: "Dokumen kebijakan saja tidak menjamin kepatuhan berjalan. Menetapkan penanggung jawab review, jadwal tinjauan berkala, pelatihan reviewer, dan pencatatan penyelesaian serta pengecualian mengubah kebijakan menjadi rutinitas nyata."
+      en: "Written policies alone do not guarantee execution. Naming clear review owners, setting a fixed review cadence, training staff on consistent standards, and recording completions and exceptions operationalize AI governance.",
+      id: "Kebijakan tertulis saja tidak menjamin pelaksanaan. Menetapkan penanggung jawab review, jadwal tinjauan rutin, pelatihan staf dengan standar konsisten, dan pencatatan penyelesaian serta pengecualian menjadikan tata kelola AI berjalan nyata."
     },
     wrong: [
-      { en: "A longer context window changes model input capacity and does not fix missed human governance reviews or reviewer training.", id: "Context window lebih panjang tidak menyelesaikan jadwal review yang terlewat atau kurangnya pelatihan peninjau." },
-      { en: "Global inference routing manages request throughput across Regions and can even complicate residency rules; it does not operationalize governance reviews.", id: "Perutean global hanya mengelola kapasitas lintas Region dan tidak membenahi jadwal review maupun pelatihan tim." },
-      { en: "More model parameters do not substitute for organizational governance ownership, review schedules, and staff training.", id: "Model dengan parameter lebih banyak tidak menggantikan penanggung jawab review dan pelatihan staf." },
+      { en: "A larger context window changes model input capacity and does not resolve missed compliance checks or missing staff training.", id: "Context window lebih besar hanya mengubah kapasitas input model dan tidak membenahi pemeriksaan terlewat atau pelatihan staf." },
+      { en: "Global inference routing manages request capacity across Regions rather than establishing human governance routines.", id: "Perutean global mengelola kapasitas lintas Region, bukan membangun rutinitas tata kelola manusia." },
+      { en: "Switching to a larger model does not replace clear governance ownership, review schedules, and staff training.", id: "Beralih ke model lebih besar tidak menggantikan pemilik review, jadwal rutin, dan pelatihan staf." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["scheduled compliance reviews are routinely missed", "tinjauan berkala sering terlewat", "Butuh penanggung jawab (review owner) & jadwal rutin (cadence)"],
-      ["reviewers apply inconsistent judgment because they were never trained", "peninjau belum dilatih", "Latih reviewer & catat penyelesaian/pengecualian"]
+      ["scheduled compliance checks are routinely missed", "pemeriksaan kepatuhan berkala sering terlewat", "Tetapkan pemilik review dan jadwal rutin (cadence)"],
+      ["staff apply inconsistent judgment without guidance", "staf menilai berbeda-beda tanpa panduan", "Latih staf dan catat hasil serta pengecualian"]
     ],
     tip: {
-      en: "Turn AI governance policy into routine checks → Name a review owner, set a review cadence, train reviewers, record exceptions",
-      id: "Ubah kebijakan tata kelola jadi rutinitas → Tetapkan penanggung jawab, jadwal rutin, latih reviewer, catat pengecualian"
+      en: "Turn AI governance policy into routine practice -> Assign review owners, set a review cadence, and train staff",
+      id: "Ubah kebijakan tata kelola menjadi praktik rutin -> Tetapkan pemilik review, jadwal rutin, dan latih staf"
     },
     source: "https://aws.amazon.com/what-is/data-governance/"
   },
@@ -5080,8 +5089,8 @@ window.QUESTIONS = [
     task: "5.1",
     select: 2,
     q: {
-      en: "An auditor reviewing an Amazon Bedrock application needs two records going forward: who invoked Bedrock APIs, and access-controlled logs of supported prompts and model responses. Which capabilities meet these requirements? (Select TWO.)",
-      id: "Seorang auditor aplikasi Amazon Bedrock membutuhkan dua catatan ke depannya: siapa yang memanggil API Bedrock, serta log terbatas berisi prompt dan jawaban model yang didukung. Kapabilitas mana yang memenuhi syarat ini? (Pilih DUA.)"
+      en: "An auditor reviewing a generative AI application on AWS needs two records going forward: who invoked the model service, and access-controlled logs of prompts and model replies. Which capabilities meet these requirements? (Select TWO.)",
+      id: "Seorang auditor aplikasi generative AI di AWS membutuhkan dua catatan ke depannya: siapa yang memanggil layanan model, serta log terbatas berisi prompt dan balasan model. Kapabilitas mana yang memenuhi syarat ini? (Pilih DUA.)"
     },
     options: [
       { en: "AWS CloudTrail API activity logs", id: "Log aktivitas API AWS CloudTrail" },
@@ -5103,12 +5112,12 @@ window.QUESTIONS = [
       { en: "AWS Artifact provides AWS compliance reports (SOC, ISO) rather than logging your application's Bedrock traffic.", id: "AWS Artifact menyediakan laporan kepatuhan AWS (SOC, ISO), bukan pencatat interaksi Bedrock aplikasimu." }
     ],
     keywords: [
-      ["who invoked Bedrock APIs", "siapa memanggil API Bedrock", "Jejak panggilan API → AWS CloudTrail"],
-      ["supported prompts and model responses", "isi prompt dan jawaban model", "Isi interaksi → Bedrock model invocation logging"]
+      ["who invoked the model service", "siapa memanggil layanan model", "Jejak aktivitas pemanggil -> AWS CloudTrail"],
+      ["logs of prompts and model replies", "log prompt dan balasan model", "Isi interaksi -> Bedrock model invocation logging"]
     ],
     tip: {
-      en: "API caller trail → AWS CloudTrail | Prompt & response content (restricted access) → Bedrock model invocation logging",
-      id: "Jejak panggilan API → AWS CloudTrail | Isi prompt & jawaban (batasi akses) → Bedrock model invocation logging"
+      en: "Caller activity trail -> AWS CloudTrail | Prompt and reply logs (restricted access) -> Bedrock model invocation logging",
+      id: "Jejak aktivitas pemanggil -> AWS CloudTrail | Log prompt dan balasan (batasi akses) -> Bedrock model invocation logging"
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
   }
