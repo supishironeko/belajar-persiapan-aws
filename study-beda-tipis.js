@@ -609,6 +609,208 @@
         },
         source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html'
       }
+    ],
+    dva: [
+      {
+        id: 'dva-bt-01',
+        bab: 1,
+        task: '1.1',
+        title: 'API Gateway REST API vs HTTP API',
+        prefix: 'Tim membangun API serverless di depan Lambda dan ',
+        suffix: '. Tipe Amazon API Gateway mana yang tepat?',
+        options: ['WebSocket API', 'HTTP API', 'REST API'],
+        caseA: {
+          phrase: 'butuh validasi JSON Schema, transformasi body VTL, dan response caching bawaan',
+          answer: 2,
+          why: 'REST API mendukung request validation, mapping template VTL, caching stage, dan usage plans.'
+        },
+        caseB: {
+          phrase: 'hanya butuh validasi JWT OIDC ringan dengan latensi rendah dan biaya paling hemat',
+          answer: 1,
+          why: 'HTTP API lebih hemat dan berlatensi lebih rendah saat fitur khusus REST seperti VTL dan cache tidak diperlukan.'
+        },
+        source: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html'
+      },
+      {
+        id: 'dva-bt-02',
+        bab: 1,
+        task: '1.2',
+        title: 'Lambda Destinations vs ReportBatchItemFailures',
+        prefix: 'Fungsi Lambda menangani error pemrosesan event dan tim ingin ',
+        suffix: '. Fitur mana yang dikonfigurasi?',
+        options: ['Lambda Destinations', 'ReportBatchItemFailures', 'Lambda DLQ'],
+        caseA: {
+          phrase: 'mengirim catatan hasil sukses maupun gagal dari invokasi asinkron lengkap dengan metadata error',
+          answer: 0,
+          why: 'Lambda Destinations meneruskan catatan invokasi asinkron (on-success dan on-failure) lengkap dengan konteks ke target.'
+        },
+        caseB: {
+          phrase: 'mengulang hanya 1 pesan yang gagal dari batch SQS berisi 10 pesan tanpa memproses ulang 9 pesan sukses',
+          answer: 1,
+          why: 'ReportBatchItemFailures pada Event Source Mapping mengembalikan daftar ID pesan gagal agar pesan sukses langsung dihapus.'
+        },
+        source: 'https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html'
+      },
+      {
+        id: 'dva-bt-03',
+        bab: 1,
+        task: '1.3',
+        title: 'DynamoDB GSI vs LSI',
+        prefix: 'Aplikasi DynamoDB butuh pola query tambahan yang ',
+        suffix: '. Indeks mana yang sesuai?',
+        options: ['Global Secondary Index (GSI)', 'DynamoDB Accelerator (DAX)', 'Local Secondary Index (LSI)'],
+        caseA: {
+          phrase: 'ditambahkan ke tabel produksi yang sudah berjalan dengan partition key baru dan baca eventual',
+          answer: 0,
+          why: 'GSI bisa ditambahkan kapan saja dengan partition key berbeda dan kapasitas sendiri (baca bersifat eventual).'
+        },
+        caseB: {
+          phrase: 'didefinisikan saat pembuatan tabel memakai partition key sama dan wajib strongly consistent reads',
+          answer: 2,
+          why: 'LSI dibuat bersama tabel, berbagi partition key utama, dan mendukung strongly consistent reads.'
+        },
+        source: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html'
+      },
+      {
+        id: 'dva-bt-04',
+        bab: 2,
+        task: '2.1',
+        title: 'Cognito User Pools vs Identity Pools',
+        prefix: 'Pada aplikasi mobile, developer memakai Amazon Cognito untuk ',
+        suffix: '. Komponen mana yang dipilih?',
+        options: ['Cognito Identity Pool', 'Cognito User Pool', 'API Gateway Lambda Authorizer'],
+        caseA: {
+          phrase: 'mengelola pendaftaran, login, reset password, MFA, dan menerbitkan token JWT pengguna',
+          answer: 1,
+          why: 'User Pool adalah direktori autentikasi yang menerbitkan ID, access, dan refresh token JWT.'
+        },
+        caseB: {
+          phrase: 'menukar token login menjadi kredensial AWS sementara agar perangkat mengunggah langsung ke S3',
+          answer: 0,
+          why: 'Identity Pool menukar token identitas menjadi kredensial IAM sementara lewat STS untuk akses langsung ke layanan AWS.'
+        },
+        source: 'https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html'
+      },
+      {
+        id: 'dva-bt-05',
+        bab: 2,
+        task: '2.2',
+        title: 'Secrets Manager vs Parameter Store',
+        prefix: 'Tim perlu menyimpan kredensial dan konfigurasi terenkripsi KMS dengan syarat ',
+        suffix: '. Layanan mana yang tepat?',
+        options: ['Lambda Environment Variables', 'AWS Secrets Manager', 'SSM Parameter Store SecureString'],
+        caseA: {
+          phrase: 'password master Amazon Aurora harus berotasi otomatis sesuai jadwal tanpa fungsi Lambda kustom',
+          answer: 1,
+          why: 'Secrets Manager menyediakan rotasi kredensial otomatis terkelola yang terintegrasi native dengan Aurora dan RDS.'
+        },
+        caseB: {
+          phrase: 'token kecil disimpan di jalur hierarkis bersama konfigurasi aplikasi secara hemat tanpa rotasi otomatis',
+          answer: 2,
+          why: 'Parameter Store tipe SecureString mengenkripsi nilai dengan KMS di jalur hierarkis tanpa biaya tambahan seperti Secrets Manager.'
+        },
+        source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html'
+      },
+      {
+        id: 'dva-bt-06',
+        bab: 2,
+        task: '2.3',
+        title: 'Guardrails Denied Topics vs Sensitive Information Filters',
+        prefix: 'Asisten chat Amazon Bedrock memakai Guardrails untuk ',
+        suffix: '. Kebijakan Guardrails mana yang diatur?',
+        options: ['Sensitive information filters (Mask)', 'Content filters', 'Denied topics'],
+        caseA: {
+          phrase: 'memblokir seluruh percakapan tentang saran investasi pribadi dengan pesan penolakan standar',
+          answer: 2,
+          why: 'Denied topics mendeteksi dan memblokir subjek bisnis yang dilarang secara konsisten lintas model.'
+        },
+        caseB: {
+          phrase: 'mengganti nomor kartu kredit dengan placeholder anonim sambil tetap meloloskan sisa pesan pengguna',
+          answer: 0,
+          why: 'Sensitive information filters dalam mode Mask menyamarkan entitas PII/PHI tanpa memblokir keseluruhan percakapan.'
+        },
+        source: 'https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html'
+      },
+      {
+        id: 'dva-bt-07',
+        bab: 2,
+        task: '2.3',
+        title: 'CloudWatch Service Metrics vs Model Invocation Logging',
+        prefix: 'Tim memantau pemakaian Amazon Bedrock Runtime dan ingin ',
+        suffix: '. Pengaturan mana yang sesuai?',
+        options: ['Model invocation logging', 'CloudWatch service metrics Bedrock', 'AWS CloudTrail'],
+        caseA: {
+          phrase: 'melihat latensi agregat dan jumlah invokasi tanpa menyalin isi teks prompt ke penyimpanan log',
+          answer: 1,
+          why: 'Bedrock menerbitkan metrik layanan CloudWatch secara terpisah sehingga invocation logging bisa tetap dimatikan.'
+        },
+        caseB: {
+          phrase: 'menyimpan rekaman prompt dan respons ke S3/CloudWatch terenkripsi KMS untuk kebutuhan audit',
+          answer: 0,
+          why: 'Model invocation logging menangkap isi permintaan dan respons model saat diaktifkan (lindungi dengan KMS dan izin ketat).'
+        },
+        source: 'https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html'
+      },
+      {
+        id: 'dva-bt-08',
+        bab: 3,
+        task: '3.3',
+        title: 'CloudFormation Change Sets vs Drift Detection',
+        prefix: 'Sebelum mengubah stack produksi yang memiliki database RDS, developer memakai CloudFormation untuk ',
+        suffix: '. Fitur mana yang dijalankan?',
+        options: ['CloudFormation Change Sets', 'CloudFormation Drift Detection', 'Stack Policies'],
+        caseA: {
+          phrase: 'mempratinjau apakah template baru akan mengganti atau menghapus database sebelum update dieksekusi',
+          answer: 0,
+          why: 'Change Sets menampilkan pratinjau penambahan, modifikasi, dan penggantian resource sebelum perubahan diterapkan.'
+        },
+        caseB: {
+          phrase: 'mengecek apakah konfigurasi resource aktif sudah diubah manual di konsol di luar template saat ini',
+          answer: 1,
+          why: 'Drift Detection membandingkan kondisi live stack dengan template terakhir untuk mendeteksi perubahan di luar jalur IaC.'
+        },
+        source: 'https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html'
+      },
+      {
+        id: 'dva-bt-09',
+        bab: 4,
+        task: '4.2',
+        title: 'X-Ray Annotations vs Metadata',
+        prefix: 'Engineer menambahkan data kontekstual ke segmen AWS X-Ray untuk ',
+        suffix: '. Fitur X-Ray mana yang dipakai?',
+        options: ['X-Ray Metadata', 'X-Ray Sampling Rules', 'X-Ray Annotations'],
+        caseA: {
+          phrase: 'menyimpan ID pesanan skalar yang diindeks agar trace bisa difilter langsung di konsol',
+          answer: 2,
+          why: 'Annotations diindeks oleh X-Ray untuk pencarian dan ekspresi filter trace.'
+        },
+        caseB: {
+          phrase: 'melampirkan objek JSON bersarang untuk debugging detail yang tidak perlu diindeks',
+          answer: 0,
+          why: 'Metadata menampung objek JSON bersarang sebagai informasi tambahan di trace tanpa pengindeksan.'
+        },
+        source: 'https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html'
+      },
+      {
+        id: 'dva-bt-10',
+        bab: 4,
+        task: '4.2',
+        title: 'EKS Readiness Probe vs Liveness Probe',
+        prefix: 'Pada pod microservice di Amazon EKS, developer perlu ',
+        suffix: '. Probe Kubernetes mana yang dikonfigurasi?',
+        options: ['Startup probe', 'Readiness probe', 'Liveness probe'],
+        caseA: {
+          phrase: 'menahan trafik masuk sampai cache terisi atau koneksi DB pulih tanpa me-restart kontainer',
+          answer: 1,
+          why: 'Kegagalan readiness probe mengeluarkan pod dari endpoint Service sementara hingga kembali siap tanpa restart.'
+        },
+        caseB: {
+          phrase: 'me-restart otomatis kontainer yang masih berjalan tetapi mengalami deadlock tak terpulihkan',
+          answer: 2,
+          why: 'Kegagalan liveness probe berulang memicu kubelet menghentikan dan me-restart kontainer yang macet.'
+        },
+        source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/ha-resiliency-amazon-eks-apps/probes-checks.html'
+      }
     ]
   };
 })();
