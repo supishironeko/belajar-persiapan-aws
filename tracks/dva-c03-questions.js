@@ -135,10 +135,10 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.1",
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
-    q: {"en": "An Amazon SQS worker takes up to 90 seconds to generate a PDF invoice from each message. Developers notice that the exact same invoice is being generated twice by different workers while the first worker is still processing it. What is the MOST likely cause and fix?", "id": "Sebuah worker Amazon SQS butuh waktu hingga 90 detik untuk membuat faktur PDF dari tiap pesan. Developer melihat faktur yang sama persis dibuat dua kali oleh worker berbeda saat worker pertama masih memprosesnya. Apa penyebab PALING mungkin dan perbaikannya?"},
+    q: {"en": "An Amazon SQS worker takes up to 90 seconds to generate a PDF invoice from each message. Developers notice that the exact same invoice is being generated twice by different workers while the first worker is still generating it. What is the MOST likely cause and fix?", "id": "Sebuah worker Amazon SQS butuh waktu hingga 90 detik untuk membuat faktur PDF dari tiap pesan. Developer melihat faktur yang sama persis dibuat dua kali oleh worker berbeda saat worker pertama masih membuatnya. Apa penyebab PALING mungkin dan perbaikannya?"},
     options: [
       {"en": "Extend the queue’s message retention period", "id": "Perpanjang masa retensi antrean"},
-      {"en": "Extend visibility beyond processing time", "id": "Perpanjang visibilitas melebihi durasi proses"},
+      {"en": "Extend visibility beyond job runtime", "id": "Perpanjang visibilitas melebihi durasi tugas"},
       {"en": "Increase the delay before initial delivery", "id": "Tambah jeda sebelum pengiriman pertama"},
       {"en": "Increase the receive wait time for workers", "id": "Tambah waktu tunggu penerimaan worker"}
     ],
@@ -152,7 +152,7 @@ window.DVA_QUESTIONS = [
     ],
     keywords: [
       ["90 seconds", "90 detik", "Durasi kerja"],
-      ["still processing", "masih memprosesnya", "Pesan muncul lagi"]
+      ["still generating", "masih membuatnya", "Pesan muncul lagi"]
     ],
     tip: {"en": "Compare processing time with invisibility.", "id": "Bandingkan waktu proses dengan waktu tersembunyi."}
   },
@@ -161,7 +161,7 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.1",
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
-    q: {"en": "A fleet of EC2 consumers continuously polls an Amazon SQS queue that has sparse traffic overnight. Billing shows a high number of empty ReceiveMessage API calls. What is the simplest, most cost-effective change to reduce empty receives?", "id": "Armada konsumer EC2 terus melakukan polling ke antrean Amazon SQS yang trafiknya sepi di malam hari. Tagihan menunjukkan banyak panggilan API ReceiveMessage yang kosong. Perubahan paling sederhana dan hemat biaya apa untuk mengurangi empty receives?"},
+    q: {"en": "A fleet of 12 EC2 consumers continuously polls an Amazon SQS standard queue that receives sparse traffic overnight. Consumers must still pick up newly arrived messages within seconds without adding EventBridge schedules or stopping instances. Billing shows millions of empty ReceiveMessage API calls. What is the simplest, most cost-effective change to reduce empty receives?", "id": "Armada 12 konsumer EC2 terus melakukan polling ke antrean standar Amazon SQS yang trafiknya sepi di malam hari. Konsumer tetap harus mengambil pesan baru dalam hitungan detik tanpa menambah jadwal EventBridge atau menghentikan instance. Tagihan menunjukkan jutaan panggilan API ReceiveMessage yang kosong. Perubahan paling sederhana dan hemat biaya apa untuk mengurangi empty receives?"},
     options: [
       {"en": "Raise MaxNumberOfMessages to 10", "id": "Naikkan MaxNumberOfMessages ke 10"},
       {"en": "Set DelaySeconds to 20", "id": "Atur DelaySeconds ke 20"},
@@ -239,7 +239,7 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.1",
     source: "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
-    q: {"en": "A developer is migrating a monolithic order fulfillment flow (validate payment â†’ reserve stock â†’ call shipping carrier â†’ compensate/refund on failure) into serverless microservices and wants centralized visibility, automatic retries, and rollback orchestration without writing custom state tracking code. What should the developer use?", "id": "Seorang developer memigrasikan alur pemenuhan pesanan monolitik (validasi pembayaran â†’ reservasi stok â†’ panggil kurir â†’ kompensasi/refund jika gagal) ke microservice serverless dan menginginkan visibilitas terpusat, retry otomatis, dan orkestrasi rollback tanpa menulis kode pelacak state sendiri. Apa yang harus digunakan developer?"},
+    q: {"en": "A developer is migrating a monolithic order fulfillment flow (validate payment → reserve stock → call shipping carrier → compensate/refund on failure) into serverless microservices and wants centralized visibility, automatic retries, and rollback orchestration without writing custom state tracking code. What should the developer use?", "id": "Seorang developer memigrasikan alur pemenuhan pesanan monolitik (validasi pembayaran → reservasi stok → panggil kurir → kompensasi/refund jika gagal) ke microservice serverless dan menginginkan visibilitas terpusat, retry otomatis, dan orkestrasi rollback tanpa menulis kode pelacak state sendiri. Apa yang harus digunakan developer?"},
     options: [
       {"en": "EventBridge rules with target retries", "id": "Aturan EventBridge dengan retry target"},
       {"en": "Step Functions with Retry and Catch", "id": "Step Functions dengan Retry dan Catch"},
@@ -369,11 +369,11 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.1",
     source: "https://docs.aws.amazon.com/boto3/latest/reference/services/s3/paginator/ListObjectsV2.html",
-    q: {"en": "A developer's Python script uses boto3 to list all objects in an S3 bucket containing 5,000 objects via list_objects_v2, but the code only processes 1,000 objects and silently skips the rest. What is the clean SDK-native fix?", "id": "Skrip Python seorang developer memakai boto3 untuk mendaftar semua objek di bucket S3 berisi 5.000 objek lewat list_objects_v2, tetapi kode hanya memproses 1.000 objek dan melewatkan sisanya. Apa perbaikan native AWS SDK yang paling rapi?"},
+    q: {"en": "A developer's nightly Python audit script uses boto3 to list all objects in an Amazon S3 bucket containing 5,000 objects via list_objects_v2, but the code only processes 1,000 objects and silently skips the rest without raising an error. The script must retrieve every key reliably as the bucket grows. What is the clean SDK-native fix?", "id": "Skrip audit Python malam hari milik developer memakai boto3 untuk mendaftar semua objek di bucket Amazon S3 berisi 5.000 objek lewat list_objects_v2, tetapi kode hanya memproses 1.000 objek dan melewatkan sisanya tanpa error. Skrip harus mengambil setiap key secara andal saat bucket makin besar. Apa perbaikan native AWS SDK yang paling rapi?"},
     options: [
       {"en": "Increase the client’s maximum retry attempts", "id": "Tambah batas retry klien"},
       {"en": "Set a larger MaxKeys in one request", "id": "Naikkan MaxKeys untuk satu permintaan"},
-      {"en": "Iterate the list_objects_v2 paginator", "id": "Telusuri paginator list_objects_v2"},
+      {"en": "Iterate through the boto3 paginator", "id": "Telusuri paginator bawaan boto3"},
       {"en": "Include a delimiter in the listing request", "id": "Sertakan delimiter dalam permintaan daftar"}
     ],
     answer: 2,
@@ -421,7 +421,7 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.3",
     source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
-    q: {"en": "An AWS Lambda function processes images in a CPU-intensive loop and currently has 256 MB of memory configured. Execution takes 12 seconds per invocation, and the developer wants to reduce execution duration without changing the algorithm. What should the developer do?", "id": "Sebuah fungsi AWS Lambda memproses gambar dalam loop berat CPU dan saat ini dikonfigurasi dengan memori 256 MB. Eksekusi memakan waktu 12 detik per invokasi, dan developer ingin mempercepat durasi eksekusi tanpa mengubah algoritma. Apa yang harus dilakukan developer?"},
+    q: {"en": "An AWS Lambda function processes images in a CPU-intensive loop and currently runs at 256 MB. Each invocation takes 12 seconds under normal load, and the team wants to shorten single-invocation runtime without rewriting the image-processing algorithm or moving off Lambda. What should the developer do?", "id": "Sebuah fungsi AWS Lambda memproses gambar dalam loop berat CPU dan saat ini berjalan di 256 MB. Tiap invokasi memakan waktu 12 detik pada beban normal, dan tim ingin mempersingkat durasi eksekusi tunggal tanpa menulis ulang algoritma pemrosesan gambar atau pindah dari Lambda. Apa yang harus dilakukan developer?"},
     options: [
       {"en": "Raise the function’s memory allocation", "id": "Naikkan alokasi memori fungsi"},
       {"en": "Increase ephemeral storage capacity", "id": "Perbesar kapasitas penyimpanan sementara"},
@@ -438,7 +438,7 @@ window.DVA_QUESTIONS = [
     ],
     keywords: [
       ["CPU-intensive", "berat CPU", "Butuh daya komputasi"],
-      ["duration", "durasi", "Satu eksekusi"]
+      ["single-invocation runtime", "durasi eksekusi tunggal", "Satu eksekusi"]
     ],
     tip: {"en": "Tune one execution before scaling out.", "id": "Optimalkan satu eksekusi sebelum menambah paralelisme."}
   },
@@ -450,7 +450,7 @@ window.DVA_QUESTIONS = [
     q: {"en": "A machine-learning inference Lambda function requires 3.5 GB of compiled native libraries and model weights packaged with the code. Trying to upload a .zip deployment package fails because it exceeds Lambda's unzipped limit. What is the BEST way to package and deploy this Lambda function?", "id": "Sebuah fungsi Lambda inferensi ML membutuhkan 3,5 GB pustaka native terkompilasi dan bobot model yang dikemas bersama kode. Mengunggah paket deployment .zip gagal karena melewati batas unzipped Lambda. Apa cara TERBAIK untuk mengemas dan men-deploy fungsi Lambda ini?"},
     options: [
       {"en": "Split dependencies into Lambda layers", "id": "Bagi dependensi ke layer Lambda"},
-      {"en": "Deploy a container image from Amazon ECR", "id": "Deploy image kontainer dari Amazon ECR"},
+      {"en": "Build a container image in Amazon ECR", "id": "Bangun image kontainer di Amazon ECR"},
       {"en": "Upload the deployment ZIP through Amazon S3", "id": "Unggah ZIP deployment lewat Amazon S3"},
       {"en": "Recompress the ZIP at maximum compression", "id": "Kompres ulang ZIP pada tingkat maksimum"}
     ],
@@ -581,7 +581,7 @@ window.DVA_QUESTIONS = [
     options: [
       {"en": "Provision concurrency only for checkout", "id": "Siapkan provisioned concurrency untuk checkout saja"},
       {"en": "Raise the account concurrency quota", "id": "Naikkan kuota concurrency akun"},
-      {"en": "Reserve concurrency separately for both functions", "id": "Cadangkan concurrency terpisah untuk kedua fungsi"},
+      {"en": "Reserve concurrency separately for both workloads", "id": "Cadangkan concurrency terpisah untuk kedua workload"},
       {"en": "Provision concurrency for both published versions", "id": "Siapkan provisioned concurrency bagi kedua versi"}
     ],
     answer: 2,
@@ -712,7 +712,7 @@ window.DVA_QUESTIONS = [
       {"en": "Vendor a copy in each repository", "id": "Salin pustaka ke tiap repositori"},
       {"en": "Install the package during each build", "id": "Pasang paket saat tiap build"},
       {"en": "Fetch the library from S3 per invocation", "id": "Ambil pustaka dari S3 tiap invokasi"},
-      {"en": "Publish and attach a Lambda layer", "id": "Terbitkan dan pasang layer Lambda"}
+      {"en": "Publish and attach a shared layer", "id": "Terbitkan dan pasang layer bersama"}
     ],
     answer: 3,
     why: {"en": "A versioned layer supplies the library separately from each function ZIP. Update the layer reference when upgrading.", "id": "Layer berversi memasok pustaka terpisah dari ZIP tiap fungsi. Perbarui referensi layer saat upgrade."},
@@ -733,7 +733,7 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.3",
     source: "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
-    q: {"en": "A developer's Python Lambda function creates a new boto3 DynamoDB client and parses a 10 MB reference JSON file from S3 inside the handler function on every invocation, causing high p95 latency. What is the BEST code-level optimization?", "id": "Fungsi Lambda Python milik developer membuat klien boto3 DynamoDB baru dan mem-parsing file JSON referensi 10 MB dari S3 di dalam fungsi handler pada setiap invokasi, menyebabkan latensi p95 tinggi. Apa optimasi level kode TERBAIK?"},
+    q: {"en": "A developer's Python Lambda function serves steady traffic behind an API Gateway endpoint. Inside the handler function, it creates a new boto3 DynamoDB client and downloads and parses a 10 MB immutable reference JSON file from Amazon S3 on every invocation, causing high p95 latency. What is the BEST code-level optimization?", "id": "Fungsi Lambda Python milik developer melayani trafik stabil di belakang endpoint API Gateway. Di dalam fungsi handler, kode membuat klien boto3 DynamoDB baru serta mengunduh dan mem-parsing file JSON referensi tetap 10 MB dari Amazon S3 pada setiap invokasi, menyebabkan latensi p95 tinggi. Apa optimasi level kode TERBAIK?"},
     options: [
       {"en": "Initialize both at module scope", "id": "Inisialisasi keduanya di tingkat modul"},
       {"en": "Recreate both in parallel per call", "id": "Buat ulang keduanya paralel tiap panggilan"},
@@ -785,7 +785,7 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html",
-    q: {"en": "An application performs 20 strongly consistent reads per second on an Amazon DynamoDB table in Provisioned capacity mode, where each item is 6 KB. What is the MINIMUM number of Read Capacity Units (RCUs) required?", "id": "Sebuah aplikasi melakukan 20 strongly consistent reads per detik pada tabel Amazon DynamoDB mode Provisioned, di mana tiap item berukuran 6 KB. Berapa jumlah MINIMUM Read Capacity Units (RCU) yang dibutuhkan?"},
+    q: {"en": "A financial ledger application performs 20 strongly consistent GetItem reads per second on an Amazon DynamoDB table configured in Provisioned capacity mode, where each item is 6 KB and traffic is evenly distributed across partitions. The table uses standard non-transactional reads. What is the MINIMUM number of Read Capacity Units (RCUs) required?", "id": "Aplikasi buku besar keuangan melakukan 20 pembacaan GetItem strongly consistent per detik pada tabel Amazon DynamoDB mode Provisioned, di mana tiap item berukuran 6 KB dan trafik tersebar merata lintas partisi. Tabel memakai pembacaan standar non-transaksional. Berapa jumlah MINIMUM Read Capacity Units (RCU) yang dibutuhkan?"},
     options: [
       {"en": "20 RCU", "id": "20 RCU"},
       {"en": "30 RCU", "id": "30 RCU"},
@@ -793,18 +793,18 @@ window.DVA_QUESTIONS = [
       {"en": "80 RCU", "id": "80 RCU"}
     ],
     answer: 2,
-    why: {"en": "1 RCU = 1 strongly consistent read/s up to 4 KB. First round the 6 KB item UP to the next 4 KB multiple â†’ 8 KB = 2 RCU per read. Multiply by 20 reads/s â†’ 2 Ã— 20 = 40 RCU.", "id": "1 RCU = 1 strongly consistent read/dtk hingga 4 KB. Bulatkan ukuran 6 KB KE ATAS ke kelipatan 4 KB terdekat â†’ 8 KB = 2 RCU per baca. Kalikan 20 baca/dtk â†’ 2 Ã— 20 = 40 RCU."},
+    why: {"en": "1 RCU = 1 strongly consistent read/s up to 4 KB. First round the 6 KB item UP to the next 4 KB multiple → 8 KB = 2 RCU per read. Multiply by 20 reads/s → 2 × 20 = 40 RCU.", "id": "1 RCU = 1 strongly consistent read/dtk hingga 4 KB. Bulatkan ukuran 6 KB KE ATAS ke kelipatan 4 KB terdekat → 8 KB = 2 RCU per baca. Kalikan 20 baca/dtk → 2 × 20 = 40 RCU."},
     wrong: [
-      {"en": "20 RCU would only cover 20 eventually consistent reads/s of 6 KB items (or 20 strongly consistent reads/s of â‰¤ 4 KB items).", "id": "20 RCU hanya cukup untuk 20 eventually consistent reads/dtk item 6 KB (atau strongly consistent â‰¤ 4 KB)."},
-      {"en": "30 RCU comes from dividing 6 by 4 without rounding up (1.5 Ã— 20), which violates DynamoDB's round-up-to-4-KB rule.", "id": "30 RCU berasal dari 6 Ã· 4 tanpa pembulatan ke atas (1,5 Ã— 20), padahal DynamoDB wajib membulatkan ke atas ke kelipatan 4 KB."},
+      {"en": "20 RCU would only cover 20 eventually consistent reads/s of 6 KB items (or 20 strongly consistent reads/s of ≤ 4 KB items).", "id": "20 RCU hanya cukup untuk 20 eventually consistent reads/dtk item 6 KB (atau strongly consistent ≤ 4 KB)."},
+      {"en": "30 RCU comes from dividing 6 by 4 without rounding up (1.5 × 20), which violates DynamoDB's round-up-to-4-KB rule.", "id": "30 RCU berasal dari 6 ÷ 4 tanpa pembulatan ke atas (1,5 × 20), padahal DynamoDB wajib membulatkan ke atas ke kelipatan 4 KB."},
       {"en": "", "id": ""},
-      {"en": "80 RCU would be needed for 20 transactional reads/s of 6 KB items (2Ã— strongly consistent).", "id": "80 RCU adalah biaya untuk 20 transactional reads/dtk item 6 KB (2Ã— lipat strongly consistent)."}
+      {"en": "80 RCU would be needed for 20 transactional reads/s of 6 KB items (2× strongly consistent).", "id": "80 RCU adalah biaya untuk 20 transactional reads/dtk item 6 KB (2× lipat strongly consistent)."}
     ],
     keywords: [
       ["strongly consistent", "strongly consistent", "Satu baca per unit"],
       ["6 KB", "6 KB", "Dua blok"]
     ],
-    tip: {"en": "Strongly consistent RCU = ceil(itemKB / 4) Ã— reads/sec. Always round item size UP to 4 KB first!", "id": "RCU strongly consistent = ceil(itemKB / 4) Ã— baca/dtk. Selalu bulatkan ukuran item KE ATAS ke kelipatan 4 KB dulu!"}
+    tip: {"en": "Strongly consistent RCU = ceil(itemKB / 4) × reads/sec. Always round item size UP to 4 KB first!", "id": "RCU strongly consistent = ceil(itemKB / 4) × baca/dtk. Selalu bulatkan ukuran item KE ATAS ke kelipatan 4 KB dulu!"}
   },
   {
     id: "dva-d1-32",
@@ -819,9 +819,9 @@ window.DVA_QUESTIONS = [
       {"en": "100 RCU", "id": "100 RCU"}
     ],
     answer: 3,
-    why: {"en": "Round 5 KB UP to the nearest 4 KB multiple â†’ 8 KB (2 units of 4 KB). Because 1 RCU supports 2 eventually consistent reads/s of up to 4 KB, each 5 KB eventually consistent read costs 1 RCU â†’ 100 Ã— 1 = 100 RCU (formula: ceil(5/4) Ã— 100 Ã· 2 = 100).", "id": "Bulatkan 5 KB KE ATAS ke kelipatan 4 KB â†’ 8 KB (2 blok 4 KB). Karena 1 RCU mendukung 2 eventually consistent reads/dtk hingga 4 KB, maka: (2 Ã— 100) Ã· 2 = 100 RCU."},
+    why: {"en": "Round 5 KB UP to the nearest 4 KB multiple → 8 KB (2 units of 4 KB). Because 1 RCU supports 2 eventually consistent reads/s of up to 4 KB, each 5 KB eventually consistent read costs 1 RCU → 100 × 1 = 100 RCU (formula: ceil(5/4) × 100 ÷ 2 = 100).", "id": "Bulatkan 5 KB KE ATAS ke kelipatan 4 KB → 8 KB (2 blok 4 KB). Karena 1 RCU mendukung 2 eventually consistent reads/dtk hingga 4 KB, maka: (2 × 100) ÷ 2 = 100 RCU."},
     wrong: [
-      {"en": "50 RCU would only cover items up to 4 KB (1 Ã— 100 Ã· 2).", "id": "50 RCU hanya cukup bila ukuran item â‰¤ 4 KB (1 Ã— 100 Ã· 2)."},
+      {"en": "50 RCU would only cover items up to 4 KB (1 × 100 ÷ 2).", "id": "50 RCU hanya cukup bila ukuran item ≤ 4 KB (1 × 100 ÷ 2)."},
       {"en": "63 RCU forgets to round 5 KB up to 8 KB before dividing by 2.", "id": "63 RCU lupa membulatkan 5 KB ke atas menjadi 8 KB sebelum dibagi 2."},
       {"en": "200 RCU is the cost for strongly consistent reads (not eventually consistent reads).", "id": "200 RCU adalah kebutuhan untuk strongly consistent reads, bukan eventually consistent."},
       {"en": "", "id": ""}
@@ -830,14 +830,14 @@ window.DVA_QUESTIONS = [
       ["eventually consistent", "eventually consistent", "Setengah biaya baca kuat"],
       ["5 KB", "5 KB", "Bulatkan per item"]
     ],
-    tip: {"en": "Eventually consistent RCU = ceil(itemKB / 4) Ã— reads/sec Ã· 2 (half the cost of strongly consistent).", "id": "RCU eventually consistent = ceil(itemKB / 4) Ã— baca/dtk Ã· 2 (setengah dari strongly consistent)."}
+    tip: {"en": "Eventually consistent RCU = ceil(itemKB / 4) × reads/sec ÷ 2 (half the cost of strongly consistent).", "id": "RCU eventually consistent = ceil(itemKB / 4) × baca/dtk ÷ 2 (setengah dari strongly consistent)."}
   },
   {
     id: "dva-d1-33",
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html",
-    q: {"en": "A telemetry app writes 15 items per second to Amazon DynamoDB (Provisioned mode) using standard PutItem calls, where each item is 2.3 KB. What is the MINIMUM number of Write Capacity Units (WCUs) needed?", "id": "Aplikasi telemetri menulis 15 item per detik ke Amazon DynamoDB (mode Provisioned) memakai PutItem standar, dengan ukuran tiap item 2,3 KB. Berapa jumlah MINIMUM Write Capacity Units (WCU) yang dibutuhkan?"},
+    q: {"en": "An IoT telemetry application writes a steady stream of 15 items per second to an Amazon DynamoDB table in Provisioned mode using standard non-transactional PutItem calls, where each item is 2.3 KB and evenly distributed across partitions. No secondary indexes are defined on the table. What is the MINIMUM number of Write Capacity Units (WCUs) needed?", "id": "Aplikasi telemetri IoT menulis aliran stabil 15 item per detik ke tabel Amazon DynamoDB mode Provisioned memakai panggilan PutItem standar non-transaksional, dengan ukuran tiap item 2,3 KB yang tersebar merata lintas partisi. Tidak ada indeks sekunder pada tabel. Berapa jumlah MINIMUM Write Capacity Units (WCU) yang dibutuhkan?"},
     options: [
       {"en": "45 WCU", "id": "45 WCU"},
       {"en": "35 WCU", "id": "35 WCU"},
@@ -845,25 +845,25 @@ window.DVA_QUESTIONS = [
       {"en": "90 WCU", "id": "90 WCU"}
     ],
     answer: 0,
-    why: {"en": "1 WCU = 1 standard write/s of up to 1 KB. Round 2.3 KB UP to the next 1 KB multiple â†’ 3 WCU per write. Multiply by 15 writes/s â†’ 3 Ã— 15 = 45 WCU.", "id": "1 WCU = 1 tulis standar/dtk hingga 1 KB. Bulatkan 2,3 KB KE ATAS ke kelipatan 1 KB terdekat â†’ 3 WCU per tulis. Kalikan 15 tulis/dtk â†’ 3 Ã— 15 = 45 WCU."},
+    why: {"en": "1 WCU = 1 standard write/s of up to 1 KB. Round 2.3 KB UP to the next 1 KB multiple → 3 WCU per write. Multiply by 15 writes/s → 3 × 15 = 45 WCU.", "id": "1 WCU = 1 tulis standar/dtk hingga 1 KB. Bulatkan 2,3 KB KE ATAS ke kelipatan 1 KB terdekat → 3 WCU per tulis. Kalikan 15 tulis/dtk → 3 × 15 = 45 WCU."},
     wrong: [
       {"en": "", "id": ""},
-      {"en": "35 WCU comes from multiplying 2.3 Ã— 15 without rounding 2.3 KB up to 3 KB per item first.", "id": "35 WCU berasal dari 2,3 Ã— 15 tanpa membulatkan 2,3 KB ke atas menjadi 3 KB dulu."},
+      {"en": "35 WCU comes from multiplying 2.3 × 15 without rounding 2.3 KB up to 3 KB per item first.", "id": "35 WCU berasal dari 2,3 × 15 tanpa membulatkan 2,3 KB ke atas menjadi 3 KB dulu."},
       {"en": "30 WCU rounds 2.3 KB down to 2 KB instead of rounding up.", "id": "30 WCU membulatkan 2,3 KB ke bawah menjadi 2 KB, padahal wajib dibulatkan ke atas."},
-      {"en": "90 WCU is the requirement for transactional writes (2Ã— standard WCU), not standard PutItem.", "id": "90 WCU adalah kebutuhan untuk transactional writes (2Ã— WCU standar), bukan PutItem standar."}
+      {"en": "90 WCU is the requirement for transactional writes (2× standard WCU), not standard PutItem.", "id": "90 WCU adalah kebutuhan untuk transactional writes (2× WCU standar), bukan PutItem standar."}
     ],
     keywords: [
       ["15 items", "15 item", "Laju tulis"],
       ["2.3 KB", "2,3 KB", "Tiga blok"]
     ],
-    tip: {"en": "Standard WCU = ceil(itemKB / 1) Ã— writes/sec. Always round item size UP to the nearest 1 KB!", "id": "WCU standar = ceil(itemKB / 1) Ã— tulis/dtk. Selalu bulatkan ukuran item KE ATAS ke kelipatan 1 KB!"}
+    tip: {"en": "Standard WCU = ceil(itemKB / 1) × writes/sec. Always round item size UP to the nearest 1 KB!", "id": "WCU standar = ceil(itemKB / 1) × tulis/dtk. Selalu bulatkan ukuran item KE ATAS ke kelipatan 1 KB!"}
   },
   {
     id: "dva-d1-34",
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
-    q: {"en": "A payment service executes 10 DynamoDB TransactWriteItems operations per second, and each transaction writes one 1.5 KB item. How many WCUs are consumed per second?", "id": "Layanan pembayaran menjalankan 10 operasi DynamoDB TransactWriteItems per detik, dan tiap transaksi menulis satu item berukuran 1,5 KB. Berapa WCU yang terpakai per detik?"},
+    q: {"en": "A payment service uses a Provisioned Amazon DynamoDB table with no secondary indexes and evenly distributed keys. It executes 10 DynamoDB TransactWriteItems operations per second to record settlement updates atomically, and each transaction writes one 1.5 KB item. How many WCUs are consumed per second?", "id": "Layanan pembayaran memakai tabel Amazon DynamoDB Provisioned tanpa indeks sekunder dengan key tersebar merata. Layanan menjalankan 10 operasi DynamoDB TransactWriteItems per detik untuk mencatat pembaruan penyelesaian secara atomik, dan tiap transaksi menulis satu item berukuran 1,5 KB. Berapa WCU yang terpakai per detik?"},
     options: [
       {"en": "20 WCU", "id": "20 WCU"},
       {"en": "40 WCU", "id": "40 WCU"},
@@ -871,18 +871,18 @@ window.DVA_QUESTIONS = [
       {"en": "15 WCU", "id": "15 WCU"}
     ],
     answer: 1,
-    why: {"en": "Round 1.5 KB UP to 2 KB (2 standard WCUs per item). Transactional writes cost 2Ã— standard writes (prepare + commit), so each write consumes 4 WCUs â†’ 4 Ã— 10 = 40 WCU.", "id": "Bulatkan 1,5 KB KE ATAS menjadi 2 KB (2 WCU standar per item). Transactional write memakan 2Ã— biaya standar, sehingga tiap tulis memakan 4 WCU â†’ 4 Ã— 10 = 40 WCU."},
+    why: {"en": "Round 1.5 KB UP to 2 KB (2 standard WCUs per item). Transactional writes cost 2× standard writes (prepare + commit), so each write consumes 4 WCUs → 4 × 10 = 40 WCU.", "id": "Bulatkan 1,5 KB KE ATAS menjadi 2 KB (2 WCU standar per item). Transactional write memakan 2× biaya standar, sehingga tiap tulis memakan 4 WCU → 4 × 10 = 40 WCU."},
     wrong: [
       {"en": "20 WCU is the cost for standard (non-transactional) writes of 1.5 KB items.", "id": "20 WCU hanya untuk tulis standar non-transaksional item 1,5 KB."},
       {"en": "", "id": ""},
-      {"en": "30 WCU multiplies 1.5 Ã— 2 Ã— 10 without rounding 1.5 KB up to 2 KB first.", "id": "30 WCU mengalikan 1,5 Ã— 2 Ã— 10 tanpa membulatkan 1,5 KB ke atas menjadi 2 KB dulu."},
-      {"en": "15 WCU omits both the 1 KB ceiling round-up and the 2Ã— transactional multiplier.", "id": "15 WCU melewatkan pembulatan 1 KB ke atas sekaligus pengali 2Ã— transaksi."}
+      {"en": "30 WCU multiplies 1.5 × 2 × 10 without rounding 1.5 KB up to 2 KB first.", "id": "30 WCU mengalikan 1,5 × 2 × 10 tanpa membulatkan 1,5 KB ke atas menjadi 2 KB dulu."},
+      {"en": "15 WCU omits both the 1 KB ceiling round-up and the 2× transactional multiplier.", "id": "15 WCU melewatkan pembulatan 1 KB ke atas sekaligus pengali 2× transaksi."}
     ],
     keywords: [
       ["TransactWriteItems", "TransactWriteItems", "Dua kali biaya"],
       ["1.5 KB", "1,5 KB", "Bulatkan dulu"]
     ],
-    tip: {"en": "DynamoDB Transactional reads & writes ALWAYS cost 2Ã— standard RCU/WCU!", "id": "Transactional read & write di DynamoDB SELALU memakan 2Ã— lipat RCU/WCU standar!"}
+    tip: {"en": "DynamoDB Transactional reads & writes ALWAYS cost 2× standard RCU/WCU!", "id": "Transactional read & write di DynamoDB SELALU memakan 2× lipat RCU/WCU standar!"}
   },
   {
     id: "dva-d1-35",
@@ -941,7 +941,7 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html",
-    q: {"en": "A DynamoDB Query operation returns only the first 1 MB of matching items even though 3.5 MB of matching items exist in the partition. How should the application retrieve all matching items?", "id": "Operasi DynamoDB Query hanya mengembalikan 1 MB pertama dari item yang cocok meskipun ada 3,5 MB item cocok di dalam partisi. Bagaimana aplikasi harus mengambil seluruh item yang cocok?"},
+    q: {"en": "An analytics worker issues an Amazon DynamoDB Query against a customer partition that holds 3.5 MB of matching order records. The first response returns only the first 1 MB of matching items and stops, leaving the remaining records unreturned without raising an exception. How should the application retrieve all matching items?", "id": "Worker analitik menjalankan Query Amazon DynamoDB pada partisi pelanggan yang menyimpan 3,5 MB record pesanan yang cocok. Respons pertama hanya mengembalikan 1 MB pertama dari item yang cocok lalu berhenti, meninggalkan sisa record tanpa melempar exception. Bagaimana aplikasi harus mengambil seluruh item yang cocok?"},
     options: [
       {"en": "Pass LastEvaluatedKey as ExclusiveStartKey", "id": "Teruskan LastEvaluatedKey sebagai ExclusiveStartKey"},
       {"en": "Repeat the query with a higher item Limit", "id": "Ulangi query dengan Limit item lebih tinggi"},
@@ -993,12 +993,12 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
-    q: {"en": "A gaming leaderboard app reads hot player profile items from Amazon DynamoDB at 50,000 requests/second and needs microsecond read latency with minimal changes to existing DynamoDB SDK code. Eventual consistency is acceptable. Which service is the BEST fit?", "id": "Aplikasi papan skor game membaca item profil pemain populer dari Amazon DynamoDB sebesar 50.000 request/detik dan butuh latensi baca mikrodetik dengan perubahan minimal pada kode SDK DynamoDB yang ada. Eventual consistency dapat diterima. Layanan mana yang PALING tepat?"},
+    q: {"en": "A gaming leaderboard application reads hot player profile items from an Amazon DynamoDB table at 50,000 requests per second during tournaments. The backend needs microsecond read latency with minimal changes to existing DynamoDB SDK code, and eventual consistency is acceptable for profile views. Which caching approach is the BEST fit?", "id": "Aplikasi papan skor game membaca item profil pemain populer dari tabel Amazon DynamoDB sebesar 50.000 request per detik saat turnamen. Backend butuh latensi baca mikrodetik dengan perubahan minimal pada kode SDK DynamoDB yang ada, dan eventual consistency dapat diterima untuk tampilan profil. Pendekatan caching mana yang PALING tepat?"},
     options: [
-      {"en": "Amazon ElastiCache for Memcached", "id": "Amazon ElastiCache for Memcached"},
-      {"en": "Amazon ElastiCache for Valkey", "id": "Amazon ElastiCache for Valkey"},
-      {"en": "Amazon DynamoDB Accelerator", "id": "Amazon DynamoDB Accelerator"},
-      {"en": "Amazon CloudFront", "id": "Amazon CloudFront"}
+      {"en": "Cache DynamoDB items in ElastiCache for Memcached", "id": "Cache item DynamoDB di ElastiCache for Memcached"},
+      {"en": "Cache DynamoDB items in ElastiCache for Valkey", "id": "Cache item DynamoDB di ElastiCache for Valkey"},
+      {"en": "Place Amazon DynamoDB Accelerator in front of the table", "id": "Pasang Amazon DynamoDB Accelerator di depan tabel"},
+      {"en": "Cache DynamoDB API responses in Amazon CloudFront", "id": "Cache respons API DynamoDB di Amazon CloudFront"}
     ],
     answer: 2,
     why: {"en": "DAX caches eventually consistent reads through a DynamoDB-compatible client.", "id": "DAX menyimpan hasil baca eventual lewat klien yang kompatibel dengan DynamoDB."},
@@ -1074,7 +1074,7 @@ window.DVA_QUESTIONS = [
     q: {"en": "An IoT backend writes sensor events to Amazon DynamoDB using status (only 3 possible values: \"OK\", \"WARN\", \"ERR\") as the partition key. During peak ingestion, writes suffer severe throttling even though total table WCU utilization is below 40%. Why is this happening and how should it be fixed?", "id": "Backend IoT menulis event sensor ke Amazon DynamoDB memakai status (hanya 3 kemungkinan nilai: \"OK\", \"WARN\", \"ERR\") sebagai partition key. Saat puncak ingest, penulisan mengalami throttling parah meski pemakaian WCU total tabel di bawah 40%. Mengapa ini terjadi dan bagaimana memperbaikinya?"},
     options: [
       {"en": "Keep status and sort by device ID", "id": "Pertahankan status dan urutkan menurut ID perangkat"},
-      {"en": "Partition by evenly active device IDs", "id": "Gunakan ID perangkat yang sama aktifnya sebagai partition key"},
+      {"en": "Key items by evenly active device IDs", "id": "Gunakan ID perangkat yang sama aktifnya sebagai key"},
       {"en": "Add a status index sorted by timestamp", "id": "Tambah indeks status terurut waktu"},
       {"en": "Batch writes by status before sending", "id": "Kelompokkan tulisan per status sebelum dikirim"}
     ],
@@ -1123,7 +1123,7 @@ window.DVA_QUESTIONS = [
     domain: 1,
     task: "1.3",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/OpenSearchIngestionForDynamoDB.html",
-    q: {"en": "An e-commerce app stores product items in Amazon DynamoDB for fast key lookups, and now needs fuzzy full-text search, typo tolerance, autocomplete, and multi-facet filtering across product descriptions. Which AWS data store should the developer pair with DynamoDB?", "id": "Aplikasi e-commerce menyimpan item produk di Amazon DynamoDB untuk pencarian cepat berbasis key, dan kini membutuhkan pencarian full-text fuzzy, toleransi salah ketik, autocomplete, serta filter multi-facet pada deskripsi produk. Data store AWS mana yang harus dipadukan developer dengan DynamoDB?"},
+    q: {"en": "An e-commerce application stores millions of product catalog items in Amazon DynamoDB for predictable single-digit-millisecond key lookups. Product managers now want shoppers to search descriptions with fuzzy full-text search, typo tolerance, autocomplete, and multi-facet filtering without scanning the table. Which AWS data store should the developer pair with DynamoDB?", "id": "Aplikasi e-commerce menyimpan jutaan item katalog produk di Amazon DynamoDB untuk pencarian key dalam milidetik satu digit. Manajer produk kini ingin pembeli mencari deskripsi dengan pencarian full-text fuzzy, toleransi salah ketik, autocomplete, serta filter multi-facet tanpa melakukan scan tabel. Data store AWS mana yang harus dipadukan developer dengan DynamoDB?"},
     options: [
       {"en": "Amazon ElastiCache for Memcached", "id": "Amazon ElastiCache for Memcached"},
       {"en": "Amazon DynamoDB Accelerator", "id": "Amazon DynamoDB Accelerator"},
@@ -1253,7 +1253,7 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.1",
     source: "https://docs.aws.amazon.com/cli/latest/reference/sts/decode-authorization-message.html",
-    q: {"en": "A developer calls an AWS API from a Lambda function and receives an encoded failure message in the AccessDenied response. The developer has permission to inspect the additional denial context. Which AWS CLI command accepts that encoded string and returns the details?", "id": "Developer memanggil API AWS dari fungsi Lambda dan menerima pesan kegagalan terenkode dalam respons AccessDenied. Developer punya izin memeriksa konteks tambahan penolakan. Perintah AWS CLI mana yang menerima string terenkode itu dan menampilkan detail?"},
+    q: {"en": "A developer calls an AWS API from a Lambda function and receives an encoded access failure string in the AccessDenied response. The developer has permission to inspect the additional denial context from STS. Which AWS CLI command accepts that encoded string and returns the details?", "id": "Developer memanggil API AWS dari fungsi Lambda dan menerima string kegagalan akses terenkode dalam respons AccessDenied. Developer punya izin memeriksa konteks tambahan penolakan dari STS. Perintah AWS CLI mana yang menerima string terenkode itu dan menampilkan detail?"},
     options: [
       {"en": "aws sts decode-authorization-message", "id": "aws sts decode-authorization-message"},
       {"en": "aws sts get-caller-identity", "id": "aws sts get-caller-identity"},
@@ -1272,7 +1272,7 @@ window.DVA_QUESTIONS = [
       ["encoded", "terenkode", "Pesan khusus"],
       ["denial context", "konteks tambahan penolakan", "Rincian izin"]
     ],
-    tip: {"en": "Decode encoded AccessDenied error â†’ aws sts decode-authorization-message. Check who you are â†’ aws sts get-caller-identity.", "id": "Dekode pesan AccessDenied terenkripsi â†’ aws sts decode-authorization-message. Cek identitas aktif â†’ get-caller-identity."}
+    tip: {"en": "Decode encoded AccessDenied error → aws sts decode-authorization-message. Check who you are → aws sts get-caller-identity.", "id": "Dekode pesan AccessDenied terenkripsi → aws sts decode-authorization-message. Cek identitas aktif → get-caller-identity."}
   },
   {
     id: "dva-d2-06",
@@ -1359,8 +1359,8 @@ window.DVA_QUESTIONS = [
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
     q: {"en": "An IAM user belongs to two groups. One grants s3:GetObject and s3:DeleteObject on all objects in a bucket. The other explicitly denies deletion there. The bucket policy grants that same user both operations. No other restrictions apply. Which requests succeed?", "id": "IAM user tergabung di dua grup. Satu mengizinkan s3:GetObject dan s3:DeleteObject pada semua objek di bucket. Grup lain secara eksplisit menolak penghapusan di sana. Bucket policy mengizinkan kedua operasi bagi user itu. Tidak ada batasan lain. Permintaan mana yang berhasil?"},
     options: [
-      {"en": "GetObject only", "id": "GetObject saja"},
-      {"en": "DeleteObject only", "id": "DeleteObject saja"},
+      {"en": "Read objects only", "id": "Baca objek saja"},
+      {"en": "Delete objects only", "id": "Hapus objek saja"},
       {"en": "Both operations", "id": "Kedua operasi"},
       {"en": "Neither operation", "id": "Keduanya gagal"}
     ],
@@ -1437,10 +1437,10 @@ window.DVA_QUESTIONS = [
     source: "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
     q: {"en": "A web application allows external users authenticated by an external OIDC identity provider (outside Cognito) to assume an IAM role directly and receive temporary AWS credentials. Which AWS STS API is called to exchange the OIDC ID token for temporary AWS credentials?", "id": "Sebuah aplikasi web mengizinkan pengguna eksternal yang terautentikasi lewat OIDC identity provider eksternal (di luar Cognito) untuk mengasumsikan IAM role langsung dan memperoleh kredensial AWS sementara. API AWS STS mana yang dipanggil untuk menukar OIDC ID token menjadi kredensial AWS sementara?"},
     options: [
-      {"en": "sts:GetSessionToken", "id": "sts:GetSessionToken"},
-      {"en": "sts:AssumeRoleWithSAML", "id": "sts:AssumeRoleWithSAML"},
-      {"en": "sts:AssumeRole", "id": "sts:AssumeRole"},
-      {"en": "sts:AssumeRoleWithWebIdentity", "id": "sts:AssumeRoleWithWebIdentity"}
+      {"en": "Request temporary keys with sts:GetSessionToken", "id": "Minta key sementara dengan sts:GetSessionToken"},
+      {"en": "Exchange an assertion with sts:AssumeRoleWithSAML", "id": "Tukar assertion dengan sts:AssumeRoleWithSAML"},
+      {"en": "Assume the target role with sts:AssumeRole", "id": "Ambil role tujuan dengan sts:AssumeRole"},
+      {"en": "Exchange the token with sts:AssumeRoleWithWebIdentity", "id": "Tukar token dengan sts:AssumeRoleWithWebIdentity"}
     ],
     answer: 3,
     why: {"en": "AssumeRoleWithWebIdentity exchanges an accepted OIDC token for credentials under the role’s trust policy.", "id": "AssumeRoleWithWebIdentity menukar token OIDC yang diterima dengan kredensial sesuai trust policy role."},
@@ -1461,7 +1461,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.1",
     source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
-    q: {"en": "An API Gateway REST API requires authorization logic that inspects BOTH a custom X-Tenant-Key HTTP header AND a query string parameter (region) before granting access to backend Lambda endpoints. Which authorizer type should the developer build?", "id": "API Gateway REST API membutuhkan logika otorisasi yang memeriksa header HTTP kustom X-Tenant-Key SEKALIGUS parameter query string (region) sebelum memberi izin ke endpoint Lambda backend. Tipe authorizer mana yang harus dibuat developer?"},
+    q: {"en": "A multi-tenant Amazon API Gateway REST API serves partner backends hosted on AWS Lambda. Authorization logic must inspect BOTH a custom X-Tenant-Key HTTP header AND a region query string parameter, and cache decisions per header and parameter combination before invoking Lambda. Which authorizer type should the developer build?", "id": "REST API Amazon API Gateway multi-tenant melayani backend mitra di AWS Lambda. Logika otorisasi harus memeriksa header HTTP kustom X-Tenant-Key SEKALIGUS parameter query string region, serta meng-cache keputusan per kombinasi header dan parameter sebelum memanggil Lambda. Tipe authorizer mana yang harus dibuat developer?"},
     options: [
       {"en": "REQUEST Lambda authorizer", "id": "Lambda authorizer REQUEST"},
       {"en": "TOKEN Lambda authorizer", "id": "Lambda authorizer TOKEN"},
@@ -1544,7 +1544,7 @@ window.DVA_QUESTIONS = [
       {"en": "Grant B s3:ListBucket in A’s bucket policy", "id": "Izinkan B s3:ListBucket di bucket policy A"},
       {"en": "Grant B kms:GenerateDataKey on A’s key", "id": "Izinkan B kms:GenerateDataKey pada kunci A"},
       {"en": "Allow A to assume B’s execution role", "id": "Izinkan A memakai role eksekusi B"},
-      {"en": "Allow B’s role to decrypt in A’s key policy", "id": "Izinkan role B mendekripsi lewat key policy A"}
+      {"en": "Authorize B’s role in A’s KMS key policy", "id": "Izinkan role B di key policy KMS Akun A"}
     ],
     answer: 3,
     why: {"en": "Without a separate grant, cross-account use needs permission in A’s key policy as well as B’s IAM policy.", "id": "Tanpa grant terpisah, akses lintas akun perlu izin key policy A serta kebijakan IAM B."},
@@ -1565,7 +1565,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/kms/latest/APIReference/API_EnableKeyRotation.html",
-    q: {"en": "A compliance officer asks a developer to enable automatic key rotation every 180 days on a symmetric AWS KMS customer managed key (AWS-generated key material). Which statement about KMS automatic key rotation is accurate?", "id": "Seorang compliance officer meminta developer mengaktifkan rotasi kunci otomatis setiap 180 hari pada symmetric customer managed key AWS KMS (dengan key material buatan AWS). Pernyataan mana tentang rotasi kunci otomatis KMS yang akurat?"},
+    q: {"en": "A compliance officer asks a developer to enable automatic key rotation every 180 days on a symmetric AWS KMS customer managed key with AWS-generated key material. The team wants to keep the existing key ID and avoid manually recreating aliases or updating application references. Which action meets this requirement?", "id": "Seorang compliance officer meminta developer mengaktifkan rotasi kunci otomatis setiap 180 hari pada symmetric customer managed key AWS KMS dengan key material buatan AWS. Tim ingin mempertahankan ID kunci yang ada tanpa membuat ulang alias atau memperbarui referensi aplikasi secara manual. Tindakan mana yang sesuai?"},
     options: [
       {"en": "Set RotationPeriodInDays to 180", "id": "Atur RotationPeriodInDays ke 180"},
       {"en": "Enable rotation with the default period", "id": "Aktifkan rotasi dengan periode bawaan"},
@@ -1591,11 +1591,11 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
-    q: {"en": "A security team imports material into a symmetric encryption key in AWS KMS. It also creates an asymmetric RSA signing key. The team wants to rotate material on demand without changing key IDs. Which keys support that operation?", "id": "Tim keamanan mengimpor material ke kunci enkripsi simetris AWS KMS. Tim juga membuat kunci tanda tangan RSA asimetris. Tim ingin merotasi material sesuai permintaan tanpa mengganti ID kunci. Kunci mana yang mendukungnya?"},
+    q: {"en": "A security team imports external key material into a symmetric encryption key in AWS KMS and also creates an asymmetric RSA signing key in the same account. Compliance requires rotating key material on demand without changing key IDs or updating IAM policies. Which keys support that operation?", "id": "Tim keamanan mengimpor key material eksternal ke kunci enkripsi simetris AWS KMS dan juga membuat kunci tanda tangan RSA asimetris di akun yang sama. Kepatuhan mewajibkan rotasi key material sesuai permintaan tanpa mengganti ID kunci atau mengubah kebijakan IAM. Kunci mana yang mendukungnya?"},
     options: [
-      {"en": "The RSA signing key alone", "id": "Hanya kunci tanda tangan RSA"},
+      {"en": "The asymmetric signing key alone", "id": "Hanya kunci tanda tangan asimetris"},
       {"en": "The symmetric key alone", "id": "Hanya kunci simetris"},
-      {"en": "Both customer managed keys", "id": "Kedua kunci kelolaan pelanggan"},
+      {"en": "Both symmetric and RSA keys", "id": "Kedua kunci simetris dan RSA"},
       {"en": "Neither of these two keys", "id": "Tidak satu pun"}
     ],
     answer: 1,
@@ -1617,7 +1617,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html",
-    q: {"en": "A healthcare regulator mandates that sensitive patient files must be encrypted inside the application BEFORE they leave the client server so that Amazon S3 never receives or handles plaintext bytes at any point. Which encryption approach is required?", "id": "Regulator kesehatan mewajibkan file pasien sensitif dienkripsi di dalam aplikasi SEBELUM meninggalkan server klien sehingga Amazon S3 tidak pernah menerima atau memproses byte plaintext sama sekali. Pendekatan enkripsi mana yang wajib dipakai?"},
+    q: {"en": "A healthcare regulator mandates that sensitive patient records must be encrypted inside the application BEFORE they leave the application server so that Amazon S3 never receives, inspects, or handles plaintext bytes at any stage of upload or storage. Which encryption approach is required?", "id": "Regulator kesehatan mewajibkan rekam pasien sensitif dienkripsi di dalam aplikasi SEBELUM meninggalkan server aplikasi sehingga Amazon S3 tidak pernah menerima, memeriksa, atau memproses byte plaintext pada tahap unggah maupun penyimpanan mana pun. Pendekatan enkripsi mana yang wajib dipakai?"},
     options: [
       {"en": "SSE-S3 with HTTPS", "id": "SSE-S3 dengan HTTPS"},
       {"en": "SSE-KMS with a customer managed key", "id": "SSE-KMS dengan kunci kelolaan pelanggan"},
@@ -1643,7 +1643,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
-    q: {"en": "A security audit requires an Amazon S3 bucket to reject every unencrypted HTTP request so all data in transit is strictly protected by TLS/HTTPS. How should the developer enforce this?", "id": "Audit keamanan mewajibkan bucket Amazon S3 menolak setiap request HTTP tidak terenkripsi agar seluruh data in transit terlindungi ketat oleh TLS/HTTPS. Bagaimana developer menerapkannya?"},
+    q: {"en": "A security audit finds that several internal scripts can still send plain HTTP requests to an Amazon S3 bucket holding customer statements. The company requires the bucket to reject every unencrypted HTTP request regardless of IAM permissions so all data in transit uses TLS/HTTPS. How should the developer enforce this?", "id": "Audit keamanan menemukan beberapa skrip internal masih bisa mengirim request HTTP biasa ke bucket Amazon S3 yang menyimpan laporan pelanggan. Perusahaan mewajibkan bucket menolak setiap request HTTP tidak terenkripsi terlepas dari izin IAM agar seluruh data in transit memakai TLS/HTTPS. Bagaimana developer menerapkannya?"},
     options: [
       {"en": "Require SSE-KMS headers on uploads", "id": "Wajibkan header SSE-KMS saat unggah"},
       {"en": "Allow requests when aws:SecureTransport is true", "id": "Izinkan saat aws:SecureTransport bernilai true"},
@@ -1721,7 +1721,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
-    q: {"en": "A team uses AWS managed keys (e.g., aws/s3, aws/dynamodb) for encrypting dev resources and asks how often AWS rotates them and whether developers can disable their rotation. What is correct?", "id": "Sebuah tim memakai AWS managed keys (mis. aws/s3, aws/dynamodb) untuk mengenkripsi resource dev dan bertanya seberapa sering AWS merotasinya serta apakah developer bisa mematikan rotasinya. Mana yang benar?"},
+    q: {"en": "A development team relies on AWS managed keys such as aws/s3 and aws/dynamodb to encrypt storage in non-production accounts. Before an annual audit, the team asks how often AWS rotates those keys and whether account administrators can disable rotation or change the schedule. Which statement is correct?", "id": "Tim pengembang memakai AWS managed keys seperti aws/s3 dan aws/dynamodb untuk mengenkripsi penyimpanan di akun non-produksi. Menjelang audit tahunan, tim bertanya seberapa sering AWS merotasinya serta apakah admin akun bisa mematikan rotasi atau mengubah jadwalnya. Pernyataan mana yang benar?"},
     options: [
       {"en": "Annual, with an opt-out", "id": "Tahunan, bisa dimatikan"},
       {"en": "On demand by the account owner", "id": "Sesuai permintaan pemilik akun"},
@@ -1773,7 +1773,7 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html",
-    q: {"en": "A developer encrypts a 2 KB API token directly using kms:Encrypt with a KMS customer managed key and specifies an EncryptionContext of {\"service\":\"billing\",\"env\":\"prod\"}. Later, another function calls kms:Decrypt on the ciphertext WITHOUT passing that exact EncryptionContext. What happens?", "id": "Seorang developer mengenkripsi API token 2 KB secara langsung memakai kms:Encrypt dengan customer managed key KMS dan menyertakan EncryptionContext {\"service\":\"billing\",\"env\":\"prod\"}. Kemudian fungsi lain memanggil kms:Decrypt pada ciphertext TANPA menyertakan EncryptionContext yang persis sama. Apa yang terjadi?"},
+    q: {"en": "A billing microservice encrypts a 2 KB API token directly using kms:Encrypt with a symmetric KMS customer managed key and specifies an EncryptionContext of {\"service\":\"billing\",\"env\":\"prod\"}. Later, an authorized worker with kms:Decrypt permission calls kms:Decrypt on the ciphertext WITHOUT passing that exact EncryptionContext. What happens?", "id": "Microservice penagihan mengenkripsi API token 2 KB secara langsung memakai kms:Encrypt dengan symmetric customer managed key KMS dan menyertakan EncryptionContext {\"service\":\"billing\",\"env\":\"prod\"}. Kemudian worker berizin kms:Decrypt memanggil kms:Decrypt pada ciphertext TANPA menyertakan EncryptionContext yang persis sama. Apa yang terjadi?"},
     options: [
       {"en": "InvalidCiphertextException", "id": "InvalidCiphertextException"},
       {"en": "DisabledException", "id": "DisabledException"},
@@ -1879,7 +1879,7 @@ window.DVA_QUESTIONS = [
     source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html",
     q: {"en": "A developer stores a third-party webhook secret in an AWS Lambda environment variable (total env vars well under 4 KB). By default AWS encrypts environment variables at rest, but the security team also requires that developers viewing the Lambda console cannot see the plaintext value before deployment or in configuration snapshots. What should the developer use?", "id": "Seorang developer menyimpan rahasia webhook pihak ketiga di environment variable AWS Lambda (total env vars jauh di bawah 4 KB). Secara default AWS mengenkripsi env vars at rest, tetapi tim keamanan juga mewajibkan agar orang yang melihat konsol Lambda tidak dapat melihat nilai plaintext-nya. Apa yang harus digunakan developer?"},
     options: [
-      {"en": "Use Lambda’s client-side encryption helper", "id": "Pakai helper enkripsi sisi klien Lambda"},
+      {"en": "Enable encryption helpers for the variable", "id": "Aktifkan helper enkripsi untuk variabel"},
       {"en": "Retain default encryption at rest alone", "id": "Pertahankan enkripsi bawaan saat tersimpan saja"},
       {"en": "Encode the variable with Base64 before upload", "id": "Enkode variabel dengan Base64 sebelum unggah"},
       {"en": "Use TLS when updating the configuration", "id": "Gunakan TLS saat memperbarui konfigurasi"}
@@ -1903,10 +1903,10 @@ window.DVA_QUESTIONS = [
     domain: 2,
     task: "2.2",
     source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html",
-    q: {"en": "A high-traffic Lambda function retrieves a database password from AWS Secrets Manager inside the handler on every single invocation, causing rising Secrets Manager API costs and occasional throttling during spikes. What is the BEST optimization?", "id": "Fungsi Lambda bertrafik tinggi mengambil password database dari AWS Secrets Manager di dalam handler pada setiap invokasi, menyebabkan biaya API Secrets Manager melonjak dan sesekali kena throttling saat trafik ramai. Apa optimasi TERBAIK?"},
+    q: {"en": "A high-traffic AWS Lambda function retrieves a database password from AWS Secrets Manager inside the handler on every single invocation. During peak traffic, API costs spike and Secrets Manager occasionally causes throttling, while security still requires automatic rotation to stay enabled. What is the BEST optimization?", "id": "Fungsi AWS Lambda bertrafik tinggi mengambil password database dari AWS Secrets Manager di dalam handler pada setiap invokasi. Saat puncak trafik, biaya API melonjak dan Secrets Manager sesekali mengalami throttling, sementara keamanan mewajibkan rotasi otomatis tetap aktif. Apa optimasi TERBAIK?"},
     options: [
       {"en": "Increase the SDK retry budget", "id": "Naikkan batas retry SDK"},
-      {"en": "Cache through the Lambda extension", "id": "Pakai cache ekstensi Lambda"},
+      {"en": "Cache values via the managed extension", "id": "Cache nilai lewat ekstensi terkelola"},
       {"en": "Request a higher API throughput quota", "id": "Minta kuota throughput API lebih tinggi"},
       {"en": "Rotate the database password less often", "id": "Kurangi frekuensi rotasi password database"}
     ],
@@ -1931,9 +1931,9 @@ window.DVA_QUESTIONS = [
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
     q: {"en": "A team uses Amazon Bedrock Runtime for private customer chats. Model invocation logging is currently disabled. Operations needs aggregate latency and invocation counts in CloudWatch, but security prohibits copying prompt and response bodies to log storage. Which configuration meets both requirements?", "id": "Tim memakai Amazon Bedrock Runtime untuk chat privat pelanggan. Model invocation logging sedang nonaktif. Tim operasi perlu latensi agregat dan jumlah invokasi di CloudWatch, tetapi keamanan melarang penyalinan isi prompt dan respons ke penyimpanan log. Konfigurasi mana yang memenuhi keduanya?"},
     options: [
-      {"en": "Log full invocations to an encrypted S3 bucket", "id": "Catat invokasi lengkap ke bucket S3 terenkripsi"},
+      {"en": "Log full payloads to an encrypted S3 bucket", "id": "Catat isi lengkap ke bucket S3 terenkripsi"},
       {"en": "Send text logs to a restricted log group", "id": "Kirim log teks ke log group terbatas"},
-      {"en": "Use service metrics and leave invocation logging off", "id": "Gunakan metrik layanan dan biarkan invocation logging mati"},
+      {"en": "Use service metrics and keep payload logging off", "id": "Gunakan metrik layanan dan biarkan log isi mati"},
       {"en": "Enable text logging with a short retention period", "id": "Aktifkan log teks dengan retensi singkat"}
     ],
     answer: 2,
@@ -2064,7 +2064,7 @@ window.DVA_QUESTIONS = [
       {"en": "Split the JSON across several environment variables", "id": "Bagi JSON ke beberapa variabel lingkungan"},
       {"en": "Store tokens externally and keep the JSON inline", "id": "Simpan token di luar dan JSON di variabel"},
       {"en": "Base64-encode the JSON and tokens into a variable", "id": "Enkode JSON dan token ke variabel dengan Base64"},
-      {"en": "Keep only configuration and secret references inline", "id": "Simpan hanya referensi konfigurasi dan rahasia di variabel"}
+      {"en": "Store only parameter and secret references inline", "id": "Simpan hanya referensi parameter dan rahasia di variabel"}
     ],
     answer: 3,
     why: {"en": "The combined limit is 4 KB. Store configuration in AppConfig and secrets in Secrets Manager, referencing them by ID.", "id": "Batas gabungan 4 KB. Simpan konfigurasi di AppConfig dan rahasia di Secrets Manager lalu rujuk lewat ID."},
@@ -2338,7 +2338,7 @@ window.DVA_QUESTIONS = [
       ["preview", "pratinjau", "Sebelum eksekusi"],
       ["replaced", "diganti", "Dampak perubahan"]
     ],
-    tip: {"en": "Preview impact of a CloudFormation update before executing â†’ Change Sets. Check manual console edits â†’ Drift Detection.", "id": "Pratinjau dampak update CloudFormation sebelum eksekusi â†’ Change Sets. Cek edit manual â†’ Drift Detection."}
+    tip: {"en": "Preview impact of a CloudFormation update before executing → Change Sets. Check manual console edits → Drift Detection.", "id": "Pratinjau dampak update CloudFormation sebelum eksekusi → Change Sets. Cek edit manual → Drift Detection."}
   },
   {
     id: "dva-d3-11",
@@ -2426,7 +2426,7 @@ window.DVA_QUESTIONS = [
     q: {"en": "A team wants to test new endpoints of an Amazon API Gateway REST API with debug logging enabled. Production must stay on an earlier deployment with stricter throttling and caching. Both endpoints must use the same REST API ID. What should the team configure?", "id": "Tim ingin menguji endpoint baru REST API Amazon API Gateway dengan log debug aktif. Produksi harus tetap memakai deployment sebelumnya dengan throttling lebih ketat dan cache. Kedua endpoint harus memakai ID REST API yang sama. Apa yang perlu diatur?"},
     options: [
       {"en": "Two usage plans on one stage", "id": "Dua usage plan pada satu stage"},
-      {"en": "Separate dev and production stages", "id": "Stage dev dan produksi terpisah"},
+      {"en": "Two stages on the same REST API", "id": "Dua stage pada REST API yang sama"},
       {"en": "Two domain mappings to one stage", "id": "Dua pemetaan domain ke satu stage"},
       {"en": "Two independently cloned REST APIs", "id": "Dua klon REST API terpisah"}
     ],
@@ -2449,7 +2449,7 @@ window.DVA_QUESTIONS = [
     domain: 3,
     task: "3.3",
     source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/transform-aws-serverless.html",
-    q: {"en": "A developer submits an AWS SAM template containing an AWS::Serverless::Function resource directly to CloudFormation. The template lacks the declaration that expands SAM resources into standard CloudFormation resources. Which top-level template section should contain this declaration?", "id": "Developer mengirim template AWS SAM berisi resource AWS::Serverless::Function langsung ke CloudFormation. Template belum punya deklarasi yang mengubah resource SAM menjadi resource CloudFormation standar. Bagian tingkat atas mana yang memuat deklarasi ini?"},
+    q: {"en": "A developer submits an AWS SAM template containing an AWS::Serverless::Function resource directly to AWS CloudFormation through the console. Stack creation fails because the template lacks the top-level declaration that expands SAM shorthand resources into standard CloudFormation resources before provisioning. Which top-level template section should contain this declaration?", "id": "Developer mengirim template AWS SAM berisi resource AWS::Serverless::Function langsung ke AWS CloudFormation lewat konsol. Pembuatan stack gagal karena template belum punya deklarasi tingkat atas yang mengubah resource ringkas SAM menjadi resource CloudFormation standar sebelum penyediaan. Bagian tingkat atas mana yang memuat deklarasi ini?"},
     options: [
       {"en": "Metadata", "id": "Metadata"},
       {"en": "Parameters", "id": "Parameters"},
@@ -2504,7 +2504,7 @@ window.DVA_QUESTIONS = [
     q: {"en": "A web team hosts a React frontend on AWS Amplify Hosting and wants every pull request / feature branch pushed to their Git repository to automatically spin up an isolated preview URL for QA integration testing, then tear it down when merged. Which feature provides this out of the box?", "id": "Tim web meng-host frontend React di AWS Amplify Hosting dan ingin setiap pull request / feature branch yang di-push ke repositori Git otomatis membuat URL preview terisolasi untuk integration testing QA, lalu menghapusnya saat di-merge. Fitur mana yang menyediakan ini langsung siap pakai?"},
     options: [
       {"en": "Amplify pull request previews", "id": "Preview pull request Amplify"},
-      {"en": "Amplify manual deployments", "id": "Deployment manual Amplify"},
+      {"en": "Manual builds per pull request", "id": "Build manual tiap pull request"},
       {"en": "A permanent staging branch", "id": "Branch staging permanen"},
       {"en": "Amplify redirect rules", "id": "Aturan redirect Amplify"}
     ],
@@ -2530,7 +2530,7 @@ window.DVA_QUESTIONS = [
     q: {"en": "A QA team runs automated integration tests against a staging environment and insists that the staging Lambda functions must ALWAYS point to a fixed, approved release snapshot so developers pushing experimental code to $LATEST cannot break QA tests. How should the team configure Lambda?", "id": "Tim QA menjalankan integration tests otomatis pada environment staging dan mewajibkan fungsi Lambda staging SELALU menunjuk ke snapshot rilis tetap yang sudah disetujui agar kode eksperimen developer di $LATEST tidak merusak tes QA. Bagaimana tim harus mengonfigurasi Lambda?"},
     options: [
       {"en": "Invoke the unqualified function ARN", "id": "Panggil ARN fungsi tanpa kualifikasi"},
-      {"en": "Point a staging alias to one approved version", "id": "Arahkan alias staging ke satu versi disetujui"},
+      {"en": "Point a staging alias to one published version", "id": "Arahkan alias staging ke satu versi terbit"},
       {"en": "Split staging traffic across two versions", "id": "Bagi trafik staging ke dua versi"},
       {"en": "Invoke the latest published number after each build", "id": "Panggil nomor terbit terbaru tiap build"}
     ],
@@ -2553,7 +2553,7 @@ window.DVA_QUESTIONS = [
     domain: 3,
     task: "3.2",
     source: "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-generate-event.html",
-    q: {"en": "A developer wants to generate sample JSON test event payloads for Amazon S3, SQS, and API Gateway triggers automatically so they can be committed to Git and run in automated CI tests with AWS SAM. Which SAM CLI command generates these realistic test event JSON payloads?", "id": "Seorang developer ingin menghasilkan contoh payload JSON test event untuk pemicu Amazon S3, SQS, dan API Gateway secara otomatis agar dapat di-commit ke Git dan dijalankan pada tes CI otomatis dengan AWS SAM. Perintah SAM CLI mana yang menghasilkan payload JSON test event realistis tersebut?"},
+    q: {"en": "A developer wants to create sample JSON test event payloads for Amazon S3, SQS, and API Gateway triggers automatically so they can be committed to Git and run in automated CI tests with AWS SAM. Which SAM CLI command produces these realistic test event JSON payloads?", "id": "Seorang developer ingin membuat contoh payload JSON test event untuk pemicu Amazon S3, SQS, dan API Gateway secara otomatis agar dapat di-commit ke Git dan dijalankan pada tes CI otomatis dengan AWS SAM. Perintah SAM CLI mana yang menghasilkan payload JSON test event realistis tersebut?"},
     options: [
       {"en": "sam local start-lambda", "id": "sam local start-lambda"},
       {"en": "sam local invoke", "id": "sam local invoke"},
@@ -2683,12 +2683,12 @@ window.DVA_QUESTIONS = [
     domain: 3,
     task: "3.3",
     source: "https://docs.aws.amazon.com/codebuild/latest/userguide/caching-s3.html",
-    q: {"en": "An AWS CodeBuild job takes 8 minutes on every commit mostly because it re-downloads 600 MB of npm node_modules dependencies from scratch on each run. What is the simplest buildspec.yml optimization to speed up repeat builds?", "id": "Sebuah job AWS CodeBuild memakan waktu 8 menit di setiap commit terutama karena mengunduh ulang 600 MB dependensi npm node_modules dari nol di tiap eksekusi. Apa optimasi buildspec.yml paling sederhana untuk mempercepat build berulang?"},
+    q: {"en": "An AWS CodeBuild job builds a Node.js microservice in a fresh managed container on every commit. Each build takes 8 minutes mostly because it re-downloads 600 MB of npm node_modules dependencies from scratch on every run. What is the simplest buildspec.yml optimization to speed up repeat builds?", "id": "Sebuah job AWS CodeBuild membangun microservice Node.js dalam kontainer terkelola baru di tiap commit. Tiap build memakan waktu 8 menit terutama karena mengunduh ulang 600 MB dependensi npm node_modules dari nol di tiap eksekusi. Apa optimasi buildspec.yml paling sederhana untuk mempercepat build berulang?"},
     options: [
       {"en": "Include dependencies only in output artifacts", "id": "Masukkan dependensi hanya ke artefak keluaran"},
       {"en": "Move installation to the pre_build phase", "id": "Pindahkan instalasi ke fase pre_build"},
       {"en": "Increase the build compute class", "id": "Naikkan kelas komputasi build"},
-      {"en": "Cache npm downloads with CodeBuild S3 caching", "id": "Simpan unduhan npm lewat cache S3 CodeBuild"}
+      {"en": "Enable S3 caching for npm dependency paths", "id": "Aktifkan cache S3 untuk jalur dependensi npm"}
     ],
     answer: 3,
     why: {"en": "Enable S3 caching on the project and list npm cache paths in the buildspec. Even clean installs can reuse downloads.", "id": "Aktifkan cache S3 di proyek dan cantumkan jalur cache npm di buildspec. Instalasi bersih pun bisa memakai ulang unduhan."},
@@ -2839,7 +2839,7 @@ window.DVA_QUESTIONS = [
     domain: 3,
     task: "3.3",
     source: "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html",
-    q: {"en": "A team running on AWS Elastic Beanstalk wants to test a new release by sending 10% of live user traffic to the newly provisioned instances for 15 minutes while 90% remains on the current version, and automatically shift 100% only if the new instances remain healthy. Which Elastic Beanstalk deployment policy is built for this?", "id": "Sebuah tim di AWS Elastic Beanstalk ingin menguji rilis baru dengan mengirim 10% trafik live ke instance baru selama 15 menit sementara 90% tetap di versi lama, dan otomatis mengalihkan 100% hanya jika instance baru tetap sehat. Kebijakan deployment Elastic Beanstalk mana yang dibuat untuk ini?"},
+    q: {"en": "A team running on AWS Elastic Beanstalk with an Application Load Balancer wants to test a new release by sending 10% of live user requests to the newly provisioned instances for 15 minutes while 90% remains on the current version, and automatically shift 100% only if the new instances remain healthy. Which Elastic Beanstalk deployment policy is built for this?", "id": "Sebuah tim di AWS Elastic Beanstalk dengan Application Load Balancer ingin menguji rilis baru dengan mengirim 10% permintaan live ke instance baru selama 15 menit sementara 90% tetap di versi lama, dan otomatis mengalihkan 100% hanya jika instance baru tetap sehat. Kebijakan deployment Elastic Beanstalk mana yang dibuat untuk ini?"},
     options: [
       {"en": "All at once", "id": "All at once"},
       {"en": "Traffic splitting", "id": "Traffic splitting"},
@@ -2891,12 +2891,12 @@ window.DVA_QUESTIONS = [
     domain: 3,
     task: "3.1",
     source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html",
-    q: {"en": "A company exposes two separate Amazon API Gateway APIsâ€”Orders API and Billing APIâ€”and wants external clients to call them through clean branded URLs (https://api.company.com/orders and https://api.company.com/billing) using a single TLS certificate. What should the developer configure?", "id": "Sebuah perusahaan mengekspos dua Amazon API Gateway API terpisahâ€”Orders API dan Billing APIâ€”dan ingin klien eksternal memanggilnya lewat URL bermerek rapi (https://api.company.com/orders dan https://api.company.com/billing) memakai satu sertifikat TLS. Apa yang harus dikonfigurasi developer?"},
+    q: {"en": "A company exposes two separate Amazon API Gateway REST APIs—Orders API and Billing API—deployed in the same Region. External clients must call both through clean branded URLs (https://api.company.com/orders and https://api.company.com/billing) using a single TLS certificate and one hostname. What should the developer configure?", "id": "Sebuah perusahaan mengekspos dua REST API Amazon API Gateway terpisah—Orders API dan Billing API—di Region yang sama. Klien eksternal harus memanggil keduanya lewat URL bermerek rapi (https://api.company.com/orders dan https://api.company.com/billing) memakai satu sertifikat TLS dan satu hostname. Apa yang harus dikonfigurasi developer?"},
     options: [
       {"en": "Use weighted Route 53 records for the two APIs", "id": "Gunakan record Route 53 berbobot untuk kedua API"},
       {"en": "Create separate custom hostnames for each API", "id": "Buat hostname kustom berbeda tiap API"},
       {"en": "Map both paths to the same Orders stage", "id": "Petakan kedua jalur ke stage Orders yang sama"},
-      {"en": "Map each path under one API Gateway custom domain", "id": "Petakan tiap jalur di satu domain kustom API Gateway"}
+      {"en": "Map each base path under one custom domain name", "id": "Petakan tiap base path di satu custom domain name"}
     ],
     answer: 3,
     why: {"en": "Attach a certificate to a custom domain, map each path to its API stage and direct DNS to the domain target.", "id": "Pasang sertifikat di domain kustom, petakan tiap jalur ke stage API lalu arahkan DNS ke target domain."},
@@ -2969,7 +2969,7 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.2",
     source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
-    q: {"en": "A production Lambda function emits 5,000 invocations per second and needs to publish a custom business metric (OrdersProcessed and CheckoutLatencyMs) to Amazon CloudWatch WITHOUT adding synchronous PutMetricData network latency or risking API throttling on every invocation. Which approach should the developer implement?", "id": "Fungsi Lambda produksi menerima 5.000 invokasi per detik dan perlu mengirim metrik bisnis kustom (OrdersProcessed dan CheckoutLatencyMs) ke Amazon CloudWatch TANPA menambah latensi jaringan panggilan PutMetricData sinkron maupun risiko throttling API di tiap invokasi. Pendekatan mana yang harus diterapkan developer?"},
+    q: {"en": "A production Lambda function emits 5,000 invocations per second and needs to publish custom business metrics (OrdersProcessed and CheckoutLatencyMs) to Amazon CloudWatch WITHOUT adding synchronous PutMetricData network latency or risking API throttling on every invocation. Which approach should the developer implement?", "id": "Fungsi Lambda produksi menerima 5.000 invokasi per detik dan perlu mengirim metrik bisnis kustom (OrdersProcessed dan CheckoutLatencyMs) ke Amazon CloudWatch TANPA menambah latensi jaringan panggilan PutMetricData sinkron maupun risiko throttling API di tiap invokasi. Pendekatan mana yang harus diterapkan developer?"},
     options: [
       {"en": "Call PutMetricData once per invocation", "id": "Panggil PutMetricData tiap invokasi"},
       {"en": "Record both values as X-Ray annotations", "id": "Catat keduanya sebagai anotasi X-Ray"},
@@ -3021,7 +3021,7 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.1",
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights_HowItWorks.html",
-    q: {"en": "A DynamoDB table is experiencing intermittent ProvisionedThroughputExceededException throttling spikes, and the developer suspects a handful of hot partition keys are receiving disproportionate traffic. Which CloudWatch feature reveals the most frequently accessed and most throttled DynamoDB keys?", "id": "Sebuah tabel DynamoDB mengalami lonjakan throttling ProvisionedThroughputExceededException sesekali, dan developer mencurigai segelintir hot partition keys menerima trafik tidak proporsional. Fitur CloudWatch mana yang menampilkan key DynamoDB yang paling sering diakses dan paling sering terkena throttling?"},
+    q: {"en": "A production Amazon DynamoDB table is experiencing intermittent ProvisionedThroughputExceededException throttling spikes during peak hours even though total consumed capacity stays well below table limits. The developer suspects a handful of hot partition keys are receiving disproportionate traffic. Which CloudWatch feature reveals the most frequently accessed and most throttled DynamoDB keys?", "id": "Tabel Amazon DynamoDB produksi mengalami lonjakan throttling ProvisionedThroughputExceededException sesekali pada jam sibuk meskipun total kapasitas terpakai jauh di bawah batas tabel. Developer mencurigai segelintir hot partition keys menerima trafik tidak proporsional. Fitur CloudWatch mana yang menampilkan key DynamoDB yang paling sering diakses dan paling sering terkena throttling?"},
     options: [
       {"en": "CloudWatch Contributor Insights", "id": "CloudWatch Contributor Insights"},
       {"en": "CloudWatch Application Signals", "id": "CloudWatch Application Signals"},
@@ -3073,11 +3073,11 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.1",
     source: "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view-logs.html",
-    q: {"en": "An AWS CodeDeploy EC2 deployment fails during the ApplicationStart lifecycle hook on one EC2 instance in an Auto Scaling Group. Where should the developer look FIRST to inspect the exact lifecycle script stdout/stderr failure message?", "id": "Sebuah deployment EC2 AWS CodeDeploy gagal pada lifecycle hook ApplicationStart di satu instance EC2 dalam Auto Scaling Group. Di mana developer harus memeriksa PERTAMA KALI untuk melihat pesan error stdout/stderr skrip lifecycle yang tepat?"},
+    q: {"en": "An AWS CodeDeploy EC2 in-place deployment fails during the ApplicationStart lifecycle hook on one EC2 instance in an Auto Scaling Group. The deployment summary shows only a generic script-failed error, and the host is still running. Where should the developer look FIRST to inspect the exact lifecycle script stdout/stderr failure message?", "id": "Sebuah deployment EC2 in-place AWS CodeDeploy gagal pada lifecycle hook ApplicationStart di satu instance EC2 dalam Auto Scaling Group. Ringkasan deployment hanya menampilkan error umum skrip gagal, dan host masih berjalan. Di mana developer harus memeriksa PERTAMA KALI untuk melihat pesan error stdout/stderr skrip lifecycle yang tepat?"},
     options: [
       {"en": "CodePipeline execution history", "id": "Riwayat eksekusi CodePipeline"},
       {"en": "CloudTrail CreateDeployment events", "id": "Event CreateDeployment CloudTrail"},
-      {"en": "The instance’s CodeDeploy scripts.log", "id": "scripts.log CodeDeploy di instance"},
+      {"en": "The host’s scripts.log file on disk", "id": "File scripts.log milik host di disk"},
       {"en": "Auto Scaling activity history", "id": "Riwayat aktivitas Auto Scaling"}
     ],
     answer: 2,
@@ -3104,7 +3104,7 @@ window.DVA_QUESTIONS = [
       {"en": "The final stack rollback completion timestamp", "id": "Waktu selesai rollback stack"},
       {"en": "The cancellation reasons for dependent resources", "id": "Alasan pembatalan resource dependen"},
       {"en": "The last successful stack output values", "id": "Nilai output stack sukses terakhir"},
-      {"en": "The failed resource’s update status reason", "id": "Alasan status update resource gagal"}
+      {"en": "The earliest failed event status reason", "id": "Alasan status event gagal paling awal"}
     ],
     answer: 3,
     why: {"en": "Trace the update events to the failed resource and read its status reason before examining cleanup.", "id": "Telusuri event update ke resource gagal dan baca alasan statusnya sebelum memeriksa pembersihan."},
@@ -3181,7 +3181,7 @@ window.DVA_QUESTIONS = [
     options: [
       {"en": "Apply a single 5% rule with a reservoir of one", "id": "Pakai satu aturan 5% dengan reservoir satu"},
       {"en": "Match all paths before a full checkout rule", "id": "Cocokkan semua jalur sebelum aturan checkout penuh"},
-      {"en": "Match checkout at 100% before the normal rule", "id": "Cocokkan checkout 100% sebelum aturan umum"},
+      {"en": "Match checkout at 100% before the default rule", "id": "Cocokkan checkout 100% sebelum aturan bawaan"},
       {"en": "Set a larger reservoir globally with a 5% rate", "id": "Perbesar reservoir global dengan laju 5%"}
     ],
     answer: 2,
@@ -3389,7 +3389,7 @@ window.DVA_QUESTIONS = [
     options: [
       {"en": "Forward Accept-Language only through an origin request policy", "id": "Teruskan Accept-Language hanya lewat origin request policy"},
       {"en": "Include every cookie and omit language headers", "id": "Sertakan semua cookie dan abaikan header bahasa"},
-      {"en": "Add only Accept-Language to the header allowlist in the cache policy", "id": "Tambahkan hanya Accept-Language ke daftar header yang diizinkan di cache policy"},
+      {"en": "Include only Accept-Language in the cache policy headers", "id": "Sertakan hanya Accept-Language di daftar header cache policy"},
       {"en": "Shorten the cache lifetime and keep the current key", "id": "Persingkat umur cache dan pertahankan key saat ini"}
     ],
     answer: 2,
@@ -3416,7 +3416,7 @@ window.DVA_QUESTIONS = [
       {"en": "Cache GET responses by resource path alone", "id": "Cache respons GET berdasarkan jalur saja"},
       {"en": "Cache authorizer results by client token", "id": "Cache hasil authorizer menurut token klien"},
       {"en": "Apply per-client throttling through usage plans", "id": "Batasi laju tiap klien lewat usage plan"},
-      {"en": "Cache GET responses by path and currency", "id": "Cache respons GET menurut jalur dan mata uang"}
+      {"en": "Cache GET responses by path and query parameter", "id": "Cache respons GET menurut jalur dan parameter query"}
     ],
     answer: 3,
     why: {"en": "Enable stage caching for GET and include the currency parameter in the cache key. Choose a TTL within the freshness budget.", "id": "Aktifkan cache stage untuk GET dan sertakan parameter currency dalam key. Pilih TTL sesuai toleransi data lama."},
@@ -3442,7 +3442,7 @@ window.DVA_QUESTIONS = [
       {"en": "Run Lambda Power Tuning on representative inputs", "id": "Jalankan Lambda Power Tuning dengan masukan representatif"},
       {"en": "Choose memory from peak heap usage alone", "id": "Pilih memori dari puncak penggunaan heap saja"},
       {"en": "Compare only the billed duration at each size", "id": "Bandingkan hanya durasi tagihan tiap ukuran"},
-      {"en": "Load test several concurrency limits at one size", "id": "Uji beberapa batas concurrency di satu ukuran"}
+      {"en": "Load test Lambda concurrency limits at one size", "id": "Uji batas concurrency Lambda di satu ukuran"}
     ],
     answer: 0,
     why: {"en": "Lambda Power Tuning runs comparable invocations across memory settings and reports cost and duration tradeoffs.", "id": "Lambda Power Tuning menjalankan invokasi sebanding di beberapa alokasi memori dan menunjukkan perbandingan biaya dan durasi."},
@@ -3489,11 +3489,11 @@ window.DVA_QUESTIONS = [
     domain: 4,
     task: "4.3",
     source: "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html",
-    q: {"en": "A developer suspects that intermittent p99 latency spikes on a Python Lambda function are caused by cold starts rather than slow business logic. How can the developer verify cold start frequency and p99 duration directly from existing Lambda CloudWatch Logs?", "id": "Seorang developer mencurigai lonjakan latensi p99 sesekali pada fungsi Lambda Python disebabkan oleh cold starts, bukan logika bisnis yang lambat. Bagaimana developer memverifikasi frekuensi cold start dan durasi p99 langsung dari CloudWatch Logs Lambda yang sudah ada?"},
+    q: {"en": "A developer suspects that intermittent p99 latency spikes on a Python Lambda function using standard plain-text logging are caused by cold starts rather than slow business logic. How can the developer verify cold start frequency and p99 execution time directly from existing Lambda CloudWatch Logs?", "id": "Seorang developer mencurigai lonjakan latensi p99 sesekali pada fungsi Lambda Python yang memakai log teks standar disebabkan oleh cold starts, bukan logika bisnis yang lambat. Bagaimana developer memverifikasi frekuensi cold start dan waktu eksekusi p99 langsung dari CloudWatch Logs Lambda yang sudah ada?"},
     options: [
       {"en": "Count START lines by function version", "id": "Hitung baris START per versi fungsi"},
       {"en": "Compare maximum memory with configured memory", "id": "Bandingkan memori puncak dan alokasi"},
-      {"en": "Analyze REPORT initialization fields and duration percentiles", "id": "Analisis field inisialisasi REPORT dan persentil durasi"},
+      {"en": "Query REPORT Init Duration and execution percentiles", "id": "Kueri Init Duration REPORT dan persentil eksekusi"},
       {"en": "Group timeout messages by execution environment", "id": "Kelompokkan pesan timeout menurut environment eksekusi"}
     ],
     answer: 2,
@@ -3520,7 +3520,7 @@ window.DVA_QUESTIONS = [
       {"en": "Preload the catalog at startup", "id": "Muat katalog saat startup"},
       {"en": "Populate cache on every database write", "id": "Isi cache tiap penulisan database"},
       {"en": "Refresh the entire catalog periodically", "id": "Segarkan seluruh katalog berkala"},
-      {"en": "Load on misses and expire entries", "id": "Muat saat miss dan kedaluwarsakan entri"}
+      {"en": "Lazy-load entries with a TTL", "id": "Muat saat dibutuhkan dengan TTL"}
     ],
     answer: 3,
     why: {"en": "Cache-aside reads from the database on a miss and caches the result with a TTL.", "id": "Cache-aside membaca database saat miss dan menyimpan hasil dengan TTL."},
