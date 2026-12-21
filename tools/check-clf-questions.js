@@ -6,6 +6,39 @@ const path = require('path');
 const vm = require('vm');
 const { checkStyle } = require('./lib/style-rules');
 
+// IDs rewritten during Phase 2c Stage 2 must include a verified official AWS `source` URL.
+const REWRITTEN_SOURCE_IDS = [
+  // Domain 1
+  'clf-d1-01', 'clf-d1-02', 'clf-d1-03', 'clf-d1-04', 'clf-d1-05', 'clf-d1-06', 'clf-d1-07',
+  'clf-d1-08', 'clf-d1-09', 'clf-d1-10', 'clf-d1-11', 'clf-d1-12', 'clf-d1-13', 'clf-d1-14',
+  'clf-d1-15', 'clf-d1-16', 'clf-d1-17', 'clf-d1-18', 'clf-d1-19', 'clf-d1-20', 'clf-d1-21',
+  'clf-d1-22', 'clf-d1-23', 'clf-d1-24', 'clf-d1-25', 'clf-d1-26',
+  'cq-01', 'cq-02', 'cq-03', 'cq-04', 'cq-05', 'cq-m03',
+  // Domain 2
+  'clf-d2-01', 'clf-d2-02', 'clf-d2-03', 'clf-d2-04', 'clf-d2-05', 'clf-d2-06', 'clf-d2-07',
+  'clf-d2-08', 'clf-d2-09', 'clf-d2-10', 'clf-d2-11', 'clf-d2-12', 'clf-d2-13', 'clf-d2-14',
+  'clf-d2-15', 'clf-d2-16', 'clf-d2-17', 'clf-d2-18', 'clf-d2-19', 'clf-d2-20', 'clf-d2-21',
+  'clf-d2-22', 'clf-d2-23', 'clf-d2-24', 'clf-d2-25', 'clf-d2-26', 'clf-d2-27', 'clf-d2-28',
+  'clf-d2-29', 'clf-d2-30', 'clf-d2-31', 'clf-d2-32',
+  'cq-06', 'cq-07', 'cq-08', 'cq-09', 'cq-10', 'cq-11', 'cq-m04', 'cq-m05',
+  // Domain 3
+  'clf-d3-01', 'clf-d3-02', 'clf-d3-03', 'clf-d3-04', 'clf-d3-05', 'clf-d3-06', 'clf-d3-07',
+  'clf-d3-08', 'clf-d3-09', 'clf-d3-10', 'clf-d3-11', 'clf-d3-12', 'clf-d3-13', 'clf-d3-14',
+  'clf-d3-15', 'clf-d3-16', 'clf-d3-17', 'clf-d3-18', 'clf-d3-19', 'clf-d3-20', 'clf-d3-21',
+  'clf-d3-22', 'clf-d3-23', 'clf-d3-24', 'clf-d3-25', 'clf-d3-26', 'clf-d3-27', 'clf-d3-28',
+  'clf-d3-29', 'clf-d3-30', 'clf-d3-31', 'clf-d3-32', 'clf-d3-33', 'clf-d3-34', 'clf-d3-35',
+  'clf-d3-36',
+  'cq-12', 'cq-13', 'cq-14', 'cq-15', 'cq-16', 'cq-17', 'cq-18', 'cq-m10', 'cq-m11',
+  // Domain 4
+  'clf-d4-01', 'clf-d4-02', 'clf-d4-03', 'clf-d4-04', 'clf-d4-05', 'clf-d4-06', 'clf-d4-07',
+  'clf-d4-08', 'clf-d4-09', 'clf-d4-10', 'clf-d4-11', 'clf-d4-12', 'clf-d4-13', 'clf-d4-14',
+  'cq-19', 'cq-20', 'cq-m12'
+];
+
+// Commented allowlist for documented style-checker false positives only.
+const STYLE_ALLOWLIST = {
+};
+
 const questionsPath = path.resolve(__dirname, '..', 'tracks', 'clf-c02-questions.js');
 const code = fs.readFileSync(questionsPath, 'utf8');
 
@@ -211,10 +244,11 @@ console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${
 console.log('By task:', ALL_TASKS.map(t => `${t}=${taskCounts[t]}`).join(', '));
 console.log('Single-answer index distribution (0..3):', answerCounts.join(', '));
 
-// CLF rewrite is scheduled for Stage 2; downgrade style errors to WARN for now.
 const styleResult = checkStyle(questions, {
   exam: 'clf',
-  styleErrors: 'warn'
+  styleErrors: 'error',
+  requiredSourceIds: REWRITTEN_SOURCE_IDS,
+  allowlist: STYLE_ALLOWLIST
 });
 
 styleResult.infos.forEach(line => console.log(line));
