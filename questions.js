@@ -2891,35 +2891,35 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.1",
     q: {
-      en: "A commercial bank deploys a generative AI customer assistant on Amazon Bedrock. Compliance mandates that the assistant must refuse to give personalized stock investment advice, block hate speech, and automatically redact customer credit card numbers and phone numbers from both prompts and replies. Which AWS feature BEST meets all of these requirements?",
-      id: "Sebuah bank komersial merilis asisten pelanggan GenAI di Amazon Bedrock. Tim kepatuhan mewajibkan asisten ini menolak topik saran investasi saham, memblokir ujaran kebencian, serta otomatis menyensor nomor kartu kredit dan nomor telepon pelanggan di prompt maupun jawaban. Fitur AWS mana yang PALING tepat memenuhi semuanya?"
+      en: "A bank deploys a generative AI customer assistant on AWS. Compliance requires blocking stock investment advice, filtering hate speech, and redacting credit card numbers from prompts and replies. Which AWS feature meets all three needs?",
+      id: "Sebuah bank men-deploy asisten pelanggan generative AI di AWS. Tim kepatuhan mewajibkan pemblokiran saran investasi saham, penyaringan ujaran kebencian, dan penyensoran nomor kartu kredit dari prompt maupun balasan. Fitur AWS mana yang memenuhi ketiga kebutuhan tersebut?"
     },
     options: [
-      { en: "AWS WAF", id: "AWS WAF" },
+      { en: "Amazon Bedrock Knowledge Bases", id: "Amazon Bedrock Knowledge Bases" },
       { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
       { en: "Amazon Bedrock Guardrails", id: "Amazon Bedrock Guardrails" },
       { en: "Amazon Macie", id: "Amazon Macie" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Bedrock Guardrails provides unified safety controls for GenAI applications: denied topics (blocking investment advice), content filters (blocking harmful/hate content), and sensitive information filters (automatically masking or blocking PII such as credit cards and phone numbers).",
-      id: "Amazon Bedrock Guardrails menyediakan kontrol keamanan konten lengkap untuk aplikasi GenAI: denied topics (blokir topik investasi), content filters (blokir konten berbahaya), dan filter PII (sensor kartu kredit & nomor HP otomatis)."
+      en: "Amazon Bedrock Guardrails provides unified safety controls for generative AI apps, including denied topics (blocking investment advice), content filters (filtering hate speech), and sensitive information filters (redacting PII such as credit card numbers).",
+      id: "Amazon Bedrock Guardrails menyediakan kontrol keamanan terpadu untuk aplikasi generative AI, mencakup denied topics (memblokir saran investasi), content filters (menyaring ujaran kebencian), dan sensitive information filters (menyensor PII seperti kartu kredit)."
     },
     wrong: [
-      { en: "AWS WAF protects web applications from HTTP-level attacks like SQL injection, not LLM denied topics or PII in responses.", id: "AWS WAF melindungi web dari serangan jaringan/HTTP seperti SQL injection, bukan topik terlarang atau sensor PII LLM." },
-      { en: "SageMaker Model Cards document model metadata and risks; they do not filter live chat prompts or outputs.", id: "SageMaker Model Cards hanya mendokumentasikan model, tidak memfilter chat secara real-time." },
+      { en: "Amazon Bedrock Knowledge Bases manages RAG document ingestion and vector retrieval rather than filtering hate speech, denied topics, and PII.", id: "Amazon Bedrock Knowledge Bases mengelola pipeline RAG dan pencarian dokumen, bukan memfilter ujaran kebencian, topik terlarang, atau PII." },
+      { en: "SageMaker Model Cards store model governance documentation rather than filtering live chat prompts and replies.", id: "SageMaker Model Cards hanya menyimpan dokumentasi tata kelola model, bukan memfilter prompt dan balasan secara langsung." },
       { en: "", id: "" },
-      { en: "Amazon Macie discovers sensitive PII stored at rest inside Amazon S3 buckets, rather than redacting live chat prompts/replies or blocking denied topics and hate speech.", id: "Amazon Macie memindai PII yang tersimpan di bucket Amazon S3, bukan menyensor prompt/balasan chat secara real-time atau memblokir topik investasi dan ujaran kebencian." }
+      { en: "Amazon Macie discovers sensitive PII stored at rest in Amazon S3 buckets rather than redacting live prompts or blocking denied topics and hate speech.", id: "Amazon Macie memindai PII tersimpan di bucket Amazon S3, bukan menyensor prompt langsung atau memblokir topik terlarang dan ujaran kebencian." }
     ],
     keywords: [
-      ["refuse to give personalized stock investment advice", "tolak topik tertentu (denied topics)", "Fitur Denied Topics di Bedrock Guardrails"],
-      ["block hate speech", "blokir konten berbahaya", "Content filters di Bedrock Guardrails"],
-      ["automatically redact customer credit card numbers", "sensor PII otomatis", "Sensitive information filter di Bedrock Guardrails"]
+      ["blocking stock investment advice", "memblokir saran investasi", "Topik terlarang -> Denied topics di Bedrock Guardrails"],
+      ["filtering hate speech, and redacting credit card numbers", "saring ujaran kebencian dan sensor kartu kredit", "Content filters dan sensitive information filters di Guardrails"]
     ],
     tip: {
-      en: "Block harmful content + denied topics + mask PII in GenAI → Amazon Bedrock Guardrails",
-      id: "Blokir konten berbahaya + denied topics + sensor PII → Amazon Bedrock Guardrails"
-    }
+      en: "Block denied topics + filter hate speech + redact PII in GenAI -> Amazon Bedrock Guardrails",
+      id: "Blokir topik terlarang + saring ujaran kebencian + sensor PII -> Amazon Bedrock Guardrails"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
   },
   {
     id: "d4-03",
@@ -2960,34 +2960,35 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.1",
     q: {
-      en: "A recruiting platform operating an existing Amazon SageMaker AI workflow suspects its resume-screening ML model favors candidates from one demographic group over equally qualified applicants from another. Which installed SageMaker feature computes pre-training and post-training bias metrics across subgroups?",
-      id: "Platform rekrutmen yang menjalankan alur Amazon SageMaker AI lama curiga model penyaring CV-nya memihak satu kelompok demografis dibanding pelamar lain yang sama-sama memenuhi syarat. Fitur SageMaker terpasang mana yang menghitung metrik bias sebelum dan sesudah training antar subkelompok?"
+      en: "A recruiting platform trains a resume-screening model on ten years of past hiring decisions. During testing, the model favors applicants from one demographic group over equally qualified candidates. What is the MOST likely root cause?",
+      id: "Sebuah platform rekrutmen melatih model penyaring CV pada sepuluh tahun riwayat keputusan perekrutan. Saat diuji, model memihak pelamar dari satu kelompok demografis dibanding kandidat lain yang sama-sama memenuhi syarat. Apa akar masalah yang PALING mungkin?"
     },
     options: [
-      { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
-      { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" },
-      { en: "Amazon Augmented AI (Amazon A2I)", id: "Amazon Augmented AI (Amazon A2I)" },
-      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" }
+      { en: "High temperature during model inference", id: "Temperature tinggi saat inference model" },
+      { en: "Insufficient context window length", id: "Panjang context window tidak mencukupi" },
+      { en: "Post-deployment input data drift", id: "Data drift pada input pasca-deployment" },
+      { en: "Historical bias in the training data", id: "Bias historis pada data pelatihan" }
     ],
     answer: 3,
     why: {
-      en: "In existing SageMaker workflows, Amazon SageMaker Clarify computes pre-training dataset bias and post-training prediction bias metrics across demographic subgroups. Note: Clarify is in maintenance (closed to new customers; existing users continue). Always combine bias metrics with label quality audits and subgroup error analysis.",
-      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Clarify menghitung metrik bias pada dataset sebelum training maupun pada hasil prediksi setelah training antar subkelompok. Catatan: Clarify berstatus maintenance (khusus pelanggan lama). Tetap padukan dengan audit kualitas label dan subgroup analysis."
+      en: "Training a model on past human hiring records can embed historical bias present in those decisions. Teams uncover and mitigate this through dataset audits, label-quality checks, subgroup analysis, and bias metrics (such as those in Amazon SageMaker AI).",
+      id: "Melatih model pada catatan perekrutan masa lalu dapat menanamkan bias historis yang ada dalam keputusan tersebut. Tim mendeteksi dan memitigasinya lewat audit dataset, pemeriksaan kualitas label, subgroup analysis, dan metrik bias."
     },
     wrong: [
-      { en: "SageMaker Model Cards document intended use, evaluation summaries, and risk ratings for governance, rather than computing pre-training and post-training bias metrics.", id: "SageMaker Model Cards dipakai untuk mendokumentasikan detail dan risiko model, bukan menghitung metrik deteksi bias sebelum dan sesudah training." },
-      { en: "SageMaker Ground Truth manages human data labeling to create training datasets, not measuring statistical fairness metrics across demographic subgroups.", id: "SageMaker Ground Truth dipakai untuk pelabelan data latih, bukan mengukur metrik bias antar subkelompok demografis." },
-      { en: "Amazon A2I routes low-confidence live predictions to human reviewers, rather than calculating pre-training and post-training bias metrics.", id: "Amazon A2I mengalirkan prediksi ber-confidence rendah ke peninjau manusia, bukan menghitung metrik deteksi bias sebelum dan sesudah training." },
+      { en: "Temperature controls generative token sampling randomness rather than causing systematic demographic favoritism in a resume classifier.", id: "Temperature mengatur keacakan sampling token generatif, bukan penyebab keberpihakan demografis sistematis pada penyaring CV." },
+      { en: "Context window length limits how many tokens a foundation model processes at once and does not introduce demographic favoritism.", id: "Panjang context window membatasi jumlah token yang diproses sekaligus dan bukan penyebab keberpihakan demografis." },
+      { en: "Post-deployment data drift occurs after launch when live inputs shift, whereas this bias already appeared during initial testing.", id: "Data drift pasca-deployment terjadi setelah rilis saat pola input berubah, padahal bias ini sudah muncul saat pengujian awal." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["existing Amazon SageMaker AI workflow", "alur SageMaker yang sudah ada", "Clarify berstatus khusus pelanggan lama"],
-      ["pre-training and post-training bias metrics", "metrik bias sebelum & sesudah training", "Deteksi bias & fairness → SageMaker Clarify"]
+      ["ten years of past hiring decisions", "sepuluh tahun keputusan perekrutan lama", "Data masa lalu dapat membawa bias historis"],
+      ["favors applicants from one demographic group", "memihak satu kelompok demografis", "Bias historis di data pelatihan perlu diaudit"]
     ],
     tip: {
-      en: "Bias metrics in an existing SageMaker workflow → SageMaker Clarify (maintenance; existing customers only)",
-      id: "Deteksi bias di alur SageMaker lama → SageMaker Clarify (khusus pelanggan lama)"
-    }
+      en: "Model trained on past human decisions favors one group -> Historical bias in training data",
+      id: "Model dilatih dari keputusan masa lalu lalu memihak satu kelompok -> Bias historis pada data pelatihan"
+    },
+    source: "https://aws.amazon.com/ai/responsible-ai/"
   },
   {
     id: "d4-05",
@@ -3062,68 +3063,70 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.1",
     q: {
-      en: "An engineering team evaluates two models for classifying support emails into five folders. Both achieve 95% accuracy: Model 1 is a compact specialized model requiring minimal compute, while Model 2 is a massive general-purpose LLM requiring 15 times more GPU energy per request. Guided by Responsible AI environmental sustainability practices, which choice is BEST?",
-      id: "Tim engineering membandingkan dua model untuk mengklasifikasikan email support ke lima folder. Keduanya sama-sama mencapai akurasi 95%: Model 1 berukuran kecil dan hemat compute, sedangkan Model 2 adalah LLM raksasa yang butuh energi GPU 15 kali lebih besar per request. Sesuai prinsip sustainability Responsible AI, mana pilihan TERBAIK?"
+      en: "An engineering team compares two models for sorting support emails into five folders. Both reach 95% quality: Model 1 is compact and uses minimal compute, while Model 2 is a large LLM using 15x more energy. Which choice aligns with sustainability?",
+      id: "Tim engineering membandingkan dua model untuk mengelompokkan email dukungan ke lima folder. Keduanya meraih kualitas 95%: Model 1 ringkas dan hemat compute, sedangkan Model 2 adalah LLM besar yang memakai energi 15x lebih banyak. Pilihan mana yang sejalan dengan sustainability?"
     },
     options: [
-      { en: "Choose Model 2 because a larger general-purpose LLM has broader world knowledge even though it uses 15x more energy", id: "Pilih Model 2 karena LLM umum yang besar punya wawasan lebih luas meski memakai energi 15x lebih besar" },
-      { en: "Ensemble Model 1 and Model 2 together on every email to add prediction redundancy", id: "Gabungkan (ensemble) Model 1 dan Model 2 di setiap email untuk redundansi prediksi" },
-      { en: "Deploy Model 2 with Provisioned Throughput so dedicated GPUs stay continuously allocated for the classifier", id: "Deploy Model 2 dengan Provisioned Throughput agar GPU khusus selalu aktif terus untuk classifier ini" },
-      { en: "Choose Model 1 to minimize energy consumption and environmental footprint while meeting accuracy goals", id: "Pilih Model 1 untuk meminimalkan konsumsi energi dan jejak lingkungan sambil tetap memenuhi target akurasi" }
+      { en: "Choose Model 2 for broader general world knowledge", id: "Pilih Model 2 demi wawasan umum yang lebih luas" },
+      { en: "Combine Model 1 and Model 2 in an ensemble", id: "Gabungkan Model 1 dan Model 2 dalam satu ensemble" },
+      { en: "Reserve dedicated Provisioned Throughput for Model 2", id: "Pesan Provisioned Throughput khusus untuk Model 2" },
+      { en: "Choose Model 1 to minimize power and carbon usage", id: "Pilih Model 1 untuk menekan konsumsi daya dan karbon" }
     ],
     answer: 3,
     why: {
-      en: "Responsible AI model selection includes environmental sustainability: choosing the smallest, right-sized model that meets accuracy and business requirements minimizes GPU energy use, carbon footprint, and cost.",
-      id: "Memilih model secara bertanggung jawab juga mempertimbangkan keberlanjutan lingkungan (sustainability): pakai model terkecil yang sudah cukup memenuhi target akurasi agar hemat energi, ramah lingkungan, dan lebih murah."
+      en: "Responsible AI model selection includes environmental sustainability: picking the smallest right-sized model that meets quality goals reduces compute power consumption, carbon footprint, and cost.",
+      id: "Pemilihan model secara bertanggung jawab mencakup keberlanjutan lingkungan (sustainability): memilih model terkecil yang sudah memenuhi target kualitas menekan konsumsi energi, jejak karbon, dan biaya."
     },
     wrong: [
-      { en: "Choosing an oversized general-purpose LLM when a compact model already hits the same 95% accuracy burns 15x more GPU energy for no quality benefit, violating sustainability practices.", id: "Memakai LLM raksasa saat model kecil sudah mencapai akurasi 95% yang sama hanya memboroskan energi GPU 15x lipat tanpa manfaat akurasi." },
-      { en: "Ensembling both models on every email consumes even more compute and power than Model 2 alone without improving the already-matched 95% accuracy.", id: "Menjalankan ensemble kedua model sekaligus justru mengonsumsi lebih banyak energi dibanding Model 2 saja tanpa menambah akurasi." },
-      { en: "Reserving dedicated Provisioned Throughput GPUs for oversized Model 2 keeps heavy compute running 24/7 for a simple 5-folder classification task that compact Model 1 already solves.", id: "Memesan Provisioned Throughput GPU terus-menerus untuk Model 2 yang terlalu besar sangat boros energi untuk tugas klasifikasi 5 folder sederhana." },
+      { en: "Picking an oversized LLM when a compact model already reaches 95% quality wastes 15x more energy with no task benefit.", id: "Memilih LLM terlalu besar saat model ringkas sudah mencapai kualitas 95% memboroskan energi 15x lipat tanpa tambahan manfaat." },
+      { en: "Ensembling both models consumes even more energy than Model 2 alone without improving on the 95% target.", id: "Menggabungkan kedua model memakai energi lebih besar lagi tanpa meningkatkan kualitas dari target 95%." },
+      { en: "Reserving dedicated Provisioned Throughput for oversized Model 2 keeps heavy compute allocated continuously for a simple sorting task.", id: "Memesan Provisioned Throughput khusus untuk Model 2 membuat kapasitas besar terus berjalan untuk tugas sortir sederhana." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["Both achieve 95% accuracy", "akurasi sama-sama 95%", "Tidak perlu model raksasa kalau model kecil sudah cukup"],
-      ["environmental sustainability", "keberlanjutan lingkungan", "Model lebih kecil = hemat energi & ramah lingkungan"]
+      ["Both reach 95% quality", "keduanya meraih kualitas 95%", "Model ringkas sudah memenuhi target kualitas"],
+      ["aligns with sustainability", "sejalan dengan sustainability", "Pilih model paling hemat daya dan karbon"]
     ],
     tip: {
-      en: "Responsible sustainability in model selection → Pick the smallest model that meets your quality bar",
-      id: "Sustainability di Responsible AI → Pilih model terkecil yang sudah memenuhi target"
-    }
+      en: "Responsible AI sustainability -> Pick the smallest model that meets quality goals to minimize energy and carbon usage",
+      id: "Sustainability di Responsible AI -> Pilih model terkecil yang memenuhi target agar hemat daya dan karbon"
+    },
+    source: "https://aws.amazon.com/ai/responsible-ai/"
   },
   {
     id: "d4-08",
     domain: 4,
     task: "4.2",
     q: {
-      en: "A government agency plans to use ML to prioritize public benefit applications and is legally required to show applicants an easily understandable, step-by-step rule path explaining every decision. Which model type is inherently MOST transparent and explainable?",
-      id: "Sebuah instansi pemerintah berencana memakai ML untuk memprioritaskan pengajuan bantuan publik dan secara hukum wajib menunjukkan alur aturan yang mudah dipahami untuk setiap keputusan. Jenis model mana yang secara alami PALING transparan dan mudah dijelaskan?"
+      en: "A government agency plans to use ML to prioritize public benefit applications and must show applicants a clear, step-by-step rule path explaining each eligibility outcome. Which model type is inherently MOST transparent?",
+      id: "Sebuah instansi pemerintah berencana memakai ML untuk memprioritaskan pengajuan bantuan publik dan wajib menunjukkan jalur aturan langkah demi langkah yang jelas untuk setiap hasil kelayakan. Jenis model mana yang secara alami PALING transparan?"
     },
     options: [
-      { en: "A 100-billion-parameter transformer LLM", id: "Transformer LLM dengan 100 miliar parameter" },
-      { en: "A deep convolutional neural network (CNN)", id: "Deep convolutional neural network (CNN)" },
-      { en: "A shallow decision tree", id: "Decision tree sederhana (shallow decision tree)" },
-      { en: "A large ensemble of 1,000 deep gradient-boosted trees", id: "Ensemble besar berisi 1.000 gradient-boosted tree yang dalam" }
+      { en: "Large transformer language model", id: "Model bahasa transformer berukuran besar" },
+      { en: "Deep convolutional neural network (CNN)", id: "Deep convolutional neural network (CNN)" },
+      { en: "Shallow decision tree", id: "Shallow decision tree" },
+      { en: "Large ensemble of deep boosted trees", id: "Ensemble besar berisi pohon boosted yang dalam" }
     ],
     answer: 2,
     why: {
-      en: "Simple, inherently interpretable models such as shallow decision trees and linear regression let humans directly inspect each split or weight and trace exactly why a decision was made, unlike opaque black-box deep neural networks.",
-      id: "Model sederhana seperti decision tree atau linear regression bersifat transparan secara alami: manusia bisa langsung melihat setiap cabang aturan atau bobotnya, berbeda dari deep neural network/LLM yang bersifat black box."
+      en: "Simple, inherently interpretable models such as shallow decision trees and linear regression let humans directly trace each rule branch and explain every outcome clearly, unlike opaque black-box deep models.",
+      id: "Model sederhana yang interpretable secara alami seperti shallow decision tree dan linear regression memungkinkan manusia menelusuri tiap cabang aturan dengan jelas, berbeda dari model deep learning black box."
     },
     wrong: [
-      { en: "Large transformer LLMs are classic black-box models with billions of opaque parameters.", id: "LLM transformer raksasa adalah model black box yang sangat sulit dijelaskan." },
-      { en: "Deep CNNs have many hidden layers whose internal weights cannot easily be read as simple rules.", id: "Deep CNN memiliki banyak lapisan tersembunyi sehingga bersifat black box." },
+      { en: "Large transformer language models behave like black boxes and cannot show simple rule paths for each applicant.", id: "Model bahasa transformer besar bersifat black box dan tidak menampilkan jalur aturan sederhana." },
+      { en: "Deep CNNs contain many hidden layers whose internal weights cannot be read as simple step-by-step rules.", id: "Deep CNN memiliki banyak lapisan tersembunyi sehingga tidak bisa dibaca sebagai aturan langkah demi langkah." },
       { en: "", id: "" },
-      { en: "Combining 1,000 deep gradient-boosted trees sacrifices simple human-readable rule paths, making it far less inherently transparent than a single shallow decision tree.", id: "Gabungan 1.000 pohon yang dalam sulit dibaca sebagai satu jalur aturan sederhana bagi pemohon, tidak se-transparan shallow decision tree." }
+      { en: "A large ensemble of deep boosted trees aggregates many complex trees, losing the simple human-readable rule path of a single shallow decision tree.", id: "Ensemble besar dari banyak pohon yang dalam menghilangkan jalur aturan sederhana yang mudah dibaca manusia." }
     ],
     keywords: [
-      ["easily understandable, step-by-step rule path", "jalur aturan yang mudah dilihat manusia", "Model transparan/explainable = decision tree / linear regression"],
-      ["inherently MOST transparent and explainable", "paling transparan secara alami", "Lawan dari black box"]
+      ["clear, step-by-step rule path", "jalur aturan langkah demi langkah yang jelas", "Model transparan alami = shallow decision tree"],
+      ["inherently MOST transparent", "paling transparan secara alami", "Lawan dari model black box"]
     ],
     tip: {
-      en: "Transparent models → linear regression, decision trees; Black box → deep learning, LLMs",
-      id: "Model transparan → decision tree & linear regression; Black box → deep learning & LLM"
-    }
+      en: "Inherently transparent rule path -> Shallow decision tree (or linear regression); Black box -> deep learning / LLMs",
+      id: "Jalur aturan transparan secara alami -> Shallow decision tree; Black box -> deep learning / LLM"
+    },
+    source: "https://aws.amazon.com/what-is/explainable-ai/"
   },
   {
     id: "d4-09",
@@ -3164,34 +3167,35 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.2",
     q: {
-      en: "A credit risk team running an existing Amazon SageMaker AI environment deploys a gradient-boosted model. Loan officers need local feature-importance attributions—showing how much debt-to-income ratio or credit history length contributed to each applicant's score. Which installed SageMaker capability provides these SHAP attributions?",
-      id: "Tim risiko kredit di lingkungan Amazon SageMaker AI yang sudah ada men-deploy model gradient-boosted. Petugas kredit perlu atribusi kontribusi fitur lokal—seberapa besar rasio utang terhadap pendapatan atau riwayat kredit memengaruhi skor tiap pemohon. Fitur SageMaker terpasang mana yang menyediakan atribusi SHAP ini?"
+      en: "A bank uses an ML model to help review loan applications. Regulators require loan officers to show which applicant inputs had the greatest influence on an individual score. Which Responsible AI capability addresses this?",
+      id: "Sebuah bank memakai model ML untuk membantu meninjau pengajuan pinjaman. Regulator mewajibkan petugas kredit menunjukkan faktor input pemohon mana yang paling memengaruhi skor individu tersebut. Kapabilitas Responsible AI mana yang menjawab kebutuhan ini?"
     },
     options: [
-      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
-      { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" },
-      { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
-      { en: "Amazon SageMaker Clarify (SHAP feature attributions)", id: "Amazon SageMaker Clarify (atribusi fitur SHAP)" }
+      { en: "Prompt caching for repeated text", id: "Prompt caching untuk teks berulang" },
+      { en: "Model distillation into smaller weights", id: "Model distillation ke bobot lebih kecil" },
+      { en: "Automated synthetic data generation", id: "Pembuatan data sintetis otomatis" },
+      { en: "Feature-level model explainability", id: "Explainability model tingkat fitur" }
     ],
     answer: 3,
     why: {
-      en: "In existing SageMaker environments, Amazon SageMaker Clarify computes model-agnostic SHAP feature attributions showing how much each feature contributed to a prediction. Note: Clarify is in maintenance (closed to new customers; existing users continue), and local attribution does not by itself prove causality or fairness.",
-      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Clarify menghitung nilai SHAP untuk menunjukkan kontribusi tiap fitur pada prediksi. Catatan: Clarify berstatus maintenance (khusus pelanggan lama), dan atribusi lokal tidak otomatis membuktikan kausalitas atau keadilan."
+      en: "Model explainability (such as local feature-importance methods in Amazon SageMaker AI / Clarify) shows how much each applicant input contributed to a specific prediction. Remember that local feature attribution explains model behavior but does not by itself prove real-world causality.",
+      id: "Explainability model (seperti metode kontribusi fitur lokal di Amazon SageMaker AI / Clarify) menunjukkan seberapa besar tiap input pemohon memengaruhi prediksi tertentu. Ingat bahwa atribusi fitur menjelaskan perilaku model, tetapi tidak otomatis membuktikan hubungan sebab-akibat."
     },
     wrong: [
-      { en: "SageMaker JumpStart provides pre-trained models and solution templates, not per-prediction SHAP explanations.", id: "SageMaker JumpStart adalah katalog model pre-trained, bukan penjelas kontribusi fitur." },
-      { en: "SageMaker Ground Truth is for labeling training datasets.", id: "SageMaker Ground Truth untuk melabeli data latih." },
-      { en: "SageMaker Model Cards store high-level model documentation and risk ratings, rather than computing per-applicant SHAP feature attributions.", id: "SageMaker Model Cards menyimpan dokumentasi tata kelola dan risiko model, bukan menghitung kontribusi fitur SHAP untuk tiap pemohon." },
+      { en: "Prompt caching reuses repeated prompt prefixes for latency and cost savings rather than explaining loan score inputs.", id: "Prompt caching hanya meng-cache awalan prompt berulang, bukan menjelaskan kontribusi input skor pinjaman." },
+      { en: "Model distillation compresses a large teacher model into a smaller student model rather than explaining individual predictions.", id: "Model distillation melatih model kecil dari model besar, bukan menjelaskan prediksi individu." },
+      { en: "Synthetic data generation creates artificial training samples rather than showing which applicant inputs influenced a loan score.", id: "Pembuatan data sintetis menghasilkan data latih tambahan, bukan menunjukkan pengaruh input pemohon pada skor." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["existing Amazon SageMaker AI environment", "lingkungan SageMaker yang sudah ada", "Clarify berstatus khusus pelanggan lama"],
-      ["local feature-importance attributions", "kontribusi fitur lokal (SHAP)", "Explainability SHAP → SageMaker Clarify (tidak membuktikan kausalitas)"]
+      ["which applicant inputs had the greatest influence", "faktor input mana yang paling berpengaruh", "Menjelaskan pengaruh tiap fitur = model explainability"],
+      ["individual score", "skor individu", "Explainability tingkat fitur per prediksi"]
     ],
     tip: {
-      en: "SHAP feature attributions in an existing SageMaker workflow → SageMaker Clarify (maintenance; attribution ≠ causality)",
-      id: "Atribusi fitur SHAP di alur SageMaker lama → SageMaker Clarify (khusus pelanggan lama; atribusi ≠ kausalitas)"
-    }
+      en: "Show which applicant inputs drove an individual prediction -> Feature-level model explainability",
+      id: "Tunjukkan input mana yang memengaruhi prediksi individu -> Explainability model tingkat fitur"
+    },
+    source: "https://aws.amazon.com/what-is/explainable-ai/"
   },
   {
     id: "d4-11",
@@ -3203,14 +3207,14 @@ window.QUESTIONS = [
     },
     options: [
       { en: "Precision versus recall on imbalanced datasets", id: "Precision versus recall pada dataset tidak seimbang" },
-      { en: "Interpretability (transparency) versus predictive performance", id: "Interpretability (transparansi) versus performa prediksi" },
+      { en: "Interpretability versus predictive performance", id: "Interpretability versus performa prediksi" },
       { en: "Training latency versus batch inference throughput", id: "Latensi training versus throughput batch inference" },
       { en: "Data retention duration versus geographic data residency", id: "Lama retensi data versus data residency geografis" }
     ],
     answer: 1,
     why: {
-      en: "A classic Responsible AI trade-off is interpretability vs. performance: simpler, transparent models are easy to explain and audit, while complex black-box models often achieve higher accuracy at the cost of lower explainability.",
-      id: "Ini adalah trade-off klasik di Responsible AI antara interpretability (kemudahan dijelaskan) dan performa: model sederhana mudah diaudit tapi kadang sedikit kurang akurat, sedangkan model kompleks lebih akurat tapi sulit dijelaskan."
+      en: "A classic Responsible AI trade-off is interpretability versus predictive performance: simpler, transparent models are easy to explain and audit, while complex black-box models often achieve higher accuracy at the cost of lower explainability.",
+      id: "Ini adalah trade-off klasik di Responsible AI antara interpretability (transparansi) dan performa prediksi: model sederhana mudah diaudit tetapi akurasinya mungkin sedikit lebih rendah, sedangkan model kompleks lebih akurat tetapi sulit dijelaskan."
     },
     wrong: [
       { en: "Precision versus recall balances false positives against false negatives within a classifier, rather than comparing an auditable model against a more accurate black-box model.", id: "Precision vs recall adalah kompromi antara false positive dan false negative, bukan perbandingan model yang mudah diaudit vs model black box yang lebih akurat." },
@@ -3220,46 +3224,48 @@ window.QUESTIONS = [
     ],
     keywords: [
       ["93% accuracy that is hard to interpret", "akurasi tinggi tapi sulit dijelaskan", "Kompleks & performa tinggi tapi black box"],
-      ["89% accuracy whose coefficients auditors can immediately verify", "lebih sederhana & mudah diverifikasi", "Trade-off interpretability vs performance"]
+      ["89% accuracy whose coefficients auditors can immediately verify", "lebih sederhana & mudah diverifikasi", "Trade-off interpretability vs predictive performance"]
     ],
     tip: {
-      en: "Simpler & auditable vs. complex & higher accuracy → Interpretability vs. performance trade-off",
-      id: "Mudah dijelaskan vs lebih akurat tapi black box → Trade-off interpretability vs performance"
-    }
+      en: "Simpler and auditable vs. complex and higher accuracy -> Interpretability versus predictive performance",
+      id: "Mudah diaudit vs lebih akurat tapi black box -> Interpretability versus performa prediksi"
+    },
+    source: "https://aws.amazon.com/what-is/explainable-ai/"
   },
   {
     id: "d4-12",
     domain: 4,
     task: "4.2",
     q: {
-      en: "A clinical decision-support app uses AI to suggest possible treatment checklists for physicians. The UI clearly labels outputs as AI-assisted, shows clickable source citations and confidence indicators, and provides an easy feedback button so doctors can flag errors. Which Responsible AI principle does this design demonstrate?",
-      id: "Aplikasi pendukung keputusan klinis memakai AI untuk menyarankan daftar cek perawatan bagi dokter. Tampilannya jelas menandai hasil sebagai bantuan AI, menampilkan sumber kutipan dan indikator keyakinan, serta tombol feedback agar dokter mudah melaporkan kesalahan. Prinsip Responsible AI mana yang diterapkan desain ini?"
+      en: "A clinical assistant clearly labels outputs as AI-assisted, shows supporting source citations with confidence cues, and includes a simple way for doctors to flag mistakes. Which Responsible AI practice does this approach reflect?",
+      id: "Sebuah asisten klinis dengan jelas menandai hasil sebagai bantuan AI, menampilkan sumber kutipan beserta indikator keyakinan, dan menyediakan cara mudah bagi dokter untuk melaporkan kesalahan. Praktik Responsible AI mana yang tercermin dari pendekatan ini?"
     },
     options: [
-      { en: "Environmental sustainability", id: "Keberlanjutan lingkungan (environmental sustainability)" },
-      { en: "Data residency and sovereignty", id: "Data residency dan kedaulatan data" },
+      { en: "Environmental sustainability in compute", id: "Keberlanjutan lingkungan pada compute" },
+      { en: "Regional data residency and sovereignty", id: "Data residency dan kedaulatan wilayah" },
       { en: "Human-centered design for explainable AI", id: "Human-centered design untuk explainable AI" },
-      { en: "Algorithmic fairness and demographic parity", id: "Fairness algoritmik dan kesetaraan demografis" }
+      { en: "Algorithmic fairness and demographic parity", id: "Keadilan algoritmik dan kesetaraan demografis" }
     ],
     answer: 2,
     why: {
-      en: "Human-centered design for explainable AI keeps humans informed and in control by making AI involvement transparent, providing citations and confidence cues, and offering clear user-feedback mechanisms to continuously improve the system.",
-      id: "Human-centered design untuk explainable AI menempatkan manusia sebagai pusat kendali: sistem transparan bahwa hasil dibantu AI, menampilkan sumber/confidence, dan menyediakan tombol feedback pengguna untuk perbaikan."
+      en: "Human-centered design for explainable AI keeps humans informed and in control by labeling AI involvement clearly, showing supporting citations and confidence cues, and offering user-feedback mechanisms to report errors.",
+      id: "Human-centered design untuk explainable AI menjaga manusia tetap memegang kendali melalui penandaan keterlibatan AI yang jelas, sumber kutipan dan indikator keyakinan, serta mekanisme feedback untuk melaporkan kesalahan."
     },
     wrong: [
-      { en: "Environmental sustainability focuses on minimizing compute energy usage and carbon footprint, not designing transparent clinician UIs with citations and feedback buttons.", id: "Sustainability berfokus pada efisiensi energi dan dampak lingkungan, bukan desain antarmuka AI yang transparan dengan kutipan dan tombol feedback." },
-      { en: "Data residency and sovereignty govern which geographic regions store and process data, rather than human-AI interface transparency and feedback controls.", id: "Data residency mengatur lokasi geografis penyimpanan data, bukan desain UX transparan bagi dokter." },
+      { en: "Environmental sustainability focuses on minimizing compute energy and carbon footprint rather than AI transparency and user feedback.", id: "Keberlanjutan lingkungan berfokus pada efisiensi energi compute, bukan transparansi AI dan tombol feedback dokter." },
+      { en: "Data residency governs where data is stored and processed rather than transparent user-facing AI controls.", id: "Data residency mengatur lokasi penyimpanan dan pemrosesan data, bukan transparansi antarmuka bagi dokter." },
       { en: "", id: "" },
-      { en: "Algorithmic fairness focuses on preventing disparate outcomes across demographic groups, rather than labeling AI-assisted UI outputs, citations, confidence indicators, and error-flagging buttons.", id: "Algorithmic fairness berfokus pada keadilan hasil antar kelompok demografis, bukan penandaan output AI, sumber kutipan, dan tombol feedback di aplikasi." }
+      { en: "Algorithmic fairness focuses on preventing disparate outcomes across demographic groups rather than citations and error-flagging feedback.", id: "Keadilan algoritmik berfokus mencegah ketimpangan antar kelompok demografis, bukan kutipan sumber dan mekanisme laporan kesalahan." }
     ],
     keywords: [
-      ["clearly labels outputs as AI-assisted, shows clickable source citations", "transparansi keputusan AI", "Ciri transparansi human-centered design"],
-      ["provides an easy feedback button", "mekanisme feedback pengguna", "Pilar penting human-centered design"]
+      ["labels outputs as AI-assisted, shows supporting source citations", "menandai bantuan AI dan sumber kutipan", "Transparansi keputusan AI bagi pengguna"],
+      ["simple way for doctors to flag mistakes", "cara mudah melaporkan kesalahan", "Mekanisme feedback -> Human-centered design"]
     ],
     tip: {
-      en: "AI transparency + citations + user feedback mechanism → Human-centered design",
-      id: "Keputusan AI transparan + mekanisme feedback user → Human-centered design"
-    }
+      en: "AI disclosure + citations + confidence cues + user feedback -> Human-centered design for explainable AI",
+      id: "Penandaan AI + kutipan + indikator keyakinan + feedback pengguna -> Human-centered design"
+    },
+    source: "https://aws.amazon.com/ai/responsible-ai/"
   },
   {
     id: "d4-13",
@@ -3270,15 +3276,15 @@ window.QUESTIONS = [
       id: "Komunitas game meluncurkan asisten forum GenAI publik di Amazon Bedrock. Moderator khawatir pengguna kasar bisa memancing model membalas dengan hinaan, kata-kata kotor, atau ujaran kebencian. Risiko Responsible AI mana yang ditangani, dan kontrol Amazon Bedrock Guardrails mana yang langsung memitigasinya?"
     },
     options: [
-      { en: "Toxicity, mitigated using Bedrock Guardrails content filters (and word filters)", id: "Toxicity, dimitigasi memakai content filters (dan word filters) di Bedrock Guardrails" },
+      { en: "Toxicity, mitigated with Bedrock Guardrails content filters", id: "Toxicity, dimitigasi dengan content filters Bedrock Guardrails" },
       { en: "Hallucination, mitigated using Bedrock Guardrails contextual grounding checks", id: "Hallucination, dimitigasi memakai contextual grounding check di Bedrock Guardrails" },
       { en: "Intellectual property infringement, mitigated using Bedrock Prompt Caching", id: "Pelanggaran hak cipta (IP), dimitigasi memakai Bedrock Prompt Caching" },
       { en: "Overfitting, mitigated using Bedrock Provisioned Throughput", id: "Overfitting, dimitigasi memakai Bedrock Provisioned Throughput" }
     ],
     answer: 0,
     why: {
-      en: "Toxicity refers to rude, disrespectful, abusive, hateful, or profane language in AI inputs or outputs. Amazon Bedrock Guardrails content filters (for hate, insults, sexual, violence, misconduct) and custom word/profanity filters directly block toxic prompts and responses.",
-      id: "Toxicity adalah bahasa kasar, menghina, penuh kebencian, atau tidak pantas di input/output AI. Content filters (hate, insults, violence, dll.) dan word/profanity filters di Amazon Bedrock Guardrails langsung memblokir konten toksik tersebut."
+      en: "Toxicity refers to rude, disrespectful, abusive, hateful, or profane language in AI inputs or outputs. Amazon Bedrock Guardrails content filters (for hate, insults, sexual, violence, misconduct) along with word filters directly block toxic prompts and responses.",
+      id: "Toxicity adalah bahasa kasar, menghina, penuh kebencian, atau tidak pantas di input/output AI. Content filters (hate, insults, violence, dll.) bersama word filters di Amazon Bedrock Guardrails langsung memblokir konten toksik tersebut."
     },
     wrong: [
       { en: "", id: "" },
@@ -3288,114 +3294,118 @@ window.QUESTIONS = [
     ],
     keywords: [
       ["insults, profanity, or hate speech", "hinaan, kata kotor, ujaran kebencian", "Bahasa kasar/kebencian = Toxicity"],
-      ["Amazon Bedrock Guardrails control", "kontrol di Bedrock Guardrails", "Content filters & word filters memblokir toxicity"]
+      ["Amazon Bedrock Guardrails control", "kontrol di Bedrock Guardrails", "Content filters dan word filters memblokir toxicity"]
     ],
     tip: {
-      en: "Hate speech, insults, profanity → Toxicity (block with Bedrock Guardrails content & word filters)",
-      id: "Ujaran kebencian, hinaan, kata kasar → Toxicity (blokir dengan content & word filters di Guardrails)"
-    }
+      en: "Hate speech, insults, profanity -> Toxicity (block with Bedrock Guardrails content and word filters)",
+      id: "Ujaran kebencian, hinaan, kata kasar -> Toxicity (blokir dengan content dan word filters di Guardrails)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
   },
   {
     id: "d4-14",
     domain: 4,
     task: "4.1",
     q: {
-      en: "A voice-assistant speech model reports 94% overall accuracy across its test dataset. However, when engineers break down the accuracy separately by age group and regional accent, they discover accuracy plunges to 68% for elderly speakers with non-standard accents who were underrepresented in training data. Which evaluation practice uncovered this fairness gap?",
-      id: "Model pengenalan suara asisten melaporkan akurasi keseluruhan 94% di data uji. Namun saat engineer memecah akurasi secara terpisah menurut kelompok usia dan aksen daerah, mereka menemukan akurasinya anjlok jadi 68% untuk penutur lansia beraksen daerah yang kurang terwakili di data latih. Praktik evaluasi mana yang menemukan celah keadilan ini?"
+      en: "A speech recognition model achieves 94% overall accuracy. When engineers check accuracy separately by age group and regional accent, accuracy drops to 68% for elderly speakers underrepresented in training data. Which evaluation practice revealed this gap?",
+      id: "Sebuah model pengenalan suara meraih akurasi keseluruhan 94%. Saat engineer memeriksa akurasi secara terpisah menurut kelompok usia dan aksen daerah, akurasi turun menjadi 68% bagi penutur lansia yang kurang terwakili di data latih. Praktik evaluasi mana yang mengungkap kesenjangan ini?"
     },
     options: [
-      { en: "Increasing temperature during model evaluation", id: "Menaikkan temperature saat evaluasi model" },
-      { en: "Measuring perplexity on the combined test corpus", id: "Mengukur perplexity pada keseluruhan korpus uji" },
-      { en: "Applying prompt caching to evaluation inputs", id: "Menerapkan prompt caching pada input evaluasi" },
-      { en: "Subgroup analysis (disaggregated performance evaluation across demographic groups)", id: "Subgroup analysis (evaluasi performa terpisah per kelompok demografis)" }
+      { en: "Prompt caching on test inputs", id: "Prompt caching pada input uji" },
+      { en: "Overall perplexity scoring", id: "Penilaian perplexity keseluruhan" },
+      { en: "Raising inference temperature", id: "Menaikkan temperature inference" },
+      { en: "Demographic subgroup analysis", id: "Subgroup analysis demografis" }
     ],
     answer: 3,
     why: {
-      en: "Overall aggregate metrics can hide severe fairness failures on underrepresented groups. Subgroup analysis evaluates model accuracy and error rates separately across demographic slices (such as age and accent) so teams can detect disparities and improve dataset diversity and inclusivity.",
-      id: "Angka akurasi keseluruhan sering menyembunyikan bias pada kelompok minoritas. Subgroup analysis memecah evaluasi performa per kelompok demografis (misalnya usia dan aksen) agar ketidakadilan terdeteksi dan dataset bisa dibuat lebih beragam serta inklusif."
+      en: "Aggregate accuracy can hide fairness gaps on underrepresented users. Demographic subgroup analysis breaks down error rates and accuracy separately across slices (such as age and accent) so teams can detect disparities and improve inclusivity.",
+      id: "Akurasi keseluruhan sering menyembunyikan kesenjangan keadilan pada kelompok kurang terwakili. Subgroup analysis demografis memecah evaluasi akurasi dan galat secara terpisah per irisan (seperti usia dan aksen) agar ketimpangan terdeteksi."
     },
     wrong: [
-      { en: "Temperature controls token sampling randomness in generative LLMs and does not diagnose demographic accuracy gaps in speech models.", id: "Temperature mengatur keacakan pilihan token LLM, bukan metode menganalisis kesenjangan akurasi antar kelompok demografis." },
-      { en: "Measuring a single combined perplexity score across the whole dataset hides subgroup disparities in the exact same way overall accuracy did.", id: "Mengukur satu skor perplexity gabungan tetap menyembunyikan ketimpangan antar kelompok, sama seperti akurasi keseluruhan." },
-      { en: "Prompt caching optimizes LLM latency and token cost for repeated prefixes and does not evaluate demographic fairness.", id: "Prompt caching hanya menghemat latensi/biaya prefix berulang, bukan mengevaluasi keadilan antar kelompok." },
+      { en: "Prompt caching optimizes repeated prompt prefixes for latency and cost rather than auditing fairness across user groups.", id: "Prompt caching hanya menghemat latensi dan biaya awalan prompt berulang, bukan mengevaluasi keadilan antar kelompok." },
+      { en: "Overall perplexity reports one combined language fluency score and hides disparities just like aggregate accuracy.", id: "Perplexity keseluruhan hanya memberi satu skor gabungan sehingga tetap menyembunyikan ketimpangan antar kelompok." },
+      { en: "Raising inference temperature increases token sampling randomness rather than diagnosing demographic accuracy gaps.", id: "Menaikkan temperature menambah keacakan sampling token, bukan mendiagnosis kesenjangan akurasi demografis." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["break down the accuracy separately by age group and regional accent", "memecah akurasi per kelompok usia & aksen", "Evaluasi terpisah per irisan demografis = Subgroup analysis"],
-      ["underrepresented in training data", "kurang terwakili di data latih", "Menunjukkan kurangnya dataset diversity / inclusivity"]
+      ["check accuracy separately by age group and regional accent", "periksa akurasi terpisah menurut usia dan aksen", "Evaluasi terpisah per irisan = subgroup analysis"],
+      ["underrepresented in training data", "kurang terwakili di data latih", "Menunjukkan kesenjangan keadilan dan inklusivitas"]
     ],
     tip: {
-      en: "Check accuracy separately across demographic slices to spot hidden bias → Subgroup analysis",
-      id: "Cek akurasi terpisah per kelompok demografis untuk deteksi bias tersembunyi → Subgroup analysis"
-    }
+      en: "Check accuracy separately across demographic groups to spot hidden disparities -> Demographic subgroup analysis",
+      id: "Periksa akurasi terpisah per kelompok demografis untuk menemukan bias tersembunyi -> Subgroup analysis"
+    },
+    source: "https://aws.amazon.com/ai/responsible-ai/"
   },
   {
     id: "d4-15",
     domain: 4,
     task: "4.2",
     q: {
-      en: "During an AI governance workshop, a risk officer asks how 'interpretability' differs from 'explainability' when comparing a simple decision tree against a deep neural network using SHAP values. Which statement accurately describes the distinction?",
-      id: "Dalam workshop tata kelola AI, seorang risk officer bertanya apa bedanya 'interpretability' dan 'explainability' saat membandingkan decision tree sederhana dengan deep neural network yang memakai nilai SHAP. Pernyataan mana yang akurat menjelaskan perbedaannya?"
+      en: "During an AI governance review, a risk leader asks how interpretability differs from explainability when evaluating ML models. Which statement BEST describes the distinction?",
+      id: "Dalam tinjauan tata kelola AI, seorang pimpinan risiko bertanya bagaimana perbedaan interpretability dan explainability saat mengevaluasi model ML. Pernyataan mana yang PALING tepat menjelaskan perbedaannya?"
     },
     options: [
-      { en: "Interpretability applies only to generative LLMs, while explainability applies only to tabular regression models", id: "Interpretability hanya berlaku untuk LLM generatif, sedangkan explainability hanya untuk model regresi tabel" },
-      { en: "Interpretability is how directly humans can understand a model's internal cause-and-effect mechanics, while explainability is the ability to explain why a model produced a given output—even for complex black-box models via tools like SHAP", id: "Interpretability adalah seberapa langsung manusia paham cara kerja internal model, sedangkan explainability adalah kemampuan menjelaskan alasan di balik output model—termasuk model black box lewat alat seperti SHAP" },
-      { en: "Interpretability measures prediction speed in milliseconds, while explainability measures dataset demographic balance", id: "Interpretability mengukur kecepatan prediksi dalam milidetik, sedangkan explainability mengukur keseimbangan demografis dataset" },
-      { en: "Interpretability and explainability both require removing all neural network layers before production deployment", id: "Interpretability dan explainability sama-sama mewajibkan penghapusan semua lapisan neural network sebelum deploy" }
+      { en: "Interpretability applies only to LLMs, while explainability is only for tables", id: "Interpretability hanya untuk LLM, sedangkan explainability hanya untuk tabel" },
+      { en: "Interpretability inspects inner logic; explainability clarifies output reasons", id: "Interpretability melihat logika internal; explainability menjelaskan alasan output" },
+      { en: "Interpretability tracks response speed; explainability measures dataset balance", id: "Interpretability mengukur kecepatan; explainability mengukur keseimbangan data" },
+      { en: "Both require removing hidden neural layers before deploying any production model", id: "Keduanya mewajibkan penghapusan lapisan neural tersembunyi sebelum produksi" }
     ],
     answer: 1,
     why: {
-      en: "Interpretability describes the intrinsic degree to which a human can directly inspect and understand a model's internal mechanics (high in shallow decision trees or linear regression, low in deep neural networks). Explainability encompasses broader methods—such as post-hoc SHAP attributions in SageMaker Clarify—to clearly communicate why a model reached a specific prediction to humans and auditors.",
-      id: "Interpretability menunjukkan seberapa langsung manusia bisa membaca cara kerja internal model (tinggi di decision tree/linear regression, rendah di deep learning). Explainability lebih luas: kemampuan menjelaskan alasan di balik prediksi model ke manusia/auditor, bahkan untuk model black box dengan metode seperti SHAP di SageMaker Clarify."
+      en: "Interpretability is how directly a human can inspect and understand a model's internal mechanics (high in shallow decision trees, low in deep neural networks). Explainability is the broader ability to communicate why a model produced a given output, including using post-hoc methods on complex black-box models.",
+      id: "Interpretability adalah seberapa langsung manusia dapat membaca dan memahami cara kerja internal model (tinggi pada decision tree, rendah pada deep learning). Explainability lebih luas: kemampuan menjelaskan mengapa model menghasilkan output tertentu, termasuk pada model black box lewat metode post-hoc."
     },
     wrong: [
-      { en: "It is actually the reverse in practice: simple tabular models like linear regression have high intrinsic interpretability, whereas deep LLMs have low interpretability.", id: "Justru terbalik: model tabular sederhana punya interpretability tinggi, sedangkan LLM besar punya interpretability sangat rendah." },
+      { en: "In practice, simple tabular models have high intrinsic interpretability while large LLMs have very low interpretability.", id: "Justru sebaliknya: model tabel sederhana memiliki interpretability tinggi, sedangkan LLM besar memiliki interpretability rendah." },
       { en: "", id: "" },
-      { en: "Prediction speed is latency and demographic balance relates to fairness/inclusivity—neither defines interpretability or explainability.", id: "Kecepatan prediksi adalah latency dan keseimbangan demografis terkait fairness/inclusivity—bukan definisi interpretability atau explainability." },
-      { en: "You do not have to discard neural networks to achieve explainability; post-hoc explainability tools like SageMaker Clarify (SHAP) explain black-box model predictions.", id: "Neural network tidak harus dibuang demi explainability; alat seperti SageMaker Clarify (SHAP) bisa menjelaskan prediksi model black box." }
+      { en: "Response speed is latency and dataset balance relates to fairness rather than defining interpretability or explainability.", id: "Kecepatan respons adalah latency dan keseimbangan data terkait fairness, bukan definisi interpretability atau explainability." },
+      { en: "Teams do not have to discard neural networks; post-hoc explainability methods can explain black-box model outputs.", id: "Tim tidak harus membuang neural network; metode explainability post-hoc dapat menjelaskan output model black box." }
     ],
     keywords: [
-      ["how 'interpretability' differs from 'explainability'", "beda interpretability vs explainability", "Konsep kunci transparansi Responsible AI"],
-      ["simple decision tree against a deep neural network using SHAP values", "decision tree vs deep neural network dengan SHAP", "Decision tree = interpretable; SHAP = post-hoc explainability"]
+      ["how interpretability differs from explainability", "beda interpretability dan explainability", "Konsep inti transparansi Responsible AI"],
+      ["evaluating ML models", "mengevaluasi model ML", "Interpretability = logika internal; Explainability = alasan output"]
     ],
     tip: {
-      en: "Interpretability = understand internal mechanics directly; Explainability = explain why an output happened (even for black boxes via SHAP)",
-      id: "Interpretability = paham cara kerja internal langsung; Explainability = jelaskan alasan output (bahkan untuk black box via SHAP)"
-    }
+      en: "Interpretability = read internal logic directly; Explainability = communicate why an output happened (even for black boxes)",
+      id: "Interpretability = baca logika internal langsung; Explainability = jelaskan alasan output (termasuk black box)"
+    },
+    source: "https://aws.amazon.com/what-is/explainable-ai/"
   },
   {
     id: "d4-16",
     domain: 4,
     task: "4.2",
     q: {
-      en: "An enterprise operates 45 production ML models on Amazon SageMaker AI across different business units. Risk leaders want a single centralized governance view in SageMaker showing every deployed model, its associated Model Card risk rating, and any active Model Monitor or Clarify alerts for data drift, model quality, or bias. Which Amazon SageMaker AI feature provides this unified overview?",
-      id: "Sebuah perusahaan mengoperasikan 45 model ML produksi di Amazon SageMaker AI lintas divisi. Pimpinan risiko ingin satu tampilan tata kelola terpusat di SageMaker yang menampilkan semua model aktif, tingkat risiko Model Card-nya, serta alert Model Monitor atau Clarify untuk data drift, kualitas model, maupun bias. Fitur Amazon SageMaker AI mana yang menyediakan ringkasan terpadu ini?"
+      en: "An enterprise runs 45 production ML models on Amazon SageMaker AI. Risk leaders want one centralized view showing deployed models, Model Card risk ratings, and active drift or bias alerts. Which SageMaker feature provides this?",
+      id: "Sebuah perusahaan menjalankan 45 model ML produksi di Amazon SageMaker AI. Pimpinan risiko menginginkan satu tampilan terpusat yang menampilkan model aktif, tingkat risiko Model Card, serta peringatan drift atau bias. Fitur SageMaker mana yang menyediakan ini?"
     },
     options: [
       { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
       { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" },
       { en: "Amazon SageMaker Model Dashboard", id: "Amazon SageMaker Model Dashboard" },
-      { en: "Amazon SageMaker Autopilot", id: "Amazon SageMaker Autopilot" }
+      { en: "Amazon SageMaker Asynchronous Inference", id: "Amazon SageMaker Asynchronous Inference" }
     ],
     answer: 2,
     why: {
-      en: "Amazon SageMaker Model Dashboard provides a unified, centralized portal to track all deployed models across an organization—bringing together Model Card risk ratings, endpoint status, and automated monitoring alerts for data quality, model quality, bias, and feature attribution drift.",
-      id: "Amazon SageMaker Model Dashboard adalah portal terpusat untuk memantau semua model ML yang berjalan—menggabungkan informasi risiko dari Model Cards serta alert kualitas data, kualitas model, bias, dan drift di satu tempat."
+      en: "Amazon SageMaker Model Dashboard provides a unified governance portal showing all deployed models in an account along with their Model Card risk ratings and active quality, bias, and drift alerts.",
+      id: "Amazon SageMaker Model Dashboard menyediakan portal tata kelola terpadu yang menampilkan semua model aktif beserta tingkat risiko Model Card dan peringatan kualitas, bias, serta drift."
     },
     wrong: [
-      { en: "SageMaker JumpStart is a catalog of pre-trained models and solution templates for quick deployment, not a centralized governance dashboard for live endpoints.", id: "SageMaker JumpStart adalah hub model pre-trained siap deploy, bukan dashboard pemantauan governance model produksi." },
-      { en: "SageMaker Feature Store stores and serves engineered ML features for training and inference, rather than tracking deployed model risk ratings and drift alerts.", id: "SageMaker Feature Store menyimpan fitur ML, bukan tampilan terpusat status alert dan risiko semua model produksi." },
+      { en: "SageMaker JumpStart is a catalog of pre-trained models for deployment rather than a centralized governance dashboard.", id: "SageMaker JumpStart adalah katalog model pre-trained siap deploy, bukan dashboard pemantauan governance." },
+      { en: "SageMaker Feature Store stores and serves engineered ML features rather than tracking deployed model risk ratings and alerts.", id: "SageMaker Feature Store menyimpan fitur ML, bukan tampilan terpusat risiko dan alert model produksi." },
       { en: "", id: "" },
-      { en: "SageMaker Autopilot automates ML model training and tuning (AutoML), rather than providing an executive governance overview of 45 deployed models.", id: "SageMaker Autopilot adalah alat AutoML untuk melatih model otomatis, bukan dashboard tata kelola 45 model yang sudah di-deploy." }
+      { en: "SageMaker Asynchronous Inference is an endpoint hosting mode for queued large payloads rather than a governance overview portal.", id: "SageMaker Asynchronous Inference adalah mode hosting endpoint antrean, bukan portal pemantauan tata kelola model." }
     ],
     keywords: [
-      ["single centralized governance view in SageMaker showing every deployed model", "tampilan terpusat pantau semua model di SageMaker", "Portal pantau semua model = SageMaker Model Dashboard"],
-      ["Model Card risk rating, and any active Model Monitor or Clarify alerts", "gabungkan risiko Model Cards & alert monitoring", "Fungsi inti SageMaker Model Dashboard"]
+      ["one centralized view showing deployed models", "satu tampilan terpusat model aktif", "Portal pemantauan terpusat = SageMaker Model Dashboard"],
+      ["Model Card risk ratings, and active drift or bias alerts", "risiko Model Card dan peringatan drift atau bias", "Ringkasan governance di SageMaker Model Dashboard"]
     ],
     tip: {
-      en: "Centralized view of all deployed SageMaker models, risk ratings & drift/bias alerts → SageMaker Model Dashboard",
-      id: "Tampilan terpusat semua model SageMaker, risiko & alert drift/bias → SageMaker Model Dashboard"
-    }
+      en: "Centralized view of all deployed SageMaker models, risk ratings, and drift/bias alerts -> SageMaker Model Dashboard",
+      id: "Tampilan terpusat semua model SageMaker, risiko, dan alert drift/bias -> SageMaker Model Dashboard"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-dashboard.html"
   },
   // ===================== DOMAIN 5: Security, Compliance, and Governance =====================
   {
@@ -4511,33 +4521,33 @@ window.QUESTIONS = [
     domain: 4,
     task: "4.2",
     q: {
-      en: "A product team downloads a popular open-weight foundation model that has no documented intended use, unclear training data sources, and an unverified commercial license. What is the MOST responsible step before deploying it in a customer product?",
-      id: "Tim produk mengunduh foundation model open-weight populer yang belum memiliki dokumentasi intended use, asal data latihnya tidak jelas, dan lisensi komersialnya belum diverifikasi. Langkah paling bertanggung jawab apa yang harus dilakukan sebelum men-deploy-nya ke produk pelanggan?"
+      en: "A product team downloads a popular open-weight foundation model with no stated usage scope, unclear training data origins, and unverified commercial terms. What is the MOST responsible step before customer launch?",
+      id: "Tim produk mengunduh foundation model open-weight populer tanpa cakupan pemakaian yang jelas, asal data latih yang tidak pasti, dan ketentuan komersial yang belum diverifikasi. Langkah paling bertanggung jawab apa yang harus dilakukan sebelum rilis ke pelanggan?"
     },
     options: [
-      { en: "Verify the model license and data provenance, and document intended uses and limitations in a Model Card", id: "Verifikasi lisensi model serta asal data latih, lalu dokumentasikan tujuan pemakaian dan batasannya di Model Card" },
-      { en: "Assume commercial use is permitted simply because the weights are downloadable", id: "Anggap penggunaan komersial otomatis diizinkan karena bobot model bisa diunduh" },
-      { en: "Assume open weights guarantee fairness and zero bias", id: "Anggap bobot terbuka otomatis menjamin keadilan dan bebas bias" },
-      { en: "Publish only the model parameter count as governance documentation", id: "Publikasikan hanya jumlah parameter model sebagai dokumentasi tata kelola" }
+      { en: "Verify the license, trace provenance, and write a Model Card", id: "Verifikasi lisensi, telusuri asal data, dan buat Model Card" },
+      { en: "Assume commercial deployment is allowed since weights are downloadable", id: "Anggap deployment komersial diizinkan karena bobot bisa diunduh" },
+      { en: "Assume open weights automatically guarantee fairness and zero bias", id: "Anggap bobot terbuka otomatis menjamin keadilan dan bebas bias" },
+      { en: "Publish only the model parameter count as governance documentation", id: "Publikasikan hanya jumlah parameter model sebagai dokumentasi" }
     ],
     answer: 0,
     why: {
-      en: "Open weights alone do not establish acceptable commercial licensing, data provenance, or fairness. Responsible governance requires reviewing the license and training sources, documenting limitations in a Model Card (e.g., SageMaker Model Cards), and giving users a path to challenge outputs.",
-      id: "Bobot terbuka saja tidak otomatis berarti lisensi komersial aman atau data latihnya jelas. Tim harus memeriksa lisensi dan asal data, mencatat batas serta risikonya di Model Card, dan menyiapkan jalur koreksi bagi pengguna."
+      en: "Open weights alone do not establish commercial rights, clean data provenance, or fairness. Teams must review license terms and data origins, and document intended uses, evaluation results, and limitations in a Model Card (such as Amazon SageMaker Model Cards).",
+      id: "Bobot terbuka saja tidak otomatis berarti hak komersial aman, asal data jelas, atau bebas bias. Tim harus memeriksa lisensi dan asal data, lalu mendokumentasikan tujuan pakai, hasil evaluasi, dan batasannya di Model Card."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Downloadable weights can still carry non-commercial or restrictive license terms that prohibit production product use.", id: "Bobot yang bisa diunduh tetap bisa terikat lisensi non-komersial atau syarat ketat." },
-      { en: "Open-weight models can still reflect training-data bias and safety risks just like proprietary models.", id: "Model open-weight tetap bisa mengandung bias dan risiko keamanan dari data latihnya." },
-      { en: "Parameter count alone does not communicate intended use, evaluation performance, provenance, or ethical limitations.", id: "Jumlah parameter saja tidak menjelaskan tujuan pemakaian, asal data, hasil uji, atau batasan risiko." }
+      { en: "Downloadable weights can still carry non-commercial or restrictive terms that prohibit production product use.", id: "Bobot yang bisa diunduh tetap bisa terikat ketentuan non-komersial atau syarat ketat." },
+      { en: "Open-weight models can still reflect training-data bias and safety risks just like proprietary models.", id: "Model open-weight tetap bisa mengandung bias data latih dan risiko keamanan seperti model tertutup." },
+      { en: "Parameter count alone does not communicate intended use, provenance, evaluation metrics, or ethical limitations.", id: "Jumlah parameter saja tidak menjelaskan tujuan pakai, asal data, hasil evaluasi, atau batasan etis." }
     ],
     keywords: [
       ["open-weight foundation model", "model open-weight", "Bobot terbuka belum tentu bebas lisensi atau bebas bias"],
-      ["no documented intended use, unclear training data sources, and an unverified commercial license", "lisensi & asal data belum jelas", "Periksa lisensi, provenance data, dan catat batas di Model Card"]
+      ["unclear training data origins, and unverified commercial terms", "asal data dan ketentuan komersial belum jelas", "Verifikasi lisensi, provenance data, dan buat Model Card"]
     ],
     tip: {
-      en: "Open weights ≠ commercial permission or fairness; always verify license, data provenance, and record limits in a Model Card",
-      id: "Open weights ≠ bebas pakai komersial/adil; periksa lisensi, asal data, dan catat batasan di Model Card"
+      en: "Open weights do not guarantee commercial rights or fairness -> Check license, provenance, and write a Model Card",
+      id: "Open weights belum berarti bebas komersial/adil -> Cek lisensi, asal data, dan buat Model Card"
     },
     source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
   },
@@ -4994,8 +5004,8 @@ window.QUESTIONS = [
     task: "4.1",
     select: 2,
     q: {
-      en: "A screening model has strong overall accuracy, but reviewers report inconsistent training labels and higher errors for one demographic group. Which actions should the team take FIRST? (Select TWO.)",
-      id: "Sebuah model penyaring memiliki akurasi keseluruhan tinggi, tetapi peninjau menemukan label latih tidak konsisten dan galat lebih tinggi pada satu kelompok demografis. Tindakan mana yang harus diambil tim PERTAMA KALI? (Pilih DUA.)"
+      en: "A screening model has strong overall accuracy, but reviewers report inconsistent ground-truth labels and higher errors for one applicant group. Which actions should the team take FIRST? (Select TWO.)",
+      id: "Sebuah model penyaring memiliki akurasi keseluruhan tinggi, tetapi peninjau menemukan label ground-truth tidak konsisten dan galat lebih tinggi pada satu kelompok pelamar. Tindakan mana yang harus diambil tim PERTAMA KALI? (Pilih DUA.)"
     },
     options: [
       { en: "Audit training label quality and annotator consistency", id: "Audit kualitas label latih dan konsistensi pelabel" },
@@ -5017,8 +5027,8 @@ window.QUESTIONS = [
       { en: "Relying only on aggregate accuracy masks elevated error rates in smaller subgroups.", id: "Mengandalkan akurasi agregat saja menutupi galat tinggi pada subkelompok tertentu." }
     ],
     keywords: [
-      ["inconsistent training labels", "label latih tidak konsisten", "Audit kualitas label oleh manusia"],
-      ["higher errors for one demographic group", "galat lebih tinggi di satu kelompok", "Bandingkan galat per subkelompok"]
+      ["inconsistent ground-truth labels", "label ground-truth tidak konsisten", "Audit kualitas label oleh manusia"],
+      ["higher errors for one applicant group", "galat lebih tinggi di satu kelompok", "Bandingkan galat per subkelompok"]
     ],
     tip: {
       en: "Before scaling model size, audit label quality and compare subgroup error rates",
@@ -5032,8 +5042,8 @@ window.QUESTIONS = [
     task: "4.2",
     select: 2,
     q: {
-      en: "A startup is evaluating a downloadable open-weight model that lacks clear commercial terms, dataset origins, and documented limitations. Which governance actions should the team complete before adoption? (Select TWO.)",
-      id: "Sebuah startup mengevaluasi model open-weight yang bisa diunduh tetapi tidak memiliki ketentuan komersial, asal dataset, dan dokumentasi batasan yang jelas. Tindakan tata kelola mana yang harus dilakukan sebelum adopsi? (Pilih DUA.)"
+      en: "A startup is evaluating a downloadable open-weight model that lacks clear commercial terms, dataset origins, and documented risk boundaries. Which governance actions should the team complete before adoption? (Select TWO.)",
+      id: "Sebuah startup mengevaluasi model open-weight yang bisa diunduh tetapi tidak memiliki ketentuan komersial, asal dataset, dan dokumentasi batas risiko yang jelas. Tindakan tata kelola mana yang harus dilakukan sebelum adopsi? (Pilih DUA.)"
     },
     options: [
       { en: "Assume commercial use is allowed for public weights", id: "Anggap pemakaian komersial diizinkan bagi bobot publik" },
@@ -5055,12 +5065,12 @@ window.QUESTIONS = [
       { en: "Parameter count alone does not tell stakeholders the intended use, risks, or evaluation limits.", id: "Jumlah parameter saja tidak menjelaskan tujuan pakai, risiko, atau batas evaluasi." }
     ],
     keywords: [
-      ["commercial terms, dataset origins", "lisensi & asal data", "Periksa lisensi dan data provenance"],
-      ["documented limitations", "dokumentasi batasan", "Catat di SageMaker Model Cards"]
+      ["commercial terms, dataset origins", "lisensi dan asal data", "Periksa lisensi dan data provenance"],
+      ["documented risk boundaries", "dokumentasi batas risiko", "Catat di SageMaker Model Cards"]
     ],
     tip: {
-      en: "Open weights ≠ clear license or fairness: check license & provenance + record limits in a Model Card",
-      id: "Bobot terbuka ≠ bebas pakai/adil: cek lisensi & asal data + catat batas di Model Card"
+      en: "Open weights do not guarantee license or fairness: check license and provenance + record limits in a Model Card",
+      id: "Bobot terbuka belum berarti bebas pakai/adil: cek lisensi dan asal data + catat batas di Model Card"
     },
     source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
   },
