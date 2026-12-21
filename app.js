@@ -1408,7 +1408,10 @@
     domains.forEach(function (d) {
       html += '<a href="#bab-' + d.n + '" data-study-nav="bab-' + d.n + '" title="Bab ' + d.n + ': ' + esc(d.idn) + '">Bab ' + d.n + '</a>';
     });
-    if (hasQuestions) html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
+    if (hasQuestions) {
+      html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
+      html += '<a href="#simulasi" data-study-nav="simulasi">Simulasi ujian</a>';
+    }
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
     if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
     el.innerHTML = html;
@@ -1475,6 +1478,9 @@
     }
     if (/^(?:[a-z]+-)?latihan$/i.test(base)) {
       return { view: 'latihan', babNum: null, taskCode: taskParam || null, query: '' };
+    }
+    if (/^(?:[a-z]+-)?simulasi$/i.test(base)) {
+      return { view: 'simulasi', babNum: null, taskCode: null, query: '' };
     }
     if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
       return { view: 'layanan', babNum: null, taskCode: null, query: query };
@@ -1909,6 +1915,10 @@
         '</section>';
     }
 
+    const simulasiViewHtml = questions.length > 0
+      ? '<section class="study-view study-sim-view" data-view="simulasi" id="' + prefix + 'simulasi-view" hidden></section>'
+      : '';
+
     let dictViewHtml = '';
     if (services.length > 0) {
       const placeholder = track.searchPlaceholder || 'contoh: S3, IAM, VPC';
@@ -1957,6 +1967,7 @@
             '<div class="study-toc-babs">' + tocBabsHtml + '</div>' +
             '<hr class="study-toc-sep">' +
             (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
+            (questions.length > 0 ? '<a class="study-toc-link" href="#simulasi" data-route="simulasi">Simulasi ujian</a>' : '') +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
             (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
             (hasMindMap ? '<button type="button" class="study-toc-action" data-open-mindmap>Mind map</button>' : '') +
@@ -1968,6 +1979,7 @@
           '</section>' +
           babViewsHtml +
           quizViewHtml +
+          simulasiViewHtml +
           dictViewHtml +
           resourcesViewHtml +
           '<div class="study-track-footer">' +
@@ -2008,6 +2020,17 @@
             window.StudyStorage.recordAttempt(studyKey, data.code, item.id, item.task, isCorrect, isRetry, 'quiz');
           }
         }
+      });
+    }
+
+    // Wire Simulasi
+    let simCtrl = null;
+    if (questions.length > 0 && window.StudyFeatures && typeof window.StudyFeatures.initSimulasiView === 'function') {
+      simCtrl = window.StudyFeatures.initSimulasiView({
+        container: document.getElementById(prefix + 'simulasi-view'),
+        track: track,
+        data: data,
+        questions: questions
       });
     }
 
@@ -2112,6 +2135,7 @@
     function getRouteLabel(parsed) {
       if (parsed.view === 'ringkasan') return 'Ringkasan ujian';
       if (parsed.view === 'latihan') return 'Latihan soal';
+      if (parsed.view === 'simulasi') return 'Simulasi ujian';
       if (parsed.view === 'layanan') return 'Kamus layanan';
       if (parsed.view === 'sumber') return 'Sumber belajar gratis';
       if (parsed.babNum) {
@@ -2178,6 +2202,11 @@
       // Handle quiz task deep link (#latihan?task=2.3)
       if (targetView === 'latihan' && parsed.taskCode && quizCtrl) {
         quizCtrl.practiceTask(parsed.taskCode, false);
+      }
+
+      if (simCtrl) {
+        if (targetView === 'simulasi') simCtrl.onShow();
+        else simCtrl.onHide();
       }
 
       if (scroll) {
@@ -2848,7 +2877,7 @@
     setActivePanel(track.key);
 
     if (changed && !isStudyTrack(track)) {
-      if (/^#(?:ringkasan|bab-|latihan|layanan|sumber)/i.test(window.location.hash)) {
+      if (/^#(?:ringkasan|bab-|latihan|simulasi|kemajuan|kartu|beda-tipis|cetak|layanan|sumber)/i.test(window.location.hash)) {
         safeSetHash('', true);
       }
     }
