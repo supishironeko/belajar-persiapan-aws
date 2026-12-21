@@ -30,6 +30,8 @@ const ALL_TASKS = [
 const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
 const taskCounts = Object.fromEntries(ALL_TASKS.map(t => [t, 0]));
 const answerCounts = [0, 0, 0, 0];
+let singleCount = 0;
+let multiCount = 0;
 const seenIds = new Set();
 const seenEn = new Set();
 const seenIdText = new Set();
@@ -81,8 +83,11 @@ questions.forEach((item, idx) => {
     seenIdText.add(normId);
   }
 
-  if (!Array.isArray(item.options) || item.options.length !== 4) {
-    errors.push(`${tag} options must have exactly 4 entries`);
+  const isMulti = Array.isArray(item.answer);
+  const expectedOpts = isMulti ? 5 : 4;
+
+  if (!Array.isArray(item.options) || item.options.length !== expectedOpts) {
+    errors.push(`${tag} options must have exactly ${expectedOpts} entries`);
   } else {
     item.options.forEach((opt, oi) => {
       if (!opt || !isNonEmptyStr(opt.en) || !isNonEmptyStr(opt.id)) {
@@ -91,25 +96,57 @@ questions.forEach((item, idx) => {
     });
   }
 
-  if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer > 3) {
-    errors.push(`${tag} answer must be an integer in 0..3`);
+  const answerSet = new Set();
+  if (isMulti) {
+    multiCount++;
+    if (!Number.isInteger(item.select) || item.select < 2) {
+      errors.push(`${tag} multi-response item must set integer select >= 2`);
+    } else if (item.answer.length !== item.select) {
+      errors.push(`${tag} answer length (${item.answer.length}) must equal select (${item.select})`);
+    }
+    item.answer.forEach((a, ai) => {
+      if (!Number.isInteger(a) || a < 0 || a >= expectedOpts) {
+        errors.push(`${tag} answer[${ai}] must be an integer in 0..${expectedOpts - 1}`);
+      } else if (answerSet.has(a)) {
+        errors.push(`${tag} duplicate answer index ${a}`);
+      } else {
+        answerSet.add(a);
+      }
+    });
+    if (item.select === 2 && item.q && typeof item.q.en === 'string' && typeof item.q.id === 'string') {
+      if (!/\(Select TWO\.\)\s*$/.test(item.q.en.trim())) {
+        errors.push(`${tag} multi-response q.en must end with "(Select TWO.)"`);
+      }
+      if (!/\(Pilih DUA\.\)\s*$/.test(item.q.id.trim())) {
+        errors.push(`${tag} multi-response q.id must end with "(Pilih DUA.)"`);
+      }
+    }
+    if (!isNonEmptyStr(item.source)) {
+      errors.push(`${tag} multi-response item must include a source URL`);
+    }
   } else {
-    answerCounts[item.answer]++;
+    singleCount++;
+    if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer > 3) {
+      errors.push(`${tag} answer must be an integer in 0..3`);
+    } else {
+      answerCounts[item.answer]++;
+      answerSet.add(item.answer);
+    }
   }
 
   if (!item.why || !isNonEmptyStr(item.why.en) || !isNonEmptyStr(item.why.id)) {
     errors.push(`${tag} why.en and why.id must both be non-empty strings`);
   }
 
-  if (!Array.isArray(item.wrong) || item.wrong.length !== 4) {
-    errors.push(`${tag} wrong must have exactly 4 entries`);
+  if (!Array.isArray(item.wrong) || item.wrong.length !== expectedOpts) {
+    errors.push(`${tag} wrong must have exactly ${expectedOpts} entries`);
   } else {
     item.wrong.forEach((w, wi) => {
       if (!w || typeof w.en !== 'string' || typeof w.id !== 'string') {
         errors.push(`${tag} wrong[${wi}] must have string en and id`);
         return;
       }
-      if (wi === item.answer) {
+      if (answerSet.has(wi)) {
         if (w.en !== '' || w.id !== '') {
           errors.push(`${tag} wrong[${wi}] (answer index) must have empty en and id strings`);
         }
@@ -168,10 +205,10 @@ for (const task of ALL_TASKS) {
   }
 }
 
-console.log(`Total CLF-C02 questions: ${questions.length}`);
+console.log(`Total CLF-C02 questions: ${questions.length} (single: ${singleCount}, multi: ${multiCount})`);
 console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${c} (min ${DOMAIN_MINS[d]})`).join(', '));
 console.log('By task:', ALL_TASKS.map(t => `${t}=${taskCounts[t]}`).join(', '));
-console.log('Answer index distribution (0..3):', answerCounts.join(', '));
+console.log('Single-answer index distribution (0..3):', answerCounts.join(', '));
 
 if (errors.length > 0) {
   console.error(`\nFAIL: ${errors.length} error(s) found:`);
