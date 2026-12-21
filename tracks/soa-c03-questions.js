@@ -2846,714 +2846,735 @@ window.SOA_QUESTIONS = [
     id: 'soa-d4-01',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html',
     q: {
-      en: 'An organization attaches an AWS Organizations Service Control Policy (SCP) to the Production OU that allows s3:* and ec2:*. A developer IAM user inside a member account in that OU has no IAM policies attached, yet the team expects the developer to access S3 because of the SCP. Meanwhile, the security team also expects a Deny SCP on the Root OU to restrict the AWS Organizations management account. Which statement accurately describes how SCPs work?',
-      id: 'Sebuah organisasi memasang Service Control Policy (SCP) AWS Organizations pada Production OU yang mengizinkan s3:* dan ec2:*. Seorang IAM user developer di dalam member account pada OU tersebut tidak memiliki IAM policy apa pun, namun tim berharap developer bisa mengakses S3 karena SCP tadi. Di sisi lain, tim keamanan berharap SCP Deny pada Root OU membatasi management account AWS Organizations. Pernyataan mana yang akurat tentang cara kerja SCP?'
+      en: 'An organization attaches an AWS Organizations service control policy (SCP) to the Production OU allowing s3:* and ec2:*. A developer IAM user in a member account has no IAM policies attached, yet still gets AccessDenied on S3. Separately, a Deny SCP on the Root OU fails to restrict an admin in the management account. Why do both issues occur?',
+      id: 'Sebuah organisasi memasang service control policy (SCP) AWS Organizations pada Production OU yang mengizinkan s3:* dan ec2:*. IAM user developer di member account tidak punya IAM policy, tetapi tetap terkena AccessDenied di S3. Secara terpisah, SCP Deny di Root OU tidak membatasi admin di management account. Mengapa kedua hal ini terjadi?'
     },
     options: [
-      { en: 'SCPs automatically grant permissions to all IAM users in member accounts and also restrict the management account.', id: 'SCP otomatis memberi izin ke semua IAM user di member account dan juga membatasi management account.' },
-      { en: 'SCPs never grant permissions on their own (they only set maximum permission boundaries; IAM policies must still grant access), and SCPs do NOT affect users or roles in the management account.', id: 'SCP tidak pernah memberikan izin secara mandiri (hanya menetapkan batas maksimum; IAM policy tetap harus memberi izin), dan SCP TIDAK memengaruhi user atau role di management account.' },
-      { en: 'SCPs grant permissions only to IAM roles, not IAM users, and apply strictly to the management account.', id: 'SCP hanya memberi izin ke IAM role (bukan IAM user) dan hanya berlaku pada management account.' },
-      { en: 'SCPs override Explicit Deny statements in IAM policies inside member accounts.', id: 'SCP mengalahkan pernyataan Explicit Deny pada IAM policy di member account.' }
+      { en: 'SCPs grant permissions only to IAM roles in member accounts and apply strictly to the management account.', id: 'SCP hanya memberi izin ke IAM role di member account dan hanya berlaku di management account.' },
+      { en: 'SCPs set maximum permission guardrails without granting access, and never apply to the management account.', id: 'SCP hanya menetapkan batas izin maksimum tanpa memberi akses, dan tidak berlaku di management account.' },
+      { en: 'SCPs grant permissions only after attaching a permission boundary, and Root OU policies ignore Deny rules.', id: 'SCP baru memberi izin setelah permission boundary dipasang, dan kebijakan Root OU mengabaikan aturan Deny.' },
+      { en: 'SCPs automatically grant S3 access to member accounts, but require IAM Identity Center to restrict management admins.', id: 'SCP otomatis memberi akses S3 ke member account, tetapi butuh IAM Identity Center untuk membatasi admin management.' }
     ],
     answer: 1,
     why: {
-      en: 'Two foundational rules of AWS Organizations SCPs: (1) SCPs NEVER grant permissions—they only define the maximum available permissions, so an identity still needs an Allow from an IAM or resource policy; and (2) SCPs NEVER apply to the management account (nor to service-linked roles).',
-      id: 'Dua aturan wajib SCP di AWS Organizations: (1) SCP TIDAK PERNAH memberi izin—hanya membatasi izin maksimum sehingga user tetap butuh Allow dari IAM policy; dan (2) SCP TIDAK berlaku pada management account.'
+      en: 'AWS Organizations SCPs never grant permissions on their own; they only define the maximum available permissions, so an IAM or resource policy must still explicitly Allow access. In addition, SCPs never affect users or roles in the management account (nor service-linked roles).',
+      id: 'SCP di AWS Organizations tidak pernah memberi izin sendiri; ia hanya membatasi izin maksimum sehingga IAM atau resource policy tetap wajib memberi Allow. Selain itu, SCP tidak pernah berlaku bagi user atau role di management account (maupun service-linked roles).'
     },
     wrong: [
-      { en: 'Both claims are false: SCPs neither grant permissions nor restrict the management account.', id: 'Kedua pernyataan salah: SCP tidak memberi izin dan tidak membatasi management account.' },
+      { en: 'SCPs never grant permissions to IAM roles or IAM users, and they never restrict the management account.', id: 'SCP tidak pernah memberi izin kepada IAM role maupun IAM user, dan tidak pernah membatasi management account.' },
       { en: '', id: '' },
-      { en: 'SCPs never grant permissions to roles or users, and they never restrict the management account.', id: 'SCP tidak pernah memberi izin kepada role/user dan tidak berlaku pada management account.' },
-      { en: 'An Explicit Deny in either an SCP or an IAM policy always wins.', id: 'Explicit Deny baik di SCP maupun di IAM policy selalu menang.' }
+      { en: 'Permission boundaries also cap permissions rather than granting them, and Root OU Deny SCPs do apply to member accounts.', id: 'Permission boundary juga hanya membatasi izin bukan memberi izin, dan SCP Deny di Root OU berlaku untuk member account.' },
+      { en: 'SCPs do not grant S3 access on their own, and IAM Identity Center does not make SCPs apply to the management account.', id: 'SCP tidak memberi akses S3 sendiri, dan IAM Identity Center tidak membuat SCP berlaku di management account.' }
     ],
     keywords: [
-      ['Service Control Policy (SCP)', 'guardrail AWS Organizations', 'SCP tidak pernah memberi izin (hanya batas maksimum)'],
-      ['restrict the AWS Organizations management account', 'pengaruh SCP ke management account', 'SCP TIDAK berlaku di management account']
+      ['service control policy (SCP)', 'service control policy (SCP)', 'SCP tidak pernah memberi izin, hanya batas maksimum'],
+      ['restrict an admin in the management account', 'membatasi admin di management account', 'SCP tidak pernah berlaku untuk management account']
     ],
     tip: {
-      en: 'SCP rules: NEVER grants permissions + NEVER affects the management account',
-      id: 'Aturan wajib SCP: TIDAK pernah memberi izin + TIDAK berlaku untuk management account'
+      en: 'SCP rules: never grants permissions on its own, and never applies to the management account.',
+      id: 'Aturan SCP: tidak pernah memberi izin sendiri, dan tidak pernah berlaku pada management account.'
     }
   },
   {
     id: 'soa-d4-02',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html',
     q: {
-      en: 'A security audit discovers that an S3 bucket and an IAM role in a production account were accidentally configured to allow access from an external AWS account outside the company. The CloudOps team wants a continuous, automated AWS service that analyzes resource-based policies (S3, IAM roles, KMS, SQS, Lambda) to flag unintended external or public access AND identify unused IAM permissions. Which tool should they enable?',
-      id: 'Audit keamanan menemukan sebuah bucket S3 dan IAM role di akun produksi tidak sengaja mengizinkan akses dari akun AWS eksternal di luar perusahaan. Tim CloudOps menginginkan layanan AWS otomatis berkelanjutan yang menganalisis resource-based policies (S3, IAM role, KMS, SQS, Lambda) untuk mendeteksi akses eksternal/publik tak disengaja SEKALIGUS mengidentifikasi izin IAM tak terpakai. Alat mana yang harus diaktifkan?'
+      en: 'A security audit discovers that an S3 bucket and an IAM role in a production account were unintentionally configured to allow access from an external AWS account. The CloudOps team wants a continuous AWS capability that inspects resource-based policies to flag unintended external sharing and identifies unused IAM permissions across accounts. Which tool should they enable?',
+      id: 'Audit keamanan menemukan sebuah bucket S3 dan IAM role di akun produksi tidak sengaja mengizinkan akses dari akun AWS eksternal. Tim CloudOps butuh fitur AWS berkelanjutan yang memeriksa resource-based policies untuk menandai akses eksternal tak disengaja sekaligus menemukan izin IAM tak terpakai lintas akun. Alat mana yang harus diaktifkan?'
     },
     options: [
-      { en: 'AWS Certificate Manager (ACM).', id: 'AWS Certificate Manager (ACM).' },
-      { en: 'Amazon VPC Flow Logs.', id: 'Amazon VPC Flow Logs.' },
-      { en: 'AWS IAM Access Analyzer (external access and unused access analyzers).', id: 'AWS IAM Access Analyzer (analyzer akses eksternal dan akses tak terpakai).' },
-      { en: 'AWS Compute Optimizer.', id: 'AWS Compute Optimizer.' }
+      { en: 'AWS IAM Policy Simulator for resource policies.', id: 'AWS IAM Policy Simulator untuk resource policies.' },
+      { en: 'AWS Config managed rules for IAM credential reports.', id: 'Aturan terkelola AWS Config untuk laporan kredensial IAM.' },
+      { en: 'AWS IAM Access Analyzer with external and unused access analyzers.', id: 'AWS IAM Access Analyzer dengan analyzer akses eksternal dan tak terpakai.' },
+      { en: 'AWS Trusted Advisor IAM security best-practice checks.', id: 'Pemeriksaan keamanan IAM di AWS Trusted Advisor.' }
     ],
     answer: 2,
     why: {
-      en: 'IAM Access Analyzer uses automated reasoning to continuously inspect resource-based policies across S3, IAM roles, KMS, SQS, Secrets Manager, and Lambda to detect unintended public/external sharing, and also identifies unused IAM roles, users, and permissions for least-privilege cleanup.',
-      id: 'IAM Access Analyzer menganalisis resource-based policy secara berkelanjutan untuk mendeteksi akses eksternal/publik yang tidak diinginkan pada S3, IAM role, KMS, SQS, dan Lambda, serta menemukan izin/role yang tidak terpakai demi prinsip least privilege.'
+      en: 'AWS IAM Access Analyzer uses automated reasoning to continuously analyze resource-based policies across S3, IAM roles, KMS, SQS, Secrets Manager, and Lambda for unintended external or public access, while unused access analyzers identify unused IAM roles, users, and permissions across an organization.',
+      id: 'AWS IAM Access Analyzer terus menganalisis resource-based policy di S3, IAM role, KMS, SQS, Secrets Manager, dan Lambda untuk mendeteksi akses eksternal/publik tak disengaja, sementara unused access analyzer menemukan role, user, dan izin IAM yang tidak terpakai.'
     },
     wrong: [
-      { en: 'ACM provisions and renews TLS/SSL certificates, not IAM/resource policy external access auditing.', id: 'ACM mengelola sertifikat TLS/SSL, bukan audit akses eksternal policy IAM/resource.' },
-      { en: 'VPC Flow Logs capture IP traffic metadata, not S3 bucket or IAM role trust policies.', id: 'VPC Flow Logs mencatat metadata trafik IP, bukan policy bucket S3 atau trust policy IAM role.' },
+      { en: 'IAM Policy Simulator manually tests specific API calls on demand rather than continuously scanning for external sharing and unused permissions.', id: 'IAM Policy Simulator menguji aksi API tertentu secara manual, bukan memindai akses eksternal dan izin tak terpakai secara berkelanjutan.' },
+      { en: 'IAM credential reports track password and access key rotation dates rather than mathematically auditing resource-based external trust.', id: 'Laporan kredensial IAM melacak umur password dan access key, bukan mengaudit akses eksternal pada resource-based policy.' },
       { en: '', id: '' },
-      { en: 'Compute Optimizer recommends compute/storage rightsizing, not IAM access auditing.', id: 'Compute Optimizer untuk rightsizing compute/storage, bukan audit akses IAM.' }
+      { en: 'Trusted Advisor checks broad account posture rather than continuously analyzing every resource policy for external sharing and unused IAM actions.', id: 'Trusted Advisor mengecek postur akun umum, bukan menganalisis setiap resource policy untuk akses eksternal dan aksi IAM tak terpakai.' }
     ],
     keywords: [
-      ['unintended external or public access', 'resource dibagikan ke luar/publik', 'IAM Access Analyzer (external access)'],
-      ['identify unused IAM permissions', 'izin IAM tak terpakai', 'IAM Access Analyzer (unused access)']
+      ['flag unintended external sharing', 'menandai akses eksternal tak disengaja', 'IAM Access Analyzer (external access)'],
+      ['identifies unused IAM permissions', 'menemukan izin IAM tak terpakai', 'IAM Access Analyzer (unused access)']
     ],
     tip: {
-      en: 'Find unintended external/public resource policies + unused IAM permissions → IAM Access Analyzer',
-      id: 'Deteksi akses eksternal/publik tak sengaja + izin IAM tak terpakai → IAM Access Analyzer'
+      en: 'Continuous audit of unintended external resource sharing + unused IAM permissions -> IAM Access Analyzer.',
+      id: 'Audit berkelanjutan akses eksternal tak disengaja + izin IAM tak terpakai -> IAM Access Analyzer.'
     }
   },
   {
     id: 'soa-d4-03',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html',
     q: {
-      en: 'A CloudOps engineer writes a complex IAM policy with multiple Allow, Deny, and Condition blocks before assigning it to a production CI/CD role. The engineer wants to verify whether specific API actions (such as s3:PutObject and rds:DeleteDBInstance) will be allowed or denied—and see exactly which policy statement caused a deny—without making real API calls against production resources. Which tool should the engineer use?',
-      id: 'Seorang CloudOps engineer menulis IAM policy kompleks dengan banyak blok Allow, Deny, dan Condition sebelum memasangnya ke role CI/CD produksi. Engineer ingin menguji apakah aksi API tertentu (seperti s3:PutObject dan rds:DeleteDBInstance) diizinkan atau ditolak—serta melihat tepat pernyataan policy mana yang menolak—tanpa memanggil API produksi sungguhan. Alat mana yang harus dipakai?'
+      en: 'A CloudOps engineer drafts a complex IAM policy containing Allow, Deny, and Condition blocks before attaching it to a production deployment role. The engineer needs to test whether actions such as s3:PutObject and rds:DeleteDBInstance are permitted or denied, and identify the exact matching statement, without running live API calls against production resources. Which tool should the engineer use?',
+      id: 'Seorang CloudOps engineer menyusun IAM policy rumit berisi blok Allow, Deny, dan Condition sebelum memasangnya ke role deployment produksi. Engineer perlu menguji apakah aksi seperti s3:PutObject dan rds:DeleteDBInstance diizinkan atau ditolak, sekaligus melihat baris pernyataan penyebabnya, tanpa memanggil API produksi sungguhan. Alat mana yang harus dipakai?'
     },
     options: [
-      { en: 'Amazon GuardDuty.', id: 'Amazon GuardDuty.' },
-      { en: 'Amazon Macie.', id: 'Amazon Macie.' },
-      { en: 'AWS CloudFormation Change Sets.', id: 'AWS CloudFormation Change Sets.' },
+      { en: 'AWS IAM Access Analyzer policy validation.', id: 'Validasi policy di AWS IAM Access Analyzer.' },
+      { en: 'AWS CloudTrail Event history lookup.', id: 'Pencarian di AWS CloudTrail Event history.' },
+      { en: 'AWS Organizations SCP dry-run report.', id: 'Laporan dry-run SCP AWS Organizations.' },
       { en: 'AWS IAM Policy Simulator.', id: 'AWS IAM Policy Simulator.' }
     ],
     answer: 3,
     why: {
-      en: 'The IAM Policy Simulator safely tests identity-based policies, resource-based policies, permission boundaries, and SCPs against chosen API actions and condition context keys—pinpointing the exact statement that allowed or denied an action without touching live resources.',
-      id: 'IAM Policy Simulator menguji kombinasi IAM policy, resource policy, permission boundary, dan SCP terhadap aksi API dan context condition tertentu secara aman—langsung menunjukkan baris pernyataan mana yang menolak atau mengizinkan tanpa menyentuh produksi.'
+      en: 'The AWS IAM Policy Simulator tests identity-based policies, resource-based policies, permission boundaries, and SCPs against chosen API actions and condition context keys, pinpointing the exact statement that allowed or denied an action without making real production API calls.',
+      id: 'AWS IAM Policy Simulator menguji IAM policy, resource policy, permission boundary, dan SCP terhadap aksi API dan context key pilihan tanpa memanggil API produksi sungguhan, lalu menunjukkan baris pernyataan persis yang mengizinkan atau menolak.'
     },
     wrong: [
-      { en: 'GuardDuty detects active security threats from account logs, not pre-deployment IAM policy simulation.', id: 'GuardDuty mendeteksi ancaman keamanan dari log, bukan simulasi IAM policy.' },
-      { en: 'Macie discovers PII and sensitive data in S3, not IAM policy debugging.', id: 'Macie menemukan PII di S3, bukan menguji IAM policy.' },
-      { en: 'CloudFormation Change Sets preview infrastructure resource changes, not IAM API permission evaluation.', id: 'CloudFormation Change Sets mempratinjau perubahan stack, bukan evaluasi izin API IAM.' },
+      { en: 'IAM Access Analyzer policy validation checks policy grammar and security warnings, not simulating specific API action decisions.', id: 'Policy validation di IAM Access Analyzer mengecek sintaks dan peringatan keamanan, bukan menyimulasikan keputusan aksi API tertentu.' },
+      { en: 'CloudTrail Event history records past live API calls after they occur rather than testing draft policies before deployment.', id: 'CloudTrail Event history mencatat panggilan API nyata yang sudah terjadi, bukan menguji rancangan policy sebelum dipasang.' },
+      { en: 'Testing an IAM policy with Allow, Deny, and Condition statements on a specific role is handled by the IAM Policy Simulator, not an Organizations SCP report.', id: 'Menguji evaluasi Allow, Deny, dan Condition pada IAM role spesifik dilakukan oleh IAM Policy Simulator, bukan laporan SCP.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['verify whether specific API actions', 'uji izin aksi API tertentu', 'AWS IAM Policy Simulator'],
-      ['without making real API calls against production resources', 'simulasi aman tanpa sentuh produksi', 'IAM Policy Simulator tunjukkan statement penyebab deny']
+      ['test whether actions such as s3:PutObject and rds:DeleteDBInstance are permitted or denied', 'menguji apakah aksi seperti s3:PutObject dan rds:DeleteDBInstance diizinkan atau ditolak', 'Gunakan AWS IAM Policy Simulator'],
+      ['without running live API calls', 'tanpa memanggil API produksi sungguhan', 'Simulasi aman yang menunjukkan baris pernyataan penyebab']
     ],
     tip: {
-      en: 'Test/debug which IAM policy statement allows or denies an action safely → IAM Policy Simulator',
-      id: 'Uji & debug baris policy IAM mana yang mengizinkan/menolak aksi tanpa sentuh produksi → IAM Policy Simulator'
+      en: 'Test which IAM policy statement allows or denies specific API actions safely -> IAM Policy Simulator.',
+      id: 'Uji baris policy IAM mana yang mengizinkan/menolak aksi API tanpa sentuh produksi -> IAM Policy Simulator.'
     }
   },
   {
     id: 'soa-d4-04',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html',
     q: {
-      en: 'A compliance officer requires that every AWS account in the organization be continuously audited against a standardized bundle of 40 CIS security rules (such as S3 encryption, CloudTrail enabled, and restricted SSH), with automatic remediation actions deployed uniformly across all accounts. Which AWS Config feature packages rules and remediation actions together as a single deployable unit?',
-      id: 'Seorang petugas compliance mewajibkan setiap akun AWS di organisasi diaudit berkelanjutan terhadap paket standar berisi 40 aturan keamanan CIS (seperti enkripsi S3, CloudTrail aktif, dan pembatasan SSH), lengkap dengan aksi remediasi otomatis yang di-deploy seragam ke semua akun. Fitur AWS Config mana yang membungkus kumpulan aturan dan aksi remediasi dalam satu unit deploy?'
+      en: 'A compliance officer requires every AWS account in an organization to be continuously audited against a standardized bundle of 40 CIS security rules, paired with automated remediation actions deployed uniformly across all accounts as a single managed unit. Which AWS Config feature packages rules and remediation actions together for multi-account deployment?',
+      id: 'Seorang petugas compliance mewajibkan setiap akun AWS di organisasi diaudit berkelanjutan terhadap paket standar berisi 40 aturan keamanan CIS, lengkap dengan aksi remediasi otomatis yang di-deploy seragam ke semua akun sebagai satu unit terkelola. Fitur AWS Config mana yang membungkus kumpulan aturan dan remediasi untuk deployment multi-akun?'
     },
     options: [
-      { en: 'AWS Config Conformance Packs (deployed across AWS Organizations).', id: 'AWS Config Conformance Packs (di-deploy lintas AWS Organizations).' },
-      { en: 'AWS Artifact Agreements.', id: 'AWS Artifact Agreements.' },
-      { en: 'Amazon CloudWatch Composite Alarms.', id: 'Amazon CloudWatch Composite Alarms.' },
-      { en: 'AWS Backup Vault Lock.', id: 'AWS Backup Vault Lock.' }
+      { en: 'AWS Config conformance packs deployed across AWS Organizations.', id: 'AWS Config conformance packs yang di-deploy lintas AWS Organizations.' },
+      { en: 'AWS Config aggregators collecting multi-account rule compliance data.', id: 'AWS Config aggregators yang mengumpulkan data kepatuhan lintas akun.' },
+      { en: 'Individual AWS Config managed rules configured manually per account.', id: 'Aturan terkelola AWS Config terpisah yang dipasang manual di tiap akun.' },
+      { en: 'AWS Security Hub security standards enabled without remediation templates.', id: 'Standar keamanan AWS Security Hub tanpa template remediasi terpadu.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Config Conformance Packs bundle a collection of AWS Config rules and remediation actions into a single YAML template that can be deployed and managed uniformly across an account or an entire AWS Organization.',
-      id: 'AWS Config Conformance Packs membungkus kumpulan aturan AWS Config beserta aksi remediasinya ke dalam satu template YAML yang bisa di-deploy seragam di satu akun maupun seluruh AWS Organizations.'
+      en: 'AWS Config conformance packs bundle a collection of AWS Config rules and associated remediation actions into a single YAML template that can be deployed and updated uniformly across an account or an entire AWS Organization.',
+      id: 'AWS Config conformance packs membungkus kumpulan aturan AWS Config beserta aksi remediasinya ke dalam satu template YAML yang bisa di-deploy dan diperbarui seragam di satu akun maupun seluruh AWS Organizations.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Artifact provides AWS compliance reports (SOC/ISO) and agreements (BAA); it does not enforce customer Config rules or remediations.', id: 'AWS Artifact untuk mengunduh laporan compliance AWS dan perjanjian, bukan menegakkan aturan Config.' },
-      { en: 'CloudWatch Composite Alarms aggregate metric alarms and do not evaluate CIS resource compliance bundles.', id: 'CloudWatch Composite Alarms menggabungkan alarm metrik, bukan mengevaluasi paket compliance CIS.' },
-      { en: 'AWS Backup Vault Lock enforces WORM immutability on backups, not CIS Config rule bundles.', id: 'AWS Backup Vault Lock mengunci backup agar WORM, bukan paket aturan AWS Config.' }
+      { en: 'An AWS Config aggregator provides a centralized compliance view across accounts, but it does not deploy bundled rules or remediation actions.', id: 'Aggregator AWS Config hanya menyajikan tampilan kepatuhan terpusat, bukan men-deploy paket aturan dan remediasi.' },
+      { en: 'Configuring 40 rules manually in every account is error-prone and fails the single managed unit requirement.', id: 'Memasang 40 aturan manual di tiap akun rawan salah dan tidak menjadi satu unit deploy terkelola.' },
+      { en: 'Security Hub evaluates compliance standards and aggregates findings, whereas packaging Config rules and remediation actions into one deployable YAML unit is AWS Config conformance packs.', id: 'Security Hub menilai standar keamanan dan mengumpulkan temuan, sedangkan pembungkusan aturan Config dan remediasi dalam satu unit YAML adalah conformance packs.' }
     ],
     keywords: [
-      ['standardized bundle of 40 CIS security rules', 'paket kumpulan aturan kepatuhan', 'AWS Config Conformance Packs'],
-      ['automatic remediation actions deployed uniformly across all accounts', 'aturan + remediasi lintas organisasi', 'Organization Conformance Packs']
+      ['standardized bundle of 40 CIS security rules', 'paket standar berisi 40 aturan keamanan CIS', 'AWS Config conformance packs'],
+      ['single managed unit', 'satu unit terkelola', 'Organization conformance packs men-deploy aturan + remediasi sekaligus']
     ],
     tip: {
-      en: 'Bundle of AWS Config compliance rules + remediation deployed across accounts → AWS Config Conformance Packs',
-      id: 'Paket kumpulan aturan kepatuhan AWS Config + remediasi lintas akun → AWS Config Conformance Packs'
+      en: 'Deployable bundle of AWS Config rules + remediation actions across an Organization -> Conformance Packs.',
+      id: 'Paket aturan kepatuhan AWS Config + remediasi dalam satu unit deploy -> Conformance Packs.'
     }
   },
   {
     id: 'soa-d4-05',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html',
     q: {
-      en: 'A company with 30 AWS accounts and 400 employees currently creates individual IAM users with long-lived passwords and access keys in every account. Onboarding and offboarding engineers is slow and error-prone. The company already uses an external corporate SAML 2.0 identity provider (IdP). What is the MOST operationally efficient and secure way to manage workforce access across all 30 accounts?',
-      id: 'Sebuah perusahaan dengan 30 akun AWS dan 400 karyawan saat ini membuat IAM user individu dengan password dan access key jangka panjang di setiap akun. Onboarding dan offboarding engineer lambat serta rawan salah. Perusahaan sudah memakai corporate identity provider (IdP) SAML 2.0 eksternal. Cara mana yang PALING efisien dan aman untuk mengelola akses karyawan di seluruh 30 akun?'
+      en: 'A company with 30 AWS accounts and 400 employees currently creates individual IAM users with long-lived passwords and access keys in every account. Onboarding and offboarding are slow and error-prone, and the company already operates a corporate SAML 2.0 identity provider. What is the MOST operationally efficient way to manage workforce access across all 30 accounts?',
+      id: 'Sebuah perusahaan dengan 30 akun AWS dan 400 karyawan saat ini membuat IAM user individu dengan password dan access key jangka panjang di tiap akun. Onboarding dan offboarding lambat serta rawan salah, dan perusahaan sudah memakai identity provider SAML 2.0 korporat. Cara mana yang PALING efisien untuk mengelola akses karyawan di seluruh 30 akun?'
     },
     options: [
-      { en: 'Share one root account email and password across all 400 employees.', id: 'Bagikan satu email dan password akun root ke seluruh 400 karyawan.' },
-      { en: 'Enable AWS IAM Identity Center integrated with AWS Organizations, federate it with the corporate SAML 2.0 IdP, and assign temporary-credential Permission Sets to groups across accounts.', id: 'Aktifkan AWS IAM Identity Center yang terintegrasi dengan AWS Organizations, federasikan dengan IdP SAML 2.0 perusahaan, lalu tetapkan Permission Sets berkredensial sementara ke grup lintas akun.' },
-      { en: 'Write a Lambda script to sync IAM user passwords across all 30 accounts every hour.', id: 'Tulis skrip Lambda untuk menyinkronkan password IAM user ke 30 akun setiap jam.' },
-      { en: 'Use Amazon Cognito User Pools to manage AWS Management Console administrator logins.', id: 'Gunakan Amazon Cognito User Pools untuk mengelola login admin AWS Management Console.' }
+      { en: 'Configure separate IAM SAML identity providers and IAM roles manually inside each of the 30 accounts.', id: 'Konfigurasikan IAM SAML identity provider dan IAM role terpisah secara manual di masing-masing 30 akun.' },
+      { en: 'Enable AWS IAM Identity Center with AWS Organizations, federate the SAML 2.0 IdP, and assign Permission Sets.', id: 'Aktifkan AWS IAM Identity Center di AWS Organizations, federasikan IdP SAML 2.0, lalu tetapkan Permission Sets.' },
+      { en: 'Run a scheduled AWS Lambda function to sync IAM user accounts and rotate passwords across all 30 accounts.', id: 'Jalankan fungsi AWS Lambda terjadwal untuk menyinkronkan IAM user dan merotasi password di ke-30 akun.' },
+      { en: 'Use Amazon Cognito user pools federated with the corporate SAML 2.0 IdP for AWS Console admin sign-in.', id: 'Gunakan Amazon Cognito user pools yang difederasikan dengan IdP SAML 2.0 untuk login admin AWS Console.' }
     ],
     answer: 1,
     why: {
-      en: 'AWS IAM Identity Center is AWS recommended centralized SSO service for workforce access across AWS Organizations. Federating with the corporate SAML 2.0 IdP eliminates long-lived IAM users/keys, issues short-lived temporary credentials via Permission Sets, and makes offboarding instant when disabled in the IdP.',
-      id: 'AWS IAM Identity Center adalah layanan SSO terpusat rekomendasi AWS untuk akses karyawan lintas AWS Organizations. Federasi dengan IdP SAML 2.0 menghilangkan IAM user/access key permanen, memberi kredensial sementara lewat Permission Sets, dan membuat offboarding langsung efektif.'
+      en: 'AWS IAM Identity Center integrates directly with AWS Organizations as the central workforce SSO service. Connecting the corporate SAML 2.0 IdP once lets administrators assign short-lived temporary credentials via Permission Sets across all 30 accounts and immediately revoke access upon IdP offboarding.',
+      id: 'AWS IAM Identity Center terintegrasi langsung dengan AWS Organizations sebagai SSO terpusat untuk karyawan. Menghubungkan IdP SAML 2.0 korporat sekali saja memungkinkan admin memberi kredensial sementara lewat Permission Sets ke semua 30 akun dan langsung mencabut akses saat offboarding.'
     },
     wrong: [
-      { en: 'Sharing root credentials is one of the worst possible security violations in AWS.', id: 'Berbagi kredensial root adalah pelanggaran keamanan paling fatal di AWS.' },
+      { en: 'Configuring separate IAM SAML providers and roles in 30 accounts duplicates federation setup and adds heavy ongoing management overhead.', id: 'Mengatur IAM SAML provider dan role terpisah di 30 akun menggandakan konfigurasi dan menambah beban operasional.' },
       { en: '', id: '' },
-      { en: 'Syncing static IAM user passwords across 30 accounts still relies on long-lived credentials and adds maintenance toil.', id: 'Menyinkronkan password IAM user statis masih menyimpan kredensial permanen dan merepotkan.' },
-      { en: 'Amazon Cognito authenticates end users of customer-facing web/mobile apps, not AWS Organizations workforce console SSO.', id: 'Amazon Cognito untuk autentikasi pengguna akhir aplikasi web/mobile, bukan SSO tenaga kerja ke konsol AWS.' }
+      { en: 'Syncing IAM users via Lambda still maintains long-lived user credentials across 30 accounts instead of federated temporary sessions.', id: 'Menyinkronkan IAM user lewat Lambda tetap mempertahankan kredensial jangka panjang alih-alih sesi sementara terfederasi.' },
+      { en: 'Amazon Cognito authenticates external customer-facing web and mobile app users, not multi-account AWS Organizations workforce SSO.', id: 'Amazon Cognito ditujukan untuk pengguna akhir aplikasi web/mobile, bukan SSO karyawan ke banyak akun AWS Organizations.' }
     ],
     keywords: [
-      ['30 AWS accounts and 400 employees', 'akses tenaga kerja multi-akun', 'AWS IAM Identity Center (SSO)'],
-      ['corporate SAML 2.0 identity provider', 'federasi identitas korporat', 'Federasi IdP ke IAM Identity Center + Permission Sets']
+      ['30 AWS accounts and 400 employees', '30 akun AWS dan 400 karyawan', 'SSO terpusat pakai AWS IAM Identity Center'],
+      ['corporate SAML 2.0 identity provider', 'identity provider SAML 2.0 korporat', 'Federasikan sekali ke IAM Identity Center + Permission Sets']
     ],
     tip: {
-      en: 'Centralized multi-account workforce SSO + corporate SAML/OIDC IdP → AWS IAM Identity Center',
-      id: 'SSO tenaga kerja terpusat lintas banyak akun + IdP korporat → AWS IAM Identity Center'
+      en: 'Centralized multi-account workforce SSO with a corporate SAML/OIDC IdP -> AWS IAM Identity Center.',
+      id: 'SSO karyawan terpusat lintas akun dengan IdP korporat -> AWS IAM Identity Center.'
     }
   },
   {
     id: 'soa-d4-06',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html',
     q: {
-      en: 'A security requirement states that all objects in an Amazon S3 bucket must only be accessed over HTTPS (TLS)—any unencrypted HTTP request must be blocked—and only principals belonging to the company AWS Organization (o-1234567890) may read objects. Which S3 bucket policy conditions enforce BOTH rules?',
-      id: 'Persyaratan keamanan mewajibkan seluruh objek di bucket Amazon S3 hanya boleh diakses lewat HTTPS (TLS)—setiap request HTTP tanpa enkripsi harus ditolak—dan hanya principal dari AWS Organization perusahaan (o-1234567890) yang boleh membaca objek. Kondisi S3 bucket policy mana yang menegakkan KEDUA aturan tersebut?'
+      en: 'A security policy states that objects in an Amazon S3 bucket must only be accessed over HTTPS, blocking any unencrypted HTTP request, and that only principals inside the company AWS Organization (o-1234567890) may read objects. Which S3 bucket policy configuration enforces BOTH rules cleanly?',
+      id: 'Kebijakan keamanan mewajibkan objek di bucket Amazon S3 hanya boleh diakses lewat HTTPS dengan menolak setiap request HTTP tanpa enkripsi, dan hanya principal di dalam AWS Organization perusahaan (o-1234567890) yang boleh membaca objek. Konfigurasi S3 bucket policy mana yang menegakkan KEDUA aturan secara rapi?'
     },
     options: [
-      { en: 'Allow all principals and rely solely on default S3 bucket encryption.', id: 'Izinkan semua principal dan andalkan enkripsi bucket S3 default saja.' },
-      { en: 'Use an NACL rule on the S3 bucket to block port 80.', id: 'Gunakan aturan NACL pada bucket S3 untuk memblokir port 80.' },
-      { en: 'Add an Explicit Deny statement with Condition Bool: { "aws:SecureTransport": "false" } to block HTTP, and restrict reads using Condition StringEquals: { "aws:PrincipalOrgID": "o-1234567890" }.', id: 'Tambahkan pernyataan Explicit Deny dengan Condition Bool: { "aws:SecureTransport": "false" } untuk memblokir HTTP, serta batasi baca dengan Condition StringEquals: { "aws:PrincipalOrgID": "o-1234567890" }.' },
-      { en: 'Set an IAM password policy requiring 16-character passwords.', id: 'Atur IAM password policy yang mewajibkan password 16 karakter.' }
+      { en: 'Enable default S3 SSE-KMS bucket encryption and list every individual IAM role ARN in the Allow statement.', id: 'Aktifkan enkripsi default S3 SSE-KMS lalu daftarkan setiap ARN IAM role satu per satu di pernyataan Allow.' },
+      { en: 'Add an Explicit Allow with aws:SecureTransport true and attach an IAM password policy to the organization.', id: 'Tambahkan Explicit Allow dengan aws:SecureTransport true dan pasang IAM password policy pada organisasi.' },
+      { en: 'Add an Explicit Deny when aws:SecureTransport is false and restrict reads with aws:PrincipalOrgID.', id: 'Tambahkan Explicit Deny saat aws:SecureTransport bernilai false dan batasi baca dengan aws:PrincipalOrgID.' },
+      { en: 'Enable S3 Block Public Access on the bucket and restrict reads using an aws:SourceVpce condition only.', id: 'Aktifkan S3 Block Public Access pada bucket dan batasi baca hanya memakai kondisi aws:SourceVpce.' }
     ],
     answer: 2,
     why: {
-      en: 'Denying any request where aws:SecureTransport is false strictly enforces encryption in transit (HTTPS/TLS) on S3, and conditioning access on aws:PrincipalOrgID cleanly restricts access to principals inside your AWS Organization without maintaining a growing list of account IDs.',
-      id: 'Menolak request saat aws:SecureTransport bernilai false menegakkan HTTPS (TLS) pada S3, dan condition aws:PrincipalOrgID membatasi akses hanya bagi akun di dalam AWS Organization tanpa perlu mendaftar ID akun satu per satu.'
+      en: 'An Explicit Deny statement with Bool condition aws:SecureTransport set to false blocks all unencrypted HTTP requests (even if an IAM policy grants broad S3 access). Restricting reads with StringEquals on aws:PrincipalOrgID cleanly limits access to principals within AWS Organization o-1234567890 without maintaining per-account lists.',
+      id: 'Pernyataan Explicit Deny dengan kondisi Bool aws:SecureTransport bernilai false memblokir semua request HTTP tanpa enkripsi. Membatasi baca lewat StringEquals aws:PrincipalOrgID membatasi akses hanya bagi akun di dalam AWS Organization tanpa perlu mendaftar akun satu per satu.'
     },
     wrong: [
-      { en: 'Default S3 encryption encrypts data at rest, not in transit, and does not restrict access to your AWS Organization.', id: 'Enkripsi default S3 hanya enkripsi at rest, bukan memaksa HTTPS atau membatasi Organization.' },
-      { en: 'Network ACLs apply to VPC subnets, not directly to Amazon S3 buckets.', id: 'NACL berlaku di subnet VPC, tidak bisa dipasang langsung ke bucket S3.' },
+      { en: 'SSE-KMS encrypts data at rest rather than blocking HTTP in transit, and listing individual role ARNs does not scale across an Organization.', id: 'SSE-KMS hanya mengenkripsi data at rest bukan memblokir HTTP, dan mendaftar ARN role satu per satu sulit dirawat.' },
+      { en: 'An Allow on aws:SecureTransport true alone does not block HTTP if an identity policy allows s3:*, and password policies do not govern S3 access.', id: 'Allow pada aws:SecureTransport true saja tidak memblokir HTTP jika IAM policy mengizinkan s3:*, dan password policy tidak mengatur akses S3.' },
       { en: '', id: '' },
-      { en: 'IAM password policies apply to IAM user console sign-in passwords, not S3 TLS or Organization access.', id: 'IAM password policy hanya mengatur kekuatan password login user, bukan HTTPS S3 atau pembatasan Org.' }
+      { en: 'Block Public Access does not enforce HTTPS in transit, and aws:SourceVpce restricts by VPC endpoint rather than AWS Organization membership.', id: 'Block Public Access tidak memaksa HTTPS, dan aws:SourceVpce membatasi berdasarkan VPC endpoint bukan keanggotaan Organization.' }
     ],
     keywords: [
-      ['only be accessed over HTTPS (TLS)', 'wajib HTTPS / blokir HTTP', 'Condition aws:SecureTransport = false (Explicit Deny)'],
-      ['principals belonging to the company AWS Organization', 'batasi ke satu Organization', 'Condition aws:PrincipalOrgID']
+      ['blocking any unencrypted HTTP request', 'menolak setiap request HTTP tanpa enkripsi', 'Explicit Deny dengan kondisi aws:SecureTransport = false'],
+      ['inside the company AWS Organization', 'di dalam AWS Organization perusahaan', 'Batasi akses dengan kondisi aws:PrincipalOrgID']
     ],
     tip: {
-      en: 'Force S3 HTTPS → Deny aws:SecureTransport=false; restrict to your Org → aws:PrincipalOrgID',
-      id: 'Wajibkan HTTPS di S3 → Deny aws:SecureTransport=false; batasi ke Org → aws:PrincipalOrgID'
+      en: 'Enforce S3 HTTPS -> Explicit Deny aws:SecureTransport=false; restrict to your Org -> aws:PrincipalOrgID.',
+      id: 'Wajibkan HTTPS di S3 -> Explicit Deny aws:SecureTransport=false; batasi ke Org -> aws:PrincipalOrgID.'
     }
   },
   {
     id: 'soa-d4-07',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html',
     q: {
-      en: 'Due to data residency laws, a European company must prevent developers in all member accounts of an AWS Organizations OU from launching EC2 instances or creating S3 buckets outside eu-central-1 and eu-west-1, while still allowing global services like IAM, CloudFront, Route 53, and Support to function normally. What is the BEST way to enforce this?',
-      id: 'Karena aturan residensi data, perusahaan Eropa harus mencegah developer di seluruh member account dalam satu OU AWS Organizations membuat EC2 atau S3 di luar eu-central-1 dan eu-west-1, sementara layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan normal. Cara TERBAIK untuk menegakkannya?'
+      en: 'Due to data residency laws, a European enterprise must prevent member accounts in an AWS Organizations OU from launching EC2 instances or creating S3 buckets outside eu-central-1 and eu-west-1, while keeping global services such as IAM, CloudFront, Route 53, and Support working normally. What is the BEST preventative control?',
+      id: 'Karena aturan residensi data, sebuah perusahaan Eropa harus mencegah akun anggota dalam satu OU AWS Organizations membuat EC2 atau S3 di luar eu-central-1 dan eu-west-1, sambil menjaga layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan normal. Kontrol preventif mana yang TERBAIK?'
     },
     options: [
-      { en: 'Manually email developers every week asking them not to use other Regions.', id: 'Kirim email manual ke developer tiap minggu agar tidak memakai Region lain.' },
-      { en: 'Create a Security Group in every VPC blocking non-EU IP addresses.', id: 'Buat Security Group di tiap VPC untuk memblokir alamat IP non-EU.' },
-      { en: 'Enable Amazon GuardDuty in us-east-1 only.', id: 'Aktifkan Amazon GuardDuty hanya di us-east-1.' },
-      { en: 'Attach an AWS Organizations Service Control Policy (SCP) using Effect: Deny, NotAction for global services (IAM, CloudFront, Route 53, Support, etc.), and Condition StringNotEquals: { "aws:RequestedRegion": ["eu-central-1", "eu-west-1"] }.', id: 'Pasang Service Control Policy (SCP) AWS Organizations dengan Effect: Deny, NotAction untuk layanan global (IAM, CloudFront, Route 53, Support, dll.), dan Condition StringNotEquals: { "aws:RequestedRegion": ["eu-central-1", "eu-west-1"] }.' }
+      { en: 'Attach an SCP with Effect Deny on all actions whenever aws:RequestedRegion is outside the two EU Regions.', id: 'Pasang SCP dengan Effect Deny pada semua aksi setiap kali aws:RequestedRegion di luar dua Region EU.' },
+      { en: 'Deploy an AWS Config conformance pack that flags resources created outside eu-central-1 and eu-west-1.', id: 'Deploy AWS Config conformance pack yang menandai resource di luar eu-central-1 dan eu-west-1.' },
+      { en: 'Attach an IAM permission boundary to each existing IAM role blocking Regions outside the two EU Regions.', id: 'Pasang IAM permission boundary di setiap IAM role yang ada untuk memblokir Region di luar dua Region EU.' },
+      { en: 'Attach an SCP with Effect Deny, NotAction for global services, and aws:RequestedRegion outside the EU pair.', id: 'Pasang SCP dengan Effect Deny, NotAction untuk layanan global, dan aws:RequestedRegion di luar dua Region EU.' }
     ],
     answer: 3,
     why: {
-      en: 'An SCP denying actions when aws:RequestedRegion is not in the approved EU list—while exempting global control-plane services via NotAction—prevents resource creation outside approved Regions preventatively across the entire OU.',
-      id: 'SCP dengan Effect: Deny pada condition StringNotEquals: aws:RequestedRegion (sambil mengecualikan layanan global lewat NotAction) mencegah pembuatan resource di luar Region yang diizinkan secara preventif di seluruh OU.'
+      en: 'An AWS Organizations SCP with Effect Deny, a NotAction list exempting global services (such as IAM, Organizations, Route 53, CloudFront, and Support, whose control planes run in us-east-1), and a StringNotEquals condition on aws:RequestedRegion preventatively blocks non-EU regional resource creation across the OU without breaking global services.',
+      id: 'SCP AWS Organizations dengan Effect Deny, NotAction untuk mengecualikan layanan global (seperti IAM, Route 53, CloudFront, dan Support yang berjalan di us-east-1), serta kondisi StringNotEquals pada aws:RequestedRegion mencegah pembuatan resource di luar EU secara preventif tanpa mematikan layanan global.'
     },
     wrong: [
-      { en: 'Email reminders do not provide technical preventative enforcement.', id: 'Imbauan email tidak memberi penegakan teknis secara preventif.' },
-      { en: 'Security Groups filter VPC network traffic and cannot stop IAM users from launching resources in another AWS Region.', id: 'Security Group memfilter trafik VPC, tidak mencegah pembuatan resource di Region lain.' },
-      { en: 'GuardDuty detects threats; it does not prevent resource provisioning in unauthorized Regions.', id: 'GuardDuty mendeteksi ancaman, tidak memblokir pembuatan resource di Region terlarang.' },
+      { en: 'Denying all actions outside the two EU Regions without NotAction breaks global services like IAM, Route 53, and CloudFront whose endpoints operate in us-east-1.', id: 'Menolak semua aksi di luar dua Region EU tanpa NotAction akan mematikan layanan global seperti IAM, Route 53, dan CloudFront.' },
+      { en: 'AWS Config conformance packs are detective controls that report non-compliant resources after creation rather than preventing them upfront.', id: 'Conformance pack AWS Config bersifat detektif (melapor setelah resource terbuat), bukan kontrol preventif.' },
+      { en: 'Attaching permission boundaries to existing roles does not cover future roles automatically and adds far more overhead than an OU-level SCP.', id: 'Memasang permission boundary di tiap role lama tidak otomatis mencakup role baru dan jauh lebih merepotkan dibanding SCP level OU.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['prevent developers in all member accounts of an AWS Organizations OU', 'pencegahan lintas OU', 'Service Control Policy (SCP)'],
-      ['outside eu-central-1 and eu-west-1, while still allowing global services', 'batasi Region + kecualikan layanan global', 'SCP Deny + NotAction + aws:RequestedRegion']
+      ['prevent member accounts in an AWS Organizations OU', 'mencegah akun anggota dalam satu OU AWS Organizations', 'Kontrol preventif memakai SCP'],
+      ['keeping global services such as IAM, CloudFront, Route 53, and Support working', 'menjaga layanan global seperti IAM, CloudFront, Route 53, dan Support tetap berjalan', 'Gunakan NotAction + aws:RequestedRegion']
     ],
     tip: {
-      en: 'Restrict AWS Regions across an Org OU without breaking global services → SCP Deny + NotAction + aws:RequestedRegion',
-      id: 'Batasi Region di OU tanpa mematikan layanan global → SCP Deny + NotAction + aws:RequestedRegion'
+      en: 'Restrict Regions across an OU without breaking global services -> SCP Deny + NotAction + aws:RequestedRegion.',
+      id: 'Batasi Region lintas OU tanpa mematikan layanan global -> SCP Deny + NotAction + aws:RequestedRegion.'
     }
   },
   {
     id: 'soa-d4-08',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html',
     q: {
-      en: 'An AWS Trusted Advisor security check flags that an IAM user access key was exposed publicly and that several EC2 security groups allow unrestricted access (0.0.0.0/0) on database port 3306. The CloudOps team wants future Trusted Advisor security check failures to automatically alert security engineers and trigger remediation workflows. How should they wire this up?',
-      id: 'Pemeriksaan keamanan AWS Trusted Advisor menandai adanya IAM access key terekspos publik dan beberapa security group EC2 membuka port database 3306 ke 0.0.0.0/0. Tim CloudOps ingin temuan keamanan Trusted Advisor di masa depan otomatis mengirim alert ke tim keamanan dan memicu workflow remediasi. Bagaimana cara merangkainya?'
+      en: 'An AWS Trusted Advisor security check detects an exposed IAM access key and an EC2 security group allowing 0.0.0.0/0 on database port 3306. The CloudOps team wants future Trusted Advisor security check failures to automatically notify security staff and run remediation workflows with minimal custom polling. How should they integrate this?',
+      id: 'Pemeriksaan keamanan AWS Trusted Advisor mendeteksi IAM access key terekspos dan security group EC2 yang membuka port database 3306 ke 0.0.0.0/0. Tim CloudOps ingin temuan keamanan Trusted Advisor ke depan otomatis mengirim notifikasi ke tim keamanan dan menjalankan workflow remediasi tanpa polling kustom. Bagaimana cara mengintegrasikannya?'
     },
     options: [
-      { en: 'Create an Amazon EventBridge rule matching AWS Trusted Advisor Check Item Refresh Notification events (status WARN/ERROR) and route them to Amazon SNS and AWS Lambda / Systems Manager Automation runbooks.', id: 'Buat rule Amazon EventBridge yang menangkap event AWS Trusted Advisor Check Item Refresh Notification (status WARN/ERROR) lalu rutekan ke Amazon SNS dan AWS Lambda / Systems Manager Automation runbooks.' },
-      { en: 'Configure Trusted Advisor to SSH into EC2 instances directly.', id: 'Konfigurasikan Trusted Advisor agar langsung SSH ke instance EC2.' },
-      { en: 'Use Amazon S3 Transfer Acceleration to push Trusted Advisor checks to CloudFormation.', id: 'Gunakan Amazon S3 Transfer Acceleration untuk mendorong cek Trusted Advisor ke CloudFormation.' },
-      { en: 'Disable Trusted Advisor security checks so warnings no longer appear.', id: 'Matikan pemeriksaan keamanan Trusted Advisor agar peringatan tidak muncul lagi.' }
+      { en: 'Match Trusted Advisor refresh events in EventBridge and route them to SNS and Lambda or SSM Automation.', id: 'Tangkap event refresh Trusted Advisor di EventBridge lalu rutekan ke SNS serta Lambda atau SSM Automation.' },
+      { en: 'Enable Trusted Advisor weekly email digests and ask on-call staff to run manual remediation scripts.', id: 'Aktifkan ringkasan email mingguan Trusted Advisor lalu minta staf on-call menjalankan skrip remediasi manual.' },
+      { en: 'Run a daily cron script on EC2 calling the AWS Support API to poll checks and close open ports.', id: 'Jalankan skrip cron harian di EC2 yang memanggil AWS Support API untuk polling pemeriksaan dan menutup port.' },
+      { en: 'Stream Trusted Advisor check statuses into Amazon S3 via CloudTrail and query them with Amazon Athena.', id: 'Alirkan status pemeriksaan Trusted Advisor ke Amazon S3 lewat CloudTrail lalu kueri memakai Amazon Athena.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Trusted Advisor emits state-change events (Trusted Advisor Check Item Refresh Notification) directly to Amazon EventBridge, which can immediately notify operators via SNS and invoke Lambda or SSM Automation runbooks to revoke exposed keys or close risky security group ports.',
-      id: 'AWS Trusted Advisor mengirim event perubahan status langsung ke Amazon EventBridge, yang bisa langsung memberi tahu tim via SNS serta menjalankan Lambda atau SSM Automation runbook untuk remediasi otomatis.'
+      en: 'AWS Trusted Advisor publishes Trusted Advisor Check Item Refresh Notification events (with WARN or ERROR status) natively to Amazon EventBridge. An EventBridge rule can immediately notify engineers via Amazon SNS and trigger AWS Lambda or Systems Manager Automation runbooks to revoke exposed keys or restrict open ports.',
+      id: 'AWS Trusted Advisor mengirim event Trusted Advisor Check Item Refresh Notification (status WARN atau ERROR) secara native ke Amazon EventBridge. Rule EventBridge langsung mengirim alert ke SNS dan memicu Lambda atau Systems Manager Automation runbook untuk remediasi otomatis.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Trusted Advisor cannot SSH into EC2 instances or modify security groups by itself.', id: 'Trusted Advisor tidak bisa SSH ke EC2 atau mengubah security group sendiri.' },
-      { en: 'S3 Transfer Acceleration speeds up S3 uploads and has no integration with Trusted Advisor remediation.', id: 'S3 Transfer Acceleration untuk mempercepat upload S3, tidak terkait remediasi Trusted Advisor.' },
-      { en: 'Silencing security checks hides critical vulnerabilities instead of remediating them.', id: 'Mematikan cek keamanan hanya menyembunyikan celah berbahaya tanpa memperbaikinya.' }
+      { en: 'Weekly email digests and manual scripts introduce long delays and do not provide automated remediation.', id: 'Ringkasan email mingguan dan skrip manual menimbulkan jeda lama dan tidak menjalankan remediasi otomatis.' },
+      { en: 'Polling the Support API from a cron script on EC2 adds server overhead and daily delay instead of event-driven integration.', id: 'Polling Support API dari skrip cron EC2 menambah beban server dan jeda harian dibanding integrasi event-driven.' },
+      { en: 'CloudTrail records API management calls rather than pushing Trusted Advisor check statuses, and Athena does not execute remediation.', id: 'CloudTrail mencatat panggilan API, bukan status temuan Trusted Advisor, dan Athena tidak menjalankan remediasi.' }
     ],
     keywords: [
-      ['AWS Trusted Advisor security check flags', 'temuan keamanan Trusted Advisor', 'EventBridge menangkap Trusted Advisor Refresh Notification'],
-      ['automatically alert security engineers and trigger remediation', 'alert + remediasi otomatis', 'EventBridge → SNS + Lambda / SSM Automation']
+      ['Trusted Advisor security check failures', 'temuan keamanan Trusted Advisor', 'EventBridge menangkap Trusted Advisor Refresh Notification'],
+      ['automatically notify security staff and run remediation', 'otomatis mengirim notifikasi ke tim keamanan dan menjalankan workflow remediasi', 'EventBridge -> SNS + Lambda / SSM Automation']
     ],
     tip: {
-      en: 'Automate remediation for Trusted Advisor security checks → EventBridge → SNS + Lambda / SSM Automation',
-      id: 'Otomatisasi remediasi temuan Trusted Advisor → EventBridge → SNS + Lambda / SSM Automation'
+      en: 'Automate alerts and remediation for Trusted Advisor findings -> EventBridge -> SNS + Lambda / SSM Automation.',
+      id: 'Otomatisasi alert dan remediasi temuan Trusted Advisor -> EventBridge -> SNS + Lambda / SSM Automation.'
     }
   },
   {
     id: 'soa-d4-09',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html',
     q: {
-      en: 'An EC2 instance running a batch processor needs to read objects from an Amazon S3 bucket. Previously, a developer stored an IAM user access key and secret key in /etc/environment on the EC2 instance, which failed a security audit. What is the BEST remediation?',
-      id: 'Sebuah instance EC2 yang menjalankan pemroses batch perlu membaca objek dari bucket Amazon S3. Sebelumnya, developer menyimpan IAM user access key dan secret key di /etc/environment pada EC2 tersebut, yang tidak lolos audit keamanan. Apa perbaikan TERBAIK?'
+      en: 'An Amazon EC2 batch worker reads files from an Amazon S3 bucket. A security audit flags that an IAM user access key and secret key are stored in /etc/environment on the instance. What is the BEST remediation to eliminate static credentials while keeping S3 access working seamlessly?',
+      id: 'Sebuah worker batch di Amazon EC2 membaca file dari bucket Amazon S3. Audit keamanan menemukan IAM user access key dan secret key disimpan di /etc/environment pada instance tersebut. Apa perbaikan TERBAIK untuk menghilangkan kredensial statis sambil menjaga akses S3 tetap berjalan mulus?'
     },
     options: [
-      { en: 'Move the IAM user access key from /etc/environment into a hidden file in /root/.aws/credentials.', id: 'Pindahkan IAM user access key dari /etc/environment ke file tersembunyi /root/.aws/credentials.' },
-      { en: 'Attach a least-privilege IAM Role (via an EC2 Instance Profile) to the EC2 instance so the AWS SDK retrieves short-lived temporary credentials automatically, and deactivate/delete the static IAM access keys.', id: 'Pasang IAM Role berprinsip least privilege (lewat EC2 Instance Profile) ke EC2 agar AWS SDK otomatis mengambil kredensial sementara jangka pendek, lalu nonaktifkan/hapus static IAM access keys tersebut.' },
-      { en: 'Make the S3 bucket publicly readable so no IAM credentials are needed.', id: 'Ubah bucket S3 menjadi dapat dibaca publik agar tidak perlu kredensial IAM.' },
-      { en: 'Encode the IAM access keys in Base64 inside the EC2 User Data script.', id: 'Encode IAM access keys dalam Base64 di dalam skrip EC2 User Data.' }
+      { en: 'Move the IAM user access keys from /etc/environment into an encrypted local file on the EBS volume.', id: 'Pindahkan access key IAM user dari /etc/environment ke file lokal terenkripsi di volume EBS.' },
+      { en: 'Attach a least-privilege IAM role via an EC2 instance profile and deactivate the static access keys.', id: 'Pasang IAM role least privilege lewat EC2 instance profile lalu nonaktifkan static access keys lama.' },
+      { en: 'Store the static IAM user access keys in AWS Secrets Manager and rotate them every 90 days.', id: 'Simpan static IAM user access keys di AWS Secrets Manager lalu rotasi setiap 90 hari.' },
+      { en: 'Replace the IAM user keys with an S3 bucket policy allowing read access from the instance Elastic IP.', id: 'Ganti key IAM user dengan S3 bucket policy yang mengizinkan baca dari Elastic IP instance.' }
     ],
     answer: 1,
     why: {
-      en: 'Attaching an IAM Role via an EC2 Instance Profile eliminates long-lived static credentials on disk; the AWS SDK fetches automatically rotated temporary STS credentials via IMDSv2, while deleting the leaked static IAM keys removes the risk.',
-      id: 'Memasang IAM Role lewat EC2 Instance Profile menghilangkan kredensial statis permanen di disk; AWS SDK otomatis mengambil kredensial STS sementara yang berotasi via IMDSv2, lalu hapus access key statis lama.'
+      en: 'Attaching a least-privilege IAM role through an EC2 instance profile lets the AWS SDK automatically retrieve short-lived, auto-rotated temporary credentials via IMDSv2 with zero static keys to manage. Deactivating and deleting the old IAM user access keys closes the audit finding.',
+      id: 'Memasang IAM role least privilege lewat EC2 instance profile membuat AWS SDK otomatis mengambil kredensial sementara yang berotasi via IMDSv2 tanpa menyimpan key statis. Menonaktifkan dan menghapus access key IAM user lama menutup temuan audit.'
     },
     wrong: [
-      { en: 'Moving static IAM access keys to another file on disk still leaves long-lived credentials exposed on the instance.', id: 'Memindahkan access key statis ke file lain tetap meninggalkan kredensial permanen di server.' },
+      { en: 'Keeping IAM user access keys anywhere on the EBS volume still relies on long-lived static credentials.', id: 'Menyimpan access key IAM user di file lain di EBS tetap mempertahankan kredensial statis jangka panjang.' },
       { en: '', id: '' },
-      { en: 'Making a private company S3 bucket public creates a severe data breach.', id: 'Membuka bucket S3 menjadi publik menyebabkan kebocoran data serius.' },
-      { en: 'Base64 is trivial encoding, not encryption, and User Data is readable via instance metadata and the console.', id: 'Base64 bukan enkripsi, dan User Data mudah dibaca dari metadata maupun konsol.' }
+      { en: 'Storing IAM user keys in Secrets Manager still uses static IAM user credentials and adds cost when EC2 instance profiles provide free temporary credentials natively.', id: 'Menyimpan key IAM user di Secrets Manager tetap memakai kredensial statis dan menambah biaya padahal EC2 instance profile gratis dan native.' },
+      { en: 'Authorizing an S3 bucket by Elastic IP does not authenticate the workload identity cleanly and breaks if IPs change or NAT is shared.', id: 'Mengizinkan S3 hanya dari Elastic IP tidak mengautentikasi identitas workload dengan baik dan rawan saat IP berubah atau memakai NAT bersama.' }
     ],
     keywords: [
-      ['EC2 instance running a batch processor needs to read objects from an Amazon S3 bucket', 'EC2 mengakses S3', 'Gunakan IAM Role (EC2 Instance Profile)'],
-      ['stored an IAM user access key and secret key', 'hindari static access key di EC2', 'Ganti ke kredensial sementara IAM Role + hapus key statis']
+      ['EC2 batch worker reads files from an Amazon S3 bucket', 'worker batch di Amazon EC2 membaca file dari bucket Amazon S3', 'Gunakan IAM role lewat EC2 instance profile'],
+      ['eliminate static credentials', 'menghilangkan kredensial statis', 'Kredensial STS sementara + hapus access key IAM user lama']
     ],
     tip: {
-      en: 'EC2/Lambda accessing AWS services → ALWAYS use least-privilege IAM Role (never static access keys)',
-      id: 'EC2/Lambda akses layanan AWS → SELALU pakai IAM Role least privilege (jangan static access key)'
+      en: 'EC2 accessing AWS services -> always attach a least-privilege IAM role (instance profile), never static keys.',
+      id: 'EC2 mengakses layanan AWS -> selalu pasang IAM role least privilege (instance profile), jangan static keys.'
     }
   },
   {
     id: 'soa-d4-10',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html',
     q: {
-      en: 'A developer reports receiving an AccessDenied error when trying to start an EC2 instance, even though their IAM group policy allows ec2:RunInstances. The CloudOps engineer needs to investigate the exact API call, error message, principal ARN, and source IP to determine whether an IAM policy, SCP, or permission boundary blocked the call. Which service gives the authoritative API event log to start this audit?',
-      id: 'Seorang developer melaporkan error AccessDenied saat mencoba menyalakan instance EC2, padahal kebijakan IAM group-nya mengizinkan ec2:RunInstances. CloudOps engineer perlu memeriksa detail panggilan API, pesan error, principal ARN, dan IP sumber untuk mengetahui apakah IAM policy, SCP, atau permission boundary yang memblokirnya. Layanan mana yang memberi log event API resmi untuk memulai audit ini?'
+      en: 'A developer gets an AccessDenied error when calling ec2:RunInstances, even though their IAM group policy allows it. The CloudOps engineer needs to inspect the exact API event, error message, principal ARN, and source IP to determine whether an SCP, permission boundary, or explicit deny blocked the request. Which AWS tools should the engineer use FIRST?',
+      id: 'Seorang developer terkena error AccessDenied saat memanggil ec2:RunInstances, padahal kebijakan IAM group-nya mengizinkan aksi itu. CloudOps engineer perlu memeriksa detail event API, pesan error, principal ARN, dan IP sumber untuk memastikan apakah SCP, permission boundary, atau explicit deny yang memblokirnya. Alat AWS mana yang harus dipakai PERTAMA kali?'
     },
     options: [
-      { en: 'Amazon CloudWatch Container Insights.', id: 'Amazon CloudWatch Container Insights.' },
-      { en: 'AWS Cost Explorer.', id: 'AWS Cost Explorer.' },
-      { en: 'AWS CloudTrail Event History (or CloudTrail Lake / Athena over CloudTrail logs) paired with IAM Policy Simulator to test the policy evaluation.', id: 'AWS CloudTrail Event History (atau CloudTrail Lake / Athena di atas log CloudTrail) dipasangkan dengan IAM Policy Simulator untuk menguji evaluasi kebijakan.' },
-      { en: 'Amazon Route 53 Query Logging.', id: 'Amazon Route 53 Query Logging.' }
+      { en: 'Amazon CloudWatch Logs Insights on EC2 system logs paired with VPC Flow Logs.', id: 'Amazon CloudWatch Logs Insights pada log sistem EC2 dipasangkan dengan VPC Flow Logs.' },
+      { en: 'Amazon GuardDuty findings paired with AWS Trusted Advisor security checks.', id: 'Temuan Amazon GuardDuty yang dipasangkan dengan pemeriksaan keamanan AWS Trusted Advisor.' },
+      { en: 'AWS CloudTrail Event history or S3 trail logs paired with IAM Policy Simulator.', id: 'AWS CloudTrail Event history atau log trail S3 dipasangkan dengan IAM Policy Simulator.' },
+      { en: 'AWS Config configuration timeline paired with AWS IAM Access Analyzer unused access.', id: 'Linimasa konfigurasi AWS Config dipasangkan dengan AWS IAM Access Analyzer unused access.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS CloudTrail records every AccessDenied management event with exact errorCode, errorMessage (often indicating whether an SCP or explicit deny caused it), userIdentity, and sourceIPAddress, and IAM Policy Simulator confirms the exact policy logic.',
-      id: 'AWS CloudTrail mencatat setiap event AccessDenied lengkap dengan errorCode, errorMessage (yang sering menunjukkan keterlibatan SCP atau Explicit Deny), userIdentity, dan sourceIPAddress, lalu IAM Policy Simulator mengonfirmasi evaluasinya.'
+      en: 'AWS CloudTrail logs every management API call—including failed AccessDenied attempts—with errorCode, errorMessage (showing whether an SCP or explicit deny caused it), userIdentity, and sourceIPAddress. Pairing CloudTrail Event history (or querying S3 trail logs in Athena) with the IAM Policy Simulator pinpoints the exact blocking policy.',
+      id: 'AWS CloudTrail mencatat setiap panggilan API manajemen termasuk AccessDenied lengkap dengan errorCode, errorMessage (yang menandakan SCP atau explicit deny), userIdentity, dan sourceIPAddress. Memadukan CloudTrail Event history (atau kueri log trail S3 di Athena) dengan IAM Policy Simulator langsung menemukan kebijakan pemblokirnya.'
     },
     wrong: [
-      { en: 'Container Insights monitors ECS/EKS container metrics, not IAM AccessDenied API logs.', id: 'Container Insights memantau metrik container ECS/EKS, bukan log API AccessDenied.' },
-      { en: 'Cost Explorer analyzes billing and usage costs, not IAM authorization failures.', id: 'Cost Explorer menganalisis tagihan biaya, bukan kegagalan otorisasi IAM.' },
+      { en: 'EC2 OS logs and VPC Flow Logs capture guest output and IP packets, not AWS control-plane IAM authorization errors.', id: 'Log OS EC2 dan VPC Flow Logs merekam output OS dan paket IP, bukan error otorisasi API control-plane AWS.' },
+      { en: 'GuardDuty flags suspicious security threats and Trusted Advisor checks account posture rather than auditing individual AccessDenied API calls.', id: 'GuardDuty mendeteksi ancaman dan Trusted Advisor mengecek postur akun, bukan mengaudit tiap panggilan API AccessDenied.' },
       { en: '', id: '' },
-      { en: 'Route 53 Query Logging captures DNS lookups, not EC2 API AccessDenied errors.', id: 'Route 53 Query Logging mencatat query DNS, bukan error AccessDenied API EC2.' }
+      { en: 'AWS Config records resource state changes and unused access analyzer finds stale permissions; neither logs individual failed API calls with source IP and errorMessage.', id: 'AWS Config mencatat perubahan resource dan unused access mencari izin lama; keduanya tidak mencatat panggilan API gagal beserta errorMessage.' }
     ],
     keywords: [
-      ['AccessDenied error', 'investigasi penolakan akses API', 'Cek AWS CloudTrail (errorCode, errorMessage, userIdentity)'],
-      ['whether an IAM policy, SCP, or permission boundary blocked', 'uji evaluasi kebijakan', 'Gabungkan CloudTrail + IAM Policy Simulator']
+      ['AccessDenied error when calling ec2:RunInstances', 'error AccessDenied saat memanggil ec2:RunInstances', 'Periksa errorCode & errorMessage di AWS CloudTrail'],
+      ['whether an SCP, permission boundary, or explicit deny blocked', 'apakah SCP, permission boundary, atau explicit deny yang memblokirnya', 'Konfirmasi evaluasi dengan IAM Policy Simulator']
     ],
     tip: {
-      en: 'Troubleshoot AccessDenied API calls → CloudTrail (exact caller/errorMessage) + IAM Policy Simulator',
-      id: 'Troubleshoot error AccessDenied API → CloudTrail (cek caller & errorMessage) + IAM Policy Simulator'
+      en: 'Debug AccessDenied API calls -> CloudTrail Event history / S3 trail logs + IAM Policy Simulator.',
+      id: 'Debug error AccessDenied API -> CloudTrail Event history / log trail S3 + IAM Policy Simulator.'
     }
   },
   {
     id: 'soa-d4-11',
     domain: 4,
     task: '4.1',
+    source: 'https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html',
     q: {
-      en: 'A fast-growing startup wants to establish a secure, compliant multi-account AWS environment (landing zone) with automated Account Factory provisioning, centralized logging/audit accounts, and pre-packaged preventative (SCP) and detective (AWS Config) guardrails—with minimal custom scripting. Which AWS service provides this turnkey governance foundation?',
-      id: 'Sebuah startup yang tumbuh cepat ingin membangun lingkungan multi-akun AWS (landing zone) yang aman dan patuh dengan pembuatan akun otomatis (Account Factory), akun log/audit terpusat, serta guardrails preventif (SCP) dan detektif (AWS Config) siap pakai—dengan skrip kustom minimal. Layanan AWS mana yang menyediakan fondasi tata kelola siap pakai ini?'
+      en: 'A growing startup needs a compliant multi-account landing zone with automated new-account vending via Account Factory, centralized log archive and audit accounts, and curated preventative SCPs plus detective AWS Config controls, using minimal custom automation. Which AWS service provides this turnkey governance foundation?',
+      id: 'Sebuah startup yang berkembang butuh landing zone multi-akun yang patuh dengan pembuatan akun baru otomatis lewat Account Factory, akun log archive dan audit terpusat, serta kontrol preventif SCP dan detektif AWS Config siap pakai dengan skrip kustom minimal. Layanan AWS mana yang menyediakan fondasi tata kelola siap pakai ini?'
     },
     options: [
-      { en: 'Amazon EC2 Auto Scaling.', id: 'Amazon EC2 Auto Scaling.' },
-      { en: 'AWS Direct Connect Gateway.', id: 'AWS Direct Connect Gateway.' },
-      { en: 'Amazon S3 Storage Lens.', id: 'Amazon S3 Storage Lens.' },
-      { en: 'AWS Control Tower (built on top of AWS Organizations, IAM Identity Center, and AWS Config).', id: 'AWS Control Tower (dibangun di atas AWS Organizations, IAM Identity Center, dan AWS Config).' }
+      { en: 'AWS Organizations alone with custom CloudFormation scripts for every guardrail.', id: 'AWS Organizations saja dengan skrip CloudFormation kustom untuk setiap guardrail.' },
+      { en: 'AWS Service Catalog portfolios managing manual account request workflows.', id: 'Portofolio AWS Service Catalog yang mengelola alur permintaan akun manual.' },
+      { en: 'AWS Security Hub delegated administration across standalone member accounts.', id: 'Delegated administration AWS Security Hub di seluruh akun anggota terpisah.' },
+      { en: 'AWS Control Tower orchestrating Organizations, IAM Identity Center, and Config.', id: 'AWS Control Tower yang mengorkestrasi Organizations, IAM Identity Center, dan Config.' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Control Tower automates setting up a best-practice multi-account landing zone using AWS Organizations, IAM Identity Center, Account Factory, centralized Log Archive & Audit accounts, and out-of-the-box preventative (SCP) and detective (AWS Config) controls.',
-      id: 'AWS Control Tower mengotomatisasi pembangunan multi-account landing zone sesuai best practice menggunakan AWS Organizations, IAM Identity Center, Account Factory, akun Log Archive/Audit, serta guardrails preventif (SCP) dan detektif (AWS Config) siap pakai.'
+      en: 'AWS Control Tower sets up and governs a best-practice multi-account landing zone on top of AWS Organizations, IAM Identity Center, and AWS Config, providing Account Factory, centralized Log Archive and Audit accounts, and curated preventative and detective controls with minimal custom code.',
+      id: 'AWS Control Tower membangun dan mengelola landing zone multi-akun sesuai best practice di atas AWS Organizations, IAM Identity Center, dan AWS Config, lengkap dengan Account Factory, akun Log Archive dan Audit, serta kontrol preventif dan detektif siap pakai.'
     },
     wrong: [
-      { en: 'EC2 Auto Scaling scales EC2 compute fleets, not multi-account landing zones.', id: 'EC2 Auto Scaling untuk menskalakan instance EC2, bukan landing zone multi-akun.' },
-      { en: 'Direct Connect Gateway routes hybrid fiber connections across VPCs, not account governance.', id: 'Direct Connect Gateway untuk merutekan koneksi fiber hybrid, bukan tata kelola akun.' },
-      { en: 'S3 Storage Lens analyzes S3 storage usage and activity trends, not multi-account guardrails.', id: 'S3 Storage Lens menganalisis tren pemakaian storage S3, bukan guardrails multi-akun.' },
+      { en: 'Building guardrails, logging accounts, and account vending manually on raw AWS Organizations adds heavy custom scripting overhead.', id: 'Membangun guardrail, akun log, dan otomatisasi akun manual di atas AWS Organizations saja butuh banyak skrip kustom.' },
+      { en: 'Service Catalog governs product templates (and powers Account Factory under the hood), but does not build the landing zone or pre-packaged SCP/Config controls by itself.', id: 'Service Catalog mengelola katalog produk saja dan tidak otomatis membangun landing zone beserta kontrol SCP/Config bawaan.' },
+      { en: 'Security Hub aggregates security findings rather than provisioning new accounts or creating a multi-account landing zone.', id: 'Security Hub hanya mengumpulkan temuan keamanan, bukan membuat akun baru atau membangun landing zone multi-akun.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['multi-account AWS environment (landing zone)', 'landing zone multi-akun', 'AWS Control Tower'],
-      ['Account Factory provisioning', 'pembuatan akun otomatis + guardrails', 'Fitur inti AWS Control Tower']
+      ['multi-account landing zone', 'landing zone multi-akun', 'AWS Control Tower'],
+      ['Account Factory', 'Account Factory', 'Fitur pembuatan akun otomatis bawaan AWS Control Tower']
     ],
     tip: {
-      en: 'Turnkey multi-account landing zone + Account Factory + SCP/Config guardrails → AWS Control Tower',
-      id: 'Landing zone multi-akun siap pakai + Account Factory + guardrails → AWS Control Tower'
+      en: 'Turnkey multi-account landing zone + Account Factory + curated SCP/Config controls -> AWS Control Tower.',
+      id: 'Landing zone multi-akun siap pakai + Account Factory + kontrol SCP/Config -> AWS Control Tower.'
     }
   },
   {
     id: 'soa-d4-12',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html',
     q: {
-      en: 'A healthcare company stores millions of uploaded documents in Amazon S3 and enforces a four-tier data classification scheme (Public, Internal, Confidential, Restricted). The CloudOps team needs an automated way to continuously scan S3 buckets to discover unencrypted or misclassified personally identifiable information (PII) and sensitive financial data, and forward findings to AWS Security Hub. Which service should they enable?',
-      id: 'Sebuah perusahaan kesehatan menyimpan jutaan dokumen unggahan di Amazon S3 dan menerapkan skema klasifikasi data 4 tingkat (Public, Internal, Confidential, Restricted). Tim CloudOps membutuhkan cara otomatis untuk memindai bucket S3 secara berkelanjutan guna menemukan PII atau data finansial sensitif yang salah klasifikasi lalu mengirim temuannya ke AWS Security Hub. Layanan mana yang harus diaktifkan?'
+      en: 'A healthcare company stores millions of documents in Amazon S3 under a four-tier data classification policy. The CloudOps team must continuously scan S3 buckets to discover misclassified personally identifiable information (PII) and financial records, then forward findings to AWS Security Hub. Which AWS service meets this requirement?',
+      id: 'Sebuah perusahaan kesehatan menyimpan jutaan dokumen di Amazon S3 dengan kebijakan klasifikasi data empat tingkat. Tim CloudOps harus memindai bucket S3 secara berkelanjutan untuk menemukan informasi identitas pribadi (PII) dan data finansial yang salah klasifikasi, lalu meneruskan temuannya ke AWS Security Hub. Layanan AWS mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'Amazon Macie (using managed and custom data identifiers to classify sensitive data/PII in S3 and integrate findings with Security Hub).', id: 'Amazon Macie (memakai managed dan custom data identifiers untuk mengklasifikasikan data sensitif/PII di S3 dan mengintegrasikan temuan ke Security Hub).' },
-      { en: 'Amazon Inspector.', id: 'Amazon Inspector.' },
-      { en: 'AWS Certificate Manager (ACM).', id: 'AWS Certificate Manager (ACM).' },
-      { en: 'Amazon Route 53 Resolver DNS Firewall.', id: 'Amazon Route 53 Resolver DNS Firewall.' }
+      { en: 'Amazon Macie with managed and custom data identifiers.', id: 'Amazon Macie dengan managed dan custom data identifiers.' },
+      { en: 'Amazon GuardDuty with S3 Protection enabled.', id: 'Amazon GuardDuty dengan S3 Protection diaktifkan.' },
+      { en: 'AWS Config managed rules for S3 bucket compliance.', id: 'Aturan terkelola AWS Config untuk kepatuhan bucket S3.' },
+      { en: 'Amazon Inspector scanning S3 storage buckets.', id: 'Amazon Inspector yang memindai bucket penyimpanan S3.' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon Macie uses machine learning and pattern matching to automatically discover and classify PII, PHI, and financial data stored inside Amazon S3 buckets, alerting on misclassified or publicly exposed buckets and sending findings directly to Security Hub and EventBridge.',
-      id: 'Amazon Macie memakai ML dan pencocokan pola untuk menemukan dan mengklasifikasikan PII serta data finansial di bucket Amazon S3 secara otomatis, lalu meneruskan temuannya ke Security Hub dan EventBridge.'
+      en: 'Amazon Macie uses machine learning and pattern matching (managed and custom data identifiers) to automatically discover and classify PII, healthcare, and financial data inside Amazon S3 objects, sending findings directly to AWS Security Hub and EventBridge.',
+      id: 'Amazon Macie memakai machine learning serta managed dan custom data identifiers untuk menemukan dan mengklasifikasikan PII, data kesehatan, dan data finansial di dalam objek Amazon S3 secara otomatis, lalu mengirim temuannya ke AWS Security Hub dan EventBridge.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Amazon Inspector scans EC2, ECR images, and Lambda functions for software CVEs and network exposure, not PII inside S3 objects.', id: 'Amazon Inspector memindai kerentanan CVE di EC2, ECR, dan Lambda, bukan PII di dalam file S3.' },
-      { en: 'ACM manages SSL/TLS certificates for encryption in transit, not S3 PII discovery.', id: 'ACM mengelola sertifikat TLS/SSL, bukan penemuan PII di S3.' },
-      { en: 'DNS Firewall filters outbound VPC DNS queries and does not inspect S3 object contents.', id: 'DNS Firewall memfilter query DNS keluar VPC, bukan memindai isi objek S3.' }
+      { en: 'GuardDuty S3 Protection detects suspicious S3 API activity and malware uploads, not PII data classification inside documents.', id: 'GuardDuty S3 Protection mendeteksi aktivitas API S3 mencurigakan dan malware, bukan klasifikasi PII di dalam dokumen.' },
+      { en: 'AWS Config checks bucket settings such as encryption and public access, not sensitive PII text inside S3 object contents.', id: 'AWS Config memeriksa setelan bucket seperti enkripsi dan akses publik, bukan isi teks PII di dalam objek S3.' },
+      { en: 'Amazon Inspector scans EC2 instances, ECR container images, and Lambda functions for CVEs rather than S3 buckets for PII.', id: 'Amazon Inspector memindai CVE pada EC2, image ECR, dan Lambda, bukan memindai PII di bucket S3.' }
     ],
     keywords: [
-      ['discover unencrypted or misclassified personally identifiable information (PII)', 'temukan PII & data sensitif di S3', 'Amazon Macie'],
-      ['data classification scheme', 'klasifikasi data di S3', 'Macie + integrasi Security Hub']
+      ['discover misclassified personally identifiable information (PII)', 'menemukan informasi identitas pribadi (PII)', 'Deteksi dan klasifikasi PII di S3 memakai Amazon Macie'],
+      ['four-tier data classification policy', 'kebijakan klasifikasi data empat tingkat', 'Macie terintegrasi native ke AWS Security Hub']
     ],
     tip: {
-      en: 'Discover & classify PII / sensitive data in Amazon S3 → Amazon Macie',
-      id: 'Temukan & klasifikasikan PII / data sensitif di Amazon S3 → Amazon Macie'
+      en: 'Discover and classify PII or sensitive data inside Amazon S3 buckets -> Amazon Macie.',
+      id: 'Temukan dan klasifikasikan PII atau data sensitif di dalam bucket Amazon S3 -> Amazon Macie.'
     }
   },
   {
     id: 'soa-d4-13',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html',
     q: {
-      en: 'A CloudOps engineer enables SSE-KMS encryption using a Customer Managed Key (CMK) on an Amazon S3 bucket. An EC2 application role already has s3:GetObject and s3:PutObject permissions on the bucket, but after switching to SSE-KMS the application gets AccessDenied on both reads and writes. What is the MOST likely cause and fix?',
-      id: 'Seorang CloudOps engineer mengaktifkan enkripsi SSE-KMS memakai Customer Managed Key (CMK) pada bucket Amazon S3. Role aplikasi EC2 sudah memiliki izin s3:GetObject dan s3:PutObject, namun setelah pindah ke SSE-KMS aplikasi menerima AccessDenied saat baca maupun tulis. Apa penyebab dan perbaikan PALING mungkin?'
+      en: 'A CloudOps engineer switches an Amazon S3 bucket to SSE-KMS encryption using a customer managed KMS key. An EC2 application role already has s3:GetObject and s3:PutObject permissions on the bucket, yet after the change the application receives AccessDenied on both reads and writes. What is the MOST likely cause?',
+      id: 'Seorang CloudOps engineer mengubah enkripsi bucket Amazon S3 ke SSE-KMS memakai customer managed KMS key. Role aplikasi EC2 sudah punya izin s3:GetObject dan s3:PutObject di bucket itu, tetapi setelah perubahan aplikasi terkena AccessDenied saat baca maupun tulis. Apa penyebab PALING mungkin?'
     },
     options: [
-      { en: 'SSE-KMS cannot be used with EC2 IAM roles and requires static IAM user keys instead.', id: 'SSE-KMS tidak bisa dipakai bersama EC2 IAM role dan mewajibkan static IAM user keys.' },
-      { en: 'The EC2 role lacks KMS permissions (kms:Decrypt for reading and kms:GenerateDataKey for writing) and/or the KMS Key Policy does not allow access to the role or account.', id: 'Role EC2 kekurangan izin KMS (kms:Decrypt untuk membaca dan kms:GenerateDataKey untuk menulis) dan/atau KMS Key Policy belum mengizinkan akses bagi role atau akun tersebut.' },
-      { en: 'The S3 bucket must have S3 Transfer Acceleration enabled before KMS keys work.', id: 'Bucket S3 wajib mengaktifkan S3 Transfer Acceleration agar kunci KMS berfungsi.' },
-      { en: 'The CMK must be created in us-east-1 regardless of which Region hosts the S3 bucket.', id: 'CMK wajib dibuat di us-east-1 terlepas dari Region tempat bucket S3 berada.' }
+      { en: 'S3 Bucket Keys must be turned off before EC2 IAM roles can call SSE-KMS buckets.', id: 'S3 Bucket Keys harus dimatikan sebelum IAM role EC2 bisa mengakses bucket SSE-KMS.' },
+      { en: 'The EC2 role lacks kms:Decrypt and kms:GenerateDataKey, or the KMS key policy denies it.', id: 'Role EC2 kurang izin kms:Decrypt dan kms:GenerateDataKey, atau key policy KMS belum mengizinkannya.' },
+      { en: 'The bucket policy is missing an aws:SecureTransport condition required for KMS encryption.', id: 'Bucket policy belum memiliki kondisi aws:SecureTransport yang diwajibkan enkripsi KMS.' },
+      { en: 'The customer managed KMS key was created in the bucket Region instead of us-east-1.', id: 'Customer managed KMS key dibuat di Region bucket alih-alih di Region us-east-1.' }
     ],
     answer: 1,
     why: {
-      en: 'When S3 objects are encrypted with an AWS KMS CMK, calling s3:GetObject also requires kms:Decrypt, and calling s3:PutObject requires kms:GenerateDataKey (and kms:Decrypt for multipart uploads)—and the KMS Key Policy must allow the principal (or delegate to IAM policies in the account).',
-      id: 'Saat objek S3 dienkripsi dengan KMS CMK, s3:GetObject juga membutuhkan kms:Decrypt dan s3:PutObject membutuhkan kms:GenerateDataKey—serta KMS Key Policy wajib mengizinkan principal atau delegasi ke IAM policy akun.'
+      en: 'When S3 objects use a customer managed KMS key (SSE-KMS), the caller needs both S3 permissions and KMS permissions: kms:Decrypt to read objects and kms:GenerateDataKey (plus kms:Decrypt for multipart uploads) to write objects. The KMS key policy must also allow the principal or delegate permission to IAM policies in the account.',
+      id: 'Saat objek S3 memakai customer managed KMS key (SSE-KMS), pemanggil butuh izin S3 sekaligus izin KMS: kms:Decrypt untuk membaca dan kms:GenerateDataKey (serta kms:Decrypt untuk multipart upload) untuk menulis. Key policy KMS juga wajib mengizinkan principal atau mendelegasikan ke IAM policy akun.'
     },
     wrong: [
-      { en: 'IAM roles work natively with SSE-KMS and are strongly recommended over static keys.', id: 'IAM role bekerja native dengan SSE-KMS dan jauh lebih disarankan daripada key statis.' },
+      { en: 'S3 Bucket Keys reduce KMS request costs and work seamlessly with EC2 IAM roles without causing AccessDenied.', id: 'S3 Bucket Keys mengurangi biaya request KMS dan bekerja normal dengan IAM role EC2.' },
       { en: '', id: '' },
-      { en: 'Transfer Acceleration optimizes upload speed and has no relation to KMS permissions.', id: 'Transfer Acceleration hanya mempercepat upload, tidak berhubungan dengan izin KMS.' },
-      { en: 'A KMS CMK must reside in the SAME Region as the S3 bucket (us-east-1 is the ACM certificate requirement for CloudFront, not S3 KMS).', id: 'KMS CMK harus berada di Region yang SAMA dengan bucket S3 (syarat us-east-1 itu untuk sertifikat ACM CloudFront).' }
+      { en: 'aws:SecureTransport enforces HTTPS in transit, not SSE-KMS read/write authorization.', id: 'aws:SecureTransport memaksa HTTPS in transit, bukan syarat otorisasi baca/tulis SSE-KMS.' },
+      { en: 'A KMS key must reside in the same Region as the S3 bucket (us-east-1 is for CloudFront ACM certificates, not S3 KMS keys).', id: 'Kunci KMS wajib berada di Region yang sama dengan bucket S3 (syarat us-east-1 adalah untuk sertifikat ACM CloudFront).' }
     ],
     keywords: [
-      ['SSE-KMS encryption using a Customer Managed Key (CMK)', 'enkripsi S3 pakai KMS CMK', 'Butuh izin KMS selain izin S3'],
-      ['AccessDenied on both reads and writes', 'gagal baca & tulis objek terenkripsi KMS', 'Tambahkan kms:Decrypt + kms:GenerateDataKey + cek KMS Key Policy']
+      ['SSE-KMS encryption using a customer managed KMS key', 'SSE-KMS memakai customer managed KMS key', 'Selain izin S3, wajib punya izin KMS dan KMS key policy'],
+      ['AccessDenied on both reads and writes', 'AccessDenied saat baca maupun tulis', 'Tambahkan kms:Decrypt + kms:GenerateDataKey']
     ],
     tip: {
-      en: 'AccessDenied after enabling SSE-KMS on S3 → check KMS Key Policy + grant kms:Decrypt & kms:GenerateDataKey',
-      id: 'AccessDenied setelah aktifkan SSE-KMS di S3 → cek KMS Key Policy + beri kms:Decrypt & kms:GenerateDataKey'
+      en: 'AccessDenied after switching S3 to SSE-KMS -> check KMS key policy + kms:Decrypt and kms:GenerateDataKey.',
+      id: 'AccessDenied setelah S3 pindah ke SSE-KMS -> cek KMS key policy + kms:Decrypt dan kms:GenerateDataKey.'
     }
   },
   {
     id: 'soa-d4-14',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html',
     q: {
-      en: 'A compliance auditor asks how automatic cryptographic key rotation works for symmetric AWS KMS Customer Managed Keys (CMKs) and whether previously encrypted data in Amazon EBS and S3 remains readable after rotation. Which statement is accurate?',
-      id: 'Seorang auditor compliance bertanya bagaimana cara kerja rotasi kunci kriptografi otomatis pada AWS KMS Customer Managed Keys (CMK) simetris, serta apakah data lama di Amazon EBS dan S3 tetap bisa dibaca setelah rotasi. Pernyataan mana yang akurat?'
+      en: 'A compliance auditor asks how automatic key rotation behaves for a symmetric customer managed KMS key used by Amazon EBS and S3, and whether older encrypted data remains readable after rotation without modifying IAM policies. Which behavior applies to AWS KMS automatic rotation?',
+      id: 'Seorang auditor compliance menanyakan cara kerja rotasi kunci otomatis pada symmetric customer managed KMS key yang dipakai Amazon EBS dan S3, serta apakah data terenkripsi lama tetap terbaca setelah rotasi tanpa mengubah IAM policy. Perilaku mana yang berlaku pada rotasi otomatis AWS KMS?'
     },
     options: [
-      { en: 'Automatic rotation of CMKs is always mandatory every 90 days and immediately breaks decryption of older S3 objects until they are re-uploaded.', id: 'Rotasi otomatis CMK selalu wajib tiap 90 hari dan langsung membuat objek S3 lama tidak bisa didekripsi kecuali diunggah ulang.' },
-      { en: 'AWS KMS CMKs can only be rotated manually by deleting the old key and re-encrypting every volume offline.', id: 'AWS KMS CMK hanya bisa dirotasi manual dengan menghapus kunci lama lalu mengenkripsi ulang semua volume secara offline.' },
-      { en: 'Automatic rotation of symmetric KMS CMKs is optional and its rotation period is configurable (for example, between 90 and 2,560 days); KMS retains all previous key material transparently so previously encrypted data remains readable without re-encryption.', id: 'Rotasi otomatis pada KMS CMK simetris bersifat opsional dan periodenya dapat dikonfigurasi; KMS menyimpan material kunci lama secara transparan sehingga data yang sudah dienkripsi sebelumnya tetap bisa dibaca tanpa enkripsi ulang.' },
-      { en: 'Automatic rotation changes the KMS Key ARN every cycle, requiring updates to every IAM policy and S3 bucket configuration.', id: 'Rotasi otomatis mengubah ARN kunci KMS di setiap siklus sehingga semua IAM policy dan konfigurasi bucket S3 harus diperbarui.' }
+      { en: 'Rotation is mandatory every 365 days and requires re-encrypting older S3 objects after rotation.', id: 'Rotasi wajib tiap 365 hari dan mewajibkan enkripsi ulang objek S3 lama setelah rotasi.' },
+      { en: 'Rotation is optional with a fixed 365-day cycle that generates a new KMS key ARN each year.', id: 'Rotasi bersifat opsional dengan siklus tetap 365 hari yang menghasilkan ARN kunci KMS baru tiap tahun.' },
+      { en: 'Rotation is optional with a configurable period, keeps the same ARN, and retains old key material.', id: 'Rotasi opsional dengan periode dapat diatur, ARN tetap sama, dan material kunci lama dipertahankan.' },
+      { en: 'Rotation is supported only by deleting the old key and importing fresh key material manually.', id: 'Rotasi hanya didukung dengan menghapus kunci lama lalu mengimpor material kunci baru secara manual.' }
     ],
     answer: 2,
     why: {
-      en: 'For symmetric AWS KMS Customer Managed Keys, automatic key rotation is optional (off by default) and the rotation period is configurable (90 to 2,560 days, default 365 days). The Key ID/ARN stays unchanged and KMS retains older key material internally so previously encrypted data decrypts seamlessly.',
-      id: 'Pada KMS Customer Managed Key simetris, rotasi otomatis bersifat opsional dan periodenya bisa dikonfigurasi (90–2.560 hari, default 365 hari). Key ID/ARN tidak berubah dan material kunci lama tetap disimpan KMS sehingga data lama tetap terbaca otomatis.'
+      en: 'For symmetric customer managed KMS keys, automatic key rotation is optional (off by default) and uses a configurable rotation period (default 365 days, customizable between 90 and 2,560 days). The KMS key ID and ARN remain unchanged, so IAM policies need no edits, and KMS keeps prior key material so previously encrypted EBS volumes and S3 objects decrypt transparently.',
+      id: 'Pada symmetric customer managed KMS key, rotasi otomatis bersifat opsional (mati secara default) dengan periode yang bisa diatur (default 365 hari, dapat diatur 90 sampai 2.560 hari). Key ID dan ARN tetap sama sehingga IAM policy tidak perlu diubah, dan KMS menyimpan material kunci lama agar data lama tetap terbaca otomatis.'
     },
     wrong: [
-      { en: 'CMK automatic rotation is optional (not mandatory), and KMS preserves old key material so existing objects remain decryptable.', id: 'Rotasi otomatis CMK bersifat opsional, dan KMS menyimpan material kunci lama agar data lama tetap bisa didekripsi.' },
-      { en: 'Deleting an active KMS key destroys access to all data encrypted by it; automatic rotation avoids manual key replacement.', id: 'Menghapus kunci KMS aktif akan membuat data lama tidak bisa didekripsi lagi.' },
+      { en: 'Automatic rotation is optional on customer managed keys, and KMS retains older key material so existing data never requires re-encryption.', id: 'Rotasi otomatis bersifat opsional pada customer managed key, dan KMS menyimpan material lama sehingga data tidak perlu dienkripsi ulang.' },
+      { en: 'The rotation period is configurable (not fixed at 365 days), and automatic rotation never changes the KMS key ARN.', id: 'Periode rotasi dapat dikonfigurasi (tidak terkunci 365 hari) dan rotasi otomatis tidak mengubah ARN kunci KMS.' },
       { en: '', id: '' },
-      { en: 'Automatic rotation keeps the same KMS Key ID and ARN, so no policy or bucket updates are needed.', id: 'Rotasi otomatis mempertahankan Key ID dan ARN yang sama sehingga tidak perlu mengubah policy apa pun.' }
+      { en: 'Deleting an active KMS key makes previously encrypted data permanently unreadable, and KMS rotates native symmetric keys automatically.', id: 'Menghapus kunci KMS aktif membuat data lama tidak bisa didekripsi permanen, dan KMS merotasi kunci simetris native secara otomatis.' }
     ],
     keywords: [
-      ['automatic cryptographic key rotation', 'rotasi otomatis KMS CMK', 'Opsional & periodenya dapat dikonfigurasi'],
-      ['previously encrypted data', 'data lama setelah rotasi', 'Tetap terbaca otomatis karena KMS simpan material kunci lama']
+      ['symmetric customer managed KMS key', 'symmetric customer managed KMS key', 'Rotasi otomatis opsional, periode fleksibel (default 365 hari)'],
+      ['older encrypted data remains readable', 'data terenkripsi lama tetap terbaca', 'ARN tetap sama dan KMS menyimpan material kunci lama']
     ],
     tip: {
-      en: 'KMS CMK auto-rotation: optional, configurable period, same Key ARN, old data still decrypts seamlessly',
-      id: 'Rotasi otomatis KMS CMK: opsional, periode fleksibel, ARN tetap sama, data lama tetap bisa dibaca'
+      en: 'Symmetric customer managed KMS key auto-rotation: optional, configurable period, same ARN, old data stays decryptable.',
+      id: 'Rotasi otomatis customer managed KMS key simetris: opsional, periode fleksibel, ARN sama, data lama tetap terbaca.'
     }
   },
   {
     id: 'soa-d4-15',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html',
     q: {
-      en: 'A CloudOps engineer deploys a web application in ap-southeast-1 (Singapore) behind Amazon CloudFront using a custom domain app.example.com. The engineer requests and validates a public SSL/TLS certificate in AWS Certificate Manager (ACM) inside ap-southeast-1, but the certificate does not appear in the CloudFront distribution dropdown. Why?',
-      id: 'Seorang CloudOps engineer men-deploy aplikasi web di ap-southeast-1 (Singapura) di belakang Amazon CloudFront dengan domain kustom app.example.com. Engineer meminta dan memvalidasi sertifikat SSL/TLS publik di AWS Certificate Manager (ACM) di ap-southeast-1, namun sertifikat itu tidak muncul di daftar pilihan CloudFront. Mengapa?'
+      en: 'A CloudOps engineer hosts a web application in ap-southeast-1 behind Amazon CloudFront using custom domain app.example.com. The engineer requests and validates a public TLS certificate in AWS Certificate Manager (ACM) inside ap-southeast-1, yet the certificate never appears in the CloudFront console selector. What is the cause?',
+      id: 'Seorang CloudOps engineer meng-host aplikasi web di ap-southeast-1 di belakang Amazon CloudFront dengan domain kustom app.example.com. Engineer meminta dan memvalidasi sertifikat TLS publik di AWS Certificate Manager (ACM) di ap-southeast-1, tetapi sertifikat itu tidak muncul di pilihan konsol CloudFront. Apa penyebabnya?'
     },
     options: [
-      { en: 'Amazon CloudFront does not support custom SSL/TLS certificates from ACM.', id: 'Amazon CloudFront tidak mendukung sertifikat SSL/TLS kustom dari ACM.' },
-      { en: 'ACM certificates only work with Amazon Route 53 and cannot be attached to CloudFront.', id: 'Sertifikat ACM hanya bekerja dengan Amazon Route 53 dan tidak bisa dipasang ke CloudFront.' },
-      { en: 'The engineer must disable HTTPS on the origin ALB before CloudFront lists the certificate.', id: 'Engineer harus mematikan HTTPS pada origin ALB agar CloudFront menampilkan sertifikat tersebut.' },
-      { en: 'ACM certificates used with Amazon CloudFront MUST be requested or imported in the us-east-1 (N. Virginia) Region, regardless of where the origin servers run.', id: 'Sertifikat ACM yang digunakan oleh Amazon CloudFront WAJIB diminta atau diimpor di Region us-east-1 (N. Virginia), terlepas dari Region tempat server origin berada.' }
+      { en: 'CloudFront accepts only third-party certificates imported into IAM instead of public ACM certificates.', id: 'CloudFront hanya menerima sertifikat pihak ketiga yang diimpor ke IAM, bukan sertifikat publik ACM.' },
+      { en: 'The ACM certificate must be validated by email before CloudFront lists it for custom domains.', id: 'Sertifikat ACM wajib divalidasi lewat email sebelum CloudFront menampilkannya untuk domain kustom.' },
+      { en: 'The origin ALB in ap-southeast-1 must disable HTTPS before CloudFront can attach the certificate.', id: 'ALB origin di ap-southeast-1 harus mematikan HTTPS agar CloudFront bisa memasang sertifikat itu.' },
+      { en: 'ACM certificates attached to CloudFront must be requested or imported in the us-east-1 Region.', id: 'Sertifikat ACM yang dipasang di CloudFront wajib diminta atau diimpor di Region us-east-1.' }
     ],
     answer: 3,
     why: {
-      en: 'Because Amazon CloudFront is a global edge service, any ACM certificate attached to a CloudFront distribution MUST exist in the us-east-1 (US East - N. Virginia) Region—even if the S3 bucket or ALB origin is in ap-southeast-1. (The origin ALB itself still uses an ACM certificate in ap-southeast-1.)',
-      id: 'Karena CloudFront adalah layanan global, sertifikat ACM yang dipasang pada distribusi CloudFront WAJIB berada di Region us-east-1 (N. Virginia)—meskipun origin S3/ALB berada di ap-southeast-1.'
+      en: 'Because Amazon CloudFront is a global edge service, any ACM TLS certificate used with a CloudFront distribution must reside in the us-east-1 (N. Virginia) Region, regardless of where the origin S3 bucket or ALB runs. (The origin ALB itself still uses a separate ACM certificate in ap-southeast-1.)',
+      id: 'Karena Amazon CloudFront adalah layanan global, sertifikat TLS ACM yang dipasang pada distribusi CloudFront wajib berada di Region us-east-1 (N. Virginia), terlepas dari Region origin S3 atau ALB. (ALB origin sendiri tetap memakai sertifikat ACM di ap-southeast-1.)'
     },
     wrong: [
-      { en: 'CloudFront natively integrates with free public ACM certificates.', id: 'CloudFront terintegrasi secara native dengan sertifikat publik ACM gratis.' },
-      { en: 'ACM integrates directly with CloudFront, ALB, and API Gateway.', id: 'ACM terintegrasi langsung dengan CloudFront, ALB, dan API Gateway.' },
-      { en: 'Origin HTTPS settings do not hide ACM certificates in the CloudFront console; the Region mismatch does.', id: 'Pengaturan HTTPS origin tidak menyembunyikan sertifikat ACM; penyebabnya adalah salah Region.' },
+      { en: 'CloudFront natively supports free public TLS certificates issued by ACM.', id: 'CloudFront secara native mendukung sertifikat TLS publik gratis dari ACM.' },
+      { en: 'DNS validation works natively with CloudFront and is recommended over email validation; the missing cert is caused by Region mismatch.', id: 'Validasi DNS bekerja penuh dengan CloudFront dan justru disarankan; penyebab sertifikat tidak muncul adalah salah Region.' },
+      { en: 'Origin HTTPS settings do not hide ACM certificates in CloudFront; end-to-end HTTPS is recommended.', id: 'Pengaturan HTTPS origin tidak menyembunyikan sertifikat ACM di CloudFront; HTTPS end-to-end justru disarankan.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['(ACM) inside ap-southeast-1', 'sertifikat dibuat di Region origin', 'CloudFront hanya membaca ACM dari us-east-1'],
-      ['does not appear in the CloudFront distribution dropdown', 'sertifikat tidak muncul di CloudFront', 'Buat/impor sertifikat ACM di us-east-1']
+      ['AWS Certificate Manager (ACM) inside ap-southeast-1', 'AWS Certificate Manager (ACM) di ap-southeast-1', 'CloudFront hanya membaca sertifikat ACM dari us-east-1'],
+      ['never appears in the CloudFront console selector', 'tidak muncul di pilihan konsol CloudFront', 'Buat atau impor sertifikat ACM di us-east-1']
     ],
     tip: {
-      en: 'ACM certificate for CloudFront → MUST be in us-east-1 (N. Virginia); ALB cert → same Region as ALB',
-      id: 'Sertifikat ACM untuk CloudFront → WAJIB di us-east-1; untuk ALB → di Region yang sama dengan ALB'
+      en: 'ACM certificate for CloudFront -> must be in us-east-1; ACM certificate for ALB -> same Region as the ALB.',
+      id: 'Sertifikat ACM untuk CloudFront -> wajib di us-east-1; untuk ALB -> di Region yang sama dengan ALB.'
     }
   },
   {
     id: 'soa-d4-16',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html',
     q: {
-      en: 'An operations team manages 60 public HTTPS certificates in AWS Certificate Manager (ACM) for ALBs and CloudFront distributions. Previously, email-validated certificates expired unexpectedly because the domain admin mailbox missed renewal emails. How should the CloudOps engineer make ACM certificate renewal fully hands-off?',
-      id: 'Sebuah tim operasi mengelola 60 sertifikat HTTPS publik di AWS Certificate Manager (ACM) untuk ALB dan CloudFront. Sebelumnya, sertifikat bervalidasi email sempat kedaluwarsa mendadak karena kotak surat admin domain melewatkan email perpanjangan. Bagaimana CloudOps engineer membuat perpanjangan sertifikat ACM benar-benar otomatis tanpa campur tangan manual?'
+      en: 'An operations team manages 60 public HTTPS certificates in AWS Certificate Manager (ACM) for ALBs and CloudFront distributions. Several email-validated certificates expired unexpectedly after domain admin mailboxes missed renewal notices. How should the CloudOps engineer make ACM public certificate renewal fully automated?',
+      id: 'Tim operasi mengelola 60 sertifikat HTTPS publik di AWS Certificate Manager (ACM) untuk ALB dan CloudFront. Beberapa sertifikat bervalidasi email sempat kedaluwarsa mendadak karena kotak surat admin melewatkan email perpanjangan. Bagaimana cara CloudOps engineer membuat perpanjangan sertifikat publik ACM benar-benar otomatis?'
     },
     options: [
-      { en: 'Switch to DNS validation by adding the ACM CNAME validation records in Amazon Route 53 (and keeping them in place), so ACM automatically renews associated certificates without human action.', id: 'Beralih ke validasi DNS dengan menambahkan record CNAME validasi ACM di Amazon Route 53 (dan membiarkannya tetap ada), sehingga ACM otomatis memperpanjang sertifikat tanpa aksi manusia.' },
-      { en: 'Import self-signed certificates into ACM every 30 days via cron.', id: 'Impor sertifikat self-signed ke ACM setiap 30 hari lewat cron.' },
-      { en: 'Disable TLS renewal checks in IAM Identity Center.', id: 'Matikan pemeriksaan perpanjangan TLS di IAM Identity Center.' },
-      { en: 'Store the private TLS keys in a public S3 bucket for automatic renewal.', id: 'Simpan private key TLS di bucket S3 publik agar diperpanjang otomatis.' }
+      { en: 'Switch to DNS validation by keeping ACM CNAME validation records in Amazon Route 53.', id: 'Beralih ke validasi DNS dengan mempertahankan record CNAME validasi ACM di Amazon Route 53.' },
+      { en: 'Import externally purchased CA certificates into ACM and attach an EventBridge renewal alarm.', id: 'Impor sertifikat CA eksternal ke ACM lalu pasang alarm perpanjangan EventBridge.' },
+      { en: 'Configure AWS Secrets Manager automatic rotation on the existing email-validated ACM certificates.', id: 'Konfigurasikan rotasi otomatis AWS Secrets Manager pada sertifikat ACM bervalidasi email yang ada.' },
+      { en: 'Enable CloudFront Origin Access Control to renew expired ALB certificates automatically.', id: 'Aktifkan CloudFront Origin Access Control untuk memperpanjang sertifikat ALB yang kedaluwarsa otomatis.' }
     ],
     answer: 0,
     why: {
-      en: 'ACM certificates validated via DNS automatically renew as long as the CNAME validation record remains in DNS (such as Route 53) and the certificate is associated with an AWS resource like an ALB or CloudFront distribution—avoiding missed renewal emails.',
-      id: 'Sertifikat ACM yang memakai validasi DNS otomatis diperpanjang selama record CNAME validasinya tetap ada di DNS (mis. Route 53) dan sertifikat terpasang pada layanan AWS—sehingga tidak bergantung pada klik email manual.'
+      en: 'ACM public certificates validated via DNS renew automatically as long as the ACM CNAME validation record stays in place in DNS (such as Route 53) and the certificate remains associated with an AWS resource like an ALB or CloudFront distribution, eliminating manual renewal emails.',
+      id: 'Sertifikat publik ACM dengan validasi DNS otomatis diperpanjang selama record CNAME validasi tetap ada di DNS (seperti Route 53) dan sertifikat terpasang pada layanan AWS seperti ALB atau CloudFront, tanpa klik email manual.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Imported certificates do not receive ACM managed automatic renewal, and self-signed certs cause browser trust errors.', id: 'Sertifikat impor tidak diperpanjang otomatis oleh ACM, dan self-signed memicu error keamanan di browser.' },
-      { en: 'IAM Identity Center manages SSO logins and has nothing to do with ACM TLS renewal.', id: 'IAM Identity Center mengurus SSO, tidak terkait perpanjangan sertifikat ACM.' },
-      { en: 'Putting private keys in a public S3 bucket is a catastrophic security breach and does not renew certs.', id: 'Menaruh private key di S3 publik adalah kebocoran fatal dan tidak memperpanjang sertifikat.' }
+      { en: 'Imported third-party certificates are never automatically renewed by ACM and still require manual re-import before expiration.', id: 'Sertifikat pihak ketiga yang diimpor tidak pernah diperpanjang otomatis oleh ACM dan tetap harus diimpor ulang manual.' },
+      { en: 'Secrets Manager rotates database and API secrets; it does not automate ACM email-validated TLS certificate renewals.', id: 'Secrets Manager merotasi kredensial database/API, bukan mengotomatisasi perpanjangan sertifikat TLS ACM.' },
+      { en: 'Origin Access Control secures CloudFront access to S3 origins and has no role in renewing TLS certificates.', id: 'Origin Access Control mengamankan akses CloudFront ke origin S3 dan tidak memperpanjang sertifikat TLS.' }
     ],
     keywords: [
-      ['email-validated certificates expired unexpectedly', 'validasi email rawan terlewat', 'Beralih ke ACM DNS validation'],
-      ['make ACM certificate renewal fully hands-off', 'perpanjangan otomatis tanpa klik manual', 'Pertahankan record CNAME di Route 53']
+      ['email-validated certificates expired unexpectedly', 'sertifikat bervalidasi email sempat kedaluwarsa mendadak', 'Beralih dari validasi email ke DNS validation'],
+      ['make ACM public certificate renewal fully automated', 'membuat perpanjangan sertifikat publik ACM benar-benar otomatis', 'Pertahankan record CNAME di Route 53']
     ],
     tip: {
-      en: 'Hands-off automatic ACM renewal → DNS validation (keep CNAME record in Route 53)',
-      id: 'Perpanjangan ACM otomatis tanpa klik email → DNS validation (biarkan CNAME tetap di Route 53)'
+      en: 'Hands-off automatic ACM public certificate renewal -> DNS validation (keep CNAME records in Route 53).',
+      id: 'Perpanjangan sertifikat publik ACM otomatis tanpa klik email -> DNS validation (biarkan CNAME di Route 53).'
     }
   },
   {
     id: 'soa-d4-17',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html',
     q: {
-      en: 'A security compliance team wants to ensure that every newly created Amazon EBS volume and EBS snapshot in a production AWS account and Region is encrypted by default with a KMS key—even if a developer forgets to set Encrypted: true in their CLI command or CloudFormation template. What is the MOST operationally efficient way to enforce this?',
-      id: 'Tim kepatuhan keamanan ingin memastikan setiap volume Amazon EBS dan snapshot EBS baru yang dibuat di akun dan Region produksi terenkripsi secara default dengan kunci KMS—meskipun developer lupa menulis Encrypted: true di perintah CLI atau template CloudFormation. Cara mana yang PALING efisien secara operasional?'
+      en: 'A compliance team requires every newly created Amazon EBS volume and EBS snapshot in a production AWS account and Region to be encrypted with a customer managed KMS key automatically, even when developers omit the Encrypted parameter in CLI calls or CloudFormation templates. Which approach enforces this with the LEAST operational overhead?',
+      id: 'Tim kepatuhan mewajibkan setiap volume Amazon EBS dan snapshot EBS baru di akun dan Region produksi terenkripsi otomatis memakai customer managed KMS key, meski developer lupa mengisi parameter Encrypted di CLI atau template CloudFormation. Pendekatan mana yang menegakkan ini dengan beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Inspect every EC2 instance weekly using SSM Session Manager and manually rebuild unencrypted volumes.', id: 'Periksa setiap EC2 tiap minggu lewat SSM Session Manager lalu bangun ulang volume tidak terenkripsi secara manual.' },
-      { en: 'Enable EBS Encryption by Default at the account/Region level (selecting the desired KMS key), so all new EBS volumes and snapshots are encrypted automatically.', id: 'Aktifkan EBS Encryption by Default di level akun/Region (memilih kunci KMS yang diinginkan), sehingga semua volume dan snapshot EBS baru otomatis terenkripsi.' },
-      { en: 'Attach a WAF Web ACL to the EC2 instances.', id: 'Pasang WAF Web ACL pada instance EC2.' },
-      { en: 'Enable VPC Flow Logs on all subnets.', id: 'Aktifkan VPC Flow Logs di semua subnet.' }
+      { en: 'Deploy an AWS Config rule and Lambda function that snapshots, re-encrypts, and swaps unencrypted volumes.', id: 'Deploy aturan AWS Config dan fungsi Lambda yang membuat snapshot, mengenkripsi ulang, lalu menukar volume.' },
+      { en: 'Enable EBS encryption by default at the Region level specifying the customer managed KMS key.', id: 'Aktifkan EBS encryption by default di tingkat Region dengan memilih customer managed KMS key.' },
+      { en: 'Update every EC2 launch template manually to include Encrypted: true on all block device mappings.', id: 'Perbarui setiap EC2 launch template secara manual untuk menyertakan Encrypted: true pada semua block device.' },
+      { en: 'Enable default SSE-KMS encryption on the Amazon S3 bucket that stores EC2 AMI definitions.', id: 'Aktifkan enkripsi default SSE-KMS pada bucket Amazon S3 yang menyimpan definisi AMI EC2.' }
     ],
     answer: 1,
     why: {
-      en: 'Enabling EBS Encryption by Default in an AWS Region enforces automatic KMS encryption on every newly created EBS volume and snapshot copy in that Region with zero ongoing operational overhead—even if callers omit the encryption flag.',
-      id: 'Mengaktifkan EBS Encryption by Default di tingkat Region otomatis mengenkripsi setiap volume EBS dan snapshot baru dengan KMS tanpa beban operasional, meskipun developer lupa menyalakan opsi enkripsi.'
+      en: 'Enabling EBS encryption by default is a single account-and-Region setting that automatically encrypts every newly created EBS volume and snapshot copy using the specified KMS key, even when callers omit the encryption flag, with zero ongoing operational overhead.',
+      id: 'Mengaktifkan EBS encryption by default cukup lewat satu pengaturan tingkat akun dan Region agar setiap volume dan snapshot EBS baru otomatis terenkripsi memakai kunci KMS pilihan meski developer lupa menuliskan parameter enkripsi.'
     },
     wrong: [
-      { en: 'Manual weekly inspection is reactive, slow, and leaves unencrypted volumes running in the meantime.', id: 'Pengecekan manual mingguan lambat dan membiarkan volume tanpa enkripsi sempat berjalan.' },
+      { en: 'Detecting and replacing unencrypted volumes after creation causes downtime, adds custom Lambda overhead, and briefly allows unencrypted data.', id: 'Mendeteksi dan menukar volume setelah dibuat menimbulkan downtime, beban kode Lambda, dan sempat membiarkan data tak terenkripsi.' },
       { en: '', id: '' },
-      { en: 'AWS WAF protects HTTP/HTTPS web applications and does not encrypt EBS storage.', id: 'AWS WAF melindungi aplikasi web HTTP/HTTPS, bukan mengenkripsi volume EBS.' },
-      { en: 'VPC Flow Logs record network traffic metadata and do not enforce EBS encryption.', id: 'VPC Flow Logs mencatat metadata jaringan, tidak menegakkan enkripsi EBS.' }
+      { en: 'Editing launch templates does not cover ad-hoc CLI volume creations, standalone EBS volumes, or new CloudFormation templates.', id: 'Mengedit launch template tidak mencakup pembuatan volume ad-hoc via CLI atau template CloudFormation baru.' },
+      { en: 'S3 bucket encryption encrypts S3 objects and does not enforce encryption on newly created Amazon EBS volumes.', id: 'Enkripsi bucket S3 hanya berlaku untuk objek S3, bukan volume Amazon EBS baru.' }
     ],
     keywords: [
-      ['every newly created Amazon EBS volume and EBS snapshot', 'semua EBS & snapshot baru wajib terenkripsi', 'EBS Encryption by Default (per akun/Region)'],
-      ['even if a developer forgets to set Encrypted: true', 'otomatis tanpa bergantung developer', 'Setting account-level EBS Encryption by Default']
+      ['every newly created Amazon EBS volume and EBS snapshot', 'setiap volume Amazon EBS dan snapshot EBS baru', 'Aktifkan EBS encryption by default di tingkat Region'],
+      ['even when developers omit the Encrypted parameter', 'meski developer lupa mengisi parameter Encrypted', 'Penegakan otomatis tanpa skrip tambahan']
     ],
     tip: {
-      en: 'Automatically encrypt all new EBS volumes & snapshots in a Region → enable EBS Encryption by Default',
-      id: 'Otomatis enkripsi semua EBS volume & snapshot baru di suatu Region → aktifkan EBS Encryption by Default'
+      en: 'Encrypt all new EBS volumes and snapshots automatically per Region -> EBS encryption by default.',
+      id: 'Enkripsi otomatis semua volume dan snapshot EBS baru di satu Region -> EBS encryption by default.'
     }
   },
   {
     id: 'soa-d4-18',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html',
     q: {
-      en: 'A security operations center receives separate alerts from Amazon GuardDuty, Amazon Inspector, Amazon Macie, and AWS Config across 25 AWS accounts. They want a single dashboard that aggregates and normalizes all findings into one standard format, scores compliance against AWS Foundational Security Best Practices, and triggers automated remediation via EventBridge. Which service should they enable?',
-      id: 'Sebuah security operations center menerima alert terpisah dari Amazon GuardDuty, Amazon Inspector, Amazon Macie, dan AWS Config di 25 akun AWS. Mereka ingin satu dasbor yang mengumpulkan dan menyeragamkan semua temuan dalam satu format standar, menilai kepatuhan terhadap AWS Foundational Security Best Practices, serta memicu remediasi otomatis lewat EventBridge. Layanan mana yang harus diaktifkan?'
+      en: 'A security operations center receives separate alerts from Amazon GuardDuty, Amazon Inspector, Amazon Macie, and AWS Config across 25 AWS accounts. They need one central dashboard that normalizes findings into a standard schema, evaluates AWS Foundational Security Best Practices, and routes findings to EventBridge for remediation. Which service should they enable?',
+      id: 'Sebuah security operations center menerima alert terpisah dari Amazon GuardDuty, Amazon Inspector, Amazon Macie, dan AWS Config di 25 akun AWS. Mereka butuh satu dasbor pusat yang menyeragamkan temuan ke format standar, mengevaluasi AWS Foundational Security Best Practices, dan merutekan temuan ke EventBridge untuk remediasi. Layanan mana yang harus diaktifkan?'
     },
     options: [
-      { en: 'AWS CloudTrail Insights.', id: 'AWS CloudTrail Insights.' },
-      { en: 'AWS Artifact.', id: 'AWS Artifact.' },
-      { en: 'AWS Security Hub (with delegated administrator across AWS Organizations and EventBridge integration for automated remediation).', id: 'AWS Security Hub (dengan delegated administrator lintas AWS Organizations serta integrasi EventBridge untuk remediasi otomatis).' },
-      { en: 'Amazon Athena alone.', id: 'Amazon Athena saja.' }
+      { en: 'AWS Config multi-account multi-Region aggregator.', id: 'AWS Config multi-account multi-Region aggregator.' },
+      { en: 'Amazon GuardDuty delegated administrator dashboard.', id: 'Dasbor delegated administrator Amazon GuardDuty.' },
+      { en: 'AWS Security Hub with delegated administration.', id: 'AWS Security Hub dengan delegated administration.' },
+      { en: 'AWS CloudTrail Insights across the organization.', id: 'AWS CloudTrail Insights di seluruh organisasi.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Security Hub aggregates findings from GuardDuty, Inspector, Macie, Config, IAM Access Analyzer, and partner tools into the normalized AWS Security Finding Format (ASFF), runs automated security standards checks (such as FSBP and CIS), and sends findings to EventBridge for automated remediation.',
-      id: 'AWS Security Hub mengumpulkan temuan dari GuardDuty, Inspector, Macie, Config, dan IAM Access Analyzer ke satu format standar (ASFF), menjalankan cek standar keamanan otomatis, serta mengirim temuan ke EventBridge untuk remediasi otomatis.'
+      en: 'AWS Security Hub aggregates and normalizes findings from GuardDuty, Inspector, Macie, AWS Config, IAM Access Analyzer, and partner tools into the AWS Security Finding Format (ASFF), runs automated security standards checks such as FSBP and CIS, and publishes findings to EventBridge for automated remediation.',
+      id: 'AWS Security Hub mengumpulkan dan menyeragamkan temuan dari GuardDuty, Inspector, Macie, AWS Config, dan IAM Access Analyzer ke format AWS Security Finding Format (ASFF), menjalankan cek standar seperti FSBP dan CIS, serta mengirim temuan ke EventBridge untuk remediasi otomatis.'
     },
     wrong: [
-      { en: 'CloudTrail Insights flags unusual API call spikes; it does not aggregate GuardDuty, Inspector, and Macie findings.', id: 'CloudTrail Insights hanya mendeteksi anomali panggilan API, bukan agregator temuan GuardDuty/Inspector/Macie.' },
-      { en: 'AWS Artifact is a portal for AWS compliance reports and agreements, not a multi-account findings aggregator.', id: 'AWS Artifact untuk mengunduh laporan compliance AWS, bukan pusat agregasi temuan keamanan.' },
+      { en: 'An AWS Config aggregator summarizes Config rule compliance only; it does not normalize GuardDuty, Inspector, and Macie findings.', id: 'Aggregator AWS Config hanya merangkum kepatuhan aturan Config, tidak menyeragamkan temuan GuardDuty, Inspector, dan Macie.' },
+      { en: 'The GuardDuty delegated administrator console consolidates GuardDuty threat findings only, not Inspector, Macie, or FSBP standards.', id: 'Konsol delegated administrator GuardDuty hanya menggabungkan temuan GuardDuty, bukan Inspector, Macie, atau standar FSBP.' },
       { en: '', id: '' },
-      { en: 'Athena queries files in S3 ad hoc and does not natively normalize live security findings or run FSBP security standard checks.', id: 'Athena hanya query SQL file di S3, bukan pusat agregasi dan penilaian standar keamanan.' }
+      { en: 'CloudTrail Insights flags unusual API call spikes rather than normalizing multi-service security findings or scoring FSBP.', id: 'CloudTrail Insights hanya mendeteksi anomali panggilan API, bukan menyeragamkan temuan lintas layanan atau menilai FSBP.' }
     ],
     keywords: [
-      ['aggregates and normalizes all findings', 'pusat agregasi temuan keamanan', 'AWS Security Hub (format ASFF)'],
-      ['GuardDuty, Amazon Inspector, Amazon Macie, and AWS Config', 'gabungkan temuan lintas layanan keamanan', 'Security Hub + EventBridge untuk remediasi']
+      ['normalizes findings into a standard schema', 'menyeragamkan temuan ke format standar', 'AWS Security Hub (format ASFF)'],
+      ['AWS Foundational Security Best Practices', 'AWS Foundational Security Best Practices', 'Evaluasi standar keamanan bawaan Security Hub']
     ],
     tip: {
-      en: 'Centralized aggregation of GuardDuty/Inspector/Macie/Config findings + FSBP checks → AWS Security Hub',
-      id: 'Pusat agregasi temuan GuardDuty/Inspector/Macie/Config + standar keamanan → AWS Security Hub'
+      en: 'Central aggregation of GuardDuty, Inspector, Macie, and Config findings + FSBP checks -> AWS Security Hub.',
+      id: 'Pusat agregasi temuan GuardDuty, Inspector, Macie, dan Config + standar FSBP -> AWS Security Hub.'
     }
   },
   {
     id: 'soa-d4-19',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html',
     q: {
-      en: 'A CloudOps engineer needs to (1) continuously detect compromised EC2 instances communicating with known cryptocurrency mining pools or malicious command-and-control IPs without installing OS agents, and (2) continuously scan EC2 OS packages, Amazon ECR container images, and AWS Lambda functions for known software CVEs. Which pair of AWS security services matches each requirement?',
-      id: 'Seorang CloudOps engineer perlu (1) mendeteksi secara berkelanjutan instance EC2 yang terkompromi dan berkomunikasi dengan pool crypto-mining atau IP command-and-control berbahaya tanpa memasang agen OS, serta (2) memindai paket OS EC2, container image Amazon ECR, dan fungsi AWS Lambda terhadap CVE software yang diketahui. Pasangan layanan keamanan AWS mana yang sesuai untuk masing-masing?'
+      en: 'A CloudOps engineer needs two continuous security controls: detect compromised EC2 instances contacting cryptocurrency mining pools or malicious command-and-control hosts without installing OS agents, and scan EC2 OS packages, Amazon ECR container images, and AWS Lambda functions for known software CVEs. Which pair of AWS services meets BOTH needs?',
+      id: 'Seorang CloudOps engineer butuh dua kontrol keamanan berkelanjutan: mendeteksi instance EC2 terkompromi yang menghubungi pool crypto-mining atau host command-and-control berbahaya tanpa memasang agen OS, serta memindai paket OS EC2, image kontainer Amazon ECR, dan fungsi AWS Lambda untuk CVE software. Pasangan layanan AWS mana yang memenuhi KEDUANYA?'
     },
     options: [
-      { en: 'Amazon Macie for crypto-mining detection and AWS Shield for ECR CVE scanning.', id: 'Amazon Macie untuk deteksi crypto-mining dan AWS Shield untuk pemindaian CVE ECR.' },
-      { en: 'AWS Config for crypto-mining detection and AWS KMS for Lambda CVE scanning.', id: 'AWS Config untuk deteksi crypto-mining dan AWS KMS untuk pemindaian CVE Lambda.' },
-      { en: 'AWS WAF for crypto-mining detection and Amazon CloudTrail for EC2 OS package CVE scanning.', id: 'AWS WAF untuk deteksi crypto-mining dan Amazon CloudTrail untuk pemindaian CVE paket OS EC2.' },
-      { en: 'Amazon GuardDuty for agentless ML threat detection (crypto-mining/C2 traffic) and Amazon Inspector for automated CVE vulnerability scanning across EC2, ECR, and Lambda.', id: 'Amazon GuardDuty untuk deteksi ancaman berbasis ML tanpa agen (crypto-mining/C2) dan Amazon Inspector untuk pemindaian kerentanan CVE otomatis di EC2, ECR, dan Lambda.' }
+      { en: 'Amazon Macie for threat detection and AWS Shield for CVE scanning.', id: 'Amazon Macie untuk deteksi ancaman dan AWS Shield untuk pemindaian CVE.' },
+      { en: 'AWS Config for threat detection and AWS Security Hub for CVE scanning.', id: 'AWS Config untuk deteksi ancaman dan AWS Security Hub untuk pemindaian CVE.' },
+      { en: 'AWS WAF for threat detection and AWS CloudTrail for CVE scanning.', id: 'AWS WAF untuk deteksi ancaman dan AWS CloudTrail untuk pemindaian CVE.' },
+      { en: 'Amazon GuardDuty for threat detection and Amazon Inspector for CVE scanning.', id: 'Amazon GuardDuty untuk deteksi ancaman dan Amazon Inspector untuk pemindaian CVE.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon GuardDuty analyzes VPC Flow Logs, DNS logs, and CloudTrail management events passively (without OS agents) to detect threats like crypto-mining and C2 beacons. Amazon Inspector continuously scans EC2 instances (via SSM Agent), ECR container images, and Lambda functions for software CVEs and unintended network reachability.',
-      id: 'Amazon GuardDuty menganalisis VPC Flow Logs, DNS logs, dan CloudTrail secara pasif (tanpa agen OS) untuk mendeteksi ancaman seperti crypto-mining & C2. Amazon Inspector memindai CVE paket software dan eksposur jaringan pada EC2, ECR, dan Lambda secara otomatis.'
+      en: 'Amazon GuardDuty analyzes VPC Flow Logs, DNS logs, and CloudTrail events passively (no OS agents required) to detect threats like cryptocurrency mining and C2 beacons. Amazon Inspector continuously scans EC2 instances (via SSM Agent), ECR container images, and Lambda functions for software CVEs and unintended network exposure.',
+      id: 'Amazon GuardDuty menganalisis VPC Flow Logs, DNS logs, dan CloudTrail secara pasif (tanpa agen OS) untuk mendeteksi ancaman seperti crypto-mining dan C2. Amazon Inspector memindai CVE paket software dan eksposur jaringan pada EC2, image ECR, dan Lambda secara otomatis.'
     },
     wrong: [
-      { en: 'Macie discovers PII in S3 and Shield mitigates DDoS attacks; neither matches crypto-mining threat detection or CVE scanning.', id: 'Macie untuk PII di S3 dan Shield untuk DDoS; tidak cocok untuk crypto-mining maupun CVE ECR.' },
-      { en: 'AWS Config tracks resource configuration compliance and KMS manages encryption keys.', id: 'AWS Config memantau kepatuhan konfigurasi dan KMS mengelola kunci enkripsi.' },
-      { en: 'WAF filters Layer 7 web requests and CloudTrail logs AWS API calls, not OS package CVE databases.', id: 'WAF memfilter HTTP Layer 7 dan CloudTrail mencatat panggilan API, bukan pemindaian CVE paket OS.' },
+      { en: 'Macie discovers sensitive PII in S3 buckets and Shield mitigates DDoS attacks rather than detecting crypto-mining or scanning CVEs.', id: 'Macie untuk menemukan PII di S3 dan Shield untuk mitigasi DDoS, bukan deteksi crypto-mining atau pemindaian CVE.' },
+      { en: 'AWS Config evaluates configuration compliance and Security Hub aggregates findings from other scanners rather than running CVE scans itself.', id: 'AWS Config menilai kepatuhan konfigurasi dan Security Hub hanya mengagregasi temuan, bukan memindai CVE sendiri.' },
+      { en: 'AWS WAF filters HTTP Layer 7 web requests and CloudTrail logs AWS API calls rather than scanning OS and Lambda software packages for CVEs.', id: 'AWS WAF memfilter request HTTP Layer 7 dan CloudTrail mencatat panggilan API, bukan memindai CVE paket OS/Lambda.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['cryptocurrency mining pools or malicious command-and-control IPs without installing OS agents', 'deteksi ancaman ML tanpa agen', 'Amazon GuardDuty'],
-      ['scan EC2 OS packages, Amazon ECR container images, and AWS Lambda functions for known software CVEs', 'scan kerentanan CVE EC2/ECR/Lambda', 'Amazon Inspector']
+      ['cryptocurrency mining pools or malicious command-and-control hosts without installing OS agents', 'pool crypto-mining atau host command-and-control berbahaya tanpa memasang agen OS', 'Amazon GuardDuty'],
+      ['scan EC2 OS packages, Amazon ECR container images, and AWS Lambda functions for known software CVEs', 'memindai paket OS EC2, image kontainer Amazon ECR, dan fungsi AWS Lambda untuk CVE software', 'Amazon Inspector']
     ],
     tip: {
-      en: 'Threat detection (crypto mining, compromised IAM/EC2) → GuardDuty; CVE vulnerability scan (EC2/ECR/Lambda) → Inspector',
-      id: 'Deteksi ancaman (crypto-mining, akun/EC2 diretas) → GuardDuty; scan CVE (EC2/ECR/Lambda) → Inspector'
+      en: 'Agentless threat detection (crypto-mining, C2) -> GuardDuty; CVE vulnerability scanning (EC2/ECR/Lambda) -> Inspector.',
+      id: 'Deteksi ancaman tanpa agen (crypto-mining, C2) -> GuardDuty; pemindaian CVE (EC2/ECR/Lambda) -> Inspector.'
     }
   },
   {
     id: 'soa-d4-20',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html',
     q: {
-      en: 'An enterprise application connects to an Amazon Aurora database using credentials stored in AWS Secrets Manager. Security requires automatic password rotation every 30 days with zero application downtime during rotation. How does Secrets Manager accomplish this?',
-      id: 'Sebuah aplikasi enterprise terhubung ke database Amazon Aurora memakai kredensial yang tersimpan di AWS Secrets Manager. Kebijakan keamanan mewajibkan rotasi password otomatis setiap 30 hari tanpa downtime aplikasi saat rotasi berlangsung. Bagaimana Secrets Manager melakukannya?'
+      en: 'A mission-critical application connects to an Amazon Aurora cluster using credentials stored in AWS Secrets Manager. Security policy mandates automatic password rotation every 30 days with zero dropped database connections during the switchover. How should the CloudOps engineer configure Secrets Manager rotation?',
+      id: 'Sebuah aplikasi kritis terhubung ke cluster Amazon Aurora memakai kredensial di AWS Secrets Manager. Kebijakan keamanan mewajibkan rotasi password otomatis tiap 30 hari tanpa memutus koneksi database aktif saat pergantian. Bagaimana CloudOps engineer harus mengonfigurasi rotasi di Secrets Manager?'
     },
     options: [
-      { en: 'Secrets Manager invokes a managed rotation Lambda function (supporting alternating-user / multi-user rotation strategy for zero downtime) that updates both the Aurora database password and the secret version automatically.', id: 'Secrets Manager memanggil fungsi Lambda rotasi terkelola (mendukung strategi alternating/multi-user agar zero downtime) yang otomatis memperbarui password di database Aurora sekaligus versi secret-nya.' },
-      { en: 'Secrets Manager restarts the Aurora cluster and emails a new password to developers to paste into code.', id: 'Secrets Manager me-restart cluster Aurora lalu mengirim email password baru agar developer menyalinnya ke kode.' },
-      { en: 'Secrets Manager disables database authentication for 10 minutes while swapping passwords.', id: 'Secrets Manager mematikan autentikasi database selama 10 menit saat mengganti password.' },
-      { en: 'Secrets Manager delegates automatic rotation to Amazon S3 Lifecycle rules.', id: 'Secrets Manager menyerahkan rotasi otomatis ke aturan Amazon S3 Lifecycle.' }
+      { en: 'Enable managed alternating-users rotation in Secrets Manager backed by a rotation Lambda function.', id: 'Aktifkan rotasi alternating-users terkelola di Secrets Manager yang didukung fungsi Lambda rotasi.' },
+      { en: 'Enable single-user rotation in Secrets Manager so the primary user password updates immediately.', id: 'Aktifkan rotasi single-user di Secrets Manager agar password user utama langsung diperbarui.' },
+      { en: 'Move the Aurora credentials to SSM Parameter Store SecureString with a 30-day KMS key rotation.', id: 'Pindahkan kredensial Aurora ke SSM Parameter Store SecureString dengan rotasi kunci KMS 30 hari.' },
+      { en: 'Schedule an EventBridge rule to reboot the Aurora writer instance after changing the master password.', id: 'Jadwalkan rule EventBridge untuk me-reboot instance writer Aurora setelah mengganti master password.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Secrets Manager integrates natively with RDS/Aurora to rotate secrets automatically on a schedule via a rotation Lambda function. Using the alternating-users strategy keeps the previous user valid while transitioning connections to the newly rotated user, ensuring zero downtime.',
-      id: 'AWS Secrets Manager terintegrasi native dengan RDS/Aurora untuk rotasi terjadwal otomatis lewat fungsi Lambda rotasi. Strategi alternating-users menjaga koneksi aktif tetap berjalan tanpa downtime saat password diperbarui.'
+      en: 'AWS Secrets Manager provides managed rotation via a rotation Lambda function. Using the alternating-users strategy maintains two database users so existing connections keep working on the prior user while new connections shift to the rotated user, preventing dropped connections during rotation.',
+      id: 'AWS Secrets Manager menyediakan rotasi terkelola lewat fungsi Lambda rotasi. Strategi alternating-users memakai dua user database bergantian sehingga koneksi lama tetap lancar saat koneksi baru beralih ke kredensial baru tanpa putus koneksi.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Secrets Manager never emails passwords for manual pasting or forces Aurora cluster restarts for routine credential rotation.', id: 'Secrets Manager tidak pernah mengirim password lewat email atau me-restart cluster Aurora saat rotasi.' },
-      { en: 'Secrets Manager never disables database authentication during rotation.', id: 'Secrets Manager tidak pernah mematikan autentikasi database saat rotasi.' },
-      { en: 'S3 Lifecycle manages object storage tier transitions, not database credential rotation.', id: 'S3 Lifecycle mengatur kelas storage S3, bukan rotasi kredensial database.' }
+      { en: 'Single-user rotation updates the single active user password in place, which can briefly reject connections until applications refresh the cached secret.', id: 'Rotasi single-user mengubah satu user aktif di tempat sehingga berisiko memutus koneksi sebelum aplikasi menyegarkan cache secret.' },
+      { en: 'Rotating a KMS encryption key does not change the actual Aurora database password, and Parameter Store lacks built-in alternating-users DB rotation.', id: 'Rotasi kunci KMS tidak mengubah password database Aurora, dan Parameter Store tidak punya rotasi DB alternating-users bawaan.' },
+      { en: 'Rebooting the Aurora writer instance causes application downtime and violates the zero-dropped-connections requirement.', id: 'Me-reboot instance writer Aurora memicu downtime dan melanggar syarat tanpa putus koneksi.' }
     ],
     keywords: [
-      ['automatic password rotation every 30 days with zero application downtime', 'rotasi otomatis tanpa downtime', 'Secrets Manager + rotation Lambda (alternating users)'],
-      ['Amazon Aurora database', 'integrasi DB native', 'Secrets Manager update password Aurora & versi secret otomatis']
+      ['automatic password rotation every 30 days with zero dropped database connections', 'rotasi password otomatis tiap 30 hari tanpa memutus koneksi database aktif', 'Secrets Manager alternating-users rotation'],
+      ['Amazon Aurora cluster', 'cluster Amazon Aurora', 'Rotasi terkelola via fungsi Lambda rotasi bawaan']
     ],
     tip: {
-      en: 'Zero-downtime automatic DB credential rotation → AWS Secrets Manager (alternating-users rotation)',
-      id: 'Rotasi otomatis kredensial DB tanpa downtime → AWS Secrets Manager (strategi alternating-users)'
+      en: 'Zero-downtime automatic DB password rotation -> AWS Secrets Manager alternating-users rotation.',
+      id: 'Rotasi otomatis password DB tanpa putus koneksi -> AWS Secrets Manager strategi alternating-users.'
     }
   },
   {
     id: 'soa-d4-21',
     domain: 4,
     task: '4.2',
+    source: 'https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html',
     q: {
-      en: 'A security engineering team wants to streamline how they review findings from AWS Security Hub, GuardDuty, Inspector, and AWS Config and explore newer AI-assisted AWS security tooling alongside existing automated EventBridge remediation pipelines. Which high-level AWS capability aligns specifically with AI-assisted security operations?',
-      id: 'Sebuah tim security engineering ingin mempermudah peninjauan temuan dari AWS Security Hub, GuardDuty, Inspector, dan AWS Config serta memanfaatkan dukungan keamanan berbantuan AI terbaru berdampingan dengan pipeline remediasi otomatis EventBridge. Kapabilitas AWS tingkat tinggi mana yang secara khusus selaras dengan dukungan operasi keamanan berbantuan AI?'
+      en: 'A security engineering team wants an AI-powered AWS capability that enforces organizational security standards across design documents and code reviews, builds application threat models, and performs on-demand context-aware penetration testing before deployment. Which AWS capability fits this role?',
+      id: 'Sebuah tim security engineering menginginkan kapabilitas AWS berbasis AI yang menegakkan standar keamanan organisasi pada dokumen desain dan code review, menyusun threat model aplikasi, serta menjalankan penetration testing berbasis konteks secara on-demand sebelum deployment. Kapabilitas AWS mana yang sesuai peran ini?'
     },
     options: [
-      { en: 'Amazon Transcribe.', id: 'Amazon Transcribe.' },
-      { en: 'AWS Security Agent used alongside AWS Security Hub, GuardDuty, Config, and Inspector.', id: 'AWS Security Agent yang digunakan berdampingan dengan AWS Security Hub, GuardDuty, Config, dan Inspector.' },
-      { en: 'AWS Migration Hub.', id: 'AWS Migration Hub.' },
-      { en: 'Amazon ElastiCache.', id: 'Amazon ElastiCache.' }
+      { en: 'Amazon GuardDuty Malware Protection.', id: 'Amazon GuardDuty Malware Protection.' },
+      { en: 'AWS Security Agent.', id: 'AWS Security Agent.' },
+      { en: 'Amazon Inspector automated CVE scanning.', id: 'Pemindaian CVE otomatis Amazon Inspector.' },
+      { en: 'AWS IAM Access Analyzer policy checks.', id: 'Pemeriksaan kebijakan AWS IAM Access Analyzer.' }
     ],
     answer: 1,
     why: {
-      en: 'AWS Security Agent is AWS AI-assisted security capability designed at a high level to support security reviews and security operations workflows alongside findings from Security Hub, GuardDuty, Config, and Inspector.',
-      id: 'AWS Security Agent adalah kapabilitas keamanan berbantuan AI dari AWS yang dirancang secara tingkat tinggi untuk mendukung aktivitas keamanan berdampingan dengan temuan Security Hub, GuardDuty, Config, dan Inspector.'
+      en: 'AWS Security Agent (now part of AWS Continuum in current AWS documentation) is a frontier AI security agent that proactively conducts automated design and code security reviews against organizational standards, builds threat models, and runs on-demand context-aware penetration testing before deployment.',
+      id: 'AWS Security Agent (kini bagian dari AWS Continuum di dokumentasi AWS terbaru) adalah agen keamanan berbasis AI yang secara proaktif menjalankan security review otomatis pada desain dan kode sesuai standar organisasi, menyusun threat model, serta menjalankan penetration testing berbasis konteks secara on-demand.'
     },
     wrong: [
-      { en: 'Amazon Transcribe converts audio speech to text and is unrelated to cloud security operations.', id: 'Amazon Transcribe mengubah suara menjadi teks, tidak terkait operasi keamanan cloud.' },
+      { en: 'GuardDuty Malware Protection scans EBS volumes and S3 objects for malware rather than performing design reviews, threat modeling, or penetration testing.', id: 'GuardDuty Malware Protection memindai malware di EBS dan S3, bukan melakukan review desain, threat modeling, atau penetration testing.' },
       { en: '', id: '' },
-      { en: 'AWS Migration Hub tracks server and application migration progress, not security findings.', id: 'AWS Migration Hub melacak progres migrasi server/aplikasi, bukan temuan keamanan.' },
-      { en: 'Amazon ElastiCache is an in-memory caching service, not a security operations agent.', id: 'Amazon ElastiCache adalah layanan cache in-memory, bukan agen operasi keamanan.' }
+      { en: 'Amazon Inspector checks EC2, ECR, and Lambda for known software CVEs and network reachability rather than building threat models or running penetration tests.', id: 'Amazon Inspector memindai CVE software dan eksposur jaringan di EC2/ECR/Lambda, bukan menyusun threat model atau penetration testing.' },
+      { en: 'IAM Access Analyzer checks resource sharing and IAM policy syntax rather than running application design reviews or penetration tests.', id: 'IAM Access Analyzer memeriksa akses eksternal dan validasi IAM policy, bukan review desain aplikasi atau penetration testing.' }
     ],
     keywords: [
-      ['AI-assisted AWS security tooling', 'dukungan keamanan berbantuan AI', 'AWS Security Agent (tingkat tinggi)'],
-      ['Security Hub, GuardDuty, Inspector, and AWS Config', 'ekosistem temuan keamanan', 'Berdampingan dengan remediasi otomatis EventBridge']
+      ['design documents and code reviews, builds application threat models', 'dokumen desain dan code review, menyusun threat model aplikasi', 'Kapabilitas proaktif AWS Security Agent'],
+      ['on-demand context-aware penetration testing', 'penetration testing berbasis konteks secara on-demand', 'AWS Security Agent (kini bagian dari AWS Continuum)']
     ],
     tip: {
-      en: 'AI-assisted security operations support alongside Security Hub/GuardDuty/Inspector → AWS Security Agent',
-      id: 'Dukungan operasi keamanan berbantuan AI bersama Security Hub/GuardDuty/Inspector → AWS Security Agent'
+      en: 'AI-driven security design/code reviews, threat modeling, and on-demand penetration testing -> AWS Security Agent.',
+      id: 'Review keamanan desain/kode, threat modeling, dan penetration testing on-demand berbasis AI -> AWS Security Agent.'
     }
   },
 
