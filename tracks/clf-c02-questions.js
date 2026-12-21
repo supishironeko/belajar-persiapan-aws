@@ -4674,8 +4674,8 @@ window.CLF_QUESTIONS = [
     task: '2.1',
     source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'Under the AWS shared responsibility model, for which service must the customer patch the underlying operating system?',
-      id: 'Dalam model tanggung jawab bersama AWS, untuk layanan mana pelanggan wajib menambal sistem operasi di bawahnya?'
+      en: 'Under the AWS shared responsibility model, for which service must the customer patch the guest operating system?',
+      id: 'Dalam model tanggung jawab bersama AWS, untuk layanan mana pelanggan wajib menambal guest operating system?'
     },
     options: [
       { en: 'Amazon RDS', id: 'Amazon RDS' },
@@ -4696,7 +4696,7 @@ window.CLF_QUESTIONS = [
     ],
     keywords: [
       ['shared responsibility model', 'model tanggung jawab bersama', 'Tanggung jawab bergantung pada jenis layanan'],
-      ['customer patch the underlying operating system', 'pelanggan wajib menambal sistem operasi', 'Guest OS dikelola pelanggan -> Amazon EC2']
+      ['customer patch the guest operating system', 'pelanggan wajib menambal guest operating system', 'Guest OS dikelola pelanggan -> Amazon EC2']
     ],
     tip: {
       en: 'Customer patches guest OS -> Amazon EC2 | AWS patches underlying host OS -> Amazon RDS, AWS Lambda, Amazon DynamoDB',
@@ -5702,7 +5702,7 @@ window.CLF_QUESTIONS = [
       { en: 'Move the development instances onto Amazon EC2 Dedicated Hosts', id: 'Pindahkan instance pengembangan ke Amazon EC2 Dedicated Hosts' },
       { en: 'Stop idle non-production EC2 instances outside working hours', id: 'Hentikan instance EC2 non-produksi yang menganggur di luar jam kerja' },
       { en: 'Upgrade steady production instances to larger compute families', id: 'Naikkan instance produksi stabil ke keluarga komputasi lebih besar' },
-      { en: 'Reserve On-Demand Capacity Reservations without a discount plan', id: 'Pesan On-Demand Capacity Reservations tanpa paket diskon' }
+      { en: 'Create On-Demand Capacity Reservations without a discount plan', id: 'Buat On-Demand Capacity Reservations tanpa paket diskon' }
     ],
     answer: [0, 2],
     why: {
