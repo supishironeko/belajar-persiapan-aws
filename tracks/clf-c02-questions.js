@@ -5648,6 +5648,82 @@ window.CLF_QUESTIONS = [
       en: 'Tags applied but missing from reports -> Activate cost allocation tag in Billing + group in Cost Explorer',
       id: 'Tag sudah ada tapi belum muncul di laporan -> Aktifkan cost allocation tag di Billing + kelompokkan di Cost Explorer'
     }
+  },
+  {
+    id: 'cq-m13',
+    domain: 3,
+    task: '3.4',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html',
+    q: {
+      en: 'An ecommerce company needs a managed relational database for structured customer orders and a serverless NoSQL database for millisecond shopping-cart lookups. Which two AWS services meet these requirements? (Select TWO.)',
+      id: 'Sebuah perusahaan e-commerce membutuhkan database relasional terkelola untuk pesanan pelanggan yang terstruktur dan database NoSQL serverless untuk pencarian keranjang belanja berlatensi milidetik. Dua layanan AWS mana yang memenuhi kebutuhan ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Amazon RDS', id: 'Amazon RDS' },
+      { en: 'Amazon ElastiCache', id: 'Amazon ElastiCache' },
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'Amazon RDS provides a fully managed relational SQL database suited for structured transactional orders, while Amazon DynamoDB provides a serverless NoSQL key-value database delivering single-digit millisecond performance at scale.',
+      id: 'Amazon RDS menyediakan database relasional SQL terkelola yang cocok untuk transaksi pesanan terstruktur, sedangkan Amazon DynamoDB menyediakan database NoSQL key-value serverless dengan performa milidetik satu digit di segala skala.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon ElastiCache is an in-memory caching layer rather than a durable primary relational database or serverless NoSQL store.', id: 'Amazon ElastiCache adalah lapisan cache dalam memori, bukan database relasional utama atau penyimpanan NoSQL serverless yang persisten.' },
+      { en: '', id: '' },
+      { en: 'Amazon Neptune is a managed graph database built for highly connected relationship queries rather than relational order tables or key-value carts.', id: 'Amazon Neptune adalah database graf terkelola untuk relasi terhubung, bukan tabel pesanan relasional atau keranjang key-value.' },
+      { en: 'Amazon Redshift is a columnar cloud data warehouse designed for analytical SQL queries rather than operational transactions or millisecond cart lookups.', id: 'Amazon Redshift adalah cloud data warehouse untuk analitik SQL, bukan transaksi operasional atau pencarian keranjang belanja milidetik.' }
+    ],
+    keywords: [
+      ['managed relational database for structured customer orders', 'database relasional terkelola untuk pesanan pelanggan', 'SQL transaksional terkelola -> Amazon RDS'],
+      ['serverless NoSQL database for millisecond shopping-cart lookups', 'database NoSQL serverless untuk pencarian keranjang belanja berlatensi milidetik', 'Key-value serverless milidetik -> Amazon DynamoDB']
+    ],
+    tip: {
+      en: 'Managed relational SQL -> Amazon RDS | Serverless NoSQL millisecond lookups -> Amazon DynamoDB | Data warehouse -> Redshift',
+      id: 'SQL relasional terkelola -> Amazon RDS | NoSQL serverless milidetik -> Amazon DynamoDB | Data warehouse -> Redshift'
+    }
+  },
+  {
+    id: 'cq-m14',
+    domain: 4,
+    task: '4.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html',
+    q: {
+      en: 'A company wants to reduce its monthly Amazon EC2 bill for a steady production workload and a non-production development environment that sits idle every night. Which two actions lower costs effectively? (Select TWO.)',
+      id: 'Sebuah perusahaan ingin menekan tagihan bulanan Amazon EC2 untuk beban produksi yang stabil serta lingkungan pengembangan non-produksi yang menganggur setiap malam. Dua tindakan mana yang efektif menurunkan biaya? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Purchase Compute Savings Plans for steady baseline usage', id: 'Beli Compute Savings Plans untuk pemakaian dasar yang stabil' },
+      { en: 'Move the development instances onto Amazon EC2 Dedicated Hosts', id: 'Pindahkan instance pengembangan ke Amazon EC2 Dedicated Hosts' },
+      { en: 'Stop idle non-production EC2 instances outside working hours', id: 'Hentikan instance EC2 non-produksi yang menganggur di luar jam kerja' },
+      { en: 'Upgrade steady production instances to larger compute families', id: 'Naikkan instance produksi stabil ke keluarga komputasi lebih besar' },
+      { en: 'Reserve On-Demand Capacity Reservations without a discount plan', id: 'Pesan On-Demand Capacity Reservations tanpa paket diskon' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'Compute Savings Plans lower compute costs for steady, predictable usage through a 1-year or 3-year commitment, while stopping idle non-production Amazon EC2 instances overnight avoids paying for unused compute hours.',
+      id: 'Compute Savings Plans menekan biaya komputasi untuk pemakaian stabil lewat komitmen 1 atau 3 tahun, sedangkan menghentikan instance Amazon EC2 non-produksi yang menganggur di malam hari menghindari biaya jam komputasi tak terpakai.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon EC2 Dedicated Hosts allocate dedicated physical servers for compliance or BYOL licensing and increase cost compared with shared tenancy.', id: 'Amazon EC2 Dedicated Hosts menyediakan server fisik khusus untuk kepatuhan atau lisensi BYOL dan justru lebih mahal daripada shared tenancy.' },
+      { en: '', id: '' },
+      { en: 'Upgrading steady instances to larger compute families increases hourly spend rather than reducing it.', id: 'Menaikkan instance stabil ke keluarga komputasi lebih besar justru meningkatkan tarif per jam, bukan menurunkannya.' },
+      { en: 'On-Demand Capacity Reservations reserve compute capacity at full On-Demand rates and do not provide billing discounts on their own.', id: 'On-Demand Capacity Reservations mencadangkan kapasitas dengan tarif On-Demand penuh tanpa memberi diskon tagihan sendiri.' }
+    ],
+    keywords: [
+      ['steady production workload', 'beban produksi yang stabil', 'Pemakaian stabil -> Compute Savings Plans'],
+      ['non-production development environment that sits idle every night', 'lingkungan pengembangan non-produksi yang menganggur setiap malam', 'Matikan saat tidak dipakai -> Stop idle instances']
+    ],
+    tip: {
+      en: 'Steady predictable compute -> Savings Plans / RIs | Idle dev/test overnight -> Stop instances outside working hours',
+      id: 'Beban komputasi stabil -> Savings Plans / RI | Dev/test menganggur malam hari -> Hentikan instance di luar jam kerja'
+    }
   }
 ];
 if (window.TRACK_CLF) {
