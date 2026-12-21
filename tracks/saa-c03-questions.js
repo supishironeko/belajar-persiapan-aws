@@ -47,7 +47,7 @@ window.SAA_QUESTIONS = [
     },
     options: [
       { en: 'Only management account administrators', id: 'Hanya admin akun manajemen' },
-      { en: 'Administrators in both accounts', id: 'Admin di kedua akun' },
+      { en: 'Both management and member administrators', id: 'Admin akun manajemen dan anggota' },
       { en: 'Only the member account administrators', id: 'Hanya admin akun anggota' },
       { en: 'Administrators in neither account', id: 'Admin kedua akun sama-sama tidak bisa' }
     ],
@@ -536,7 +536,7 @@ window.SAA_QUESTIONS = [
       id: 'Sebuah perusahaan media menyajikan gambar statis dari bucket Amazon S3 lewat distribusi Amazon CloudFront. Objek bucket dienkripsi dengan AWS KMS (SSE-KMS), dan tim keamanan mewajibkan pengguna tidak bisa melewati CloudFront untuk mengakses URL S3 secara langsung. Konfigurasi mana yang mengikuti praktik terbaik AWS terkini?'
     },
     options: [
-      { en: 'Use OAC with a bucket grant and leave the KMS key policy private to administrators.', id: 'Pakai OAC dengan izin bucket dan batasi key policy KMS ke admin.' },
+      { en: 'Grant the distribution S3 access via OAC but reserve the key for administrators.', id: 'Beri distribusi akses S3 lewat OAC tapi batasi key untuk admin.' },
       { en: 'Use OAC and scope both bucket and KMS grants to the distribution.', id: 'Pakai OAC dan batasi izin bucket serta KMS ke distribusi itu.' },
       { en: 'Use signed viewer URLs and leave the S3 objects publicly readable.', id: 'Pakai URL bertanda tangan untuk pengguna dan biarkan objek S3 bisa dibaca publik.' },
       { en: 'Use an origin access identity with grants on the bucket and key.', id: 'Pakai origin access identity dengan izin bucket dan key.' }
@@ -852,7 +852,7 @@ window.SAA_QUESTIONS = [
     },
     options: [
       { en: 'Site-to-Site VPN over the public internet', id: 'Site-to-Site VPN lewat internet publik' },
-      { en: 'MACsec on the dedicated connection', id: 'MACsec di koneksi khusus' },
+      { en: 'MACsec on the Direct Connect link', id: 'MACsec di jalur Direct Connect' },
       { en: 'Site-to-Site VPN over Direct Connect', id: 'Site-to-Site VPN lewat Direct Connect' },
       { en: 'TLS between clients and the application', id: 'TLS antara klien dan aplikasi' }
     ],
@@ -882,8 +882,8 @@ window.SAA_QUESTIONS = [
     task: '1.2',
     source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html',
     q: {
-      en: 'An engineering team currently connects to private Amazon EC2 Linux instances via SSH through a public bastion host. Security wants to eliminate the bastion host, close inbound TCP port 22 completely, remove SSH key pairs, and record every interactive shell session in CloudWatch Logs. Which AWS feature should the architect implement?',
-      id: 'Sebuah tim engineering saat ini terhubung ke instance Amazon EC2 Linux privat lewat SSH melalui bastion host publik. Tim keamanan ingin menghapus bastion host, menutup port TCP 22 masuk sepenuhnya, menghapus SSH key pair, dan merekam setiap sesi shell interaktif ke CloudWatch Logs. Fitur AWS mana yang harus diterapkan?'
+      en: 'An engineering team currently connects to private Amazon EC2 Linux instances via SSH through a public bastion host. Security wants to eliminate the bastion host, close inbound TCP port 22 completely, remove SSH key pairs, and log all interactive shell activity in CloudWatch Logs. Which AWS feature should the architect implement?',
+      id: 'Sebuah tim engineering saat ini terhubung ke instance Amazon EC2 Linux privat lewat SSH melalui bastion host publik. Tim keamanan ingin menghapus bastion host, menutup port TCP 22 masuk sepenuhnya, menghapus SSH key pair, dan mencatat semua aktivitas shell interaktif ke CloudWatch Logs. Fitur AWS mana yang harus diterapkan?'
     },
     options: [
       { en: 'AWS Systems Manager Session Manager', id: 'AWS Systems Manager Session Manager' },
@@ -1344,7 +1344,7 @@ window.SAA_QUESTIONS = [
       { en: 'Restore the original snapshot and require TLS on the new instance.', id: 'Pulihkan snapshot asli dan wajibkan TLS di instance baru.' },
       { en: 'Copy the snapshot using the default AWS managed RDS key and restore it.', id: 'Salin snapshot dengan key RDS default kelolaan AWS lalu pulihkan.' },
       { en: 'Restore the original snapshot and encrypt a subsequent snapshot copy.', id: 'Pulihkan snapshot asli lalu enkripsi salinan snapshot berikutnya.' },
-      { en: 'Copy the snapshot using the customer key and restore the encrypted copy.', id: 'Salin snapshot dengan key pelanggan lalu pulihkan salinan terenkripsi.' }
+      { en: 'Copy the snapshot using the customer key and restore that copy.', id: 'Salin snapshot dengan key pelanggan lalu pulihkan salinan itu.' }
     ],
     answer: 3,
     why: {
@@ -1479,8 +1479,8 @@ window.SAA_QUESTIONS = [
     task: '2.1',
     source: 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html',
     q: {
-      en: 'An image-processing worker polls an Amazon SQS queue. Each large image takes up to 90 seconds to process, while the queue Visibility Timeout is still at the default 30 seconds. As a result, images are processed multiple times concurrently, and malformed files loop endlessly blocking workers. Which two changes fix both issues?',
-      id: 'Sebuah worker pemroses gambar mengambil pesan dari antrean Amazon SQS. Setiap gambar besar butuh hingga 90 detik untuk diproses, sedangkan Visibility Timeout antrean masih di default 30 detik. Akibatnya gambar diproses berulang kali bersamaan, dan file rusak terus berputar tanpa henti. Dua perubahan mana yang memperbaiki kedua masalah ini?'
+      en: 'An image-processing worker polls an Amazon SQS queue. Each large image takes up to 90 seconds to process, while the queue Visibility Timeout is still at the default 30 seconds. As a result, images are processed multiple times concurrently, and malformed files loop endlessly blocking workers. Which configuration reduces concurrent retries and isolates persistent failures?',
+      id: 'Sebuah worker pemroses gambar mengambil pesan dari antrean Amazon SQS. Setiap gambar besar butuh hingga 90 detik untuk diproses, sedangkan Visibility Timeout antrean masih di default 30 detik. Akibatnya gambar diproses berulang kali bersamaan, dan file rusak terus berputar tanpa henti. Konfigurasi mana yang mengurangi pengulangan serentak dan memisahkan kegagalan berulang?'
     },
     options: [
       { en: 'Extend visibility to 120 seconds and configure a dead-letter queue.', id: 'Naikkan visibilitas ke 120 detik dan atur dead-letter queue.' },
@@ -1689,8 +1689,8 @@ window.SAA_QUESTIONS = [
     task: '2.1',
     source: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/tasks-scheduled-eventbridge-scheduler.html',
     q: {
-      en: 'A data team runs a standalone ECS task for Python ETL every hour that processes large genomics files and takes 40 minutes to complete. They want a serverless compute option with the LEAST operational overhead and no EC2 instances to patch or manage. Which service should they choose?',
-      id: 'Sebuah tim data menjalankan task ECS mandiri untuk ETL Python setiap jam untuk memproses file genomik besar yang butuh waktu 40 menit. Mereka menginginkan opsi komputasi serverless dengan beban operasional PALING kecil tanpa instance EC2 untuk di-patch atau dikelola. Layanan mana yang harus dipilih?'
+      en: 'A data team runs a standalone ECS task every hour. The Python ETL process handles large genomics files and takes 40 minutes per file. They want a serverless compute option with the LEAST operational overhead and no EC2 instances to patch or manage. Which service should they choose?',
+      id: 'Sebuah tim data menjalankan task ECS mandiri untuk ETL Python setiap jam untuk memproses file genomik besar yang butuh waktu 40 menit per file. Mereka menginginkan opsi komputasi serverless dengan beban operasional PALING kecil tanpa instance EC2 untuk di-patch atau dikelola. Layanan mana yang harus dipilih?'
     },
     options: [
       { en: 'Schedule a single standard Lambda invocation per file.', id: 'Jadwalkan satu pemanggilan Lambda standar per file.' },
@@ -1731,7 +1731,7 @@ window.SAA_QUESTIONS = [
       { en: 'Increase Lambda Reserved Concurrency to 500.', id: 'Naikkan Lambda Reserved Concurrency menjadi 500.' },
       { en: 'Enable Lambda SnapStart on a supported version.', id: 'Aktifkan Lambda SnapStart di versi yang didukung.' },
       { en: 'Increase the Lambda ephemeral /tmp storage from 512 MB to 10 GB.', id: 'Naikkan penyimpanan sementara /tmp Lambda dari 512 MB menjadi 10 GB.' },
-      { en: 'Schedule provisioned concurrency before peak traffic.', id: 'Jadwalkan provisioned concurrency sebelum jam sibuk.' }
+      { en: 'Schedule provisioned concurrency before the peak.', id: 'Jadwalkan provisioned concurrency sebelum jam sibuk.' }
     ],
     answer: 3,
     why: {
@@ -2144,8 +2144,8 @@ window.SAA_QUESTIONS = [
     task: '2.2',
     source: 'https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html',
     q: {
-      en: 'A SaaS application uses Aurora PostgreSQL in us-east-1. It needs a continuously updated secondary cluster in Europe for local reads and Regional disaster recovery. Replication should operate at the storage layer with minimal impact on the primary database engine. Which design fits?',
-      id: 'Aplikasi SaaS memakai Aurora PostgreSQL di us-east-1. Tim butuh cluster sekunder yang terus diperbarui di Eropa untuk baca lokal dan pemulihan bencana Regional. Replikasi harus di lapisan storage dengan dampak kecil ke mesin database utama. Desain mana yang sesuai?'
+      en: 'A SaaS application uses Aurora PostgreSQL in us-east-1. It needs a continuously updated cluster in Europe for local reads and Regional disaster recovery. Replication should operate at the storage layer with minimal impact on the primary engine. Which design fits?',
+      id: 'Aplikasi SaaS memakai Aurora PostgreSQL di us-east-1. Tim butuh cluster yang terus diperbarui di Eropa untuk baca lokal dan pemulihan bencana Regional. Replikasi harus di lapisan storage dengan dampak kecil ke mesin database utama. Desain mana yang sesuai?'
     },
     options: [
       { en: 'Automated cross-Region Aurora snapshots copied every hour.', id: 'Snapshot Aurora lintas Region otomatis yang disalin setiap jam.' },
@@ -2219,7 +2219,7 @@ window.SAA_QUESTIONS = [
     },
     options: [
       { en: 'Versioning on the source alone', id: 'Versioning hanya di sumber' },
-      { en: 'Versioning on both buckets', id: 'Versioning di kedua bucket' },
+      { en: 'Versioning at source and destination', id: 'Versioning di kedua bucket' },
       { en: 'Object Lock on the source alone', id: 'Object Lock hanya di sumber' },
       { en: 'Versioning on the destination alone', id: 'Versioning hanya di tujuan' }
     ],
@@ -2741,8 +2741,8 @@ window.SAA_QUESTIONS = [
     task: '3.1',
     source: 'https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html',
     q: {
-      en: 'A corporate engineering division migrates 50 Windows Server EC2 instances to AWS. The Windows applications require a fully managed, Multi-AZ shared file system supporting native SMB protocol, Windows NTFS ACL permissions, Shadow Copies, and Microsoft Active Directory integration. Which storage service should the solutions architect select?',
-      id: 'Sebuah divisi engineering korporat memigrasikan 50 instance Windows Server EC2 ke AWS. Aplikasi Windows membutuhkan file system bersama Multi-AZ terkelola penuh yang mendukung protokol SMB native, izin NTFS ACL Windows, Shadow Copies, dan integrasi Microsoft Active Directory. Layanan storage mana yang harus dipilih?'
+      en: 'An engineering team migrates 50 virtual machines to Amazon EC2. The applications require a fully managed, Multi-AZ shared file system with native SMB, NTFS access control lists, Shadow Copies, and Microsoft Active Directory integration. Which storage service should the solutions architect select?',
+      id: 'Tim teknik memigrasikan 50 mesin virtual ke Amazon EC2. Aplikasi butuh file system bersama Multi-AZ terkelola penuh dengan SMB bawaan, daftar kontrol akses NTFS, Shadow Copies dan integrasi Microsoft Active Directory. Layanan storage mana yang harus dipilih?'
     },
     options: [
       { en: 'Amazon EFS', id: 'Amazon EFS' },
@@ -2756,7 +2756,7 @@ window.SAA_QUESTIONS = [
       id: 'FSx for Windows memakai Windows Server, mendukung AD dan shadow copy serta punya opsi multi-AZ.'
     },
     wrong: [
-      { en: 'Amazon EFS supports NFS for Linux only and does not support SMB, NTFS ACLs, or Windows EC2 instances.', id: 'Amazon EFS hanya mendukung NFS untuk Linux, tidak mendukung SMB, NTFS ACL, atau Windows.' },
+      { en: 'EFS uses NFS and lacks native SMB and NTFS ACLs.', id: 'EFS memakai NFS tanpa dukungan bawaan untuk SMB dan NTFS ACL.' },
       { en: '', id: '' },
       { en: 'OpenZFS exposes NFS rather than Windows SMB shares.', id: 'OpenZFS memakai NFS, bukan share SMB Windows.' },
       { en: 'An S3-backed share lacks native Windows Volume Shadow Copies.', id: 'Share berbasis S3 tidak menyediakan Volume Shadow Copies bawaan Windows.' }
@@ -2811,33 +2811,33 @@ window.SAA_QUESTIONS = [
     task: '3.1',
     source: 'https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html',
     q: {
-      en: 'An enterprise runs mixed Linux, Windows, and VMware workloads on premises backed by NetApp arrays and relies on simultaneous NFS, SMB, and iSCSI multiprotocol access, instant storage cloning, and SnapMirror replication. They want to migrate this shared storage layer to AWS with minimal re-architecture. Which AWS storage service should they choose?',
-      id: 'Sebuah perusahaan menjalankan workload campuran Linux, Windows, dan VMware di on-premises memakai array NetApp dan mengandalkan akses multiprotokol NFS, SMB, dan iSCSI bersamaan, instant cloning, serta replikasi SnapMirror. Mereka ingin memigrasikan lapisan storage bersama ini ke AWS dengan perubahan arsitektur minimal. Layanan storage AWS mana yang harus dipilih?'
+      en: 'An enterprise runs mixed Linux, Windows, and VMware workloads on premises and relies on simultaneous NFS, SMB, and iSCSI multiprotocol access, instant storage cloning, and SnapMirror replication. They want to migrate this shared storage layer to AWS with minimal re-architecture. Which AWS storage service should they choose?',
+      id: 'Sebuah perusahaan menjalankan workload campuran Linux, Windows, dan VMware di lokasi sendiri dan mengandalkan akses multiprotokol NFS, SMB, dan iSCSI bersamaan, instant cloning, serta replikasi SnapMirror. Mereka ingin memigrasikan lapisan storage bersama ini ke AWS dengan perubahan arsitektur minimal. Layanan storage AWS mana yang harus dipilih?'
     },
     options: [
       { en: 'Amazon EFS', id: 'Amazon EFS' },
       { en: 'Amazon FSx for NetApp ONTAP', id: 'Amazon FSx for NetApp ONTAP' },
       { en: 'Amazon FSx for OpenZFS', id: 'Amazon FSx for OpenZFS' },
-      { en: 'Amazon S3 Intelligent-Tiering', id: 'Amazon S3 Intelligent-Tiering' }
+      { en: 'Amazon FSx for Windows File Server', id: 'Amazon FSx for Windows File Server' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon FSx for NetApp ONTAP is the only AWS file service supporting simultaneous multiprotocol NFS, SMB, and iSCSI access along with native NetApp features like SnapMirror replication, deduplication, and instant FlexClone.',
-      id: 'Amazon FSx for NetApp ONTAP adalah satu-satunya layanan file AWS yang mendukung akses multiprotokol NFS, SMB, dan iSCSI bersamaan lengkap dengan fitur native NetApp seperti SnapMirror, deduplikasi, dan FlexClone.'
+      en: 'FSx for ONTAP serves NFS, SMB and iSCSI while preserving SnapMirror replication and FlexClone workflows.',
+      id: 'FSx for ONTAP melayani NFS, SMB dan iSCSI sambil mempertahankan alur replikasi SnapMirror dan FlexClone.'
     },
     wrong: [
-      { en: 'Amazon EFS only supports Linux NFS, not SMB, iSCSI, or SnapMirror.', id: 'Amazon EFS hanya mendukung Linux NFS, bukan SMB, iSCSI, atau SnapMirror.' },
+      { en: 'EFS provides NFS without SMB, iSCSI or SnapMirror.', id: 'EFS menyediakan NFS tanpa SMB, iSCSI atau SnapMirror.' },
       { en: '', id: '' },
       { en: 'FSx for OpenZFS supports NFS for Linux ZFS workloads, not SMB/iSCSI multiprotocol or NetApp SnapMirror.', id: 'FSx for OpenZFS mendukung NFS Linux ZFS, bukan multiprotokol SMB/iSCSI atau NetApp SnapMirror.' },
-      { en: 'S3 is object storage and does not expose NFS, SMB, or iSCSI block/file protocols.', id: 'S3 adalah object storage dan tidak menyediakan protokol file/block NFS, SMB, atau iSCSI.' }
+      { en: 'The Windows file service provides SMB but lacks the required iSCSI and SnapMirror features.', id: 'Layanan file Windows menyediakan SMB tanpa fitur iSCSI dan SnapMirror yang dibutuhkan.' }
     ],
     keywords: [
       ['simultaneous NFS, SMB, and iSCSI multiprotocol access', 'akses multiprotokol NFS, SMB, dan iSCSI bersamaan', 'Ciri khas Amazon FSx for NetApp ONTAP'],
       ['SnapMirror replication', 'replikasi SnapMirror', 'Pilih Amazon FSx for NetApp ONTAP']
     ],
     tip: {
-      en: 'Multiprotocol (NFS + SMB + iSCSI) or NetApp migration → Amazon FSx for NetApp ONTAP.',
-      id: 'Multiprotokol (NFS + SMB + iSCSI) atau migrasi NetApp → Amazon FSx for NetApp ONTAP.'
+      en: 'Check which storage service keeps SnapMirror available.',
+      id: 'Cek layanan storage yang tetap mendukung SnapMirror.'
     }
   },
   {
@@ -3511,8 +3511,8 @@ window.SAA_QUESTIONS = [
     task: '3.4',
     source: 'https://aws.amazon.com/global-accelerator/faqs/',
     q: {
-      en: 'A real-time multiplayer shooter game uses a custom UDP protocol to communicate with game server fleets in us-east-1, eu-west-1, and ap-southeast-1. Players in South America and Africa experience high jitter and packet loss traversing the public internet. Which AWS networking service routes UDP traffic onto the AWS global backbone at the nearest edge location with minimal jitter?',
-      id: 'Sebuah game shooter multiplayer real-time memakai protokol UDP kustom untuk berkomunikasi dengan armada server game di us-east-1, eu-west-1, dan ap-southeast-1. Pemain di Amerika Selatan dan Afrika mengalami jitter tinggi dan packet loss di internet publik. Layanan jaringan AWS mana yang merutekan trafik UDP ke backbone global AWS sejak lokasi edge terdekat dengan jitter minimal?'
+      en: 'A real-time multiplayer shooter game uses a custom UDP protocol to communicate with game server fleets in us-east-1, eu-west-1, and ap-southeast-1. Players in South America and Africa experience high jitter and packet loss traversing the public internet. Which AWS networking service routes UDP traffic onto the AWS backbone at the nearest edge location with minimal jitter?',
+      id: 'Sebuah game shooter multiplayer real-time memakai protokol UDP kustom untuk berkomunikasi dengan armada server game di us-east-1, eu-west-1, dan ap-southeast-1. Pemain di Amerika Selatan dan Afrika mengalami jitter tinggi dan packet loss di internet publik. Layanan jaringan AWS mana yang merutekan trafik UDP ke backbone AWS sejak lokasi edge terdekat dengan jitter minimal?'
     },
     options: [
       { en: 'Regional Network Load Balancers', id: 'Network Load Balancer Regional' },
@@ -3616,7 +3616,7 @@ window.SAA_QUESTIONS = [
     task: '3.5',
     source: 'https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html',
     q: {
-      en: 'An ad-tech company receives continuous JSON clickstream events and wants to deliver them into an Amazon S3 data lake in buffered batches, automatically converting the incoming JSON records into compressed Apache Parquet format with zero shard management or custom consumer servers. Which AWS service achieves this with the LEAST operational overhead?',
+      en: 'An ad-tech company receives continuous JSON clickstream events and wants to deliver them into an Amazon S3 data lake in buffered batches, automatically converting the incoming JSON records into compressed Apache Parquet with zero shard management or custom consumer servers. Which AWS service achieves this with the LEAST operational overhead?',
       id: 'Sebuah perusahaan ad-tech menerima event clickstream JSON berkelanjutan dan ingin mengirimnya ke data lake Amazon S3 secara batch dengan buffer, sekaligus otomatis mengonversi JSON masuk menjadi format Apache Parquet terkompresi tanpa mengelola shard atau server konsumer kustom. Layanan AWS mana yang mencapainya dengan beban operasional PALING kecil?'
     },
     options: [
@@ -4089,7 +4089,7 @@ window.SAA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'EC2 Instance Savings Plans lock you into one EC2 instance family in one Region and do NOT apply to Fargate or Lambda.', id: 'EC2 Instance Savings Plans mengikat ke satu famili EC2 di satu Region dan TIDAK berlaku untuk Fargate atau Lambda.' },
+      { en: 'EC2 Instance Savings Plans lock you into one EC2 family in one Region and do NOT apply to Fargate or Lambda.', id: 'EC2 Instance Savings Plans mengikat ke satu famili EC2 di satu Region dan TIDAK berlaku untuk Fargate atau Lambda.' },
       { en: 'Standard RIs lock you into m6i in us-east-1 and cannot apply to Fargate or Lambda.', id: 'Standard RI mengikat ke famili m6i di us-east-1 dan tidak berlaku untuk Fargate atau Lambda.' },
       { en: 'On-Demand Capacity Reservations guarantee AZ capacity at full On-Demand rates and provide zero discount.', id: 'On-Demand Capacity Reservations hanya menjamin kapasitas AZ dengan tarif On-Demand penuh tanpa diskon.' }
     ],
@@ -4108,7 +4108,7 @@ window.SAA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html',
     q: {
-      en: 'An ERP fleet will stay within one EC2 instance family and Region for three years, but sizes and operating systems may change. The team wants to commit to hourly spending in that family and Region for a higher potential discount than a Compute Savings Plan. Which option fits?',
+      en: 'An ERP fleet will stay within one EC2 family and Region for three years, but sizes and operating systems may change. The team wants to commit to hourly spending in that family and Region for a higher potential discount than a Compute Savings Plan. Which option fits?',
       id: 'Armada ERP tetap memakai satu famili instance EC2 dan satu Region selama tiga tahun, tapi ukuran dan sistem operasi bisa berubah. Tim ingin berkomitmen pada pengeluaran per jam di famili dan Region itu untuk potensi diskon lebih besar dari Compute Savings Plan. Opsi mana yang sesuai?'
     },
     options: [
@@ -4129,7 +4129,7 @@ window.SAA_QUESTIONS = [
       { en: 'Convertible reservations use exchanges rather than a Savings Plan.', id: 'Reservasi Convertible memakai pertukaran, bukan Savings Plan.' }
     ],
     keywords: [
-      ['one EC2 instance family', 'satu famili instance EC2', 'EC2 Instance Savings Plans'],
+      ['one EC2 family', 'satu famili instance EC2', 'EC2 Instance Savings Plans'],
       ['operating systems', 'sistem operasi', 'Tetap fleksibel']
     ],
     tip: {
@@ -4178,8 +4178,8 @@ window.SAA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html',
     q: {
-      en: 'A retail company expects a critical 10-day Black Friday event in a specific Availability Zone (us-east-1a) and wants to guarantee that 30 c7g.4xlarge EC2 instances will definitely be available in that AZ when the event starts, without committing to a 1-year or 3-year contract. Which EC2 capacity option should they reserve?',
-      id: 'Sebuah perusahaan ritel menghadapi acara Black Friday kritis selama 10 hari di Availability Zone tertentu (us-east-1a) dan ingin menjamin 30 instance EC2 c7g.4xlarge pasti tersedia di AZ tersebut saat acara dimulai, tanpa terikat kontrak 1 tahun atau 3 tahun. Opsi kapasitas EC2 mana yang harus dipesan?'
+      en: 'A retail company expects a critical 10-day Black Friday event in a specific Availability Zone (us-east-1a) and wants to guarantee that 30 c7g.4xlarge EC2 instances will definitely be available in that AZ when the event starts, without committing to a 1-year or 3-year contract. Which EC2 purchasing option fits?',
+      id: 'Sebuah perusahaan ritel menghadapi acara Black Friday kritis selama 10 hari di Availability Zone tertentu (us-east-1a) dan ingin menjamin 30 instance EC2 c7g.4xlarge pasti tersedia di AZ tersebut saat acara dimulai, tanpa terikat kontrak 1 tahun atau 3 tahun. Opsi pembelian EC2 mana yang sesuai?'
     },
     options: [
       { en: 'Regional Standard Reserved Instances', id: 'Regional Standard Reserved Instances' },
@@ -4353,8 +4353,8 @@ window.SAA_QUESTIONS = [
     task: '4.3',
     source: 'https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html',
     q: {
-      en: 'A company plans to replace Oracle with Aurora PostgreSQL to remove commercial license costs. Before estimating migration effort, it needs a managed assessment of schema objects and procedures that require manual conversion. Which capability should the team use?',
-      id: 'Perusahaan berencana mengganti Oracle dengan Aurora PostgreSQL untuk menghapus biaya lisensi komersial. Sebelum memperkirakan beban migrasi, tim butuh penilaian terkelola atas objek skema dan prosedur yang perlu dikonversi manual. Fitur mana yang sesuai?'
+      en: 'A company plans to replace Oracle with Aurora PostgreSQL to remove commercial license costs. Before estimating migration effort, it needs a managed assessment identifying tables and stored procedures that require manual changes. Which capability should the team use?',
+      id: 'Perusahaan berencana mengganti Oracle dengan Aurora PostgreSQL untuk menghapus biaya lisensi komersial. Sebelum memperkirakan beban migrasi, tim butuh penilaian terkelola untuk mengenali tabel dan stored procedure yang perlu diubah manual. Fitur mana yang sesuai?'
     },
     options: [
       { en: 'AWS DMS change data capture', id: 'AWS DMS change data capture' },
@@ -4375,7 +4375,7 @@ window.SAA_QUESTIONS = [
     ],
     keywords: [
       ['Oracle', 'Oracle', 'Ganti mesin'],
-      ['manual conversion', 'dikonversi manual', 'Periksa laporan']
+      ['manual changes', 'diubah manual', 'Periksa laporan']
     ],
     tip: {
       en: 'Estimate conversion effort before moving rows.',
@@ -4427,7 +4427,7 @@ window.SAA_QUESTIONS = [
       id: 'Tinjauan FinOps di AWS Cost Explorer menunjukkan biaya penyimpanan backup Amazon RDS berlipat ganda dalam setahun terakhir padahal ukuran database aktif tidak berubah. Investigasi menemukan developer membuat ratusan snapshot manual RDS sebelum deploy dan tidak pernah menghapusnya—termasuk snapshot dari database staging yang sudah dihapus. Langkah mana yang langsung mengurangi storage ini tanpa mengganggu recovery point wajib?'
     },
     options: [
-      { en: 'Review retention obligations and delete obsolete manual snapshots.', id: 'Tinjau syarat retensi dan hapus snapshot manual yang kedaluwarsa.' },
+      { en: 'Delete obsolete snapshots after checking retention rules.', id: 'Hapus snapshot yang tidak diperlukan setelah memeriksa aturan retensi.' },
       { en: 'Disable final snapshots for future staging deletions.', id: 'Nonaktifkan snapshot akhir untuk penghapusan staging mendatang.' },
       { en: 'Reduce automated backup retention on live databases.', id: 'Kurangi retensi backup otomatis database aktif.' },
       { en: 'Shorten retention on CloudWatch database logs and exports.', id: 'Persingkat retensi log dan ekspor database CloudWatch.' }
@@ -4463,7 +4463,7 @@ window.SAA_QUESTIONS = [
     },
     options: [
       { en: 'Increase the primary\'s provisioned IOPS.', id: 'Naikkan provisioned IOPS primary.' },
-      { en: 'Cache the shared results in ElastiCache with a 15-minute TTL.', id: 'Simpan hasil bersama di ElastiCache dengan TTL 15 menit.' },
+      { en: 'Cache the shared response in ElastiCache for 900 seconds.', id: 'Simpan respons bersama di ElastiCache selama 900 detik.' },
       { en: 'Pool connections to the primary with RDS Proxy.', id: 'Gabungkan koneksi ke primary lewat RDS Proxy.' },
       { en: 'Run a dedicated reporting replica for homepage traffic.', id: 'Jalankan replika laporan khusus trafik halaman utama.' }
     ],
@@ -4640,7 +4640,7 @@ window.SAA_QUESTIONS = [
       { en: 'Serve the PDFs and videos through an EC2 Auto Scaling group behind a Network Load Balancer.', id: 'Sajikan PDF dan video lewat EC2 Auto Scaling group di belakang Network Load Balancer.' },
       { en: 'Enable Amazon S3 Transfer Acceleration on the bucket for all student downloads.', id: 'Aktifkan Amazon S3 Transfer Acceleration pada bucket untuk semua unduhan siswa.' },
       { en: 'Replicate materials to several S3 Regions and serve directly from each bucket.', id: 'Replikasi materi ke beberapa Region S3 dan layani langsung dari tiap bucket.' },
-      { en: 'Cache course materials at CloudFront edge locations with S3 as origin.', id: 'Simpan materi di cache edge CloudFront dengan origin S3.' }
+      { en: 'Cache files at CloudFront edge locations with S3 as origin.', id: 'Simpan materi di cache edge CloudFront dengan origin S3.' }
     ],
     answer: 3,
     why: {
@@ -4739,11 +4739,11 @@ window.SAA_QUESTIONS = [
     source: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html',
     q: {
       en: 'A partner\'s retry loop caused a large Lambda bill behind an API Gateway REST API. Each partner already authenticates separately and sends a distinct API key. The team wants best-effort per-partner rate limits and monthly request quotas. What should it configure?',
-      id: 'Loop retry mitra menyebabkan tagihan Lambda besar di belakang REST API API Gateway. Tiap mitra sudah diautentikasi terpisah dan mengirim API key berbeda. Tim butuh batas laju per mitra dan kuota permintaan bulanan secara best effort. Apa yang perlu diatur?'
+      id: 'Loop retry mitra menyebabkan tagihan Lambda besar di balik REST API di API Gateway. Tiap mitra sudah diautentikasi terpisah dan mengirim API key berbeda. Tim butuh batas laju per mitra dan kuota permintaan bulanan secara best effort. Apa yang perlu diatur?'
     },
     options: [
       { en: 'An API Gateway stage throttle for all methods', id: 'Throttle stage API Gateway untuk semua metode' },
-      { en: 'An API Gateway usage plan associated with partner keys', id: 'Usage plan API Gateway yang terhubung ke key mitra' },
+      { en: 'An API Gateway usage plan linked to individual API keys', id: 'Usage plan API Gateway yang terhubung ke tiap API key' },
       { en: 'An AWS WAF rate-based rule grouped by client IP', id: 'Aturan berbasis laju AWS WAF per IP klien' },
       { en: 'Reserved concurrency on the backend Lambda function', id: 'Reserved concurrency di fungsi Lambda backend' }
     ],
@@ -4879,8 +4879,8 @@ window.SAA_QUESTIONS = [
     task: '2.2',
     source: 'https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html',
     q: {
-      en: 'A retailer must recover on-premises servers in AWS without redesigning its applications. It needs continuous block-level replication into a low-cost staging area and the ability to launch recovery instances for drills while production keeps running. Which service meets these requirements?',
-      id: 'Peritel perlu memulihkan server lokal di AWS tanpa mendesain ulang aplikasi. Tim perlu replikasi tingkat blok terus-menerus ke area penampungan murah dan kemampuan meluncurkan instance pemulihan untuk latihan saat produksi tetap berjalan. Layanan mana yang sesuai?'
+      en: 'A retailer must recover on-premises servers in AWS without redesigning its applications. It needs continuous block-level replication into a low-cost staging area and the ability to launch test instances for drills while production keeps running. Which service meets these requirements?',
+      id: 'Peritel perlu memulihkan server lokal di AWS tanpa mendesain ulang aplikasi. Tim perlu replikasi tingkat blok terus-menerus ke area penampungan murah dan kemampuan meluncurkan instance uji untuk latihan saat produksi tetap berjalan. Layanan mana yang sesuai?'
     },
     options: [
       { en: 'AWS Backup', id: 'AWS Backup' },
@@ -5234,8 +5234,8 @@ window.SAA_QUESTIONS = [
     source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html',
     select: 2,
     q: {
-      en: 'A law firm uses S3 Object Lock. Every document version needs a fixed minimum retention period. During litigation, selected versions must remain protected even after that period ends, until legal staff explicitly release them. Which controls should the firm combine? (Select TWO.)',
-      id: 'Firma hukum memakai S3 Object Lock. Setiap versi dokumen butuh masa retensi minimum tetap. Selama sengketa, versi tertentu harus tetap terlindungi setelah masa itu habis sampai tim hukum mencabut perlindungan secara eksplisit. Kontrol mana yang perlu digabungkan? (Pilih DUA.)'
+      en: 'A law firm uses S3 Object Lock. Every document version needs a fixed minimum period of protection. During litigation, selected versions must remain protected even after that period ends, until legal staff explicitly release them. Which controls should the firm combine? (Select TWO.)',
+      id: 'Firma hukum memakai S3 Object Lock. Setiap versi dokumen butuh masa perlindungan minimum tetap. Selama sengketa, versi tertentu harus tetap terlindungi setelah masa itu habis sampai tim hukum mencabut perlindungan secara eksplisit. Kontrol mana yang perlu digabungkan? (Pilih DUA.)'
     },
     options: [
       { en: 'Default retention for new versions', id: 'Retensi default untuk versi baru' },
@@ -5278,7 +5278,7 @@ window.SAA_QUESTIONS = [
     options: [
       { en: 'Include every column in the table.', id: 'Sertakan semua kolom tabel.' },
       { en: 'Exclude the country column from results.', id: 'Keluarkan kolom negara dari hasil.' },
-      { en: 'Filter rows by assigned country.', id: 'Gunakan ekspresi baris sesuai negara yang ditugaskan.' },
+      { en: 'Restrict rows to the assigned country.', id: 'Gunakan ekspresi baris sesuai negara yang ditugaskan.' },
       { en: 'Exclude the customer email column.', id: 'Keluarkan kolom email pelanggan.' },
       { en: 'Allow all rows in the shared table.', id: 'Izinkan semua baris di tabel bersama.' }
     ],
@@ -5386,13 +5386,13 @@ window.SAA_QUESTIONS = [
     source: 'https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html',
     select: 2,
     q: {
-      en: 'An application uses Amazon MQ for ActiveMQ. It must reconnect after losing the broker\'s AZ without an operator changing the client configuration. Which deployment and connection choices should the team make to support automatic failover? (Select TWO.)',
-      id: 'Aplikasi memakai Amazon MQ for ActiveMQ. Aplikasi harus terhubung kembali saat AZ broker gagal tanpa operator mengubah konfigurasi klien. Pilihan deployment dan koneksi mana yang mendukung failover otomatis? (Pilih DUA.)'
+      en: 'An application uses Amazon MQ for ActiveMQ. It must reconnect after losing the broker\'s AZ without an operator changing the client configuration. Which deployment and connection choices enable this behavior? (Select TWO.)',
+      id: 'Aplikasi memakai Amazon MQ for ActiveMQ. Aplikasi harus terhubung kembali saat AZ broker gagal tanpa operator mengubah konfigurasi klien. Pilihan deployment dan koneksi mana yang mendukung perilaku ini? (Pilih DUA.)'
     },
     options: [
       { en: 'Run one broker with EBS storage.', id: 'Jalankan satu broker dengan storage EBS.' },
       { en: 'Connect to the first wire endpoint only.', id: 'Hubungkan hanya ke endpoint protokol pertama.' },
-      { en: 'Deploy an active/standby broker pair.', id: 'Pasang pasangan broker active/standby.' },
+      { en: 'Deploy an active/standby pair across AZs.', id: 'Pasang pasangan broker active/standby lintas AZ.' },
       { en: 'Run one broker backed by Regional EFS.', id: 'Jalankan satu broker dengan EFS Regional.' },
       { en: 'Configure failover transport with both endpoints.', id: 'Atur failover transport dengan kedua endpoint.' }
     ],
@@ -5500,8 +5500,8 @@ window.SAA_QUESTIONS = [
     source: 'https://docs.aws.amazon.com/batch/latest/userguide/job_dependencies.html',
     select: 2,
     q: {
-      en: 'Two AWS Batch preprocessing jobs produce independent files. A merge job must wait until both succeed and must fail automatically if either prerequisite fails. The team will use native job dependencies. Which actions implement this design? (Select TWO.)',
-      id: 'Dua job praproses AWS Batch menghasilkan file terpisah. Job penggabungan harus menunggu keduanya sukses dan otomatis gagal bila salah satu prasyarat gagal. Tim memakai dependensi job bawaan. Tindakan mana yang menerapkan desain ini? (Pilih DUA.)'
+      en: 'Two AWS Batch preprocessing jobs produce independent files. A merge job must wait until both succeed and must fail automatically if either prerequisite fails. The team wants the scheduler to enforce both conditions. Which actions implement this design? (Select TWO.)',
+      id: 'Dua job praproses AWS Batch menghasilkan file terpisah. Job penggabungan harus menunggu keduanya sukses dan otomatis gagal bila salah satu prasyarat gagal. Tim ingin penjadwal menerapkan kedua syarat itu. Tindakan mana yang menerapkan desain ini? (Pilih DUA.)'
     },
     options: [
       { en: 'Capture both preprocessing job IDs after submission.', id: 'Catat kedua ID job praproses setelah dikirim.' },
