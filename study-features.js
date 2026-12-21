@@ -77,6 +77,25 @@
     return positions.map(function (pos) { return LETTERS[pos] || '?'; }).join(', ');
   }
 
+  /* Views re-render with innerHTML. Re-focus the matching control afterwards so
+     keyboard and screen-reader users keep their place. */
+  function setHtmlKeepFocus(container, html) {
+    var active = document.activeElement;
+    var selector = '';
+    if (active && active !== container && container.contains(active)) {
+      for (var i = 0; i < active.attributes.length; i++) {
+        var at = active.attributes[i];
+        if (/^data-(?:sim|bt)-/.test(at.name)) {
+          selector += '[' + at.name + '="' + String(at.value).replace(/["\\]/g, '\\$&') + '"]';
+        }
+      }
+    }
+    container.innerHTML = html;
+    if (!selector) return;
+    var next = container.querySelector(selector);
+    if (next && !next.disabled) next.focus({ preventScroll: true });
+  }
+
   function formatDuration(ms) {
     var sec = Math.max(0, Math.ceil(ms / 1000));
     var m = Math.floor(sec / 60);
@@ -576,7 +595,12 @@
           '</div>';
       }
 
-      container.innerHTML =
+      var gridEl = container.querySelector('.sim-grid-wrap');
+      var gridOpen = gridEl ? gridEl.open : true;
+      var shownCard = container.querySelector('[data-sim-idx]');
+      var movedQuestion = Boolean(shownCard) && shownCard.getAttribute('data-sim-idx') !== String(idx);
+
+      setHtmlKeepFocus(container,
         '<div class="study-content study-content-wide sim-active">' +
           '<div class="sim-topbar">' +
             '<div class="sim-topbar-left">' +
@@ -611,7 +635,7 @@
               '<button type="button" class="study-btn primary" data-sim-next' + (idx === act.itemIds.length - 1 ? ' disabled' : '') + '>Berikutnya →</button>' +
             '</div>' +
           '</div>' +
-          '<details class="sim-grid-wrap" open>' +
+          '<details class="sim-grid-wrap"' + (gridOpen ? ' open' : '') + '>' +
             '<summary class="sim-grid-summary">Peta nomor soal (' + answeredCount + '/' + act.itemIds.length + ' terjawab' + (flaggedCount ? ', ' + flaggedCount + ' ditandai' : '') + ')</summary>' +
             '<div class="sim-grid-legend">' +
               '<span><i class="sim-dot is-answered"></i> Terjawab</span>' +
@@ -620,7 +644,14 @@
             '</div>' +
             '<div class="sim-grid" role="navigation" aria-label="Peta nomor soal simulasi">' + navButtons + '</div>' +
           '</details>' +
-        '</div>';
+        '</div>');
+
+      if (movedQuestion) {
+        var stemEl = container.querySelector('.q-stem');
+        if (stemEl) stemEl.focus({ preventScroll: true });
+        var cardEl = container.querySelector('.sim-card');
+        if (cardEl && cardEl.getBoundingClientRect().top < 0) cardEl.scrollIntoView({ block: 'start' });
+      }
     }
 
     function renderResult(act) {
@@ -1600,6 +1631,8 @@
   /* =========================================================
      BEDA TIPIS (#beda-tipis)
      ========================================================= */
+  var BT_OPTION_ORDERS = [[2, 0, 1], [1, 2, 0], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
+
   function initBedaTipisView(opts) {
     var container = opts.container;
     var track = opts.track;
@@ -1657,9 +1690,14 @@
         var revealed = Boolean(saved.revealed);
         var aCorrect = saved.a === pair.caseA.answer;
         var bCorrect = saved.b === pair.caseB.answer;
+        // Vary option and case order per pair (stable across renders) so position never gives the answer away
+        var seed = parseInt(String(pair.id).replace(/\D/g, ''), 10) || 0;
+        var optOrder = BT_OPTION_ORDERS[seed % BT_OPTION_ORDERS.length];
+        var swapCases = seed % 4 < 2;
 
         function renderCaseBox(label, caseKey, chosenVal, isCorrect) {
-          var optsHtml = pair.options.map(function (optText, oi) {
+          var optsHtml = optOrder.map(function (oi) {
+            var optText = pair.options[oi];
             var isPicked = chosenVal === oi;
             var isKey = pair[caseKey].answer === oi;
             var cls = 'bt-opt-btn';
@@ -1693,8 +1731,9 @@
             (revealed ? '<button type="button" class="kem-mini-btn" data-bt-reset="' + esc(pair.id) + '">Coba lagi</button>' : '') +
           '</header>' +
           '<div class="bt-grid">' +
-            renderCaseBox('Kasus A', 'caseA', saved.a, aCorrect) +
-            renderCaseBox('Kasus B', 'caseB', saved.b, bCorrect) +
+            (swapCases
+              ? renderCaseBox('Kasus A', 'caseB', saved.b, bCorrect) + renderCaseBox('Kasus B', 'caseA', saved.a, aCorrect)
+              : renderCaseBox('Kasus A', 'caseA', saved.a, aCorrect) + renderCaseBox('Kasus B', 'caseB', saved.b, bCorrect)) +
           '</div>' +
           (revealed
             ? '<div class="bt-reveal-foot" aria-live="polite">' +
@@ -1706,7 +1745,7 @@
         '</article>';
       }).join('');
 
-      container.innerHTML =
+      setHtmlKeepFocus(container,
         '<div class="study-content study-content-wide">' +
           '<header class="bt-head">' +
             '<p class="study-kicker">Beda tipis · ' + esc(data.code) + '</p>' +
@@ -1715,7 +1754,7 @@
           '</header>' +
           '<div class="sim-filter-tabs bt-filters" role="group" aria-label="Filter bab beda tipis">' + babButtons + '</div>' +
           '<div class="bt-list">' + cardsHtml + '</div>' +
-        '</div>';
+        '</div>');
     }
 
     container.addEventListener('click', function (e) {
