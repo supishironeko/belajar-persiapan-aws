@@ -75,10 +75,10 @@ const PRESETS = {
     label: 'DEA-C01',
     file: 'tracks/dea-c01-questions.js',
     global: 'DEA_QUESTIONS',
-    minTotal: 130,
-    minTask: 4,
+    minTotal: 160,
+    minTask: 5,
     maxAnswerDiff: 2,
-    domainMins: { 1: 44, 2: 34, 3: 29, 4: 23 },
+    domainMins: { 1: 54, 2: 42, 3: 35, 4: 29 },
     tasks: [
       '1.1', '1.2', '1.3', '1.4',
       '2.1', '2.2', '2.3', '2.4',
