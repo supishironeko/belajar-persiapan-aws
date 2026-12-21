@@ -1,14 +1,22 @@
 # AWS Certified Solutions Architect - Associate (SAA-C03): Exam Topics
 
-Sumber: official study guide (dari pengguna) + bobot domain dari exam guide resmi AWS
-(https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html).
+Mengacu pada [panduan ujian AWS](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) dan [revisi 1.1 tanggal 29 Oktober 2026](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-revisions.html). [Ujian SAA-C03](https://aws.amazon.com/certification/certified-solutions-architect-associate/) berlangsung 130 menit. Dari 65 soal, 50 dinilai dan 15 tidak dinilai. Skor lulus 720 pada skala 100–1000.
 
-| Domain | Bobot |
-|---|---|
-| 1. Design Secure Architectures | 30% |
-| 2. Design Resilient Architectures | 26% |
-| 3. Design High-Performing Architectures | 24% |
-| 4. Design Cost-Optimized Architectures | 20% |
+Bank latihan situs ini berisi **160 soal orisinal EN/ID**. Ada 148 soal dengan satu jawaban dan 12 soal Pilih dua. Untuk Pilih dua, kedua jawaban harus benar. Kolom terakhir menunjukkan pembagian 50 soal yang dinilai dalam simulasi situs.
+
+| Domain | Bobot | Latihan | Dinilai dalam simulasi |
+|---|---:|---:|---:|
+| 1. Design Secure Architectures | 30% | 48 | 15 |
+| 2. Design Resilient Architectures | 26% | 42 | 13 |
+| 3. Design High-Performing Architectures | 24% | 38 | 12 |
+| 4. Design Cost-Optimized Architectures | 20% | 32 | 10 |
+
+## Cara meninjau skenario
+
+- **Akses dan data.** Bedakan portofolio Service Catalog dari izin IAM. Jika hanya browser yang gagal, periksa CORS dan izin objek secara terpisah. Untuk koneksi IPv6 keluar saja, cari egress-only internet gateway. Perhatikan lokasi endpoint Network Firewall dan perbedaan retensi Object Lock dengan legal hold.
+- **Ketahanan.** Cek apa yang sudah berjalan sebelum failover. Bandingkan replikasi blok Elastic Disaster Recovery, pasangan broker Amazon MQ dan penelusuran permintaan dengan X-Ray. Untuk API terkelola, tentukan bentuk masukan dan keluaran sebelum memilih Comprehend, Polly, Rekognition, Textract atau Transcribe.
+- **Performa.** Bedakan dependensi job Batch, cluster Spark di EMR dan kebutuhan compute lokal di Outposts. Periksa pola traversal Neptune, kompatibilitas driver DocumentDB, izin Lake Formation, konektor AppFlow dan pilihan kapasitas MSK.
+- **Biaya.** Pisahkan aktivasi cost allocation tags dari ekspor CUR. Bandingkan biaya gateway NAT dan pengelolaan NAT instance. Untuk hibernasi EC2, cek dukungan instance dan ruang di volume root terenkripsi.
 
 ## Domain 1: Design Secure Architectures
 
@@ -277,23 +285,34 @@ Skills in:
 - Selecting an appropriate throttling strategy
 - Selecting the appropriate bandwidth allocation for a network device (for example, a single VPN compared with multiple VPNs, Direct Connect speed)
 
-## Techniques & products
+## Layanan dan batas cakupan
+
+Gunakan [daftar dalam cakupan](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html) dan [daftar di luar cakupan](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-out-of-scope-services.html) untuk memeriksa nama layanan. Daftar AWS tidak lengkap. AppSync dan Elastic Disaster Recovery dipakai sebagai contoh penerapan keterampilan API dan pemulihan bencana.
+
+Beberapa nama di panduan lama atau daftar cakupan perlu dibaca bersama [status layanan AWS](https://docs.aws.amazon.com/general/latest/gr/service-lifecycle.html). Kamus menandai 15 layanan atau fitur dengan status khusus.
+
+- [Maintenance](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html) menutup akses pelanggan baru untuk Simple AD, Audit Manager, Application Discovery Service, Migration Hub, FSx File Gateway, Kendra, Forecast dan Fraud Detector. [Data Pipeline](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html) juga tidak menerima pelanggan baru.
+- [Data Exchange](https://docs.aws.amazon.com/general/latest/gr/sunset_services.html) dijadwalkan berakhir pada 28 Februari 2028.
+- [Daftar penghentian layanan](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) mencakup QLDB, Proton, Pinpoint dan Elastic Transcoder. AWS telah menghapus Elastic Transcoder dari daftar dalam cakupan.
+- Pelanggan baru tidak bisa memesan Snowball Edge. Daftar penghentian mencatat 12 November 2025, sedangkan [panduan Snowball](https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html) menyebut pelanggan lama tidak terdampak. Bank soal tidak memakai Snowball sebagai pilihan.
+
+### Layanan untuk latihan desain baru
 
 Topik: Compute, Cost management, Database, Disaster recovery, High performance, Management and governance, Microservices and component delivery, Migration and data transfer, Networking, connectivity, and content delivery, Resiliency, Security, Serverless and event-driven design principles, Storage.
 
-- **Analytics:** Amazon Athena, AWS Data Exchange, AWS Data Pipeline, Amazon EMR, AWS Glue, Amazon Kinesis, AWS Lake Formation, Amazon MSK, Amazon OpenSearch Service, Amazon QuickSight, Amazon Redshift
-- **Application integration:** Amazon AppFlow, AWS AppSync, Amazon EventBridge, Amazon MQ, Amazon SNS, Amazon SQS, AWS Step Functions
+- **Analytics:** Amazon Athena, Amazon EMR, AWS Glue, Amazon Kinesis, AWS Lake Formation, Amazon MSK, Amazon OpenSearch Service, Amazon Quick, Amazon Redshift
+- **Application integration:** Amazon AppFlow, Amazon EventBridge, Amazon MQ, Amazon SNS, Amazon SQS, AWS Step Functions
 - **Cost management:** AWS Budgets, AWS Cost and Usage Report, AWS Cost Explorer, Savings Plans
 - **Compute:** AWS Batch, Amazon EC2, Amazon EC2 Auto Scaling, AWS Elastic Beanstalk, AWS Outposts, AWS Serverless Application Repository, VMware Cloud on AWS, AWS Wavelength
 - **Containers:** Amazon ECS Anywhere, Amazon EKS Anywhere, Amazon EKS Distro, Amazon ECR, Amazon ECS, Amazon EKS
-- **Database:** Amazon Aurora, Amazon Aurora Serverless, Amazon DocumentDB (with MongoDB compatibility), Amazon DynamoDB, Amazon ElastiCache, Amazon Keyspaces (for Apache Cassandra), Amazon Neptune, Amazon QLDB, Amazon RDS
+- **Database:** Amazon Aurora, Amazon Aurora Serverless, Amazon DocumentDB (with MongoDB compatibility), Amazon DynamoDB, Amazon ElastiCache, Amazon Keyspaces (for Apache Cassandra), Amazon Neptune, Amazon RDS
 - **Developer tools:** AWS X-Ray
-- **Front-end web and mobile:** AWS Amplify, Amazon API Gateway, AWS Device Farm, Amazon Pinpoint
-- **Machine learning:** Amazon Comprehend, Amazon Forecast, Amazon Fraud Detector, Amazon Kendra, Amazon Lex, Amazon Polly, Amazon Rekognition, Amazon SageMaker, Amazon Textract, Amazon Transcribe, Amazon Translate
-- **Management and governance:** AWS Auto Scaling, AWS CloudFormation, AWS CloudTrail, Amazon CloudWatch, AWS CLI, AWS Compute Optimizer, AWS Config, AWS Control Tower, AWS Health Dashboard, AWS License Manager, Amazon Managed Grafana, Amazon Managed Service for Prometheus, AWS Management Console, AWS Organizations, AWS Proton, AWS Service Catalog, AWS Systems Manager, AWS Trusted Advisor, AWS Well-Architected Tool
-- **Media services:** Amazon Elastic Transcoder, Amazon Kinesis Video Streams
-- **Migration and transfer:** AWS Application Discovery Service, AWS Application Migration Service, AWS DMS, AWS DataSync, AWS Migration Hub, AWS Snow Family, AWS Transfer Family
+- **Front-end web and mobile:** AWS Amplify, Amazon API Gateway, AWS Device Farm
+- **Machine learning:** Amazon Comprehend, Amazon Lex, Amazon Polly, Amazon Rekognition, Amazon SageMaker AI, Amazon Textract, Amazon Transcribe, Amazon Translate
+- **Management and governance:** AWS Auto Scaling, AWS CloudFormation, AWS CloudTrail, Amazon CloudWatch, AWS CLI, AWS Compute Optimizer, AWS Config, AWS Control Tower, AWS Health Dashboard, AWS License Manager, Amazon Managed Grafana, Amazon Managed Service for Prometheus, AWS Management Console, AWS Organizations, AWS Service Catalog, AWS Systems Manager, AWS Well-Architected Tool
+- **Media services:** Amazon Kinesis Video Streams
+- **Migration and transfer:** AWS Application Migration Service, AWS DMS, AWS DataSync, AWS Transfer Family
 - **Networking and content delivery:** AWS Client VPN, Amazon CloudFront, AWS Direct Connect, ELB, AWS Global Accelerator, AWS PrivateLink, Amazon Route 53, AWS Site-to-Site VPN, AWS Transit Gateway, Amazon VPC
-- **Security, identity, and compliance:** AWS Artifact, AWS Audit Manager, AWS Certificate Manager (ACM), AWS CloudHSM, Amazon Cognito, Amazon Detective, AWS Directory Service, AWS Firewall Manager, Amazon GuardDuty, AWS IAM Identity Center, AWS IAM, Amazon Inspector, AWS KMS, Amazon Macie, AWS Network Firewall, AWS RAM, AWS Secrets Manager, AWS Security Hub, AWS Shield, AWS WAF
+- **Security, identity, and compliance:** AWS Artifact, AWS Certificate Manager (ACM), AWS CloudHSM, Amazon Cognito, Amazon Detective, AWS Directory Service, AWS Firewall Manager, Amazon GuardDuty, AWS IAM Identity Center, AWS IAM, Amazon Inspector, AWS KMS, Amazon Macie, AWS Network Firewall, AWS RAM, AWS Secrets Manager, AWS Security Hub, AWS Shield, AWS WAF
 - **Serverless:** AWS Fargate, AWS Lambda
 - **Storage:** AWS Backup, Amazon EBS, Amazon EFS, Amazon FSx, Amazon S3, Amazon S3 Glacier, AWS Storage Gateway

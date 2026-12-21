@@ -60,10 +60,10 @@ const PRESETS = {
     label: 'SAA-C03',
     file: 'tracks/saa-c03-questions.js',
     global: 'SAA_QUESTIONS',
-    minTotal: 130,
+    minTotal: 160,
     minTask: 5,
     maxAnswerDiff: 2,
-    domainMins: { 1: 39, 2: 34, 3: 31, 4: 26 },
+    domainMins: { 1: 48, 2: 42, 3: 38, 4: 32 },
     tasks: [
       '1.1', '1.2', '1.3',
       '2.1', '2.2',
