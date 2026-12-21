@@ -169,7 +169,7 @@ const EXAM_CONFIGS = {
   dva: studyExam('dva', { 1: 30, 2: 26, 3: 22, 4: 22 }),
   soa: studyExam('soa', { 1: 22, 2: 22, 3: 22, 4: 16, 5: 18 }),
   dea: studyExam('dea', { 1: 34, 2: 26, 3: 22, 4: 18 }),
-  aib: studyExam('aib', { 1: 24, 2: 28, 3: 24, 4: 24 }, { minStem: 20, maxStem: 55, maxOption: 22 }),
+  aib: studyExam('aib', { 1: 24, 2: 28, 3: 24, 4: 24 }, { minStem: 20, maxStem: 60, maxOption: 22, businessAmounts: true }),
   ans: studyExam('ans', { 1: 30, 2: 26, 3: 20, 4: 24 }, { minStem: 40, maxStem: 130, maxOption: 45 }),
   aif: {
     domainWeights: { 1: 20, 2: 24, 3: 28, 4: 14, 5: 14 },
@@ -332,7 +332,8 @@ function checkStyle(questions, options = {}) {
     });
     if (strict) {
       const fields = [qEn, qId, ...opts.flatMap(o => [o?.en, o?.id])];
-      if (fields.some(text => /(?:\$|\bUSD|\bRp)\s*\d/i.test(text))) {
+      // ROI cases in AIB need business amounts; AWS prices stay out because they change.
+      if (!cfg.businessAmounts && fields.some(text => /(?:\$|\bUSD|\bRp)\s*\d/i.test(text))) {
         pushStyleError('price', id, 'Keep price amounts out of stems and options');
       }
       if (opts.some(o => /\b(because|which avoids)\b/i.test(o?.en) || /\bkarena\b/i.test(o?.id))) {
