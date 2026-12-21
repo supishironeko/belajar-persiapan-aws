@@ -4669,6 +4669,286 @@ window.CLF_QUESTIONS = [
     }
   },
   {
+    id: 'cg-06',
+    domain: 2,
+    task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
+    q: {
+      en: 'Under the AWS shared responsibility model, for which service must the customer patch the underlying operating system?',
+      id: 'Dalam model tanggung jawab bersama AWS, untuk layanan mana pelanggan wajib menambal sistem operasi di bawahnya?'
+    },
+    options: [
+      { en: 'Amazon RDS', id: 'Amazon RDS' },
+      { en: 'Amazon EC2', id: 'Amazon EC2' },
+      { en: 'AWS Lambda', id: 'AWS Lambda' },
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon EC2 is an Infrastructure as a Service offering where the customer manages and patches the guest operating system, whereas AWS manages the underlying operating system for Amazon RDS, AWS Lambda, and Amazon DynamoDB.',
+      id: 'Amazon EC2 adalah layanan infrastruktur di mana pelanggan mengelola dan menambal guest OS, sedangkan AWS mengelola sistem operasi di balik Amazon RDS, AWS Lambda, dan Amazon DynamoDB.'
+    },
+    wrong: [
+      { en: 'For Amazon RDS, AWS manages and patches the underlying database host operating system.', id: 'Pada Amazon RDS, AWS mengelola dan menambal sistem operasi host database di bawahnya.' },
+      { en: '', id: '' },
+      { en: 'For AWS Lambda, AWS manages and patches the underlying execution host operating system and managed runtimes.', id: 'Pada AWS Lambda, AWS mengelola dan menambal sistem operasi host eksekusi serta runtime terkelola.' },
+      { en: 'Amazon DynamoDB is a fully managed abstract service where AWS operates the entire underlying server and OS layer.', id: 'Amazon DynamoDB adalah layanan abstrak terkelola penuh sehingga seluruh server dan OS di bawahnya dikelola AWS.' }
+    ],
+    keywords: [
+      ['shared responsibility model', 'model tanggung jawab bersama', 'Tanggung jawab bergantung pada jenis layanan'],
+      ['customer patch the underlying operating system', 'pelanggan wajib menambal sistem operasi', 'Guest OS dikelola pelanggan -> Amazon EC2']
+    ],
+    tip: {
+      en: 'Customer patches guest OS -> Amazon EC2 | AWS patches underlying host OS -> Amazon RDS, AWS Lambda, Amazon DynamoDB',
+      id: 'Pelanggan tambal guest OS -> Amazon EC2 | AWS tambal OS host di bawahnya -> Amazon RDS, AWS Lambda, Amazon DynamoDB'
+    }
+  },
+  {
+    id: 'cg-07',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html',
+    q: {
+      en: 'A company migrates a self-managed database on Amazon EC2 to Amazon RDS. Which security task remains the customer\'s responsibility after the migration?',
+      id: 'Sebuah perusahaan memigrasikan database yang dikelola sendiri di Amazon EC2 ke Amazon RDS. Tugas keamanan mana yang tetap menjadi tanggung jawab pelanggan setelah migrasi?'
+    },
+    options: [
+      { en: 'Patching the underlying database operating system', id: 'Menambal sistem operasi database di bawahnya' },
+      { en: 'Replacing failed physical storage drives in the facility', id: 'Mengganti drive penyimpanan fisik yang rusak di fasilitas' },
+      { en: 'Managing database user accounts and access permissions', id: 'Mengelola akun pengguna database dan izin akses' },
+      { en: 'Securing the physical data center network hardware', id: 'Mengamankan perangkat keras jaringan fisik data center' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Moving from Amazon EC2 to Amazon RDS offloads OS patching and underlying server maintenance to AWS, while the customer remains responsible for database user accounts, schemas, encryption settings, and access permissions.',
+      id: 'Pindah dari Amazon EC2 ke Amazon RDS memindahkan penambalan OS dan perawatan server ke AWS, tetapi pelanggan tetap bertanggung jawab atas akun pengguna database, skema, pengaturan enkripsi, dan izin akses.'
+    },
+    wrong: [
+      { en: 'Patching the underlying host operating system shifts from the customer to AWS when moving to Amazon RDS.', id: 'Menambal sistem operasi host berpindah dari pelanggan ke AWS saat beralih ke Amazon RDS.' },
+      { en: 'Replacing failed physical drives in AWS data centers is always AWS\'s responsibility.', id: 'Mengganti drive fisik yang rusak di data center AWS selalu menjadi tanggung jawab AWS.' },
+      { en: '', id: '' },
+      { en: 'Securing physical data center network hardware belongs to AWS under Security of the Cloud.', id: 'Mengamankan perangkat keras jaringan fisik data center adalah tanggung jawab AWS (Security of the Cloud).' }
+    ],
+    keywords: [
+      ['self-managed database on Amazon EC2 to Amazon RDS', 'database dikelola sendiri di EC2 ke RDS', 'OS pindah ke AWS, data & akses tetap milik pelanggan'],
+      ['remains the customer\'s responsibility', 'tetap menjadi tanggung jawab pelanggan', 'Akun user & izin database -> tetap tugas pelanggan']
+    ],
+    tip: {
+      en: 'EC2 -> RDS offloads OS patching to AWS; customer still controls database users, data, and access permissions',
+      id: 'EC2 -> RDS memindahkan tambal OS ke AWS; pelanggan tetap mengatur user database, data, dan izin akses'
+    }
+  },
+  {
+    id: 'cg-08',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html',
+    q: {
+      en: 'What is the primary purpose of encryption in transit compared with encryption at rest?',
+      id: 'Apa tujuan utama enkripsi in transit dibandingkan dengan enkripsi at rest?'
+    },
+    options: [
+      { en: 'Protecting stored data written to volumes and object buckets', id: 'Melindungi data tersimpan yang ditulis ke volume dan bucket objek' },
+      { en: 'Rotating cryptographic keys stored in a hardware security module', id: 'Memutar kunci kriptografi yang tersimpan di hardware security module' },
+      { en: 'Verifying user identity before allowing access to a resource', id: 'Memverifikasi identitas pengguna sebelum mengizinkan akses ke resource' },
+      { en: 'Protecting data while it moves between clients and services', id: 'Melindungi data saat berpindah antara klien dan layanan' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Encryption in transit protects data using protocols such as TLS while it travels across networks between clients and services, whereas encryption at rest protects data persisted on storage media.',
+      id: 'Enkripsi in transit melindungi data memakai protokol seperti TLS saat melintasi jaringan antara klien dan layanan, sedangkan enkripsi at rest melindungi data yang tersimpan di media penyimpanan.'
+    },
+    wrong: [
+      { en: 'Protecting stored data on volumes and object buckets describes encryption at rest, not encryption in transit.', id: 'Melindungi data tersimpan pada volume dan bucket objek adalah enkripsi at rest, bukan in transit.' },
+      { en: 'Rotating cryptographic keys is a key-management practice rather than the definition of encryption in transit.', id: 'Memutar kunci kriptografi adalah praktik manajemen kunci, bukan definisi enkripsi in transit.' },
+      { en: 'Verifying user identity describes authentication rather than protecting network traffic with encryption.', id: 'Memverifikasi identitas pengguna adalah autentikasi, bukan enkripsi data yang melintasi jaringan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['encryption in transit', 'enkripsi in transit', 'Lindungi data yang sedang bergerak di jaringan'],
+      ['compared with encryption at rest', 'dibandingkan enkripsi at rest', 'At rest = tersimpan di disk/bucket; in transit = saat dikirim']
+    ],
+    tip: {
+      en: 'Data moving over a network -> Encryption in transit (TLS) | Data stored on disk/buckets -> Encryption at rest',
+      id: 'Data melintasi jaringan -> Encryption in transit (TLS) | Data tersimpan di disk/bucket -> Encryption at rest'
+    }
+  },
+  {
+    id: 'cg-09',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html',
+    q: {
+      en: 'Which AWS service monitors operational metrics such as CPU utilization and triggers automated alarms when thresholds are crossed?',
+      id: 'Layanan AWS mana yang memantau metrik operasional seperti utilisasi CPU dan memicu alarm otomatis saat ambang batas terlewati?'
+    },
+    options: [
+      { en: 'Amazon CloudWatch', id: 'Amazon CloudWatch' },
+      { en: 'AWS CloudTrail', id: 'AWS CloudTrail' },
+      { en: 'AWS Config', id: 'AWS Config' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon CloudWatch collects operational metrics, logs, and events from AWS resources and triggers automated alarms or actions when metrics cross defined thresholds.',
+      id: 'Amazon CloudWatch mengumpulkan metrik operasional, log, dan event dari resource AWS lalu memicu alarm atau tindakan otomatis saat metrik melewati ambang batas.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS CloudTrail records API calls and account governance activity rather than monitoring CPU metrics or triggering metric alarms.', id: 'AWS CloudTrail mencatat panggilan API dan aktivitas akun, bukan memantau metrik CPU atau alarm ambang batas.' },
+      { en: 'AWS Config tracks resource configuration history and evaluates compliance rules rather than real-time performance metrics.', id: 'AWS Config melacak riwayat konfigurasi resource dan aturan kepatuhan, bukan metrik performa real-time.' },
+      { en: 'AWS Trusted Advisor inspects accounts for best-practice recommendations rather than collecting continuous CPU metrics and firing threshold alarms.', id: 'AWS Trusted Advisor memberi rekomendasi best practice akun, bukan memantau metrik CPU secara kontinu dan memicu alarm.' }
+    ],
+    keywords: [
+      ['monitors operational metrics such as CPU utilization', 'memantau metrik operasional seperti utilisasi CPU', 'Metrik performa -> Amazon CloudWatch'],
+      ['triggers automated alarms', 'memicu alarm otomatis', 'Alarm ambang batas -> Amazon CloudWatch']
+    ],
+    tip: {
+      en: 'Metrics, logs & threshold alarms -> CloudWatch | Who called APIs -> CloudTrail | Resource config history -> AWS Config',
+      id: 'Metrik, log & alarm -> CloudWatch | Siapa panggil API -> CloudTrail | Riwayat konfigurasi -> AWS Config'
+    }
+  },
+  {
+    id: 'cg-10',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html',
+    q: {
+      en: 'An auditor in a security AWS account needs temporary read-only access to logs in a separate production account. Which IAM feature follows best practices without creating duplicate users?',
+      id: 'Seorang auditor di akun AWS keamanan membutuhkan akses baca sementara ke log di akun produksi terpisah. Fitur IAM mana yang sesuai best practice tanpa membuat pengguna duplikat?'
+    },
+    options: [
+      { en: 'Long-term IAM access keys shared with the auditor', id: 'Access key IAM jangka panjang yang dibagikan ke auditor' },
+      { en: 'An IAM role assumed across AWS accounts', id: 'IAM role yang di-assume lintas akun AWS' },
+      { en: 'A shared IAM user group created in production', id: 'Grup pengguna IAM bersama yang dibuat di akun produksi' },
+      { en: 'The production account root user credentials', id: 'Kredensial root user milik akun produksi' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Creating a cross-account IAM role with read-only permissions lets the auditor in the security account assume the role and obtain temporary credentials without creating duplicate IAM users or sharing static keys.',
+      id: 'Membuat IAM role lintas akun dengan izin baca saja memungkinkan auditor dari akun keamanan mengambil role tersebut dengan kredensial sementara tanpa membuat user IAM duplikat atau berbagi kunci statis.'
+    },
+    wrong: [
+      { en: 'Sharing long-term IAM access keys increases exposure risk and goes against AWS security best practices.', id: 'Membagikan access key IAM jangka panjang meningkatkan risiko kebocoran dan bertentangan dengan best practice keamanan AWS.' },
+      { en: '', id: '' },
+      { en: 'An IAM user group only organizes IAM users inside the same account and would still require creating duplicate users in production.', id: 'Grup user IAM hanya mengelompokkan user di dalam akun yang sama sehingga tetap butuh membuat user baru di akun produksi.' },
+      { en: 'The account root user has unrestricted privileges and must never be shared for auditing or routine access.', id: 'Root user akun memiliki izin penuh tanpa batas dan tidak boleh dibagikan untuk audit atau akses harian.' }
+    ],
+    keywords: [
+      ['temporary read-only access to logs in a separate production account', 'akses baca sementara di akun produksi terpisah', 'Akses sementara lintas akun -> Cross-account IAM role'],
+      ['without creating duplicate users', 'tanpa membuat pengguna duplikat', 'Assume role tanpa bikin IAM user baru']
+    ],
+    tip: {
+      en: 'Temporary access across AWS accounts without duplicate users -> Cross-account IAM role',
+      id: 'Akses sementara lintas akun AWS tanpa user duplikat -> IAM role lintas akun'
+    }
+  },
+  {
+    id: 'cg-11',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html',
+    q: {
+      en: 'A company wants employees to sign in to AWS using existing corporate directory credentials and receive temporary access instead of managing separate IAM users. Which concept supports this?',
+      id: 'Sebuah perusahaan ingin karyawan masuk ke AWS memakai kredensial direktori korporat yang sudah ada dan mendapat akses sementara daripada mengelola IAM user terpisah. Konsep mana yang mendukung hal ini?'
+    },
+    options: [
+      { en: 'Static access key rotation', id: 'Rotasi access key statis' },
+      { en: 'Multi-factor authentication', id: 'Multi-factor authentication' },
+      { en: 'Password policy enforcement', id: 'Penerapan kebijakan kata sandi' },
+      { en: 'Identity federation', id: 'Identity federation' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Identity federation lets AWS trust an external identity provider such as a corporate directory so employees sign in with existing credentials and receive temporary AWS permissions without separate IAM users.',
+      id: 'Identity federation memungkinkan AWS memercayai penyedia identitas eksternal seperti direktori korporat agar karyawan masuk dengan kredensial yang ada dan memperoleh izin sementara tanpa IAM user terpisah.'
+    },
+    wrong: [
+      { en: 'Static access key rotation replaces long-term IAM user keys periodically rather than authenticating users from a corporate directory.', id: 'Rotasi access key statis mengganti kunci IAM user secara berkala, bukan autentikasi dari direktori korporat.' },
+      { en: 'Multi-factor authentication adds a second verification step at sign-in but does not eliminate managing separate IAM users.', id: 'Multi-factor authentication menambah langkah verifikasi kedua saat login, tetapi tidak menghapus kebutuhan mengelola IAM user terpisah.' },
+      { en: 'Password policy enforcement sets complexity rules for IAM user passwords rather than connecting an external directory.', id: 'Kebijakan kata sandi mengatur aturan kompleksitas password IAM user, bukan menghubungkan direktori eksternal.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['existing corporate directory credentials', 'kredensial direktori korporat yang sudah ada', 'Pakai penyedia identitas eksternal -> Identity federation'],
+      ['receive temporary access instead of managing separate IAM users', 'akses sementara daripada mengelola IAM user terpisah', 'Kredensial sementara lewat trust IdP -> Identity federation']
+    ],
+    tip: {
+      en: 'Sign in with corporate directory + temporary AWS credentials -> Identity federation (no separate IAM users)',
+      id: 'Masuk pakai direktori kantor + kredensial sementara -> Identity federation (tanpa IAM user terpisah)'
+    }
+  },
+  {
+    id: 'cg-12',
+    domain: 2,
+    task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html',
+    q: {
+      en: 'Which AWS IAM feature identifies resources such as Amazon S3 buckets that are shared with external entities?',
+      id: 'Fitur AWS IAM mana yang mengidentifikasi resource seperti bucket Amazon S3 yang dibagikan ke entitas eksternal?'
+    },
+    options: [
+      { en: 'IAM password policy', id: 'IAM password policy' },
+      { en: 'IAM permission boundary', id: 'IAM permission boundary' },
+      { en: 'IAM Access Analyzer', id: 'IAM Access Analyzer' },
+      { en: 'IAM credential report', id: 'IAM credential report' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS IAM Access Analyzer evaluates resource-based policies to find resources such as Amazon S3 buckets, IAM roles, and KMS keys that grant access to entities outside your account or organization.',
+      id: 'AWS IAM Access Analyzer mengevaluasi kebijakan resource untuk menemukan resource seperti bucket Amazon S3, IAM role, dan kunci KMS yang memberi akses ke pihak di luar akun atau organisasi.'
+    },
+    wrong: [
+      { en: 'An IAM password policy enforces password length and complexity rules for IAM users rather than checking shared resources.', id: 'IAM password policy mengatur panjang dan kerumitan password IAM user, bukan memeriksa resource yang dibagikan keluar.' },
+      { en: 'An IAM permission boundary caps the maximum permissions an IAM principal can receive rather than reporting externally shared resources.', id: 'IAM permission boundary membatasi izin maksimum suatu entitas IAM, bukan mendeteksi resource yang dibagikan ke luar.' },
+      { en: '', id: '' },
+      { en: 'An IAM credential report lists IAM users and the status of their passwords and access keys rather than analyzing external resource sharing.', id: 'IAM credential report mendaftar IAM user beserta status password dan access key-nya, bukan menganalisis resource yang dibagikan eksternal.' }
+    ],
+    keywords: [
+      ['identifies resources such as Amazon S3 buckets', 'mengidentifikasi resource seperti bucket S3', 'Audit kebijakan resource -> IAM Access Analyzer'],
+      ['shared with external entities', 'dibagikan ke entitas eksternal', 'Deteksi akses keluar akun/org -> IAM Access Analyzer']
+    ],
+    tip: {
+      en: 'Detect S3 buckets/roles shared outside your account or organization -> IAM Access Analyzer',
+      id: 'Deteksi bucket S3 atau role yang terbuka ke pihak luar -> IAM Access Analyzer'
+    }
+  },
+  {
+    id: 'cg-13',
+    domain: 2,
+    task: '2.4',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html',
+    q: {
+      en: 'Which Amazon VPC feature acts as a stateful virtual firewall at the instance level and supports only allow rules?',
+      id: 'Fitur Amazon VPC mana yang berfungsi sebagai firewall virtual stateful di level instance dan hanya mendukung aturan allow?'
+    },
+    options: [
+      { en: 'Security group', id: 'Security group' },
+      { en: 'Network ACL', id: 'Network ACL' },
+      { en: 'Route table', id: 'Route table' },
+      { en: 'Internet gateway', id: 'Internet gateway' }
+    ],
+    answer: 0,
+    why: {
+      en: 'An Amazon VPC security group acts as a stateful virtual firewall attached at the instance (network interface) level, supports allow rules only, and automatically permits return traffic for allowed requests.',
+      id: 'Security group pada Amazon VPC bekerja sebagai firewall virtual stateful di level instance (antarmuka jaringan), hanya mendukung aturan allow, dan otomatis mengizinkan lalu lintas balasan.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'A network ACL is stateless, operates at the subnet level, and supports both allow and deny rules.', id: 'Network ACL bersifat stateless, bekerja di level subnet, serta mendukung aturan allow dan deny.' },
+      { en: 'A route table defines rules that direct network traffic between subnets and gateways rather than filtering packets like a firewall.', id: 'Route table menentukan arah rute lalu lintas jaringan antar-subnet dan gateway, bukan menyaring paket seperti firewall.' },
+      { en: 'An internet gateway enables communication between a VPC and the internet rather than acting as an instance-level firewall.', id: 'Internet gateway menghubungkan VPC dengan internet, bukan bertindak sebagai firewall di level instance.' }
+    ],
+    keywords: [
+      ['stateful virtual firewall at the instance level', 'firewall virtual stateful di level instance', 'Stateful + instance level -> Security group'],
+      ['supports only allow rules', 'hanya mendukung aturan allow', 'Allow-only (tanpa deny) -> Security group']
+    ],
+    tip: {
+      en: 'Stateful + instance level + allow only -> Security group | Stateless + subnet level + allow & deny -> Network ACL',
+      id: 'Stateful + level instance + allow saja -> Security group | Stateless + level subnet + allow & deny -> Network ACL'
+    }
+  },
+  {
     id: 'cq-m01',
     domain: 1,
     task: '1.1',
