@@ -811,6 +811,208 @@
         },
         source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/ha-resiliency-amazon-eks-apps/probes-checks.html'
       }
+    ],
+    soa: [
+      {
+        id: 'soa-bt-01',
+        bab: 1,
+        task: '1.1',
+        title: 'CloudWatch Metric Filter vs Logs Insights',
+        prefix: 'Log JSON aplikasi tersimpan di CloudWatch Logs. Tim CloudOps ingin ',
+        suffix: '. Fitur mana yang dipilih?',
+        options: ['CloudWatch Logs Insights', 'CloudWatch Logs Metric Filter', 'CloudWatch Contributor Insights'],
+        caseA: {
+          phrase: 'menghitung jumlah error HTTP 500 setiap 5 menit agar bisa memicu alarm SNS otomatis',
+          answer: 1,
+          why: 'Metric Filter mengubah pola teks/JSON log menjadi metrik angka yang langsung bisa dipasangi CloudWatch Alarm.'
+        },
+        caseB: {
+          phrase: 'menjalankan kueri ad-hoc interaktif untuk mengurutkan 10 path API paling sering error saat insiden',
+          answer: 0,
+          why: 'CloudWatch Logs Insights menjalankan kueri interaktif (filter, stats, sort, limit) langsung di atas log group.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html'
+      },
+      {
+        id: 'soa-bt-02',
+        bab: 1,
+        task: '1.2',
+        title: 'AWS-owned vs Custom SSM Automation Runbook',
+        prefix: 'Tim ingin mengotomatisasi respons insiden EC2 lewat Systems Manager Automation untuk ',
+        suffix: '. Jenis runbook mana yang dipakai?',
+        options: ['Custom SSM Automation runbook', 'SSM Patch Manager baseline', 'AWS-owned SSM Automation runbook'],
+        caseA: {
+          phrase: 'menghentikan instance non-produksi yang menganggur tanpa menulis atau merawat kode kustom',
+          answer: 2,
+          why: 'Runbook bawaan AWS seperti AWS-StopEC2Instance sudah siap pakai dan dirawat langsung oleh AWS.'
+        },
+        caseB: {
+          phrase: 'mengunggah heap dump ke S3, membuka tiket API ITSM dengan Python, lalu me-restart daemon',
+          answer: 0,
+          why: 'Custom Automation runbook menggabungkan langkah aws:runCommand dan aws:executeScript sesuai alur khusus.'
+        },
+        source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html'
+      },
+      {
+        id: 'soa-bt-03',
+        bab: 1,
+        task: '1.3',
+        title: 'Amazon EFS vs Amazon S3 Files',
+        prefix: 'Instance Linux dan Lambda butuh shared storage POSIX. Persyaratan utama adalah ',
+        suffix: '. Layanan mana yang paling pas?',
+        options: ['Amazon EFS', 'Amazon S3 Files', 'Amazon FSx for Lustre'],
+        caseA: {
+          phrase: 'file system NFS multi-AZ dengan mode throughput Elastic dan lifecycle otomatis ke kelas IA',
+          answer: 0,
+          why: 'Amazon EFS menyediakan penyimpanan POSIX NFS multi-AZ dengan Elastic throughput dan lifecycle ke EFS Infrequent Access.'
+        },
+        caseB: {
+          phrase: 'mengakses langsung 50 TB objek di bucket S3 sebagai file dan direktori POSIX tanpa menyalin data',
+          answer: 1,
+          why: 'Amazon S3 Files menyajikan bucket atau prefix S3 langsung sebagai shared POSIX file system tanpa pipeline salin terpisah.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html'
+      },
+      {
+        id: 'soa-bt-04',
+        bab: 2,
+        task: '2.1',
+        title: 'Auto Scaling Warm Pool vs Lifecycle Hook',
+        prefix: 'Tim mengelola EC2 Auto Scaling group produksi dan ingin ',
+        suffix: '. Fitur Auto Scaling mana yang dikonfigurasi?',
+        options: ['Auto Scaling Warm Pool', 'Auto Scaling Lifecycle Hook', 'Scheduled Scaling'],
+        caseA: {
+          phrase: 'menyiapkan instance pra-inisialisasi agar aplikasi ber-boot 6 menit masuk layanan jauh lebih cepat saat scale-out',
+          answer: 0,
+          why: 'Warm Pool menyimpan instance yang sudah diinisialisasi sebelumnya sehingga kapasitas siap dipakai dengan cepat saat lonjakan.'
+        },
+        caseB: {
+          phrase: 'menahan instance yang akan di-terminate sementara sampai skrip selesai mengunggah log lokal ke S3',
+          answer: 1,
+          why: 'Termination lifecycle hook menahan instance pada status Terminating:Wait hingga aksi pembersihan selesai lalu dilanjutkan.'
+        },
+        source: 'https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html'
+      },
+      {
+        id: 'soa-bt-05',
+        bab: 2,
+        task: '2.2',
+        title: 'Route 53 Endpoint Check vs CloudWatch Alarm Check',
+        prefix: 'Tim mengatur failover DNS Amazon Route 53 dan perlu ',
+        suffix: '. Jenis health check mana yang dipilih?',
+        options: ['Calculated Health Check', 'Endpoint Health Check', 'CloudWatch Alarm Health Check'],
+        caseA: {
+          phrase: 'memantau langsung ketersediaan endpoint HTTPS publik pada Application Load Balancer dari jaringan luar',
+          answer: 1,
+          why: 'Endpoint health check secara langsung memeriksa endpoint publik lewat HTTP, HTTPS, atau TCP dari pemeriksa AWS.'
+        },
+        caseB: {
+          phrase: 'mendeteksi gangguan layanan internal di private subnet VPC tanpa IP publik dan tanpa ekspos internet',
+          answer: 2,
+          why: 'Pemeriksa publik Route 53 tidak bisa menjangkau IP privat; memantau status alarm CloudWatch memungkinkan failover privat aman.'
+        },
+        source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html'
+      },
+      {
+        id: 'soa-bt-06',
+        bab: 2,
+        task: '2.3',
+        title: 'Backup Vault Lock Governance vs Compliance',
+        prefix: 'Tim mengaktifkan AWS Backup Vault Lock pada backup vault penting dengan syarat ',
+        suffix: '. Mode atau kontrol mana yang tepat?',
+        options: ['Vault Lock Compliance mode', 'Vault Lock Governance mode', 'Vault Access Policy'],
+        caseA: {
+          phrase: 'mencegah user biasa menghapus backup sambil tetap memberi celah bagi admin IAM berhak khusus melepas kunci',
+          answer: 1,
+          why: 'Governance mode membatasi penghapusan bagi mayoritas user tetapi tetap mengizinkan principal berhak tinggi mengubah atau melepas lock.'
+        },
+        caseB: {
+          phrase: 'menjamin secara WORM bahwa tidak seorang pun termasuk root user bisa menghapus atau memperpendek retensi 7 tahun',
+          answer: 0,
+          why: 'Compliance mode mengunci vault secara permanen setelah masa tunggu sehingga bahkan root user tidak bisa menghapus recovery point.'
+        },
+        source: 'https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html'
+      },
+      {
+        id: 'soa-bt-07',
+        bab: 3,
+        task: '3.1',
+        title: 'CloudFormation StackSets vs AWS RAM',
+        prefix: 'Organisasi dengan 45 akun AWS di Organizations perlu ',
+        suffix: '. Layanan mana yang sesuai?',
+        options: ['AWS RAM', 'CloudFormation Nested Stacks', 'CloudFormation StackSets'],
+        caseA: {
+          phrase: 'men-deploy template baseline AWS Config dan IAM audit role yang sama ke 45 akun di 4 Region serta otomatis ke akun baru',
+          answer: 2,
+          why: 'CloudFormation StackSets dengan service-managed permissions men-deploy stack seragam lintas akun/Region dan otomatis ke akun baru di OU.'
+        },
+        caseB: {
+          phrase: 'berbagi satu Transit Gateway pusat dan subnet VPC dari akun Network ke 20 akun aplikasi tanpa menduplikasi resource',
+          answer: 0,
+          why: 'AWS Resource Access Manager (AWS RAM) membagikan resource jaringan pusat lintas akun Organizations tanpa membuat duplikat.'
+        },
+        source: 'https://docs.aws.amazon.com/ram/latest/userguide/what-is.html'
+      },
+      {
+        id: 'soa-bt-08',
+        bab: 3,
+        task: '3.2',
+        title: 'SSM Run Command vs SSM State Manager',
+        prefix: 'Tim CloudOps mengelola 200 instance EC2 bertag lewat AWS Systems Manager untuk ',
+        suffix: '. Fitur SSM mana yang tepat?',
+        options: ['SSM Session Manager', 'SSM State Manager', 'SSM Run Command'],
+        caseA: {
+          phrase: 'menjalankan satu skrip diagnostik ad-hoc sekarang juga secara paralel ke 120 server dan menyimpan output di S3',
+          answer: 2,
+          why: 'SSM Run Command mengeksekusi perintah satu kali secara paralel ke armada berbasis tag lengkap dengan log output ke S3.'
+        },
+        caseB: {
+          phrase: 'memastikan CloudWatch agent selalu terpasang dan tetap menyala setiap hari walau ada yang menghentikannya manual',
+          answer: 1,
+          why: 'SSM State Manager memakai asosiasi berkala untuk terus menegakkan konfigurasi OS dan status agen yang diinginkan.'
+        },
+        source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html'
+      },
+      {
+        id: 'soa-bt-09',
+        bab: 4,
+        task: '4.1',
+        title: 'IAM Access Analyzer vs IAM Policy Simulator',
+        prefix: 'Tim keamanan ingin memperkuat audit izin IAM di akun produksi untuk ',
+        suffix: '. Alat IAM mana yang digunakan?',
+        options: ['IAM Policy Simulator', 'AWS CloudTrail', 'IAM Access Analyzer'],
+        caseA: {
+          phrase: 'memindai resource policy secara terus-menerus guna menemukan bucket S3 terbuka ke eksternal dan izin IAM tak terpakai',
+          answer: 2,
+          why: 'IAM Access Analyzer menganalisis resource policy untuk akses eksternal/publik tak disengaja serta menemukan izin tak terpakai.'
+        },
+        caseB: {
+          phrase: 'menguji rancangan IAM policy baru terhadap s3:PutObject dan rds:DeleteDBInstance tanpa memanggil API produksi nyata',
+          answer: 0,
+          why: 'IAM Policy Simulator menyimulasikan evaluasi Allow/Deny dan menunjukkan baris pernyataan penyebab secara aman sebelum deploy.'
+        },
+        source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html'
+      },
+      {
+        id: 'soa-bt-10',
+        bab: 5,
+        task: '5.3',
+        title: 'CloudWatch Network Monitor vs Internet Monitor',
+        prefix: 'Tim jaringan menyelidiki keluhan latensi dan memakai layanan monitoring jaringan CloudWatch untuk ',
+        suffix: '. Layanan mana yang dipilih?',
+        options: ['CloudWatch Network Flow Monitor', 'CloudWatch Internet Monitor', 'CloudWatch Network Monitor'],
+        caseA: {
+          phrase: 'memantau packet loss dan round-trip time koneksi hybrid Site-to-Site VPN serta Direct Connect tanpa agen OS',
+          answer: 2,
+          why: 'CloudWatch Network Monitor (kini Network Synthetic Monitor) memantau kesehatan jalur hybrid VPN/Direct Connect tanpa memasang agen.'
+        },
+        caseB: {
+          phrase: 'memastikan apakah gangguan ISP lokal di satu negara memperlambat akses pengguna internet publik ke CloudFront',
+          answer: 1,
+          why: 'CloudWatch Internet Monitor memantau ketersediaan dan performa internet publik/ISP per kota beserta saran optimasi Region.'
+        },
+        source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-InternetMonitor.html'
+      }
     ]
   };
 })();
