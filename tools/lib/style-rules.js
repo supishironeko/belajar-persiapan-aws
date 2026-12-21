@@ -1,7 +1,6 @@
 'use strict';
 
-// Shared exam-style rules for AIF-C01 and CLF-C02 question banks.
-// Source of truth: Section 6 of exam-question-style.md and official AWS exam guides.
+const outOfScope = require('./out-of-scope');
 
 const LIFECYCLE_REGEX = /\b20\d\d\b|\bformerly\b|\brenamed\b|\bend of support\b|\bmaintenance mode\b|\bshut down\b|\bclosed to new\b|\bsunset\b|\bdulu bernama\b/i;
 
@@ -154,7 +153,24 @@ const CLF_OUT_OF_SCOPE = [
   { name: 'Amazon FSx for Lustre', re: /\bFSx for Lustre\b/i }
 ];
 
+function studyExam(key, domainWeights, limits = { minStem: 25, maxStem: 85, maxOption: 35, avgStem: [45, 65] }) {
+  return {
+    domainWeights,
+    outOfScope: outOfScope[key],
+    newId: new RegExp('^' + key + '-[gm]'),
+    ...limits,
+    maxRatio: 1.25,
+    longestShare: [15, 35]
+  };
+}
+
 const EXAM_CONFIGS = {
+  saa: studyExam('saa', { 1: 30, 2: 26, 3: 24, 4: 20 }),
+  dva: studyExam('dva', { 1: 30, 2: 26, 3: 22, 4: 22 }),
+  soa: studyExam('soa', { 1: 22, 2: 22, 3: 22, 4: 16, 5: 18 }),
+  dea: studyExam('dea', { 1: 34, 2: 26, 3: 22, 4: 18 }),
+  aib: studyExam('aib', { 1: 24, 2: 28, 3: 24, 4: 24 }, { minStem: 20, maxStem: 55, maxOption: 22 }),
+  ans: studyExam('ans', { 1: 30, 2: 26, 3: 20, 4: 24 }, { minStem: 40, maxStem: 130, maxOption: 45 }),
   aif: {
     domainWeights: { 1: 20, 2: 24, 3: 28, 4: 14, 5: 14 },
     outOfScope: AIF_OUT_OF_SCOPE
@@ -218,6 +234,36 @@ function isNonEmptyStr(v) {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+// Use English character lengths and single-answer items for the share, as in AIF/CLF.
+function summarizeBank(questions) {
+  const domainCounts = {};
+  const singleAnswerCounts = [0, 0, 0, 0];
+  let singleTotal = 0, longestCorrectCount = 0, totalStemWords = 0, sources = 0;
+  for (const item of questions) {
+    if (!item || typeof item !== 'object') continue;
+    domainCounts[item.domain] = (domainCounts[item.domain] || 0) + 1;
+    totalStemWords += countWords(item.q?.en);
+    if (isNonEmptyStr(item.source)) sources++;
+    if (!Number.isInteger(item.answer) || item.select !== undefined || !Array.isArray(item.options)) continue;
+    singleTotal++;
+    if (item.answer >= 0 && item.answer <= 3) singleAnswerCounts[item.answer]++;
+    const lengths = item.options.map(optionLength);
+    if (lengths.every((len, i) => i === item.answer || len < lengths[item.answer])) longestCorrectCount++;
+  }
+  const total = questions.length;
+  const avgStemWords = totalStemWords / (total || 1);
+  const longestPct = 100 * longestCorrectCount / (singleTotal || 1);
+  const shares = Object.entries(domainCounts).map(([d, n]) => 'D' + d + '=' + (100 * n / total).toFixed(1) + '%');
+  const summary = 'sources=' + sources + '/' + total + ', longest-correct=' + longestPct.toFixed(1) +
+    '% (' + longestCorrectCount + '/' + singleTotal + ' single), avg-stem-words=' + avgStemWords.toFixed(1) +
+    ', domain share: ' + shares.join(', ');
+  return { summary, singleTotal, longestCorrectCount, longestPct, avgStemWords, domainCounts, singleAnswerCounts };
+}
+
+function optionLength(option) {
+  return typeof option?.en === 'string' ? option.en.trim().length : 0;
+}
+
 function checkStyle(questions, options = {}) {
   const examKey = options.exam || 'aif';
   const cfg = EXAM_CONFIGS[examKey];
@@ -256,24 +302,15 @@ function checkStyle(questions, options = {}) {
     pushFinding('WARN', rule, id, msg);
   }
 
-  const domainCounts = {};
-  for (const dom of Object.keys(cfg.domainWeights)) {
-    domainCounts[dom] = 0;
-  }
-
-  const singleAnswerCounts = [0, 0, 0, 0];
-  let singleTotal = 0;
-  let longestCorrectCount = 0;
+  const { summary, singleTotal, longestCorrectCount, longestPct, avgStemWords,
+    domainCounts, singleAnswerCounts } = summarizeBank(questions);
+  const strict = Boolean(cfg.longestShare);
+  const reportLimit = strict ? pushStyleError : pushWarn;
   let leakageCount = 0;
-  let totalStemWords = 0;
 
   questions.forEach((item) => {
     if (!item || typeof item !== 'object') return;
     const id = item.id || '(no-id)';
-
-    if (Object.prototype.hasOwnProperty.call(domainCounts, item.domain)) {
-      domainCounts[item.domain]++;
-    }
 
     const qEn = item.q && typeof item.q.en === 'string' ? item.q.en : '';
     const qId = item.q && typeof item.q.id === 'string' ? item.q.id : '';
@@ -293,23 +330,29 @@ function checkStyle(questions, options = {}) {
       const omId = typeof opt.id === 'string' && opt.id.match(LIFECYCLE_REGEX);
       if (omId) lifecycleHits.push(`options[${oi}].id ("${omId[0]}")`);
     });
+    if (strict) {
+      const fields = [qEn, qId, ...opts.flatMap(o => [o?.en, o?.id])];
+      if (fields.some(text => /(?:\$|\bUSD|\bRp)\s*\d/i.test(text))) {
+        pushStyleError('price', id, 'Keep price amounts out of stems and options');
+      }
+      if (opts.some(o => /\b(because|which avoids)\b/i.test(o?.en) || /\bkarena\b/i.test(o?.id))) {
+        pushStyleError('option-explanation', id, 'Move the explanation into why');
+      }
+    }
     if (lifecycleHits.length > 0) {
       pushStyleError('lifecycle', id, `Lifecycle or date text in ${lifecycleHits.join(', ')}`);
     }
 
-    // 2. Stem > 50 words (en) (WARN)
     const stemWords = countWords(qEn);
-    totalStemWords += stemWords;
-    if (stemWords > 50) {
-      pushWarn('stem-length', id, `Stem has ${stemWords} words (max 50)`);
+    const minStem = cfg.minStem || 0, maxStem = cfg.maxStem || 50;
+    if (stemWords < minStem || stemWords > maxStem) {
+      reportLimit('stem-length', id, 'Stem has ' + stemWords + ' words (expected ' + minStem + '-' + maxStem + ')');
     }
-
-    // 3. Any option > 15 words (en) (WARN)
     opts.forEach((opt, oi) => {
-      if (!opt || typeof opt.en !== 'string') return;
-      const wCount = countWords(opt.en);
-      if (wCount > 15) {
-        pushWarn('option-length', id, `options[${oi}].en has ${wCount} words (max 15)`);
+      const words = countWords(opt?.en);
+      const limit = cfg.maxOption || 15;
+      if (words > limit) {
+        reportLimit('option-length', id, 'options[' + oi + '].en has ' + words + ' words (max ' + limit + ')');
       }
     });
 
@@ -348,40 +391,16 @@ function checkStyle(questions, options = {}) {
       : (Number.isInteger(item.answer) ? [item.answer] : []);
     const answerSet = new Set(answerIndices);
 
-    // 4. Correct option length > 1.3x longest distractor (single) / avg > 1.3x avg (MR) (WARN)
-    if (!isMulti && answerIndices.length === 1 && opts.length >= 2) {
-      singleTotal++;
-      const ansIdx = answerIndices[0];
-      if (ansIdx >= 0 && ansIdx <= 3) singleAnswerCounts[ansIdx]++;
-      if (opts[ansIdx] && typeof opts[ansIdx].en === 'string') {
-        const cLen = opts[ansIdx].en.trim().length;
-        const dLens = opts
-          .filter((_, oi) => oi !== ansIdx)
-          .map(o => (o && typeof o.en === 'string' ? o.en.trim().length : 0));
-        const maxDLen = Math.max(...dLens);
-        if (cLen > maxDLen) longestCorrectCount++;
-        if (maxDLen > 0 && cLen > 1.3 * maxDLen) {
-          pushWarn(
-            'correct-length-ratio',
-            id,
-            `Correct option (${cLen} chars) is ${(cLen / maxDLen).toFixed(2)}x longest distractor (${maxDLen} chars; limit 1.30x)`
-          );
-        }
-      }
-    } else if (isMulti && answerIndices.length > 0 && opts.length > answerIndices.length) {
-      const cLens = answerIndices
-        .map(ai => (opts[ai] && typeof opts[ai].en === 'string' ? opts[ai].en.trim().length : 0));
-      const dLens = opts
-        .filter((_, oi) => !answerSet.has(oi))
-        .map(o => (o && typeof o.en === 'string' ? o.en.trim().length : 0));
-      const avgC = cLens.reduce((a, b) => a + b, 0) / cLens.length;
-      const avgD = dLens.reduce((a, b) => a + b, 0) / dLens.length;
-      if (avgD > 0 && avgC > 1.3 * avgD) {
-        pushWarn(
-          'correct-length-ratio',
-          id,
-          `MR avg correct length (${avgC.toFixed(1)} chars) is ${(avgC / avgD).toFixed(2)}x avg distractor (${avgD.toFixed(1)} chars; limit 1.30x)`
-        );
+    const correct = answerIndices.map(i => optionLength(opts[i]));
+    const distractors = opts.filter((_, i) => !answerSet.has(i)).map(optionLength);
+    if (correct.length && distractors.length) {
+      const ratio = cfg.maxRatio || 1.3;
+      // AIF and CLF compare average lengths for multiple response.
+      const average = values => values.reduce((a, b) => a + b, 0) / values.length;
+      const compare = isMulti && !strict ? average : values => Math.max(...values);
+      const c = compare(correct), d = compare(distractors);
+      if (d > 0 && c > ratio * d) {
+        reportLimit('correct-length-ratio', id, 'Correct/distractor length is ' + (c / d).toFixed(2) + 'x (limit ' + ratio + 'x)');
       }
     }
 
@@ -422,7 +441,7 @@ function checkStyle(questions, options = {}) {
     });
 
     // 9. New or rewritten id without source (ERROR)
-    if (NEW_ID_PREFIX_REGEX.test(id) || requiredSourceIds.has(id)) {
+    if ((cfg.newId || NEW_ID_PREFIX_REGEX).test(id) || requiredSourceIds.has(id)) {
       if (!isNonEmptyStr(item.source) || !/^https:\/\/\S+$/i.test(item.source.trim())) {
         pushStyleError('missing-source', id, 'New or rewritten item must include a valid https:// source URL');
       }
@@ -430,6 +449,9 @@ function checkStyle(questions, options = {}) {
 
     // 10. MR shape (ERROR)
     if (isMulti) {
+      if (strict && (item.select !== 2 || opts.length !== 5)) {
+        pushStyleError('mr-shape', id, 'Expected select: 2 with five options');
+      }
       if (!Array.isArray(item.answer) || !Number.isInteger(item.select) || item.select < 2 || item.answer.length !== item.select) {
         pushStyleError('mr-shape', id, 'MR item must have answer array matching integer select >= 2');
       }
@@ -461,10 +483,10 @@ function checkStyle(questions, options = {}) {
   const totalQuestions = questions.length;
   if (totalQuestions > 0) {
     for (const [dom, targetPct] of Object.entries(cfg.domainWeights)) {
-      const actualPct = (domainCounts[dom] / totalQuestions) * 100;
+      const actualPct = ((domainCounts[dom] || 0) / totalQuestions) * 100;
       const diff = actualPct - targetPct;
       if (Math.abs(diff) > 3) {
-        pushWarn(
+        reportLimit(
           'domain-weight',
           null,
           `Domain ${dom} share is ${actualPct.toFixed(1)}% vs guide weight ${targetPct}% (diff ${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pts > 3)`
@@ -486,18 +508,16 @@ function checkStyle(questions, options = {}) {
     }
   }
 
-  // 13. INFO summary
-  const longestPct = singleTotal > 0 ? (longestCorrectCount / singleTotal) * 100 : 0;
+  if (singleTotal && strict && (longestPct < cfg.longestShare[0] || longestPct > cfg.longestShare[1])) {
+    pushStyleError('longest-share', null, 'Uniquely longest correct share must be ' + cfg.longestShare.join('-') + '%');
+  }
+  if (cfg.avgStem && (avgStemWords < cfg.avgStem[0] || avgStemWords > cfg.avgStem[1])) {
+    pushStyleError('avg-stem', null, 'Average English stem must be ' + cfg.avgStem.join('-') + ' words');
+  }
   const leakagePct = totalQuestions > 0 ? (leakageCount / totalQuestions) * 100 : 0;
-  const avgStemWords = totalQuestions > 0 ? totalStemWords / totalQuestions : 0;
-
-  infos.push(
-    `[INFO] Style summary (${examKey.toUpperCase()}): ` +
-    `longest-correct=${longestPct.toFixed(1)}% (${longestCorrectCount}/${singleTotal} single), ` +
-    `leakage=${leakagePct.toFixed(1)}% (${leakageCount}/${totalQuestions}), ` +
-    `avg-stem-words=${avgStemWords.toFixed(1)}, ` +
-    `style-errors=${errors.length}, style-warnings=${warnings.length}`
-  );
+  infos.push('[INFO] Style summary (' + examKey.toUpperCase() + '): ' + summary +
+    ', leakage=' + leakagePct.toFixed(1) + '% (' + leakageCount + '/' + totalQuestions + ')' +
+    ', style-errors=' + errors.length + ', style-warnings=' + warnings.length);
 
   return {
     errors,
@@ -520,5 +540,6 @@ function checkStyle(questions, options = {}) {
 module.exports = {
   EXAM_CONFIGS,
   LIFECYCLE_REGEX,
+  summarizeBank,
   checkStyle
 };

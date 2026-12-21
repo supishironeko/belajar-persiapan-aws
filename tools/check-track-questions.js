@@ -5,6 +5,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+const { checkStyle, summarizeBank } = require('./lib/style-rules');
+
+// Structural minimums stay valid as banks grow. DVA tasks still follow the legacy bank until remapping.
 const PRESETS = {
   aif: {
     label: 'AIF-C01',
@@ -133,8 +136,8 @@ const PRESETS = {
 function printUsage() {
   console.log(
     'Usage:\n' +
-    '  node tools/check-track-questions.js --track <aif|clf|soa|saa|dea|dva|aib|ans>\n' +
-    '  node tools/check-track-questions.js <aif|clf|soa|saa|dea|dva|aib|ans>\n' +
+    '  node tools/check-track-questions.js --track <aif|clf|soa|saa|dea|dva|aib|ans> [--style]\n' +
+    '  node tools/check-track-questions.js <aif|clf|soa|saa|dea|dva|aib|ans> [--style]\n' +
     '  node tools/check-track-questions.js --file <path> --global <windowVar> \\\n' +
     '    --min-total <n> --min-domain <1:26,2:26,...> --tasks <1.1,1.2,...> [--min-task <n>] [--max-answer-diff <n>]'
   );
@@ -169,15 +172,17 @@ function parseArgs(argv) {
     if (arg === '-h' || arg === '--help') {
       printUsage();
       process.exit(0);
+    } else if (arg === '--style') {
+      cfg.style = true;
     } else if (arg === '--track' && argv[i + 1]) {
       const key = argv[++i].toLowerCase();
       if (!PRESETS[key]) {
         console.error(`FAIL: Unknown track preset "${key}". Available: ${Object.keys(PRESETS).join(', ')}`);
         process.exit(1);
       }
-      cfg = Object.assign({}, cfg, PRESETS[key]);
+      cfg = Object.assign({}, cfg, PRESETS[key], { exam: key });
     } else if (!arg.startsWith('-') && PRESETS[arg.toLowerCase()]) {
-      cfg = Object.assign({}, cfg, PRESETS[arg.toLowerCase()]);
+      cfg = Object.assign({}, cfg, PRESETS[arg.toLowerCase()], { exam: arg.toLowerCase() });
     } else if (arg === '--file' && argv[i + 1]) {
       cfg.file = argv[++i];
     } else if (arg === '--global' && argv[i + 1]) {
@@ -203,6 +208,10 @@ function parseArgs(argv) {
     }
   }
 
+  if (cfg.style && !cfg.exam) {
+    console.error('FAIL: --style requires an exam preset (--track <key>).');
+    process.exit(1);
+  }
   if (!cfg.file || !cfg.global || !cfg.domainMins || !cfg.tasks) {
     console.error('FAIL: Missing required configuration (--track or --file, --global, --min-domain, --tasks).');
     printUsage();
@@ -304,6 +313,9 @@ questions.forEach((item, idx) => {
 
   const isMulti = Array.isArray(item.answer);
   const expectedOpts = isMulti ? 5 : 4;
+  if (item.select !== undefined && !isMulti) {
+    errors.push(tag + ' select requires an answer array');
+  }
 
   if (!Array.isArray(item.options) || item.options.length !== expectedOpts) {
     errors.push(`${tag} options must have exactly ${expectedOpts} entries`);
@@ -444,6 +456,15 @@ console.log(`Total ${cfg.label} questions: ${questions.length} (single: ${single
 console.log('By domain:', Object.entries(domainCounts).map(([d, c]) => `D${d}=${c} (min ${cfg.domainMins[d]})`).join(', '));
 console.log('By task:', cfg.tasks.map(t => `${t}=${taskCounts[t]}`).join(', '));
 console.log('Single-answer index distribution (0..3):', answerCounts.join(', '));
+
+if (cfg.style) {
+  const style = checkStyle(questions, { exam: cfg.exam });
+  style.infos.forEach(line => console.log(line));
+  style.warnings.forEach(line => console.warn(line));
+  errors.push(...style.errors);
+} else {
+  console.log(summarizeBank(questions).summary);
+}
 
 if (errors.length > 0) {
   console.error(`\nFAIL: ${errors.length} error(s) found:`);

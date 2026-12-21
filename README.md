@@ -112,6 +112,8 @@ Berkat registry terpusat di `tracks/registry.js`, menambah ujian baru tidak perl
 ## Cek sebelum push
 
 ```
+node tools/check-study-storage.js             # validasi skor lama dan waktu simulasi
+node tools/check-track-questions.js --track saa --style  # aturan gaya tambahan untuk SAA, DVA, SOA, DEA, AIB, ANS
 node tools/check-questions.js                 # validasi bank soal AIF-C01
 node tools/check-clf-questions.js             # validasi bank soal CLF-C02
 node tools/check-track-questions.js --track soa  # validasi bank soal SOA-C03 (bisa juga aif / clf / saa / dea / dva / aib / ans / custom)
