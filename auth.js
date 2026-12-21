@@ -485,6 +485,13 @@
           btn.appendChild(cardDesc);
         }
 
+        if (tr.notice) {
+          var notice = document.createElement('strong');
+          notice.className = 'track-card-desc';
+          notice.textContent = tr.notice.text;
+          btn.appendChild(notice);
+        }
+
         var cta = document.createElement('span');
         cta.className = 'track-card-cta';
         cta.textContent = 'Mulai belajar →';

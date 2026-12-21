@@ -1551,6 +1551,7 @@
     return '<div class="study-content">' +
       '<p class="study-crumb">' + esc(track.level || 'Ujian') + ' / <span>' + esc(data.code || track.code) + '</span></p>' +
       '<h1>' + esc(data.name || track.name) + '</h1>' +
+      (track.notice ? '<p class="study-facts"><strong>' + esc(track.notice.text) + '</strong></p>' : '') +
       (data.audience ? '<p class="study-lead">' + esc(data.audience) + '</p>' : '') +
       (facts ? '<p class="study-facts">' + esc(facts) + '</p>' : '') +
       '<section class="study-weight-section" aria-labelledby="study-weight-heading-' + esc(track.key) + '">' +
