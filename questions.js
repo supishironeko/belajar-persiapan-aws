@@ -938,7 +938,7 @@ window.QUESTIONS = [
       en: "Curating RAG snippets, user state, memory, and tool schemas at inference time -> Context engineering",
       id: "Menyusun cuplikan RAG, memori, data user, dan definisi tool saat inference -> Context engineering"
     },
-    source: "https://aws.amazon.com/what-is/agentic-ai/"
+    source: "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
   },
   {
     id: "d2-05",
@@ -1325,34 +1325,35 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A new software engineering team wants to adopt an AWS AI coding IDE for real-time code assistance, generating unit tests, and managing structured development tasks. Which current AWS IDE offering should they adopt for new IDE sign-ups?",
-      id: "Tim software engineering baru ingin mengadopsi IDE coding AI dari AWS untuk bantuan kode real-time, membuat unit test, dan mengelola tugas pengembangan secara terstruktur. Layanan IDE AWS terkini mana yang harus mereka pilih untuk pendaftaran baru?"
+      en: "A small company wants to add generative AI features to its product, but it has no machine learning engineers. Which advantage of AWS generative AI services addresses this constraint MOST directly?",
+      id: "Sebuah perusahaan kecil ingin menambahkan fitur generative AI ke produknya, tetapi tidak punya engineer machine learning. Keunggulan layanan generative AI AWS mana yang PALING langsung menjawab kendala ini?"
     },
     options: [
-      { en: "Kiro", id: "Kiro" },
-      { en: "Amazon Q Developer IDE plugin", id: "Plugin IDE Amazon Q Developer" },
-      { en: "Amazon Bedrock Playground", id: "Amazon Bedrock Playground" },
-      { en: "Amazon SageMaker Studio", id: "Amazon SageMaker Studio" }
+      { en: "Lower barrier to entry", id: "Hambatan awal yang lebih rendah" },
+      { en: "Global Region availability", id: "Ketersediaan Region global" },
+      { en: "Third-party compliance reports", id: "Laporan kepatuhan pihak ketiga" },
+      { en: "Encryption of stored data", id: "Enkripsi data tersimpan" }
     ],
     answer: 0,
     why: {
-      en: "Kiro is AWS's current AI IDE for new developer IDE adoption. Amazon Q Developer IDE sign-ups closed on 15 May 2026 and Q Developer IDE plugins and subscriptions reach end of support on 30 April 2027.",
-      id: "Kiro adalah IDE AI terkini AWS untuk adopsi baru di IDE developer. Pendaftaran baru Amazon Q Developer IDE sudah ditutup 15 Mei 2026 dan dukungan plugin serta langganan IDE-nya berakhir 30 April 2027."
+      en: "Managed services such as Amazon Bedrock give teams ready-to-use foundation models through an API, so they do not need to train models or run ML infrastructure. This lower barrier to entry lets companies without ML specialists build generative AI features.",
+      id: "Layanan terkelola seperti Amazon Bedrock menyediakan foundation model siap pakai lewat API, jadi tim tidak perlu melatih model atau mengurus infrastruktur ML. Hambatan awal yang lebih rendah ini membuat perusahaan tanpa ahli ML tetap bisa membangun fitur generative AI."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Amazon Q Developer IDE sign-ups closed on 15 May 2026, with IDE plugins and subscriptions reaching end of support on 30 April 2027; new IDE scenarios use Kiro.", id: "Pendaftaran baru plugin IDE Amazon Q Developer sudah ditutup 15 Mei 2026 dan dukungan IDE-nya berakhir 30 Apr 2027; skenario IDE baru memakai Kiro." },
-      { en: "Amazon Bedrock Playground is a browser console tool for interactively testing foundation model prompts, not a developer coding IDE.", id: "Amazon Bedrock Playground adalah tampilan konsol untuk mencoba prompt foundation model, bukan IDE coding untuk developer." },
-      { en: "Amazon SageMaker Studio is an ML development environment for building and training ML models, not a general-purpose software engineering AI IDE.", id: "Amazon SageMaker Studio adalah lingkungan kerja untuk membangun dan melatih model ML, bukan IDE AI umum untuk tim software engineering." }
+      { en: "Region availability helps with latency and data residency, not with missing ML skills.", id: "Ketersediaan Region membantu soal latensi dan data residency, bukan kurangnya keahlian ML." },
+      { en: "Compliance reports help during audits, but they do not make it easier to build with AI.", id: "Laporan kepatuhan membantu saat audit, tetapi tidak membuat pembangunan fitur AI jadi lebih mudah." },
+      { en: "Encryption protects data, but it does not replace ML expertise.", id: "Enkripsi melindungi data, tetapi tidak menggantikan keahlian ML." }
     ],
     keywords: [
-      ["new software engineering team", "tim baru mendaftar IDE AI", "Pendaftaran baru Q Developer IDE sudah tutup 15 Mei 2026"],
-      ["current AWS IDE offering", "IDE AI AWS terkini", "Skenario IDE baru → Kiro (Q Developer IDE berakhir 30 Apr 2027)"]
+      ["no machine learning engineers", "tidak punya engineer machine learning", "Kurang keahlian ML → lower barrier to entry"],
+      ["add generative AI features", "menambahkan fitur generative AI", "Cukup pakai FM siap pakai lewat API"]
     ],
     tip: {
-      en: "New AI coding IDE adoption → Kiro (Q Developer IDE sign-ups closed 15 May 2026; end of support 30 Apr 2027)",
-      id: "Adopsi baru IDE coding AI → Kiro (Q Developer IDE tutup daftar 15 Mei 2026; berakhir 30 Apr 2027)"
-    }
+      en: "No ML team but wants generative AI → Lower barrier to entry with managed services",
+      id: "Tidak punya tim ML tapi ingin generative AI → Hambatan awal lebih rendah lewat layanan terkelola"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
   },
   {
     id: "d2-17",
@@ -1533,8 +1534,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "An online store wants to generate weekly product descriptions for a large catalog stored in Amazon S3. The job runs overnight with no real-time requirement. Which Amazon Bedrock option lowers cost MOST?",
-      id: "Sebuah toko online ingin membuat deskripsi produk mingguan untuk katalog besar yang tersimpan di Amazon S3. Pekerjaan berjalan semalaman tanpa kebutuhan real-time. Opsi Amazon Bedrock mana yang PALING menekan biaya?"
+      en: "An online store wants to generate weekly product descriptions for a large catalog stored in Amazon S3. The job runs overnight with no real-time requirement. Which Amazon Bedrock option is MOST cost-effective?",
+      id: "Sebuah toko online ingin membuat deskripsi produk mingguan untuk katalog besar yang tersimpan di Amazon S3. Pekerjaan berjalan semalaman tanpa kebutuhan real-time. Opsi Amazon Bedrock mana yang PALING hemat biaya?"
     },
     options: [
       { en: "Amazon Bedrock Provisioned Throughput", id: "Amazon Bedrock Provisioned Throughput" },
@@ -1638,8 +1639,8 @@ window.QUESTIONS = [
     domain: 2,
     task: "2.3",
     q: {
-      en: "A media company using Amazon Bedrock wants an AWS-built family of foundation models that spans fast text responses, multimodal document understanding, and image or video generation. Which AWS offering fits BEST?",
-      id: "Sebuah perusahaan media yang memakai Amazon Bedrock menginginkan keluarga foundation model buatan AWS yang mencakup respons teks cepat, pemahaman dokumen multimodal, serta pembuatan gambar atau video. Layanan AWS mana yang PALING sesuai?"
+      en: "A media company using Amazon Bedrock wants foundation models built by AWS that give fast text responses and understand documents containing both text and images. Which AWS offering fits BEST?",
+      id: "Sebuah perusahaan media yang memakai Amazon Bedrock menginginkan foundation model buatan AWS yang memberi respons teks cepat dan memahami dokumen berisi teks sekaligus gambar. Layanan AWS mana yang PALING sesuai?"
     },
     options: [
       { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
@@ -1649,8 +1650,8 @@ window.QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: "Amazon Nova is AWS's own generation of foundation models available in Amazon Bedrock, covering fast text-only models (Micro), multimodal understanding models (Lite, Pro), and creative image and video generation models (Canvas, Reel).",
-      id: "Amazon Nova adalah keluarga foundation model buatan AWS di Amazon Bedrock yang mencakup model teks cepat (Micro), pemahaman multimodal (Lite, Pro), serta pembuatan gambar dan video (Canvas, Reel)."
+      en: "Amazon Nova is AWS's own family of foundation models in Amazon Bedrock, covering fast text responses and multimodal understanding of text, images, and video. Individual models have their own lifecycle: for example, Nova Canvas and Nova Reel reached end of life on 30 September 2026, so check the Bedrock model lifecycle page before choosing one.",
+      id: "Amazon Nova adalah keluarga foundation model buatan AWS di Amazon Bedrock, mencakup respons teks cepat dan pemahaman multimodal atas teks, gambar, dan video. Tiap model punya siklus hidup sendiri: misalnya Nova Canvas dan Nova Reel sudah dihentikan pada 30 September 2026, jadi cek halaman model lifecycle Bedrock sebelum memilih."
     },
     wrong: [
       { en: "Amazon SageMaker JumpStart is a catalog hub for deploying third-party and open-weight models in SageMaker AI, not an AWS-built foundation model family in Bedrock.", id: "Amazon SageMaker JumpStart adalah hub katalog model di SageMaker AI, bukan keluarga foundation model buatan AWS." },
@@ -1659,12 +1660,12 @@ window.QUESTIONS = [
       { en: "", id: "" }
     ],
     keywords: [
-      ["AWS-built family of foundation models", "keluarga foundation model buatan AWS", "Keluarga FM buatan AWS di Bedrock = Amazon Nova"],
-      ["multimodal document understanding, and image or video generation", "pemahaman multimodal serta gambar dan video", "Cakupan model Amazon Nova"]
+      ["foundation models built by AWS", "foundation model buatan AWS", "Keluarga FM buatan AWS di Bedrock = Amazon Nova"],
+      ["documents containing both text and images", "dokumen berisi teks sekaligus gambar", "Pemahaman multimodal"]
     ],
     tip: {
-      en: "AWS-built FM family for text, multimodal understanding, image, and video in Bedrock -> Amazon Nova",
-      id: "Keluarga FM buatan AWS untuk teks, multimodal, gambar, dan video di Bedrock -> Amazon Nova"
+      en: "Foundation models built by AWS in Bedrock → Amazon Nova",
+      id: "Foundation model buatan AWS di Bedrock → Amazon Nova"
     },
     source: "https://aws.amazon.com/nova/"
   },
