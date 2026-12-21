@@ -11,9 +11,9 @@ window.SAA_QUESTIONS = [
       id: 'IAM user di akun pemilik bucket punya group policy yang mengizinkan s3:* pada bucket dan objeknya. Bucket policy secara eksplisit menolak s3:DeleteObject untuk semua kecuali satu role keamanan. Tidak ada batasan lain. Operasi mana yang bisa dilakukan langsung oleh user?'
     },
     options: [
-      { en: 'Delete objects but not read them', id: 'Menghapus objek saja dari dua operasi ini' },
+      { en: 'Delete objects but not read them', id: 'Hanya menghapus objek' },
       { en: 'Read and delete objects', id: 'Membaca dan menghapus objek' },
-      { en: 'Read objects but not delete them', id: 'Membaca objek saja dari dua operasi ini' },
+      { en: 'Read objects only', id: 'Hanya membaca objek' },
       { en: 'Neither read nor delete objects', id: 'Tidak bisa membaca ataupun menghapus objek' }
     ],
     answer: 2,
@@ -222,7 +222,7 @@ window.SAA_QUESTIONS = [
     },
     options: [
       { en: 'Rotate the root password and rotate the access key.', id: 'Rotasi password root dan access key.' },
-      { en: 'Enable root MFA and delete the unused key.', id: 'Aktifkan MFA root dan hapus key yang tidak dipakai.' },
+      { en: 'Enable root MFA and delete the access key.', id: 'Aktifkan MFA root dan hapus key yang tidak dipakai.' },
       { en: 'Enable root MFA and store the key in Secrets Manager.', id: 'Aktifkan MFA root dan simpan key di Secrets Manager.' },
       { en: 'Delete the key and increase the IAM password length requirement.', id: 'Hapus key dan naikkan syarat panjang password IAM.' }
     ],
@@ -413,8 +413,8 @@ window.SAA_QUESTIONS = [
       { en: 'Customer data protection and encryption choices always remain the customer responsibility.', id: 'Perlindungan data pelanggan dan pilihan enkripsi selalu menjadi tanggung jawab pelanggan.' }
     ],
     keywords: [
-      ['EC2 instances to Amazon RDS', 'pindah dari IaaS ke managed DB', 'Patching OS & DB engine berpindah ke AWS'],
-      ['AWS Shared Responsibility Model', 'batas tanggung jawab AWS vs pelanggan', 'Data, IAM, SG tetap tanggung jawab pelanggan']
+      ['EC2 instances to Amazon RDS', 'instance Amazon EC2 yang dikelola sendiri ke Amazon RDS', 'Patching OS & DB engine berpindah ke AWS'],
+      ['AWS Shared Responsibility Model', 'AWS Shared Responsibility Model', 'Data, IAM, SG tetap tanggung jawab pelanggan']
     ],
     tip: {
       en: 'EC2 → RDS shifts guest OS & DB engine patching to AWS; data, SG, DB users stay with customer.',
@@ -658,8 +658,8 @@ window.SAA_QUESTIONS = [
       { en: 'Shield Standard mitigates volumetric network DDoS attacks rather than providing IPS or outbound domain filtering.', id: 'Shield Standard meredam serangan DDoS jaringan, bukan IPS atau penyaringan domain keluar.' }
     ],
     keywords: [
-      ['stateful deep packet inspection, intrusion prevention (IPS) using Suricata rules', 'IDS/IPS & DPI tingkat VPC', 'Pilih AWS Network Firewall'],
-      ['outbound FQDN domain filtering', 'filter domain keluar VPC', 'Fitur inti AWS Network Firewall']
+      ['stateful deep packet inspection, intrusion prevention (IPS) using Suricata rules', 'stateful deep packet inspection, intrusion prevention (IPS) memakai aturan Suricata', 'Pilih AWS Network Firewall'],
+      ['outbound FQDN domain filtering', 'penyaringan domain FQDN keluar', 'Fitur inti AWS Network Firewall']
     ],
     tip: {
       en: 'VPC-level stateful DPI / Suricata IPS / outbound FQDN filtering → AWS Network Firewall',
@@ -781,7 +781,7 @@ window.SAA_QUESTIONS = [
       id: 'Sebuah aplikasi web berjalan di instance Amazon EC2 pada private subnet khusus IPv4 di dua Availability Zone. Instance harus rutin mengunduh patch keamanan OS dari repositori eksternal di internet, tidak boleh menerima koneksi masuk langsung dari internet, dan tetap bisa mengakses internet jika satu Availability Zone gagal. Arsitektur mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'Attach an Internet Gateway route (0.0.0.0/0) directly to both private subnet route tables.', id: 'Pasang rute Internet Gateway (0.0.0.0/0) langsung ke route table kedua private subnet.' },
+      { en: 'Route both private subnets directly to an internet gateway.', id: 'Arahkan kedua subnet privat langsung ke internet gateway.' },
       { en: 'Deploy a single NAT Gateway in Availability Zone A and point both private subnet route tables to it.', id: 'Deploy satu NAT Gateway di Availability Zone A lalu arahkan route table kedua private subnet ke sana.' },
       { en: 'Route each private subnet through a public zonal NAT gateway in the other AZ.', id: 'Arahkan tiap subnet privat lewat NAT gateway publik zonal di AZ sebelah.' },
       { en: 'Route each private subnet through a public zonal NAT gateway in its own AZ.', id: 'Arahkan tiap subnet privat lewat NAT gateway publik zonal di AZ yang sama.' }
@@ -898,7 +898,7 @@ window.SAA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Assigning public Elastic IPs to private instances breaks network isolation.', id: 'Memberi Elastic IP publik ke instance privat merusak isolasi jaringan.' },
+      { en: 'Instance Connect over SSH still needs an open SSH port.', id: 'Instance Connect lewat SSH tetap butuh port SSH terbuka.' },
       { en: 'The host still needs an inbound SSH listener.', id: 'Host masih perlu menerima SSH masuk.' },
       { en: 'A private endpoint removes the public hop but still uses SSH.', id: 'Endpoint privat menghilangkan jalur publik tapi tetap memakai SSH.' }
     ],
@@ -1099,7 +1099,7 @@ window.SAA_QUESTIONS = [
       { en: 'AWS KMS with AWS managed keys', id: 'AWS KMS dengan AWS managed keys' },
       { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' },
       { en: 'AWS CloudHSM', id: 'AWS CloudHSM' },
-      { en: 'AWS Systems Manager Parameter Store (SecureString)', id: 'AWS Systems Manager Parameter Store (SecureString)' }
+      { en: 'AWS Systems Manager Parameter Store', id: 'AWS Systems Manager Parameter Store' }
     ],
     answer: 2,
     why: {
@@ -1253,8 +1253,8 @@ window.SAA_QUESTIONS = [
       { en: 'AWS Config evaluates resource configuration settings (such as bucket encryption or public access), not the PII content inside files.', id: 'AWS Config memeriksa konfigurasi resource, bukan isi PII di dalam file.' }
     ],
     keywords: [
-      ['scan all S3 buckets to discover', 'pindai isi bucket S3', 'Ciri khas Amazon Macie'],
-      ['Personally Identifiable Information (PII)', 'data sensitif / kartu kredit', 'Pilih Amazon Macie']
+      ['scan all S3 buckets to discover', 'memindai semua bucket S3 secara otomatis untuk menemukan', 'Ciri khas Amazon Macie'],
+      ['Personally Identifiable Information (PII)', 'Personally Identifiable Information (PII)', 'Pilih Amazon Macie']
     ],
     tip: {
       en: 'Discover sensitive data / PII inside Amazon S3 → Amazon Macie',
@@ -1605,8 +1605,8 @@ window.SAA_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['standard JMS and AMQP protocols via an on-premises ActiveMQ broker', 'protokol standar JMS/AMQP/ActiveMQ', 'Pilih Amazon MQ'],
-      ['codebase cannot be rewritten', 'migrasi tanpa ubah kode', 'Amazon MQ menggantikan broker on-premises langsung']
+      ['standard JMS and AMQP protocols via an on-premises ActiveMQ broker', 'protokol standar JMS dan AMQP lewat broker ActiveMQ on-premises', 'Pilih Amazon MQ'],
+      ['codebase cannot be rewritten', 'kode tidak bisa ditulis ulang', 'Amazon MQ menggantikan broker on-premises langsung']
     ],
     tip: {
       en: 'Legacy app using JMS, AMQP, MQTT, ActiveMQ/RabbitMQ without code rewrite → Amazon MQ (not SQS/SNS).',
@@ -1914,8 +1914,8 @@ window.SAA_QUESTIONS = [
       id: 'AppSync menghubungkan skema GraphQL ke sumber data dan mengirim hasil mutasi ke klien yang berlangganan.'
     },
     wrong: [
-      { en: 'API Gateway does not natively provide a managed GraphQL engine or built-in offline mobile sync.', id: 'API Gateway tidak menyediakan mesin GraphQL terkelola atau sinkronisasi offline bawaan.' },
-      { en: 'An ALB only forwards traffic and does not provide GraphQL schema resolution or offline sync.', id: 'ALB hanya meneruskan trafik tanpa mesin GraphQL atau sinkronisasi offline.' },
+      { en: 'API Gateway REST APIs lack managed GraphQL subscriptions.', id: 'REST API di API Gateway tidak menyediakan subscription GraphQL terkelola.' },
+      { en: 'An ALB can route requests but does not resolve GraphQL fields.', id: 'ALB bisa merutekan permintaan tapi tidak memproses kolom GraphQL.' },
       { en: '', id: '' },
       { en: 'Amazon AppFlow transfers data between SaaS apps (like Salesforce) and AWS services, not mobile GraphQL APIs.', id: 'Amazon AppFlow mentransfer data antara aplikasi SaaS dan layanan AWS, bukan API GraphQL mobile.' }
     ],
@@ -2043,21 +2043,21 @@ window.SAA_QUESTIONS = [
       id: 'Sebuah aplikasi input pesanan memakai database Amazon RDS for MySQL di satu Availability Zone. Saat terjadi gangguan listrik AZ baru-baru ini, database mati 30 menit saat engineer melakukan restore snapshot. Manajemen mewajibkan failover otomatis tanpa kehilangan data (replikasi sinkron) jika satu AZ gagal, tanpa mengubah connection string aplikasi. Perubahan mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'Enable a Multi-AZ DB instance deployment with one standby.', id: 'B?t tri?n khai DB instance Multi-AZ v?i m?t standby.' },
+      { en: 'Enable a Multi-AZ DB instance deployment with one standby.', id: 'Aktifkan deployment DB instance Multi-AZ dengan satu standby.' },
       { en: 'Increase the RDS automated backup retention period to 35 days.', id: 'Naikkan masa retensi backup otomatis RDS menjadi 35 hari.' },
-      { en: 'Create an asynchronous replica in a different AZ.', id: 'T?o replika b?t ??ng b? ? AZ kh?c.' },
-      { en: 'Deploy RDS Proxy across subnets in two different AZs.', id: 'Tri?n khai RDS Proxy ? c?c subnet thu?c hai AZ kh?c nhau.' }
+      { en: 'Create an asynchronous replica in a different AZ.', id: 'Buat replika asinkron di AZ berbeda.' },
+      { en: 'Deploy RDS Proxy across subnets in two different AZs.', id: 'Pasang RDS Proxy di subnet di dua AZ berbeda.' }
     ],
     answer: 0,
     why: {
       en: 'RDS maintains a synchronous standby in another AZ and redirects the existing endpoint on failover. Clients must reconnect.',
-      id: 'RDS duy tr? standby ??ng b? ? AZ kh?c v? chuy?n endpoint hi?n c? khi failover. Klien c?n k?t n?i l?i.'
+      id: 'RDS menjaga standby sinkron di AZ lain dan mengalihkan endpoint yang sama saat failover. Klien perlu menyambung ulang.'
     },
     wrong: [
       { en: '', id: '' },
       { en: 'Longer backup retention helps historical recovery, not automatic zero-data-loss AZ failover.', id: 'Masa retensi backup lebih lama tidak memberi failover otomatis saat AZ mati.' },
-      { en: 'A read replica needs promotion and can lag.', id: 'Read replica c?n ???c promote v? c? th? tr?.' },
-      { en: 'The proxy cannot create a second database copy.', id: 'Proxy kh?ng t?o b?n sao database th? hai.' }
+      { en: 'A read replica needs promotion and can lag.', id: 'Read replica perlu dipromosikan dan bisa tertinggal.' },
+      { en: 'The proxy cannot create a second database copy.', id: 'Proxy tidak membuat salinan database kedua.' }
     ],
     keywords: [
       ['synchronous replication', 'replikasi sinkron', 'Standby'],
@@ -2410,8 +2410,8 @@ window.SAA_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['replicates the database continuously to the DR Region', 'data/DB replikasi aktif', 'Ciri Pilot Light'],
-      ['all application EC2 instances turned off until a failover occurs', 'compute mati sampai bencana', 'Pilot Light (vs Warm Standby yang compute-nya menyala kecil)']
+      ['replicates the database continuously to the DR Region', 'mereplikasi database terus-menerus ke Region DR', 'Ciri Pilot Light'],
+      ['all application EC2 instances turned off until a failover occurs', 'seluruh instance EC2 aplikasi dibiarkan mati sampai failover terjadi', 'Pilot Light (vs Warm Standby yang compute-nya menyala kecil)']
     ],
     tip: {
       en: 'Live data replication ON + compute OFF until disaster → Pilot Light.',
@@ -2445,8 +2445,8 @@ window.SAA_QUESTIONS = [
       { en: 'Multi-Site Active-Active runs full production capacity actively serving users in both Regions at all times.', id: 'Multi-Site Active-Active menjalankan kapasitas penuh yang aktif melayani pengguna di kedua Region sepanjang waktu.' }
     ],
     keywords: [
-      ['continuously running, scaled-down copy of the entire application stack', 'versi skala kecil stack penuh selalu menyala', 'Definisi tepat Warm Standby'],
-      ['RTO of under 5 minutes', 'pemulihan hitungan menit', 'Warm Standby']
+      ['continuously running, scaled-down copy of the entire application stack', 'salinan skala kecil dari seluruh stack aplikasi', 'Definisi tepat Warm Standby'],
+      ['RTO of under 5 minutes', 'RTO di bawah 5 menit', 'Warm Standby']
     ],
     tip: {
       en: 'Scaled-down full stack always running in DR Region, scale out on failover → Warm Standby.',
@@ -2550,8 +2550,8 @@ window.SAA_QUESTIONS = [
       { en: 'AWS Config tracks resource configuration compliance over time, not live distributed request traces.', id: 'AWS Config melacak perubahan konfigurasi resource, bukan distributed tracing request.' }
     ],
     keywords: [
-      ['flows asynchronously through Amazon API Gateway, three AWS Lambda functions, Amazon SQS, and Amazon DynamoDB', 'request lintas banyak microservice', 'Gunakan AWS X-Ray'],
-      ['end-to-end distributed tracing and a visual service map', 'distributed tracing & service map', 'Fitur inti AWS X-Ray']
+      ['flows asynchronously through Amazon API Gateway, three AWS Lambda functions, Amazon SQS, and Amazon DynamoDB', 'mengalir secara asinkron melewati Amazon API Gateway, tiga fungsi AWS Lambda, Amazon SQS, dan Amazon DynamoDB', 'Gunakan AWS X-Ray'],
+      ['end-to-end distributed tracing and a visual service map', 'distributed tracing end-to-end dan service map visual', 'Fitur inti AWS X-Ray']
     ],
     tip: {
       en: 'Trace latency/errors across distributed microservices + service map → AWS X-Ray.',
@@ -2832,8 +2832,8 @@ window.SAA_QUESTIONS = [
       { en: 'S3 is object storage and does not expose NFS, SMB, or iSCSI block/file protocols.', id: 'S3 adalah object storage dan tidak menyediakan protokol file/block NFS, SMB, atau iSCSI.' }
     ],
     keywords: [
-      ['simultaneous NFS, SMB, and iSCSI multiprotocol access', 'multiprotokol NFS + SMB + iSCSI', 'Ciri khas Amazon FSx for NetApp ONTAP'],
-      ['SnapMirror replication', 'ekosistem NetApp', 'Pilih Amazon FSx for NetApp ONTAP']
+      ['simultaneous NFS, SMB, and iSCSI multiprotocol access', 'akses multiprotokol NFS, SMB, dan iSCSI bersamaan', 'Ciri khas Amazon FSx for NetApp ONTAP'],
+      ['SnapMirror replication', 'replikasi SnapMirror', 'Pilih Amazon FSx for NetApp ONTAP']
     ],
     tip: {
       en: 'Multiprotocol (NFS + SMB + iSCSI) or NetApp migration → Amazon FSx for NetApp ONTAP.',
@@ -2966,7 +2966,7 @@ window.SAA_QUESTIONS = [
       id: 'Batch menjadwalkan job dengan dependensi dari antrean dan menyesuaikan kapasitas compute terkelola. Atur minimum vCPU ke nol bila sesuai.'
     },
     wrong: [
-      { en: 'AWS Lambda times out at 15 minutes and cannot run 30–90 minute simulations.', id: 'AWS Lambda punya batas maksimal 15 menit sehingga tidak bisa menjalankan simulasi 30–90 menit.' },
+      { en: 'Standard Lambda invocations run for at most 30 minutes and do not manage job dependencies.', id: 'Pemanggilan Lambda standar berjalan maksimal 30 menit dan tidak mengelola dependensi job.' },
       { en: '', id: '' },
       { en: 'Elastic Beanstalk is designed for web applications rather than complex dependent batch job queues scaling to zero.', id: 'Elastic Beanstalk dirancang untuk aplikasi web, bukan antrean 5.000 job batch dengan dependensi.' },
       { en: 'ECS schedules tasks but would need additional orchestration for job dependencies.', id: 'ECS menjadwalkan task tapi perlu orkestrasi tambahan untuk dependensi job.' }
@@ -3042,8 +3042,8 @@ window.SAA_QUESTIONS = [
       { en: 'Dedicated tenancy isolates hardware from other AWS customers, not necessarily separating your own instances across distinct racks.', id: 'Dedicated tenancy mengisolasi dari pelanggan lain, bukan menjamin pemisahan rak antar instance milikmu sendiri.' }
     ],
     keywords: [
-      ['6 EC2 instances across two Availability Zones (3 per AZ)', '≤ 7 instance per AZ', 'Memenuhi batas Spread Placement Group'],
-      ['completely separate underlying hardware racks', 'rak fisik terpisah untuk tiap instance kritis', 'Pilih Spread Placement Group']
+      ['6 EC2 instances across two Availability Zones (3 per AZ)', '6 instance EC2 di dua Availability Zone (3 per AZ)', 'Memenuhi batas Spread Placement Group'],
+      ['completely separate underlying hardware racks', 'rak hardware terpisah', 'Pilih Spread Placement Group']
     ],
     tip: {
       en: 'Placement Groups: Cluster = HPC low latency (1 AZ); Spread = distinct racks (max 7/AZ); Partition = large HDFS/Kafka clusters.',
@@ -3340,7 +3340,7 @@ window.SAA_QUESTIONS = [
       id: 'Sebuah tim engineering ritel memigrasikan layanan katalog produk yang dibangun di atas MongoDB ke AWS. Mereka ingin tetap memakai driver MongoDB dan query dokumen JSON yang ada sambil menyerahkan patching, backup, dan scaling High Availability ke database terkelola AWS. Layanan mana yang harus dipilih?'
     },
     options: [
-      { en: 'Amazon Keyspaces (for Apache Cassandra)', id: 'Amazon Keyspaces (for Apache Cassandra)' },
+      { en: 'Amazon Keyspaces', id: 'Amazon Keyspaces' },
       { en: 'Amazon DocumentDB', id: 'Amazon DocumentDB' },
       { en: 'Amazon ElastiCache for Memcached', id: 'Amazon ElastiCache for Memcached' },
       { en: 'Amazon Redshift', id: 'Amazon Redshift' }
@@ -3392,8 +3392,8 @@ window.SAA_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['based on URL path and hostname', 'path-based & host-based routing (L7)', 'Pilih Application Load Balancer (ALB)'],
-      ['integrates directly with AWS WAF', 'HTTP/S + WAF', 'Application Load Balancer (ALB)']
+      ['based on URL path and hostname', 'berdasarkan URL path dan hostname', 'Pilih Application Load Balancer (ALB)'],
+      ['integrates directly with AWS WAF', 'terintegrasi langsung dengan AWS WAF', 'Application Load Balancer (ALB)']
     ],
     tip: {
       en: 'HTTP/HTTPS Layer 7 + path/host routing + AWS WAF + Lambda/ECS targets → Application Load Balancer (ALB).',
@@ -3707,8 +3707,8 @@ window.SAA_QUESTIONS = [
       { en: 'S3 bucket policies work at the object/prefix level and cannot hide individual columns or rows inside an object.', id: 'S3 bucket policy hanya bekerja di level objek/prefix dan tidak bisa menyembunyikan kolom atau baris tertentu.' }
     ],
     keywords: [
-      ['central Amazon S3 data lake', 'tata kelola keamanan data lake S3', 'Pilih AWS Lake Formation'],
-      ['fine-grained table, column, and row-level access control', 'izin level tabel, kolom, dan baris', 'AWS Lake Formation']
+      ['central Amazon S3 data lake', 'data lake Amazon S3 terpusat', 'Pilih AWS Lake Formation'],
+      ['fine-grained table, column, and row-level access control', 'kontrol akses terpusat yang halus hingga level tabel, kolom, dan baris', 'AWS Lake Formation']
     ],
     tip: {
       en: 'Centralized table / column / row-level security for an S3 data lake → AWS Lake Formation.',
@@ -3884,8 +3884,8 @@ window.SAA_QUESTIONS = [
       { en: 'S3 Standard is significantly more expensive than Glacier Instant Retrieval for data accessed once per quarter.', id: 'S3 Standard jauh lebih mahal dibanding Glacier Instant Retrieval untuk data yang hanya dibuka sekali per kuartal.' }
     ],
     keywords: [
-      ['accessed only once per quarter', 'arsip diakses 1x per kuartal (≥90 hari)', 'Glacier Instant Retrieval'],
-      ['MUST load immediately in milliseconds', 'wajib retrieval milidetik instan', 'Amazon S3 Glacier Instant Retrieval']
+      ['accessed only once per quarter', 'hanya diakses sekali per kuartal', 'Glacier Instant Retrieval'],
+      ['MUST load immediately in milliseconds', 'WAJIB langsung terbuka dalam milidetik', 'Amazon S3 Glacier Instant Retrieval']
     ],
     tip: {
       en: 'Archive accessed once per quarter + MUST retrieve in milliseconds → Amazon S3 Glacier Instant Retrieval.',
@@ -4108,8 +4108,8 @@ window.SAA_QUESTIONS = [
     task: '4.2',
     source: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html',
     q: {
-      en: 'An ERP fleet will stay within one EC2 instance family and Region for three years, but sizes and operating systems may change. The team wants a Savings Plan specifically tied to that family and Region for a higher potential discount. Which option fits?',
-      id: 'Armada ERP tetap memakai satu famili instance EC2 dan satu Region selama tiga tahun, tapi ukuran dan sistem operasi bisa berubah. Tim ingin Savings Plan khusus famili dan Region itu untuk potensi diskon lebih besar. Opsi mana yang sesuai?'
+      en: 'An ERP fleet will stay within one EC2 instance family and Region for three years, but sizes and operating systems may change. The team wants to commit to hourly spending in that family and Region for a higher potential discount than a Compute Savings Plan. Which option fits?',
+      id: 'Armada ERP tetap memakai satu famili instance EC2 dan satu Region selama tiga tahun, tapi ukuran dan sistem operasi bisa berubah. Tim ingin berkomitmen pada pengeluaran per jam di famili dan Region itu untuk potensi diskon lebih besar dari Compute Savings Plan. Opsi mana yang sesuai?'
     },
     options: [
       { en: 'Compute Savings Plans', id: 'Compute Savings Plans' },
@@ -4767,6 +4767,7 @@ window.SAA_QUESTIONS = [
       id: 'Pisahkan pengukuran pemakaian dari kontrol akses.'
     }
   },
+  // Latihan tambahan lintas domain (12 soal)
   {
     id: 'saa-g01',
     domain: 1,
@@ -5187,6 +5188,7 @@ window.SAA_QUESTIONS = [
       id: 'Cek lokasi perangkat dan siapa yang merawatnya.'
     }
   },
+  // Pilih dua (12 soal)
   {
     id: 'saa-m01',
     domain: 1,

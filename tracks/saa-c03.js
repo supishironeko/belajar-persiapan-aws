@@ -3,6 +3,14 @@
 window.TRACK_SAA = {
   code: 'SAA-C03',
   name: 'AWS Certified Solutions Architect - Associate',
+  audience: 'Untuk kamu yang sudah mengenal dasar AWS dan ingin berlatih merancang aplikasi sesuai kebutuhan pengguna, risiko gangguan, dan anggaran.',
+  examFacts: [
+    '{total} soal ({scored} dinilai + {unscored} tidak dinilai)',
+    '{minutes} menit',
+    'Skor lulus {pass} (skala 100–1000)',
+    'USD 150'
+  ],
+  story: 'Bayangkan toko tiket yang ramai saat penjualan dibuka. Siapa yang boleh membaca pesanan? Apa yang terjadi kalau satu zona mati? Bagian mana yang perlu ditambah saat antrean panjang? Setelah sistem stabil, cek biaya saat sepi. Pakai empat pertanyaan ini untuk menilai setiap rancangan.',
   note: 'Peta 4 domain perancangan arsitektur AWS tingkat Associate: keamanan, ketahanan, performa tinggi, dan efisiensi biaya.',
   hero: {
     title: 'Empat domain, satu alur arsitektur AWS',
@@ -50,6 +58,7 @@ window.TRACK_SAA = {
           t: 'Desain akses aman ke resource AWS',
           d: 'Mengatur kontrol akses lintas akun, federasi identitas, IAM roles, SCP, dan resource policies dengan least privilege.',
           p: [
+            '<b>Delegasi.</b> Untuk memberi akses ke template yang disetujui per tim, gunakan portofolio AWS Service Catalog. Untuk membatasi role yang boleh diteruskan developer ke EC2, batasi iam:PassRole ke ARN role dan cek iam:PassedToService.',
             '<b>Shared Responsibility Model &amp; Global Infrastructure</b>: AWS mengamankan <i>Security OF the Cloud</i> (data center fisik, hardware, jaringan global, Region, Availability Zone, hypervisor); pelanggan mengamankan <i>Security IN the Cloud</i> (data, enkripsi, IAM, konfigurasi jaringan/OS tamu). Gunakan Region &amp; AZ sesuai kebutuhan isolasi dan kepatuhan residensi data.',
             '<b>Root User &amp; IAM Best Practices</b>: lindungi root user dengan <b>MFA</b>, jangan buat root access keys, dan jangan pakai root untuk kerja harian. Terapkan <b>principle of least privilege</b>, gunakan <b>IAM Groups</b> untuk mengelompokkan izin user, serta utamakan <b>IAM Roles</b> (kredensial sementara) untuk EC2, Lambda, dan akses lintas akun. Dalam evaluasi kebijakan IAM, <b>Explicit Deny selalu menang</b> atas Allow mana pun.',
             '<b>Akses lintas akun &amp; Role-Based Access</b>: gunakan <b>AWS STS AssumeRole</b> (role switching / cross-account IAM role dengan trust policy) agar user atau workload di Akun A bisa mengakses resource di Akun B secara sementara tanpa berbagi access key permanen.',
@@ -58,6 +67,7 @@ window.TRACK_SAA = {
             '<b>Federasi Workforce &amp; Directory Service</b>: pakai <b>AWS IAM Identity Center</b> untuk SSO terpusat tim internal lintas akun AWS &amp; aplikasi bisnis. Untuk integrasi Active Directory: <b>AD Connector</b> bertindak sebagai proxy yang meneruskan autentikasi ke AD on-premises (tidak menyimpan data user di AWS); <b>AWS Managed Microsoft AD</b> menjalankan domain AD penuh terkelola di AWS (mendukung trust dua arah dengan AD on-premises dan fitur AD native).'
           ],
           k: [
+            ['approved self-service templates', '→ AWS Service Catalog'],
             ['explicit deny vs allow in IAM', '→ Explicit Deny selalu menang'],
             ['restrict actions across member accounts', '→ SCP (tidak memberi izin, skip management account)'],
             ['temporary cross-account access', '→ AWS STS AssumeRole (cross-account IAM role)'],
@@ -66,13 +76,18 @@ window.TRACK_SAA = {
             ['managed native AD in AWS with forest trust', '→ AWS Managed Microsoft AD'],
             ['grant cross-account access directly on S3/SQS/KMS', '→ Resource-based policy']
           ],
-          s: ['AWS IAM', 'AWS STS', 'AWS Organizations', 'Service Control Policies (SCPs)', 'AWS Control Tower', 'AWS IAM Identity Center', 'AWS Directory Service']
+          s: ['AWS IAM', 'AWS STS', 'AWS Organizations', 'Service Control Policies (SCPs)', 'AWS Control Tower', 'AWS IAM Identity Center', 'AWS Directory Service', 'AWS Service Catalog'],
+          traps: [
+            { id: 'S111', en: 'An SCP limits member accounts. It grants no permissions and excludes the management account.', id_text: 'SCP membatasi akun anggota tanpa memberi izin. Akun manajemen tidak terkena.', url: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html' },
+            { id: 'S112', en: 'AD Connector forwards requests without caching the directory.', id_text: 'Jika data direktori wajib tetap lokal, AD Connector meneruskan permintaan tanpa cache.', url: 'https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html' }
+          ]
         },
         {
           c: '1.2',
           t: 'Desain workload dan aplikasi yang aman',
           d: 'Segmentasi VPC, kontrol trafik jaringan, proteksi ancaman eksternal (DDoS, SQLi), autentikasi aplikasi, dan koneksi hybrid aman.',
           p: [
+            '<b>Dari mana koneksi dimulai?</b> Untuk IPv6 keluar saja, arahkan ::/0 ke egress-only internet gateway. Jika PUT ke S3 berhasil dari terminal tapi preflight browser gagal, cocokkan origin, metode dan header di CORS. Periksa izin objek secara terpisah.',
             '<b>Segmentasi VPC &amp; kontrol trafik</b>: pisahkan workload ke <b>public subnet</b> (punya rute ke Internet Gateway — taruh ALB/NAT Gateway di sini) dan <b>private subnet</b> (taruh EC2 aplikasi &amp; database di sini, keluar internet IPv4 lewat <b>NAT Gateway</b>, atau akses admin tanpa SSH/bastion memakai <b>SSM Session Manager</b>). Bedakan <b>Security Groups</b> (level ENI, <b>stateful</b>, hanya Allow, bisa mereferensikan SG lain) vs <b>Network ACLs (NACLs)</b> (level subnet, <b>stateless</b>, mendukung Allow &amp; Deny bernomor, wajib buka <i>ephemeral ports</i> untuk return traffic).',
             '<b>AWS Service Endpoints</b>: akses layanan AWS secara privat tanpa keluar ke internet publik. <b>Gateway VPC Endpoints</b> hanya ada untuk <b>Amazon S3 dan Amazon DynamoDB</b> dan <b>gratis</b> (lewat route table). <b>Interface VPC Endpoints (AWS PrivateLink)</b> memakai ENI privat untuk layanan AWS lain maupun layanan internal/SaaS lintas VPC, dan <b>berbayar</b> per jam + per GB.',
             '<b>Autentikasi aplikasi &amp; rahasia</b>: untuk pengguna aplikasi web/mobile, gunakan <b>Amazon Cognito</b> — bedakan <b>User Pools</b> (direktori autentikasi sign-up/sign-in, OIDC/SAML, menghasilkan JWT) vs <b>Identity Pools</b> (menukar token identitas menjadi kredensial AWS sementara agar user bisa langsung mengakses S3/DynamoDB). Simpan password DB &amp; API key di <b>AWS Secrets Manager</b> (mendukung rotasi otomatis bawaan) atau konfigurasi/parameter terenkripsi di <b>SSM Parameter Store</b>.',
@@ -80,6 +95,8 @@ window.TRACK_SAA = {
             '<b>Deteksi ancaman &amp; keamanan koneksi eksternal</b>: aktifkan <b>Amazon GuardDuty</b> (deteksi ancaman berbasis ML dari CloudTrail, VPC Flow Logs, DNS), <b>Amazon Macie</b> (temukan PII di S3), <b>Amazon Inspector</b> (scan CVE), dan <b>AWS Security Hub</b> (agregasi temuan). Untuk koneksi hybrid terenkripsi: pakai <b>AWS Site-to-Site VPN</b> (IPsec cepat lewat internet), <b>AWS Client VPN</b> (user remote), atau <b>AWS Direct Connect</b> (jalur privat khusus — <b>tidak terenkripsi secara default</b>, jadi tambahkan <b>IPsec VPN di atas Direct Connect</b> atau <b>MACsec</b> pada port yang mendukung).'
           ],
           k: [
+            ['outbound IPv6 only', '→ Egress-only internet gateway'],
+            ['browser preflight', '→ S3 CORS'],
             ['stateful allow-only vs stateless deny specific IP', '→ Security Group vs Network ACL'],
             ['private access to S3/DynamoDB for free', '→ Gateway VPC Endpoint (S3 & DynamoDB)'],
             ['private access to other AWS/SaaS services', '→ Interface VPC Endpoint / PrivateLink (berbayar)'],
@@ -90,31 +107,41 @@ window.TRACK_SAA = {
             ['encrypt traffic over AWS Direct Connect', '→ IPsec VPN over Direct Connect / MACsec'],
             ['auto-rotate database credentials', '→ AWS Secrets Manager']
           ],
-          s: ['Amazon VPC', 'Security Groups', 'Network ACLs', 'NAT Gateways', 'VPC Endpoints', 'AWS PrivateLink', 'Amazon Cognito', 'AWS Secrets Manager', 'AWS WAF', 'AWS Shield', 'AWS Network Firewall', 'AWS Firewall Manager', 'Amazon GuardDuty', 'Amazon Macie', 'AWS Site-to-Site VPN', 'AWS Direct Connect']
+          s: ['Amazon VPC', 'Security Groups', 'Network ACLs', 'NAT Gateways', 'VPC Endpoints', 'AWS PrivateLink', 'Amazon Cognito', 'AWS Secrets Manager', 'AWS WAF', 'AWS Shield', 'AWS Network Firewall', 'AWS Firewall Manager', 'Amazon GuardDuty', 'Amazon Macie', 'AWS Site-to-Site VPN', 'AWS Direct Connect', 'Egress-only internet gateway', 'S3 CORS', 'AWS AppSync'],
+          traps: [
+            { id: 'S121', en: 'A subnet ACL stops at the first matching rule. Check return traffic separately.', id_text: 'NACL berhenti di aturan pertama yang cocok. Periksa juga arah balasan.', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html' },
+            { id: 'S122', en: 'A firewall endpoint cannot inspect traffic from its own subnet.', id_text: 'Pisahkan subnet endpoint Network Firewall dari aplikasi yang dilindungi.', url: 'https://docs.aws.amazon.com/network-firewall/latest/developerguide/vpc-config-subnets.html' }
+          ]
         },
         {
           c: '1.3',
           t: 'Menentukan kontrol keamanan data yang tepat',
           d: 'Enkripsi at rest & in transit, kebijakan kunci KMS/CloudHSM, klasifikasi & retensi data, serta backup & replikasi.',
           p: [
-            '<b>Enkripsi at rest &amp; S3 Encryption</b>: seluruh objek baru di Amazon S3 terenkripsi otomatis dengan <b>SSE-S3</b> sebagai default (kunci dikelola S3). Pilih <b>SSE-KMS</b> bila butuh jejak audit pemakaian kunci di CloudTrail dan kontrol izin lewat KMS Key Policy; <b>DSSE-KMS</b> (Dual-Layer Server-Side Encryption) untuk dua lapis enkripsi terpisah bagi kepatuhan ketat; atau <b>SSE-C</b> bila pelanggan mengelola kunci enkripsi sendiri di luar AWS dan mengirimkannya di setiap request HTTPS. Enkripsi juga volume <b>EBS, RDS/Aurora, EFS, dan DynamoDB</b> dengan AWS KMS.',
+            '<b>Retensi versi.</b> Object Lock compliance menjaga versi sampai tenggat, bahkan dari root. Untuk sengketa tanpa tanggal akhir, pasang legal hold juga. Versi baru tetap bisa ditulis.',
+            '<b>Enkripsi at rest &amp; S3 Encryption</b>: seluruh objek baru di Amazon S3 terenkripsi otomatis dengan <b>SSE-S3</b> sebagai default (kunci dikelola S3). Pilih <b>SSE-KMS</b> bila butuh jejak audit pemakaian kunci di CloudTrail dan kontrol izin lewat KMS Key Policy; <b>DSSE-KMS</b> (Dual-Layer Server-Side Encryption) untuk dua lapis enkripsi terpisah bagi kepatuhan ketat; atau <b>SSE-C</b> bila pelanggan mengelola kunci enkripsi sendiri di luar AWS dan mengirimkannya di setiap permintaan data lewat HTTPS. Bucket baru memblokir SSE-C secara default. Enkripsi juga volume <b>EBS, RDS/Aurora, EFS, dan DynamoDB</b> dengan AWS KMS.',
             '<b>Manajemen kunci: AWS KMS vs AWS CloudHSM</b>: <b>AWS KMS</b> adalah layanan multi-tenant terkelola dengan <b>KMS Key Policies</b> (dokumen utama pengendali akses kunci) dan mendukung <b>KMS Multi-Region Keys</b> (kunci yang dapat direplikasi antar Region agar data terenkripsi di Region A bisa didekripsi di Region B tanpa re-encrypt). Pilih <b>AWS CloudHSM</b> jika regulasi mewajibkan <b>dedicated single-tenant hardware HSM</b> yang dikelola langsung oleh pelanggan (FIPS 140-2/3 Level 3).',
             '<b>Enkripsi in transit &amp; sertifikat TLS</b>: gunakan <b>AWS Certificate Manager (ACM)</b> untuk menerbitkan dan memperpanjang sertifikat SSL/TLS secara otomatis (pakai <b>DNS validation</b> agar auto-renew mulus). <b>Penting: sertifikat ACM untuk Amazon CloudFront WAJIB dibuat/diimpor di Region <code>us-east-1</code></b>. Paksa koneksi HTTPS ke S3 lewat bucket policy condition <code>aws:SecureTransport: false → Deny</code>.',
-            '<b>Rotasi kunci &amp; kepatuhan</b>: aktifkan rotasi kunci otomatis di KMS Customer Managed Keys (bisa diatur periodenya) dan gunakan <b>AWS Artifact</b> (unduh laporan SOC/ISO/PCI, BAA) serta <b>AWS Audit Manager</b> untuk bukti audit. Gunakan <b>AWS Config</b> dan <b>AWS CloudTrail</b> untuk memantau kepatuhan dan jejak akses data.',
+            '<b>Audit dan rotasi.</b> Unduh laporan SOC dan ISO AWS di Artifact. Lacak pemanggilan API dengan CloudTrail dan perubahan konfigurasi dengan Config. Untuk key simetris yang memenuhi syarat, aktifkan rotasi otomatis di KMS.',
             '<b>Klasifikasi, retensi, backup &amp; recovery data</b>: temukan data PII sensitif di S3 secara otomatis dengan <b>Amazon Macie</b>. Lindungi data dari penghapusan/penimpaan dengan <b>S3 Versioning</b>, <b>MFA Delete</b>, dan <b>S3 Object Lock (WORM)</b> (mode <i>Governance</i> vs <i>Compliance</i> — bahkan root tidak bisa menghapus sebelum masa retensi habis). Terapkan <b>S3 Lifecycle policies</b> untuk retensi &amp; arsip, <b>S3 Replication (CRR/SRR)</b> untuk salinan lintas/sesama Region, serta <b>AWS Backup</b> (dengan <b>Vault Lock</b>) untuk backup terpusat lintas layanan.'
           ],
           k: [
+            ['hold until released', '→ Object Lock legal hold'],
             ['default S3 encryption vs audit key usage', '→ SSE-S3 (default) vs SSE-KMS'],
             ['two independent layers of S3 encryption', '→ DSSE-KMS'],
-            ['customer supplies key on every request', '→ SSE-C'],
+            ['customer supplies key on every request', '→ SSE-C jika diizinkan bucket'],
             ['decrypt replicated data in another Region without re-encrypting', '→ KMS Multi-Region Keys'],
             ['single-tenant dedicated customer-managed HSM', '→ AWS CloudHSM'],
-            ['TLS certificate for CloudFront', '→ ACM di us-east-1'],
+            ['viewer TLS certificate for CloudFront', '→ ACM di us-east-1'],
             ['enforce HTTPS-only access to S3 bucket', '→ Bucket policy Deny aws:SecureTransport=false'],
             ['WORM compliance / prevent even root deletion', '→ S3 Object Lock (Compliance mode) / Backup Vault Lock'],
             ['discover PII / sensitive data in S3', '→ Amazon Macie']
           ],
-          s: ['AWS KMS', 'AWS CloudHSM', 'AWS Certificate Manager (ACM)', 'Amazon S3', 'S3 Object Lock', 'Amazon Macie', 'AWS Backup', 'AWS Config', 'AWS CloudTrail', 'AWS Artifact', 'AWS Audit Manager']
+          s: ['AWS KMS', 'AWS CloudHSM', 'AWS Certificate Manager (ACM)', 'Amazon S3', 'S3 Object Lock', 'Amazon Macie', 'AWS Backup', 'AWS Config', 'AWS CloudTrail', 'AWS Artifact', 'AWS Lake Formation'],
+          traps: [
+            { id: 'S131', en: 'Direct cross-account KMS use requires authorization in both accounts.', id_text: 'GetObject saja belum cukup. Periksa izin dekripsi di akun pemanggil dan policy key pemilik.', url: 'https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html' },
+            { id: 'S132', en: 'New S3 buckets block SSE-C by default.', id_text: 'Pelanggan mengirim key sendiri hanya jika bucket mengizinkan SSE-C. Bucket baru memblokirnya secara default.', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html' }
+          ]
         }
       ]
     },
@@ -136,7 +163,7 @@ window.TRACK_SAA = {
             ['API / Edge', 'CloudFront · API Gateway (REST/HTTP/WS) · ALB'],
             ['Buffer & Fan-out', 'SQS (antrean) · SNS → SQS (fan-out) · EventBridge (routing)'],
             ['Orkestrasi', 'Step Functions (Standard vs Express)'],
-            ['Compute Stateless', 'Lambda (≤15 mnt) · ECS/EKS (Fargate / EC2) · ASG'],
+            ['Compute Stateless', 'Lambda (event) · ECS/EKS (Fargate / EC2) · ASG'],
             ['State & Cache', 'ElastiCache (session/cache) · DynamoDB · RDS/Aurora']
           ],
           lp: '<b>Pola favorit ujian:</b> <b>SNS fan-out ke beberapa SQS queue</b> dipakai saat satu event harus diproses independen oleh banyak microservice sekaligus.'
@@ -145,7 +172,7 @@ window.TRACK_SAA = {
           t: 'Tangga Disaster Recovery (RTO/RPO turun ↔ biaya naik)',
           s: [
             ['Backup & Restore', 'RTO/RPO jam; termurah, restore dari S3/AWS Backup'],
-            ['Pilot Light', 'RTO/RPO puluhan menit; data/DB replikasi aktif, compute mati'],
+            ['Pilot Light', 'RTO/RPO puluhan menit; data direplikasi, compute aplikasi belum aktif'],
             ['Warm Standby', 'RTO/RPO menit; versi skala kecil menyala terus, tinggal scale-up'],
             ['Active-Active', 'RTO/RPO dekat nol; multi-Region melayani traffic penuh']
           ],
@@ -158,41 +185,51 @@ window.TRACK_SAA = {
           t: 'Desain arsitektur skalabel dan loosely coupled',
           d: 'Membangun arsitektur multi-tier, microservices, serverless, container, caching, dan decoupling berbasis antrean/event.',
           p: [
+            '<b>Protokol lama.</b> Untuk ActiveMQ yang perlu bertahan saat satu AZ gagal, pilih pasangan active/standby dan masukkan kedua endpoint ke konfigurasi failover klien.',
             '<b>Stateless Microservices &amp; Multi-Tier</b>: pisahkan lapisan presentasi, aplikasi, dan data agar bisa <b>horizontal scaling</b> (scale out/in lewat Auto Scaling Group, lebih tahan gagal daripada <i>vertical scaling</i>). Buat tier web/app <b>stateless</b> dengan memindahkan sesi pengguna ke <b>Amazon ElastiCache</b> atau <b>Amazon DynamoDB</b>, dan file media ke <b>Amazon S3</b> atau <b>EFS</b>.',
-            '<b>Queuing &amp; Messaging (Loose Coupling)</b>: gunakan <b>Amazon SQS</b> untuk meredam lonjakan beban dan memisahkan produser dari konsumer. Bedakan <b>SQS Standard</b> (throughput hampir tak terbatas, <i>at-least-once</i>, urutan best-effort) vs <b>SQS FIFO</b> (urutan ketat <i>first-in-first-out</i> &amp; <i>exactly-once</i>, ada batas throughput default tanpa <i>high throughput mode</i>). Atur <b>Visibility Timeout</b> lebih besar dari waktu proses worker dan pasang <b>Dead-Letter Queue (DLQ)</b> untuk pesan gagal berulang. Gunakan <b>Amazon SNS fan-out ke beberapa SQS</b> untuk distribusi 1-ke-banyak, <b>Amazon EventBridge</b> untuk routing event berbasis aturan (AWS, kustom, SaaS), dan <b>Amazon MQ</b> jika aplikasi legacy wajib memakai protokol broker standar (JMS, AMQP, MQTT).',
-            '<b>API, Workflow &amp; Serverless</b>: ekspos API terkelola memakai <b>Amazon API Gateway</b> (REST/HTTP/WebSocket, throttling, caching) atau <b>AWS AppSync</b> (GraphQL). Orkestrasi alur multi-langkah dengan <b>AWS Step Functions</b> — bedakan <b>Standard</b> (hingga 1 tahun, audit penuh, <i>exactly-once</i>) vs <b>Express</b> (hingga 5 menit, volume tinggi/event streaming, <i>at-least-once</i>). Untuk komputasi tanpa server, kuasai batas <b>AWS Lambda</b>: timeout maks <b>15 menit</b>, memori hingga <b>10.240 MB</b> (CPU ikut naik proporsional dengan memori), <code>/tmp</code> hingga <b>10 GB</b>, serta beda <b>Reserved Concurrency</b> (batas maksimum &amp; jaminan kapasitas) vs <b>Provisioned Concurrency</b> (menghilangkan <i>cold start</i>).',
+            '<b>Antrean dan event.</b> SQS menampung lonjakan agar worker bisa mengejar. Standard bisa mengirim ulang dan urutannya bisa berubah. FIFO menjaga urutan per grup pesan. Tetap buat worker idempoten, beri waktu proses yang cukup lewat visibility timeout, lalu kirim pesan gagal berulang ke DLQ. Gunakan SNS untuk fan-out ke beberapa antrean, EventBridge untuk aturan isi event dan mitra SaaS, serta Amazon MQ untuk aplikasi ActiveMQ atau RabbitMQ.',
+            '<b>API dan workflow.</b> API Gateway REST mendukung usage plan dan cache. AppSync menyediakan GraphQL dan subscription. Pilih Step Functions Standard untuk persetujuan manusia, Express untuk alur singkat bervolume tinggi. Express asinkron bisa mengulang eksekusi, jadi buat langkahnya idempoten. Di Lambda, reserved concurrency membatasi eksekusi paralel dan provisioned concurrency menyiapkan lingkungan sebelum trafik datang.',
             '<b>Containers (ECS / EKS / Fargate)</b>: kemas aplikasi ke container (simpan di <b>Amazon ECR</b>) dan jalankan di <b>Amazon ECS</b> (native AWS, paling sederhana) atau <b>Amazon EKS</b> (Kubernetes standar). Pilih <b>AWS Fargate launch type</b> untuk beban operasional minimal tanpa urus server EC2, atau <b>EC2 launch type</b> bila butuh kontrol OS, GPU/instance khusus, atau optimasi biaya penuh.',
             '<b>Caching, Edge, Read Replicas &amp; Managed Services</b>: percepat konten &amp; API lewat <b>Amazon CloudFront</b> (CDN edge) atau <b>AWS Global Accelerator</b>, serta cache DB dengan <b>ElastiCache</b> / <b>DynamoDB DAX</b>. Gunakan <b>RDS/Aurora Read Replicas</b> untuk memecah beban baca berat. Pakai layanan terkelola khusus sesuai kebutuhan (<i>purpose-built</i>) seperti <b>AWS Transfer Family</b> (SFTP/FTPS/FTP langsung ke S3/EFS), <b>AWS Secrets Manager</b>, serta pilih tipe storage tepat (Object = S3, File = EFS/FSx, Block = EBS).'
           ],
           k: [
+            ['per-account ordering', '→ SQS FIFO dengan grup per akun'],
             ['decouple microservices / absorb traffic spikes', '→ Amazon SQS (Standard vs FIFO + DLQ)'],
-            ['strict message ordering & exactly-once', '→ SQS FIFO (cek batas throughput / high throughput mode)'],
+            ['strict order per message group', '→ SQS FIFO (cek batas throughput / high throughput mode)'],
             ['send one event to multiple independent queues', '→ SNS fan-out to SQS'],
             ['route events from AWS/SaaS by JSON rules', '→ Amazon EventBridge'],
             ['legacy app using JMS / AMQP / MQTT broker', '→ Amazon MQ'],
             ['stateful long workflow vs high-volume <5 min workflow', '→ Step Functions Standard vs Express'],
-            ['eliminate Lambda cold starts', '→ Lambda Provisioned Concurrency'],
+            ['pre-initialize Lambda environments', '→ Lambda Provisioned Concurrency'],
             ['run containers with least operational overhead', '→ ECS/EKS on AWS Fargate'],
             ['make web tier stateless across Auto Scaling', '→ simpan session di ElastiCache / DynamoDB'],
             ['managed SFTP directly to S3 or EFS', '→ AWS Transfer Family']
           ],
-          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'Amazon MQ', 'AWS Step Functions', 'Amazon API Gateway', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'Amazon CloudFront', 'Amazon ElastiCache', 'AWS Transfer Family']
+          s: ['Amazon SQS', 'Amazon SNS', 'Amazon EventBridge', 'Amazon MQ', 'AWS Step Functions', 'Amazon API Gateway', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'Amazon CloudFront', 'Amazon ElastiCache', 'AWS Transfer Family', 'AWS AppSync'],
+          traps: [
+            { id: 'S211', en: 'Visibility timeout hides a received message temporarily. A DLQ isolates repeated failures.', id_text: 'Visibility timeout memberi waktu untuk memproses. DLQ memisahkan pesan yang gagal berkali-kali.', url: 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html' },
+            { id: 'S212', en: 'REST API usage plans are best effort. API keys alone are not authentication.', id_text: 'Usage plan REST API tidak menjamin batas biaya. Pakai autentikasi terpisah dari API key.', url: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html' }
+          ]
         },
         {
           c: '2.2',
           t: 'Desain arsitektur High Availability & Fault Tolerant',
           d: 'Menghilangkan single point of failure lintas AZ/Region, memilih strategi Disaster Recovery (RTO/RPO), dan meningkatkan reliabilitas aplikasi legacy.',
           p: [
+            '<b>Pilih API sesuai hasil.</b> Transcribe mengubah audio ke teks, Polly membacakan teks dan Comprehend menilai sentimen. Untuk gambar, Rekognition mengenali objek. Textract mempertahankan struktur formulir dan tabel dari hasil pindai.',
             '<b>Eliminasi Single Point of Failure (Multi-AZ)</b>: sebarkan EC2 di beberapa Availability Zone dengan <b>Auto Scaling Group</b> di belakang <b>Elastic Load Balancer (ALB/NLB)</b> dan aktifkan <b>ELB Health Checks</b>. Pasang <b>NAT Gateway di setiap AZ</b> (bukan satu NAT bersama) agar kegagalan 1 AZ tidak memutus akses keluar AZ lain. Untuk database relasional, aktifkan <b>RDS Multi-AZ</b> (replikasi sinkron ke standby untuk failover otomatis) atau <b>Amazon Aurora</b> (6 salinan data otomatis di 3 AZ). Tambahkan <b>Amazon RDS Proxy</b> untuk connection pooling dan mempercepat waktu failover.',
-            '<b>Multi-Region Failover &amp; DNS</b>: gunakan <b>Amazon Route 53</b> dengan <b>Health Checks</b> dan <b>Failover routing</b> (Active-Passive) atau <b>Latency / Geoproximity / Weighted routing</b> (Active-Active), serta <b>AWS Global Accelerator</b> untuk failover lintas Region instan tanpa tertahan TTL DNS. Replikasi data lintas Region memakai <b>S3 Cross-Region Replication (CRR)</b>, <b>Aurora Global Database</b> (RPO &lt; 1 detik, promote &lt; 1 menit), <b>RDS Cross-Region Read Replicas</b>, atau <b>DynamoDB Global Tables</b> (active-active multi-Region).',
+            '<b>Failover lintas Region.</b> Gunakan Route 53 failover untuk situs cadangan atau latency routing untuk memilih Region sehat berdasarkan perkiraan latensi. Cache DNS bisa menunda perubahan. Global Accelerator mengalihkan koneksi baru tanpa menunggu TTL DNS. Untuk data, bedakan S3 CRR, Aurora Global Database dengan satu Region penulis, dan DynamoDB global tables yang bisa menerima tulis di beberapa Region.',
             '<b>Immutable Infrastructure, Quotas &amp; Visibility</b>: terapkan <b>immutable infrastructure</b> (Golden AMI via EC2 Image Builder + Launch Template + CloudFormation) sehingga saat ada masalah cukup ganti instance baru alih-alih patching manual. Cek dan naikkan <b>Service Quotas</b> di Region standby agar failover tidak gagal karena batas kuota/throttling. Pantau alur request lintas microservice dengan <b>AWS X-Ray</b> (distributed tracing) dan <b>CloudWatch</b>.',
-            '<b>Reliabilitas aplikasi legacy (tanpa ubah kode) &amp; Purpose-Built AI</b>: untuk aplikasi monolithic/legacy yang tidak bisa dimodifikasi kodenya, gunakan <b>EC2 Auto Recovery</b> atau <b>ASG dengan min=1/max=1</b> di beberapa AZ + penyimpanan bersama <b>EFS/FSx</b>, <b>RDS Multi-AZ</b>, <b>AWS Storage Gateway</b>, atau <b>Route 53 health check</b>. Manfaatkan juga layanan AI terkelola (seperti <b>Amazon Comprehend</b> untuk analisis teks dan <b>Amazon Polly</b> untuk text-to-speech) agar tim tidak perlu mengelola infrastruktur ML sendiri.',
-            '<b>Tabel Keputusan Disaster Recovery (DR):</b><div class="scroll"><table class="stack"><thead><tr><th>Strategi DR</th><th>RTO / RPO Umum</th><th>Biaya &amp; Cara Kerja</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Strategi DR">Backup &amp; Restore</td><td data-l="RTO / RPO Umum">RTO: jam · RPO: jam</td><td data-l="Biaya &amp; Cara Kerja">Termurah; simpan backup/snapshot di S3 / AWS Backup lintas Region, lalu bangun ulang infra saat bencana</td><td data-l="Kapan Dipilih">Workload prioritas rendah / non-kritis yang toleran downtime beberapa jam</td></tr><tr><td data-l="Strategi DR">Pilot Light</td><td data-l="RTO / RPO Umum">RTO: 10–30+ mnt · RPO: menit</td><td data-l="Biaya &amp; Cara Kerja">Hemat; data/DB aktif direplikasi (mis. RDS replica / Aurora Global), server compute mati dan baru dinyalakan saat DR</td><td data-l="Kapan Dipilih">Keseimbangan biaya hemat dan kehilangan data minimal</td></tr><tr><td data-l="Strategi DR">Warm Standby</td><td data-l="RTO / RPO Umum">RTO: menit · RPO: detik–mnt</td><td data-l="Biaya &amp; Cara Kerja">Menengah; versi skala kecil dari stack penuh selalu menyala di Region DR, tinggal scale-out cepat</td><td data-l="Kapan Dipilih">Aplikasi bisnis penting yang butuh pemulihan cepat dalam hitungan menit</td></tr><tr><td data-l="Strategi DR">Multi-Site Active-Active</td><td data-l="RTO / RPO Umum">RTO: ~0 · RPO: ~0</td><td data-l="Biaya &amp; Cara Kerja">Termahal; semua Region aktif melayani traffic produksi penuh (Route 53 + DynamoDB Global Tables / Aurora Global)</td><td data-l="Kapan Dipilih">Sistem mission-critical yang tidak boleh downtime sama sekali</td></tr></tbody></table></div>'
+            '<b>Pemulihan.</b> RTO membatasi lama gangguan dan RPO membatasi kehilangan data dalam satuan waktu. Uji keduanya. Untuk server lokal yang belum bisa diubah, AWS Elastic Disaster Recovery mereplikasi blok secara berkelanjutan dan menyalakan server pemulihan saat latihan atau bencana. Untuk satu instance EC2 yang bisa diganti, pasang Auto Scaling lintas AZ dengan kapasitas target satu dan simpan file bersama di EFS Regional.',
+            '<b>Tabel Keputusan Disaster Recovery (DR):</b><div class="scroll"><table class="stack"><thead><tr><th>Strategi DR</th><th>Contoh target RTO / RPO</th><th>Biaya &amp; Cara Kerja</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Strategi DR">Backup &amp; Restore</td><td data-l="Contoh target RTO / RPO">RTO: jam · RPO: jam</td><td data-l="Biaya &amp; Cara Kerja">Termurah; simpan backup/snapshot di S3 / AWS Backup lintas Region, lalu bangun ulang infra saat bencana</td><td data-l="Kapan Dipilih">Workload prioritas rendah / non-kritis yang toleran downtime beberapa jam</td></tr><tr><td data-l="Strategi DR">Pilot Light</td><td data-l="Contoh target RTO / RPO">RTO: puluhan menit · RPO: menit</td><td data-l="Biaya &amp; Cara Kerja">Hemat; data/DB aktif direplikasi (mis. RDS replica / Aurora Global), server compute mati dan baru dinyalakan saat DR</td><td data-l="Kapan Dipilih">Keseimbangan biaya hemat dan kehilangan data minimal</td></tr><tr><td data-l="Strategi DR">Warm Standby</td><td data-l="Contoh target RTO / RPO">RTO: menit · RPO: detik–mnt</td><td data-l="Biaya &amp; Cara Kerja">Menengah; versi skala kecil dari stack penuh selalu menyala di Region DR, tinggal scale-out cepat</td><td data-l="Kapan Dipilih">Aplikasi bisnis penting yang butuh pemulihan cepat dalam hitungan menit</td></tr><tr><td data-l="Strategi DR">Multi-Site Active-Active</td><td data-l="Contoh target RTO / RPO">RTO: ~0 · RPO: ~0</td><td data-l="Biaya &amp; Cara Kerja">Termahal; semua Region aktif melayani traffic produksi penuh (Route 53 + DynamoDB Global Tables)</td><td data-l="Kapan Dipilih">Sistem mission-critical yang tidak boleh downtime sama sekali</td></tr></tbody></table></div>'
           ],
           k: [
-            ['no single point of failure across AZs', '→ Multi-AZ ASG + ELB + NAT GW per AZ + RDS Multi-AZ'],
+            ['continuous block replication', '→ AWS Elastic Disaster Recovery'],
+            ['speech to text', '→ Amazon Transcribe'],
+            ['scanned forms', '→ Amazon Textract'],
+            ['no single point of failure across AZs', '→ Multi-AZ ASG + ELB + NAT GW zonal per AZ + RDS Multi-AZ'],
             ['connection pooling & faster RDS failover', '→ Amazon RDS Proxy'],
-            ['multi-Region active-active NoSQL / SQL', '→ DynamoDB Global Tables / Aurora Global Database'],
+            ['multi-Region writes vs single writer with global reads', '→ DynamoDB Global Tables / Aurora Global Database'],
             ['standby Region failover hits capacity limit', '→ naikkan AWS Service Quotas di standby Region'],
             ['trace latency across distributed microservices', '→ AWS X-Ray'],
             ['lowest-cost DR tolerating hours of downtime', '→ Backup & Restore'],
@@ -201,7 +238,11 @@ window.TRACK_SAA = {
             ['near-zero RTO and RPO across Regions', '→ Multi-Site Active-Active'],
             ['highly available legacy app without code changes', '→ ASG (min/max=1) multi-AZ / EC2 Auto Recovery + EFS/FSx']
           ],
-          s: ['Amazon Route 53', 'Elastic Load Balancing (ELB)', 'Amazon EC2 Auto Scaling', 'Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon DynamoDB', 'AWS Backup', 'AWS X-Ray', 'AWS CloudFormation', 'Amazon Comprehend', 'Amazon Polly']
+          s: ['Amazon Route 53', 'Elastic Load Balancing (ELB)', 'Amazon EC2 Auto Scaling', 'Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon DynamoDB', 'AWS Backup', 'AWS X-Ray', 'AWS CloudFormation', 'Amazon Comprehend', 'Amazon Polly', 'AWS Elastic Disaster Recovery', 'Amazon Transcribe', 'Amazon Rekognition', 'Amazon Textract'],
+          traps: [
+            { id: 'S221', en: 'Pilot light requires starting application capacity. Warm standby already runs a smaller stack.', id_text: 'Cek apakah aplikasi sudah menyala. Pilot light perlu menyalakan compute, warm standby tinggal menambah kapasitas.', url: 'https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html' },
+            { id: 'S222', en: 'Verify regional quotas against failover capacity before a drill.', id_text: 'Kuota di Region utama tidak menjamin kuota pemulihan. Uji sesuai beban puncak saat failover.', url: 'https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_aware_quotas_and_constraints.html' }
+          ]
         }
       ]
     },
@@ -234,7 +275,7 @@ window.TRACK_SAA = {
             ['Ingest', 'Kinesis Data Streams / Data Firehose / MSK / DataSync'],
             ['Data Lake', 'Amazon S3 + AWS Lake Formation (izin granular)'],
             ['Transformasi', 'AWS Glue (ETL → Parquet) · Amazon EMR (Spark/Hadoop)'],
-            ['Query & BI', 'Amazon Athena (SQL serverless) · Redshift · Amazon Quick (QuickSight)']
+            ['Query & BI', 'Amazon Athena (SQL serverless) · Redshift · Amazon Quick']
           ],
           lp: '<b>Tips cepat Athena:</b> konversi file mentah <code>.csv</code>/<code>.json</code> ke format kolumnar <b>Apache Parquet</b> + partisi + kompresi untuk memangkas waktu scan dan biaya.'
         }
@@ -247,8 +288,8 @@ window.TRACK_SAA = {
           p: [
             '<b>Amazon EBS (Block Storage)</b>: terikat pada <b>satu Availability Zone (single-AZ)</b> — untuk pindah AZ buat snapshot lalu restore di AZ lain. Pilih tipe volume tepat: <b>gp3</b> (SSD serbaguna, baseline 3.000 IOPS / 125 MiB/s independen dari ukuran), <b>io2 / io2 Block Express</b> (Provisioned IOPS tinggi untuk DB latensi rendah, mendukung Multi-Attach dalam 1 AZ), <b>st1</b> (HDD throughput-optimized untuk big data/log sekuensial, tidak bisa boot), dan <b>sc1</b> (cold HDD termurah, tidak bisa boot). Untuk scratch disk sementara super cepat (data hilang saat instance stop/terminate), gunakan <b>EC2 Instance Store</b>.',
             '<b>Amazon EFS vs Amazon FSx (File Storage)</b>: <b>Amazon EFS</b> adalah file system <b>Linux NFS multi-AZ</b> yang elastis otomatis (mendukung ribuan EC2/Lambda/ECS sekaligus, mode <i>Elastic</i> atau <i>Provisioned Throughput</i>). <b>Amazon FSx</b> punya 4 jenis khusus: <b>FSx for Windows File Server</b> (protokol SMB + Active Directory), <b>FSx for Lustre</b> (komputasi HPC/ML throughput ratusan GB/s, terintegrasi langsung ke S3), <b>FSx for NetApp ONTAP</b> (multiprotokol NFS/SMB/iSCSI + snapshot/kompresi), dan <b>FSx for OpenZFS</b> (Linux ZFS latensi sub-milidetik).',
-            '<b>Amazon S3 &amp; Hybrid Storage</b>: optimalkan throughput S3 dengan <b>Multipart Upload</b> (wajib untuk objek &gt; 5 GB, disarankan &gt; 100 MB), <b>S3 Transfer Acceleration</b> (upload global lewat Edge Locations), dan penyebaran prefix. Untuk hybrid on-premises: <b>AWS Storage Gateway</b> (<b>S3 File Gateway</b> cache file lokal ke S3, <b>FSx File Gateway</b> cache FSx Windows, <b>Volume Gateway</b> iSCSI Cached/Stored, <b>Tape Gateway</b> VTL) vs <b>AWS DataSync</b> (transfer massal online cepat &amp; terjadwal ke S3/EFS/FSx) vs <b>AWS Transfer Family</b> (SFTP/FTPS/FTP terkelola).',
-            '<b>Tabel Keputusan Storage AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Tipe &amp; Cakupan</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon S3</td><td data-l="Tipe &amp; Cakupan">Object · Regional (11 9s durability)</td><td data-l="Kapan Dipilih">Aset statis, data lake, backup, media, kapasitas tak terbatas via HTTP/API</td></tr><tr><td data-l="Layanan">Amazon EBS</td><td data-l="Tipe &amp; Cakupan">Block · Single-AZ (gp3, io2, st1, sc1)</td><td data-l="Kapan Dipilih">Disk OS/database pada EC2; io2 untuk IOPS tinggi, st1 untuk log/big data sekuensial</td></tr><tr><td data-l="Layanan">Amazon EFS</td><td data-l="Tipe &amp; Cakupan">File (NFS) · Multi-AZ elastis</td><td data-l="Kapan Dipilih">Shared Linux file system serentak untuk banyak EC2, ECS/Fargate, atau Lambda</td></tr><tr><td data-l="Layanan">Amazon FSx</td><td data-l="Tipe &amp; Cakupan">File · 4 varian khusus</td><td data-l="Kapan Dipilih">Windows SMB (Windows), HPC/ML + S3 (Lustre), multiprotokol (ONTAP), ZFS cepat (OpenZFS)</td></tr><tr><td data-l="Layanan">Storage Gateway</td><td data-l="Tipe &amp; Cakupan">Hybrid · Cache lokal on-prem</td><td data-l="Kapan Dipilih">Aplikasi on-prem butuh akses latensi rendah ke data di S3/FSx/iSCSI/Tape</td></tr></tbody></table></div>'
+            '<b>File lokal atau transfer?</b> S3 File Gateway menyajikan objek lewat SMB atau NFS dengan cache lokal. Volume Gateway untuk blok iSCSI, Tape Gateway untuk pustaka pita virtual. Pilih DataSync untuk penyalinan berkala dan Transfer Family untuk klien SFTP. Untuk objek besar, multipart upload memungkinkan pengulangan bagian yang gagal.',
+            '<b>Tabel Keputusan Storage AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Tipe &amp; Cakupan</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon S3</td><td data-l="Tipe &amp; Cakupan">Object · Regional (11 9s durability)</td><td data-l="Kapan Dipilih">Aset statis, data lake, backup, media, kapasitas tak terbatas via HTTP/API</td></tr><tr><td data-l="Layanan">Amazon EBS</td><td data-l="Tipe &amp; Cakupan">Block · Single-AZ (gp3, io2, st1, sc1)</td><td data-l="Kapan Dipilih">Disk OS/database pada EC2; io2 untuk IOPS tinggi, st1 untuk log/big data sekuensial</td></tr><tr><td data-l="Layanan">Amazon EFS</td><td data-l="Tipe &amp; Cakupan">File (NFS) · Multi-AZ elastis</td><td data-l="Kapan Dipilih">Shared Linux file system serentak untuk banyak EC2, ECS/Fargate, atau Lambda</td></tr><tr><td data-l="Layanan">Amazon FSx</td><td data-l="Tipe &amp; Cakupan">File · 4 varian khusus</td><td data-l="Kapan Dipilih">Windows SMB (Windows), HPC/ML + S3 (Lustre), multiprotokol (ONTAP), ZFS cepat (OpenZFS)</td></tr><tr><td data-l="Layanan">Storage Gateway</td><td data-l="Tipe &amp; Cakupan">Hybrid · Cache lokal on-prem</td><td data-l="Kapan Dipilih">Aplikasi on-prem butuh akses latensi rendah ke data di S3/iSCSI/Tape</td></tr></tbody></table></div>'
           ],
           k: [
             ['high IOPS database block storage (single-AZ)', '→ EBS io2 / io2 Block Express'],
@@ -259,37 +300,46 @@ window.TRACK_SAA = {
             ['on-prem low-latency cache backed by S3', '→ AWS Storage Gateway (S3 File Gateway)'],
             ['fast long-distance uploads to S3', '→ S3 Transfer Acceleration + Multipart Upload']
           ],
-          s: ['Amazon S3', 'Amazon EBS', 'EC2 Instance Store', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS DataSync', 'AWS Transfer Family']
+          s: ['Amazon S3', 'Amazon EBS', 'EC2 Instance Store', 'Amazon EFS', 'Amazon FSx', 'AWS Storage Gateway', 'AWS DataSync', 'AWS Transfer Family'],
+          traps: [
+            { id: 'S311', en: 'Throughput Optimized HDD is for sequential data volumes, not boot disks.', id_text: 'st1 cocok untuk log sekuensial. Siapkan SSD terpisah untuk boot.', url: 'https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html' },
+            { id: 'S312', en: 'A fast volume can still be limited by the attached instance.', id_text: 'Untuk target IOPS tinggi, cek batas volume sekaligus kemampuan instance EC2.', url: 'https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html' }
+          ]
         },
         {
           c: '3.2',
           t: 'Desain solusi compute berperforma tinggi & elastis',
           d: 'Memilih layanan compute, famili EC2, konfigurasi Lambda/container, strategi scaling, dan komputasi edge/terdistribusi.',
           p: [
-            '<b>Pemilihan layanan Compute</b>: <b>Amazon EC2</b> untuk kontrol penuh OS &amp; famili khusus (<b>C</b> = Compute Optimized, <b>M</b> = General Purpose, <b>R</b> = Memory Optimized, <b>I</b> = Storage/NVMe I/O Optimized, <b>P/G</b> = GPU/ML, <b>T</b> = Burstable). <b>AWS Lambda</b> untuk event-driven jangka pendek (maks <b>15 menit</b>, memori hingga <b>10.240 MB</b> di mana <b>CPU ikut bertambah proporsional dengan memori</b>, ruang <code>/tmp</code> hingga <b>10 GB</b>). <b>ECS/EKS on Fargate</b> untuk container serverless tanpa urus node vs <b>EC2 launch type</b> untuk kontrol penuh. <b>AWS Batch</b> untuk antrean job batch paralel skala besar (otomatis kelola EC2/Spot/Fargate) dan <b>Amazon EMR</b> untuk pemrosesan big data (Spark/Hadoop).',
-            '<b>Auto Scaling &amp; Decoupling</b>: gunakan <b>EC2 Auto Scaling</b> (Target Tracking, Step, Scheduled, Predictive) dan <b>AWS Auto Scaling</b> untuk koordinasi lintas layanan. Pilih metrik scaling yang mencerminkan beban nyata — contoh klasik ujian: scale worker EC2 berdasarkan panjang antrean SQS (<code>ApproximateNumberOfMessagesVisible</code> atau <i>backlog per instance</i>), bukan CPU saja, agar komponen bisa scale independen.',
+            '<b>Pilih compute.</b> EC2 memberi kontrol OS dan pilihan CPU, memori atau GPU. Fargate menjalankan container tanpa mengelola host. Pakai Lambda untuk pemrosesan event, AWS Batch untuk antrean job dengan dependensi, dan EMR untuk cluster Spark atau Hive. Pada Batch, job berikutnya baru berjalan setelah semua job prasyarat sukses.',
+            '<b>Target tracking.</b> Untuk worker SQS, bagi jumlah pesan yang menunggu dengan jumlah instance aktif. Saat jumlah worker naik, beban per worker turun. Pilih target dari waktu proses rata-rata dan batas waktu tunggu.',
             '<b>Distributed &amp; Edge Computing</b>: untuk HPC latensi jaringan mikrodetik di dalam 1 AZ, gunakan <b>Cluster Placement Group</b> + <b>Enhanced Networking (ENA)</b> / <b>Elastic Fabric Adapter (EFA)</b>. Untuk memproses logika dekat pengguna global: <b>CloudFront Functions</b> (sub-ms, ringan untuk manipulasi header/URL) vs <b>Lambda@Edge</b> (logika lebih berat di Regional Edge Cache). Untuk latensi ultra-rendah dekat kota tertentu / jaringan 5G / data center lokal: <b>AWS Local Zones</b>, <b>AWS Wavelength</b>, dan <b>AWS Outposts</b>.'
           ],
           k: [
             ['speed up CPU-bound AWS Lambda function', '→ naikkan Lambda memory (CPU ikut naik, maks 10.240 MB)'],
-            ['batch processing jobs > 15 minutes', '→ AWS Batch (bukan Lambda)'],
+            ['queued jobs with dependencies', '→ AWS Batch'],
             ['scale EC2 workers based on queue depth', '→ Auto Scaling dengan metrik SQS backlog per instance'],
             ['HPC ultra-low network latency between EC2s', '→ Cluster Placement Group + ENA / EFA'],
             ['sub-millisecond URL rewrite at CloudFront edge', '→ CloudFront Functions (vs Lambda@Edge untuk logika kompleks)'],
-            ['single-digit ms latency on 5G mobile network', '→ AWS Wavelength'],
+            ['compute inside carrier network', '→ AWS Wavelength'],
             ['extend AWS compute to on-prem data center', '→ AWS Outposts']
           ],
-          s: ['Amazon EC2', 'Amazon EC2 Auto Scaling', 'AWS Auto Scaling', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'AWS Batch', 'Amazon EMR', 'AWS Outposts', 'AWS Wavelength', 'Amazon CloudFront']
+          s: ['Amazon EC2', 'Amazon EC2 Auto Scaling', 'AWS Auto Scaling', 'AWS Lambda', 'Amazon ECS', 'Amazon EKS', 'AWS Fargate', 'AWS Batch', 'Amazon EMR', 'AWS Outposts', 'AWS Wavelength', 'Amazon CloudFront'],
+          traps: [
+            { id: 'S321', en: 'The standard Lambda timeout is 30 minutes. Certain Managed Instances invocations support longer execution.', id_text: 'Timeout standar Lambda 30 menit. Pemanggilan tertentu di Managed Instances bisa lebih lama. Cek mode eksekusi dulu.', url: 'https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html' },
+            { id: 'S322', en: 'Queue depth alone ignores the number of available workers.', id_text: 'Untuk target tracking, bagi backlog dengan jumlah worker aktif agar metrik turun saat kapasitas naik.', url: 'https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html' }
+          ]
         },
         {
           c: '3.3',
           t: 'Menentukan solusi database berperforma tinggi',
           d: 'Memilih engine & tipe database yang tepat (SQL, NoSQL, in-memory, analytics), replikasi baca, caching, connection pooling, dan migrasi.',
           p: [
-            '<b>Relational (RDS vs Aurora) &amp; Replikasi</b>: bedakan tegas <b>RDS Multi-AZ</b> (replikasi <b>sinkron</b> ke standby untuk High Availability &amp; failover, standby tidak menerima query baca) vs <b>RDS Read Replicas</b> (replikasi <b>asinkron</b> untuk offload beban baca berat, bisa lintas Region). <b>Amazon Aurora</b> menyimpan <b>6 salinan data di 3 AZ</b> otomatis, mendukung hingga <b>15 Aurora Replicas</b> dengan lag milidetik, <b>Aurora Global Database</b> (baca lokal cepat lintas Region &amp; DR &lt; 1 menit), dan <b>Aurora Serverless v2</b> (skala otomatis halus dalam detik). Pasang <b>Amazon RDS Proxy</b> untuk pooling koneksi dari aplikasi serverless (Lambda) agar DB tidak kehabisan koneksi.',
+            '<b>Cek pola query.</b> Jika aplikasi MongoDB pindah ke DocumentDB, uji kompatibilitas driver dan operator. Jika pertanyaan meminta jalur hubungan beberapa langkah lewat Gremlin atau openCypher, pilih Neptune.',
+            '<b>Database relasional.</b> RDS Multi-AZ dengan satu standby menyediakan failover otomatis. Untuk laporan, arahkan query ke read replica jika jeda replikasi bisa diterima. Aurora membagi volume cluster di tiga AZ dan mendukung hingga 15 Aurora Replica. Gunakan RDS Proxy untuk memakai ulang koneksi saat banyak fungsi Lambda aktif bersamaan.',
             '<b>NoSQL &amp; Purpose-Built Databases</b>: <b>Amazon DynamoDB</b> (key-value/document latensi milidetik tunggal di skala apa pun; mode <b>On-Demand</b> untuk lonjakan tak terduga vs <b>Provisioned + Auto Scaling</b> untuk beban stabil; mendukung <b>Global Tables</b> multi-Region active-active dan <b>PITR</b>). Layanan khusus lainnya: <b>Amazon DocumentDB</b> (MongoDB-compatible JSON), <b>Amazon Neptune</b> (graph/relasi kompleks), <b>Amazon Keyspaces</b> (Apache Cassandra), dan <b>Amazon Redshift</b> (data warehouse kolumnar OLAP).',
             '<b>Caching (ElastiCache vs DAX)</b>: gunakan <b>Amazon ElastiCache</b> untuk offload baca DB &amp; session store — pilih <b>Valkey / Redis OSS</b> bila butuh struktur data kompleks (sorted sets/leaderboard), persistensi, replikasi Multi-AZ, atau pub/sub; pilih <b>Memcached</b> bila hanya butuh cache key-value sederhana multithreaded tanpa persistensi. Untuk cache baca khusus DynamoDB dengan latensi <b>mikrodetik</b> tanpa ubah logika cache aplikasi, pakai <b>DynamoDB Accelerator (DAX)</b>.',
-            '<b>Migrasi Database</b>: migrasi <b>homogeneous</b> (mis. MySQL → RDS MySQL) bisa langsung memakai <b>AWS DMS</b> atau alat native engine; migrasi <b>heterogeneous</b> (mis. Oracle → Aurora PostgreSQL) memakai <b>AWS Schema Conversion Tool (AWS SCT)</b> untuk konversi skema + <b>AWS DMS</b> untuk replikasi data berlanjut (CDC) dengan downtime minimal.',
+            '<b>Migrasi Database</b>: migrasi <b>homogeneous</b> (mis. MySQL → RDS MySQL) bisa langsung memakai <b>AWS DMS</b> atau alat native engine; migrasi <b>heterogeneous</b> (mis. Oracle → Aurora PostgreSQL) memakai <b>DMS Schema Conversion</b> untuk menilai dan mengonversi skema + <b>AWS DMS</b> untuk replikasi data berlanjut (CDC) dengan downtime minimal.',
             '<b>Tabel Keputusan Database AWS:</b><div class="scroll"><table class="stack"><thead><tr><th>Layanan</th><th>Model &amp; Kekuatan</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Layanan">Amazon RDS</td><td data-l="Model &amp; Kekuatan">Relasional (MySQL, PG, Oracle, SQL Server, MariaDB)</td><td data-l="Kapan Dipilih">Workload SQL standar/komersial dengan Multi-AZ HA &amp; Read Replicas</td></tr><tr><td data-l="Layanan">Amazon Aurora</td><td data-l="Model &amp; Kekuatan">Relasional MySQL/PG cloud-native (6 salinan 3 AZ, ≤15 replica)</td><td data-l="Kapan Dipilih">Performa SQL tinggi, failover cepat, Global Database, atau Serverless v2</td></tr><tr><td data-l="Layanan">Amazon DynamoDB</td><td data-l="Model &amp; Kekuatan">NoSQL key-value serverless · Global Tables · DAX</td><td data-l="Kapan Dipilih">Skala masif, latensi ms tunggal, skema fleksibel, traffic sangat fluktuatif</td></tr><tr><td data-l="Layanan">Amazon ElastiCache</td><td data-l="Model &amp; Kekuatan">In-memory (Valkey/Redis OSS vs Memcached)</td><td data-l="Kapan Dipilih">Offload query DB berulang, session store, leaderboard (Redis/Valkey)</td></tr><tr><td data-l="Layanan">Redshift / DocDB / Neptune</td><td data-l="Model &amp; Kekuatan">OLAP Kolumnar / Dokumen JSON / Graph</td><td data-l="Kapan Dipilih">Data warehouse BI (Redshift), MongoDB workload (DocDB), jejaring sosial/fraud graph (Neptune)</td></tr></tbody></table></div>'
           ],
           k: [
@@ -299,10 +349,14 @@ window.TRACK_SAA = {
             ['microsecond read latency for DynamoDB', '→ DynamoDB Accelerator (DAX)'],
             ['leaderboard / sorted sets / Multi-AZ cache', '→ ElastiCache (Valkey / Redis OSS)'],
             ['simple multithreaded in-memory cache', '→ ElastiCache (Memcached)'],
-            ['migrate Oracle / SQL Server to Aurora PostgreSQL', '→ AWS SCT + AWS DMS (heterogeneous migration)'],
+            ['migrate Oracle / SQL Server to Aurora PostgreSQL', '→ DMS Schema Conversion + CDC'],
             ['graph relationships / fraud rings / social network', '→ Amazon Neptune']
           ],
-          s: ['Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'Amazon Keyspaces', 'Amazon Redshift', 'AWS DMS']
+          s: ['Amazon RDS', 'Amazon RDS Proxy', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon DocumentDB', 'Amazon Neptune', 'Amazon Keyspaces', 'Amazon Redshift', 'AWS DMS'],
+          traps: [
+            { id: 'S331', en: 'A single Multi-AZ standby cannot serve reads. A Multi-AZ DB cluster has readable standbys.', id_text: 'Cek jenis deployment. Satu standby untuk failover saja, sedangkan dua standby pada Multi-AZ DB cluster bisa melayani baca.', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html' },
+            { id: 'S332', en: 'Strongly consistent reads pass through DAX to DynamoDB.', id_text: 'Untuk baca konsisten kuat, DAX meneruskan permintaan ke DynamoDB. Jangan mengandalkan cache hit.', url: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html' }
+          ]
         },
         {
           c: '3.4',
@@ -311,7 +365,7 @@ window.TRACK_SAA = {
           p: [
             '<b>Topologi Jaringan &amp; Konektivitas</b>: rencanakan CIDR VPC agar tidak bertabrakan (non-overlapping) untuk kebutuhan peering/hybrid di masa depan. <b>VPC Peering</b> cocok untuk koneksi 1-ke-1 berlatensi rendah, tetapi <b>bersifat non-transitif</b> (VPC A↔B dan B↔C tidak membuat A↔C tersambung). Saat menghubungkan puluhan VPC, VPN, dan Direct Connect dalam pola hub-and-spoke, gunakan <b>AWS Transit Gateway</b>. Untuk akses layanan privat lintas VPC tanpa khawatir CIDR overlap, gunakan <b>AWS PrivateLink</b>.',
             '<b>Koneksi Hybrid</b>: <b>AWS Site-to-Site VPN</b> cepat dibuat lewat internet (IPsec, dapat memakai ECMP di Transit Gateway untuk agregasi bandwidth), sedangkan <b>AWS Direct Connect</b> menyediakan jalur fiber optik privat dengan bandwidth konsisten &amp; latensi rendah (gunakan <b>Direct Connect Gateway</b> untuk menjangkau banyak VPC di berbagai Region).',
-            '<b>Edge Networking: CloudFront vs Global Accelerator</b>: pakai <b>Amazon CloudFront</b> untuk meng-cache konten HTTP/HTTPS (statis &amp; dinamis) di Edge Locations. Pakai <b>AWS Global Accelerator</b> untuk <b>2 IP Anycast statis global</b> yang merutekan trafik <b>TCP/UDP</b> (non-HTTP seperti gaming, VoIP, IoT, atau app yang butuh IP allowlist) melalui jaringan backbone AWS dengan failover lintas Region instan.',
+            '<b>Edge Networking: CloudFront vs Global Accelerator</b>: pakai <b>Amazon CloudFront</b> untuk meng-cache konten HTTP/HTTPS (statis &amp; dinamis) di Edge Locations. Pakai <b>AWS Global Accelerator</b> untuk <b>2 IP Anycast IPv4 statis global</b> yang merutekan trafik <b>TCP/UDP</b> (non-HTTP seperti gaming, VoIP, IoT, atau app yang butuh IP allowlist) melalui jaringan backbone AWS dengan failover lintas Region untuk koneksi baru.',
             '<b>Tabel Keputusan Elastic Load Balancing (ELB):</b><div class="scroll"><table class="stack"><thead><tr><th>Load Balancer</th><th>Layer &amp; Protokol</th><th>Fitur Kunci</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Load Balancer">ALB (Application)</td><td data-l="Layer &amp; Protokol">Layer 7 · HTTP/HTTPS, gRPC, WebSocket</td><td data-l="Fitur Kunci">Path-based &amp; host-based routing, integrasi WAF/Cognito, target Lambda/ECS/EC2</td><td data-l="Kapan Dipilih">Web app, REST API, microservices berbasis HTTP/HTTPS</td></tr><tr><td data-l="Load Balancer">NLB (Network)</td><td data-l="Layer &amp; Protokol">Layer 4 · TCP, UDP, TLS</td><td data-l="Fitur Kunci">Jutaan req/detik, latensi ultra-rendah, <b>Static IP / Elastic IP</b> per AZ, preserve client IP</td><td data-l="Kapan Dipilih">Trafik TCP/UDP non-HTTP, performa ekstrem, atau klien butuh IP statis / PrivateLink</td></tr><tr><td data-l="Load Balancer">GWLB (Gateway)</td><td data-l="Layer &amp; Protokol">Layer 3/4 · IP (GENEVE)</td><td data-l="Fitur Kunci">Merutekan trafik transparan ke armada virtual network appliance pihak ketiga</td><td data-l="Kapan Dipilih">Inspeksi firewall, IDS/IPS, dan deep packet inspection terpusat di VPC</td></tr></tbody></table></div>'
           ],
           k: [
@@ -324,7 +378,11 @@ window.TRACK_SAA = {
             ['static anycast IPs + global TCP/UDP acceleration', '→ AWS Global Accelerator'],
             ['global caching of static/dynamic HTTP content', '→ Amazon CloudFront']
           ],
-          s: ['Amazon VPC', 'Elastic Load Balancing (ELB)', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Transit Gateway', 'VPC Peering', 'AWS PrivateLink', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon Route 53']
+          s: ['Amazon VPC', 'Elastic Load Balancing (ELB)', 'Amazon CloudFront', 'AWS Global Accelerator', 'AWS Transit Gateway', 'VPC Peering', 'AWS PrivateLink', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon Route 53'],
+          traps: [
+            { id: 'S341', en: 'CloudFront caches web objects. Global Accelerator routes connections for TCP and UDP applications.', id_text: 'Bedakan cache objek web CloudFront dari perutean koneksi TCP dan UDP lewat Global Accelerator.', url: 'https://aws.amazon.com/global-accelerator/faqs/' },
+            { id: 'S342', en: 'Gateway Load Balancer targets virtual appliances for transparent inspection.', id_text: 'Untuk inspeksi transparan lewat armada firewall virtual, arahkan trafik ke GWLB.', url: 'https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html' }
+          ]
         },
         {
           c: '3.5',
@@ -332,11 +390,12 @@ window.TRACK_SAA = {
           d: 'Membangun data lake aman, pipeline streaming real-time, transfer data massal, transformasi ETL ke Parquet, dan visualisasi BI.',
           p: [
             '<b>Streaming Data: Kinesis Data Streams vs Amazon Data Firehose vs MSK</b>: gunakan <b>Amazon Kinesis Data Streams</b> bila butuh pemrosesan <b>real-time sub-detik</b>, beberapa konsumer kustom paralel, retensi/replay data (1–365 hari), dan kontrol urutan per partition key. Gunakan <b>Amazon Data Firehose</b> (nama baru Kinesis Data Firehose) bila butuh pengiriman <b>near real-time sepenuhnya serverless</b> langsung ke S3, Redshift, atau OpenSearch tanpa mengelola shard, termasuk konversi format otomatis ke <b>Apache Parquet/ORC</b>. Gunakan <b>Amazon MSK</b> bila tim sudah memakai Apache Kafka.',
-            '<b>Data Transfer &amp; Ingest Massal</b>: gunakan <b>AWS DataSync</b> untuk migrasi/sinkronisasi data massal online cepat antar storage on-premises (NFS/SMB/HDFS) dan S3/EFS/FSx; <b>AWS Storage Gateway</b> untuk akses file hybrid dengan cache lokal; serta <b>AWS Transfer Family</b> untuk SFTP/FTPS/FTP. Untuk perangkat fisik offline, sebagian besar perangkat <i>AWS Snow Family</i> tidak lagi ditawarkan ke pelanggan baru — secara umum pertimbangkan <b>DataSync</b> atau opsi transfer berkecepatan tinggi AWS seperti <b>Data Transfer Terminal</b> bila jaringan memadai.',
+            '<b>Ingest.</b> Pindahkan perubahan file NFS atau SMB terjadwal dengan DataSync. Kalau sumbernya record Salesforce yang perlu dipetakan ke S3, gunakan AppFlow. Jika tim memakai Kafka, pilih MSK Serverless untuk kapasitas otomatis dan MSK Connect untuk menjalankan konektor.',
             '<b>Transformasi ETL &amp; Format Data</b>: gunakan <b>AWS Glue</b> (ETL serverless berbasis Spark, Glue Crawlers + Data Catalog) untuk membersihkan dan mengubah file <code>.csv</code>/<code>.json</code> menjadi format kolumnar terkompresi <b><code>.parquet</code></b> (mempercepat query dan mengurangi data yang dipindai). Gunakan <b>Amazon EMR</b> bila butuh kontrol penuh cluster Spark, Hadoop, Hive, atau Presto untuk beban big data sangat besar.',
-            '<b>Data Lake Aman, Analitik &amp; Visualisasi</b>: bangun data lake di atas <b>Amazon S3</b> dan atur izin akses granular hingga level tabel/kolom/baris lintas akun dengan <b>AWS Lake Formation</b>. Jalankan query SQL ad-hoc serverless langsung ke S3 memakai <b>Amazon Athena</b>, pencarian teks/log cepat dengan <b>Amazon OpenSearch Service</b>, dan buat dashboard BI interaktif di <b>Amazon Quick (QuickSight)</b> (termasuk akselerator in-memory SPICE).'
+            '<b>Data Lake Aman, Analitik &amp; Visualisasi</b>: bangun data lake di atas <b>Amazon S3</b> dan atur izin akses granular hingga level tabel/kolom/baris lintas akun dengan <b>AWS Lake Formation</b>. Jalankan query SQL ad-hoc serverless langsung ke S3 memakai <b>Amazon Athena</b>, pencarian teks/log cepat dengan <b>Amazon OpenSearch Service</b>, dan buat dashboard BI interaktif di <b>Amazon Quick</b> (termasuk akselerator in-memory SPICE).'
           ],
           k: [
+            ['scheduled SaaS record import', '→ Amazon AppFlow'],
             ['real-time custom stream consumers + replay capability', '→ Amazon Kinesis Data Streams'],
             ['serverless near real-time delivery to S3/Redshift + convert to Parquet', '→ Amazon Data Firehose'],
             ['managed Apache Kafka streaming', '→ Amazon MSK'],
@@ -344,9 +403,13 @@ window.TRACK_SAA = {
             ['custom Spark/Hadoop cluster for massive big data', '→ Amazon EMR'],
             ['centralized fine-grained column/row permissions on S3 data lake', '→ AWS Lake Formation'],
             ['serverless ad-hoc SQL queries directly on S3', '→ Amazon Athena'],
-            ['serverless BI dashboards & visualizations', '→ Amazon Quick (QuickSight)']
+            ['serverless BI dashboards & visualizations', '→ Amazon Quick']
           ],
-          s: ['Amazon Kinesis', 'Amazon Data Firehose', 'Amazon MSK', 'AWS Glue', 'Amazon EMR', 'AWS Lake Formation', 'Amazon Athena', 'Amazon Quick (QuickSight)', 'Amazon OpenSearch Service', 'Amazon Redshift', 'AWS DataSync', 'AWS Storage Gateway']
+          s: ['Amazon Kinesis', 'Amazon Data Firehose', 'Amazon MSK', 'AWS Glue', 'Amazon EMR', 'AWS Lake Formation', 'Amazon Athena', 'Amazon Quick', 'Amazon OpenSearch Service', 'Amazon Redshift', 'AWS DataSync', 'AWS Storage Gateway', 'Amazon AppFlow'],
+          traps: [
+            { id: 'S351', en: 'Firehose converts JSON to Parquet using a Glue schema before S3 delivery.', id_text: 'Untuk konversi bawaan Firehose ke Parquet, siapkan skema Glue yang sesuai dengan JSON.', url: 'https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html' },
+            { id: 'S352', en: 'A column filter can hide email but cannot restrict which countries appear.', id_text: 'Gunakan filter baris Lake Formation untuk negara dan filter kolom untuk menyembunyikan email.', url: 'https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html' }
+          ]
         }
       ]
     },
@@ -391,12 +454,14 @@ window.TRACK_SAA = {
           t: 'Desain solusi storage yang hemat biaya',
           d: 'Memilih kelas storage & lifecycle S3/EFS, tipe EBS efisien, Requester Pays, batch upload, dan pelacakan biaya.',
           p: [
-            '<b>Visibilitas &amp; Manajemen Biaya</b>: aktifkan <b>Cost Allocation Tags</b> dan <b>Consolidated Billing</b> (AWS Organizations, diskon volume gabungan), pantau tren dengan <b>AWS Cost Explorer</b>, pasang alarm anggaran di <b>AWS Budgets</b>, dan ekspor rincian tagihan paling detail lewat <b>AWS Cost and Usage Report (CUR)</b> ke S3 untuk dianalisis dengan Athena/Quick (QuickSight).',
+            '<b>Biaya per tim.</b> Pasang tag proyek pada resource lalu aktifkan key di Billing. Untuk SQL atas rincian tagihan, kirim CUR ke S3 dan baca Parquet lewat Athena. Untuk email saat prediksi melewati ambang, gunakan AWS Budgets.',
+            '<b>Visibilitas &amp; Manajemen Biaya</b>: aktifkan <b>Cost Allocation Tags</b> dan <b>Consolidated Billing</b> (AWS Organizations, diskon volume gabungan), pantau tren dengan <b>AWS Cost Explorer</b>, pasang alarm anggaran di <b>AWS Budgets</b>, dan ekspor rincian tagihan paling detail lewat <b>AWS Cost and Usage Report (CUR)</b> ke S3 untuk dianalisis dengan Athena/Quick.',
             '<b>S3 Tiering, Lifecycle &amp; Akses Hemat</b>: gunakan <b>S3 Lifecycle policies</b> untuk otomatis memindahkan objek lama ke tier lebih murah dan menghapus objek kedaluwarsa atau multipart upload tak selesai. Pilih <b>S3 Intelligent-Tiering</b> bila pola akses tidak diketahui/berubah-ubah (tanpa biaya retrieval). Aktifkan <b>S3 Requester Pays</b> agar pihak pengunduh (bukan pemilik bucket) yang membayar biaya transfer &amp; request data. Gabungkan file kecil dalam <b>batch upload</b> (alih-alih jutaan PUT individual) untuk menekan biaya request API S3.',
-            '<b>EBS, EFS &amp; Storage Auto Scaling</b>: di EBS, pindah dari <code>gp2</code> ke <b>gp3</b> (umumnya ~20% lebih murah dengan performa lebih konsisten), pakai <b>st1/sc1</b> untuk data sekuensial/cold non-boot, dan hapus volume unattached/snapshot usang. Di <b>EFS</b>, aktifkan <b>EFS Lifecycle Management</b> ke kelas <i>Infrequent Access (IA)</i> atau <i>Archive</i>. Di RDS, aktifkan <b>Storage Auto Scaling</b> agar tidak perlu membayar kapasitas disk berlebih sejak awal. Ingat: transfer data masuk ke AWS gratis; gunakan <b>AWS DataSync</b> atau <b>Storage Gateway</b> sesuai pola migrasi/hybrid paling hemat.',
-            '<b>Tabel Keputusan Kelas Penyimpanan Amazon S3:</b><div class="scroll"><table class="stack"><thead><tr><th>Kelas S3</th><th>Ketersediaan &amp; Retensi Min</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Kelas S3">S3 Standard</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · tanpa minimum</td><td data-l="Kapan Dipilih">Data aktif yang sering diakses dengan latensi milidetik</td></tr><tr><td data-l="Kelas S3">S3 Intelligent-Tiering</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · fee monitoring kecil</td><td data-l="Kapan Dipilih">Pola akses tidak diketahui atau sering berubah tanpa biaya retrieval</td></tr><tr><td data-l="Kelas S3">S3 Standard-IA / One Zone-IA</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ / 1 AZ · min 30 hari</td><td data-l="Kapan Dipilih">Akses jarang tapi butuh instan; One Zone-IA (~20% lebih murah) untuk data bisa dibuat ulang</td></tr><tr><td data-l="Kelas S3">Glacier Instant Retrieval</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 hari</td><td data-l="Kapan Dipilih">Data arsip diakses 1x/kuartal tapi tetap butuh retrieval milidetik</td></tr><tr><td data-l="Kelas S3">Glacier Flexible / Deep Archive</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 / 180 hari</td><td data-l="Kapan Dipilih">Arsip patuh regulasi: Flexible (menit–jam) vs Deep Archive (termurah, 12–48 jam)</td></tr></tbody></table></div>'
+            '<b>Disk dan file.</b> Pada gp3, atur IOPS terpisah dari kapasitas. Mengubah tipe volume saja tidak mengecilkan disk. Cek pemilik sebelum menghapus volume lama. Pakai EFS Lifecycle untuk file dingin dan RDS Storage Auto Scaling untuk pertumbuhan disk yang sulit diperkirakan.',
+            '<b>Tabel Keputusan Kelas Penyimpanan Amazon S3:</b><div class="scroll"><table class="stack"><thead><tr><th>Kelas S3</th><th>Ketersediaan &amp; Retensi Min</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Kelas S3">S3 Standard</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · tanpa minimum</td><td data-l="Kapan Dipilih">Data aktif yang sering diakses dengan latensi milidetik</td></tr><tr><td data-l="Kelas S3">S3 Intelligent-Tiering</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · fee monitoring kecil</td><td data-l="Kapan Dipilih">Pola akses tidak diketahui atau sering berubah tanpa biaya retrieval</td></tr><tr><td data-l="Kelas S3">S3 Standard-IA / One Zone-IA</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ / 1 AZ · min 30 hari</td><td data-l="Kapan Dipilih">Akses jarang tapi butuh instan; One Zone-IA untuk data bisa dibuat ulang</td></tr><tr><td data-l="Kelas S3">Glacier Instant Retrieval</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 hari</td><td data-l="Kapan Dipilih">Data arsip diakses 1x/kuartal tapi tetap butuh retrieval milidetik</td></tr><tr><td data-l="Kelas S3">Glacier Flexible / Deep Archive</td><td data-l="Ketersediaan &amp; Retensi Min">≥3 AZ · min 90 / 180 hari</td><td data-l="Kapan Dipilih">Arsip patuh regulasi: Flexible (menit–jam) vs Deep Archive (termurah, 12–48 jam)</td></tr></tbody></table></div>'
           ],
           k: [
+            ['group costs by project', '→ Aktifkan cost allocation tag'],
             ['unknown or changing S3 access patterns', '→ S3 Intelligent-Tiering'],
             ['infrequently accessed recreatable thumbnails', '→ S3 One Zone-IA'],
             ['archive accessed once a quarter with millisecond retrieval', '→ S3 Glacier Instant Retrieval'],
@@ -405,16 +470,20 @@ window.TRACK_SAA = {
             ['avoid paying for unused RDS disk upfront', '→ RDS Storage Auto Scaling'],
             ['granular line-item billing export to S3', '→ AWS Cost and Usage Report (CUR)']
           ],
-          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'AWS Backup', 'AWS Cost Explorer', 'AWS Budgets', 'AWS Cost and Usage Report', 'AWS DataSync']
+          s: ['Amazon S3', 'Amazon S3 Glacier', 'Amazon EBS', 'Amazon EFS', 'AWS Backup', 'AWS Cost Explorer', 'AWS Budgets', 'AWS Cost and Usage Report', 'AWS DataSync', 'Cost allocation tags'],
+          traps: [
+            { id: 'S411', en: 'Objects smaller than 128 KB do not auto-tier in Intelligent-Tiering.', id_text: 'Objek di bawah 128 KB tetap di tier akses sering. Perhitungkan ukuran sebelum memilih Intelligent-Tiering.', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html' },
+            { id: 'S412', en: 'Expiring objects does not clean up abandoned multipart uploads.', id_text: 'Untuk bagian unggahan yang tertinggal, tambahkan AbortIncompleteMultipartUpload terpisah dari expiration.', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html' }
+          ]
         },
         {
           c: '4.2',
           t: 'Desain solusi compute yang hemat biaya',
           d: 'Memilih model pembelian EC2/compute, rightsizing famili & ukuran, serverless vs container, EC2 hibernation, dan konsolidasi LB.',
           p: [
-            '<b>Rightsizing, Serverless &amp; Jadwal Non-Produksi</b>: pakai <b>AWS Compute Optimizer</b> untuk mendeteksi instance over-provisioned dan pertimbangkan prosesor <b>AWS Graviton (ARM)</b> untuk rasio harga-performa lebih baik. Untuk workload sporadis/event-driven, <b>AWS Lambda</b> atau <b>Fargate</b> menghilangkan biaya server menganggur. Untuk environment dev/test (non-produksi), jadwalkan stop/start otomatis di luar jam kerja dan gunakan konfigurasi single-AZ.',
-            '<b>EC2 Hibernation &amp; Konsolidasi Load Balancer</b>: aktifkan <b>EC2 Hibernation</b> untuk aplikasi yang butuh waktu pemanasan (boot/preload RAM) lama tapi tidak jalan 24/7 — isi memori RAM disimpan ke root EBS terenkripsi sehingga saat start kembali aplikasi langsung siap tanpa membayar biaya compute saat hibernate. Untuk hemat biaya <b>ELB</b>, konsolidasikan banyak layanan web/API ke <b>satu ALB</b> memakai host-based atau path-based routing alih-alih membuat banyak ALB terpisah.',
-            '<b>Tabel Keputusan Model Pembelian Compute (Purchasing Options):</b><div class="scroll"><table class="stack"><thead><tr><th>Opsi Pembelian</th><th>Komitmen &amp; Diskon</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Opsi Pembelian">On-Demand</td><td data-l="Komitmen &amp; Diskon">Tanpa komitmen · bayar per detik/jam</td><td data-l="Kapan Dipilih">Workload jangka pendek, spike tak terduga, tidak boleh diinterupsi</td></tr><tr><td data-l="Opsi Pembelian">Compute Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · fleksibel lintas famili, Region, EC2/Fargate/Lambda</td><td data-l="Kapan Dipilih">Pilihan paling fleksibel untuk baseline stabil yang arsitekturnya mungkin berevolusi</td></tr><tr><td data-l="Opsi Pembelian">EC2 Instance Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · terikat 1 famili &amp; 1 Region, diskon lebih besar</td><td data-l="Kapan Dipilih">Baseline stabil pada satu famili EC2 dan satu Region tertentu</td></tr><tr><td data-l="Opsi Pembelian">Reserved Instances (Std / Conv)</td><td data-l="Komitmen &amp; Diskon">1/3 thn · Standard (diskon tertinggi) vs Convertible (bisa tukar famili)</td><td data-l="Kapan Dipilih">Kapasitas EC2/RDS jangka panjang yang sangat pasti (atau butuh capacity reservation Zonal RI)</td></tr><tr><td data-l="Opsi Pembelian">Spot Instances</td><td data-l="Komitmen &amp; Diskon">Diskon hingga ~90% · bisa ditarik AWS (notifikasi 2 menit)</td><td data-l="Kapan Dipilih">Stateless, fault-tolerant, batch, rendering, CI/CD, EMR task nodes</td></tr><tr><td data-l="Opsi Pembelian">Dedicated Hosts / Capacity Res.</td><td data-l="Komitmen &amp; Diskon">Server fisik khusus (BYOL) / pesan kapasitas di AZ tanpa diskon</td><td data-l="Kapan Dipilih">Lisensi per-socket/per-core (BYOL, compliance) / jaminan ketersediaan kapasitas AZ</td></tr></tbody></table></div>'
+            '<b>Rightsizing, Serverless &amp; Jadwal Non-Produksi</b>: pakai <b>AWS Compute Optimizer</b> untuk mendeteksi instance over-provisioned dan pertimbangkan prosesor <b>AWS Graviton (ARM)</b> untuk rasio harga-performa lebih baik. Untuk workload sporadis/event-driven, <b>AWS Lambda</b> atau <b>Fargate</b> menghilangkan biaya server menganggur. Untuk environment dev/test (non-produksi), jadwalkan stop/start otomatis di luar jam kerja dan pertimbangkan single-AZ jika boleh berhenti.',
+            '<b>Jeda atau hentikan?</b> Untuk menyimpan RAM, aktifkan hibernasi saat meluncurkan instance yang didukung. Sisakan ruang di volume root EBS terenkripsi untuk RAM dan isi disk. Storage tetap ditagih saat instance berhenti. Jika banyak layanan web berbagi port, satukan di satu ALB dengan aturan host atau path dan target group terpisah.',
+            '<b>Tabel Keputusan Model Pembelian Compute (Purchasing Options):</b><div class="scroll"><table class="stack"><thead><tr><th>Opsi Pembelian</th><th>Komitmen &amp; Diskon</th><th>Kapan Dipilih</th></tr></thead><tbody><tr><td data-l="Opsi Pembelian">On-Demand</td><td data-l="Komitmen &amp; Diskon">Tanpa komitmen · bayar per detik/jam</td><td data-l="Kapan Dipilih">Workload jangka pendek, spike tak terduga, tidak boleh diinterupsi</td></tr><tr><td data-l="Opsi Pembelian">Compute Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · fleksibel lintas famili, Region, EC2/Fargate/Lambda</td><td data-l="Kapan Dipilih">Pilihan paling fleksibel untuk baseline stabil yang arsitekturnya mungkin berevolusi</td></tr><tr><td data-l="Opsi Pembelian">EC2 Instance Savings Plans</td><td data-l="Komitmen &amp; Diskon">1/3 thn ($/jam) · terikat 1 famili &amp; 1 Region, diskon lebih besar</td><td data-l="Kapan Dipilih">Baseline stabil pada satu famili EC2 dan satu Region tertentu</td></tr><tr><td data-l="Opsi Pembelian">Reserved Instances (Std / Conv)</td><td data-l="Komitmen &amp; Diskon">1/3 thn · Standard (diskon tertinggi) vs Convertible (bisa tukar famili)</td><td data-l="Kapan Dipilih">Kapasitas EC2/RDS jangka panjang yang sangat pasti (atau butuh capacity reservation Zonal RI)</td></tr><tr><td data-l="Opsi Pembelian">Spot Instances</td><td data-l="Komitmen &amp; Diskon">Harga berubah · siapkan checkpoint untuk interupsi</td><td data-l="Kapan Dipilih">Stateless, fault-tolerant, batch, rendering, CI/CD, EMR task nodes</td></tr><tr><td data-l="Opsi Pembelian">Dedicated Hosts / Capacity Res.</td><td data-l="Komitmen &amp; Diskon">Server fisik khusus (BYOL) / pesan kapasitas di AZ tanpa diskon</td><td data-l="Kapan Dipilih">Lisensi per-socket/per-core (BYOL, compliance) / jaminan ketersediaan kapasitas AZ</td></tr></tbody></table></div>'
           ],
           k: [
             ['fault-tolerant batch / stateless job at lowest cost', '→ EC2 Spot Instances'],
@@ -425,47 +494,60 @@ window.TRACK_SAA = {
             ['preserve in-memory state for fast resume after pause', '→ EC2 Hibernation'],
             ['reduce multiple ALB hourly costs across microservices', '→ konsolidasi ke 1 ALB dengan host/path-based routing']
           ],
-          s: ['Amazon EC2', 'Savings Plans', 'AWS Compute Optimizer', 'AWS Lambda', 'AWS Fargate', 'Elastic Load Balancing (ELB)', 'AWS License Manager', 'AWS Outposts', 'AWS Cost Explorer']
+          s: ['Amazon EC2', 'Savings Plans', 'AWS Compute Optimizer', 'AWS Lambda', 'AWS Fargate', 'Elastic Load Balancing (ELB)', 'AWS License Manager', 'AWS Outposts', 'AWS Cost Explorer'],
+          traps: [
+            { id: 'S421', en: 'Hibernation must be enabled at launch on a supported instance.', id_text: 'Cek dukungan AMI dan instance. Aktifkan hibernasi saat peluncuran, bukan setelah instance berhenti.', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html' },
+            { id: 'S422', en: 'A Compute Savings Plan can follow workloads from EC2 to Fargate and Lambda.', id_text: 'Kalau beban pindah famili atau beralih ke Fargate dan Lambda, cek cakupan Compute Savings Plans.', url: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html' }
+          ]
         },
         {
           c: '4.3',
           t: 'Desain solusi database yang hemat biaya',
           d: 'Memilih layanan DB & mode kapasitas paling efisien, mengurangi biaya lisensi lewat migrasi engine, caching, dan retensi backup.',
           p: [
-            '<b>Serverless &amp; Capacity Planning</b>: untuk beban relasional yang sporadis, dev/test, atau punya puncak singkat, <b>Amazon Aurora Serverless v2</b> menaik-turunkan ACU otomatis daripada membayar instance besar 24/7. Di <b>DynamoDB</b>, pakai <b>On-Demand</b> untuk traffic tak terduga/rendah dan beralih ke <b>Provisioned + Auto Scaling (+ Reserved Capacity)</b> begitu polanya stabil agar jauh lebih murah. Untuk RDS yang berjalan konstan 24/7, beli <b>RDS Reserved Instances</b>.',
-            '<b>Pangkas Biaya Lisensi &amp; Pilih Tipe DB Tepat</b>: hindari biaya lisensi komersial mahal (Oracle/SQL Server) dengan <b>heterogeneous migration</b> ke engine open-source (<b>Amazon Aurora PostgreSQL/MySQL</b> atau RDS PostgreSQL/MySQL) memakai <b>AWS SCT + AWS DMS</b>. Gunakan tipe database sesuai pola: data analitik/kolumnar historis simpan sebagai <b>Parquet di S3 + Athena</b> alih-alih menyimpannya di cluster RDS/Redshift mahal; pakai <b>DynamoDB</b> untuk key-value sederhana.',
+            '<b>Sesuaikan kapasitas.</b> Untuk pengujian SQL yang sering kosong, cek dukungan auto-pause Aurora Serverless v2, minimum nol ACU dan toleransi waktu bangun. Untuk RDS stabil, hitung manfaat reservasi. Di DynamoDB, bandingkan on-demand dengan provisioned dan auto scaling berdasarkan pola aktual. Reserved capacity DynamoDB berlaku untuk kelas Standard dengan throughput provisioned.',
+            '<b>Pangkas Biaya Lisensi &amp; Pilih Tipe DB Tepat</b>: hindari biaya lisensi komersial mahal (Oracle/SQL Server) dengan <b>heterogeneous migration</b> ke engine open-source (<b>Amazon Aurora PostgreSQL/MySQL</b> atau RDS PostgreSQL/MySQL) memakai <b>DMS Schema Conversion + AWS DMS</b>. Gunakan tipe database sesuai pola: data analitik/kolumnar historis simpan sebagai <b>Parquet di S3 + Athena</b> alih-alih menyimpannya di cluster RDS/Redshift mahal; pakai <b>DynamoDB</b> untuk key-value sederhana.',
             '<b>Caching, Proxy &amp; Kebijakan Backup</b>: tambah <b>ElastiCache</b> atau <b>DynamoDB DAX</b> untuk menyerap query baca berulang sehingga kamu tidak perlu melakukan scale-up instance database utama yang mahal. Gunakan <b>RDS Proxy</b> untuk menekan kebutuhan RAM/CPU akibat koneksi serverless yang boros. Atur frekuensi snapshot dan masa retensi backup sesuai kebutuhan RPO (hapus manual snapshot yang sudah tak terpakai karena manual snapshot tidak terhapus otomatis).'
           ],
           k: [
             ['intermittent / unpredictable SQL workload cost-effectively', '→ Amazon Aurora Serverless v2'],
             ['steady predictable DynamoDB workload', '→ DynamoDB Provisioned + Auto Scaling (+ Reserved Capacity)'],
-            ['eliminate commercial Oracle/SQL Server license costs', '→ migrasi ke Aurora/RDS PostgreSQL/MySQL (SCT + DMS)'],
+            ['eliminate commercial Oracle/SQL Server license costs', '→ migrasi ke Aurora/RDS PostgreSQL/MySQL (DMS Schema Conversion + CDC)'],
             ['avoid scaling up primary DB for repetitive reads', '→ ElastiCache / RDS Read Replica'],
             ['manual RDS snapshots driving up backup bill', '→ audit & hapus manual snapshot lama; atur retensi'],
             ['cost-effective analytics on historical columnar data', '→ Parquet di Amazon S3 + Amazon Athena']
           ],
-          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon RDS Proxy', 'AWS DMS', 'Amazon Athena', 'AWS Cost Explorer', 'AWS Budgets']
+          s: ['Amazon RDS', 'Amazon Aurora', 'Amazon Aurora Serverless', 'Amazon DynamoDB', 'Amazon ElastiCache', 'Amazon RDS Proxy', 'AWS DMS', 'Amazon Athena', 'AWS Cost Explorer', 'AWS Budgets'],
+          traps: [
+            { id: 'S431', en: 'A positive minimum capacity prevents Aurora Serverless v2 from pausing.', id_text: 'Minimum ACU di atas nol mencegah auto-pause. Periksa juga koneksi yang masih aktif.', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html' },
+            { id: 'S432', en: 'Manual snapshots can survive deletion of the DB instance.', id_text: 'Saat biaya backup masih muncul, tinjau snapshot manual yang tersisa sebelum menghapusnya.', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html' }
+          ]
         },
         {
           c: '4.4',
           t: 'Desain arsitektur jaringan yang hemat biaya',
           d: 'Menekan biaya NAT Gateway, data transfer lintas AZ/Region, memilih VPC Endpoints, VPN vs Direct Connect, CDN, dan throttling.',
           p: [
-            '<b>Aturan Emas Biaya Data Transfer AWS</b>: data masuk (<b>inbound</b>) dari internet ke AWS selalu <b>GRATIS</b>; transfer dalam AZ yang sama memakai IP privat umumnya gratis; sebaliknya transfer <b>lintas AZ (cross-AZ)</b>, <b>lintas Region (inter-Region)</b>, dan <b>keluar ke internet (outbound/egress)</b> dikenakan biaya per GB.',
-            '<b>Pangkas Biaya NAT Gateway &amp; VPC Endpoints</b>: <b>NAT Gateway</b> mengenakan biaya per jam DAN biaya data processing per GB. Segera pasang <b>Gateway VPC Endpoint (GRATIS)</b> untuk traffic ke <b>Amazon S3 dan DynamoDB</b> agar tidak pernah melewati NAT Gateway! Untuk layanan AWS lain dengan volume besar, bandingkan biaya <i>Interface Endpoint</i> vs NAT Gateway. Di environment <b>non-produksi</b> dengan traffic kecil, <b>1 NAT Gateway bersama</b> (atau NAT instance yang dikelola sendiri) lebih murah dibanding 1 per AZ; namun di <b>produksi multi-AZ</b> bervolume besar, pasang <b>NAT Gateway per AZ</b> demi HA sekaligus menghindari biaya <i>cross-AZ transfer</i>.',
-            '<b>Konektivitas Hybrid &amp; Routing Hemat</b>: <b>Site-to-Site VPN</b> jauh lebih murah untuk bandwidth kecil/sementara dibanding <b>AWS Direct Connect</b>, tetapi pada volume transfer keluar yang besar dan konstan, tarif egress per GB <b>Direct Connect</b> jauh lebih rendah daripada internet publik. Bandingkan <b>VPC Peering</b> (tanpa biaya per jam, hanya biaya transfer) vs <b>Transit Gateway</b> (lebih rapi untuk banyak VPC, tapi ada biaya per attachment + data processing per GB).',
-            '<b>CDN, Edge Caching &amp; Throttling</b>: sajikan aset statis/media lewat <b>Amazon CloudFront</b> — selain lebih cepat, tarif transfer keluar CloudFront ke internet umumnya lebih hemat (termasuk paket data transfer gratis bulanan) dibanding keluar langsung dari S3/EC2, dan cache hit memangkas beban origin. Terapkan <b>API Gateway throttling / usage plans</b> dan <b>AWS WAF rate-based rules</b> agar lonjakan bot atau penyalahgunaan API tidak memicu tagihan compute &amp; transfer membengkak.'
+            '<b>Hitung jalur data.</b> Transfer langsung antar-EC2 dengan IP privat di AZ yang sama umumnya gratis. Cek tarif lintas AZ, lintas Region dan keluar ke internet. Pisahkan biaya transfer dari biaya pemrosesan NAT, endpoint atau hub transit.',
+            '<b>Akses keluar.</b> Untuk S3 dan DynamoDB satu Region, pasang gateway endpoint di tabel rute privat agar trafik tidak diproses NAT. Untuk internet IPv4, hitung biaya per jam dan per GB. Bila memakai gateway zonal, rute lokal per AZ mengurangi trafik lintas zona. NAT instance memberi kontrol port forwarding, tetapi patch dan failover jadi tugas tim.',
+            '<b>Hybrid.</b> Untuk koneksi sementara, mulai dengan Site-to-Site VPN. Bila volume keluar besar dan stabil, bandingkan biaya Direct Connect termasuk port dan operator. Untuk dua VPC tanpa tumpang tindih, pertimbangkan peering. Untuk banyak VPC dan rute transit, hitung biaya attachment dan pemrosesan Transit Gateway.',
+            '<b>Unduhan dan API.</b> CloudFront menyimpan konten yang sering diunduh di edge agar permintaan ke origin berkurang. Atur batas laju per klien dengan usage plan REST API dan tangani penyalahgunaan lewat AWS WAF. Pasang alarm anggaran karena throttling tidak menjamin batas biaya.'
           ],
           k: [
+            ['custom port forwarding', '→ NAT instance'],
             ['high NAT Gateway bill accessing S3 / DynamoDB', '→ pasang Gateway VPC Endpoint (GRATIS)'],
-            ['data transfer inbound vs cross-AZ vs inter-Region', '→ inbound gratis; cross-AZ & inter-Region berbayar'],
-            ['save NAT costs in dev/test vs HA & cross-AZ in prod', '→ single NAT GW (dev) vs NAT GW per AZ (prod)'],
+            ['data transfer inbound vs cross-AZ vs inter-Region', '→ cek arah, lokasi dan layanan perantara'],
+            ['save NAT costs in dev/test vs HA & cross-AZ in prod', '→ single NAT GW (dev) vs NAT GW zonal per AZ (prod)'],
             ['lower internet egress cost for global static files', '→ Amazon CloudFront'],
             ['prevent runaway API/Lambda costs from abusive traffic', '→ API Gateway throttling / Usage Plans + WAF rate-based rule'],
             ['cheaper per-GB egress for steady high-volume hybrid link', '→ AWS Direct Connect (vs internet egress)'],
             ['2 VPCs only with lowest networking cost', '→ VPC Peering (hindari biaya per-jam/proses Transit Gateway)']
           ],
-          s: ['NAT Gateways', 'VPC Endpoints', 'AWS PrivateLink', 'VPC Peering', 'AWS Transit Gateway', 'Amazon CloudFront', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon API Gateway', 'AWS WAF', 'AWS Cost Explorer', 'AWS Cost and Usage Report']
+          s: ['NAT Gateways', 'VPC Endpoints', 'AWS PrivateLink', 'VPC Peering', 'AWS Transit Gateway', 'Amazon CloudFront', 'AWS Direct Connect', 'AWS Site-to-Site VPN', 'Amazon API Gateway', 'AWS WAF', 'AWS Cost Explorer', 'AWS Cost and Usage Report', 'NAT instance'],
+          traps: [
+            { id: 'S441', en: 'An S3 gateway endpoint cannot directly serve on-premises clients.', id_text: 'Untuk jalur hibrida, bedakan gateway endpoint S3 di VPC dan interface endpoint untuk akses dari jaringan lokal.', url: 'https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html' },
+            { id: 'S442', en: 'Sending traffic to a NAT gateway in another AZ can add transfer charges.', id_text: 'Hitung biaya transfer lintas AZ saat membandingkan NAT zonal bersama dengan NAT lokal per AZ.', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html' }
+          ]
         }
       ]
     }
@@ -492,12 +574,15 @@ window.TRACK_SAA = {
     ['AWS Security Hub', 'Agregasi terpusat temuan keamanan (GuardDuty, Inspector, Macie, Config) dan evaluasi standar kepatuhan (CIS, PCI)', 'central security posture, aggregate findings, compliance standards', '1'],
     ['Amazon Detective', 'Visualisasi & investigasi akar masalah temuan keamanan dari GuardDuty/Security Hub memakai graf interaksi log', 'root cause security investigation, visualize GuardDuty findings', '1'],
     ['AWS Artifact', 'Portal gratis untuk mengunduh laporan kepatuhan AWS (SOC, ISO, PCI) dan menandatangani perjanjian (BAA HIPAA)', 'SOC/ISO/PCI compliance reports, BAA agreements', '1'],
-    ['AWS Audit Manager', 'Kumpulkan bukti audit kepatuhan secara otomatis berkelanjutan sesuai kerangka regulasi (HIPAA, PCI, GDPR)', 'automated audit evidence collection, continuous compliance assessment', '1'],
+    ['Simple AD', 'Direktori lama di AWS Directory Service. Untuk integrasi baru, bandingkan AD Connector dan AWS Managed Microsoft AD.', 'legacy directory, Active Directory', '1', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['AWS Audit Manager', 'Kumpulkan bukti audit kepatuhan secara otomatis berkelanjutan sesuai kerangka regulasi (HIPAA, PCI, GDPR)', 'automated audit evidence collection, continuous compliance assessment', '1', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
     ['AWS RAM (Resource Access Manager)', 'Bagikan resource AWS (subnet VPC, Transit Gateway, Route 53 Resolver rules, License Config) lintas akun secara aman', 'share subnets/Transit Gateway across accounts, avoid duplication', '1, 3'],
 
     ['Networking and content delivery'],
     ['Amazon VPC', 'Jaringan virtual terisolasi milikmu di AWS dengan blok CIDR, public/private subnet, route tables, IGW, dan endpoints', 'isolated virtual network, subnet segmentation, CIDR planning', '1, 3, 4'],
     ['Security Groups & Network ACLs', 'Security Group = level ENI, stateful, allow-only; Network ACL = level subnet, stateless (cek ephemeral ports), Allow & Deny', 'stateful vs stateless firewall, deny specific IP, ephemeral ports', '1'],
+    ['Egress-only internet gateway', 'Rute ::/0 untuk koneksi IPv6 dari dalam VPC dan balasannya. Host internet tidak bisa memulai koneksi lewat gateway ini.', 'outbound-only IPv6, ::/0', '1, 3'],
+    ['NAT instance', 'EC2 yang dikonfigurasi untuk translasi alamat dan bisa meneruskan port. Tim mengurus patch, kapasitas dan failover.', 'custom port forwarding, self-managed NAT', '1, 4'],
     ['NAT Gateways', 'Akses keluar internet IPv4 untuk private subnet; pasang per AZ untuk HA & hindari cross-AZ cost, vs single NAT / NAT instance di non-prod', 'outbound IPv4 private subnet, NAT per AZ HA, NAT GW vs NAT instance cost', '1, 2, 4'],
     ['VPC Endpoints', 'Akses layanan AWS secara privat tanpa internet/NAT: Gateway Endpoint (hanya S3 & DynamoDB, gratis) vs Interface Endpoint (berbayar)', 'Gateway Endpoint S3/DynamoDB free, Interface Endpoint billed, avoid NAT fee', '1, 3, 4'],
     ['AWS PrivateLink', 'Koneksi privat berbasis Interface Endpoint ke layanan AWS, SaaS, atau layanan internal lintas VPC tanpa CIDR overlap', 'private service exposure, no internet, works with overlapping CIDRs', '1, 3'],
@@ -506,44 +591,46 @@ window.TRACK_SAA = {
     ['Elastic Load Balancing (ELB)', 'ALB (L7 HTTP/S, path/host routing), NLB (L4 TCP/UDP, static IP, ultra-low latency), GWLB (inspeksi appliance pihak ketiga)', 'ALB path/host routing, NLB static IP TCP/UDP, GWLB appliances', '2, 3, 4'],
     ['Amazon Route 53', 'DNS terkelola dengan health checks, Alias record, Hybrid Resolver, dan routing policy (Failover, Latency, Weighted, Geolocation, dll.)', 'DNS failover, latency routing, health checks, Alias apex domain', '2, 3'],
     ['Amazon CloudFront', 'CDN global untuk caching HTTP/HTTPS di Edge; pakai OAC (menggantikan OAI) untuk akses privat S3 dan kurangi biaya egress', 'CDN edge caching, CloudFront OAC, lower egress cost, ACM us-east-1', '1, 2, 3, 4'],
-    ['AWS Global Accelerator', 'Menyediakan 2 IP Anycast statis global di jaringan backbone AWS untuk trafik TCP/UDP & failover lintas Region instan', 'static anycast IPs, TCP/UDP global performance, instant failover', '1, 2, 3'],
+    ['AWS Global Accelerator', 'Menyediakan 2 IP Anycast IPv4 statis global di jaringan backbone AWS untuk trafik TCP/UDP & failover lintas Region untuk koneksi baru', 'static anycast IPs, TCP/UDP global performance, regional failover', '1, 2, 3'],
     ['AWS Direct Connect', 'Jalur fiber optik privat khusus on-premises ke AWS (bandwidth konsisten); tidak terenkripsi default → tambah VPN over DX atau MACsec', 'dedicated private fiber, no default encryption, VPN over DX / MACsec', '1, 3, 4'],
     ['AWS Site-to-Site VPN', 'Terowongan IPsec terenkripsi antara data center on-premises dan VPC/Transit Gateway lewat internet publik (cepat & murah)', 'IPsec encrypted hybrid tunnel, quick setup, VPN backup for DX', '1, 3, 4'],
     ['AWS Client VPN', 'Layanan VPN berbasis OpenVPN terkelola agar pengguna remote dapat mengakses resource VPC dan on-premises secara aman', 'remote worker VPN, OpenVPN, AD/certificate authentication', '1'],
 
     ['Storage'],
-    ['Amazon S3', 'Object storage (11 9s durability), enkripsi default SSE-S3 (+ SSE-KMS/DSSE-KMS/SSE-C), kelas tiering/Lifecycle, Requester Pays, Transfer Acceleration, Multipart Upload', 'object storage, Lifecycle, Intelligent-Tiering, Requester Pays, multipart', '1, 2, 3, 4'],
+    ['Amazon S3', 'Object storage (11 9s durability), enkripsi default SSE-S3 (+ SSE-KMS/DSSE-KMS, SSE-C bila diizinkan), kelas tiering/Lifecycle, Requester Pays, Transfer Acceleration, Multipart Upload', 'object storage, Lifecycle, Intelligent-Tiering, Requester Pays, multipart', '1, 2, 3, 4'],
+    ['S3 CORS', 'Atur origin browser, metode dan header yang diizinkan. Akses objek tetap perlu otorisasi tersendiri.', 'cross-origin resource sharing, preflight, browser', '1'],
+    ['Amazon FSx File Gateway', 'Cache lokal lama untuk FSx for Windows File Server. Bedakan dari S3 File Gateway.', 'legacy hybrid Windows cache', '3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
     ['Amazon S3 Glacier', 'Kelas arsip S3 berbiaya rendah: Glacier Instant Retrieval (ms), Glacier Flexible Retrieval (mnt–jam), dan Glacier Deep Archive (termurah, 12–48 jam)', 'long-term archive, compliance retention, Deep Archive lowest cost', '1, 4'],
     ['S3 Object Lock & Replication', 'Object Lock menegakkan retensi WORM (Governance/Compliance); CRR/SRR mereplikasi objek lintas/sesama Region otomatis (butuh Versioning)', 'WORM compliance, CRR/SRR cross-Region replication, S3 Versioning', '1, 2'],
     ['Amazon EBS', 'Block storage EC2 yang terikat 1 AZ (single-AZ): gp3 (3.000 IOPS baseline), io2 (IOPS tinggi), st1 (throughput HDD), sc1 (cold HDD); st1/sc1 non-boot', 'single-AZ block storage, gp3 vs io2 vs st1/sc1, EBS snapshots', '2, 3, 4'],
     ['Amazon EFS', 'File storage NFS multi-AZ elastis untuk Linux (EC2, ECS/Fargate, Lambda) dengan EFS Lifecycle otomatis ke kelas IA/Archive', 'multi-AZ Linux NFS, shared file system, EFS Lifecycle to IA', '2, 3, 4'],
     ['Amazon FSx', 'File system terkelola khusus: FSx for Windows File Server (SMB/AD), Lustre (HPC/ML + S3), NetApp ONTAP (multiprotokol), dan OpenZFS', 'Windows SMB, HPC Lustre + S3, NetApp ONTAP, OpenZFS', '3, 4'],
-    ['AWS Storage Gateway', 'Jembatan storage hybrid dengan cache lokal on-premises: S3 File Gateway, FSx File Gateway, Volume Gateway (Cached/Stored), dan Tape Gateway', 'hybrid local cache, on-prem to S3/FSx, iSCSI Volume, Tape VTL', '2, 3, 4'],
+    ['AWS Storage Gateway', 'Jembatan storage hybrid dengan cache lokal on-premises: S3 File Gateway, Volume Gateway (Cached/Stored), dan Tape Gateway', 'hybrid local cache, on-prem to S3, iSCSI Volume, Tape VTL', '2, 3, 4'],
     ['AWS Backup', 'Manajemen backup terpusat lintas layanan (EBS, RDS, Aurora, DynamoDB, EFS, FSx, S3) dengan Backup Plans, cross-Region copy, dan Vault Lock (WORM)', 'centralized backup, Backup Plans, Vault Lock WORM, cross-Region backup', '1, 2, 4'],
 
     ['Database'],
     ['Amazon RDS', 'Database SQL terkelola (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server): Multi-AZ (sinkron, HA) vs Read Replicas (asinkron, read scale), PITR', 'Multi-AZ HA vs Read Replica, Storage Auto Scaling, PITR', '2, 3, 4'],
     ['Amazon RDS Proxy', 'Connection pool terkelola untuk RDS/Aurora; mencegah koneksi membludak dari Lambda dan mempercepat waktu failover DB', 'connection pooling, Lambda to RDS, faster database failover', '2, 3, 4'],
     ['Amazon Aurora', 'Database relasional MySQL/PostgreSQL cloud-native: 6 salinan di 3 AZ, hingga 15 read replicas, dan Aurora Global Database', '6 copies across 3 AZs, up to 15 replicas, Aurora Global Database', '2, 3, 4'],
-    ['Amazon Aurora Serverless (v2)', 'Skala kapasitas Aurora (ACU) naik-turun halus otomatis dalam hitungan detik untuk beban relasional sporadis atau tak terduga', 'intermittent SQL workload, automatic instant scaling, dev/test cost saving', '2, 3, 4'],
+    ['Amazon Aurora Serverless (v2)', 'Skala kapasitas Aurora (ACU) naik-turun halus otomatis sesuai beban relasional sporadis atau tak terduga', 'intermittent SQL workload, automatic scaling, dev/test cost saving', '2, 3, 4'],
     ['Amazon DynamoDB', 'NoSQL key-value/document serverless: On-Demand vs Provisioned + Auto Scaling, Global Tables (multi-Region active-active), dan PITR', 'On-Demand vs Provisioned, Global Tables, PITR, single-digit ms NoSQL', '2, 3, 4'],
     ['Amazon DynamoDB Accelerator (DAX)', 'Cache in-memory terkelola khusus DynamoDB untuk menurunkan latensi baca ke tingkat mikrodetik tanpa ubah API DynamoDB', 'DynamoDB read cache, microsecond latency, read-heavy NoSQL', '2, 3'],
     ['Amazon ElastiCache', 'Cache in-memory terkelola: Valkey / Redis OSS (persistensi, Multi-AZ, sorted sets, pub/sub) vs Memcached (sederhana, multithreaded)', 'Valkey/Redis vs Memcached, offload DB reads, session store, leaderboard', '2, 3, 4'],
     ['Amazon DocumentDB (with MongoDB compatibility)', 'Database dokumen JSON terkelola yang kompatibel dengan workload MongoDB serta skalabel dengan penyimpanan terdistribusi', 'MongoDB compatible, JSON document database, managed NoSQL', '3'],
     ['Amazon Neptune', 'Graph database terkelola penuh (Gremlin/SPARQL/openCypher) untuk query relasi kompleks seperti jejaring sosial dan deteksi fraud', 'graph database, complex relationships, recommendation/fraud graph', '3'],
     ['Amazon Keyspaces (for Apache Cassandra)', 'Database wide-column serverless yang kompatibel dengan Apache Cassandra tanpa perlu mengelola server cluster', 'managed Apache Cassandra, wide-column serverless NoSQL', '3'],
-    ['Amazon QLDB', 'Ledger database kriptografis. [Status: end of support 31 Juli 2025 — JANGAN pilih untuk desain baru; pertimbangkan Aurora/PostgreSQL dengan audit]', 'legacy ledger DB, end of support July 2025, do not use for new designs', '3'],
+    ['Amazon QLDB', 'Ledger database kriptografis.', 'legacy ledger DB, end of support July 2025, do not use for new designs', '3', { status: { type: 'shutdown', date: '2025-07-31', note: { en: 'Support has ended.', id: 'Dukungan sudah berakhir.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html' } }],
 
     ['Compute & serverless'],
     ['Amazon EC2', 'Server virtual dengan beragam famili (C/M/R/I/G/P/T), EC2 Hibernation (simpan RAM ke EBS), dan opsi beli (On-Demand/RI/SP/Spot/Dedicated Host)', 'instance families, EC2 Hibernation, Spot/RI/Savings Plans, Dedicated Host', '2, 3, 4'],
     ['Amazon EC2 Auto Scaling', 'Skala horizontal EC2 otomatis (Target Tracking, Step, Scheduled, Predictive), Warm Pools, serta ELB health check untuk self-healing', 'horizontal scaling, Target Tracking, SQS backlog scaling, self-healing', '2, 3, 4'],
     ['EC2 Placement Groups', 'Penempatan fisik EC2: Cluster (latensi jaringan super rendah HPC), Spread (rak terpisah, maks 7/AZ), dan Partition (Hadoop/Kafka)', 'Cluster HPC, Spread critical nodes, Partition distributed data', '2, 3'],
-    ['AWS Lambda', 'Komputasi serverless event-driven: maks 15 menit, memori hingga 10.240 MB (CPU ikut naik), /tmp hingga 10 GB, Reserved vs Provisioned Concurrency', 'max 15 min, 10240 MB RAM scales CPU, /tmp 10 GB, Provisioned Concurrency', '2, 3, 4'],
+    ['AWS Lambda', 'Komputasi serverless event-driven: timeout standar 30 menit, memori hingga 10.240 MB (CPU ikut naik), /tmp hingga 10 GB, Reserved vs Provisioned Concurrency', 'standard timeout 30 min, 10240 MB RAM scales CPU, /tmp 10 GB, Provisioned Concurrency', '2, 3, 4'],
     ['AWS Fargate', 'Mesin komputasi serverless untuk container di Amazon ECS dan EKS — tanpa mengelola instance EC2, beban operasional minimal', 'serverless containers, Fargate vs EC2 launch type, least ops overhead', '2, 3, 4'],
-    ['AWS Batch', 'Jalankan ratusan ribu pekerjaan komputasi batch paralel (otomatis menyediakan EC2, Spot, atau Fargate) untuk tugas > 15 menit', 'batch processing jobs, scientific computing, Spot batch queue', '3, 4'],
+    ['AWS Batch', 'Jalankan ratusan ribu pekerjaan komputasi batch paralel (otomatis menyediakan EC2, Spot, atau Fargate) untuk antrean dengan dependensi', 'batch processing jobs, scientific computing, Spot batch queue', '3, 4'],
     ['AWS Elastic Beanstalk', 'PaaS terkelola untuk deploy cepat web app (Java, .NET, Python, Node.js, Docker) tanpa mengurus detail provisioning EC2/ALB/ASG manual', 'managed PaaS web app deployment, minimal infrastructure config', '2, 3'],
     ['AWS Outposts', 'Rak/server hardware fisik AWS yang dipasang di data center on-premises untuk latensi ultra-rendah dan residensi data lokal', 'on-premises AWS hardware, local data residency, hybrid compute', '3, 4'],
-    ['AWS Wavelength', 'Infrastruktur komputasi & storage AWS di tepi jaringan 5G operator telekomunikasi untuk latensi milidetik tunggal ke perangkat mobile', '5G edge computing, ultra-low latency mobile/IoT/AR', '3'],
+    ['AWS Wavelength', 'Infrastruktur komputasi & storage AWS di tepi jaringan 5G operator telekomunikasi untuk mendekatkan compute ke perangkat mobile', '5G edge computing, ultra-low latency mobile/IoT/AR', '3'],
     ['AWS Local Zones', 'Menempatkan compute, storage, dan DB AWS lebih dekat ke pusat populasi/kota besar untuk aplikasi sensitif latensi', 'metro area low latency, close to end users', '3'],
     ['VMware Cloud on AWS', 'Menjalankan workload VMware vSphere on-premises secara langsung di infrastruktur AWS tanpa refactoring aplikasi (Relocate)', 'lift VMware vSphere to AWS, relocate strategy, hybrid VMware', '3'],
     ['AWS Serverless Application Repository', 'Katalog aplikasi dan komponen serverless siap pakai berbasis SAM untuk langsung di-deploy ke akun AWS', 'reusable serverless templates, deploy prebuilt Lambda apps', '2'],
@@ -560,7 +647,7 @@ window.TRACK_SAA = {
     ['Amazon SQS', 'Message queue terkelola untuk decoupling: Standard vs FIFO (batas throughput default tanpa high throughput mode), Visibility Timeout, dan DLQ', 'decouple tiers, Standard vs FIFO, visibility timeout, DLQ', '2, 3'],
     ['Amazon SNS', 'Layanan pub/sub messaging; pola fan-out SNS ke beberapa SQS queue untuk memproses satu event secara paralel oleh banyak service', 'pub/sub notifications, SNS fan-out to SQS', '2'],
     ['Amazon EventBridge', 'Event bus serverless untuk arsitektur event-driven berbasis aturan dari layanan AWS, aplikasi kustom, dan mitra SaaS (+ jadwal)', 'event-driven rules, SaaS integration, scheduled events', '2, 3'],
-    ['AWS Step Functions', 'Orkestrasi workflow serverless: Standard (hingga 1 tahun, audit penuh, exactly-once) vs Express (hingga 5 mnt, volume tinggi, at-least-once)', 'workflow state machine, Standard vs Express, multi-step coordination', '2'],
+    ['AWS Step Functions', 'Orkestrasi workflow serverless: Standard (hingga 1 tahun, audit penuh, exactly-once) vs Express (hingga 5 mnt, asinkron bisa berulang)', 'workflow state machine, Standard vs Express, multi-step coordination', '2'],
     ['Amazon MQ', 'Message broker terkelola untuk Apache ActiveMQ dan RabbitMQ — cocok migrasi aplikasi legacy berbasis JMS, AMQP, MQTT, STOMP', 'legacy message broker, ActiveMQ/RabbitMQ, JMS/AMQP/MQTT', '2'],
     ['AWS AppSync', 'API GraphQL & Pub/Sub serverless terkelola dengan sinkronisasi data real-time dan dukungan offline untuk aplikasi web/mobile', 'managed GraphQL API, real-time subscriptions, offline sync', '2'],
     ['Amazon AppFlow', 'Integrasi transfer data dua arah tanpa kode (no-code) secara aman antara aplikasi SaaS (Salesforce, Slack, Zendesk) dan layanan AWS', 'no-code SaaS to AWS data integration, Salesforce to S3/Redshift', '2, 3'],
@@ -575,27 +662,30 @@ window.TRACK_SAA = {
     ['Amazon Athena', 'Query SQL interaktif serverless langsung di atas data di S3 (bayar per TB yang dipindai — jauh lebih cepat & murah dengan Parquet + partisi)', 'serverless SQL on S3, ad-hoc analytics, Parquet cost optimization', '3, 4'],
     ['Amazon Redshift', 'Data warehouse kolumnar skala petabyte untuk analitik BI/OLAP kompleks (Redshift Serverless, Redshift Spectrum query ke S3)', 'OLAP data warehouse, columnar BI analytics, Redshift Spectrum', '3, 4'],
     ['Amazon OpenSearch Service', 'Mesin pencarian teks penuh (full-text search), analitik log real-time, dan visualisasi dasbor terkelola', 'full-text search, log analytics, OpenSearch Dashboards', '3'],
-    ['Amazon Quick (QuickSight)', 'Layanan BI & visualisasi dasbor serverless (Amazon QuickSight kini bagian dari Amazon Quick) dengan akselerator in-memory SPICE', 'serverless BI dashboards, visualization, SPICE (QuickSight → Amazon Quick)', '3'],
-    ['AWS Data Exchange', 'Marketplace untuk menemukan, berlangganan, dan mengintegrasikan dataset pihak ketiga langsung ke S3/Redshift', 'subscribe to third-party datasets, external data marketplace', '3'],
-    ['AWS Data Pipeline', 'Orkestrasi transfer data lama. [Status: maintenance mode & ditutup untuk pelanggan baru sejak Juli 2024 — gunakan AWS Glue / Step Functions]', 'legacy data orchestration, maintenance mode July 2024, use Glue/Step Functions', '3'],
+    ['Amazon Quick', 'Layanan BI & visualisasi dasbor serverless (QuickSight pada materi lama) dengan akselerator in-memory SPICE', 'serverless BI dashboards, visualization, SPICE (QuickSight → Amazon Quick)', '3'],
+    ['AWS Data Exchange', 'Marketplace untuk menemukan, berlangganan, dan mengintegrasikan dataset pihak ketiga langsung ke S3/Redshift', 'subscribe to third-party datasets, external data marketplace', '3', { status: { type: 'sunset', date: '2028-02-28', note: { en: 'Plan a migration before support ends.', id: 'Siapkan migrasi sebelum dukungan berakhir.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/sunset_services.html' } }],
+    ['AWS Data Pipeline', 'Orkestrasi transfer data lama.', 'legacy data orchestration, maintenance mode July 2024, use Glue/Step Functions', '3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html' } }],
 
     ['Cost management'],
+    ['Cost allocation tags', 'Pasang tag pada resource lalu aktifkan key di Billing agar laporan biaya bisa dikelompokkan per proyek.', 'chargeback, activate tag keys', '4'],
     ['AWS Cost Explorer', 'Visualisasi tren biaya & pemakaian historis, prediksi pengeluaran, filter berdasarkan tag/layanan, dan rekomendasi RI/Savings Plans', 'analyze spending trends, forecast costs, filter by tags', '4'],
     ['AWS Budgets', 'Menetapkan batas anggaran biaya/pemakaian/RI dan mengirim alert otomatis (SNS/email) atau aksi saat ambang aktual/prediksi terlewati', 'budget alerts, cost/usage threshold notifications, budget actions', '4'],
-    ['AWS Cost and Usage Report (CUR)', 'Laporan tagihan AWS paling rinci per item yang dikirim ke S3 untuk analisis mendalam memakai Athena atau Quick (QuickSight)', 'most granular billing CSV/Parquet to S3, deep cost analysis', '4'],
+    ['AWS Cost and Usage Report (CUR)', 'Laporan tagihan AWS paling rinci per item yang dikirim ke S3 untuk analisis mendalam memakai Athena atau Quick', 'most granular billing CSV/Parquet to S3, deep cost analysis', '4'],
     ['Savings Plans', 'Komitmen pemakaian $/jam (1 atau 3 tahun): Compute Savings Plans (fleksibel EC2/Fargate/Lambda/Region) vs EC2 Instance Savings Plans', 'Compute vs EC2 Instance Savings Plans, flexible compute discount', '4'],
-    ['Reserved Instances (RI)', 'Komitmen kapasitas 1/3 tahun untuk EC2, RDS, Redshift, ElastiCache: Standard RI (diskon tertinggi) vs Convertible RI (bisa tukar famili)', 'Standard vs Convertible RI, steady 24/7 EC2/RDS discount', '4'],
+    ['Reserved Instances (RI)', 'Komitmen penggunaan 1/3 tahun untuk EC2, RDS, Redshift, ElastiCache: Standard RI (diskon tertinggi) vs Convertible RI (bisa tukar famili)', 'Standard vs Convertible RI, steady 24/7 EC2/RDS discount', '4'],
     ['AWS Pricing Calculator', 'Alat estimasi biaya arsitektur AWS sebelum melakukan deployment atau migrasi workload baru', 'estimate workload cost before deploying', '4'],
 
     ['Migration and transfer'],
+    ['AWS Elastic Disaster Recovery', 'Replikasi blok server ke area staging di AWS. Jalankan instance pemulihan saat latihan atau gangguan.', 'DRS, continuous block replication, recovery drill', '2'],
     ['AWS DataSync', 'Transfer data massal online berkecepatan tinggi & terotomatisasi antara storage on-premises (NFS/SMB/HDFS) dan S3, EFS, atau FSx', 'automated online bulk data transfer, on-prem to S3/EFS/FSx', '3, 4'],
     ['AWS Transfer Family', 'Endpoint SFTP, FTPS, FTP, dan AS2 terkelola penuh yang menyimpan file langsung ke Amazon S3 atau Amazon EFS', 'managed SFTP/FTPS to S3 or EFS, legacy file transfer', '2, 3, 4'],
     ['AWS DMS (Database Migration Service)', 'Migrasi database homogeneous/heterogeneous dengan downtime minimal melalui replikasi data berlanjut (CDC)', 'minimal downtime DB migration, continuous replication (CDC)', '3, 4'],
+    ['DMS Schema Conversion', 'Nilai skema sumber, cek bagian yang butuh pengerjaan manual dan konversi sebelum migrasi data.', 'migration assessment, schema conversion', '3, 4'],
     ['AWS Schema Conversion Tool (AWS SCT)', 'Mengonversi skema database, stored procedures, dan kode SQL pada migrasi heterogeneous (mis. Oracle → Aurora PostgreSQL)', 'heterogeneous DB schema conversion, Oracle/SQL Server to PostgreSQL/MySQL', '3, 4'],
     ['AWS Application Migration Service (MGN)', 'Layanan utama untuk migrasi lift-and-shift (Rehost) server fisik/virtual/cloud ke EC2 secara otomatis dengan downtime minimal', 'lift-and-shift server rehost to EC2, block-level replication', '2, 3'],
-    ['AWS Application Discovery Service', 'Mengumpulkan inventaris, spesifikasi, dan pemetaan dependensi server on-premises untuk perencanaan migrasi', 'discover on-prem servers, migration planning inventory', '3'],
-    ['AWS Migration Hub', 'Dasbor terpusat untuk melacak status migrasi aplikasi lintas alat (MGN, DMS, Discovery) di satu tempat', 'central migration progress tracking', '3'],
-    ['AWS Snow Family', 'Perangkat transfer data/edge fisik. [Status: sebagian besar perangkat tidak lagi ditawarkan ke pelanggan baru — pertimbangkan DataSync atau opsi transfer berkecepatan tinggi seperti Data Transfer Terminal]', 'legacy physical offline transfer, mostly discontinued for new customers', '3, 4'],
+    ['AWS Application Discovery Service', 'Mengumpulkan inventaris, spesifikasi, dan pemetaan dependensi server on-premises untuk perencanaan migrasi', 'discover on-prem servers, migration planning inventory', '3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['AWS Migration Hub', 'Dasbor terpusat untuk melacak status migrasi aplikasi lintas alat (MGN, DMS, Discovery) di satu tempat', 'central migration progress tracking', '3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['AWS Snow Family', 'Snowball Edge untuk transfer fisik lama. Pelanggan baru tidak bisa memesannya. Untuk transfer online, pertimbangkan DataSync.', 'Snowball Edge, offline transfer', '3, 4', { status: { type: 'shutdown', date: '2025-11-12', note: { en: 'New customers cannot order Snowball Edge. AWS lists an end of support date, but the product guide says existing customers are unaffected.', id: 'Pelanggan baru tidak bisa memesan Snowball Edge. Daftar lifecycle AWS mencatat akhir dukungan, tetapi panduan produk menyebut pelanggan lama tidak terdampak.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html' } }],
 
     ['Management and governance'],
     ['AWS Organizations', 'Kelola banyak akun AWS terpusat: Organizational Units (OU), Consolidated Billing (diskon volume), dan Service Control Policies (SCPs)', 'multi-account structure, Consolidated Billing, OUs, SCPs', '1, 4'],
@@ -615,14 +705,14 @@ window.TRACK_SAA = {
     ['Amazon Managed Service for Prometheus (AMP)', 'Monitoring metrik kompatibel Prometheus terkelola penuh untuk container di Amazon ECS dan EKS', 'managed Prometheus metrics for containers/EKS', '2, 3'],
     ['Amazon Managed Grafana', 'Dasbor visualisasi interaktif terkelola untuk menggabungkan metrik dari CloudWatch, AMP, X-Ray, dan sumber data lainnya', 'managed Grafana dashboards, multi-source observability', '2, 3'],
     ['AWS CLI & AWS Management Console', 'Antarmuka command-line untuk skrip otomasi/API dan antarmuka web untuk pengelolaan visual resource AWS', 'CLI scripting automation, web console management', '1, 2'],
-    ['AWS Proton', 'Alat pengelolaan template deployment container/serverless. [Status: sedang dalam proses pensiun (being retired) — JANGAN pilih untuk desain baru; gunakan CloudFormation/CDK/Terraform]', 'legacy deployment template tool, being retired, do not use for new designs', '2'],
+    ['AWS Proton', 'Alat pengelolaan template deployment container/serverless.', 'legacy deployment template tool, shutdown, do not use for new designs', '2', { status: { type: 'shutdown', date: '2026-10-07', note: { en: 'Support has ended.', id: 'Dukungan sudah berakhir.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html' } }],
 
     ['Front-end web, mobile & developer tools'],
     ['Amazon API Gateway', 'Buat, amankan, cache, dan throttle REST, HTTP, dan WebSocket API secara serverless di depan Lambda, ECS, atau backend HTTP', 'serverless REST/HTTP/WebSocket API, throttling, usage plans, API caching', '1, 2, 3, 4'],
     ['AWS Amplify', 'Platform hosting web statis/SSR, CI/CD, dan integrasi backend cepat (Cognito, AppSync) untuk aplikasi web & mobile', 'full-stack web/mobile hosting, fast front-end CI/CD', '2'],
     ['AWS Device Farm', 'Pengujian aplikasi mobile & web secara otomatis/interaktif di perangkat fisik nyata yang di-host di cloud AWS', 'test mobile/web apps on real physical devices', '2'],
     ['AWS End User Messaging', 'Layanan terkelola untuk mengirim pesan SMS, suara (voice), dan push notification aplikasi ke pengguna akhir', 'SMS, voice, mobile push notifications (penerus messaging Pinpoint)', '2'],
-    ['Amazon Pinpoint', 'Komunikasi & analitik keterlibatan pelanggan. [Status: fitur engagement end of support 30 Oktober 2026 — gunakan AWS End User Messaging untuk SMS/voice/push]', 'legacy customer engagement, EOS Oct 2026, use End User Messaging', '2'],
+    ['Amazon Pinpoint', 'Komunikasi & analitik keterlibatan pelanggan.', 'legacy customer engagement, EOS Oct 2026, use End User Messaging', '2', { status: { type: 'shutdown', date: '2026-10-30', note: { en: 'Support has ended.', id: 'Dukungan sudah berakhir.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html' } }],
     ['AWS X-Ray', 'Distributed tracing untuk memetakan service map, melacak request lintas microservice/Lambda, dan menemukan sumber latensi', 'distributed tracing, service map, microservice latency bottlenecks', '2, 3'],
 
     ['Machine learning & media services'],
@@ -634,12 +724,31 @@ window.TRACK_SAA = {
     ['Amazon Rekognition', 'Analisis gambar dan video terkelola: deteksi objek, wajah, teks di gambar, dan moderasi konten tidak pantas', 'image/video analysis, facial detection, content moderation', '2'],
     ['Amazon Textract', 'Ekstraksi otomatis teks, formulir (key-value), dan tabel dari dokumen pindaian (PDF/gambar) melampaui OCR biasa', 'extract text/forms/tables from scanned PDFs and invoices', '2'],
     ['Amazon Lex', 'Membangun chatbot percakapan teks dan suara (NLU) terkelola untuk layanan pelanggan atau aplikasi', 'conversational chatbot, voice/text NLU interface', '2'],
-    ['Amazon Kendra', 'Mesin pencarian enterprise cerdas berbasis ML untuk mencari jawaban akurat di dalam dokumen internal perusahaan', 'intelligent enterprise search, natural language document search', '2, 3'],
-    ['Amazon Fraud Detector', 'Layanan ML terkelola untuk mendeteksi aktivitas penipuan online seperti akun palsu dan transaksi mencurigakan', 'online fraud detection, suspicious transactions', '2'],
-    ['Amazon Forecast', 'Layanan prediksi deret waktu. [Status: ditutup untuk pelanggan baru sejak Juli 2024 — JANGAN pilih untuk desain baru; gunakan Amazon SageMaker AI]', 'legacy time-series forecasting, closed July 2024, use SageMaker AI', '3'],
-    ['AWS Elemental MediaConvert', 'Layanan transcoding video file-based terkelola untuk mengonversi media ke berbagai resolusi/format (pengganti Elastic Transcoder)', 'managed video transcoding, convert video formats/resolutions', '2, 3'],
-    ['Amazon Elastic Transcoder', 'Layanan transcoding media lama. [Status: dihentikan November 2025 — JANGAN pilih untuk desain baru; gunakan AWS Elemental MediaConvert]', 'discontinued Nov 2025, use AWS Elemental MediaConvert', '3'],
+    ['Amazon Kendra', 'Mesin pencarian enterprise cerdas berbasis ML untuk mencari jawaban akurat di dalam dokumen internal perusahaan', 'intelligent enterprise search, natural language document search', '2, 3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['Amazon Fraud Detector', 'Layanan ML terkelola untuk mendeteksi aktivitas penipuan online seperti akun palsu dan transaksi mencurigakan', 'online fraud detection, suspicious transactions', '2', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['Amazon Forecast', 'Layanan prediksi deret waktu.', 'legacy time-series forecasting, closed July 2024, use SageMaker AI', '3', { status: { type: 'maintenance', note: { en: 'Closed to new customers.', id: 'Tidak menerima pelanggan baru.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html' } }],
+    ['Amazon Elastic Transcoder', 'Layanan transcoding media lama.', 'discontinued Nov 2025, use AWS Elemental MediaConvert', '3', { status: { type: 'shutdown', date: '2025-11-13', note: { en: 'Support has ended.', id: 'Dukungan sudah berakhir.' }, url: 'https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html' } }],
     ['Amazon Kinesis Video Streams', 'Streaming video aman dari jutaan perangkat/kamera ke AWS untuk pemutaran, penyimpanan, dan analitik ML real-time', 'live video streaming from cameras/IoT for playback & ML', '3']
+  ],
+  resources: [
+    { id: 'saa-res-01', type: 'Resmi', title: 'Panduan ujian SAA-C03', tasks: 'Semua bab', why: 'Cek format soal, bobot domain dan skor kelulusan.', url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html' },
+    { id: 'saa-res-02', type: 'Resmi', title: 'Layanan dalam cakupan SAA-C03', tasks: 'Semua bab', why: 'Tandai layanan yang belum kamu kenal, lalu cocokkan dengan statusnya di kamus.', url: 'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html' },
+    { id: 'saa-res-03', type: 'Latihan', title: 'AWS Skill Builder · bagian gratis', tasks: 'Semua bab', why: 'Masuk dengan akun gratis dan pilih Official Practice Question Set yang gratis. Lewati ujian latihan berbayar.', url: 'https://skillbuilder.aws/category/exam-prep/solutions-architect-associate-SAA-C03' },
+    { id: 'saa-res-04', type: 'Latihan', title: 'Contoh soal resmi AWS (PDF)', tasks: 'Semua bab', why: 'Latih cara menyaring syarat utama dan menghitung jumlah jawaban yang diminta.', url: 'https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf' },
+    { id: 'saa-res-05', type: 'Resmi', title: 'AWS Well-Architected Framework', tasks: 'Semua bab', why: 'Pakai pilar keamanan, keandalan, performa dan biaya untuk menilai satu rancangan.', url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html' },
+    { id: 'saa-res-06', type: 'Dokumentasi', title: 'Evaluasi policy IAM', tasks: '1.1', why: 'Ikuti keputusan saat izin grup bertemu deny di bucket.', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html' },
+    { id: 'saa-res-07', type: 'Whitepaper', title: 'Jaringan multi-VPC', tasks: '1.2, 3.4', why: 'Gambar rute antar-VPC dan tentukan lokasi inspeksi.', url: 'https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html' },
+    { id: 'saa-res-08', type: 'Panduan', title: 'SNS, SQS atau EventBridge', tasks: '2.1', why: 'Bedakan antrean worker, fan-out dan routing event.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html' },
+    { id: 'saa-res-09', type: 'Panduan', title: 'Fargate atau Lambda', tasks: '2.1, 3.2', why: 'Bandingkan durasi kerja dan kebutuhan pengelolaan container.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html' },
+    { id: 'saa-res-10', type: 'Whitepaper', title: 'Pilihan disaster recovery', tasks: '2.2', why: 'Urutkan strategi berdasarkan komponen yang sudah aktif sebelum gangguan.', url: 'https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html' },
+    { id: 'saa-res-11', type: 'Panduan', title: 'Memilih storage AWS', tasks: '3.1, 4.1', why: 'Tentukan apakah aplikasi butuh file, objek atau disk blok.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html' },
+    { id: 'saa-res-12', type: 'Panduan', title: 'Memilih database AWS', tasks: '3.3, 4.3', why: 'Cocokkan pola baca dan tulis dengan mesin database.', url: 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html' },
+    { id: 'saa-res-13', type: 'Resmi', title: 'AWS Architecture Center', tasks: 'Semua bab', why: 'Ikuti aliran satu permintaan di diagram referensi dan cari titik kegagalan.', url: 'https://aws.amazon.com/architecture/' },
+    { id: 'saa-res-14', type: 'Lab', title: 'AWS Well-Architected Labs · bacaan gratis', tasks: 'Semua bab', why: 'Baca diagram dan langkahnya saja. Menjalankan resource AWS bisa menimbulkan biaya.', url: 'https://wellarchitectedlabs.com/' },
+    { id: 'saa-res-15', type: 'Dokumentasi', title: 'Cost allocation tags', tasks: '4.1', why: 'Periksa langkah setelah memasang tag agar biaya bisa dikelompokkan.', url: 'https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html' },
+    { id: 'saa-res-16', type: 'Dokumentasi', title: 'Jenis Savings Plans', tasks: '4.2', why: 'Cek jenis komitmen saat beban berganti famili atau layanan.', url: 'https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html' },
+    { id: 'saa-res-17', type: 'Resmi', title: 'Perubahan status layanan AWS', tasks: 'Semua bab', why: 'Bedakan maintenance, sunset dan layanan yang sudah berhenti.', url: 'https://docs.aws.amazon.com/general/latest/gr/service-lifecycle.html' },
+    { id: 'saa-res-18', type: 'Dokumentasi', title: 'Catatan untuk pengguna Snowball Edge', tasks: '3.5', why: 'Baca catatan pelanggan lama sebelum membandingkan dengan daftar akhir dukungan AWS.', url: 'https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html' }
   ],
   questions: []
 };
