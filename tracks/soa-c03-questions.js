@@ -1908,7 +1908,7 @@ window.SOA_QUESTIONS = [
       { en: 'AWS Systems Manager Patch Manager with scheduled maintenance windows.', id: 'AWS Systems Manager Patch Manager dengan jendela pemeliharaan terjadwal.' },
       { en: 'Amazon Data Lifecycle Manager with cross-account snapshot policies.', id: 'Amazon Data Lifecycle Manager dengan kebijakan snapshot lintas akun.' },
       { en: 'Amazon EC2 Image Builder distributing AMIs and ECR container images.', id: 'Amazon EC2 Image Builder yang mendistribusikan AMI dan image kontainer ECR.' },
-      { en: 'AWS Config Conformance Packs deployed across all 15 member accounts.', id: 'AWS Config Conformance Packs yang di-deploy ke seluruh 15 akun anggota.' }
+      { en: 'Amazon ECR lifecycle policies paired with AWS Systems Manager Automation snapshots.', id: 'Kebijakan lifecycle Amazon ECR dipasangkan dengan snapshot AWS Systems Manager Automation.' }
     ],
     answer: 2,
     why: {
@@ -1919,7 +1919,7 @@ window.SOA_QUESTIONS = [
       { en: 'Patch Manager patches already-running instances rather than building, testing, and distributing Golden AMIs and container images.', id: 'Patch Manager mem-patch instance yang sedang berjalan, bukan membangun, menguji, dan mendistribusikan AMI dan image kontainer.' },
       { en: 'Data Lifecycle Manager automates EBS snapshots and basic AMIs without CIS hardening, automated tests, or container image pipelines.', id: 'Data Lifecycle Manager hanya mengurus snapshot EBS dan AMI dasar tanpa hardening CIS, tes otomatis, atau build kontainer.' },
       { en: '', id: '' },
-      { en: 'AWS Config Conformance Packs evaluate resource compliance rather than building or distributing AMIs and container images.', id: 'AWS Config Conformance Packs mengevaluasi kepatuhan resource, bukan membangun atau mendistribusikan AMI dan image kontainer.' }
+      { en: 'ECR lifecycle policies only expire old container images, and basic Automation snapshots lack CIS hardening recipes and validation tests.', id: 'ECR lifecycle policy hanya menghapus image lama, dan snapshot Automation biasa tidak punya recipe hardening CIS maupun uji validasi.' }
     ],
     keywords: [
       ['hardened, CIS-compliant base images rebuilt weekly', 'base image terhardening sesuai CIS yang dibangun ulang tiap minggu', 'Bangun otomatis memakai Amazon EC2 Image Builder'],
@@ -1942,7 +1942,7 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Run delete-stack and redeploy the updated template into a fresh staging Region.', id: 'Jalankan delete-stack lalu deploy ulang template baru di Region staging yang bersih.' },
       { en: 'Enable CloudFormation termination protection and run update-stack immediately.', id: 'Aktifkan termination protection CloudFormation lalu jalankan update-stack segera.' },
-      { en: 'Run AWS Trusted Advisor checks to validate the YAML syntax of the template.', id: 'Jalankan pemeriksaan AWS Trusted Advisor untuk memvalidasi sintaks YAML template.' },
+      { en: 'Run cloudformation validate-template via the AWS CLI before calling update-stack.', id: 'Jalankan cloudformation validate-template lewat AWS CLI sebelum memanggil update-stack.' },
       { en: 'Create and review a CloudFormation change set before executing the update.', id: 'Buat dan tinjau CloudFormation change set sebelum mengeksekusi pembaruan.' }
     ],
     answer: 3,
@@ -1953,7 +1953,7 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: 'Deleting a production stack causes immediate downtime and potential data loss.', id: 'Menghapus stack produksi langsung memicu downtime dan risiko kehilangan data.' },
       { en: 'Termination protection only blocks deleting the entire stack; it does not stop update-stack from replacing an RDS database.', id: 'Termination protection hanya memblokir hapus stack, bukan mencegah update-stack mengganti database RDS.' },
-      { en: 'Trusted Advisor checks account best practices and does not preview CloudFormation stack updates.', id: 'Trusted Advisor memeriksa best practice akun dan tidak mempratinjau perubahan stack CloudFormation.' },
+      { en: 'validate-template checks YAML/JSON syntax only; it never predicts whether existing stack resources will be replaced or deleted.', id: 'validate-template hanya mengecek sintaks YAML/JSON dan tidak pernah memprediksi apakah resource aktif akan diganti atau dihapus.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -1976,9 +1976,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'CloudFormation drift detection on the production stack.', id: 'CloudFormation drift detection pada stack produksi tersebut.' },
-      { en: 'CloudFormation StackSets across the target accounts.', id: 'CloudFormation StackSets di seluruh akun target.' },
-      { en: 'CloudFormation CreationPolicy on the EC2 resources.', id: 'CloudFormation CreationPolicy pada resource EC2 tersebut.' },
-      { en: 'AWS CloudFormation Registry private extensions.', id: 'Ekstensi privat AWS CloudFormation Registry.' }
+      { en: 'CloudFormation change sets comparing the current template.', id: 'CloudFormation change sets yang membandingkan template saat ini.' },
+      { en: 'CloudFormation stack events history in the console.', id: 'Riwayat CloudFormation stack events di konsol.' },
+      { en: 'AWS CloudFormation Guard validation on the template.', id: 'Validasi AWS CloudFormation Guard pada file template.' }
     ],
     answer: 0,
     why: {
@@ -1987,9 +1987,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'StackSets deploy stacks across multiple accounts and Regions rather than detecting manual console edits.', id: 'StackSets untuk deploy lintas akun dan Region, bukan mendeteksi perubahan manual di konsol.' },
-      { en: 'CreationPolicy pauses stack creation until bootstrap signals arrive from cfn-signal.', id: 'CreationPolicy menahan pembuatan stack sampai sinyal bootstrap dari cfn-signal diterima.' },
-      { en: 'The CloudFormation Registry manages custom and third-party resource schemas, not stack drift checks.', id: 'CloudFormation Registry mengelola skema resource kustom/pihak ketiga, bukan pemeriksaan drift stack.' }
+      { en: 'Change sets compare a proposed template to the last deployed template; they do not inspect live resources for manual console edits.', id: 'Change set membandingkan template baru dengan template lama dan tidak memeriksa perubahan manual langsung di konsol.' },
+      { en: 'Stack events record only actions executed by CloudFormation itself and never capture out-of-band console edits.', id: 'Stack events hanya mencatat aksi yang dijalankan CloudFormation dan tidak merekam perubahan manual di konsol.' },
+      { en: 'CloudFormation Guard checks templates against static compliance rules before deployment rather than detecting live resource drift.', id: 'CloudFormation Guard memvalidasi aturan kepatuhan statis pada file template sebelum deploy, bukan mendeteksi drift live.' }
     ],
     keywords: [
       ['manually edited', 'mengubah aturan security group dan tipe instance EC2 secara manual', 'Perubahan manual di luar template IaC'],
@@ -2010,10 +2010,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah template CloudFormation mendefinisikan DB instance Amazon RDS dan bucket Amazon S3. Manajemen mewajibkan penghapusan stack otomatis membuat snapshot RDS sambil mempertahankan bucket S3, serta update stack rutin tidak boleh tak sengaja mengganti atau menghapus RDS produksi. Pasangan kontrol CloudFormation mana yang menegakkan KEDUA aturan ini?'
     },
     options: [
-      { en: 'Stack Outputs for resource retention and Parameters to block RDS updates.', id: 'Stack Outputs untuk mempertahankan resource dan Parameters untuk memblokir update RDS.' },
+      { en: 'Stack termination protection plus a DeletionPolicy set to Delete on both resources.', id: 'Termination protection pada stack ditambah DeletionPolicy Delete pada kedua resource.' },
       { en: 'DeletionPolicy on the RDS and S3 resources plus a Stack Policy for updates.', id: 'DeletionPolicy pada resource RDS dan S3 ditambah Stack Policy untuk update.' },
-      { en: 'Template Mappings for final snapshots and Conditions to deny RDS changes.', id: 'Template Mappings untuk snapshot akhir dan Conditions untuk menolak perubahan RDS.' },
-      { en: 'DependsOn attributes on both resources with rollback on failure disabled.', id: 'Atribut DependsOn pada kedua resource dengan rollback saat gagal dimatikan.' }
+      { en: 'UpdateReplacePolicy on both resources plus termination protection for stack updates.', id: 'UpdateReplacePolicy pada kedua resource ditambah termination protection untuk update.' },
+      { en: 'DeletionPolicy set to Retain on both resources with drift detection enabled.', id: 'DeletionPolicy Retain pada kedua resource dengan drift detection diaktifkan.' }
     ],
     answer: 1,
     why: {
@@ -2021,10 +2021,10 @@ window.SOA_QUESTIONS = [
       id: 'DeletionPolicy mengatur nasib resource saat stack dihapus: Snapshot membuat snapshot akhir RDS, dan Retain mempertahankan bucket S3. Stack Policy melindungi resource tertentu dari aksi destruktif seperti Update:Replace dan Update:Delete saat stack di-update.'
     },
     wrong: [
-      { en: 'Outputs export stack values and Parameters provide input values; neither blocks resource deletion or replacement.', id: 'Outputs mengekspor nilai dan Parameters memberi input; keduanya tidak mencegah penghapusan atau penggantian resource.' },
+      { en: 'Termination protection blocks deleting the whole stack rather than snapshotting RDS and retaining S3, and it never stops destructive updates.', id: 'Termination protection memblokir hapus seluruh stack alih-alih snapshot/retain, dan tidak mencegah update destruktif.' },
       { en: '', id: '' },
-      { en: 'Mappings store static lookup tables and Conditions control conditional provisioning, not delete or update protection.', id: 'Mappings hanya tabel lookup dan Conditions untuk logika bersyarat, bukan proteksi hapus atau update.' },
-      { en: 'DependsOn controls creation and deletion order only and does not protect resources from replacement or removal.', id: 'DependsOn hanya mengatur urutan pembuatan/penghapusan resource, bukan mencegah penggantian atau penghapusan.' }
+      { en: 'UpdateReplacePolicy applies during replacement updates rather than stack deletion, and termination protection does not block update-stack.', id: 'UpdateReplacePolicy berlaku saat penggantian bukan penghapusan stack, dan termination protection tidak memblokir update-stack.' },
+      { en: 'Retain does not create a final RDS snapshot on deletion, and drift detection only reports drift without blocking destructive updates.', id: 'Retain tidak membuat snapshot akhir RDS saat hapus, dan drift detection hanya melapor tanpa memblokir update destruktif.' }
     ],
     keywords: [
       ['deleting the stack automatically snapshots the RDS database while preserving the S3 bucket', 'penghapusan stack otomatis membuat snapshot RDS sambil mempertahankan bucket S3', 'Atur DeletionPolicy Snapshot dan Retain'],
@@ -2045,10 +2045,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah template CloudFormation meluncurkan instance Amazon EC2 dan memasang software aplikasi saat boot. Saat ini, CloudFormation menandai stack CREATE_COMPLETE begitu instance menyala, meski instalasi software gagal beberapa menit kemudian. Bagaimana cara membuat CloudFormation menunggu instalasi sukses dan rollback jika gagal?'
     },
     options: [
-      { en: 'Add a 10-minute sleep command to EC2 User Data without changing template attributes.', id: 'Tambahkan perintah sleep 10 menit di EC2 User Data tanpa mengubah atribut template.' },
-      { en: 'Create a CloudFormation change set before running initial stack creation.', id: 'Buat CloudFormation change set sebelum menjalankan pembuatan stack awal.' },
+      { en: 'Add a DependsOn attribute to the EC2 resource pointing to the User Data block.', id: 'Tambahkan atribut DependsOn pada resource EC2 yang menunjuk ke blok User Data.' },
+      { en: 'Add an UpdatePolicy attribute on the EC2 resource to pause initial creation.', id: 'Tambahkan atribut UpdatePolicy pada resource EC2 untuk menjeda pembuatan awal.' },
       { en: 'Use AWS::CloudFormation::Init with a CreationPolicy, running cfn-init and cfn-signal.', id: 'Gunakan AWS::CloudFormation::Init dengan CreationPolicy, lalu jalankan cfn-init dan cfn-signal.' },
-      { en: 'Attach an Elastic IP address so CloudFormation polls HTTP port 80 automatically.', id: 'Pasang alamat Elastic IP agar CloudFormation otomatis memeriksa port HTTP 80.' }
+      { en: 'Attach a DeletionPolicy and enable termination protection on initial creation.', id: 'Pasang DeletionPolicy dan aktifkan termination protection saat pembuatan awal.' }
     ],
     answer: 2,
     why: {
@@ -2056,10 +2056,10 @@ window.SOA_QUESTIONS = [
       id: 'CreationPolicy menahan CloudFormation sampai sinyal sukses diterima atau timeout. Menjalankan cfn-init mengeksekusi instalasi dari AWS::CloudFormation::Init, lalu cfn-signal -e $? melapor status akhir sehingga kegagalan memicu rollback stack otomatis.'
     },
     wrong: [
-      { en: 'Without a CreationPolicy or WaitCondition, CloudFormation never waits for User Data scripts to complete.', id: 'Tanpa CreationPolicy atau WaitCondition, CloudFormation tidak pernah menunggu skrip User Data selesai.' },
-      { en: 'Change sets preview template updates rather than verifying guest OS package installation.', id: 'Change set mempratinjau perubahan template, bukan memverifikasi instalasi paket di OS.' },
+      { en: 'DependsOn only orders creation between separate template resources; it cannot wait for guest OS bootstrap scripts to succeed.', id: 'DependsOn hanya mengatur urutan antar resource template dan tidak bisa menunggu skrip bootstrap OS selesai.' },
+      { en: 'UpdatePolicy controls rolling updates on Auto Scaling groups or ElastiCache clusters, not initial EC2 boot verification.', id: 'UpdatePolicy mengatur rolling update pada Auto Scaling group atau ElastiCache, bukan verifikasi boot awal EC2.' },
       { en: '', id: '' },
-      { en: 'CloudFormation does not poll port 80 on an Elastic IP to check EC2 bootstrap completion.', id: 'CloudFormation tidak memeriksa port 80 di Elastic IP untuk mengecek selesai tidaknya bootstrap EC2.' }
+      { en: 'DeletionPolicy and termination protection affect stack deletion only and never pause CREATE_COMPLETE for software installation.', id: 'DeletionPolicy dan termination protection hanya berlaku saat hapus stack dan tidak menahan CREATE_COMPLETE.' }
     ],
     keywords: [
       ['marks the stack CREATE_COMPLETE as soon as the instance starts', 'menandai stack CREATE_COMPLETE begitu instance menyala', 'Tahan status dengan CreationPolicy'],
@@ -2116,9 +2116,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Custom-named IAM resources need CAPABILITY_NAMED_IAM, and the caller lacks iam:CreateRole.', id: 'Resource IAM bernama kustom butuh CAPABILITY_NAMED_IAM, dan pemanggil kurang izin iam:CreateRole.' },
-      { en: 'CloudFormation cannot provision custom IAM roles directly and requires AWS CDK synthesis.', id: 'CloudFormation tidak bisa membuat IAM role kustom secara langsung dan mewajibkan sintesis AWS CDK.' },
-      { en: 'Both errors indicate that the target VPC subnet ran out of private IPv4 addresses.', id: 'Kedua error menandakan subnet VPC target kehabisan alamat IPv4 privat.' },
-      { en: 'Both errors happen when S3 Versioning is turned off on the template staging bucket.', id: 'Kedua error terjadi saat S3 Versioning dimatikan pada bucket staging template.' }
+      { en: 'Custom-named IAM resources need CAPABILITY_IAM, and the caller lacks iam:CreateRole.', id: 'Resource IAM bernama kustom butuh CAPABILITY_IAM, dan pemanggil kurang izin iam:CreateRole.' },
+      { en: 'Custom-named IAM resources need CAPABILITY_NAMED_IAM, and the caller lacks iam:PassRole.', id: 'Resource IAM bernama kustom butuh CAPABILITY_NAMED_IAM, dan pemanggil kurang izin iam:PassRole.' },
+      { en: 'Custom-named IAM resources need CAPABILITY_AUTO_EXPAND, and the caller lacks iam:CreateRole.', id: 'Resource IAM bernama kustom butuh CAPABILITY_AUTO_EXPAND, dan pemanggil kurang izin iam:CreateRole.' }
     ],
     answer: 0,
     why: {
@@ -2127,9 +2127,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'CloudFormation natively creates IAM roles (and AWS CDK compiles down to CloudFormation templates anyway).', id: 'CloudFormation secara native membuat IAM role (dan AWS CDK pun dikompilasi ke CloudFormation).' },
-      { en: 'InsufficientCapabilitiesException and AccessDenied are IAM acknowledgment and permission errors, not subnet IP exhaustion.', id: 'InsufficientCapabilitiesException dan AccessDenied adalah masalah izin IAM, bukan kehabisan IP subnet.' },
-      { en: 'S3 Versioning on the template bucket does not affect IAM capability flags or iam:CreateRole authorization.', id: 'S3 Versioning di bucket template tidak memengaruhi flag kapabilitas IAM maupun izin iam:CreateRole.' }
+      { en: 'CAPABILITY_IAM only acknowledges auto-generated IAM names; custom-named roles like AppWorkerRole strictly require CAPABILITY_NAMED_IAM.', id: 'CAPABILITY_IAM hanya untuk nama IAM otomatis; role bernama kustom seperti AppWorkerRole wajib memakai CAPABILITY_NAMED_IAM.' },
+      { en: 'iam:PassRole allows passing an existing role to a service, whereas the AccessDenied error specifically requires iam:CreateRole.', id: 'iam:PassRole untuk meneruskan role yang sudah ada ke layanan, sedangkan error AccessDenied spesifik membutuhkan iam:CreateRole.' },
+      { en: 'CAPABILITY_AUTO_EXPAND acknowledges CloudFormation macros and transforms, not custom-named IAM roles.', id: 'CAPABILITY_AUTO_EXPAND untuk menyetujui macro dan transform CloudFormation, bukan pembuatan IAM role bernama kustom.' }
     ],
     keywords: [
       ['InsufficientCapabilitiesException', 'InsufficientCapabilitiesException', 'Resource IAM bernama kustom butuh CAPABILITY_NAMED_IAM'],
@@ -2150,10 +2150,10 @@ window.SOA_QUESTIONS = [
       id: 'Saat rilis trafik tinggi, sebuah Auto Scaling group gagal meluncurkan instance EC2 baru di private subnet /28. Log aktivitas CloudFormation dan Auto Scaling melaporkan InsufficientFreeAddressesInSubnet. Apa akar masalah dan perbaikan jangka panjang TERBAIK?'
     },
     options: [
-      { en: 'Attach an Internet Gateway to the private subnet to double its usable private IP pool.', id: 'Pasang Internet Gateway ke private subnet untuk menggandakan kapasitas IP privat yang tersedia.' },
+      { en: 'Attach a NAT gateway to the /28 subnet so EC2 instances share one private IPv4 address.', id: 'Pasang NAT gateway ke subnet /28 agar instance EC2 berbagi satu alamat IPv4 privat.' },
       { en: 'A /28 subnet leaves only 11 usable IPs; create larger subnets and update the ASG.', id: 'Subnet /28 hanya menyisakan 11 IP aktif; buat subnet lebih besar lalu perbarui ASG.' },
       { en: 'Expand the existing /28 subnet CIDR block in place to /22 without recreating resources.', id: 'Perbesar blok CIDR subnet /28 yang ada secara in-place menjadi /22 tanpa membuat ulang resource.' },
-      { en: 'Turn on CloudWatch detailed monitoring on the subnet to release stale private IP leases.', id: 'Aktifkan CloudWatch detailed monitoring pada subnet untuk membebaskan alamat IP privat yang menganggur.' }
+      { en: 'Use Amazon VPC IPAM to expand the existing /28 subnet CIDR automatically during scaling.', id: 'Gunakan Amazon VPC IPAM untuk memperbesar blok CIDR subnet /28 secara otomatis saat scaling.' }
     ],
     answer: 1,
     why: {
@@ -2161,10 +2161,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS mencadangkan 5 alamat IP di setiap subnet VPC sehingga subnet /28 hanya punya 11 IP aktif (16 dikurangi 5) yang cepat habis saat scaling. Karena blok CIDR subnet tidak bisa diperbesar di tempat, solusinya adalah membuat subnet baru lebih besar (tambah secondary CIDR di VPC bila perlu) lalu perbarui ASG.'
     },
     wrong: [
-      { en: 'An Internet Gateway enables public internet routing and does not add private IP addresses to a subnet.', id: 'Internet Gateway membuka rute internet publik dan tidak menambah jumlah IP privat di subnet.' },
+      { en: 'A NAT gateway translates outbound internet traffic; every EC2 network interface still requires its own private IPv4 address in the subnet.', id: 'NAT gateway hanya menerjemahkan trafik keluar ke internet; tiap ENI EC2 tetap butuh alamat IPv4 privat sendiri di subnet.' },
       { en: '', id: '' },
       { en: 'VPC subnet CIDR blocks are immutable after creation and cannot be resized in place.', id: 'Blok CIDR subnet VPC bersifat tetap setelah dibuat dan tidak bisa diperbesar in-place.' },
-      { en: 'CloudWatch monitoring observes metrics and cannot release or add VPC IP addresses.', id: 'CloudWatch hanya memantau metrik dan tidak membebaskan atau menambah alamat IP VPC.' }
+      { en: 'VPC IPAM plans and tracks IP allocations across VPCs, but cannot resize an existing subnet CIDR block in place.', id: 'VPC IPAM mengelola perencanaan alokasi IP lintas VPC, tetapi tidak bisa memperbesar blok CIDR subnet lama di tempat.' }
     ],
     keywords: [
       ['InsufficientFreeAddressesInSubnet', 'InsufficientFreeAddressesInSubnet', 'AWS mencadangkan 5 IP per subnet; /28 hanya 11 IP aktif'],
@@ -2185,10 +2185,10 @@ window.SOA_QUESTIONS = [
       id: 'Tim CloudOps mengelola 45 akun AWS yang tersusun dalam Organizational Units di AWS Organizations. Mereka harus men-deploy baseline AWS Config standar dan IAM audit role ke 45 akun di empat Region, serta otomatis menerapkan baseline sama setiap akun baru bergabung ke OU. Alat mana yang PALING efisien secara operasional?'
     },
     options: [
-      { en: 'Script 180 individual cloudformation create-stack CLI calls from an operator laptop.', id: 'Jalankan skrip berisi 180 perintah CLI cloudformation create-stack dari laptop operator.' },
-      { en: 'Use AWS Systems Manager Session Manager to configure every account interactively.', id: 'Gunakan AWS Systems Manager Session Manager untuk mengonfigurasi tiap akun secara interaktif.' },
+      { en: 'Use CloudFormation StackSets with self-managed permissions and manual account lists.', id: 'Gunakan CloudFormation StackSets dengan self-managed permissions dan daftar akun manual.' },
+      { en: 'Use CloudFormation nested stacks inside the management account for all 45 accounts.', id: 'Gunakan CloudFormation nested stacks di management account untuk ke-45 akun.' },
       { en: 'Use CloudFormation StackSets with service-managed permissions and automatic deployment.', id: 'Gunakan CloudFormation StackSets dengan service-managed permissions dan automatic deployment.' },
-      { en: 'Distribute the IAM audit role across member accounts via Amazon S3 Replication.', id: 'Sebarkan IAM audit role ke seluruh akun anggota melalui Amazon S3 Replication.' }
+      { en: 'Publish the template in AWS Service Catalog so each account team launches it manually.', id: 'Publikasikan template di AWS Service Catalog agar tiap tim akun meluncurkannya manual.' }
     ],
     answer: 2,
     why: {
@@ -2196,10 +2196,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS CloudFormation StackSets dengan service-managed permissions terintegrasi langsung dengan AWS Organizations untuk men-deploy satu template ke banyak akun dan Region sekaligus, sementara automatic deployment langsung menerapkannya begitu akun baru masuk OU.'
     },
     wrong: [
-      { en: 'Running 180 manual CLI stack commands does not scale and never auto-provisions future accounts joining an OU.', id: 'Menjalankan 180 perintah CLI manual tidak skalabel dan tidak otomatis memproses akun baru yang masuk OU.' },
-      { en: 'Session Manager provides interactive shell access to EC2 nodes, not multi-account CloudFormation provisioning.', id: 'Session Manager untuk akses shell EC2, bukan provisioning CloudFormation multi-akun.' },
+      { en: 'Self-managed StackSets require creating IAM execution roles manually in each account and do not support Organizations automatic deployment.', id: 'StackSets self-managed mewajibkan pembuatan IAM role manual di tiap akun dan tidak mendukung automatic deployment berbasis OU.' },
+      { en: 'Nested stacks deploy resources within one account and Region rather than across 45 accounts and four Regions.', id: 'Nested stack hanya men-deploy di satu akun dan satu Region, bukan lintas 45 akun dan empat Region.' },
       { en: '', id: '' },
-      { en: 'S3 Replication copies objects between buckets rather than provisioning IAM roles or AWS Config stacks.', id: 'S3 Replication menyalin objek antar bucket, bukan membuat IAM role atau stack AWS Config.' }
+      { en: 'Service Catalog enables manual self-service launches per account rather than automatic provisioning whenever a new account joins an OU.', id: 'Service Catalog memerlukan peluncuran manual per akun, bukan deployment otomatis saat akun baru masuk OU.' }
     ],
     keywords: [
       ['45 AWS accounts organized into Organizational Units', '45 akun AWS yang tersusun dalam Organizational Units', 'CloudFormation StackSets (service-managed)'],
@@ -2220,20 +2220,20 @@ window.SOA_QUESTIONS = [
       id: 'Tim jaringan mengoperasikan AWS Transit Gateway pusat dan subnet VPC bersama di akun Network khusus. Tim aplikasi di 20 akun AWS terpisah dalam AWS Organization yang sama perlu meluncurkan EC2 langsung ke subnet tersebut dan menyambungkan VPC ke Transit Gateway pusat tanpa menduplikasi resource jaringan. Layanan mana yang memungkinkan ini secara aman?'
     },
     options: [
-      { en: 'AWS CloudFormation Drift Detection across the 20 accounts.', id: 'AWS CloudFormation Drift Detection di seluruh 20 akun tersebut.' },
-      { en: 'Amazon S3 Bucket Policies with PrincipalOrgID conditions.', id: 'Amazon S3 Bucket Policies dengan kondisi PrincipalOrgID.' },
-      { en: 'AWS Secrets Manager cross-account secret replication.', id: 'Replikasi secret lintas akun di AWS Secrets Manager.' },
-      { en: 'AWS Resource Access Manager integrated with AWS Organizations.', id: 'AWS Resource Access Manager yang terintegrasi dengan AWS Organizations.' }
+      { en: 'Create Amazon VPC peering connections across all 20 accounts.', id: 'Buat koneksi Amazon VPC peering di seluruh 20 akun tersebut.' },
+      { en: 'Expose the shared subnets through AWS PrivateLink endpoint services.', id: 'Ekspos subnet bersama melalui AWS PrivateLink endpoint services.' },
+      { en: 'Deploy a separate AWS Transit Gateway in each of the 20 accounts.', id: 'Deploy AWS Transit Gateway terpisah di setiap dari 20 akun tersebut.' },
+      { en: 'Share them via AWS Resource Access Manager with AWS Organizations.', id: 'Bagikan melalui AWS Resource Access Manager dengan AWS Organizations.' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Resource Access Manager (AWS RAM) securely shares supported AWS resources—including VPC subnets, AWS Transit Gateways, Route 53 Resolver rules, and License Manager configurations—across accounts and OUs in AWS Organizations without duplicating infrastructure.',
+      en: 'AWS Resource Access Manager (AWS RAM) securely shares supported AWS resources, including VPC subnets, AWS Transit Gateways, Route 53 Resolver rules, and License Manager configurations, across accounts and OUs in AWS Organizations without duplicating infrastructure.',
       id: 'AWS Resource Access Manager (AWS RAM) membagikan resource AWS yang didukung, seperti subnet VPC, Transit Gateway, dan aturan Route 53 Resolver, secara aman ke akun atau OU lain dalam AWS Organizations tanpa duplikasi.'
     },
     wrong: [
-      { en: 'Drift Detection audits CloudFormation template drift rather than sharing VPC subnets or Transit Gateways.', id: 'Drift Detection mengecek perbedaan template CloudFormation, bukan berbagi subnet VPC atau Transit Gateway.' },
-      { en: 'S3 Bucket Policies control S3 bucket access only, not VPC subnets or Transit Gateways.', id: 'S3 Bucket Policy hanya mengatur akses bucket S3, bukan subnet VPC atau Transit Gateway.' },
-      { en: 'Secrets Manager shares or replicates credentials rather than networking resources.', id: 'Secrets Manager untuk rahasia dan kredensial, bukan resource jaringan.' },
+      { en: 'VPC peering connects separate VPCs non-transitively and does not let other accounts launch EC2 into shared subnets or attach to one Transit Gateway.', id: 'VPC peering menghubungkan VPC terpisah secara non-transitif dan tidak membagikan subnet atau Transit Gateway pusat.' },
+      { en: 'PrivateLink exposes specific services behind load balancers privately; it does not share VPC subnets for launching EC2 instances.', id: 'PrivateLink mengekspos layanan di belakang load balancer secara privat, bukan membagikan subnet VPC untuk meluncurkan EC2.' },
+      { en: 'Deploying a Transit Gateway in every account duplicates network infrastructure, violating the no-duplication requirement.', id: 'Membuat Transit Gateway di setiap akun menduplikasi infrastruktur jaringan dan melanggar syarat tanpa duplikasi.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -2256,9 +2256,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'AWS Cloud Development Kit synthesizing code into CloudFormation templates.', id: 'AWS Cloud Development Kit yang menyintesis kode menjadi template CloudFormation.' },
-      { en: 'AWS Management Console wizards exported as saved console bookmarks.', id: 'Wizard AWS Management Console yang disimpan sebagai bookmark konsol.' },
-      { en: 'AWS Systems Manager Inventory collecting fleet software metadata.', id: 'AWS Systems Manager Inventory yang mengumpulkan metadata software armada.' },
-      { en: 'Amazon CloudWatch Logs Insights running parameterized deployment queries.', id: 'Amazon CloudWatch Logs Insights yang menjalankan kueri deployment berparameter.' }
+      { en: 'HashiCorp Terraform with the AWS provider managing remote state in S3.', id: 'HashiCorp Terraform dengan provider AWS yang menyimpan remote state di S3.' },
+      { en: 'AWS CloudFormation nested stacks built from modular YAML templates in S3.', id: 'AWS CloudFormation nested stacks yang disusun dari template YAML modular di S3.' },
+      { en: 'AWS Service Catalog portfolios distributing approved CloudFormation templates.', id: 'Portofolio AWS Service Catalog yang mendistribusikan template CloudFormation resmi.' }
     ],
     answer: 0,
     why: {
@@ -2267,9 +2267,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Console click-ops is manual, non-repeatable, and provides neither IaC version control nor unit tests.', id: 'Klik manual di konsol tidak repeatable dan tidak menyediakan version control maupun unit test IaC.' },
-      { en: 'SSM Inventory gathers OS and software metadata from managed nodes rather than provisioning infrastructure.', id: 'SSM Inventory mengumpulkan metadata OS/software dari server, bukan provisioning infrastruktur.' },
-      { en: 'CloudWatch Logs Insights queries log data and cannot define or provision AWS infrastructure.', id: 'CloudWatch Logs Insights hanya mengkueri log, bukan mendefinisikan atau membuat infrastruktur AWS.' }
+      { en: 'Terraform uses HCL and its own state engine rather than keeping AWS CloudFormation as the deployment engine for drift detection and change sets.', id: 'Terraform memakai HCL dan state engine sendiri, bukan mempertahankan AWS CloudFormation sebagai mesin deployment.' },
+      { en: 'Nested stacks still rely on raw YAML templates rather than Python or TypeScript object-oriented constructs with unit tests.', id: 'Nested stack tetap menulis template YAML mentah, bukan construct berorientasi objek di Python atau TypeScript dengan unit test.' },
+      { en: 'Service Catalog distributes curated self-service templates rather than authoring reusable Python or TypeScript IaC constructs.', id: 'Service Catalog mendistribusikan template self-service, bukan menulis construct IaC Python atau TypeScript.' }
     ],
     keywords: [
       ['Python and TypeScript', 'Python dan TypeScript', 'IaC dengan bahasa pemrograman memakai AWS CDK'],
@@ -2291,7 +2291,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'In-place all-at-once deployment across the existing production fleet.', id: 'Deployment in-place all-at-once pada armada produksi yang sedang berjalan.' },
-      { en: 'Blue/Green deployment validating a parallel fleet before shifting traffic.', id: 'Blue/Green deployment yang memvalidasi armada paralel sebelum mengalihkan trafik.' },
+      { en: 'Blue/Green deployment validating a full replacement fleet before shifting traffic.', id: 'Blue/Green deployment yang memvalidasi armada pengganti utuh sebelum mengalihkan trafik.' },
       { en: 'In-place rolling deployment updating one instance at a time without backups.', id: 'Deployment rolling in-place yang memperbarui satu instance bergantian tanpa salinan.' },
       { en: 'Scheduled maintenance window stopping the fleet for an offline AMI swap.', id: 'Jendela pemeliharaan terjadwal yang mematikan armada untuk mengganti AMI secara offline.' }
     ],
@@ -2326,7 +2326,7 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'In-place all-at-once deployment shifting 100% traffic immediately.', id: 'Deployment in-place all-at-once yang langsung memindahkan 100% trafik.' },
-      { en: 'Backup and Restore disaster recovery across two Regions.', id: 'Disaster recovery Backup and Restore di antara dua Region.' },
+      { en: 'Blue/Green deployment shifting 100% traffic at cutover after offline tests.', id: 'Blue/Green deployment yang memindahkan 100% trafik saat cutover setelah uji offline.' },
       { en: 'Canary deployment using CodeDeploy Canary10Percent15Minutes with alarms.', id: 'Canary deployment memakai CodeDeploy Canary10Percent15Minutes beserta alarm.' },
       { en: 'Linear deployment shifting equal 10% increments every single minute.', id: 'Linear deployment yang memindahkan porsi 10% rata setiap menit.' }
     ],
@@ -2337,7 +2337,7 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'All-at-once shifts 100% of traffic immediately without a 10% canary verification period.', id: 'All-at-once langsung memindahkan 100% trafik tanpa tahap uji 10% lebih dulu.' },
-      { en: 'Backup and Restore is a disaster recovery strategy, not a progressive release pattern.', id: 'Backup and Restore adalah strategi DR, bukan pola rilis aplikasi bertahap.' },
+      { en: 'Blue/Green switches 100% of live traffic at cutover instead of validating 10% live production traffic for 15 minutes first.', id: 'Blue/Green langsung memindahkan 100% trafik aktif saat cutover, bukan menguji 10% trafik produksi selama 15 menit dulu.' },
       { en: '', id: '' },
       { en: 'Linear deployment shifts traffic in repeated equal increments (10%, 20%, 30%...) rather than 10% followed by the remaining 90%.', id: 'Linear deployment menggeser trafik bertahap merata (10%, 20%, 30%...), bukan 10% lalu langsung sisa 90%.' }
     ],
@@ -2396,9 +2396,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Move state to an encrypted, versioned Amazon S3 remote backend with locking and Git CI/CD.', id: 'Pindahkan state ke remote backend Amazon S3 terenkripsi dan berversi dengan locking serta CI/CD Git.' },
-      { en: 'Email the local terraform.tfstate file to the team channel after every manual laptop apply.', id: 'Kirim file lokal terraform.tfstate lewat email ke grup tim setelah setiap apply manual dari laptop.' },
-      { en: 'Commit unencrypted terraform.tfstate files into the main branch of the shared Git repository.', id: 'Commit file terraform.tfstate tanpa enkripsi ke branch utama repositori Git bersama.' },
-      { en: 'Delete the local .tfstate file before running terraform apply so each run starts cleanly.', id: 'Hapus file .tfstate lokal sebelum menjalankan terraform apply agar tiap eksekusi mulai bersih.' }
+      { en: 'Move state to an encrypted Amazon S3 remote backend without state locking enabled.', id: 'Pindahkan state ke remote backend Amazon S3 terenkripsi tanpa mengaktifkan state locking.' },
+      { en: 'Keep local .tfstate files and assign a separate Git branch to each engineer laptop.', id: 'Pertahankan file .tfstate lokal dan tetapkan branch Git terpisah untuk tiap laptop engineer.' },
+      { en: 'Store the .tfstate file on a shared Amazon EFS mount accessed from engineer laptops.', id: 'Simpan file .tfstate di mount Amazon EFS bersama yang diakses dari laptop engineer.' }
     ],
     answer: 0,
     why: {
@@ -2407,9 +2407,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Emailing state files is manual, insecure, and provides no state locking against simultaneous applies.', id: 'Mengirim state lewat email bersifat manual, tidak aman, dan tidak punya state locking.' },
-      { en: 'Terraform state often holds sensitive values and should never be committed unencrypted to Git repositories.', id: 'File state Terraform sering berisi nilai sensitif dan tidak boleh di-commit tanpa enkripsi ke Git.' },
-      { en: 'Deleting state causes Terraform to lose track of existing resources and attempt duplicate creation.', id: 'Menghapus state membuat Terraform kehilangan jejak resource lama dan mencoba membuatnya ulang.' }
+      { en: 'An S3 backend without state locking still allows two simultaneous terraform apply runs to overwrite each other and corrupt state.', id: 'Backend S3 tanpa state locking tetap membiarkan dua terraform apply bersamaan saling menimpa dan merusak state.' },
+      { en: 'Local .tfstate files per Git branch still diverge between laptops and risk committing sensitive state data into Git.', id: 'File .tfstate lokal per branch Git tetap tidak sinkron antar laptop dan berisiko membocorkan data sensitif ke Git.' },
+      { en: 'A shared EFS mount does not provide Terraform remote state locking or auditable Git CI/CD execution, and exposes workstations directly to VPC storage.', id: 'Mount EFS bersama tidak menyediakan remote state locking Terraform maupun eksekusi CI/CD Git yang teraudit.' }
     ],
     keywords: [
       ['ran terraform apply simultaneously', 'menjalankan terraform apply bersamaan', 'Butuh remote state + state locking'],
@@ -2430,10 +2430,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah stack CloudFormation gagal men-deploy Auto Scaling group di AWS Region kedua karena template meng-hardcode AMI ID milik us-east-1. Cara mana yang PALING efisien secara operasional agar template berjalan di berbagai Region sambil selalu meluncurkan AMI Amazon Linux terbaru?'
     },
     options: [
-      { en: 'Maintain separate CloudFormation template files per Region and edit AMI IDs every month.', id: 'Rawat file template CloudFormation terpisah per Region dan ubah AMI ID setiap bulan.' },
+      { en: 'Add a CloudFormation Mappings table listing hardcoded Amazon Linux AMI IDs per Region.', id: 'Tambahkan tabel Mappings CloudFormation yang memuat daftar AMI ID Amazon Linux per Region.' },
       { en: 'Reference the AWS public SSM Parameter Store path for the latest Amazon Linux AMI.', id: 'Referensikan path publik SSM Parameter Store milik AWS untuk AMI Amazon Linux terbaru.' },
-      { en: 'Export the us-east-1 AMI ID string inside the CloudFormation Outputs section.', id: 'Ekspor string AMI ID us-east-1 di dalam bagian Outputs CloudFormation.' },
-      { en: 'Update AWS Organizations SCPs to allow us-east-1 AMI IDs inside every Region.', id: 'Perbarui SCP AWS Organizations agar AMI ID us-east-1 diizinkan di semua Region.' }
+      { en: 'Copy the us-east-1 AMI into each target Region once and hardcode each copied AMI ID.', id: 'Salin AMI us-east-1 ke tiap Region target sekali saja lalu hardcode tiap AMI ID salinannya.' },
+      { en: 'Pass the regional AMI ID manually as a CloudFormation Parameter prompt on every deploy.', id: 'Masukkan AMI ID regional secara manual lewat parameter CloudFormation di setiap deploy.' }
     ],
     answer: 1,
     why: {
@@ -2441,10 +2441,10 @@ window.SOA_QUESTIONS = [
       id: 'AMI ID berbeda di setiap Region. Memakai tipe parameter Systems Manager CloudFormation (AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>) yang menunjuk ke parameter publik AWS otomatis mengambil AMI Amazon Linux terbaru yang valid di Region mana pun tanpa edit manual.'
     },
     wrong: [
-      { en: 'Maintaining per-Region templates and updating AMI IDs monthly adds repetitive manual effort.', id: 'Merawat template per Region dan mengganti AMI ID tiap bulan menambah kerja manual berulang.' },
+      { en: 'Static Mappings work across Regions, but require manual template updates every time AWS releases a newer Amazon Linux AMI.', id: 'Mappings statis bisa dipakai lintas Region, tetapi tetap butuh edit template manual setiap kali AMI Amazon Linux baru dirilis.' },
       { en: '', id: '' },
-      { en: 'Outputs only expose values from a stack; they cannot translate an AMI ID into another Region.', id: 'Outputs hanya menampilkan nilai stack dan tidak menerjemahkan AMI ID antar Region.' },
-      { en: 'SCPs control IAM permission boundaries and cannot make a us-east-1 AMI ID exist in other Regions.', id: 'SCP mengatur batas izin IAM dan tidak membuat AMI ID us-east-1 berlaku di Region lain.' }
+      { en: 'Copying one AMI freezes the OS image at that point in time instead of always launching the newest patched Amazon Linux AMI.', id: 'Menyalin satu AMI membekukan image di versi lama sehingga tidak otomatis memakai AMI Amazon Linux terbaru.' },
+      { en: 'Looking up and typing AMI IDs manually on every deployment adds repetitive operational overhead.', id: 'Mencari dan mengetik AMI ID secara manual di tiap deployment menambah beban operasional berulang.' }
     ],
     keywords: [
       ['hardcodes a us-east-1 AMI ID', 'meng-hardcode AMI ID milik us-east-1', 'AMI ID bersifat spesifik per Region'],
@@ -2465,10 +2465,10 @@ window.SOA_QUESTIONS = [
       id: 'Kebijakan keamanan melarang bastion host, alamat IP publik, SSH key pair, serta aturan inbound port TCP 22 atau 3389 terbuka pada semua EC2 produksi di subnet privat. Engineer tetap butuh akses shell interaktif untuk troubleshooting darurat lengkap dengan log sesi perintah ke Amazon S3 dan CloudWatch Logs. Layanan mana yang memenuhi semua syarat?'
     },
     options: [
-      { en: 'EC2 Instance Connect with inbound TCP port 22 opened to 0.0.0.0/0.', id: 'EC2 Instance Connect dengan port inbound TCP 22 dibuka ke 0.0.0.0/0.' },
-      { en: 'AWS Direct Connect public virtual interface connected straight to EC2.', id: 'Public virtual interface AWS Direct Connect yang terhubung langsung ke EC2.' },
+      { en: 'EC2 Instance Connect Endpoint forwarding SSH sessions into private subnets.', id: 'EC2 Instance Connect Endpoint yang meneruskan sesi SSH ke subnet privat.' },
+      { en: 'A hardened bastion host in a public subnet using short-lived SSH keys.', id: 'Bastion host terhardening di subnet publik memakai SSH key berumur pendek.' },
       { en: 'AWS Systems Manager Session Manager with SSM Agent and IAM instance role.', id: 'AWS Systems Manager Session Manager dengan SSM Agent dan IAM instance role.' },
-      { en: 'Amazon GuardDuty remote troubleshooting console attached to the VPC.', id: 'Konsol troubleshooting jarak jauh Amazon GuardDuty yang dipasang di VPC.' }
+      { en: 'AWS Systems Manager Run Command sending shell scripts to private EC2 hosts.', id: 'AWS Systems Manager Run Command yang mengirim skrip shell ke host EC2 privat.' }
     ],
     answer: 2,
     why: {
@@ -2476,10 +2476,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS Systems Manager Session Manager memberi akses shell interaktif via browser/CLI ke EC2 di subnet privat tanpa bastion host, IP publik, SSH key, maupun port inbound terbuka, sekaligus mengirim log sesi audit lengkap ke S3 dan CloudWatch Logs.'
     },
     wrong: [
-      { en: 'Opening inbound port 22 to 0.0.0.0/0 directly violates the stated security policy.', id: 'Membuka port inbound 22 ke 0.0.0.0/0 langsung melanggar kebijakan keamanan.' },
-      { en: 'A Direct Connect public VIF reaches public AWS endpoints rather than offering audited shell sessions to private EC2.', id: 'Public VIF Direct Connect menjangkau endpoint publik AWS, bukan akses shell teraudit ke EC2 privat.' },
+      { en: 'EC2 Instance Connect Endpoint still requires inbound TCP port 22 from the endpoint security group and lacks built-in full command session logging to S3 and CloudWatch Logs.', id: 'EC2 Instance Connect Endpoint tetap membutuhkan inbound port TCP 22 dari security group endpoint dan tidak punya logging sesi perintah bawaan ke S3/CloudWatch Logs.' },
+      { en: 'A bastion host with SSH keys directly violates the policy forbidding bastion hosts, SSH keys, and inbound port 22.', id: 'Bastion host dengan SSH key langsung melanggar kebijakan yang melarang bastion host, SSH key, dan inbound port 22.' },
       { en: '', id: '' },
-      { en: 'Amazon GuardDuty is a threat detection service and offers no interactive shell access.', id: 'Amazon GuardDuty adalah layanan deteksi ancaman dan tidak memiliki fitur akses shell interaktif.' }
+      { en: 'SSM Run Command executes non-interactive batch scripts rather than providing an interactive troubleshooting shell session.', id: 'SSM Run Command menjalankan skrip batch non-interaktif, bukan menyediakan sesi shell interaktif untuk troubleshooting.' }
     ],
     keywords: [
       ['forbids bastion hosts, public IP addresses, SSH key pairs', 'melarang bastion host, alamat IP publik, SSH key pair', 'Akses shell aman tanpa port 22 memakai SSM Session Manager'],
@@ -2500,9 +2500,9 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah advisori zero-day mewajibkan patching 250 instance EC2 Linux dan Windows setiap Minggu pukul 02:00 hingga 04:00 tanpa intervensi manual, hanya memasang pembaruan keamanan yang disetujui serta me-reboot server per batch terkontrol agar layanan tetap tersedia. Kombinasi kemampuan AWS Systems Manager mana yang harus dipakai?'
     },
     options: [
-      { en: 'SSM Parameter Store hierarchies paired with AWS Artifact compliance reports.', id: 'Hierarki SSM Parameter Store yang dipasangkan dengan laporan kepatuhan AWS Artifact.' },
-      { en: 'SSM Session Manager logins performed by on-call engineers each Sunday morning.', id: 'Login SSM Session Manager yang dijalankan engineer on-call tiap Minggu pagi.' },
-      { en: 'AWS CloudFormation Drift Detection scheduled to run across the fleet on Sundays.', id: 'AWS CloudFormation Drift Detection yang dijadwalkan berjalan di armada tiap Minggu.' },
+      { en: 'Amazon EC2 Image Builder pipelines rebuilding AMIs every Sunday morning.', id: 'Pipeline Amazon EC2 Image Builder yang membangun ulang AMI tiap Minggu pagi.' },
+      { en: 'SSM Run Command triggered manually each Sunday with OS upgrade scripts.', id: 'SSM Run Command yang dijalankan manual tiap Minggu memakai skrip upgrade OS.' },
+      { en: 'SSM State Manager associations upgrading and rebooting all 250 instances at once.', id: 'Association SSM State Manager yang meng-upgrade dan me-reboot 250 instance serentak.' },
       { en: 'SSM Patch Manager with Patch Baselines, Patch Groups, and Maintenance Windows.', id: 'SSM Patch Manager dengan Patch Baselines, Patch Groups, dan Maintenance Windows.' }
     ],
     answer: 3,
@@ -2511,9 +2511,9 @@ window.SOA_QUESTIONS = [
       id: 'SSM Patch Manager mengotomatisasi patching Linux dan Windows memakai Patch Baselines (memilih update keamanan disetujui), Patch Groups (via tag EC2), serta Maintenance Windows (jadwal 02:00 hingga 04:00 dengan kontrol concurrency dan ambang error agar ketersediaan terjaga).'
     },
     wrong: [
-      { en: 'Parameter Store stores configuration strings and AWS Artifact provides compliance documents; neither patches OS packages.', id: 'Parameter Store menyimpan konfigurasi dan AWS Artifact berisi dokumen compliance; keduanya tidak mem-patch OS.' },
-      { en: 'Manual Session Manager sessions violate the requirement for zero manual intervention.', id: 'Sesi manual Session Manager melanggar syarat tanpa intervensi manual.' },
-      { en: 'Drift Detection audits CloudFormation template drift rather than applying OS security patches.', id: 'Drift Detection memeriksa drift template CloudFormation, bukan memasang patch keamanan OS.' },
+      { en: 'EC2 Image Builder produces new AMIs for future launches; it does not patch already-running EC2 instances in place.', id: 'EC2 Image Builder membuat AMI baru untuk peluncuran mendatang, bukan mem-patch instance EC2 yang sedang berjalan.' },
+      { en: 'Manually triggering Run Command each Sunday violates zero manual intervention and lacks approved patch baselines.', id: 'Menjalankan Run Command secara manual tiap Minggu melanggar syarat tanpa intervensi manual dan tidak punya patch baseline.' },
+      { en: 'Rebooting all 250 instances simultaneously breaks availability, and State Manager lacks built-in security-only patch approval baselines.', id: 'Me-reboot 250 instance bersamaan memutus ketersediaan, dan State Manager tidak punya patch baseline khusus update keamanan.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -2538,7 +2538,7 @@ window.SOA_QUESTIONS = [
       { en: 'SSM Run Command for immediate fleet execution and SSM State Manager for ongoing config.', id: 'SSM Run Command untuk eksekusi armada segera dan SSM State Manager untuk konfigurasi berkelanjutan.' },
       { en: 'SSM Parameter Store for fleet script execution and SSM Distributor for S3 output logs.', id: 'SSM Parameter Store untuk eksekusi skrip armada dan SSM Distributor untuk log output S3.' },
       { en: 'SSM Inventory for running the diagnostic script and SSM OpsCenter for keeping daemons running.', id: 'SSM Inventory untuk menjalankan skrip diagnostik dan SSM OpsCenter untuk menjaga daemon aktif.' },
-      { en: 'SSM Session Manager for parallel 120-server runs and AWS Backup for daemon configuration.', id: 'SSM Session Manager untuk eksekusi paralel 120 server dan AWS Backup untuk konfigurasi daemon.' }
+      { en: 'SSM Automation for parallel 120-server runs and SSM Patch Manager for daemon state.', id: 'SSM Automation untuk eksekusi paralel 120 server dan SSM Patch Manager untuk status daemon.' }
     ],
     answer: 0,
     why: {
@@ -2549,7 +2549,7 @@ window.SOA_QUESTIONS = [
       { en: '', id: '' },
       { en: 'Parameter Store stores configuration strings rather than executing ad-hoc shell scripts on EC2 instances.', id: 'Parameter Store menyimpan string konfigurasi, bukan mengeksekusi skrip shell di EC2.' },
       { en: 'SSM Inventory collects metadata and OpsCenter tracks operational work items rather than running scripts or enforcing daemon state.', id: 'SSM Inventory mengumpulkan metadata dan OpsCenter melacak item kerja operasional, bukan menjalankan skrip atau menegakkan daemon.' },
-      { en: 'Session Manager is for 1-to-1 interactive shells, and AWS Backup backs up data rather than enforcing OS daemon state.', id: 'Session Manager untuk shell interaktif 1-ke-1, dan AWS Backup untuk backup data, bukan konfigurasi daemon OS.' }
+      { en: 'Patch Manager manages OS software patches rather than continuously enforcing that a host monitoring daemon stays running.', id: 'Patch Manager mengelola patch OS, bukan terus menegakkan agar daemon monitoring tetap aktif tiap hari.' }
     ],
     keywords: [
       ['immediate one-time diagnostic shell script across 120 EC2 instances', 'skrip shell diagnostik satu kali sekarang juga di 120 instance EC2', 'Eksekusi paralel berbasis tag memakai SSM Run Command'],
@@ -2570,10 +2570,10 @@ window.SOA_QUESTIONS = [
       id: 'Seorang CloudOps engineer meluncurkan instance Amazon EC2 di subnet privat terisolasi tanpa NAT gateway. SSM Agent sudah berjalan dan IAM instance profile sudah memiliki AmazonSSMManagedInstanceCore, tetapi instance tidak pernah terdaftar di Systems Manager Fleet Manager. Apa penyebab PALING mungkin?'
     },
     options: [
-      { en: 'Systems Manager requires inbound TCP port 22 open from 0.0.0.0/0 on the instance.', id: 'Systems Manager mewajibkan port inbound TCP 22 terbuka dari 0.0.0.0/0 pada instance.' },
+      { en: 'The VPC lacks a Gateway VPC endpoint for AWS Systems Manager in the subnet route table.', id: 'VPC belum punya Gateway VPC endpoint untuk AWS Systems Manager di route table subnet.' },
       { en: 'The VPC lacks Systems Manager interface endpoints or blocks outbound HTTPS port 443.', id: 'VPC belum punya interface endpoint Systems Manager atau memblokir outbound HTTPS port 443.' },
-      { en: 'Systems Manager only registers instances that have an Elastic IPv4 address attached.', id: 'Systems Manager hanya mendaftarkan instance yang memiliki alamat Elastic IPv4.' },
-      { en: 'The instance must boot from an Amazon EBS st1 volume to communicate with Systems Manager.', id: 'Instance wajib boot dari volume Amazon EBS st1 agar bisa berkomunikasi dengan Systems Manager.' }
+      { en: 'The IAM instance profile is missing ssm:StartSession needed to register the instance.', id: 'IAM instance profile kekurangan izin ssm:StartSession yang dibutuhkan untuk registrasi.' },
+      { en: 'The instance security group blocks inbound HTTPS port 443 from Systems Manager endpoints.', id: 'Security group instance memblokir inbound HTTPS port 443 dari endpoint Systems Manager.' }
     ],
     answer: 1,
     why: {
@@ -2581,10 +2581,10 @@ window.SOA_QUESTIONS = [
       id: 'SSM Agent membuka koneksi keluar HTTPS (port 443) ke endpoint Systems Manager. Di subnet privat terisolasi tanpa NAT gateway, kamu harus membuat interface VPC endpoint (AWS PrivateLink) untuk ssm, ssmmessages, dan ec2messages (dengan private DNS aktif) serta mengizinkan outbound port 443.'
     },
     wrong: [
-      { en: 'Systems Manager never uses inbound port 22; all agent traffic is outbound HTTPS on port 443.', id: 'Systems Manager tidak pernah memakai inbound port 22; semua trafik agen adalah outbound HTTPS port 443.' },
+      { en: 'Gateway VPC endpoints exist only for Amazon S3 and DynamoDB; Systems Manager requires PrivateLink interface VPC endpoints.', id: 'Gateway VPC endpoint hanya tersedia untuk Amazon S3 dan DynamoDB; Systems Manager membutuhkan interface VPC endpoint.' },
       { en: '', id: '' },
-      { en: 'Private EC2 instances without Elastic IPs register normally over VPC endpoints or a NAT gateway.', id: 'EC2 privat tanpa Elastic IP terdaftar normal lewat VPC endpoint atau NAT gateway.' },
-      { en: 'EBS volume type has no effect on SSM registration, and st1 cannot serve as an EC2 boot volume.', id: 'Tipe volume EBS tidak memengaruhi registrasi SSM, dan st1 tidak bisa menjadi boot volume EC2.' }
+      { en: 'AmazonSSMManagedInstanceCore already contains all registration permissions; ssm:StartSession belongs on the operator IAM identity, not the EC2 role.', id: 'AmazonSSMManagedInstanceCore sudah mencakup semua izin registrasi; ssm:StartSession dipasang di IAM operator, bukan role EC2.' },
+      { en: 'The SSM Agent initiates outbound HTTPS port 443 traffic and security groups are stateful, so no inbound port 443 rule is needed on the instance.', id: 'SSM Agent memulai koneksi outbound HTTPS 443 dan security group bersifat stateful, jadi tidak perlu aturan inbound 443 di instance.' }
     ],
     keywords: [
       ['isolated private subnet with no NAT gateway', 'subnet privat terisolasi tanpa NAT gateway', 'Butuh interface VPC endpoint untuk Systems Manager'],
@@ -2605,10 +2605,10 @@ window.SOA_QUESTIONS = [
       id: 'Sebuah aplikasi harus menyimpan dua jenis nilai: 50 feature flag non-sensitif dan URL environment yang sering dibaca dengan biaya paling rendah, serta kredensial master Amazon RDS produksi yang wajib berotasi otomatis tiap 30 hari tanpa kerja manual. Layanan penyimpanan mana yang cocok untuk keduanya?'
     },
     options: [
-      { en: 'Store both feature flags and RDS passwords inside EC2 User Data bootstrap scripts.', id: 'Simpan feature flag maupun password RDS di dalam skrip bootstrap EC2 User Data.' },
-      { en: 'Store feature flags in AWS Secrets Manager and RDS credentials in a public S3 bucket.', id: 'Simpan feature flag di AWS Secrets Manager dan kredensial RDS di bucket S3 publik.' },
+      { en: 'Store both feature flags and RDS master credentials inside AWS Secrets Manager.', id: 'Simpan feature flag maupun kredensial master RDS di dalam AWS Secrets Manager.' },
+      { en: 'Store both feature flags and RDS master credentials in SSM Parameter Store Standard.', id: 'Simpan feature flag maupun kredensial master RDS di SSM Parameter Store Standard.' },
       { en: 'Store feature flags in SSM Parameter Store and rotating RDS credentials in Secrets Manager.', id: 'Simpan feature flag di SSM Parameter Store dan kredensial RDS berotasi di Secrets Manager.' },
-      { en: 'Store both configuration sets inside AWS CloudTrail management event history.', id: 'Simpan kedua set konfigurasi tersebut di dalam riwayat event manajemen AWS CloudTrail.' }
+      { en: 'Store feature flags in an encrypted S3 bucket and RDS passwords in AWS KMS policies.', id: 'Simpan feature flag di bucket S3 terenkripsi dan password RDS di policy AWS KMS.' }
     ],
     answer: 2,
     why: {
@@ -2616,10 +2616,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS Systems Manager Parameter Store Standard tier menyimpan flag konfigurasi hierarkis dan SecureString KMS tanpa biaya per parameter, sementara AWS Secrets Manager menyediakan rotasi kredensial otomatis terjadwal yang terintegrasi native dengan Amazon RDS dan Aurora.'
     },
     wrong: [
-      { en: 'Placing credentials in EC2 User Data exposes plaintext secrets and does not support automatic rotation.', id: 'Menaruh kredensial di EC2 User Data mengekspos teks polos dan tidak mendukung rotasi otomatis.' },
-      { en: 'Using Secrets Manager for 50 non-sensitive flags adds per-secret cost, and placing DB credentials in public S3 is a critical leak.', id: 'Memakai Secrets Manager untuk 50 flag non-sensitif memboroskan biaya, dan menaruh password DB di S3 publik adalah kebocoran fatal.' },
+      { en: 'Storing 50 non-sensitive feature flags in Secrets Manager incurs monthly per-secret charges, failing the lowest-cost requirement.', id: 'Menyimpan 50 feature flag non-sensitif di Secrets Manager menimbulkan biaya bulanan per secret sehingga tidak paling hemat.' },
+      { en: 'SSM Parameter Store Standard does not provide built-in automatic 30-day RDS credential rotation without custom automation.', id: 'SSM Parameter Store Standard tidak menyediakan rotasi otomatis kredensial RDS 30 hari bawaan tanpa otomasi kustom.' },
       { en: '', id: '' },
-      { en: 'CloudTrail records API audit history and is not a key-value configuration or secret store.', id: 'CloudTrail mencatat riwayat audit API, bukan penyimpanan konfigurasi atau rahasia.' }
+      { en: 'KMS key policies control key access permissions rather than storing or rotating RDS database passwords.', id: 'Key policy KMS mengatur izin akses kunci, bukan menyimpan atau merotasi password database RDS.' }
     ],
     keywords: [
       ['50 non-sensitive feature flags and environment URLs read frequently at lowest cost', '50 feature flag non-sensitif dan URL environment yang sering dibaca dengan biaya paling rendah', 'SSM Parameter Store Standard tier'],
@@ -2641,8 +2641,8 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Run a cron job on Amazon EC2 that calls ListObjectsV2 every 10 seconds.', id: 'Jalankan cron job di Amazon EC2 yang memanggil ListObjectsV2 setiap 10 detik.' },
-      { en: 'Configure an AWS DataSync task to inspect CSV schemas on an hourly schedule.', id: 'Konfigurasikan tugas AWS DataSync untuk memeriksa skema CSV tiap jam.' },
-      { en: 'Enable an AWS Config managed rule to parse incoming CSV contents on upload.', id: 'Aktifkan aturan terkelola AWS Config untuk mem-parsing isi CSV saat diunggah.' },
+      { en: 'Schedule an EventBridge rule every 5 minutes to invoke Lambda and scan incoming/.', id: 'Jadwalkan rule EventBridge tiap 5 menit untuk memanggil Lambda dan memindai incoming/.' },
+      { en: 'Enable S3 Server Access Logging on the bucket to trigger Lambda on new uploads.', id: 'Aktifkan S3 Server Access Logging pada bucket untuk memicu Lambda saat unggahan baru.' },
       { en: 'Configure S3 Event Notifications on incoming/ with .csv suffix to invoke Lambda.', id: 'Konfigurasikan S3 Event Notifications di incoming/ berakhiran .csv untuk memanggil Lambda.' }
     ],
     answer: 3,
@@ -2652,8 +2652,8 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'Polling S3 every 10 seconds from EC2 wastes compute, incurs ListObjects fees, and adds server maintenance.', id: 'Polling S3 tiap 10 detik dari EC2 memboroskan compute, biaya ListObjects, dan beban rawat server.' },
-      { en: 'AWS DataSync transfers files between storage locations rather than validating CSV business logic.', id: 'AWS DataSync memindahkan file antar storage, bukan memvalidasi logika isi CSV.' },
-      { en: 'AWS Config checks resource configurations such as bucket encryption rather than parsing CSV file contents.', id: 'AWS Config memeriksa konfigurasi bucket seperti enkripsi, bukan isi file CSV.' },
+      { en: 'Scheduled polling every 5 minutes adds delay and repeated ListObjects API calls instead of event-driven processing on upload.', id: 'Polling terjadwal tiap 5 menit menambah jeda dan panggilan ListObjects berulang dibanding pemicu event-driven.' },
+      { en: 'S3 Server Access Logging delivers best-effort access logs after hours and does not directly invoke Lambda on object uploads.', id: 'S3 Server Access Logging mengirim log akses tertunda berjam-jam dan tidak langsung memanggil Lambda saat unggahan.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -2676,20 +2676,20 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'AWS Step Functions orchestrating service integrations with wait, retry, and branching.', id: 'AWS Step Functions yang mengorkestrasi integrasi layanan dengan wait, retry, dan percabangan.' },
-      { en: 'A single standard AWS Lambda function waiting inside a 2-hour sleep loop.', id: 'Satu fungsi AWS Lambda standar yang menunggu di dalam loop sleep selama 2 jam.' },
-      { en: 'Chained Amazon SNS topic subscriptions forwarding state between each step.', id: 'Langganan topik Amazon SNS berantai yang meneruskan status di antara tiap langkah.' },
-      { en: 'An Amazon Data Firehose delivery stream executing conditional response steps.', id: 'Delivery stream Amazon Data Firehose yang menjalankan langkah respons bersyarat.' }
+      { en: 'A single standard AWS Lambda function running every step and waiting 2 hours.', id: 'Satu fungsi AWS Lambda standar yang menjalankan semua langkah dan menunggu 2 jam.' },
+      { en: 'Standalone Amazon EventBridge rules chaining separate Lambda functions without state.', id: 'Rule Amazon EventBridge terpisah yang merangkai fungsi Lambda tanpa penyimpanan state.' },
+      { en: 'An Amazon SQS queue with a 2-hour visibility timeout between independent workers.', id: 'Antrean Amazon SQS dengan visibility timeout 2 jam di antara worker terpisah.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Step Functions Standard workflows orchestrate long-running stateful sequences (up to 1 year) with built-in Wait states, Retry/Catch error handling, conditional Choice branching, and direct AWS SDK integrations. A standard AWS Lambda function times out at 30 minutes (1,800 seconds) and cannot sleep for 2 hours.',
+      en: 'AWS Step Functions Standard workflows orchestrate long-running stateful sequences (up to 1 year) with built-in Wait states, Retry/Catch error handling, conditional Choice branching, and direct AWS SDK integrations. A standard AWS Lambda function times out at 30 minutes (1,800 seconds) and cannot wait 2 hours.',
       id: 'AWS Step Functions Standard workflows mengorkestrasi alur stateful jangka panjang (hingga 1 tahun) dengan Wait state, Retry/Catch, percabangan Choice, dan integrasi AWS SDK langsung. Fungsi AWS Lambda standar punya batas timeout 30 menit (1.800 detik) sehingga tidak bisa menunggu 2 jam.'
     },
     wrong: [
       { en: '', id: '' },
       { en: 'Standard AWS Lambda functions have a maximum timeout of 30 minutes (1,800 seconds), far short of a 2-hour wait.', id: 'Fungsi AWS Lambda standar memiliki batas timeout maksimal 30 menit (1.800 detik), tidak cukup untuk menunggu 2 jam.' },
-      { en: 'Amazon SNS delivers pub/sub messages and does not maintain workflow state, wait timers, or branching logic.', id: 'Amazon SNS hanya menyebarkan pesan pub/sub tanpa menyimpan state alur kerja, timer tunggu, atau percabangan.' },
-      { en: 'Amazon Data Firehose streams data to storage and analytics destinations rather than orchestrating multi-step incident workflows.', id: 'Amazon Data Firehose untuk streaming data ke penyimpanan/analitik, bukan orkestrasi alur respons insiden.' }
+      { en: 'EventBridge rules route stateless events and lack native multi-hour wait states, workflow state tracking, and conditional branching.', id: 'Rule EventBridge merutekan event stateless tanpa Wait state berjam-jam, pelacakan state alur kerja, atau percabangan bawaan.' },
+      { en: 'SQS decouples individual messages rather than orchestrating multi-step snapshot polling, retries, and conditional error branching.', id: 'SQS hanya memisahkan antrean pesan, bukan mengorkestrasi pemantauan snapshot multi-langkah, retry, dan percabangan error.' }
     ],
     keywords: [
       ['multi-step incident response pipeline', 'pipeline respons insiden multi-langkah', 'Orkestrasi stateful memakai AWS Step Functions'],
@@ -2712,8 +2712,8 @@ window.SOA_QUESTIONS = [
     options: [
       { en: 'Amazon EC2 running self-managed Logstash paired with Amazon RDS for PostgreSQL.', id: 'Amazon EC2 yang menjalankan Logstash kelola sendiri dipasangkan dengan Amazon RDS for PostgreSQL.' },
       { en: 'Amazon Data Firehose for streaming Parquet to S3 and Amazon Athena for SQL.', id: 'Amazon Data Firehose untuk streaming Parquet ke S3 dan Amazon Athena untuk SQL.' },
-      { en: 'Amazon SQS FIFO queues paired with an Amazon ElastiCache for Valkey cluster.', id: 'Antrean Amazon SQS FIFO yang dipasangkan dengan cluster Amazon ElastiCache for Valkey.' },
-      { en: 'AWS DataSync scheduled tasks paired with Amazon S3 Glacier Deep Archive.', id: 'Tugas terjadwal AWS DataSync yang dipasangkan dengan Amazon S3 Glacier Deep Archive.' }
+      { en: 'CloudWatch Logs export tasks to S3 paired with Amazon Athena for SQL queries.', id: 'CloudWatch Logs export tasks ke S3 dipasangkan dengan Amazon Athena untuk kueri SQL.' },
+      { en: 'S3 Event Notifications invoking Lambda to index raw logs into Amazon DynamoDB.', id: 'S3 Event Notifications yang memanggil Lambda untuk mengindeks log ke Amazon DynamoDB.' }
     ],
     answer: 1,
     why: {
@@ -2723,8 +2723,8 @@ window.SOA_QUESTIONS = [
     wrong: [
       { en: 'Self-managed Logstash on EC2 and loading logs into RDS introduce heavy server and database administration.', id: 'Mengelola Logstash sendiri di EC2 dan memuat log ke RDS menambah beban manajemen server dan database.' },
       { en: '', id: '' },
-      { en: 'SQS buffers messages and ElastiCache caches hot reads; neither converts streams to Parquet in S3 nor runs SQL queries.', id: 'SQS hanya antrean pesan dan ElastiCache untuk cache baca; keduanya tidak membuat Parquet di S3 atau kueri SQL.' },
-      { en: 'DataSync runs periodic file transfers and Glacier Deep Archive requires 12-48 hours to restore, unsuitable for ad-hoc SQL.', id: 'DataSync hanya transfer berkala dan Glacier Deep Archive butuh 12-48 jam untuk restore, tidak cocok untuk SQL ad-hoc.' }
+      { en: 'CloudWatch Logs export tasks run as batch jobs (not near real time) and export gzip text instead of Parquet.', id: 'CloudWatch Logs export tasks berjalan secara batch (bukan near real-time) dan mengekspor teks gzip, bukan Parquet.' },
+      { en: 'DynamoDB is a NoSQL database without native ad-hoc SQL over S3 Parquet files, and indexing via Lambda adds custom code overhead.', id: 'DynamoDB adalah NoSQL tanpa SQL ad-hoc di atas file Parquet S3, dan indexing via Lambda menambah beban kode kustom.' }
     ],
     keywords: [
       ['stream high-volume application and CloudWatch logs in near real time into Amazon S3', 'mengalirkan log aplikasi dan CloudWatch bervolume tinggi secara near real-time ke Amazon S3', 'Amazon Data Firehose (konversi Parquet bawaan)'],
@@ -2746,9 +2746,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Increase the Application Load Balancer idle timeout from 60 seconds to 3,600 seconds.', id: 'Naikkan idle timeout Application Load Balancer dari 60 detik menjadi 3.600 detik.' },
-      { en: 'Replace the PDF-generation worker instances with Amazon S3 Lifecycle transition rules.', id: 'Ganti instance worker pembuat PDF dengan aturan transisi Amazon S3 Lifecycle.' },
+      { en: 'Publish order jobs to an Amazon SNS topic pushing directly to worker HTTP endpoints.', id: 'Kirim pekerjaan pesanan ke topik Amazon SNS yang mendorong langsung ke endpoint HTTP worker.' },
       { en: 'Buffer jobs in Amazon SQS and scale workers on ApproximateNumberOfMessagesVisible.', id: 'Tampung pekerjaan di Amazon SQS lalu skalakan worker berdasarkan ApproximateNumberOfMessagesVisible.' },
-      { en: 'Route synchronous frontend requests over a dedicated AWS Direct Connect connection.', id: 'Rutekan permintaan frontend sinkron melalui koneksi khusus AWS Direct Connect.' }
+      { en: 'Place Amazon ElastiCache in front of the workers and scale workers on ALB request count.', id: 'Pasang Amazon ElastiCache di depan worker lalu skalakan worker berdasarkan jumlah request ALB.' }
     ],
     answer: 2,
     why: {
@@ -2757,9 +2757,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'Raising the ALB idle timeout keeps synchronous connections blocked and does not buffer sudden bursts.', id: 'Menaikkan idle timeout ALB tetap menahan koneksi sinkron dan tidak menampung lonjakan pesanan.' },
-      { en: 'S3 Lifecycle rules manage storage class transitions and cannot generate PDF documents.', id: 'S3 Lifecycle mengatur transisi kelas storage, bukan membuat file PDF.' },
+      { en: 'Amazon SNS pushes messages immediately without durable queue-depth buffering, so overloaded workers still drop or fail burst requests.', id: 'Amazon SNS mendorong pesan langsung tanpa antrean penyangga durable sehingga worker yang kewalahan tetap gagal saat lonjakan.' },
       { en: '', id: '' },
-      { en: 'Direct Connect links on-premises data centers to AWS and does not decouple internal APIs from worker fleets.', id: 'Direct Connect menghubungkan data center lokal ke AWS, bukan memisahkan API dari armada worker.' }
+      { en: 'ElastiCache caches repeated reads rather than durably queuing unique PDF generation jobs or preventing HTTP 504 timeouts.', id: 'ElastiCache meng-cache bacaan berulang, bukan menampung antrean pekerjaan PDF unik secara durable atau mencegah timeout 504.' }
     ],
     keywords: [
       ['workers fall behind and customer orders fail with HTTP 504 timeouts', 'worker kewalahan dan pesanan pelanggan gagal dengan timeout HTTP 504', 'Decouple dengan antrean Amazon SQS'],
@@ -2781,8 +2781,8 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Amazon SNS email topic subscriptions alone.', id: 'Langganan topik email Amazon SNS saja.' },
-      { en: 'Amazon SQS standard message queues.', id: 'Antrean pesan standar Amazon SQS.' },
-      { en: 'AWS User Notifications central hub.', id: 'Pusat notifikasi AWS User Notifications.' },
+      { en: 'Self-managed SMTP relay servers on Amazon EC2.', id: 'Server SMTP relay kelola sendiri di Amazon EC2.' },
+      { en: 'AWS User Notifications email delivery hub.', id: 'Pusat pengiriman email AWS User Notifications.' },
       { en: 'Amazon Simple Email Service (Amazon SES).', id: 'Amazon Simple Email Service (Amazon SES).' }
     ],
     answer: 3,
@@ -2792,7 +2792,7 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: 'Amazon SNS sends plain-text alerts to confirmed subscribers and does not support custom HTML branding or DKIM/SPF transactional delivery.', id: 'Amazon SNS hanya mengirim alert teks polos ke subscriber terkonfirmasi tanpa branding HTML atau DKIM/SPF transaksional.' },
-      { en: 'Amazon SQS is an application message queue and cannot deliver emails to customer inboxes.', id: 'Amazon SQS adalah antrean pesan aplikasi dan tidak mengirim email ke kotak masuk pelanggan.' },
+      { en: 'Self-managed SMTP servers on EC2 add heavy patching, IP reputation management, and custom bounce-tracking overhead compared to SES.', id: 'Server SMTP kelola sendiri di EC2 menambah beban patching, pengelolaan reputasi IP, dan pelacakan bounce kustom dibanding SES.' },
       { en: 'AWS User Notifications aggregates internal AWS operational alerts rather than customer transactional emails.', id: 'AWS User Notifications mengagregasi alert operasional AWS internal, bukan email transaksional pelanggan.' },
       { en: '', id: '' }
     ],
@@ -2818,18 +2818,18 @@ window.SOA_QUESTIONS = [
       { en: 'Route service events via EventBridge rules to SSM Automation, Lambda, or Step Functions.', id: 'Rutekan event layanan via aturan EventBridge ke SSM Automation, Lambda, atau Step Functions.' },
       { en: 'Run a dedicated EC2 host that connects via SSH every minute to inspect disk and logs.', id: 'Jalankan host EC2 khusus yang terhubung via SSH tiap menit untuk memeriksa disk dan log.' },
       { en: 'Schedule Amazon Athena queries hourly against CloudTrail S3 buckets to trigger tickets.', id: 'Jadwalkan kueri Amazon Athena tiap jam pada bucket S3 CloudTrail untuk membuat tiket.' },
-      { en: 'Forward all service telemetry into Amazon S3 Glacier vaults for weekly batch reviews.', id: 'Teruskan seluruh telemetri layanan ke vault Amazon S3 Glacier untuk tinjauan batch mingguan.' }
+      { en: 'Run AWS Config conformance packs evaluating resource snapshots on a daily schedule.', id: 'Jalankan AWS Config conformance packs yang mengevaluasi snapshot resource setiap hari.' }
     ],
     answer: 0,
     why: {
-      en: 'Event-driven operations on AWS center on Amazon EventBridge rules routing AWS service events and alarms directly to serverless targets—Systems Manager Automation runbooks, AWS Lambda functions, or AWS Step Functions workflows—removing custom polling and shortening recovery time.',
+      en: 'Event-driven operations on AWS center on Amazon EventBridge rules routing AWS service events and alarms directly to serverless targets, such as Systems Manager Automation runbooks, AWS Lambda functions, or AWS Step Functions workflows, removing custom polling and shortening recovery time.',
       id: 'Otomasi operasional event-driven di AWS berpusat pada aturan Amazon EventBridge yang merutekan event layanan dan alarm langsung ke target serverless seperti Systems Manager Automation runbook, Lambda, atau Step Functions tanpa skrip polling kustom.'
     },
     wrong: [
       { en: '', id: '' },
       { en: 'Minute-by-minute SSH polling is insecure, brittle, and creates heavy scaling and maintenance overhead.', id: 'Polling SSH tiap menit tidak aman, rapuh, serta menambah beban scaling dan pemeliharaan.' },
       { en: 'Hourly Athena queries over S3 add significant delay and only generate manual tickets instead of instant automated remediation.', id: 'Kueri Athena tiap jam di S3 menambah jeda lama dan hanya membuat tiket manual, bukan remediasi otomatis instan.' },
-      { en: 'S3 Glacier vaults are cold archival storage and cannot trigger near-real-time operational remediation.', id: 'Vault S3 Glacier adalah arsip dingin dan tidak memicu remediasi operasional hampir real-time.' }
+      { en: 'Daily AWS Config conformance packs check configuration compliance rather than routing live GuardDuty or failed batch job events immediately.', id: 'Conformance pack AWS Config harian memeriksa kepatuhan konfigurasi, bukan merutekan event GuardDuty atau batch job gagal secara instan.' }
     ],
     keywords: [
       ['launch automated remediation across services', 'memicu remediasi otomatis lintas layanan', 'Amazon EventBridge -> SSM Automation / Lambda / Step Functions'],
