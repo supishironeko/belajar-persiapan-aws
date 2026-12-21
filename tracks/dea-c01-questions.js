@@ -4671,7 +4671,7 @@ window.DEA_QUESTIONS = [
     options: [
       { en: 'Deploy AWS Config detective rules in eu-central-1 to flag disallowed Regions after creation.', id: 'Pasang aturan detektif AWS Config di eu-central-1 untuk menandai Region terlarang setelah dibuat.' },
       { en: 'Attach an Organizations SCP denying disallowed AWS Regions via aws:RequestedRegion and blocking cross-Region copies.', id: 'Pasang Organizations SCP yang menolak AWS Region terlarang via aws:RequestedRegion dan memblokir salinan lintas Region.' },
-      { en: 'Enable Amazon S3 Block Public Access on every member account in the organization across all Regions.', id: 'Aktifkan Amazon S3 Block Public Access pada setiap member account di organisasi di seluruh Region.' },
+      { en: 'Enable Amazon S3 Block Public Access on every member account in the organization across each Region.', id: 'Aktifkan Amazon S3 Block Public Access pada setiap member account di organisasi di setiap Region.' },
       { en: 'Attach an IAM Permissions Boundary to one administrator role in the management account.', id: 'Pasang IAM Permissions Boundary pada satu role administrator di management account.' }
     ],
     answer: 1,
@@ -4762,6 +4762,883 @@ window.DEA_QUESTIONS = [
     tip: {
       en: 'Self-service data mesh discovery + owner approval + automated Lake Formation/Redshift grants -> Amazon SageMaker Catalog projects.',
       id: 'Penemuan data mesh self-service + persetujuan pemilik + grant otomatis Lake Formation/Redshift -> Amazon SageMaker Catalog projects.'
+    }
+  },
+  // ===================== GAP & MULTIPLE-RESPONSE QUESTIONS =====================
+  {
+    id: 'dea-g01',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html',
+    q: {
+      en: 'An online retailer runs its transactional order database on Amazon Aurora MySQL and wants changes available for near real-time analytics inside Amazon Redshift Serverless within seconds. The engineering team has strict requirements to avoid building, scheduling, or managing AWS Glue jobs, AWS DMS tasks, or intermediate Amazon S3 buckets. Which option fits BEST?',
+      id: 'Sebuah peritel online menjalankan database pesanan transaksional di Amazon Aurora MySQL dan ingin perubahan data tersedia untuk analitik near real-time di Amazon Redshift Serverless dalam hitungan detik. Tim engineering wajib menghindari pembuatan, penjadwalan, atau pengelolaan job AWS Glue, task AWS DMS, atau bucket Amazon S3 perantara. Opsi mana yang PALING pas?'
+    },
+    options: [
+      { en: 'Amazon Aurora zero-ETL integration with Amazon Redshift', id: 'Amazon Aurora zero-ETL integration dengan Amazon Redshift' },
+      { en: 'Amazon Redshift Federated Queries pointed at Aurora MySQL', id: 'Amazon Redshift Federated Queries yang mengarah ke Aurora MySQL' },
+      { en: 'Amazon Data Firehose delivering Aurora binlogs to Redshift', id: 'Amazon Data Firehose yang mengirim binlog Aurora ke Redshift' },
+      { en: 'Scheduled Aurora snapshot exports loaded by Redshift COPY', id: 'Ekspor snapshot Aurora terjadwal yang dimuat lewat Redshift COPY' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Aurora zero-ETL integration with Amazon Redshift automatically replicates transactional data from Aurora MySQL (and Aurora PostgreSQL, RDS, DynamoDB, and supported SaaS/self-managed sources) into Redshift within seconds, eliminating custom ETL pipelines, DMS replication instances, and S3 staging buckets.',
+      id: 'Amazon Aurora zero-ETL integration dengan Amazon Redshift otomatis mereplikasi data transaksional dari Aurora MySQL (juga mendukung Aurora PostgreSQL, RDS, DynamoDB, dan sumber SaaS/self-managed tertentu) ke Redshift dalam hitungan detik tanpa membangun pipeline ETL, instance DMS, atau bucket staging S3.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Redshift Federated Queries query live Aurora directly on each dashboard execution, adding analytical load onto the transactional database instead of replicating data into Redshift.', id: 'Redshift Federated Queries men-query Aurora secara langsung tiap dashboard dibuka, membebani database transaksional alih-alih mereplikasi data ke Redshift.' },
+      { en: 'Data Firehose does not natively read Aurora MySQL binlogs directly, and delivering to Redshift via Firehose requires an intermediate Amazon S3 bucket.', id: 'Data Firehose tidak membaca binlog Aurora MySQL langsung, dan pengiriman ke Redshift lewat Firehose tetap butuh bucket S3 perantara.' },
+      { en: 'Snapshot exports plus Redshift COPY rely on batch schedules and intermediate S3 buckets, failing both the seconds-latency and no-S3 requirements.', id: 'Ekspor snapshot ditambah Redshift COPY bersifat batch dan butuh bucket S3 perantara, gagal memenuhi syarat latensi detik dan tanpa S3.' }
+    ],
+    keywords: [
+      ['Amazon Aurora MySQL', 'Amazon Aurora MySQL', 'Replikasi otomatis ke Redshift tanpa pipeline ETL -> zero-ETL integration'],
+      ['avoid building, scheduling, or managing AWS Glue jobs, AWS DMS tasks, or intermediate Amazon S3 buckets', 'menghindari pembuatan, penjadwalan, atau pengelolaan job AWS Glue, task AWS DMS, atau bucket Amazon S3 perantara', 'Amazon Aurora zero-ETL integration with Amazon Redshift']
+    ],
+    tip: {
+      en: 'Near real-time Aurora/RDS/DynamoDB -> Redshift with zero ETL pipelines, DMS, or S3 staging -> Redshift zero-ETL integration.',
+      id: 'Aurora/RDS/DynamoDB ke Redshift near real-time tanpa pipeline ETL, DMS, atau staging S3 -> Redshift zero-ETL integration.'
+    }
+  },
+  {
+    id: 'dea-g02',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html',
+    q: {
+      en: 'A ride-hailing platform processes two live Amazon Kinesis Data Streams workloads. Workload A drops malformed JSON records independently one record at a time without needing past context. Workload B tracks each driver’s rolling 15-minute trip count and alerts on sudden drops across consecutive events. How should a data engineer classify and implement both workloads?',
+      id: 'Sebuah platform ride-hailing memproses dua beban kerja Amazon Kinesis Data Streams live. Beban A membuang record JSON rusak satu per satu secara mandiri tanpa butuh konteks sebelumnya. Beban B melacak jumlah perjalanan bergulir 15 menit tiap pengemudi dan memberi alert saat turun drastis lintas event berurutan. Bagaimana data engineer mengklasifikasi dan menerapkan keduanya?'
+    },
+    options: [
+      { en: 'Run Workload A in Managed Service for Apache Flink as stateful and Workload B in AWS Lambda as stateless.', id: 'Jalankan Beban A di Managed Service for Apache Flink sebagai stateful dan Beban B di AWS Lambda sebagai stateless.' },
+      { en: 'Run Workload A in AWS Lambda as stateless and Workload B in Managed Service for Apache Flink as stateful.', id: 'Jalankan Beban A di AWS Lambda sebagai stateless dan Beban B di Managed Service for Apache Flink sebagai stateful.' },
+      { en: 'Run both Workload A and Workload B as stateless filters inside Amazon Data Firehose transformations.', id: 'Jalankan Beban A dan Beban B sebagai filter stateless di dalam transformasi Amazon Data Firehose.' },
+      { en: 'Run both Workload A and Workload B as stateful tumbling queries inside Amazon Athena SQL views.', id: 'Jalankan Beban A dan Beban B sebagai query tumbling stateful di dalam Amazon Athena SQL views.' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Filtering individual malformed JSON records without remembering prior events is a stateless transaction well suited to AWS Lambda. Tracking a driver’s rolling 15-minute trip counts across consecutive events is a stateful transaction requiring durable checkpointed state in Amazon Managed Service for Apache Flink.',
+      id: 'Menyaring record JSON rusak satu per satu tanpa mengingat event sebelumnya adalah transaksi stateless yang cocok di AWS Lambda. Melacak hitungan perjalanan bergulir 15 menit tiap pengemudi lintas event adalah transaksi stateful yang membutuhkan state ber-checkpoint di Amazon Managed Service for Apache Flink.'
+    },
+    wrong: [
+      { en: 'This reverses the two classifications: per-record filtering is stateless (Lambda), while 15-minute windowed counting per driver is stateful (Apache Flink).', id: 'Ini terbalik: filter per record bersifat stateless (Lambda), sedangkan hitungan berjendela 15 menit per pengemudi bersifat stateful (Apache Flink).' },
+      { en: '', id: '' },
+      { en: 'Stateless Data Firehose Lambda transformations process records in isolation and cannot maintain durable 15-minute per-driver window state.', id: 'Transformasi stateless di Data Firehose memproses record terpisah tanpa menyimpan state jendela 15 menit per pengemudi.' },
+      { en: 'Amazon Athena runs batch SQL over S3 rather than continuous stateful streaming over live Kinesis shards.', id: 'Amazon Athena menjalankan SQL batch di S3, bukan pemrosesan stream stateful kontinu atas Kinesis live.' }
+    ],
+    keywords: [
+      ['one record at a time without needing past context', 'satu per satu secara mandiri tanpa butuh konteks sebelumnya', 'Transaksi stateless -> AWS Lambda'],
+      ['rolling 15-minute trip count and alerts on sudden drops across consecutive events', 'jumlah perjalanan bergulir 15 menit tiap pengemudi dan memberi alert saat turun drastis lintas event', 'Transaksi stateful -> Managed Service for Apache Flink']
+    ],
+    tip: {
+      en: 'Stateless (per-record filter/format) -> AWS Lambda. Stateful (rolling windows, session tracking, stream joins) -> Managed Service for Apache Flink.',
+      id: 'Stateless (filter/format per record) -> AWS Lambda. Stateful (window bergulir, sesi, join stream) -> Managed Service for Apache Flink.'
+    }
+  },
+  {
+    id: 'dea-g03',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/step-functions/latest/dg/sample-dist-map-s3data-process.html',
+    q: {
+      en: 'A media analytics pipeline must validate and extract metadata from 4 million independent JSON files stored in an Amazon S3 bucket each week. The team wants a fully serverless orchestrator that reads the S3 object list natively and fans out up to thousands of concurrent AWS Lambda executions with built-in retry handling and zero Spark cluster management. Which feature fits BEST?',
+      id: 'Sebuah pipeline analitik media harus memvalidasi dan mengekstrak metadata dari 4 juta file JSON independen di bucket Amazon S3 tiap minggu. Tim butuh orkestrator serverless penuh yang membaca daftar objek S3 secara native dan menjalankan ribuan eksekusi AWS Lambda paralel dengan penanganan retry bawaan tanpa mengelola cluster Spark. Fitur mana yang PALING pas?'
+    },
+    options: [
+      { en: 'AWS Step Functions Inline Map state reading all 4 million S3 keys in one state payload', id: 'AWS Step Functions Inline Map state yang membaca 4 juta key S3 dalam satu payload state' },
+      { en: 'Amazon EventBridge Scheduler triggering a single Lambda function to loop over S3 keys', id: 'Amazon EventBridge Scheduler yang memicu satu fungsi Lambda untuk meloop key S3' },
+      { en: 'AWS Step Functions Distributed Map state reading S3 inventory or prefix with Lambda', id: 'AWS Step Functions Distributed Map state yang membaca S3 inventory atau prefix dengan Lambda' },
+      { en: 'AWS Glue Workflows running a single-node Python Shell job over the 4 million files', id: 'AWS Glue Workflows yang menjalankan job Python Shell single-node atas 4 juta file' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS Step Functions Distributed Map natively iterates over millions of objects in an Amazon S3 bucket or S3 Inventory manifest, running up to 10,000 parallel child workflow executions (invoking Lambda or other tasks) with automatic batching, retries, and result writers—with zero cluster management.',
+      id: 'AWS Step Functions Distributed Map membaca jutaan objek di bucket Amazon S3 atau manifes S3 Inventory secara native lalu menjalankan hingga 10.000 eksekusi paralel (memanggil Lambda atau task lain) lengkap dengan batching, retry, dan penulis hasil otomatis tanpa mengelola cluster.'
+    },
+    wrong: [
+      { en: 'Inline Map is capped at 40 concurrent iterations and the 256 KB state payload size limit, so it cannot hold 4 million S3 keys.', id: 'Inline Map dibatasi 40 iterasi paralel dan batas payload state 256 KB sehingga tidak sanggup menampung 4 juta key S3.' },
+      { en: 'A single Lambda function looping sequentially over 4 million objects will exceed the 30-minute timeout and lacks massive fan-out parallelism.', id: 'Satu fungsi Lambda meloop 4 juta objek secara berurutan akan melewati batas timeout 30 menit dan tidak paralel.' },
+      { en: '', id: '' },
+      { en: 'A single-node Glue Python Shell job lacks high-concurrency serverless fan-out across 4 million independent S3 files.', id: 'Job Glue Python Shell single-node tidak memiliki fan-out paralel ribuan eksekusi untuk 4 juta file S3.' }
+    ],
+    keywords: [
+      ['4 million independent JSON files stored in an Amazon S3 bucket', '4 juta file JSON independen di bucket Amazon S3', 'Fan-out skala jutaan objek S3 -> Step Functions Distributed Map'],
+      ['thousands of concurrent AWS Lambda executions', 'ribuan eksekusi AWS Lambda paralel', 'Distributed Map mendukung hingga 10.000 eksekusi paralel']
+    ],
+    tip: {
+      en: 'Serverless fan-out over millions of S3 objects (up to 10,000 parallel executions) -> Step Functions Distributed Map.',
+      id: 'Fan-out serverless atas jutaan objek S3 (hingga 10.000 paralel) -> Step Functions Distributed Map.'
+    }
+  },
+  {
+    id: 'dea-g04',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html',
+    q: {
+      en: 'A geospatial team runs a custom C++ and GDAL non-Spark container image that processes 40 GB satellite imagery batches from Amazon S3. Each run takes 2.5 hours, requires 32 GB of RAM and 8 vCPUs, and runs twice daily. The team wants serverless container execution with right-sized task compute and zero EC2 host management. Which service fits BEST?',
+      id: 'Sebuah tim geospasial menjalankan image container C++ dan GDAL non-Spark kustom yang memproses batch citra satelit 40 GB dari Amazon S3. Tiap proses memakan waktu 2,5 jam, butuh 32 GB RAM dan 8 vCPU, dan berjalan dua kali sehari. Tim menginginkan eksekusi container serverless dengan ukuran komputasi task yang tepat tanpa mengelola host EC2. Layanan mana yang PALING pas?'
+    },
+    options: [
+      { en: 'AWS Lambda container image configured with maximum memory and timeout', id: 'Image container AWS Lambda dengan pengaturan memori dan timeout maksimum' },
+      { en: 'AWS Glue Spark ETL job executing the C++ binary on G.2X workers', id: 'Job AWS Glue Spark ETL yang menjalankan biner C++ pada worker G.2X' },
+      { en: 'Amazon ECS on EC2 launch type running permanent 24/7 container hosts', id: 'Amazon ECS tipe launch EC2 yang menjalankan host container permanen 24/7' },
+      { en: 'Amazon ECS on AWS Fargate sized with an 8 vCPU and 32 GB RAM task', id: 'Amazon ECS di AWS Fargate dengan ukuran task 8 vCPU dan 32 GB RAM' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon ECS with AWS Fargate runs custom non-Spark container images serverlessly with zero EC2 host management, supports task definitions up to 16 vCPUs and 120 GB of memory (easily matching 8 vCPUs and 32 GB RAM), and has no 30-minute execution cap so 2.5-hour jobs finish cleanly while billing only while tasks run.',
+      id: 'Amazon ECS di AWS Fargate menjalankan image container non-Spark kustom secara serverless tanpa mengelola host EC2, mendukung ukuran task hingga 16 vCPU dan 120 GB RAM (pas untuk 8 vCPU / 32 GB RAM), serta tidak dibatasi timeout 30 menit sehingga proses 2,5 jam selesai mulus dan hanya ditagih saat berjalan.'
+    },
+    wrong: [
+      { en: 'AWS Lambda caps memory at 10 GB and standard timeout at 30 minutes (1,800 seconds), failing both the 32 GB RAM and 2.5-hour duration requirements.', id: 'AWS Lambda dibatasi memori 10 GB dan timeout standar 30 menit, sehingga gagal memenuhi syarat 32 GB RAM dan durasi 2,5 jam.' },
+      { en: 'AWS Glue is a managed Spark/Python ETL engine and does not run arbitrary C++ GDAL Docker container images.', id: 'AWS Glue adalah mesin ETL Spark/Python terkelola dan tidak menjalankan image Docker C++ GDAL sembarang.' },
+      { en: 'ECS on EC2 requires patching and managing underlying EC2 hosts and pays 24/7 for permanent servers.', id: 'ECS di EC2 menuntut pengelolaan dan patching host EC2 serta biaya 24/7, melanggar syarat tanpa mengelola host EC2.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['custom C++ and GDAL non-Spark container image', 'image container C++ dan GDAL non-Spark kustom', 'Container non-Spark tanpa kelola EC2 -> Amazon ECS on AWS Fargate'],
+      ['takes 2.5 hours, requires 32 GB of RAM and 8 vCPUs', 'memakan waktu 2,5 jam, butuh 32 GB RAM dan 8 vCPU', 'Melewati batas Lambda (10 GB / 30 mnt) -> Fargate task 8 vCPU / 32 GB']
+    ],
+    tip: {
+      en: 'Custom non-Spark container > 30 min or > 10 GB RAM with zero EC2 management -> Amazon ECS on AWS Fargate (or AWS Batch on Fargate).',
+      id: 'Container non-Spark > 30 mnt atau > 10 GB RAM tanpa kelola EC2 -> Amazon ECS di AWS Fargate.'
+    }
+  },
+  {
+    id: 'dea-g05',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html',
+    q: {
+      en: 'A connected-vehicle platform runs an on-premises Apache Cassandra wide-column cluster storing high-write telemetry queried via CQL drivers. The team wants to move this database to a serverless AWS-managed service with zero cluster patching, automatic capacity scaling, and minimal changes to existing Cassandra CQL application code. Which AWS database fits BEST?',
+      id: 'Sebuah platform kendaraan terhubung menjalankan cluster wide-column Apache Cassandra on-premises yang menyimpan telemetri bervolume tulis tinggi dan di-query lewat driver CQL. Tim ingin memindahkannya ke layanan terkelola AWS serverless tanpa patching cluster, skala kapasitas otomatis, dan perubahan minimal pada kode aplikasi CQL Cassandra yang ada. Database AWS mana yang PALING pas?'
+    },
+    options: [
+      { en: 'Amazon Keyspaces', id: 'Amazon Keyspaces' },
+      { en: 'Amazon DynamoDB On-Demand', id: 'Amazon DynamoDB On-Demand' },
+      { en: 'Amazon DocumentDB', id: 'Amazon DocumentDB' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Keyspaces (for Apache Cassandra) is a fully managed, serverless, wide-column database compatible with Apache Cassandra CQL drivers and tooling, removing node/cluster patching while scaling reads and writes automatically.',
+      id: 'Amazon Keyspaces (for Apache Cassandra) adalah database wide-column serverless terkelola penuh yang kompatibel dengan driver dan protokol CQL Apache Cassandra, meniadakan patching cluster sambil menskalakan baca dan tulis otomatis.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon DynamoDB uses its own AWS API and PartiQL rather than Apache Cassandra CQL drivers, requiring application rewrites.', id: 'Amazon DynamoDB memakai API AWS dan PartiQL sendiri bukan driver CQL Apache Cassandra sehingga kode aplikasi harus ditulis ulang.' },
+      { en: 'Amazon DocumentDB is MongoDB-compatible for JSON documents, not a wide-column Apache Cassandra CQL database.', id: 'Amazon DocumentDB kompatibel MongoDB untuk dokumen JSON, bukan database wide-column CQL Apache Cassandra.' },
+      { en: 'Amazon Neptune is a graph database using Gremlin, openCypher, and SPARQL rather than Apache Cassandra CQL.', id: 'Amazon Neptune adalah graph database (Gremlin/openCypher/SPARQL), bukan kompatibel CQL Apache Cassandra.' }
+    ],
+    keywords: [
+      ['on-premises Apache Cassandra wide-column cluster', 'cluster wide-column Apache Cassandra on-premises', 'Database wide-column kompatibel Cassandra -> Amazon Keyspaces'],
+      ['minimal changes to existing Cassandra CQL application code', 'perubahan minimal pada kode aplikasi CQL Cassandra', 'Amazon Keyspaces mendukung driver CQL secara serverless']
+    ],
+    tip: {
+      en: 'Serverless AWS-managed Apache Cassandra wide-column database with existing CQL code -> Amazon Keyspaces.',
+      id: 'Database wide-column serverless kompatibel Apache Cassandra CQL -> Amazon Keyspaces.'
+    }
+  },
+  {
+    id: 'dea-g06',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/sagemaker-lakehouse-architecture/latest/userguide/what-is-smlh.html',
+    q: {
+      en: 'An enterprise maintains separate data silos across Amazon S3 data lakes and Amazon Redshift data warehouses, forcing engineers to duplicate tables across engines. Leadership wants one unified architecture that exposes both S3 lake tables and Redshift warehouse data through open Apache Iceberg APIs with centralized fine-grained governance. Which AWS architecture addresses this?',
+      id: 'Sebuah perusahaan memiliki silo data terpisah antara data lake Amazon S3 dan data warehouse Amazon Redshift, memaksa engineer menggandakan tabel lintas engine. Pimpinan menginginkan satu arsitektur terpadu yang mengekspos tabel data lake S3 maupun data warehouse Redshift lewat API terbuka Apache Iceberg dengan tata kelola granular terpusat. Arsitektur AWS mana yang menjawab ini?'
+    },
+    options: [
+      { en: 'Separate Amazon Redshift clusters synced nightly via Redshift UNLOAD and COPY', id: 'Cluster Amazon Redshift terpisah yang disinkronkan tiap malam lewat UNLOAD dan COPY' },
+      { en: 'The Amazon SageMaker lakehouse unifying S3 and Redshift open tables', id: 'Lakehouse Amazon SageMaker yang menyatukan tabel terbuka S3 dan Redshift' },
+      { en: 'Amazon S3 Cross-Region Replication duplicating raw Parquet files across accounts', id: 'Amazon S3 Cross-Region Replication yang menggandakan file Parquet mentah lintas akun' },
+      { en: 'AWS Transfer Family exposing Redshift managed tables over SFTP endpoints', id: 'AWS Transfer Family yang mengekspos tabel terkelola Redshift lewat endpoint SFTP' }
+    ],
+    answer: 1,
+    why: {
+      en: 'The lakehouse architecture of Amazon SageMaker unifies data across Amazon S3 data lakes and Amazon Redshift data warehouses into a single copy accessible via Apache Iceberg-compatible open APIs and governed centrally through AWS Lake Formation and SageMaker Catalog.',
+      id: 'Arsitektur lakehouse Amazon SageMaker menyatukan data di data lake Amazon S3 dan data warehouse Amazon Redshift dalam satu salinan terbuka yang kompatibel dengan API Apache Iceberg serta dikelola terpusat lewat AWS Lake Formation dan SageMaker Catalog.'
+    },
+    wrong: [
+      { en: 'Nightly UNLOAD and COPY continues duplicating tables across silos and adds batch staleness and ETL upkeep.', id: 'UNLOAD dan COPY tiap malam tetap menggandakan tabel lintas silo dan menambah jeda batch serta perawatan ETL.' },
+      { en: '', id: '' },
+      { en: 'S3 Cross-Region Replication copies S3 objects for disaster recovery; it does not unify Redshift warehouses and S3 lakes via Apache Iceberg APIs.', id: 'S3 Cross-Region Replication hanya menyalin objek S3 untuk DR, bukan menyatukan warehouse Redshift dan data lake S3 lewat API Iceberg.' },
+      { en: 'AWS Transfer Family provides managed file transfers (SFTP/FTPS/AS2) over S3 or EFS rather than a unified Iceberg lakehouse.', id: 'AWS Transfer Family hanya melayani transfer file SFTP/FTPS/AS2 di S3/EFS, bukan lakehouse Iceberg terpadu.' }
+    ],
+    keywords: [
+      ['Amazon S3 data lakes and Amazon Redshift data warehouses', 'data lake Amazon S3 dan data warehouse Amazon Redshift', 'Satukan S3 data lake + Redshift warehouse -> arsitektur lakehouse Amazon SageMaker'],
+      ['open Apache Iceberg APIs with centralized fine-grained governance', 'API terbuka Apache Iceberg dengan tata kelola granular terpusat', 'Lakehouse architecture of Amazon SageMaker']
+    ],
+    tip: {
+      en: 'Unify S3 data lakes and Redshift warehouses with Apache Iceberg open APIs and unified governance -> Amazon SageMaker lakehouse architecture.',
+      id: 'Satukan S3 data lake dan Redshift warehouse dengan API terbuka Apache Iceberg -> arsitektur lakehouse Amazon SageMaker.'
+    }
+  },
+  {
+    id: 'dea-g07',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html',
+    q: {
+      en: 'An AI platform stores 80 million document embeddings for historical compliance search. Queries occur infrequently—only a few dozen times per day—with sub-second latency acceptable, and leadership wants the LOWEST possible storage and query cost without paying for always-on embedding cluster compute nodes. Which AWS storage option fits BEST?',
+      id: 'Sebuah platform AI menyimpan 80 juta embedding dokumen untuk pencarian kepatuhan historis. Query terjadi jarang, hanya beberapa puluh kali sehari, dengan latensi sub-detik masih diterima, dan pimpinan menginginkan biaya penyimpanan serta query SERENDAH mungkin tanpa membayar node compute cluster embedding yang menyala terus. Opsi penyimpanan AWS mana yang PALING pas?'
+    },
+    options: [
+      { en: 'Amazon OpenSearch Service Provisioned with dedicated r6g memory nodes', id: 'Amazon OpenSearch Service Provisioned dengan node memori r6g khusus' },
+      { en: 'Amazon Aurora PostgreSQL provisioned multi-AZ cluster with HNSW indexes', id: 'Cluster multi-AZ Amazon Aurora PostgreSQL provisioned dengan indeks HNSW' },
+      { en: 'Amazon S3 Vectors storing vector indexes inside an S3 vector bucket', id: 'Amazon S3 Vectors yang menyimpan indeks vektor di dalam S3 vector bucket' },
+      { en: 'Amazon MemoryDB in-memory cluster holding all 80 million embeddings', id: 'Cluster in-memory Amazon MemoryDB yang menampung seluruh 80 juta embedding' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon S3 Vectors provides native, low-cost cloud object storage purpose-built for storing and querying vector embeddings at scale—ideal for infrequent sub-second similarity queries without paying for continuously running vector database compute nodes.',
+      id: 'Amazon S3 Vectors menyediakan penyimpanan objek cloud berbiaya rendah yang dirancang khusus untuk menyimpan dan men-query vector embedding berskala besar, sangat cocok untuk query kemiripan sub-detik yang jarang tanpa membayar node compute database vektor yang menyala terus.'
+    },
+    wrong: [
+      { en: 'Dedicated r6g OpenSearch nodes bill hourly 24/7 for large RAM allocations, making infrequent daily queries expensive.', id: 'Node memori r6g OpenSearch menagih biaya per jam 24/7 sehingga mahal untuk query harian yang jarang.' },
+      { en: 'Holding 80 million vectors in an always-on Aurora PostgreSQL HNSW index requires heavy RAM and continuous instance charges.', id: 'Menyimpan 80 juta vektor di indeks HNSW Aurora PostgreSQL membutuhkan RAM besar dan biaya instance terus-menerus.' },
+      { en: '', id: '' },
+      { en: 'Keeping 80 million embeddings in MemoryDB in-memory nodes is optimized for microsecond high-QPS workloads and costs far more for infrequent search.', id: 'Menyimpan 80 juta embedding di MemoryDB in-memory ditujukan untuk beban QPS tinggi mikrodetik dan jauh lebih mahal untuk pencarian jarang.' }
+    ],
+    keywords: [
+      ['Queries occur infrequently', 'Query terjadi jarang', 'Vector query jarang dengan latensi sub-detik & biaya termurah -> Amazon S3 Vectors'],
+      ['without paying for always-on embedding cluster compute nodes', 'tanpa membayar node compute cluster embedding yang menyala terus', 'Amazon S3 Vectors (S3 vector buckets)']
+    ],
+    tip: {
+      en: 'Lowest-cost large-scale vector storage for infrequent sub-second similarity queries -> Amazon S3 Vectors.',
+      id: 'Penyimpanan vektor skala besar termurah untuk query sub-detik yang jarang -> Amazon S3 Vectors.'
+    }
+  },
+  {
+    id: 'dea-g08',
+    domain: 2,
+    task: '2.1',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html',
+    q: {
+      en: 'Executive BI dashboards repeatedly execute the same expensive five-table join and revenue aggregation against billions of rows in Amazon Redshift. Base tables receive incremental loads every 15 minutes. The data engineer wants sub-second dashboard queries with precomputed results updated incrementally in the background without manual maintenance scripts. What should they create?',
+      id: 'Dashboard BI eksekutif berulang kali menjalankan join lima tabel dan agregasi pendapatan berat yang sama pada miliaran baris di Amazon Redshift. Tabel dasar menerima pemuatan inkremental tiap 15 menit. Data engineer menginginkan query dashboard sub-detik dengan hasil pra-hitung yang diperbarui inkremental otomatis di latar belakang tanpa skrip pemeliharaan manual. Apa yang harus dibuat?'
+    },
+    options: [
+      { en: 'A Redshift late-binding view with WITH NO SCHEMA BINDING', id: 'Redshift late-binding view dengan WITH NO SCHEMA BINDING' },
+      { en: 'A standard Redshift SQL view queried live by the BI tool', id: 'Standard SQL view Redshift yang di-query live oleh alat BI' },
+      { en: 'A Redshift Spectrum external table pointing at raw S3 Parquet files', id: 'External table Redshift Spectrum yang mengarah ke file Parquet S3 mentah' },
+      { en: 'A Redshift materialized view configured with AUTO REFRESH YES', id: 'Materialized view Redshift yang dikonfigurasi dengan AUTO REFRESH YES' }
+    ],
+    answer: 3,
+    why: {
+      en: 'An Amazon Redshift materialized view stores the precomputed result of expensive multi-table joins and aggregations for sub-second dashboard reads, and enabling AUTO REFRESH YES lets Redshift refresh the materialized view incrementally in the background as base tables change.',
+      id: 'Materialized view Amazon Redshift menyimpan hasil pra-hitung dari join multi-tabel dan agregasi berat agar dashboard berjalan sub-detik, dan mengaktifkan AUTO REFRESH YES membuat Redshift menyegarkannya secara inkremental otomatis di latar belakang saat tabel dasar berubah.'
+    },
+    wrong: [
+      { en: 'A late-binding view does not precompute or store results; it re-executes the expensive five-table join on every dashboard query.', id: 'Late-binding view tidak menyimpan hasil pra-hitung dan tetap menjalankan ulang join lima tabel berat setiap kali dashboard dibuka.' },
+      { en: 'A standard SQL view is purely logical and recomputes the full billion-row join on every query.', id: 'Standard SQL view bersifat logis murni sehingga selalu menghitung ulang join miliaran baris pada tiap query.' },
+      { en: 'Redshift Spectrum queries external S3 files rather than precomputing and incrementally refreshing Redshift base-table aggregations.', id: 'Redshift Spectrum men-query file S3 eksternal, bukan menyimpan hasil pra-hitung agregasi tabel dasar Redshift.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['repeatedly execute the same expensive five-table join and revenue aggregation', 'berulang kali menjalankan join lima tabel dan agregasi pendapatan berat yang sama', 'Pra-hitung hasil agregasi Redshift -> Materialized View'],
+      ['updated incrementally in the background without manual maintenance scripts', 'diperbarui inkremental otomatis di latar belakang tanpa skrip pemeliharaan manual', 'Materialized view dengan AUTO REFRESH YES']
+    ],
+    tip: {
+      en: 'Precomputed repeated Redshift joins/aggregations refreshed automatically -> Redshift Materialized View with AUTO REFRESH YES.',
+      id: 'Hasil pra-hitung join/agregasi berulang di Redshift yang disegarkan otomatis -> Materialized View (AUTO REFRESH YES).'
+    }
+  },
+  {
+    id: 'dea-g09',
+    domain: 3,
+    task: '3.1',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/udf-creating-a-lambda-sql-udf.html',
+    q: {
+      en: 'A compliance workflow inside Amazon Redshift must invoke an external corporate tokenization API from within SELECT queries to detokenize approved customer identifiers for authorized analysts. The logic cannot be expressed in pure SQL. Which Amazon Redshift user-defined function type should the data engineer implement?',
+      id: 'Sebuah alur kepatuhan di Amazon Redshift harus memanggil API tokenisasi korporat eksternal dari dalam query SELECT untuk membuka token pengenal pelanggan bagi analis berwenang. Logika ini tidak dapat ditulis dengan SQL murni. Tipe user-defined function Amazon Redshift mana yang harus diterapkan data engineer?'
+    },
+    options: [
+      { en: 'An Amazon Redshift scalar Lambda UDF invoking AWS Lambda code', id: 'Scalar Lambda UDF Amazon Redshift yang memanggil kode AWS Lambda' },
+      { en: 'An Amazon Redshift scalar SQL UDF calling the external HTTPS API directly', id: 'Scalar SQL UDF Amazon Redshift yang memanggil API HTTPS eksternal langsung' },
+      { en: 'An Amazon Redshift stored procedure triggered inline inside a SELECT list', id: 'Stored procedure Amazon Redshift yang dipanggil inline di dalam daftar SELECT' },
+      { en: 'An Amazon Redshift materialized view calling an external REST endpoint', id: 'Materialized view Amazon Redshift yang memanggil endpoint REST eksternal' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Redshift scalar Lambda UDFs execute custom code in AWS Lambda (Python, Node.js, Java, Go, etc.) directly from Redshift SQL queries—enabling external API calls, tokenization, or third-party integrations. Note: Redshift Python UDFs are no longer supported, so custom non-SQL logic in Redshift uses Lambda UDFs (while pure-SQL logic uses SQL UDFs).',
+      id: 'Scalar Lambda UDF Amazon Redshift mengeksekusi kode kustom di AWS Lambda langsung dari query SQL Redshift sehingga mendukung panggilan API eksternal atau tokenisasi. Catatan: Python UDF Redshift sudah tidak didukung lagi, jadi logika kustom non-SQL di Redshift memakai Lambda UDF (sedangkan logika SQL murni memakai SQL UDF).'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Redshift SQL UDFs only evaluate SQL expressions inside Redshift and cannot make outbound HTTPS calls to external tokenization APIs.', id: 'SQL UDF Redshift hanya menjalankan ekspresi SQL di dalam Redshift dan tidak dapat memanggil API HTTPS eksternal.' },
+      { en: 'Stored procedures are invoked with CALL statements and cannot be called inline per row inside a SELECT column list.', id: 'Stored procedure dipanggil memakai perintah CALL dan tidak bisa dijalankan inline per baris di dalam daftar kolom SELECT.' },
+      { en: 'Materialized views precompute SQL queries over Redshift tables; they cannot directly call external REST tokenization endpoints.', id: 'Materialized view hanya melakukan pra-hitung query SQL pada tabel Redshift, bukan memanggil endpoint REST eksternal.' }
+    ],
+    keywords: [
+      ['invoke an external corporate tokenization API from within SELECT queries', 'memanggil API tokenisasi korporat eksternal dari dalam query SELECT', 'Logika non-SQL / integrasi API eksternal dari SQL Redshift -> Lambda UDF'],
+      ['cannot be expressed in pure SQL', 'tidak dapat ditulis dengan SQL murni', 'Gunakan Amazon Redshift scalar Lambda UDF (bukan Python UDF yang sudah berakhir)']
+    ],
+    tip: {
+      en: 'Custom non-SQL logic or external API/tokenization inside Redshift SELECT -> Scalar Lambda UDF (Python UDFs are retired).',
+      id: 'Logika non-SQL atau panggil API eksternal di dalam SELECT Redshift -> Scalar Lambda UDF (Python UDF sudah dihentikan).'
+    }
+  },
+  {
+    id: 'dea-g10',
+    domain: 3,
+    task: '3.3',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/automatic-wlm.html',
+    q: {
+      en: 'An Amazon Redshift cluster serves both executive BI dashboards (requiring fast sub-second responses) and long-running nightly batch ETL loads. Currently, heavy ETL queries starve executive dashboards of memory and CPU. The team wants Redshift to dynamically manage queue memory and concurrency while always favoring executive BI queries over ETL jobs. What should they configure?',
+      id: 'Sebuah cluster Amazon Redshift melayani dashboard BI eksekutif (butuh respons sub-detik cepat) sekaligus batch ETL malam berdurasi lama. Saat ini query ETL berat menghabiskan memori dan CPU dashboard eksekutif. Tim ingin Redshift mengelola memori dan konkurensi antrean secara dinamis sambil selalu mengutamakan query BI eksekutif di atas job ETL. Apa yang harus dikonfigurasi?'
+    },
+    options: [
+      { en: 'Manual WLM with fixed static memory percentages and equal priority for all queues', id: 'Manual WLM dengan persentase memori statis tetap dan prioritas sama untuk semua antrean' },
+      { en: 'Automatic WLM with separate BI and ETL queues using HIGHEST and LOW query priorities', id: 'Automatic WLM dengan antrean BI dan ETL terpisah memakai prioritas query HIGHEST dan LOW' },
+      { en: 'Short Query Acceleration disabled so ETL queries finish ahead of BI dashboards', id: 'Short Query Acceleration dimatikan agar query ETL selesai lebih dulu dari dashboard BI' },
+      { en: 'Single default WLM queue with query monitoring rules that abort every BI query', id: 'Satu antrean WLM default dengan aturan monitoring yang membatalkan tiap query BI' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Redshift Automatic WLM dynamically allocates memory and concurrency across queues based on query needs, and setting explicit query priorities (such as HIGHEST for the executive BI queue and LOW for the batch ETL queue) ensures BI dashboards always receive priority resources ahead of ETL loads.',
+      id: 'Amazon Redshift Automatic WLM mengalokasikan memori dan konkurensi secara dinamis mengikuti kebutuhan query, dan menetapkan prioritas query eksplisit (mis. HIGHEST untuk antrean BI eksekutif dan LOW untuk antrean batch ETL) menjamin dashboard BI selalu mendapat prioritas resource di atas ETL.'
+    },
+    wrong: [
+      { en: 'Manual WLM requires static memory tuning rather than dynamic Redshift management, and equal priority fails to favor BI dashboards over ETL.', id: 'Manual WLM membutuhkan penyetelan memori statis bukan dinamis, dan prioritas setara tidak mengutamakan dashboard BI di atas ETL.' },
+      { en: '', id: '' },
+      { en: 'Disabling Short Query Acceleration slows down short BI queries behind long-running ETL queries—the exact opposite of the requirement.', id: 'Mematikan Short Query Acceleration justru membuat query BI singkat tertahan di belakang ETL lama, berlawanan dengan syarat.' },
+      { en: 'Putting everything in one queue and aborting BI queries violates the requirement to prioritize executive dashboards.', id: 'Menyatukan semua di satu antrean dan membatalkan query BI melanggar syarat mengutamakan dashboard eksekutif.' }
+    ],
+    keywords: [
+      ['dynamically manage queue memory and concurrency', 'mengelola memori dan konkurensi antrean secara dinamis', 'Amazon Redshift Automatic WLM'],
+      ['favoring executive BI queries over ETL jobs', 'mengutamakan query BI eksekutif di atas job ETL', 'Pisahkan antrean + atur query priority HIGHEST (BI) vs LOW (ETL)']
+    ],
+    tip: {
+      en: 'Dynamic Redshift memory/concurrency + prioritize BI dashboards over ETL -> Automatic WLM with query priorities.',
+      id: 'Memori/konkurensi Redshift dinamis + utamakan dashboard BI di atas ETL -> Automatic WLM dengan query priorities.'
+    }
+  },
+  {
+    id: 'dea-g11',
+    domain: 4,
+    task: '4.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html',
+    q: {
+      en: 'A data platform in Account A hosts an internal REST Data API behind a Network Load Balancer inside a VPC with CIDR 10.0.0.0/16. A partner analytics pipeline in Account B also uses CIDR 10.0.0.0/16 and must consume the API privately without traversing the public internet or re-addressing either VPC. Which networking solution supports overlapping CIDRs?',
+      id: 'Sebuah platform data di Akun A menghosting REST Data API internal di belakang Network Load Balancer pada VPC dengan CIDR 10.0.0.0/16. Pipeline analitik mitra di Akun B juga memakai CIDR 10.0.0.0/16 dan harus mengakses API secara privat tanpa melewati internet publik atau mengubah alamat IP VPC. Solusi jaringan mana yang mendukung CIDR yang bertabrakan ini?'
+    },
+    options: [
+      { en: 'Amazon VPC Peering between the Account A and Account B VPCs', id: 'Amazon VPC Peering antara VPC Akun A dan VPC Akun B' },
+      { en: 'AWS Transit Gateway attaching both VPCs to one shared route table', id: 'AWS Transit Gateway yang menautkan kedua VPC ke satu route table bersama' },
+      { en: 'AWS PrivateLink exposing an Endpoint Service in Account A to an Interface Endpoint in Account B', id: 'AWS PrivateLink yang mengekspos Endpoint Service di Akun A ke Interface Endpoint di Akun B' },
+      { en: 'A Gateway VPC Endpoint in Account B pointing directly to Account A’s Network Load Balancer', id: 'Gateway VPC Endpoint di Akun B yang langsung menunjuk ke Network Load Balancer Akun A' }
+    ],
+    answer: 2,
+    why: {
+      en: 'AWS PrivateLink exposes a provider’s NLB-backed VPC Endpoint Service privately and unidirectionally to a consumer’s Interface VPC Endpoint across accounts without requiring non-overlapping VPC CIDR blocks.',
+      id: 'AWS PrivateLink mengekspos VPC Endpoint Service berbasis NLB dari penyedia secara privat dan satu arah ke Interface VPC Endpoint milik konsumen lintas akun tanpa mensyaratkan blok CIDR VPC yang berbeda.'
+    },
+    wrong: [
+      { en: 'VPC Peering strictly forbids overlapping CIDR blocks (both VPCs use 10.0.0.0/16).', id: 'VPC Peering melarang keras blok CIDR yang saling bertabrakan (keduanya memakai 10.0.0.0/16).' },
+      { en: 'AWS Transit Gateway routing fails when attached VPCs share identical overlapping CIDR ranges without complex NAT workarounds.', id: 'Rute AWS Transit Gateway tidak dapat merutekan langsung dua VPC dengan rentang CIDR identik yang bertabrakan.' },
+      { en: '', id: '' },
+      { en: 'Gateway VPC Endpoints only connect to Amazon S3 and Amazon DynamoDB, never to a custom Network Load Balancer service.', id: 'Gateway VPC Endpoint hanya untuk Amazon S3 dan Amazon DynamoDB, tidak bisa menunjuk ke Network Load Balancer kustom.' }
+    ],
+    keywords: [
+      ['overlapping CIDRs', 'CIDR yang bertabrakan', 'Koneksi privat lintas akun walau CIDR sama -> AWS PrivateLink'],
+      ['behind a Network Load Balancer', 'di belakang Network Load Balancer', 'NLB Endpoint Service + Interface VPC Endpoint']
+    ],
+    tip: {
+      en: 'Private cross-account service access with overlapping VPC CIDRs -> AWS PrivateLink (NLB Endpoint Service + Interface Endpoint).',
+      id: 'Akses layanan privat lintas akun dengan CIDR VPC bertabrakan -> AWS PrivateLink (NLB Endpoint Service + Interface Endpoint).'
+    }
+  },
+  {
+    id: 'dea-g12',
+    domain: 4,
+    task: '4.3',
+    source: 'https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html',
+    q: {
+      en: 'A compliance team enabled Amazon Macie on an Amazon S3 raw landing bucket and confirmed that Macie successfully detected credit card numbers and national IDs inside incoming CSV files. However, downstream analysts still see unmasked PII in the curated S3 zone because Macie does not modify object contents. Which service should the data engineer add to mask or redact those PII fields before publishing curated Parquet files?',
+      id: 'Tim kepatuhan mengaktifkan Amazon Macie pada bucket landing mentah Amazon S3 dan memastikan Macie berhasil mendeteksi nomor kartu kredit serta ID nasional di file CSV masuk. Namun analis hilir masih melihat PII tak tersamarkan di zona kurasi S3 karena Macie tidak mengubah isi objek. Layanan mana yang harus ditambahkan data engineer untuk menyamarkan atau menyensor kolom PII tersebut sebelum menerbitkan file Parquet terkurasi?'
+    },
+    options: [
+      { en: 'Amazon Macie automated remediation mode overwriting the CSV files in place', id: 'Mode remediasi otomatis Amazon Macie yang menimpa langsung file CSV di tempat' },
+      { en: 'AWS CloudTrail Data Events stripping sensitive fields during S3 GetObject calls', id: 'AWS CloudTrail Data Events yang menghapus kolom sensitif saat panggilan S3 GetObject' },
+      { en: 'Amazon S3 Bucket Keys replacing PII strings with KMS hashes automatically', id: 'Amazon S3 Bucket Keys yang otomatis mengganti string PII menjadi hash KMS' },
+      { en: 'AWS Glue Detect PII transform or AWS Glue DataBrew PII masking recipes', id: 'Transformasi AWS Glue Detect PII atau resep masking PII AWS Glue DataBrew' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Macie discovers and classifies sensitive data in Amazon S3, but it never redacts or modifies S3 object contents. To mask, hash, or redact PII before writing curated Parquet files, engineers must use an ETL transformation tool such as the AWS Glue Detect PII transform (code/Spark) or AWS Glue DataBrew PII masking recipes (no-code).',
+      id: 'Amazon Macie hanya menemukan dan mengklasifikasikan data sensitif di Amazon S3, tidak pernah menyensor atau mengubah isi file S3. Untuk menyamarkan, me-hash, atau menyensor PII sebelum menulis file Parquet kurasi, engineer harus memakai alat transformasi ETL seperti AWS Glue Detect PII atau resep masking PII di AWS Glue DataBrew.'
+    },
+    wrong: [
+      { en: 'Amazon Macie has no built-in mode to edit, mask, or overwrite PII inside S3 objects; it only discovers and reports findings.', id: 'Amazon Macie tidak punya fitur bawaan untuk mengedit, menyamarkan, atau menimpa isi file S3; ia hanya menemukan dan melaporkan temuan.' },
+      { en: 'CloudTrail Data Events audit who accessed objects; they never transform or mask file contents.', id: 'CloudTrail Data Events hanya mengaudit siapa yang mengakses objek, tidak pernah mengubah atau menyamarkan isi file.' },
+      { en: 'S3 Bucket Keys reduce SSE-KMS cryptographic API request costs; they do not selectively mask PII columns inside CSV files.', id: 'S3 Bucket Keys hanya menekan biaya panggilan API KMS untuk SSE-KMS, bukan menyamarkan kolom PII di dalam CSV.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['Macie does not modify object contents', 'Macie tidak mengubah isi objek', 'Macie hanya deteksi PII, tidak menyensor/masking'],
+      ['mask or redact those PII fields before publishing curated Parquet files', 'menyamarkan atau menyensor kolom PII tersebut sebelum menerbitkan file Parquet terkurasi', 'Masking/redaksi saat ETL -> AWS Glue Detect PII atau Glue DataBrew']
+    ],
+    tip: {
+      en: 'Macie FINDS PII in S3, it does NOT mask or redact it -> use AWS Glue Detect PII or Glue DataBrew to redact/mask during ETL.',
+      id: 'Macie hanya MENEMUKAN PII di S3, TIDAK menyamarkan/menyensornya -> pakai AWS Glue Detect PII atau Glue DataBrew.'
+    }
+  },
+  {
+    id: 'dea-m01',
+    domain: 1,
+    task: '1.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html',
+    q: {
+      en: 'A gaming telemetry stream on Amazon Kinesis Data Streams suffers two separate performance problems: one shard receives 75% of all producer writes causing write throttling, and six independent analytics consumers share 2 MB/s per shard causing high read latency. Which TWO actions resolve both problems? (Select TWO.)',
+      id: 'Sebuah stream telemetri game di Amazon Kinesis Data Streams mengalami dua masalah performa terpisah: satu shard menerima 75% dari seluruh penulisan produser sehingga memicu throttling tulis, dan enam konsumer analitik independen berbagi 2 MB/s per shard sehingga latensi baca tinggi. DUA tindakan mana yang menyelesaikan kedua masalah ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Switch producers to a higher-cardinality partition key to spread writes evenly across shards.', id: 'Ubah produser memakai partition key berkardinalitas lebih tinggi agar penulisan tersebar merata ke semua shard.' },
+      { en: 'Extend the Kinesis Data Streams retention period from 24 hours to 30 days.', id: 'Perpanjang masa retensi Kinesis Data Streams dari 24 jam menjadi 30 hari.' },
+      { en: 'Enable server-side encryption with an AWS KMS key on the Kinesis stream.', id: 'Aktifkan enkripsi sisi server memakai kunci AWS KMS pada stream Kinesis.' },
+      { en: 'Register each of the six downstream applications as a Kinesis Enhanced Fan-Out consumer.', id: 'Daftarkan keenam aplikasi hilir masing-masing sebagai konsumer Kinesis Enhanced Fan-Out.' },
+      { en: 'Lower the Kinesis stream shard count to consolidate writes onto fewer shards.', id: 'Kurangi jumlah shard stream Kinesis agar penulisan terkonsolidasi ke lebih sedikit shard.' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'Using a higher-cardinality partition key eliminates the hot shard where 75% of writes concentrate, resolving write throttling. Registering each of the six consumers with Kinesis Enhanced Fan-Out gives each consumer its own dedicated 2 MB/s per-shard read throughput over HTTP/2, resolving shared read contention.',
+      id: 'Memakai partition key berkardinalitas lebih tinggi menghilangkan hot shard tempat 75% penulisan menumpuk sehingga mengatasi throttling tulis. Mendaftarkan keenam konsumer ke Kinesis Enhanced Fan-Out memberi masing-masing jalur baca khusus 2 MB/s per shard lewat HTTP/2 sehingga mengatasi antrean baca bersama.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Extending retention preserves older records for replayability; it neither fixes write skew on a hot shard nor raises per-consumer read throughput.', id: 'Memperpanjang retensi hanya untuk replay data lama, tidak memperbaiki hot shard tulis atau menambah throughput baca tiap konsumer.' },
+      { en: 'Server-side KMS encryption protects records at rest and has no effect on shard write distribution or consumer read latency.', id: 'Enkripsi KMS melindungi data at rest dan tidak memengaruhi distribusi tulis shard maupun latensi baca konsumer.' },
+      { en: '', id: '' },
+      { en: 'Reducing shard count lowers total write capacity and worsens throttling instead of relieving a hot shard.', id: 'Mengurangi jumlah shard justru menurunkan kapasitas tulis total dan memperparah throttling.' }
+    ],
+    keywords: [
+      ['one shard receives 75% of all producer writes', 'satu shard menerima 75% dari seluruh penulisan produser', 'Hot shard -> naikkan kardinalitas partition key'],
+      ['six independent analytics consumers share 2 MB/s per shard', 'enam konsumer analitik independen berbagi 2 MB/s per shard', 'Jalur baca khusus 2 MB/s per konsumer -> Kinesis Enhanced Fan-Out']
+    ],
+    tip: {
+      en: 'Kinesis hot shard -> higher-cardinality partition key. Multiple slow consumers -> Enhanced Fan-Out.',
+      id: 'Hot shard Kinesis -> partition key berkardinalitas tinggi. Banyak konsumer lambat -> Enhanced Fan-Out.'
+    }
+  },
+  {
+    id: 'dea-m02',
+    domain: 1,
+    task: '1.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html',
+    q: {
+      en: 'An Amazon Data Firehose delivery stream writes incoming JSON clickstream events to Amazon S3 for Amazon Athena queries. Currently, Athena queries are slow and costly because Firehose writes raw JSON and produces thousands of tiny 1 MB objects every hour. Which TWO Firehose settings resolve both issues without writing ETL jobs? (Select TWO.)',
+      id: 'Sebuah delivery stream Amazon Data Firehose menulis event clickstream JSON masuk ke Amazon S3 untuk query Amazon Athena. Saat ini query Athena lambat dan mahal karena Firehose menulis JSON mentah dan menghasilkan ribuan objek kecil 1 MB tiap jam. DUA pengaturan Firehose mana yang menyelesaikan kedua masalah tanpa menulis job ETL? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Lower the Firehose buffer size to 1 MiB and buffer interval to 60 seconds.', id: 'Turunkan buffer size Firehose menjadi 1 MiB dan buffer interval menjadi 60 detik.' },
+      { en: 'Enable Firehose record format conversion to Apache Parquet using a Glue Data Catalog schema.', id: 'Aktifkan konversi format record Firehose ke Apache Parquet memakai skema Glue Data Catalog.' },
+      { en: 'Enable S3 Transfer Acceleration on the destination Amazon S3 data lake bucket.', id: 'Aktifkan S3 Transfer Acceleration pada bucket data lake Amazon S3 tujuan.' },
+      { en: 'Configure Firehose to write uncompressed CSV files using a custom Lambda transformation.', id: 'Konfigurasikan Firehose menulis file CSV tanpa kompresi memakai transformasi Lambda kustom.' },
+      { en: 'Increase the Firehose S3 buffer size and buffer interval to emit larger files.', id: 'Naikkan buffer size dan buffer interval S3 Firehose agar menghasilkan file lebih besar.' }
+    ],
+    answer: [1, 4],
+    why: {
+      en: 'Enabling Firehose native record format conversion converts JSON to columnar Apache Parquet/ORC using an AWS Glue Data Catalog table schema (slashing Athena scan volume with zero ETL code), while increasing Firehose’s buffer size (up to 128 MiB) and buffer interval (up to 900 seconds) batches more records per object to eliminate tiny 1 MB files.',
+      id: 'Mengaktifkan konversi format record bawaan Firehose mengubah JSON menjadi Apache Parquet/ORC kolumnar memakai skema AWS Glue Data Catalog (memangkas scan Athena tanpa kode ETL), sementara menaikkan buffer size (hingga 128 MiB) dan buffer interval (hingga 900 detik) menggabungkan lebih banyak record per objek sehingga menghilangkan ribuan file kecil 1 MB.'
+    },
+    wrong: [
+      { en: 'Lowering buffer size and interval flushes files even more frequently, creating even MORE tiny S3 objects.', id: 'Menurunkan buffer size dan interval membuat Firehose menulis lebih sering sehingga file kecil di S3 justru makin banyak.' },
+      { en: '', id: '' },
+      { en: 'S3 Transfer Acceleration speeds up distant client uploads over CloudFront edges; it does not convert JSON to Parquet or combine small Firehose objects.', id: 'S3 Transfer Acceleration hanya mempercepat upload jarak jauh, bukan mengonversi JSON ke Parquet atau menggabungkan file kecil Firehose.' },
+      { en: 'Uncompressed CSV is row-based and still expensive for Athena to scan, and writing a Lambda function violates the no-ETL-code goal.', id: 'CSV tanpa kompresi berbasis baris tetap boros scan Athena dan menulis Lambda menambah kode ETL.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['writes raw JSON', 'menulis JSON mentah', 'Konversi ke kolumnar tanpa ETL -> Firehose record format conversion (Parquet)'],
+      ['thousands of tiny 1 MB objects every hour', 'ribuan objek kecil 1 MB tiap jam', 'Perbesar file output -> naikkan Firehose buffer size & buffer interval']
+    ],
+    tip: {
+      en: 'Firehose to S3 for Athena: raw JSON -> record format conversion to Parquet; tiny files -> raise buffer size & buffer interval.',
+      id: 'Firehose ke S3 untuk Athena: JSON mentah -> record format conversion ke Parquet; file kecil -> naikkan buffer size & interval.'
+    }
+  },
+  {
+    id: 'dea-m03',
+    domain: 1,
+    task: '1.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html',
+    q: {
+      en: 'A nightly AWS Glue PySpark job reads a 10 TB partitioned Amazon S3 table cataloged in the AWS Glue Data Catalog. The team needs two optimizations: stop reprocessing previously processed files on each incremental run, and prune irrelevant historical country partitions before Glue reads any S3 files. Which TWO AWS Glue features achieve both goals? (Select TWO.)',
+      id: 'Sebuah job nightly AWS Glue PySpark membaca tabel Amazon S3 terpartisi 10 TB yang terdaftar di AWS Glue Data Catalog. Tim butuh dua optimasi: hentikan pemrosesan ulang file yang sudah pernah diproses pada tiap eksekusi inkremental, dan pangkas partisi negara historis yang tidak relevan sebelum Glue membaca file S3. DUA fitur AWS Glue mana yang mencapai kedua target? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable AWS Glue Job Bookmarks with transformation_ctx on the DynamicFrame reader.', id: 'Aktifkan AWS Glue Job Bookmarks dengan transformation_ctx pada pembaca DynamicFrame.' },
+      { en: 'Switch the Glue worker type to G.4X and disable Glue Auto Scaling.', id: 'Ubah tipe worker Glue ke G.4X dan matikan Glue Auto Scaling.' },
+      { en: 'Pass a push_down_predicate expression when creating the DynamicFrame.', id: 'Sertakan ekspresi push_down_predicate saat membuat DynamicFrame.' },
+      { en: 'Call DataFrame.filter() in Spark after loading all 10 TB into executor memory.', id: 'Panggil DataFrame.filter() di Spark setelah memuat seluruh 10 TB ke memori executor.' },
+      { en: 'Enable AWS Glue Continuous Logging to CloudWatch Logs for every Spark executor.', id: 'Aktifkan AWS Glue Continuous Logging ke CloudWatch Logs untuk setiap executor Spark.' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'AWS Glue Job Bookmarks (with transformation_ctx) persist state of already-processed S3 objects so incremental runs skip old files. Passing push_down_predicate on create_dynamic_frame.from_catalog prunes irrelevant country partitions at the catalog level before Glue lists or reads S3 objects.',
+      id: 'AWS Glue Job Bookmarks (dengan transformation_ctx) menyimpan status objek S3 yang sudah diproses agar eksekusi inkremental melewati file lama. Memasang push_down_predicate pada create_dynamic_frame.from_catalog memangkas partisi negara yang tidak relevan di level katalog sebelum Glue membaca objek S3.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Using larger fixed G.4X workers increases DPU cost without preventing reprocessing or pruning unneeded S3 partitions.', id: 'Memakai worker G.4X tetap hanya menaikkan biaya DPU tanpa mencegah pengolahan ulang atau memangkas partisi S3.' },
+      { en: '', id: '' },
+      { en: 'Calling DataFrame.filter() after loading still reads all 10 TB from S3 before discarding unwanted country partitions.', id: 'Memanggil DataFrame.filter() setelah memuat tetap membaca seluruh 10 TB dari S3 lebih dulu.' },
+      { en: 'Continuous Logging improves observability in CloudWatch Logs; it does not track processed files or prune S3 partitions.', id: 'Continuous Logging hanya membantu observabilitas log di CloudWatch, tidak melacak file terproses atau memangkas partisi.' }
+    ],
+    keywords: [
+      ['stop reprocessing previously processed files on each incremental run', 'hentikan pemrosesan ulang file yang sudah pernah diproses pada tiap eksekusi inkremental', 'Incremental tracking -> Glue Job Bookmarks + transformation_ctx'],
+      ['prune irrelevant historical country partitions before Glue reads any S3 files', 'pangkas partisi negara historis yang tidak relevan sebelum Glue membaca file S3', 'Catalog partition pruning -> push_down_predicate']
+    ],
+    tip: {
+      en: 'Glue incremental reads -> Job Bookmarks + transformation_ctx. Glue partition pruning before S3 read -> push_down_predicate.',
+      id: 'Baca inkremental Glue -> Job Bookmarks + transformation_ctx. Pangkas partisi sebelum baca S3 -> push_down_predicate.'
+    }
+  },
+  {
+    id: 'dea-m04',
+    domain: 1,
+    task: '1.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html',
+    q: {
+      en: 'A data team is migrating 90 existing Apache Airflow Python DAGs to AWS with minimal code changes and needs automated on-call email and chat notifications whenever any DAG task fails in production. Which TWO steps together meet both requirements with the LEAST infrastructure upkeep? (Select TWO.)',
+      id: 'Sebuah tim data memigrasi 90 DAG Python Apache Airflow eksisting ke AWS dengan perubahan kode minimal dan membutuhkan notifikasi email serta chat otomatis ke tim on-call setiap kali ada task DAG yang gagal di produksi. DUA langkah mana yang bersama-sama memenuhi kedua syarat dengan perawatan infrastruktur PALING sedikit? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Rewrite all 90 Python DAGs into JSON state machines inside AWS Step Functions.', id: 'Tulis ulang seluruh 90 DAG Python menjadi state machine JSON di AWS Step Functions.' },
+      { en: 'Deploy self-hosted Apache Airflow webservers and Celery workers on Amazon EC2.', id: 'Deploy webserver Apache Airflow dan worker Celery kelola sendiri di Amazon EC2.' },
+      { en: 'Host the existing Python DAGs in Amazon S3 using an Amazon MWAA environment.', id: 'Taruh DAG Python eksisting di Amazon S3 menggunakan lingkungan Amazon MWAA.' },
+      { en: 'Configure S3 Lifecycle rules on the DAGs bucket to email operators on errors.', id: 'Pasang aturan S3 Lifecycle pada bucket DAG untuk mengirim email ke operator saat error.' },
+      { en: 'Publish task failure alerts to Amazon SNS via Airflow callbacks or CloudWatch alarms.', id: 'Kirim alert kegagalan task ke Amazon SNS lewat callback Airflow atau alarm CloudWatch.' }
+    ],
+    answer: [2, 4],
+    why: {
+      en: 'Amazon MWAA runs managed Apache Airflow directly from your existing Python DAGs stored in Amazon S3 with minimal code changes and zero server patching. Wiring Airflow on_failure_callback (using Amazon SNS operator/boto3) or a CloudWatch alarm on MWAA Task logs to an Amazon SNS topic delivers immediate email and chat alerts on failures.',
+      id: 'Amazon MWAA menjalankan Apache Airflow terkelola langsung dari file DAG Python di Amazon S3 dengan perubahan kode minimal tanpa patching server. Menghubungkan on_failure_callback Airflow atau alarm CloudWatch log Task MWAA ke topik Amazon SNS mengirim alert email dan chat otomatis saat task gagal.'
+    },
+    wrong: [
+      { en: 'Rewriting 90 complex Python DAGs into Step Functions ASL violates the minimal-code-changes requirement.', id: 'Menulis ulang 90 DAG Python ke Step Functions ASL melanggar syarat perubahan kode minimal.' },
+      { en: 'Self-hosting Airflow on EC2 adds heavy OS patching, scaling, and HA upkeep, violating the least-infrastructure-upkeep requirement.', id: 'Mengelola Airflow sendiri di EC2 menambah beban patching OS, scaling, dan HA yang besar.' },
+      { en: '', id: '' },
+      { en: 'S3 Lifecycle rules manage object tiering and expiration; they cannot detect Airflow task failures or send alerts.', id: 'Aturan S3 Lifecycle hanya mengatur perpindahan kelas dan kedaluwarsa objek S3, bukan mengirim alert kegagalan task Airflow.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['migrating 90 existing Apache Airflow Python DAGs to AWS with minimal code changes', 'memigrasi 90 DAG Python Apache Airflow eksisting ke AWS dengan perubahan kode minimal', 'Managed Airflow dari S3 -> Amazon MWAA'],
+      ['automated on-call email and chat notifications whenever any DAG task fails', 'notifikasi email serta chat otomatis ke tim on-call setiap kali ada task DAG yang gagal', 'Airflow callback / CloudWatch Alarm -> Amazon SNS']
+    ],
+    tip: {
+      en: 'Managed Airflow migration -> Amazon MWAA (DAGs in S3). Automated failure alerts -> Airflow callback or CloudWatch alarm -> Amazon SNS.',
+      id: 'Migrasi Airflow terkelola -> Amazon MWAA (DAG di S3). Alert kegagalan -> callback Airflow atau CloudWatch alarm -> Amazon SNS.'
+    }
+  },
+  {
+    id: 'dea-m05',
+    domain: 2,
+    task: '2.4',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html',
+    q: {
+      en: 'In Amazon Redshift, two 5-billion-row tables (orders and shipments) are constantly joined on order_id, and nearly every analytical query filters on a narrow range of order_date (such as the last 7 days). Queries currently suffer heavy network data redistribution and scan every historical disk block. Which TWO table design settings fix both bottlenecks? (Select TWO.)',
+      id: 'Di Amazon Redshift, dua tabel berukuran 5 miliar baris (orders dan shipments) terus-menerus di-join pada order_id, dan hampir semua query analitik memfilter rentang sempit order_date (seperti 7 hari terakhir). Saat ini query mengalami redistribusi data jaringan berat dan memindai semua blok disk historis. DUA pengaturan desain tabel mana yang mengatasi kedua bottleneck ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Configure DISTSTYLE ALL on both 5-billion-row orders and shipments tables.', id: 'Atur DISTSTYLE ALL pada kedua tabel orders dan shipments berukuran 5 miliar baris.' },
+      { en: 'Configure DISTSTYLE KEY with DISTKEY on order_id for both orders and shipments.', id: 'Atur DISTSTYLE KEY dengan DISTKEY pada order_id untuk tabel orders dan shipments.' },
+      { en: 'Configure DISTSTYLE EVEN on orders and shipments to co-locate matching join keys.', id: 'Atur DISTSTYLE EVEN pada orders dan shipments agar kunci join yang cocok berada di slice sama.' },
+      { en: 'Configure a COMPOUND SORTKEY starting with order_date to enable zone-map block pruning.', id: 'Atur COMPOUND SORTKEY yang diawali order_date agar zone-map block pruning bekerja.' },
+      { en: 'Disable column compression encodings so Redshift reads uncompressed blocks faster.', id: 'Matikan encoding kompresi kolom agar Redshift membaca blok tanpa kompresi lebih cepat.' }
+    ],
+    answer: [1, 3],
+    why: {
+      en: 'Setting DISTSTYLE KEY with DISTKEY(order_id) on both large tables co-locates matching rows on the same Redshift slice, eliminating network redistribution during joins. Defining a COMPOUND SORTKEY led by order_date lets Redshift zone maps skip irrelevant historical disk blocks during 7-day date-range filters.',
+      id: 'Mengatur DISTSTYLE KEY dengan DISTKEY(order_id) di kedua tabel besar menempatkan baris cocok di slice Redshift yang sama sehingga menghilangkan redistribusi jaringan saat join. COMPOUND SORTKEY yang diawali order_date memungkinkan zone map Redshift melompati blok disk historis saat filter rentang 7 hari.'
+    },
+    wrong: [
+      { en: 'DISTSTYLE ALL copies an entire table onto every node—only suited to small dimension tables, never two 5-billion-row fact tables.', id: 'DISTSTYLE ALL menyalin seluruh tabel ke tiap node, hanya untuk tabel dimensi kecil bukan dua tabel fakta 5 miliar baris.' },
+      { en: '', id: '' },
+      { en: 'DISTSTYLE EVEN distributes rows round-robin and does NOT co-locate matching order_id rows on the same slice.', id: 'DISTSTYLE EVEN menyebar baris round-robin dan tidak menempatkan baris order_id yang cocok di slice yang sama.' },
+      { en: '', id: '' },
+      { en: 'Disabling column compression increases disk storage and I/O read volume, slowing queries rather than enabling block pruning.', id: 'Mematikan kompresi kolom memperbesar pemakaian disk dan I/O sehingga query makin lambat.' }
+    ],
+    keywords: [
+      ['constantly joined on order_id', 'terus-menerus di-join pada order_id', 'Hilangkan shuffle join -> DISTSTYLE KEY (order_id) di kedua tabel'],
+      ['filters on a narrow range of order_date', 'memfilter rentang sempit order_date', 'Zone-map block pruning -> COMPOUND SORTKEY(order_date)']
+    ],
+    tip: {
+      en: 'Redshift tuning: eliminate join shuffle -> DISTKEY on join column; skip date-range blocks -> COMPOUND SORTKEY on date column.',
+      id: 'Tuning Redshift: hapus shuffle join -> DISTKEY di kolom join; lompati blok tanggal -> COMPOUND SORTKEY di kolom tanggal.'
+    }
+  },
+  {
+    id: 'dea-m06',
+    domain: 2,
+    task: '2.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html',
+    q: {
+      en: 'A data lake bucket in Amazon S3 stores nightly overwritten Parquet tables. The team has two requirements: engineers must be able to recover prior overwritten copies if a faulty ETL job corrupts a table, and overwritten historical copies older than 90 days must be purged automatically so storage bills do not grow endlessly. Which TWO S3 settings satisfy both requirements? (Select TWO.)',
+      id: 'Sebuah bucket data lake Amazon S3 menyimpan tabel Parquet yang ditimpa tiap malam. Tim punya dua syarat: engineer harus bisa memulihkan salinan lama jika job ETL ber-bug merusak tabel, dan salinan lama yang tertimpa lebih dari 90 hari harus terhapus otomatis agar tagihan penyimpanan tidak membengkak terus. DUA pengaturan S3 mana yang memenuhi kedua syarat? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable Amazon S3 Versioning on the curated data lake store.', id: 'Aktifkan Amazon S3 Versioning pada penyimpanan data lake terkurasi tersebut.' },
+      { en: 'Enable S3 Object Lock in Compliance mode on the bucket for 10 years.', id: 'Aktifkan S3 Object Lock mode Compliance pada bucket selama 10 tahun.' },
+      { en: 'Add an S3 Lifecycle rule that expires current object versions after 90 days.', id: 'Tambahkan aturan S3 Lifecycle yang menghapus current object versions setelah 90 hari.' },
+      { en: 'Enable S3 Intelligent-Tiering without adding any lifecycle expiration rules.', id: 'Aktifkan S3 Intelligent-Tiering tanpa menambahkan aturan lifecycle expiration.' },
+      { en: 'Add an S3 Lifecycle rule that expires noncurrent object versions after 90 days.', id: 'Tambahkan aturan S3 Lifecycle yang menghapus noncurrent object versions setelah 90 hari.' }
+    ],
+    answer: [0, 4],
+    why: {
+      en: 'Enabling Amazon S3 Versioning retains prior object copies whenever nightly ETL overwrites files, enabling instant recovery from faulty runs. Adding an S3 Lifecycle NoncurrentVersionExpiration rule after 90 days automatically deletes old overwritten copies while keeping active current versions untouched.',
+      id: 'Mengaktifkan Amazon S3 Versioning menjaga salinan lama setiap kali ETL malam menimpa file agar mudah dipulihkan saat terjadi bug. Menambahkan aturan S3 Lifecycle NoncurrentVersionExpiration setelah 90 hari otomatis menghapus salinan lama yang sudah tertimpa tanpa menghapus versi aktif saat ini.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'S3 Object Lock Compliance mode for 10 years blocks purging old overwritten versions after 90 days, violating the cost-control requirement.', id: 'S3 Object Lock mode Compliance selama 10 tahun mencegah penghapusan versi lama setelah 90 hari, melanggar syarat kontrol biaya.' },
+      { en: 'Expiring current versions deletes active tables still needed for analytics (and inserts delete markers rather than purging noncurrent versions).', id: 'Menghapus current versions malah menghapus tabel aktif yang masih dipakai dan tidak membersihkan noncurrent versions.' },
+      { en: 'Intelligent-Tiering moves objects between storage classes for cost savings, but it never deletes overwritten versions after 90 days.', id: 'Intelligent-Tiering hanya memindahkan kelas penyimpanan dan tidak pernah menghapus versi lama setelah 90 hari.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['recover prior overwritten copies if a faulty ETL job corrupts a table', 'memulihkan salinan lama jika job ETL ber-bug merusak tabel', 'Simpan versi tertimpa -> Amazon S3 Versioning'],
+      ['overwritten historical copies older than 90 days must be purged automatically', 'salinan lama yang tertimpa lebih dari 90 hari harus terhapus otomatis', 'Hapus versi lama saja -> Lifecycle NoncurrentVersionExpiration (90 hari)']
+    ],
+    tip: {
+      en: 'Recover overwritten S3 tables + cap old version costs -> S3 Versioning + Lifecycle NoncurrentVersionExpiration rule.',
+      id: 'Pulihkan tabel S3 tertimpa + cegah biaya versi lama membengkak -> S3 Versioning + Lifecycle NoncurrentVersionExpiration.'
+    }
+  },
+  {
+    id: 'dea-m07',
+    domain: 2,
+    task: '2.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-table-data.html',
+    q: {
+      en: 'An analytics team manages a 200 TB Apache Iceberg table in Amazon S3 queried via Amazon Athena. Two new requirements arise: engineers must add and rename columns safely without rewriting 200 TB of existing data files, and finance auditors must query the table exactly as it looked at last Friday’s close for month-end reconciliation. Which TWO Iceberg capabilities satisfy both requirements? (Select TWO.)',
+      id: 'Tim analitik mengelola tabel Apache Iceberg 200 TB di Amazon S3 yang di-query lewat Amazon Athena. Muncul dua syarat baru: engineer harus menambah dan mengganti nama kolom dengan aman tanpa menulis ulang 200 TB file data lama, dan auditor keuangan harus men-query tabel persis seperti kondisinya pada penutupan Jumat lalu untuk rekonsiliasi akhir bulan. DUA kemampuan Iceberg mana yang memenuhi kedua syarat? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Rewrite the full 200 TB table into a new S3 prefix via CTAS after every schema change.', id: 'Tulis ulang seluruh tabel 200 TB ke prefix S3 baru lewat CTAS tiap ada perubahan skema.' },
+      { en: 'Use Iceberg schema evolution via ALTER TABLE for metadata-only field changes.', id: 'Gunakan Iceberg schema evolution lewat ALTER TABLE untuk perubahan field khusus metadata.' },
+      { en: 'Use Iceberg time-travel queries with FOR TIMESTAMP AS OF or FOR VERSION AS OF.', id: 'Gunakan query Iceberg time-travel dengan FOR TIMESTAMP AS OF atau FOR VERSION AS OF.' },
+      { en: 'Disable Iceberg snapshot retention so only the latest file version exists in S3.', id: 'Matikan retensi snapshot Iceberg agar hanya versi file terbaru yang ada di S3.' },
+      { en: 'Convert the Apache Iceberg table back into plain Hive-partitioned CSV files in S3.', id: 'Konversi tabel Apache Iceberg kembali menjadi file CSV berpartisi Hive biasa di S3.' }
+    ],
+    answer: [1, 2],
+    why: {
+      en: 'Apache Iceberg tracks columns by unique internal IDs rather than column name or position, so ALTER TABLE schema evolution adds, drops, or renames columns purely in metadata without rewriting 200 TB of files. Iceberg snapshot time travel (SELECT ... FOR TIMESTAMP AS OF / FOR VERSION AS OF) lets auditors inspect last Friday’s exact state.',
+      id: 'Apache Iceberg melacak kolom memakai ID internal unik bukan nama/posisi kolom, sehingga ALTER TABLE schema evolution menambah atau mengganti nama kolom cukup di metadata tanpa menulis ulang 200 TB file. Fitur Iceberg time travel (FOR TIMESTAMP AS OF / FOR VERSION AS OF) memungkinkan auditor melihat kondisi tabel persis seperti Jumat lalu.'
+    },
+    wrong: [
+      { en: 'Rewriting 200 TB via CTAS violates the requirement not to rewrite existing data files and incurs massive cost.', id: 'Menulis ulang 200 TB lewat CTAS melanggar syarat tanpa menulis ulang file lama dan memakan biaya besar.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'Disabling snapshot retention deletes historical snapshots, making time-travel queries to last Friday’s state impossible.', id: 'Mematikan retensi snapshot menghapus snapshot historis sehingga query time-travel ke Jumat lalu gagal.' },
+      { en: 'Plain Hive CSV tables lack both safe metadata-only column renames and snapshot time-travel queries.', id: 'Tabel CSV Hive biasa tidak mendukung rename kolom khusus metadata maupun query time-travel snapshot.' }
+    ],
+    keywords: [
+      ['add and rename columns safely without rewriting 200 TB of existing data files', 'menambah dan mengganti nama kolom dengan aman tanpa menulis ulang 200 TB file data lama', 'Metadata-only ALTER TABLE -> Iceberg schema evolution'],
+      ['query the table exactly as it looked at last Friday’s close', 'men-query tabel persis seperti kondisinya pada penutupan Jumat lalu', 'FOR TIMESTAMP AS OF / FOR VERSION AS OF -> Iceberg time travel']
+    ],
+    tip: {
+      en: 'Apache Iceberg superpowers on S3: metadata-only column add/rename -> Schema Evolution; inspect past state -> Time Travel (FOR TIMESTAMP/VERSION AS OF).',
+      id: 'Keunggulan Apache Iceberg di S3: ubah kolom tanpa rewrite -> Schema Evolution; cek snapshot lalu -> Time Travel.'
+    }
+  },
+  {
+    id: 'dea-m08',
+    domain: 3,
+    task: '3.1',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html',
+    q: {
+      en: 'An enterprise’s Amazon Athena monthly spend doubled after analysts began querying 30 TB of uncompressed CSV sales logs in Amazon S3 and occasionally ran unfiltered SELECT * scans. Leadership needs two cost controls: shrink the bytes read by legitimate analytical queries, and automatically cancel any single query that attempts to scan too much data. Which TWO actions meet both goals? (Select TWO.)',
+      id: 'Biaya bulanan Amazon Athena perusahaan naik dua kali lipat setelah analis men-query 30 TB log penjualan CSV tanpa kompresi di Amazon S3 dan kadang menjalankan SELECT * tanpa filter. Pimpinan butuh dua kontrol biaya: perkecil byte yang dibaca query analitik sah, dan batalkan otomatis query tunggal mana pun yang mencoba memindai terlalu banyak data. DUA tindakan mana yang memenuhi kedua target? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Move the uncompressed CSV files from S3 Standard to S3 Standard-IA.', id: 'Pindahkan file CSV tanpa kompresi dari S3 Standard ke S3 Standard-IA.' },
+      { en: 'Convert the CSV logs to uncompressed JSON Lines so field names stay readable.', id: 'Konversi log CSV menjadi JSON Lines tanpa kompresi agar nama field tetap terbaca.' },
+      { en: 'Configure an AWS Budgets alert to email finance at the end of each billing month.', id: 'Pasang peringatan AWS Budgets untuk mengirim email ke keuangan di akhir tiap bulan tagihan.' },
+      { en: 'Convert the dataset into Snappy-compressed, date-partitioned Apache Parquet files.', id: 'Konversi dataset menjadi file Apache Parquet terkompresi Snappy yang dipartisi per tanggal.' },
+      { en: 'Assign query users to a dedicated Workgroup with a per-query data usage control limit.', id: 'Tempatkan pengguna query di Workgroup khusus dengan batas data usage control per query.' }
+    ],
+    answer: [3, 4],
+    why: {
+      en: 'Converting raw CSV logs to Snappy-compressed, date-partitioned Apache Parquet enables columnar projection and partition pruning, cutting Athena bytes scanned on legitimate queries dramatically. Assigning analysts to an Athena Workgroup with a per-query data usage limit automatically cancels runaway unfiltered scans before they rack up bills.',
+      id: 'Mengonversi CSV mentah ke Apache Parquet terkompresi Snappy dan terpartisi tanggal mengaktifkan pembacaan selektif per kolom dan pemangkasan partisi, memangkas byte dipindai query sah secara besar. Menempatkan analis di Athena Workgroup dengan batas data usage per query membatalkan otomatis query boros tanpa filter.'
+    },
+    wrong: [
+      { en: 'Changing S3 storage class to Standard-IA does not decrease bytes scanned by Athena and adds per-GB retrieval fees.', id: 'Memindah ke S3 Standard-IA tidak mengurangi byte yang dipindai Athena dan malah menambah biaya retrieval per GB.' },
+      { en: 'Uncompressed JSON Lines is row-based and larger than CSV, increasing Athena scan costs instead of shrinking them.', id: 'JSON Lines tanpa kompresi berbasis baris dan lebih besar dari CSV sehingga biaya scan Athena justru naik.' },
+      { en: 'AWS Budgets sends cost notifications after spend accumulates; it never cancels an individual runaway Athena query.', id: 'AWS Budgets hanya mengirim notifikasi biaya dan tidak membatalkan query boros Athena secara otomatis.' },
+      { en: '', id: '' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['shrink the bytes read by legitimate analytical queries', 'perkecil byte yang dibaca query analitik sah', 'Kolumnar + kompresi + partisi -> Snappy Parquet terpartisi'],
+      ['automatically cancel any single query that attempts to scan too much data', 'batalkan otomatis query tunggal mana pun yang mencoba memindai terlalu banyak data', 'Athena Workgroup per-query data usage control limit']
+    ],
+    tip: {
+      en: 'Athena cost control pair: Parquet + compression + partitions (shrink scans) + Athena Workgroup per-query byte limit (stop runaway scans).',
+      id: 'Pasangan kontrol biaya Athena: Parquet + kompresi + partisi (perkecil scan) + Workgroup per-query byte limit (hentikan scan boros).'
+    }
+  },
+  {
+    id: 'dea-m09',
+    domain: 3,
+    task: '3.4',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html',
+    q: {
+      en: 'An AWS Glue Spark ETL job ingests daily vendor order files from Amazon S3 into a curated Parquet table. The pipeline must validate inline that order_id is unique and amount is greater than zero, and whenever invalid records appear, it must keep valid rows flowing into the curated table while isolating bad rows for later inspection without losing them. Which TWO steps implement this pattern? (Select TWO.)',
+      id: 'Sebuah job AWS Glue Spark ETL menarik file pesanan harian vendor dari Amazon S3 ke tabel Parquet terkurasi. Pipeline harus memvalidasi inline bahwa order_id unik dan amount lebih besar dari nol, serta saat ada record tidak valid, baris valid tetap mengalir ke tabel terkurasi sementara baris rusak dipisahkan untuk diperiksa nanti tanpa hilang. DUA langkah mana yang menerapkan pola ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Add an AWS Glue Data Quality Evaluate Data Quality transform using DQDL rules.', id: 'Tambahkan transformasi AWS Glue Data Quality Evaluate Data Quality memakai aturan DQDL.' },
+      { en: 'Drop all failing rows silently with Spark dropna() without saving them anywhere.', id: 'Buang semua baris gagal secara diam-diam memakai Spark dropna() tanpa menyimpannya.' },
+      { en: 'Configure the job to abort immediately on any single invalid row so zero rows load.', id: 'Konfigurasikan job agar langsung berhenti saat ada satu baris gagal sehingga nol baris dimuat.' },
+      { en: 'Route failed rows from the quality check outcome into a separate quarantine S3 prefix.', id: 'Arahkan baris gagal dari hasil cek kualitas ke prefix karantina S3 yang terpisah.' },
+      { en: 'Disable AWS Glue Job Bookmarks so bad files reprocess infinitely every night.', id: 'Matikan AWS Glue Job Bookmarks agar file rusak diproses ulang tanpa henti tiap malam.' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'The AWS Glue Data Quality Evaluate Data Quality transform checks declarative DQDL rules (such as IsUnique and ColumnValues) inline inside the Glue Spark job and tags row-level outcomes. Splitting the output so valid rows continue to the curated table while failing rows are written to a dedicated quarantine S3 prefix ensures zero data loss and clean curated tables.',
+      id: 'Transformasi AWS Glue Data Quality Evaluate Data Quality mengevaluasi aturan deklaratif DQDL (seperti IsUnique dan ColumnValues) secara inline di job Glue Spark dan menandai hasil tiap baris. Memisahkan output agar baris valid masuk ke tabel kurasi sementara baris gagal ditulis ke prefix karantina S3 menjaga tabel kurasi tetap bersih tanpa kehilangan data.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Silently dropping bad rows with dropna() loses failing records and misses uniqueness or range rules.', id: 'Membuang baris gagal dengan dropna() menghilangkan record rusak dan tidak mengecek aturan unik atau rentang nilai.' },
+      { en: 'Aborting the entire job blocks all valid vendor orders from loading, violating the requirement to keep valid rows flowing.', id: 'Menghentikan seluruh job menghalangi baris pesanan valid dimuat, melanggar syarat baris valid tetap mengalir.' },
+      { en: '', id: '' },
+      { en: 'Disabling Job Bookmarks causes duplicate reprocessing of old files and does not validate or quarantine bad rows.', id: 'Mematikan Job Bookmarks memicu pemrosesan ulang duplikat, bukan memvalidasi atau mengkarantina baris rusak.' }
+    ],
+    keywords: [
+      ['validate inline that order_id is unique and amount is greater than zero', 'memvalidasi inline bahwa order_id unik dan amount lebih besar dari nol', 'Validasi DQDL inline -> AWS Glue Data Quality'],
+      ['isolating bad rows for later inspection without losing them', 'baris rusak dipisahkan untuk diperiksa nanti tanpa hilang', 'Split & tulis record gagal ke prefix karantina S3']
+    ],
+    tip: {
+      en: 'Inline Glue data validation + keep good rows moving -> Glue Data Quality (DQDL) + split failing rows to a quarantine S3 prefix.',
+      id: 'Validasi data inline di Glue + pisahkan baris rusak -> Glue Data Quality (DQDL) + arahkan baris gagal ke prefix karantina S3.'
+    }
+  },
+  {
+    id: 'dea-m10',
+    domain: 3,
+    task: '3.3',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html',
+    q: {
+      en: 'An analytics team operates a persistent Amazon EMR cluster processing 15 TB daily with HDFS storage and bursty Spark compute stages. Management wants two guarantees: cluster control and HDFS data blocks must never be lost to capacity reclamation, and burst compute stages must run at the lowest possible EC2 cost. Which TWO EMR node configurations satisfy both goals? (Select TWO.)',
+      id: 'Tim analitik mengoperasikan cluster Amazon EMR persisten yang mengolah 15 TB harian dengan penyimpanan HDFS dan tahap komputasi Spark yang melonjak-lonjak. Manajemen meminta dua jaminan: kendali cluster dan blok data HDFS tidak boleh hilang karena penarikan kapasitas, dan tahap komputasi lonjakan harus berjalan dengan biaya EC2 serendah mungkin. DUA konfigurasi node EMR mana yang memenuhi kedua target? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Run EMR primary and core nodes on Spot Instances with a 2-minute interruption handler.', id: 'Jalankan primary dan core nodes EMR di Spot Instances dengan handler interupsi 2 menit.' },
+      { en: 'Run EMR task nodes on On-Demand Instances exclusively to avoid Spot savings.', id: 'Jalankan task nodes EMR khusus di On-Demand Instances tanpa memakai Spot.' },
+      { en: 'Run EMR primary and core nodes on On-Demand or Reserved Instances to protect HDFS.', id: 'Jalankan primary dan core nodes EMR di On-Demand atau Reserved Instances untuk melindungi HDFS.' },
+      { en: 'Run EMR task nodes on Spot Instances with instance fleets for burst savings.', id: 'Jalankan task nodes EMR di Spot Instances dengan instance fleets untuk hemat lonjakan.' },
+      { en: 'Remove all core nodes from the cluster so Spark stores HDFS blocks on task nodes.', id: 'Hapus semua core nodes dari cluster agar Spark menyimpan blok HDFS di task nodes.' }
+    ],
+    answer: [2, 3],
+    why: {
+      en: 'In Amazon EMR, the primary node orchestrates cluster coordination and core nodes store HDFS blocks—so running primary and core nodes on On-Demand or Reserved Instances prevents cluster/HDFS loss. Task nodes perform stateless compute only, making them ideal for Spot Instances (especially with Instance Fleets) to cut burst compute spend sharply.',
+      id: 'Di Amazon EMR, primary node mengatur koordinasi cluster dan core nodes menyimpan blok HDFS sehingga wajib memakai On-Demand atau Reserved Instances agar tidak kehilangan HDFS. Task nodes hanya menjalankan komputasi tanpa menyimpan HDFS sehingga sangat aman memakai Spot Instances (terutama dengan Instance Fleets) untuk memangkas biaya lonjakan.'
+    },
+    wrong: [
+      { en: 'Putting primary and core nodes on Spot risks losing cluster coordination and HDFS data blocks—2 minutes is not enough to drain 15 TB of HDFS.', id: 'Menaruh primary dan core nodes di Spot berisiko mematikan cluster dan menghilangkan blok HDFS; 2 menit tidak cukup mengevakuasi 15 TB.' },
+      { en: 'Running task nodes exclusively on On-Demand misses Spot discounts and fails the lowest burst compute cost goal.', id: 'Menjalankan task nodes hanya di On-Demand melewatkan penghematan Spot dan gagal menekan biaya komputasi lonjakan.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'EMR task nodes never run HDFS DataNodes and cannot replace core nodes for HDFS storage.', id: 'Task nodes EMR tidak menjalankan HDFS DataNode dan tidak bisa menggantikan core nodes untuk menyimpan HDFS.' }
+    ],
+    keywords: [
+      ['cluster control and HDFS data blocks must never be lost to capacity reclamation', 'kendali cluster dan blok data HDFS tidak boleh hilang karena penarikan kapasitas', 'Primary & core nodes -> On-Demand / Reserved Instances'],
+      ['burst compute stages must run at the lowest possible EC2 cost', 'tahap komputasi lonjakan harus berjalan dengan biaya EC2 serendah mungkin', 'Task nodes (hanya komputasi) -> Spot Instances']
+    ],
+    tip: {
+      en: 'EMR HDFS protection + cost optimization: Primary & Core -> On-Demand/RI; Task -> Spot Instances (with Instance Fleets).',
+      id: 'Proteksi HDFS & hemat biaya EMR: Primary & Core -> On-Demand/RI; Task -> Spot Instances.'
+    }
+  },
+  {
+    id: 'dea-m11',
+    domain: 4,
+    task: '4.2',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html',
+    q: {
+      en: 'Account A owns a curated Amazon S3 data lake table registered in AWS Lake Formation and encrypted at rest with a customer managed AWS KMS key. A data analyst role in Account B must query only non-PII columns of that table using Amazon Athena without copying data to Account B. Which TWO configurations in Account A are required? (Select TWO.)',
+      id: 'Akun A memiliki tabel data lake Amazon S3 terkurasi yang terdaftar di AWS Lake Formation dan dienkripsi at rest memakai customer managed AWS KMS key. Sebuah role analis data di Akun B harus men-query hanya kolom non-PII tabel tersebut lewat Amazon Athena tanpa menyalin data ke Akun B. DUA konfigurasi mana di Akun A yang wajib dilakukan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Grant Account B cross-account s3:GetObject on the raw bucket while skipping Lake Formation.', id: 'Berikan s3:GetObject lintas akun ke Akun B pada bucket mentah tanpa Lake Formation.' },
+      { en: 'Grant Account B cross-account Lake Formation table and column permissions via AWS RAM.', id: 'Berikan izin tabel dan kolom Lake Formation lintas akun ke Akun B lewat AWS RAM.' },
+      { en: 'Re-encrypt the entire S3 data lake bucket using SSE-S3 so KMS policies are unused.', id: 'Enkripsi ulang seluruh bucket data lake S3 memakai SSE-S3 agar policy KMS tidak dipakai.' },
+      { en: 'Copy the non-PII columns nightly into a new unencrypted bucket owned by Account B.', id: 'Salin kolom non-PII tiap malam ke bucket baru tanpa enkripsi milik Akun B.' },
+      { en: 'Update Account A’s KMS key policy to allow Account B kms:Decrypt access.', id: 'Perbarui KMS key policy di Akun A agar mengizinkan akses kms:Decrypt bagi Akun B.' }
+    ],
+    answer: [1, 4],
+    why: {
+      en: 'Sharing an SSE-KMS-encrypted Lake Formation table across accounts with column-level filtering requires two actions in Account A: granting cross-account Lake Formation permissions scoped to non-PII columns (which shares the resource via AWS RAM so Account B creates a resource link), and updating Account A’s customer managed KMS key policy so Account B’s query principal (and Lake Formation/Athena) can decrypt the underlying S3 objects.',
+      id: 'Berbagi tabel Lake Formation terenkripsi SSE-KMS lintas akun dengan filter kolom wajib dua langkah di Akun A: memberi izin tabel dan kolom Lake Formation lintas akun lewat AWS RAM (agar Akun B membuat resource link), serta memperbarui policy customer managed KMS key di Akun A agar Akun B diizinkan melakukan kms:Decrypt atas objek S3.'
+    },
+    wrong: [
+      { en: 'Granting raw S3 bucket access bypasses Lake Formation column-level filtering and exposes PII columns inside Parquet files.', id: 'Memberi akses bucket S3 mentah melewati filter kolom Lake Formation sehingga kolom PII ikut terbaca.' },
+      { en: '', id: '' },
+      { en: 'Downgrading from a customer managed KMS key to SSE-S3 violates encryption governance requirements and requires rewriting all objects.', id: 'Menurunkan enkripsi ke SSE-S3 melanggar tata kelola kunci KMS dan memaksa penulisan ulang seluruh objek.' },
+      { en: 'Copying columns nightly into Account B violates the zero-data-copy requirement and drops encryption.', id: 'Menyalin kolom tiap malam ke Akun B melanggar syarat tanpa menyalin data dan menghilangkan enkripsi.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['query only non-PII columns of that table using Amazon Athena without copying data', 'men-query hanya kolom non-PII tabel tersebut lewat Amazon Athena tanpa menyalin data', 'Berbagi lintas akun + filter kolom -> Lake Formation via AWS RAM'],
+      ['encrypted at rest with a customer managed AWS KMS key', 'dienkripsi at rest memakai customer managed AWS KMS key', 'Wajib izinkan kms:Decrypt lintas akun di KMS Key Policy Akun A']
+    ],
+    tip: {
+      en: 'Cross-account encrypted Lake Formation sharing -> Lake Formation column grant (via AWS RAM) + KMS Key Policy kms:Decrypt.',
+      id: 'Berbagi tabel Lake Formation terenkripsi lintas akun -> grant kolom Lake Formation (AWS RAM) + KMS Key Policy kms:Decrypt.'
+    }
+  },
+  {
+    id: 'dea-m12',
+    domain: 4,
+    task: '4.5',
+    select: 2,
+    source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html',
+    q: {
+      en: 'A regulated healthcare group in AWS Organizations must enforce strict European data residency across all member accounts. Two preventive rules are mandatory: engineers must be blocked from provisioning services outside eu-central-1 and eu-west-1, and backup or storage administrators must be prevented from copying backups or S3 objects to Regions outside the EU. Which TWO controls enforce both rules? (Select TWO.)',
+      id: 'Sebuah grup layanan kesehatan teregulasi di AWS Organizations harus menegakkan residensi data Eropa secara ketat di seluruh member account. Dua aturan preventif wajib berlaku: engineer harus diblokir membuat layanan di luar eu-central-1 dan eu-west-1, serta admin backup atau storage harus dicegah menyalin backup atau objek S3 ke Region di luar EU. DUA kontrol mana yang menegakkan kedua aturan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Attach an Organizations SCP denying actions when aws:RequestedRegion is outside eu-central-1 and eu-west-1.', id: 'Pasang Organizations SCP yang menolak aksi saat aws:RequestedRegion berada di luar eu-central-1 dan eu-west-1.' },
+      { en: 'Enable AWS Config rules alone to email compliance teams after non-EU Regions receive buckets.', id: 'Aktifkan aturan AWS Config saja untuk mengirim email ke tim kepatuhan setelah Region non-EU menerima bucket.' },
+      { en: 'Deny unauthorized cross-Region snapshot copies and S3 replication rules targeting non-EU destinations.', id: 'Tolak salinan snapshot lintas Region tak diizinkan dan aturan replikasi S3 menuju tujuan non-EU.' },
+      { en: 'Enable Amazon S3 Cross-Region Replication from eu-central-1 to us-east-1 for backup durability.', id: 'Aktifkan Amazon S3 Cross-Region Replication dari eu-central-1 ke us-east-1 untuk durabilitas backup.' },
+      { en: 'Enable Amazon CloudFront geo-restriction blocking HTTP viewers located outside Europe.', id: 'Aktifkan geo-restriction Amazon CloudFront yang memblokir pengunjung HTTP di luar Eropa.' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'An AWS Organizations SCP denying actions when aws:RequestedRegion is not eu-central-1 or eu-west-1 prevents provisioning resources in disallowed Regions across all member accounts. Because S3 replication and AWS Backup cross-Region copy configurations are initiated from within an allowed EU Region, explicitly restricting backup copy destinations and S3 replication configurations closes the cross-Region data-exfiltration gap.',
+      id: 'Organizations SCP yang menolak aksi saat aws:RequestedRegion di luar eu-central-1 dan eu-west-1 mencegah pembuatan resource di Region terlarang lintas member account. Karena konfigurasi replikasi S3 dan salinan lintas Region AWS Backup bisa dipicu dari dalam Region EU yang diizinkan, menolak tujuan salinan backup dan aturan replikasi S3 ke Region non-EU menutup celah pemindahan data lintas Region.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'AWS Config rules are detective controls that alert only after resources already exist in disallowed Regions, failing the preventive mandate.', id: 'Aturan AWS Config bersifat detektif dan baru memberi alert setelah resource terlanjur dibuat di Region terlarang.' },
+      { en: '', id: '' },
+      { en: 'Replicating S3 data from eu-central-1 to us-east-1 directly violates European data residency.', id: 'Mereplikasi data S3 dari eu-central-1 ke us-east-1 langsung melanggar residensi data Eropa.' },
+      { en: 'CloudFront geo-restriction blocks end-user web requests by country; it does not prevent AWS engineers or backup plans from placing data outside Europe.', id: 'Geo-restriction CloudFront hanya memblokir pengunjung web, tidak mencegah engineer atau rencana backup menaruh data di luar Eropa.' }
+    ],
+    keywords: [
+      ['blocked from provisioning services outside eu-central-1 and eu-west-1', 'diblokir membuat layanan di luar eu-central-1 dan eu-west-1', 'Guardrail Region preventif -> Organizations SCP (aws:RequestedRegion)'],
+      ['prevented from copying backups or S3 objects to Regions outside the EU', 'dicegah menyalin backup atau objek S3 ke Region di luar EU', 'Batasi cross-Region AWS Backup copy & S3 replication rules']
+    ],
+    tip: {
+      en: 'Preventive data sovereignty: Organizations SCP (aws:RequestedRegion) + explicit restrictions on cross-Region AWS Backup copies and S3 replication.',
+      id: 'Data sovereignty preventif: Organizations SCP (aws:RequestedRegion) + larang salinan AWS Backup & replikasi S3 ke Region terlarang.'
     }
   }
 ];
