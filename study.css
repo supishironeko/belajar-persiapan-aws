@@ -2758,6 +2758,10 @@ body[data-layout="study"] .kem-weak-info {
   flex: 1 1 240px;
 }
 
+body[data-layout="study"] .kem-weak-info .q-badge {
+  align-self: flex-start;
+}
+
 body[data-layout="study"] .kem-weak-title {
   font-size: 16px;
   color: var(--ink);
