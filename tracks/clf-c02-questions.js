@@ -4949,6 +4949,216 @@ window.CLF_QUESTIONS = [
     }
   },
   {
+    id: 'cg-14',
+    domain: 3,
+    task: '3.8',
+    source: 'https://docs.aws.amazon.com/sns/latest/dg/welcome.html',
+    q: {
+      en: 'An order application must publish each purchase event once so an inventory queue, an email alert, and an AWS Lambda function all receive it simultaneously. Which AWS service enables this?',
+      id: 'Sebuah aplikasi pesanan harus menerbitkan setiap event pembelian satu kali agar antrean inventaris, peringatan email, dan fungsi AWS Lambda semuanya menerimanya secara bersamaan. Layanan AWS mana yang memungkinkan hal ini?'
+    },
+    options: [
+      { en: 'Amazon SQS', id: 'Amazon SQS' },
+      { en: 'Amazon SNS', id: 'Amazon SNS' },
+      { en: 'AWS Step Functions', id: 'AWS Step Functions' },
+      { en: 'Amazon SES', id: 'Amazon SES' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Simple Notification Service (Amazon SNS) is a publish/subscribe messaging service that fans out a single published event simultaneously to multiple subscribers, including Amazon SQS queues, AWS Lambda functions, and email endpoints.',
+      id: 'Amazon Simple Notification Service (Amazon SNS) adalah layanan pesan publish/subscribe yang menyebarkan (fan-out) satu event secara bersamaan ke banyak subscriber seperti antrean Amazon SQS, fungsi AWS Lambda, dan email.'
+    },
+    wrong: [
+      { en: 'Amazon SQS delivers messages to polling consumers in a point-to-point queue rather than pushing one event simultaneously to email and multiple independent subscribers.', id: 'Amazon SQS mengirimkan pesan ke konsumen dalam antrean point-to-point, bukan mendorong satu event serentak ke email dan banyak subscriber independen.' },
+      { en: '', id: '' },
+      { en: 'AWS Step Functions orchestrates multi-step state machine workflows rather than broadcasting pub/sub notifications to topic subscribers.', id: 'AWS Step Functions mengorkestrasi alur kerja multi-langkah, bukan menyiarkan notifikasi pub/sub ke banyak subscriber topik.' },
+      { en: 'Amazon SES sends transactional and marketing emails at scale but cannot fan out events directly to Amazon SQS queues and AWS Lambda functions.', id: 'Amazon SES mengirim email transaksional dan pemasaran skala besar, tetapi tidak menyebarkan event langsung ke antrean SQS dan fungsi Lambda.' }
+    ],
+    keywords: [
+      ['publish each purchase event once', 'menerbitkan setiap event pembelian satu kali', 'Pola publish/subscribe -> Amazon SNS'],
+      ['all receive it simultaneously', 'semuanya menerimanya secara bersamaan', 'Fan-out ke banyak subscriber -> Amazon SNS']
+    ],
+    tip: {
+      en: 'One event pushed simultaneously to multiple subscribers (fan-out) -> Amazon SNS | Decoupled pull queue -> Amazon SQS',
+      id: 'Satu event dikirim serentak ke banyak tujuan (fan-out) -> Amazon SNS | Antrean pesan decoupled -> Amazon SQS'
+    }
+  },
+  {
+    id: 'cg-15',
+    domain: 3,
+    task: '3.7',
+    source: 'https://aws.amazon.com/textract/',
+    q: {
+      en: 'Which AWS AI service automatically extracts printed text, handwriting, forms, and tables from scanned documents?',
+      id: 'Layanan AI AWS mana yang secara otomatis mengekstrak teks cetak, tulisan tangan, formulir, dan tabel dari dokumen hasil pindaian?'
+    },
+    options: [
+      { en: 'Amazon Rekognition', id: 'Amazon Rekognition' },
+      { en: 'Amazon Comprehend', id: 'Amazon Comprehend' },
+      { en: 'Amazon Textract', id: 'Amazon Textract' },
+      { en: 'Amazon Transcribe', id: 'Amazon Transcribe' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Textract uses machine learning to extract printed text, handwriting, key-value form fields, and structured tables automatically from scanned documents and PDFs.',
+      id: 'Amazon Textract menggunakan machine learning untuk mengekstrak teks cetak, tulisan tangan, isian formulir, dan tabel terstruktur secara otomatis dari dokumen pindaian dan PDF.'
+    },
+    wrong: [
+      { en: 'Amazon Rekognition analyzes images and videos for objects, scenes, and faces rather than extracting structured forms and tables from documents.', id: 'Amazon Rekognition menganalisis objek, adegan, dan wajah pada gambar atau video, bukan mengekstrak formulir dan tabel dokumen.' },
+      { en: 'Amazon Comprehend performs natural language processing such as sentiment and entity analysis on plain text rather than reading scanned documents.', id: 'Amazon Comprehend melakukan pemrosesan bahasa alami seperti sentimen dan entitas pada teks biasa, bukan membaca dokumen hasil pindaian.' },
+      { en: '', id: '' },
+      { en: 'Amazon Transcribe converts spoken audio into written text rather than extracting data from scanned documents.', id: 'Amazon Transcribe mengubah rekaman suara menjadi teks, bukan mengekstrak data dari dokumen pindaian.' }
+    ],
+    keywords: [
+      ['printed text, handwriting, forms, and tables', 'teks cetak, tulisan tangan, formulir, dan tabel', 'Ekstrak data terstruktur dokumen -> Amazon Textract'],
+      ['scanned documents', 'dokumen hasil pindaian', 'OCR & struktur tabel/form -> Amazon Textract']
+    ],
+    tip: {
+      en: 'Scanned docs, forms & tables -> Textract | Images & video -> Rekognition | NLP sentiment -> Comprehend | Speech -> Transcribe',
+      id: 'Dokumen pindaian, form & tabel -> Textract | Gambar & video -> Rekognition | Sentimen teks -> Comprehend | Suara -> Transcribe'
+    }
+  },
+  {
+    id: 'cg-16',
+    domain: 3,
+    task: '3.7',
+    source: 'https://aws.amazon.com/lex/',
+    q: {
+      en: 'Which AWS service enables organizations to build conversational voice and text chatbots for customer self-service?',
+      id: 'Layanan AWS mana yang memungkinkan organisasi membangun chatbot percakapan suara dan teks untuk layanan mandiri pelanggan?'
+    },
+    options: [
+      { en: 'Amazon Polly', id: 'Amazon Polly' },
+      { en: 'Amazon Translate', id: 'Amazon Translate' },
+      { en: 'Amazon Transcribe', id: 'Amazon Transcribe' },
+      { en: 'Amazon Lex', id: 'Amazon Lex' }
+    ],
+    answer: 3,
+    why: {
+      en: 'Amazon Lex is a fully managed AI service for building conversational voice and text chatbots using automatic speech recognition and natural language understanding.',
+      id: 'Amazon Lex adalah layanan AI terkelola penuh untuk membangun chatbot percakapan suara dan teks dengan pengenalan suara otomatis dan pemahaman bahasa alami.'
+    },
+    wrong: [
+      { en: 'Amazon Polly converts written text into lifelike spoken audio rather than managing interactive conversational flows.', id: 'Amazon Polly mengubah teks tertulis menjadi suara alami, bukan mengelola alur percakapan interaktif.' },
+      { en: 'Amazon Translate translates text between languages rather than handling user intent and multi-turn chatbot dialogues.', id: 'Amazon Translate menerjemahkan teks antarbahasa, bukan mengenali maksud pengguna dalam dialog chatbot.' },
+      { en: 'Amazon Transcribe converts audio speech to text rather than providing conversational chatbot capabilities.', id: 'Amazon Transcribe mengubah audio ucapan menjadi teks, bukan menyediakan layanan chatbot percakapan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['conversational voice and text chatbots', 'chatbot percakapan suara dan teks', 'Bangun chatbot interaktif -> Amazon Lex'],
+      ['customer self-service', 'layanan mandiri pelanggan', 'Dialog otomatis berbasis intent -> Amazon Lex']
+    ],
+    tip: {
+      en: 'Voice & text chatbots -> Amazon Lex | Text-to-speech -> Amazon Polly | Speech-to-text -> Amazon Transcribe | Translation -> Amazon Translate',
+      id: 'Chatbot suara & teks -> Amazon Lex | Teks ke suara -> Amazon Polly | Suara ke teks -> Amazon Transcribe | Terjemahan -> Amazon Translate'
+    }
+  },
+  {
+    id: 'cg-17',
+    domain: 3,
+    task: '3.6',
+    source: 'https://aws.amazon.com/s3/',
+    q: {
+      en: 'A media company needs highly durable storage for millions of user-uploaded images and static website files accessed globally over HTTPS without managing disk volumes. Which AWS service fits best?',
+      id: 'Sebuah perusahaan media membutuhkan penyimpanan berdurabilitas tinggi untuk jutaan gambar unggahan pengguna dan file situs web statis yang diakses global lewat HTTPS tanpa mengelola volume disk. Layanan AWS mana yang paling sesuai?'
+    },
+    options: [
+      { en: 'Amazon S3', id: 'Amazon S3' },
+      { en: 'Amazon EBS', id: 'Amazon EBS' },
+      { en: 'Amazon EFS', id: 'Amazon EFS' },
+      { en: 'Amazon EC2 Instance Store', id: 'Amazon EC2 Instance Store' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Amazon Simple Storage Service (Amazon S3) provides virtually unlimited, highly durable object storage accessed over HTTPS from anywhere with no disk volumes or servers to provision.',
+      id: 'Amazon Simple Storage Service (Amazon S3) menyediakan penyimpanan objek berdurabilitas sangat tinggi dengan kapasitas nyaris tak terbatas yang diakses lewat HTTPS dari mana saja tanpa mengelola volume disk.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon EBS provides block storage volumes attached to Amazon EC2 instances within a single Availability Zone rather than global HTTPS object storage.', id: 'Amazon EBS menyediakan volume block storage yang menempel ke instance EC2 dalam satu Availability Zone, bukan penyimpanan objek HTTPS global.' },
+      { en: 'Amazon EFS provides a shared Linux NFS file system mounted by compute instances rather than direct HTTPS object hosting for web assets.', id: 'Amazon EFS menyediakan file system NFS Linux bersama untuk instance komputasi, bukan hosting objek HTTPS langsung bagi aset web.' },
+      { en: 'Amazon EC2 Instance Store is temporary local block storage tied to an individual EC2 host and loses data when the instance stops or terminates.', id: 'Amazon EC2 Instance Store adalah penyimpanan blok lokal sementara yang kehilangan data saat instance dihentikan atau dihapus.' }
+    ],
+    keywords: [
+      ['millions of user-uploaded images and static website files', 'jutaan gambar unggahan pengguna dan file situs web statis', 'Object storage tanpa batas -> Amazon S3'],
+      ['accessed globally over HTTPS without managing disk volumes', 'diakses global lewat HTTPS tanpa mengelola volume disk', 'Akses web langsung tanpa kelola disk -> Amazon S3']
+    ],
+    tip: {
+      en: 'Object storage over HTTPS (images, static web) -> S3 | Block disk for EC2 -> EBS | Shared Linux NFS -> EFS',
+      id: 'Object storage lewat HTTPS (gambar, web statis) -> S3 | Disk blok EC2 -> EBS | File share NFS Linux -> EFS'
+    }
+  },
+  {
+    id: 'cg-18',
+    domain: 3,
+    task: '3.7',
+    source: 'https://aws.amazon.com/redshift/',
+    q: {
+      en: 'Which AWS service provides a fully managed, petabyte-scale cloud data warehouse for running complex SQL analytics?',
+      id: 'Layanan AWS mana yang menyediakan cloud data warehouse terkelola penuh berskala petabyte untuk menjalankan analitik SQL yang kompleks?'
+    },
+    options: [
+      { en: 'Amazon DynamoDB', id: 'Amazon DynamoDB' },
+      { en: 'Amazon Redshift', id: 'Amazon Redshift' },
+      { en: 'Amazon ElastiCache', id: 'Amazon ElastiCache' },
+      { en: 'Amazon Neptune', id: 'Amazon Neptune' }
+    ],
+    answer: 1,
+    why: {
+      en: 'Amazon Redshift is a fast, fully managed cloud data warehouse designed to analyze petabytes of structured and semi-structured data using standard SQL and business intelligence tools.',
+      id: 'Amazon Redshift adalah cloud data warehouse terkelola penuh yang cepat untuk menganalisis data berskala petabyte menggunakan SQL standar dan alat business intelligence.'
+    },
+    wrong: [
+      { en: 'Amazon DynamoDB is a serverless NoSQL key-value database optimized for low-latency operational lookups rather than petabyte SQL warehousing.', id: 'Amazon DynamoDB adalah database NoSQL key-value serverless untuk operasi berlatensi rendah, bukan data warehouse SQL skala petabyte.' },
+      { en: '', id: '' },
+      { en: 'Amazon ElastiCache provides in-memory caching for microsecond read performance rather than long-term analytical data warehousing.', id: 'Amazon ElastiCache menyediakan cache dalam memori berlatensi mikrodetik, bukan data warehouse analitik jangka panjang.' },
+      { en: 'Amazon Neptune is a managed graph database built for highly connected relationship queries rather than columnar SQL analytics.', id: 'Amazon Neptune adalah database graf terkelola untuk kueri relasi terhubung, bukan data warehouse analitik SQL.' }
+    ],
+    keywords: [
+      ['petabyte-scale cloud data warehouse', 'cloud data warehouse berskala petabyte', 'Data warehouse AWS -> Amazon Redshift'],
+      ['complex SQL analytics', 'analitik SQL yang kompleks', 'OLAP & BI skala besar -> Amazon Redshift']
+    ],
+    tip: {
+      en: 'SQL data warehouse at petabyte scale -> Amazon Redshift | Serverless SQL directly on S3 -> Amazon Athena | NoSQL -> DynamoDB',
+      id: 'Data warehouse SQL skala petabyte -> Amazon Redshift | Query SQL langsung di S3 -> Amazon Athena | NoSQL -> DynamoDB'
+    }
+  },
+  {
+    id: 'cg-19',
+    domain: 3,
+    task: '3.3',
+    source: 'https://aws.amazon.com/lightsail/',
+    q: {
+      en: 'A small shop wants to launch a simple website with bundled compute, storage, and networking at a predictable monthly price without configuring a VPC manually. Which AWS service fits best?',
+      id: 'Sebuah toko kecil ingin meluncurkan situs web sederhana dengan paket komputasi, penyimpanan, dan jaringan berharga bulanan tetap tanpa mengatur VPC secara manual. Layanan AWS mana yang paling cocok?'
+    },
+    options: [
+      { en: 'Amazon EC2', id: 'Amazon EC2' },
+      { en: 'Amazon EKS', id: 'Amazon EKS' },
+      { en: 'Amazon Lightsail', id: 'Amazon Lightsail' },
+      { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' }
+    ],
+    answer: 2,
+    why: {
+      en: 'Amazon Lightsail offers easy-to-use virtual private servers with preconfigured blueprints and bundled compute, storage, and data transfer at predictable low monthly pricing without manual VPC setup.',
+      id: 'Amazon Lightsail menawarkan server virtual privat yang mudah dipakai dengan blueprint siap pakai serta paket komputasi, penyimpanan, dan transfer data berharga bulanan tetap tanpa konfigurasi VPC manual.'
+    },
+    wrong: [
+      { en: 'Amazon EC2 requires configuring instances, attached storage, security groups, and VPC settings separately with usage-based pricing.', id: 'Amazon EC2 mengharuskan pengaturan instance, storage, security group, dan VPC secara terpisah dengan skema harga sesuai pemakaian.' },
+      { en: 'Amazon EKS runs managed Kubernetes clusters for complex container orchestration rather than hosting a simple fixed-price website.', id: 'Amazon EKS menjalankan cluster Kubernetes terkelola untuk orkestrasi container kompleks, bukan situs web sederhana berharga bulanan tetap.' },
+      { en: '', id: '' },
+      { en: 'AWS Elastic Beanstalk deploys custom application code onto underlying AWS resources billed separately rather than offering a fixed monthly bundled VPS plan.', id: 'AWS Elastic Beanstalk men-deploy kode aplikasi ke resource AWS yang ditagih terpisah, bukan paket VPS bulanan tetap.' }
+    ],
+    keywords: [
+      ['bundled compute, storage, and networking at a predictable monthly price', 'paket komputasi, penyimpanan, dan jaringan berharga bulanan tetap', 'Paket VPS sederhana berharga tetap -> Amazon Lightsail'],
+      ['without configuring a VPC manually', 'tanpa mengatur VPC secara manual', 'Setup cepat siap pakai -> Amazon Lightsail']
+    ],
+    tip: {
+      en: 'Simple website + bundled VPS + predictable monthly price -> Amazon Lightsail | Full IaaS control -> Amazon EC2',
+      id: 'Situs web sederhana + paket VPS + harga bulanan tetap -> Amazon Lightsail | Kontrol IaaS penuh -> Amazon EC2'
+    }
+  },
+  {
     id: 'cq-m01',
     domain: 1,
     task: '1.1',
