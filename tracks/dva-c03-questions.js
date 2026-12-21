@@ -1145,1228 +1145,940 @@ window.DVA_QUESTIONS = [
     tip: {"en": "Keep key lookups and text search separate.", "id": "Pisahkan pencarian key dan teks."}
   },
   {
-    id: 'dva-d2-01',
+    id: "dva-d2-01",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A mobile app needs user registration, password reset, MFA, social login with Google/Apple, and JWT tokens (ID, access, and refresh tokens) to authenticate requests against an Amazon API Gateway endpoint. Which Amazon Cognito component provides this?',
-      id: 'Aplikasi mobile membutuhkan pendaftaran user, reset password, MFA, login sosial Google/Apple, serta token JWT (ID, access, dan refresh token) untuk mengautentikasi request ke endpoint Amazon API Gateway. Komponen Amazon Cognito mana yang menyediakan fitur ini?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html",
+    q: {"en": "A mobile app needs user registration, password reset, MFA and social login with Google or Apple. Its API accepts access tokens issued by a managed user directory. The developers want one issuer regardless of the identity provider. Which component should they configure?", "id": "Aplikasi mobile perlu pendaftaran, reset password, MFA dan login sosial lewat Google atau Apple. API menerima access token dari direktori pengguna terkelola. Developer ingin satu penerbit token untuk semua penyedia identitas. Komponen mana yang perlu diatur?"},
     options: [
-      { en: 'Amazon Cognito User Pools', id: 'Amazon Cognito User Pools' },
-      { en: 'Amazon Cognito Identity Pools', id: 'Amazon Cognito Identity Pools' },
-      { en: 'AWS IAM Access Analyzer', id: 'AWS IAM Access Analyzer' },
-      { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' }
+      {"en": "Amazon Cognito user pool", "id": "Amazon Cognito user pool"},
+      {"en": "Amazon Cognito identity pool", "id": "Amazon Cognito identity pool"},
+      {"en": "API Gateway JWT authorizer", "id": "API Gateway JWT authorizer"},
+      {"en": "IAM OIDC identity provider", "id": "IAM OIDC identity provider"}
     ],
     answer: 0,
-    why: {
-      en: 'Amazon Cognito User Pools act as a managed user directory for sign-up, sign-in, MFA, and social/OIDC/SAML federation, issuing standard JWTs (ID, access, and refresh tokens) that API Gateway can validate directly.',
-      id: 'Amazon Cognito User Pools berfungsi sebagai direktori pengguna terkelola untuk sign-up, sign-in, MFA, dan federasi sosial/OIDC/SAML, serta menerbitkan JWT (ID, access, dan refresh token) yang bisa divalidasi langsung oleh API Gateway.'
-    },
+    why: {"en": "A user pool manages accounts and issues app tokens even for federated sign-in.", "id": "User pool mengelola akun dan menerbitkan token aplikasi termasuk untuk login federasi."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'Cognito Identity Pools exchange identity tokens for temporary AWS IAM credentials (via STS) rather than acting as a user directory issuing JWTs.', id: 'Cognito Identity Pools menukar token identitas menjadi kredensial IAM sementara lewat STS, bukan direktori user yang menerbitkan JWT.' },
-      { en: 'IAM Access Analyzer inspects resource policies for unintended external access and does not manage app user logins.', id: 'IAM Access Analyzer memeriksa kebijakan akses eksternal, bukan mengelola login user aplikasi.' },
-      { en: 'Secrets Manager stores backend credentials and API keys rather than handling consumer user sign-up and JWT issuance.', id: 'Secrets Manager menyimpan rahasia/password backend, bukan pendaftaran user atau penerbitan JWT.' }
+      {"en": "", "id": ""},
+      {"en": "This supplies AWS credentials.", "id": "Ini memasok kredensial AWS."},
+      {"en": "It validates existing tokens.", "id": "Ini memvalidasi token yang ada."},
+      {"en": "This establishes trust for roles.", "id": "Ini membangun kepercayaan untuk role."}
     ],
     keywords: [
-      ['user registration', 'direktori pengguna sign-up/sign-in & MFA', 'Amazon Cognito User Pools'],
-      ['JWT tokens', 'menerbitkan ID/access/refresh JWT', 'Cognito User Pools']
+      ["password reset", "reset password", "Direktori pengguna"],
+      ["one issuer", "satu penerbit", "Federasi"]
     ],
-    tip: {
-      en: 'User sign-up/login + JWTs (ID/access/refresh) → Cognito User Pools. Temporary AWS credentials → Cognito Identity Pools.',
-      id: 'Sign-up/login user + JWT (ID/access/refresh) → Cognito User Pools. Kredensial AWS sementara → Cognito Identity Pools.'
-    }
+    tip: {"en": "Look for a directory that issues tokens.", "id": "Cari direktori penerbit token."}
   },
   {
-    id: 'dva-d2-02',
+    id: "dva-d2-02",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'After signing in through a Cognito User Pool, users of a photo-sharing mobile app need to upload photos directly from the device to their own prefix in an Amazon S3 bucket without routing large files through a backend API server. Which service should provide temporary AWS credentials to the mobile app?',
-      id: 'Setelah login melalui Cognito User Pool, pengguna aplikasi mobile berbagi foto perlu mengunggah foto langsung dari perangkat ke prefix milik mereka sendiri di bucket Amazon S3 tanpa melewati server API backend. Layanan mana yang harus memberikan kredensial AWS sementara ke aplikasi mobile?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html",
+    q: {"en": "After signing in through a Cognito User Pool, users of a photo-sharing mobile app need to upload photos directly from the device to their own prefix in an Amazon S3 bucket without routing large files through a backend API server. Which service should provide temporary AWS credentials to the mobile app?", "id": "Setelah login melalui Cognito User Pool, pengguna aplikasi mobile berbagi foto perlu mengunggah foto langsung dari perangkat ke prefix milik mereka sendiri di bucket Amazon S3 tanpa melewati server API backend. Layanan mana yang harus memberikan kredensial AWS sementara ke aplikasi mobile?"},
     options: [
-      { en: 'Create an IAM User with permanent access keys for each mobile user.', id: 'Buat IAM User dengan access key permanen untuk setiap pengguna mobile.' },
-      { en: 'Amazon Cognito Identity Pools (exchanging the JWT for temporary AWS credentials via STS AssumeRoleWithWebIdentity).', id: 'Amazon Cognito Identity Pools (menukar JWT menjadi kredensial AWS sementara lewat STS AssumeRoleWithWebIdentity).' },
-      { en: 'API Gateway API keys stored inside the mobile app bundle.', id: 'API Gateway API keys yang disimpan di dalam bundle aplikasi mobile.' },
-      { en: 'AWS Certificate Manager (ACM) public certificates.', id: 'Sertifikat publik AWS Certificate Manager (ACM).' }
+      {"en": "A second Cognito user pool", "id": "User pool Cognito kedua"},
+      {"en": "A Cognito identity pool", "id": "Identity pool Cognito"},
+      {"en": "An API Gateway JWT authorizer", "id": "JWT authorizer API Gateway"},
+      {"en": "A presigned S3 upload URL", "id": "URL unggah S3 bertanda tangan"}
     ],
     answer: 1,
-    why: {
-      en: 'Amazon Cognito Identity Pools map authenticated (or guest) identities to an IAM role and issue short-lived AWS credentials via STS so the mobile app can upload directly to S3 safely.',
-      id: 'Amazon Cognito Identity Pools memetakan identitas terautentikasi (atau tamu) ke IAM role lalu mengeluarkan kredensial AWS sementara lewat STS sehingga aplikasi mobile bisa mengunggah langsung ke S3 dengan aman.'
-    },
+    why: {"en": "An identity pool exchanges sign-in tokens for temporary role credentials. Scope S3 access to the identity’s prefix.", "id": "Identity pool menukar token login dengan kredensial role sementara. Batasi akses S3 ke prefiks identitasnya."},
     wrong: [
-      { en: 'Creating IAM users for consumer mobile users does not scale and embeds long-lived secrets on untrusted devices.', id: 'Membuat IAM user untuk tiap pengguna aplikasi tidak skalabel dan menyimpan key permanen di perangkat klien.' },
-      { en: '', id: '' },
-      { en: 'API Gateway API keys cannot authenticate direct S3 uploads and are not an authentication mechanism.', id: 'API key API Gateway tidak bisa mengautentikasi upload langsung ke S3 dan bukan mekanisme autentikasi.' },
-      { en: 'ACM manages TLS certificates for HTTPS endpoints, not IAM credentials for S3 uploads.', id: 'ACM mengelola sertifikat TLS untuk HTTPS, bukan kredensial IAM untuk upload S3.' }
+      {"en": "It issues app tokens.", "id": "Ini menerbitkan token aplikasi."},
+      {"en": "", "id": ""},
+      {"en": "It protects API routes.", "id": "Ini melindungi rute API."},
+      {"en": "It grants a request without issuing credentials.", "id": "Ini mengizinkan permintaan tanpa memberi kredensial."}
     ],
     keywords: [
-      ['upload photos directly from the device to their own prefix in an Amazon S3 bucket', 'akses langsung ke layanan AWS dari klien mobile', 'Amazon Cognito Identity Pools'],
-      ['temporary AWS credentials', 'tukar token menjadi kredensial STS sementara', 'Cognito Identity Pools']
+      ["own prefix", "prefix milik mereka", "Batasi izin"],
+      ["temporary AWS credentials", "kredensial AWS sementara", "Akses langsung"]
     ],
-    tip: {
-      en: 'Direct browser/mobile access to S3 or DynamoDB using temporary AWS credentials → Cognito Identity Pools.',
-      id: 'Akses langsung browser/mobile ke S3 atau DynamoDB dengan kredensial AWS sementara → Cognito Identity Pools.'
-    }
+    tip: {"en": "Sign-in is already complete.", "id": "Login sudah selesai."}
   },
   {
-    id: 'dva-d2-03',
+    id: "dva-d2-03",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'An Amazon API Gateway REST API must validate custom opaque bearer tokens issued by an external corporate OAuth 2.0 server and cache the resulting authorization decision for 5 minutes to avoid calling the external server on every request. Which API Gateway authorizer should the developer configure?',
-      id: 'Amazon API Gateway REST API harus memvalidasi opaque bearer token kustom yang diterbitkan server OAuth 2.0 korporat eksternal dan meng-cache hasil keputusan otorisasi selama 5 menit agar tidak memanggil server eksternal di tiap request. Authorizer API Gateway mana yang harus dikonfigurasi developer?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
+    q: {"en": "An Amazon API Gateway REST API must validate custom opaque bearer tokens issued by an external corporate OAuth 2.0 server and cache the resulting authorization decision for 5 minutes to avoid calling the external server on every request. Which API Gateway authorizer should the developer configure?", "id": "Amazon API Gateway REST API harus memvalidasi opaque bearer token kustom yang diterbitkan server OAuth 2.0 korporat eksternal dan meng-cache hasil keputusan otorisasi selama 5 menit agar tidak memanggil server eksternal di tiap request. Authorizer API Gateway mana yang harus dikonfigurasi developer?"},
     options: [
-      { en: 'IAM SigV4 Authorizer', id: 'IAM SigV4 Authorizer' },
-      { en: 'Cognito User Pool Authorizer', id: 'Cognito User Pool Authorizer' },
-      { en: 'Lambda Authorizer (token-based) returning an IAM policy document with authorization caching enabled (TTL 300 seconds)', id: 'Lambda Authorizer (token-based) yang mengembalikan dokumen IAM policy dengan authorization caching aktif (TTL 300 detik)' },
-      { en: 'API Gateway Usage Plan with an API key', id: 'API Gateway Usage Plan dengan API key' }
+      {"en": "IAM authorization with signed requests", "id": "Otorisasi IAM dengan permintaan bertanda tangan"},
+      {"en": "A Cognito user pool authorizer", "id": "Authorizer user pool Cognito"},
+      {"en": "A cached TOKEN Lambda authorizer", "id": "Lambda authorizer TOKEN dengan cache"},
+      {"en": "A JWT authorizer using the issuer URL", "id": "JWT authorizer dengan URL penerbit"}
     ],
     answer: 2,
-    why: {
-      en: 'A token-based Lambda Authorizer inspects the Authorization bearer token header, calls the external OAuth introspection endpoint, returns an IAM policy document (Allow/Deny), and supports caching the policy per token for a configurable TTL (e.g., 300 s).',
-      id: 'Lambda Authorizer berbasis token memeriksa header Authorization bearer token, memvalidasi ke server OAuth eksternal, mengembalikan dokumen IAM policy (Allow/Deny), serta mendukung caching keputusan otorisasi selama TTL tertentu (mis. 300 detik).'
-    },
+    why: {"en": "A TOKEN Lambda authorizer can check the external issuer and return a policy cached by token. Scope it for every applicable route.", "id": "Lambda authorizer TOKEN bisa mengecek penerbit eksternal dan mengembalikan kebijakan yang di-cache per token. Sesuaikan cakupannya untuk semua rute terkait."},
     wrong: [
-      { en: 'IAM SigV4 authorizers validate AWS IAM credentials signed with SigV4, not external corporate OAuth bearer tokens.', id: 'IAM SigV4 authorizer memvalidasi kredensial AWS IAM, bukan token OAuth eksternal.' },
-      { en: 'Cognito User Pool authorizers only validate JWTs issued by a Cognito User Pool.', id: 'Cognito User Pool authorizer hanya memvalidasi JWT yang diterbitkan oleh Cognito User Pool.' },
-      { en: '', id: '' },
-      { en: 'Usage plans and API keys throttle usage and cannot validate bearer tokens.', id: 'Usage plans dan API keys hanya untuk throttling/kuota, tidak bisa memvalidasi bearer token.' }
+      {"en": "Requires AWS credentials.", "id": "Perlu kredensial AWS."},
+      {"en": "This expects Cognito tokens.", "id": "Perlu token Cognito."},
+      {"en": "", "id": ""},
+      {"en": "Opaque tokens lack JWT claims.", "id": "Token opaque tidak punya klaim JWT."}
     ],
     keywords: [
-      ['custom opaque bearer tokens', 'validasi token kustom di luar Cognito/IAM', 'API Gateway Lambda Authorizer (token-based)'],
-      ['cache the resulting authorization decision', 'cache dokumen IAM policy dari authorizer', 'Lambda Authorizer caching TTL']
+      ["opaque bearer tokens", "opaque bearer token", "Validasi kustom"],
+      ["cache", "cache", "Gunakan ulang kebijakan"]
     ],
-    tip: {
-      en: 'Custom bearer/OAuth token + cached IAM policy on API Gateway → Lambda Authorizer (token-based). Need headers/query params too → request-based Lambda Authorizer.',
-      id: 'Bearer/OAuth token kustom + cache IAM policy di API Gateway → Lambda Authorizer (token-based).'
-    }
+    tip: {"en": "Opaque tokens need custom validation.", "id": "Token opaque perlu validasi kustom."}
   },
   {
-    id: 'dva-d2-04',
+    id: "dva-d2-04",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'An EC2-hosted application needs to read objects from an Amazon S3 bucket and write records to Amazon DynamoDB. A junior developer proposes placing an IAM User\'s access key and secret key in a config file inside the Git repository. What is the BEST AWS security practice instead?',
-      id: 'Aplikasi yang berjalan di EC2 perlu membaca objek dari bucket Amazon S3 dan menulis record ke Amazon DynamoDB. Seorang junior developer mengusulkan menaruh access key dan secret key IAM User di file konfigurasi dalam repo Git. Apa praktik keamanan AWS TERBAIK sebagai gantinya?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+    q: {"en": "An EC2-hosted application needs to read objects from an Amazon S3 bucket and write records to Amazon DynamoDB. A junior developer proposes placing an IAM User's access key and secret key in a config file inside the Git repository. What is the BEST AWS security practice instead?", "id": "Aplikasi yang berjalan di EC2 perlu membaca objek dari bucket Amazon S3 dan menulis record ke Amazon DynamoDB. Seorang junior developer mengusulkan menaruh access key dan secret key IAM User di file konfigurasi dalam repo Git. Apa praktik keamanan AWS TERBAIK sebagai gantinya?"},
     options: [
-      { en: 'Encrypt the IAM User access keys with Base64 before committing them to Git.', id: 'Enkode access key IAM User dengan Base64 sebelum di-commit ke Git.' },
-      { en: 'Store the IAM User\'s permanent keys in a public S3 bucket that the EC2 instance downloads at boot.', id: 'Simpan access key permanen IAM User di bucket S3 publik agar diunduh EC2 saat boot.' },
-      { en: 'Use the root user\'s access keys stored as EC2 user data.', id: 'Gunakan access key milik root user yang disimpan di EC2 user data.' },
-      { en: 'Attach a least-privilege IAM Role (via an EC2 instance profile) to the EC2 instance so the AWS SDK automatically obtains and rotates temporary STS credentials from IMDSv2.', id: 'Pasang IAM Role least-privilege (melalui EC2 instance profile) pada instance EC2 agar AWS SDK otomatis mengambil dan merotasi kredensial STS sementara dari IMDSv2.' }
+      {"en": "Store user keys in an encrypted parameter", "id": "Simpan key user dalam parameter terenkripsi"},
+      {"en": "Load an IAM user profile from an EBS volume", "id": "Baca profil IAM user dari volume EBS"},
+      {"en": "Copy temporary session keys into the AMI", "id": "Salin key sesi sementara ke AMI"},
+      {"en": "Attach a scoped role via an instance profile", "id": "Pasang role terbatas lewat instance profile"}
     ],
     answer: 3,
-    why: {
-      en: 'Attaching an IAM Role via an EC2 instance profile eliminates long-lived credentials completely; the AWS SDK default credential provider chain automatically retrieves and refreshes temporary STS credentials from instance metadata (IMDSv2).',
-      id: 'Memasang IAM Role melalui EC2 instance profile menghilangkan kebutuhan kredensial permanen sama sekali; default credential provider chain AWS SDK otomatis mengambil dan memperbarui kredensial STS sementara dari IMDSv2.'
-    },
+    why: {"en": "The SDK can obtain temporary credentials through the instance profile. Limit its role to the required reads and writes.", "id": "SDK bisa mengambil kredensial sementara lewat instance profile. Batasi role pada baca dan tulis yang perlu."},
     wrong: [
-      { en: 'Base64 is trivial encoding, not encryption, and committing static IAM keys to Git is a severe security violation.', id: 'Base64 hanyalah encoding bukan enkripsi, dan menyimpan static key di Git adalah celah keamanan serius.' },
-      { en: 'Placing IAM keys in a public S3 bucket exposes the entire AWS account immediately.', id: 'Menaruh IAM key di bucket S3 publik langsung membocorkan akses akun AWS.' },
-      { en: 'Never create or embed root user access keys, and EC2 user data is readable via instance metadata.', id: 'Jangan pernah membuat/memakai access key root user, apalagi di EC2 user data.' },
-      { en: '', id: '' }
+      {"en": "Long-lived keys still need rotation.", "id": "Key jangka panjang tetap perlu rotasi."},
+      {"en": "Persistent credentials remain on disk.", "id": "Kredensial tetap tersimpan di disk."},
+      {"en": "Baked credentials expire.", "id": "Kredensial dalam image kedaluwarsa."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['EC2-hosted application', 'komputasi AWS yang memanggil S3/DynamoDB', 'IAM Role (EC2 instance profile)'],
-      ['access key and secret key in a config file inside the Git repository', 'hindari kredensial permanen hardcode', 'Kredensial sementara otomatis lewat IMDSv2']
+      ["EC2-hosted", "berjalan di EC2", "Identitas instance"],
+      ["Git repository", "repo Git", "Hindari key statis"]
     ],
-    tip: {
-      en: 'Never hardcode IAM access keys! Use IAM Roles (EC2 instance profile, Lambda execution role, ECS task role).',
-      id: 'Jangan pernah hardcode IAM access keys! Selalu pakai IAM Roles (instance profile / execution role / task role).'
-    }
+    tip: {"en": "Give the workload its own role.", "id": "Beri workload role sendiri."}
   },
   {
-    id: 'dva-d2-05',
+    id: "dva-d2-05",
     domain: 4,
-    task: '4.1',
-    q: {
-      en: 'A developer calls an AWS API from a Lambda function and receives an encoded authorization failure message in the AccessDenied exception. Which AWS STS API or CLI command decodes this message so the developer can see which policy caused the denial?',
-      id: 'Seorang developer memanggil API AWS dari fungsi Lambda dan menerima pesan kegagalan otorisasi terenkripsi (encoded) pada exception AccessDenied. API atau perintah CLI AWS STS mana yang mendekode pesan tersebut agar developer bisa melihat policy mana yang menolak?'
-    },
+    task: "4.1",
+    source: "https://docs.aws.amazon.com/cli/latest/reference/sts/decode-authorization-message.html",
+    q: {"en": "A developer calls an AWS API from a Lambda function and receives an encoded failure message in the AccessDenied response. The developer has permission to inspect the additional denial context. Which AWS CLI command accepts that encoded string and returns the details?", "id": "Developer memanggil API AWS dari fungsi Lambda dan menerima pesan kegagalan terenkode dalam respons AccessDenied. Developer punya izin memeriksa konteks tambahan penolakan. Perintah AWS CLI mana yang menerima string terenkode itu dan menampilkan detail?"},
     options: [
-      { en: 'aws sts decode-authorization-message', id: 'aws sts decode-authorization-message' },
-      { en: 'aws sts get-caller-identity', id: 'aws sts get-caller-identity' },
-      { en: 'aws sts get-session-token', id: 'aws sts get-session-token' },
-      { en: 'aws sts assume-role-with-web-identity', id: 'aws sts assume-role-with-web-identity' }
+      {"en": "aws sts decode-authorization-message", "id": "aws sts decode-authorization-message"},
+      {"en": "aws sts get-caller-identity", "id": "aws sts get-caller-identity"},
+      {"en": "aws sts get-session-token", "id": "aws sts get-session-token"},
+      {"en": "aws sts assume-role-with-web-identity", "id": "aws sts assume-role-with-web-identity"}
     ],
     answer: 0,
-    why: {
-      en: 'aws sts decode-authorization-message (STS DecodeAuthorizationMessage) decrypts the encoded IAM failure payload into readable JSON showing the principal, action, resource, and policy context.',
-      id: 'aws sts decode-authorization-message (STS DecodeAuthorizationMessage) mendekode pesan error otorisasi IAM terenkripsi menjadi JSON yang mudah dibaca (principal, action, resource, dan alasan penolakan).'
-    },
+    why: {"en": "aws sts decode-authorization-message (STS DecodeAuthorizationMessage) decrypts the encoded IAM failure payload into readable JSON showing the principal, action, resource, and policy context.", "id": "aws sts decode-authorization-message (STS DecodeAuthorizationMessage) mendekode pesan error otorisasi IAM terenkripsi menjadi JSON yang mudah dibaca (principal, action, resource, dan alasan penolakan)."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'get-caller-identity returns the ARN, account, and user ID of the current IAM caller, not decoded error messages.', id: 'get-caller-identity hanya menampilkan ARN, akun, dan user ID pemanggil aktif.' },
-      { en: 'get-session-token issues temporary credentials (commonly used with MFA) rather than decoding authorization errors.', id: 'get-session-token menerbitkan kredensial sementara (sering untuk MFA), bukan mendekode error.' },
-      { en: 'assume-role-with-web-identity exchanges OIDC/web identity tokens for temporary AWS credentials.', id: 'assume-role-with-web-identity menukar token OIDC/web identity menjadi kredensial sementara.' }
+      {"en": "", "id": ""},
+      {"en": "get-caller-identity returns the ARN, account, and user ID of the current IAM caller, not decoded error messages.", "id": "get-caller-identity hanya menampilkan ARN, akun, dan user ID pemanggil aktif."},
+      {"en": "get-session-token issues temporary credentials (commonly used with MFA) rather than decoding authorization errors.", "id": "get-session-token menerbitkan kredensial sementara (sering untuk MFA), bukan mendekode error."},
+      {"en": "assume-role-with-web-identity exchanges OIDC/web identity tokens for temporary AWS credentials.", "id": "assume-role-with-web-identity menukar token OIDC/web identity menjadi kredensial sementara."}
     ],
     keywords: [
-      ['encoded authorization failure message', 'pesan error IAM AccessDenied terenkripsi', 'aws sts decode-authorization-message'],
-      ['which policy caused the denial', 'urai detail penolakan izin', 'STS DecodeAuthorizationMessage']
+      ["encoded", "terenkode", "Pesan khusus"],
+      ["denial context", "konteks tambahan penolakan", "Rincian izin"]
     ],
-    tip: {
-      en: 'Decode encoded AccessDenied error → aws sts decode-authorization-message. Check who you are → aws sts get-caller-identity.',
-      id: 'Dekode pesan AccessDenied terenkripsi → aws sts decode-authorization-message. Cek identitas aktif → get-caller-identity.'
-    }
+    tip: {"en": "Decode encoded AccessDenied error â†’ aws sts decode-authorization-message. Check who you are â†’ aws sts get-caller-identity.", "id": "Dekode pesan AccessDenied terenkripsi â†’ aws sts decode-authorization-message. Cek identitas aktif â†’ get-caller-identity."}
   },
   {
-    id: 'dva-d2-06',
+    id: "dva-d2-06",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'An IAM policy requires multi-factor authentication (aws:MultiFactorAuthPresent = true) before a developer\'s CLI script can delete sensitive production snapshots. Which AWS STS operation lets an IAM user exchange their long-term credentials plus a TOTP MFA code for temporary MFA-authenticated credentials?',
-      id: 'Sebuah IAM policy mewajibkan multi-factor authentication (aws:MultiFactorAuthPresent = true) sebelum skrip CLI developer bisa menghapus snapshot produksi sensitif. Operasi AWS STS mana yang memungkinkan IAM user menukar kredensial jangka panjang ditambah kode MFA TOTP menjadi kredensial sementara ber-MFA?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html",
+    q: {"en": "An IAM policy requires multi-factor authentication (aws:MultiFactorAuthPresent = true) before a developer's CLI script can delete sensitive production snapshots. Which AWS STS operation lets an IAM user exchange their long-term credentials plus a TOTP MFA code for temporary MFA-authenticated credentials?", "id": "Sebuah IAM policy mewajibkan multi-factor authentication (aws:MultiFactorAuthPresent = true) sebelum skrip CLI developer bisa menghapus snapshot produksi sensitif. Operasi AWS STS mana yang memungkinkan IAM user menukar kredensial jangka panjang ditambah kode MFA TOTP menjadi kredensial sementara ber-MFA?"},
     options: [
-      { en: 'sts:GetCallerIdentity', id: 'sts:GetCallerIdentity' },
-      { en: 'sts:GetSessionToken', id: 'sts:GetSessionToken' },
-      { en: 'sts:DecodeAuthorizationMessage', id: 'sts:DecodeAuthorizationMessage' },
-      { en: 'sts:GetFederationToken', id: 'sts:GetFederationToken' }
+      {"en": "sts:AssumeRole", "id": "sts:AssumeRole"},
+      {"en": "sts:GetSessionToken", "id": "sts:GetSessionToken"},
+      {"en": "sts:AssumeRoleWithSAML", "id": "sts:AssumeRoleWithSAML"},
+      {"en": "sts:GetFederationToken", "id": "sts:GetFederationToken"}
     ],
     answer: 1,
-    why: {
-      en: 'AWS STS GetSessionToken accepts the SerialNumber (MFA device ARN) and TokenCode (MFA one-time code) and returns temporary credentials whose session context satisfies aws:MultiFactorAuthPresent.',
-      id: 'AWS STS GetSessionToken menerima SerialNumber (ARN perangkat MFA) dan TokenCode (kode MFA) lalu mengembalikan kredensial sementara yang memenuhi syarat aws:MultiFactorAuthPresent.'
-    },
+    why: {"en": "GetSessionToken accepts the user’s credentials, device serial and code to create an MFA session.", "id": "GetSessionToken menerima kredensial user, serial perangkat dan kode untuk membuat sesi MFA."},
     wrong: [
-      { en: 'GetCallerIdentity only inspects the caller\'s identity and does not issue temporary credentials.', id: 'GetCallerIdentity hanya memeriksa identitas pemanggil tanpa menerbitkan kredensial.' },
-      { en: '', id: '' },
-      { en: 'DecodeAuthorizationMessage decodes encoded IAM failure messages.', id: 'DecodeAuthorizationMessage hanya untuk mendekode pesan error IAM terenkripsi.' },
-      { en: 'GetFederationToken is for legacy custom identity brokers and does not support MFA parameters the way GetSessionToken does.', id: 'GetFederationToken ditujukan untuk identity broker kustom lama dan bukan API standar MFA CLI IAM user.' }
+      {"en": "This switches identity to a role.", "id": "Ini beralih ke role."},
+      {"en": "", "id": ""},
+      {"en": "This requires a SAML assertion.", "id": "Perlu assertion SAML."},
+      {"en": "It lacks MFA device parameters.", "id": "Tidak menerima parameter perangkat MFA."}
     ],
     keywords: [
-      ['aws:MultiFactorAuthPresent = true', 'syarat MFA untuk perintah CLI/API sensitif', 'AWS STS GetSessionToken'],
-      ['TOTP MFA code for temporary MFA-authenticated credentials', 'kirim SerialNumber + TokenCode', 'sts:GetSessionToken']
+      ["multi-factor authentication", "multi-factor authentication", "MFA"],
+      ["long-term credentials", "kredensial jangka panjang", "IAM user"]
     ],
-    tip: {
-      en: 'Temporary CLI/SDK credentials with MFA → STS GetSessionToken. Cross-account role → STS AssumeRole.',
-      id: 'Kredensial CLI/SDK sementara dengan MFA → STS GetSessionToken. Akses role lintas akun → STS AssumeRole.'
-    }
+    tip: {"en": "Keep the user identity while adding MFA.", "id": "Pertahankan identitas user sambil menambah MFA."}
   },
   {
-    id: 'dva-d2-07',
+    id: "dva-d2-07",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A microservice running in Account A needs to read messages from an Amazon SQS queue in Account B using temporary credentials without creating any IAM Users in Account B. Which mechanism should the developer implement?',
-      id: 'Sebuah microservice di Akun A perlu membaca pesan dari antrean Amazon SQS di Akun B memakai kredensial sementara tanpa membuat IAM User apa pun di Akun B. Mekanisme mana yang harus diterapkan developer?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+    q: {"en": "A service in Account A needs to read an Amazon SQS queue in Account B. The queue policy cannot change. Account B already has a reader role that trusts the application role in A. Which action should the developer authorize in A and call to obtain the reader’s temporary credentials?", "id": "Layanan di Akun A perlu membaca antrean Amazon SQS di Akun B. Kebijakan antrean tidak boleh diubah. Akun B sudah punya role pembaca yang memercayai role aplikasi di A. Aksi mana yang perlu diizinkan di A dan dipanggil untuk mendapat kredensial sementara pembaca?"},
     options: [
-      { en: 'Generate an IAM User access key in Account B and store it as plain text in Account A.', id: 'Buat access key IAM User di Akun B dan simpan sebagai teks biasa di Akun A.' },
-      { en: 'Make the SQS queue in Account B completely public to Principal: "*".', id: 'Buat antrean SQS di Akun B sepenuhnya publik dengan Principal: "*".' },
-      { en: 'Create an IAM Role in Account B with a trust policy allowing Account A, grant Account A\'s role sts:AssumeRole, and call STS AssumeRole (or configure an SQS cross-account resource-based policy).', id: 'Buat IAM Role di Akun B dengan trust policy yang mengizinkan Akun A, beri role Akun A izin sts:AssumeRole, lalu panggil STS AssumeRole (atau atur cross-account resource-based policy pada SQS).' },
-      { en: 'Call aws sts get-caller-identity from Account A to switch accounts.', id: 'Panggil aws sts get-caller-identity dari Akun A untuk berpindah akun.' }
+      {"en": "sts:GetSessionToken", "id": "sts:GetSessionToken"},
+      {"en": "iam:PassRole", "id": "iam:PassRole"},
+      {"en": "sts:AssumeRole", "id": "sts:AssumeRole"},
+      {"en": "sts:GetFederationToken", "id": "sts:GetFederationToken"}
     ],
     answer: 2,
-    why: {
-      en: 'Cross-account access uses either an IAM Role in Account B trusted by Account A assumed via STS AssumeRole (issuing temporary credentials) or a least-privilege resource-based policy on the SQS queue granting Account A\'s role ARN.',
-      id: 'Akses lintas akun dilakukan lewat IAM Role di Akun B yang memercayai Akun A via STS AssumeRole (kredensial sementara) atau lewat resource-based policy SQS yang mengizinkan ARN role Akun A.'
-    },
+    why: {"en": "AssumeRole issues credentials for B’s role once A allows the call and B trusts the caller.", "id": "AssumeRole menerbitkan kredensial role B saat A mengizinkan panggilan dan B memercayai pemanggil."},
     wrong: [
-      { en: 'Sharing static IAM User keys across accounts violates least-privilege and temporary-credential best practices.', id: 'Berbagi static IAM User key lintas akun melanggar prinsip keamanan dan kredensial sementara.' },
-      { en: 'Opening an SQS queue to "*" exposes sensitive messages to the entire internet.', id: 'Membuka antrean SQS ke "*" mengekspos pesan sensitif ke siapa saja.' },
-      { en: '', id: '' },
-      { en: 'get-caller-identity is read-only and never switches accounts or grants access.', id: 'get-caller-identity hanya membaca identitas aktif, tidak bisa berpindah akun.' }
+      {"en": "This targets user sessions.", "id": "Untuk sesi user."},
+      {"en": "This delegates a role to a service.", "id": "Menyerahkan role ke layanan."},
+      {"en": "", "id": ""},
+      {"en": "This creates a federated user session.", "id": "Membuat sesi user federasi."}
     ],
     keywords: [
-      ['Account A needs to read messages from an Amazon SQS queue in Account B', 'akses lintas akun tanpa IAM User statis', 'STS AssumeRole / resource-based policy'],
-      ['temporary credentials', 'kredensial sementara lintas akun', 'IAM Role + trust policy + STS AssumeRole']
+      ["trusts", "memercayai", "Trust sudah ada"],
+      ["reader role", "role pembaca", "Lintas akun"]
     ],
-    tip: {
-      en: 'Cross-account access with temporary credentials → IAM Role + Trust Policy + STS AssumeRole (or resource-based policy).',
-      id: 'Akses lintas akun dengan kredensial sementara → IAM Role + Trust Policy + STS AssumeRole.'
-    }
+    tip: {"en": "Follow the trusted role path.", "id": "Ikuti jalur role tepercaya."}
   },
   {
-    id: 'dva-d2-08',
+    id: "dva-d2-08",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A fitness app lets authenticated users query and update their own workout records directly in a shared Amazon DynamoDB table (partition key = userId) using credentials from Cognito Identity Pools. How can the developer enforce fine-grained access control so each user can ONLY access items matching their own userId?',
-      id: 'Aplikasi kebugaran mengizinkan pengguna terautentikasi men-query dan memperbarui catatan olahraga mereka sendiri langsung di tabel Amazon DynamoDB bersama (partition key = userId) memakai kredensial Cognito Identity Pools. Bagaimana developer menerapkan fine-grained access control agar tiap user HANYA bisa mengakses item dengan userId miliknya sendiri?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html",
+    q: {"en": "A fitness app lets authenticated users query and update their own workout records directly in a shared Amazon DynamoDB table (partition key = userId) using credentials from Cognito Identity Pools. How can the developer enforce fine-grained access control so each user can ONLY access items matching their own userId?", "id": "Aplikasi kebugaran mengizinkan pengguna terautentikasi men-query dan memperbarui catatan olahraga mereka sendiri langsung di tabel Amazon DynamoDB bersama (partition key = userId) memakai kredensial Cognito Identity Pools. Bagaimana developer menerapkan fine-grained access control agar tiap user HANYA bisa mengakses item dengan userId miliknya sendiri?"},
     options: [
-      { en: 'Create a separate DynamoDB table for every registered user.', id: 'Buat tabel DynamoDB terpisah untuk setiap pengguna terdaftar.' },
-      { en: 'Rely on the mobile app\'s frontend code to filter out other users\' userId values.', id: 'Andalkan kode frontend aplikasi mobile untuk menyaring userId milik pengguna lain.' },
-      { en: 'Attach a CloudFront Origin Access Control to the DynamoDB table.', id: 'Pasang CloudFront Origin Access Control pada tabel DynamoDB.' },
-      { en: 'Add an IAM Policy Condition using dynamodb:LeadingKeys set to ${cognito-identity.amazonaws.com:sub} on the Cognito authenticated IAM role.', id: 'Tambahkan IAM Policy Condition memakai dynamodb:LeadingKeys bernilai ${cognito-identity.amazonaws.com:sub} pada IAM role terautentikasi Cognito.' }
+      {"en": "Restrict dynamodb:Attributes", "id": "Batasi dynamodb:Attributes"},
+      {"en": "Restrict dynamodb:Select", "id": "Batasi dynamodb:Select"},
+      {"en": "Restrict dynamodb:ReturnValues", "id": "Batasi dynamodb:ReturnValues"},
+      {"en": "Restrict dynamodb:LeadingKeys", "id": "Batasi dynamodb:LeadingKeys"}
     ],
     answer: 3,
-    why: {
-      en: 'The IAM condition key dynamodb:LeadingKeys paired with the Cognito policy variable ${cognito-identity.amazonaws.com:sub} restricts DynamoDB operations strictly to items whose partition key equals the caller\'s Cognito identity ID.',
-      id: 'Condition key IAM dynamodb:LeadingKeys dipadukan dengan variabel ${cognito-identity.amazonaws.com:sub} membatasi operasi DynamoDB secara ketat hanya pada item yang partition key-nya sama dengan ID Cognito pemanggil.'
-    },
+    why: {"en": "Use the Cognito identity ID as userId and constrain all requested partition keys with ForAllValues:StringEquals on dynamodb:LeadingKeys.", "id": "Gunakan ID identitas Cognito sebagai userId lalu batasi semua partition key yang diminta dengan ForAllValues:StringEquals pada dynamodb:LeadingKeys."},
     wrong: [
-      { en: 'Creating one DynamoDB table per user violates scalability and AWS account table limits.', id: 'Membuat satu tabel per user tidak skalabel dan menabrak batas kuota tabel.' },
-      { en: 'Client-side filtering can be trivially bypassed by modifying API requests.', id: 'Filter di sisi klien mudah dibobol dengan memodifikasi request.' },
-      { en: 'CloudFront OAC restricts access to S3 origins, not DynamoDB item partitions.', id: 'CloudFront OAC untuk mengunci origin S3, bukan partisi item DynamoDB.' },
-      { en: '', id: '' }
+      {"en": "This selects fields.", "id": "Ini memilih field."},
+      {"en": "This limits result selection.", "id": "Ini membatasi jenis hasil."},
+      {"en": "This limits returned write data.", "id": "Ini membatasi hasil operasi tulis."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['ONLY access items matching their own userId', 'isolasi level item per user di DynamoDB', 'Condition dynamodb:LeadingKeys'],
-      ['Cognito Identity Pools', 'variabel identitas Cognito di IAM policy', '${cognito-identity.amazonaws.com:sub}']
+      ["partition key", "partition key", "Batas baris"],
+      ["Identity Pools", "Identity Pools", "ID identitas"]
     ],
-    tip: {
-      en: 'Per-user row/item isolation in DynamoDB → IAM Condition dynamodb:LeadingKeys = ${cognito-identity.amazonaws.com:sub}.',
-      id: 'Isolasi item per user di DynamoDB → IAM Condition dynamodb:LeadingKeys = ${cognito-identity.amazonaws.com:sub}.'
-    }
+    tip: {"en": "Match the identity ID to the partition.", "id": "Cocokkan ID identitas dengan partisi."}
   },
   {
-    id: 'dva-d2-09',
+    id: "dva-d2-09",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'An IAM user belongs to two groups: Group A has an Allow policy for s3:DeleteObject on bucket-prod, while Group B has an Explicit Deny for s3:DeleteObject on bucket-prod. In addition, the S3 bucket policy explicitly Allows s3:DeleteObject for that user. What happens when the user tries to delete an object in bucket-prod?',
-      id: 'Seorang IAM user tergabung di dua grup: Grup A memiliki Allow untuk s3:DeleteObject pada bucket-prod, sedangkan Grup B memiliki Explicit Deny untuk s3:DeleteObject pada bucket-prod. Selain itu, S3 bucket policy secara eksplisit meng-Allow s3:DeleteObject untuk user tersebut. Apa yang terjadi saat user mencoba menghapus objek di bucket-prod?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+    q: {"en": "An IAM user belongs to two groups. One grants s3:GetObject and s3:DeleteObject on all objects in a bucket. The other explicitly denies deletion there. The bucket policy grants that same user both operations. No other restrictions apply. Which requests succeed?", "id": "IAM user tergabung di dua grup. Satu mengizinkan s3:GetObject dan s3:DeleteObject pada semua objek di bucket. Grup lain secara eksplisit menolak penghapusan di sana. Bucket policy mengizinkan kedua operasi bagi user itu. Tidak ada batasan lain. Permintaan mana yang berhasil?"},
     options: [
-      { en: 'The request is DENIED because an Explicit Deny in any applicable policy always overrides all Allows.', id: 'Request DITOLAK karena Explicit Deny di policy mana pun yang berlaku selalu mengalahkan semua Allow.' },
-      { en: 'The request is ALLOWED because the S3 resource-based bucket policy overrides identity-based policies.', id: 'Request DIIZINKAN karena resource-based bucket policy S3 mengalahkan identity-based policy.' },
-      { en: 'The request is ALLOWED because two Allows outweigh one Deny.', id: 'Request DIIZINKAN karena dua Allow mengalahkan satu Deny.' },
-      { en: 'The result is random depending on which group policy IAM evaluates last.', id: 'Hasilnya acak tergantung policy grup mana yang dievaluasi IAM terakhir.' }
+      {"en": "GetObject only", "id": "GetObject saja"},
+      {"en": "DeleteObject only", "id": "DeleteObject saja"},
+      {"en": "Both operations", "id": "Kedua operasi"},
+      {"en": "Neither operation", "id": "Keduanya gagal"}
     ],
     answer: 0,
-    why: {
-      en: 'In AWS IAM policy evaluation, all requests start with implicit deny, and any Explicit Deny anywhere in the applicable policies ALWAYS overrides every Explicit Allow (whether identity-based or resource-based).',
-      id: 'Dalam evaluasi policy AWS IAM, Explicit Deny di policy mana pun yang berlaku SELALU menang atas seluruh Allow (baik dari identity-based maupun resource-based policy).'
-    },
+    why: {"en": "The explicit deny overrides both grants for deletion. Read access remains.", "id": "Deny eksplisit mengalahkan dua izin hapus. Akses baca tetap ada."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'A resource-based Allow cannot override an Explicit Deny in an identity-based policy.', id: 'Allow di resource-based policy tidak bisa mengalahkan Explicit Deny di identity-based policy.' },
-      { en: 'IAM evaluation is not a majority vote; a single Explicit Deny always wins.', id: 'Evaluasi IAM bukan voting mayoritas; satu Explicit Deny selalu menang.' },
-      { en: 'IAM evaluation order is deterministic and never random.', id: 'Evaluasi IAM bersifat deterministik, tidak pernah acak.' }
+      {"en": "", "id": ""},
+      {"en": "Deletion hits the deny.", "id": "Penghapusan terkena deny."},
+      {"en": "A bucket allow cannot cancel the deny.", "id": "Izin bucket tidak membatalkan deny."},
+      {"en": "Reads are allowed.", "id": "Baca diizinkan."}
     ],
     keywords: [
-      ['Explicit Deny', 'aturan evaluasi IAM paling utama', 'Explicit Deny selalu menang atas semua Allow'],
-      ['bucket policy explicitly Allows', 'tetap kalah dari Explicit Deny', 'Request ditolak (DENIED)']
+      ["explicitly denies", "secara eksplisit menolak", "Prioritas deny"],
+      ["deletion", "penghapusan", "Cakupan larangan"]
     ],
-    tip: {
-      en: 'IAM evaluation golden rule: Explicit Deny ALWAYS wins over any Allow!',
-      id: 'Aturan emas IAM: Explicit Deny SELALU menang melawan Allow apa pun!'
-    }
+    tip: {"en": "Evaluate each action separately.", "id": "Nilai tiap aksi terpisah."}
   },
   {
-    id: 'dva-d2-10',
+    id: "dva-d2-10",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'Two internal microservices communicate over an Amazon API Gateway Private REST API inside a VPC. Service A runs on AWS Lambda and must make authenticated, cryptographically signed calls to Service B\'s API Gateway endpoint without managing custom JWT servers or static API keys. Which API Gateway authorizer fits BEST?',
-      id: 'Dua microservice internal berkomunikasi melalui Amazon API Gateway Private REST API di dalam VPC. Layanan A berjalan di AWS Lambda dan harus memanggil endpoint API Gateway Layanan B secara terautentikasi dan bertanda tangan kriptografis tanpa mengelola server JWT kustom atau static API key. Authorizer API Gateway mana yang PALING cocok?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html",
+    q: {"en": "Two internal microservices communicate over an Amazon API Gateway Private REST API inside a VPC. Service A runs on AWS Lambda and must make authenticated, cryptographically signed calls to Service B's API Gateway endpoint without managing custom JWT servers or static API keys. Which API Gateway authorizer fits BEST?", "id": "Dua microservice internal berkomunikasi melalui Amazon API Gateway Private REST API di dalam VPC. Layanan A berjalan di AWS Lambda dan harus memanggil endpoint API Gateway Layanan B secara terautentikasi dan bertanda tangan kriptografis tanpa mengelola server JWT kustom atau static API key. Authorizer API Gateway mana yang PALING cocok?"},
     options: [
-      { en: 'API Gateway Usage Plan API key only', id: 'API Gateway Usage Plan API key saja' },
-      { en: 'IAM Authorizer (AWS Signature Version 4 / SigV4) using Service A\'s Lambda execution role with execute-api:Invoke permission', id: 'IAM Authorizer (AWS Signature Version 4 / SigV4) memakai execution role Lambda Layanan A dengan izin execute-api:Invoke' },
-      { en: 'Cognito User Pool Authorizer with manual username/password login', id: 'Cognito User Pool Authorizer dengan login username/password manual' },
-      { en: 'Disable authentication because the API is inside a VPC', id: 'Matikan autentikasi karena API berada di dalam VPC' }
+      {"en": "A usage plan with client API keys", "id": "Usage plan dengan API key klien"},
+      {"en": "IAM authorization with SigV4", "id": "Otorisasi IAM dengan SigV4"},
+      {"en": "A Cognito access token authorizer", "id": "Authorizer access token Cognito"},
+      {"en": "A VPC endpoint condition alone", "id": "Syarat endpoint VPC saja"}
     ],
     answer: 1,
-    why: {
-      en: 'API Gateway\'s IAM Authorizer validates SigV4-signed requests generated with Service A\'s temporary Lambda execution role credentials, providing zero-secret cross-service authentication governed by least-privilege IAM policies (execute-api:Invoke).',
-      id: 'IAM Authorizer di API Gateway memvalidasi request bertanda tangan SigV4 memakai kredensial sementara execution role Lambda Layanan A, memberi autentikasi antar-microservice tanpa rahasia statis lewat izin execute-api:Invoke.'
-    },
+    why: {"en": "AWS_IAM validates signed requests. Grant execute-api:Invoke to the execution role and sign with its credentials.", "id": "AWS_IAM memvalidasi permintaan bertanda tangan. Beri role eksekusi execute-api:Invoke dan tanda tangani dengan kredensialnya."},
     wrong: [
-      { en: 'API keys are static identifiers for throttling and are not an authentication mechanism.', id: 'API key adalah penanda statis untuk throttling dan bukan mekanisme autentikasi.' },
-      { en: '', id: '' },
-      { en: 'Cognito User Pools are designed for human end users, not backend-to-backend AWS microservice authentication.', id: 'Cognito User Pools dirancang untuk pengguna manusia, bukan autentikasi antar-microservice internal AWS.' },
-      { en: 'Network isolation alone does not provide zero-trust service-to-service authentication and authorization.', id: 'Isolasi jaringan saja tidak menyediakan autentikasi dan otorisasi antar-layanan.' }
+      {"en": "Keys meter usage.", "id": "Key mengukur pemakaian."},
+      {"en": "", "id": ""},
+      {"en": "This checks a bearer token.", "id": "Ini memeriksa bearer token."},
+      {"en": "Network origin alone cannot verify a signature.", "id": "Asal jaringan saja tidak memverifikasi tanda tangan."}
     ],
     keywords: [
-      ['Two internal microservices', 'autentikasi lintas layanan internal AWS', 'IAM Authorizer (SigV4)'],
-      ['without managing custom JWT servers or static API keys', 'pakai execution role + tanda tangan SigV4', 'execute-api:Invoke']
+      ["signed calls", "bertanda tangan", "SigV4"],
+      ["AWS Lambda", "AWS Lambda", "Role eksekusi"]
     ],
-    tip: {
-      en: 'Internal AWS microservice-to-microservice API Gateway auth → IAM Authorizer (SigV4 + execute-api:Invoke).',
-      id: 'Autentikasi antar-microservice internal AWS di API Gateway → IAM Authorizer (SigV4 + execute-api:Invoke).'
-    }
+    tip: {"en": "Use the workload’s AWS identity.", "id": "Gunakan identitas AWS workload."}
   },
   {
-    id: 'dva-d2-11',
+    id: "dva-d2-11",
     domain: 4,
-    task: '4.1',
-    q: {
-      en: 'A developer switches between three AWS accounts (dev, staging, prod) from their laptop CLI and wants to verify which IAM role and account ID are currently active before running a destructive deployment script. Which AWS CLI command works reliably without requiring any extra IAM permissions?',
-      id: 'Seorang developer sering berpindah antara tiga akun AWS (dev, staging, prod) dari CLI laptopnya dan ingin memastikan IAM role serta account ID mana yang sedang aktif sebelum menjalankan skrip deployment. Perintah AWS CLI mana yang berjalan andal tanpa membutuhkan izin IAM tambahan?'
-    },
+    task: "4.1",
+    source: "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html",
+    q: {"en": "A developer switches between three AWS accounts (dev, staging, prod) from their laptop CLI and wants to verify which IAM role and account ID are currently active before running a destructive deployment script. Which AWS CLI command works reliably without requiring any extra IAM permissions?", "id": "Seorang developer sering berpindah antara tiga akun AWS (dev, staging, prod) dari CLI laptopnya dan ingin memastikan IAM role serta account ID mana yang sedang aktif sebelum menjalankan skrip deployment. Perintah AWS CLI mana yang berjalan andal tanpa membutuhkan izin IAM tambahan?"},
     options: [
-      { en: 'aws iam list-users', id: 'aws iam list-users' },
-      { en: 'aws organizations describe-account', id: 'aws organizations describe-account' },
-      { en: 'aws sts get-caller-identity', id: 'aws sts get-caller-identity' },
-      { en: 'aws configure list-secrets', id: 'aws configure list-secrets' }
+      {"en": "aws iam get-user", "id": "aws iam get-user"},
+      {"en": "aws configure list-profiles", "id": "aws configure list-profiles"},
+      {"en": "aws sts get-caller-identity", "id": "aws sts get-caller-identity"},
+      {"en": "aws iam list-account-aliases", "id": "aws iam list-account-aliases"}
     ],
     answer: 2,
-    why: {
-      en: 'aws sts get-caller-identity returns the UserId, Account, and Arn of the active IAM principal and is always allowed (cannot be denied by IAM policy) with no extra permissions needed.',
-      id: 'aws sts get-caller-identity mengembalikan UserId, Account, dan Arn dari principal IAM yang sedang aktif serta selalu diizinkan tanpa butuh izin IAM tambahan.'
-    },
+    why: {"en": "GetCallerIdentity returns the active ARN, account and user ID without extra permissions.", "id": "GetCallerIdentity mengembalikan ARN aktif, akun dan ID user tanpa izin tambahan."},
     wrong: [
-      { en: 'iam:ListUsers requires explicit IAM permissions and lists all account users rather than showing the active caller.', id: 'iam:ListUsers memerlukan izin IAM khusus dan mendaftar semua user, bukan identitas pemanggil aktif.' },
-      { en: 'organizations:DescribeAccount requires Organizations permissions available only to management/delegated accounts.', id: 'organizations:DescribeAccount membutuhkan izin AWS Organizations khusus.' },
-      { en: '', id: '' },
-      { en: 'list-secrets is not a valid aws configure subcommand for checking caller identity.', id: 'list-secrets bukan subperintah aws configure untuk mengecek identitas aktif.' }
+      {"en": "This looks up an IAM user.", "id": "Mencari IAM user."},
+      {"en": "Profiles are local configuration.", "id": "Profil adalah konfigurasi lokal."},
+      {"en": "", "id": ""},
+      {"en": "Aliases omit the active role.", "id": "Alias tidak menunjukkan role aktif."}
     ],
     keywords: [
-      ['verify which IAM role and account ID are currently active', 'cek identitas & akun AWS yang aktif', 'aws sts get-caller-identity'],
-      ['without requiring any extra IAM permissions', 'selalu diizinkan & gratis', 'STS GetCallerIdentity']
+      ["account ID", "account ID", "Akun aktif"],
+      ["extra IAM permissions", "izin IAM tambahan", "Identitas sendiri"]
     ],
-    tip: {
-      en: 'Check active AWS account & IAM ARN → aws sts get-caller-identity (always allowed, no extra IAM permission needed).',
-      id: 'Cek akun AWS & ARN IAM aktif → aws sts get-caller-identity (selalu diizinkan tanpa izin tambahan).'
-    }
+    tip: {"en": "Ask STS who signed the call.", "id": "Tanyakan ke STS siapa penanda tangan."}
   },
   {
-    id: 'dva-d2-12',
+    id: "dva-d2-12",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A web application allows external users authenticated by an external OIDC identity provider (outside Cognito) to assume an IAM role directly and receive temporary AWS credentials. Which AWS STS API is called to exchange the OIDC ID token for temporary AWS credentials?',
-      id: 'Sebuah aplikasi web mengizinkan pengguna eksternal yang terautentikasi lewat OIDC identity provider eksternal (di luar Cognito) untuk mengasumsikan IAM role langsung dan memperoleh kredensial AWS sementara. API AWS STS mana yang dipanggil untuk menukar OIDC ID token menjadi kredensial AWS sementara?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
+    q: {"en": "A web application allows external users authenticated by an external OIDC identity provider (outside Cognito) to assume an IAM role directly and receive temporary AWS credentials. Which AWS STS API is called to exchange the OIDC ID token for temporary AWS credentials?", "id": "Sebuah aplikasi web mengizinkan pengguna eksternal yang terautentikasi lewat OIDC identity provider eksternal (di luar Cognito) untuk mengasumsikan IAM role langsung dan memperoleh kredensial AWS sementara. API AWS STS mana yang dipanggil untuk menukar OIDC ID token menjadi kredensial AWS sementara?"},
     options: [
-      { en: 'sts:GetSessionToken', id: 'sts:GetSessionToken' },
-      { en: 'sts:AssumeRoleWithSAML', id: 'sts:AssumeRoleWithSAML' },
-      { en: 'sts:DecodeAuthorizationMessage', id: 'sts:DecodeAuthorizationMessage' },
-      { en: 'sts:AssumeRoleWithWebIdentity', id: 'sts:AssumeRoleWithWebIdentity' }
+      {"en": "sts:GetSessionToken", "id": "sts:GetSessionToken"},
+      {"en": "sts:AssumeRoleWithSAML", "id": "sts:AssumeRoleWithSAML"},
+      {"en": "sts:AssumeRole", "id": "sts:AssumeRole"},
+      {"en": "sts:AssumeRoleWithWebIdentity", "id": "sts:AssumeRoleWithWebIdentity"}
     ],
     answer: 3,
-    why: {
-      en: 'STS AssumeRoleWithWebIdentity exchanges an OIDC / web identity provider token (such as Google, GitHub Actions OIDC, or Cognito) for temporary AWS credentials scoped to a trusted IAM role.',
-      id: 'STS AssumeRoleWithWebIdentity menukar token dari OIDC / web identity provider (seperti Google, GitHub Actions OIDC, atau Cognito) menjadi kredensial AWS sementara sesuai IAM role yang dipercaya.'
-    },
+    why: {"en": "AssumeRoleWithWebIdentity exchanges an accepted OIDC token for credentials under the role’s trust policy.", "id": "AssumeRoleWithWebIdentity menukar token OIDC yang diterima dengan kredensial sesuai trust policy role."},
     wrong: [
-      { en: 'GetSessionToken is used by existing IAM users (e.g., for MFA), not OIDC web identity federation.', id: 'GetSessionToken dipakai oleh IAM user yang sudah ada (mis. untuk MFA), bukan federasi OIDC.' },
-      { en: 'AssumeRoleWithSAML expects a SAML 2.0 XML assertion, not an OIDC JWT token.', id: 'AssumeRoleWithSAML khusus untuk SAML 2.0 assertion, bukan token OIDC.' },
-      { en: 'DecodeAuthorizationMessage decrypts IAM denial error payloads.', id: 'DecodeAuthorizationMessage hanya mendekode pesan error penolakan IAM.' },
-      { en: '', id: '' }
+      {"en": "Needs IAM user credentials.", "id": "Perlu kredensial IAM user."},
+      {"en": "Expects SAML XML.", "id": "Memerlukan XML SAML."},
+      {"en": "Uses an AWS-signed request.", "id": "Memakai permintaan bertanda tangan AWS."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['external OIDC identity provider', 'federasi identitas web / OIDC', 'sts:AssumeRoleWithWebIdentity'],
-      ['exchange the OIDC ID token for temporary AWS credentials', 'tukar token OIDC ke kredensial STS', 'AssumeRoleWithWebIdentity']
+      ["OIDC ID token", "OIDC ID token", "Token dari luar"],
+      ["assume an IAM role", "mengasumsikan IAM role", "Federasi"]
     ],
-    tip: {
-      en: 'OIDC / web identity token → temporary AWS credentials = STS AssumeRoleWithWebIdentity.',
-      id: 'Token OIDC / web identity → kredensial AWS sementara = STS AssumeRoleWithWebIdentity.'
-    }
+    tip: {"en": "Identify the assertion format.", "id": "Kenali format bukti identitas."}
   },
   {
-    id: 'dva-d2-13',
+    id: "dva-d2-13",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'An API Gateway REST API requires authorization logic that inspects BOTH a custom X-Tenant-Key HTTP header AND a query string parameter (region) before granting access to backend Lambda endpoints. Which authorizer type should the developer build?',
-      id: 'API Gateway REST API membutuhkan logika otorisasi yang memeriksa header HTTP kustom X-Tenant-Key SEKALIGUS parameter query string (region) sebelum memberi izin ke endpoint Lambda backend. Tipe authorizer mana yang harus dibuat developer?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
+    q: {"en": "An API Gateway REST API requires authorization logic that inspects BOTH a custom X-Tenant-Key HTTP header AND a query string parameter (region) before granting access to backend Lambda endpoints. Which authorizer type should the developer build?", "id": "API Gateway REST API membutuhkan logika otorisasi yang memeriksa header HTTP kustom X-Tenant-Key SEKALIGUS parameter query string (region) sebelum memberi izin ke endpoint Lambda backend. Tipe authorizer mana yang harus dibuat developer?"},
     options: [
-      { en: 'A request-based Lambda Authorizer (REQUEST type)', id: 'Request-based Lambda Authorizer (tipe REQUEST)' },
-      { en: 'A token-based Lambda Authorizer (TOKEN type)', id: 'Token-based Lambda Authorizer (tipe TOKEN)' },
-      { en: 'A Cognito User Pool Authorizer', id: 'Cognito User Pool Authorizer' },
-      { en: 'An API Gateway Mock Integration', id: 'API Gateway Mock Integration' }
+      {"en": "REQUEST Lambda authorizer", "id": "Lambda authorizer REQUEST"},
+      {"en": "TOKEN Lambda authorizer", "id": "Lambda authorizer TOKEN"},
+      {"en": "Cognito user pool authorizer", "id": "Authorizer user pool Cognito"},
+      {"en": "IAM authorization", "id": "Otorisasi IAM"}
     ],
     answer: 0,
-    why: {
-      en: 'A REQUEST-based Lambda Authorizer receives headers, query string parameters, stage variables, and context variables as input (and can key its cache on multiple identity sources), whereas a TOKEN authorizer only inspects a single bearer token header.',
-      id: 'REQUEST-based Lambda Authorizer menerima headers, query string parameters, stage variables, dan context sebagai input (serta bisa meng-cache berdasarkan multi-sumber), sedangkan tipe TOKEN hanya menerima satu header bearer token.'
-    },
+    why: {"en": "A REQUEST authorizer receives headers and query parameters. Include both in the cache key when caching.", "id": "Authorizer REQUEST menerima header dan parameter query. Jika pakai cache, sertakan keduanya dalam key."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'A TOKEN Lambda Authorizer only receives a single token from one designated header (e.g., Authorization) and cannot inspect query string parameters.', id: 'TOKEN Lambda Authorizer hanya menerima satu token dari satu header dan tidak membaca query string.' },
-      { en: 'Cognito User Pool Authorizers only validate Cognito JWTs and do not run custom multi-header/query authorization logic.', id: 'Cognito User Pool Authorizer hanya memvalidasi JWT Cognito, bukan logika header + query kustom.' },
-      { en: 'Mock Integration returns static stub responses and is not an authorizer.', id: 'Mock Integration hanya mengembalikan respons tiruan, bukan authorizer.' }
+      {"en": "", "id": ""},
+      {"en": "Receives one token source.", "id": "Menerima satu sumber token."},
+      {"en": "Checks pool tokens.", "id": "Memeriksa token pool."},
+      {"en": "Evaluates AWS signatures and permissions.", "id": "Memeriksa tanda tangan dan izin AWS."}
     ],
     keywords: [
-      ['BOTH a custom X-Tenant-Key HTTP header AND a query string parameter', 'perlu baca banyak header & query parameter', 'REQUEST-based Lambda Authorizer'],
-      ['authorization logic', 'mengembalikan dokumen IAM policy', 'Lambda Authorizer tipe REQUEST']
+      ["X-Tenant-Key", "X-Tenant-Key", "Header"],
+      ["query string", "query string", "Sumber kedua"]
     ],
-    tip: {
-      en: 'Lambda Authorizer: single bearer header → TOKEN type; multiple headers / query params / stage vars → REQUEST type.',
-      id: 'Lambda Authorizer: 1 header bearer → tipe TOKEN; banyak header / query params / stage vars → tipe REQUEST.'
-    }
+    tip: {"en": "Count the identity sources.", "id": "Hitung sumber identitas."}
   },
   {
-    id: 'dva-d2-14',
+    id: "dva-d2-14",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A developer runs a Node.js app locally using an AWS CLI named profile (--profile dev) and deploys the same code to Amazon ECS Fargate with a Task IAM Role. The code instantiates `new S3Client({})` without passing explicit credentials. How does the AWS SDK resolve credentials across both environments?',
-      id: 'Seorang developer menjalankan aplikasi Node.js secara lokal memakai AWS CLI named profile (--profile dev) lalu men-deploy kode yang sama ke Amazon ECS Fargate dengan Task IAM Role. Kode membuat `new S3Client({})` tanpa kredensial eksplisit. Bagaimana AWS SDK menentukan kredensial di kedua lingkungan tersebut?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html",
+    q: {"en": "A developer runs a Node.js app locally with AWS_PROFILE set to dev and a working shared profile. In Amazon ECS on Fargate the container has a task role and no profiles. No static keys are set. How can one SDK client use the appropriate credentials in both places?", "id": "Developer menjalankan aplikasi Node.js lokal dengan AWS_PROFILE bernilai dev dan profil bersama yang berfungsi. Di Amazon ECS pada Fargate, kontainer punya task role tanpa profil. Tidak ada key statis. Bagaimana satu klien SDK memakai kredensial yang tepat di kedua tempat?"},
     options: [
-      { en: 'The code will fail in ECS Fargate unless AWS_ACCESS_KEY_ID is hardcoded in the Dockerfile.', id: 'Kode akan gagal di ECS Fargate kecuali AWS_ACCESS_KEY_ID di-hardcode di dalam Dockerfile.' },
-      { en: 'The AWS SDK automatically follows the default credential provider chain (env vars → shared credentials/SSO profiles → ECS task role / EC2 IMDSv2) without code changes.', id: 'AWS SDK otomatis mengikuti default credential provider chain (env vars → shared credentials/SSO profile → ECS task role / EC2 IMDSv2) tanpa mengubah kode.' },
-      { en: 'The developer must write separate if/else blocks to read ~/.aws/credentials manually in production.', id: 'Developer harus menulis blok if/else terpisah untuk membaca ~/.aws/credentials secara manual di produksi.' },
-      { en: 'The AWS SDK automatically falls back to the AWS account root credentials when no key is passed.', id: 'AWS SDK otomatis menggunakan kredensial root akun AWS bila tidak ada key yang diberikan.' }
+      {"en": "Force the shared file provider", "id": "Paksa penyedia file bersama"},
+      {"en": "Use the default provider chain", "id": "Pakai rantai penyedia bawaan"},
+      {"en": "Force the container provider", "id": "Paksa penyedia kontainer"},
+      {"en": "Use only EC2 instance metadata", "id": "Hanya pakai metadata instance EC2"}
     ],
     answer: 1,
-    why: {
-      en: 'Every AWS SDK implements the default credential provider chain, checking environment variables, shared config/credentials/SSO profiles locally, and container/ECS task role or EC2 IMDSv2 metadata in AWS—so the exact same code works seamlessly everywhere.',
-      id: 'Setiap AWS SDK menerapkan default credential provider chain: mengecek env vars, profil shared credentials/SSO saat lokal, lalu ECS task role atau metadata EC2 IMDSv2 di AWS—sehingga kode yang sama berjalan mulus tanpa diubah.'
-    },
+    why: {"en": "The default chain can resolve a local profile or container credentials according to the environment.", "id": "Rantai bawaan bisa memilih profil lokal atau kredensial kontainer sesuai lingkungan."},
     wrong: [
-      { en: 'Hardcoding keys in a Dockerfile is a major security risk and completely unnecessary with ECS Task Roles.', id: 'Menyimpan key di Dockerfile sangat berbahaya dan tidak perlu karena ada ECS Task Role.' },
-      { en: '', id: '' },
-      { en: 'Manually parsing ~/.aws/credentials defeats the SDK provider chain and breaks inside containers.', id: 'Membaca ~/.aws/credentials manual merusak portabilitas di dalam container.' },
-      { en: 'The SDK never uses root credentials implicitly.', id: 'AWS SDK tidak pernah otomatis memakai kredensial root.' }
+      {"en": "No file exists on Fargate.", "id": "File tidak ada di Fargate."},
+      {"en": "", "id": ""},
+      {"en": "It lacks a local endpoint.", "id": "Tidak ada endpoint lokal."},
+      {"en": "Neither setup supplies that source.", "id": "Keduanya tidak menyediakan sumber itu."}
     ],
     keywords: [
-      ['without passing explicit credentials', 'rantai pencarian kredensial bawaan SDK', 'Default credential provider chain'],
-      ['both environments', 'lokal pakai profil CLI/SSO, di AWS pakai Task/Execution Role', 'Zero code changes']
+      ["working shared profile", "profil bersama yang berfungsi", "Sumber lokal"],
+      ["task role", "task role", "Sumber kontainer"]
     ],
-    tip: {
-      en: 'Initialize SDK clients without hardcoded keys → AWS SDK default credential provider chain handles local profiles & AWS roles automatically.',
-      id: 'Inisialisasi klien SDK tanpa hardcode key → default credential provider chain otomatis pakai profil lokal & IAM role di AWS.'
-    }
+    tip: {"en": "Let the SDK discover credentials.", "id": "Biarkan SDK mencari kredensial."}
   },
   {
-    id: 'dva-d2-15',
+    id: "dva-d2-15",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'An application needs to encrypt 15 MB customer contract files using an AWS KMS symmetric key before storing them. Calling kms:Encrypt directly fails with a ValidationException. Why did it fail, and what is the proper KMS pattern?',
-      id: 'Sebuah aplikasi perlu mengenkripsi file kontrak pelanggan berukuran 15 MB memakai symmetric key AWS KMS sebelum disimpan. Memanggil kms:Encrypt secara langsung gagal dengan ValidationException. Mengapa gagal, dan apa pola KMS yang tepat?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html",
+    q: {"en": "An application needs to encrypt 15 MB customer contract files using an AWS KMS symmetric key before storing them. Calling kms:Encrypt directly fails with a ValidationException. Why did it fail, and what is the proper KMS pattern?", "id": "Sebuah aplikasi perlu mengenkripsi file kontrak pelanggan berukuran 15 MB memakai symmetric key AWS KMS sebelum disimpan. Memanggil kms:Encrypt secara langsung gagal dengan ValidationException. Mengapa gagal, dan apa pola KMS yang tepat?"},
     options: [
-      { en: 'AWS KMS cannot encrypt binary files; convert the 15 MB file to Base64 and call kms:Encrypt again.', id: 'AWS KMS tidak bisa mengenkripsi file biner; konversi file 15 MB ke Base64 lalu panggil kms:Encrypt lagi.' },
-      { en: 'Enable automatic key rotation on the KMS key to raise the payload limit to 50 MB.', id: 'Aktifkan rotasi kunci otomatis pada KMS key untuk menaikkan batas payload menjadi 50 MB.' },
-      { en: 'Direct kms:Encrypt is limited to 4 KB; use Envelope Encryption by calling kms:GenerateDataKey to obtain a plaintext + encrypted data key, encrypt the 15 MB file locally, discard the plaintext key, and store the ciphertext with the encrypted data key.', id: 'Panggilan langsung kms:Encrypt dibatasi maksimal 4 KB; gunakan Envelope Encryption dengan memanggil kms:GenerateDataKey untuk mendapat plaintext + encrypted data key, enkripsi file 15 MB lokal, hapus plaintext key dari RAM, lalu simpan ciphertext bersama encrypted data key.' },
-      { en: 'Switch from a symmetric KMS key to an asymmetric RSA KMS key, which supports encrypting 15 MB directly.', id: 'Ganti dari symmetric KMS key menjadi asymmetric RSA KMS key yang mendukung enkripsi langsung 15 MB.' }
+      {"en": "Encode the file before calling Encrypt", "id": "Enkode file sebelum memanggil Encrypt"},
+      {"en": "Use an asymmetric key for direct encryption", "id": "Pakai kunci asimetris untuk enkripsi langsung"},
+      {"en": "Encrypt locally with a KMS-generated data key", "id": "Enkripsi lokal dengan data key buatan KMS"},
+      {"en": "Enable automatic rotation and retry Encrypt", "id": "Aktifkan rotasi otomatis lalu ulangi Encrypt"}
     ],
     answer: 2,
-    why: {
-      en: 'AWS KMS direct Encrypt accepts at most 4 KB (4,096 bytes). For anything larger, use Envelope Encryption via kms:GenerateDataKey (or the AWS Encryption SDK) to encrypt the payload locally with the plaintext data key and store the encrypted data key alongside the ciphertext.',
-      id: 'kms:Encrypt langsung dibatasi maksimal 4 KB. Untuk data > 4 KB, wajib pakai Envelope Encryption lewat kms:GenerateDataKey (atau AWS Encryption SDK) untuk mengenkripsi data secara lokal dan menyimpan encrypted data key bersama ciphertext.'
-    },
+    why: {"en": "Direct symmetric Encrypt accepts up to 4,096 bytes. GenerateDataKey returns a usable key and a wrapped copy. Discard plaintext key material after use.", "id": "Encrypt simetris langsung menerima hingga 4.096 byte. GenerateDataKey memberi kunci siap pakai dan salinan terbungkus. Buang kunci polos setelah dipakai."},
     wrong: [
-      { en: 'Base64 encoding makes the 15 MB payload even larger and still exceeds the 4 KB direct Encrypt limit.', id: 'Encoding Base64 justru memperbesar ukuran file dan tetap menabrak batas 4 KB kms:Encrypt.' },
-      { en: 'Key rotation does not increase the 4 KB direct Encrypt limit.', id: 'Rotasi kunci tidak mengubah batas 4 KB kms:Encrypt.' },
-      { en: '', id: '' },
-      { en: 'Asymmetric KMS keys have an even smaller direct plaintext size limit than 4 KB.', id: 'Asymmetric KMS key justru punya batas ukuran enkripsi langsung jauh lebih kecil dari 4 KB.' }
+      {"en": "Encoding increases size.", "id": "Ukuran justru bertambah."},
+      {"en": "Its payload limits are smaller.", "id": "Batas pesannya lebih kecil."},
+      {"en": "", "id": ""},
+      {"en": "Rotation leaves size limits unchanged.", "id": "Rotasi tidak mengubah batas ukuran."}
     ],
     keywords: [
-      ['15 MB', 'jauh melebihi batas langsung kms:Encrypt (4 KB)', 'Envelope Encryption'],
-      ['kms:Encrypt directly fails', 'batas direct Encrypt ≤ 4 KB', 'Panggil kms:GenerateDataKey']
+      ["15 MB", "15 MB", "Data besar"],
+      ["symmetric", "symmetric", "Kunci pembungkus"]
     ],
-    tip: {
-      en: 'KMS direct Encrypt ≤ 4 KB. Data > 4 KB → Envelope Encryption with kms:GenerateDataKey (decrypt DEK via kms:Decrypt).',
-      id: 'KMS direct Encrypt ≤ 4 KB. Data > 4 KB → Envelope Encryption dengan kms:GenerateDataKey.'
-    }
+    tip: {"en": "Let KMS protect the data key.", "id": "Biarkan KMS melindungi data key."}
   },
   {
-    id: 'dva-d2-16',
+    id: "dva-d2-16",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A Lambda function in Account B has an IAM execution role with s3:GetObject and kms:Decrypt permissions, and Account A\'s S3 bucket policy grants Account B\'s role s3:GetObject. However, reading an SSE-KMS encrypted object (encrypted with Account A\'s customer managed KMS key) still returns AccessDenied. What is missing?',
-      id: 'Fungsi Lambda di Akun B memiliki IAM execution role dengan izin s3:GetObject dan kms:Decrypt, serta S3 bucket policy Akun A mengizinkan s3:GetObject untuk role Akun B. Namun membaca objek terenkripsi SSE-KMS (memakai customer managed KMS key Akun A) tetap mengembalikan AccessDenied. Apa yang masih kurang?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+    q: {"en": "A Lambda function in Account B has an IAM execution role with s3:GetObject and kms:Decrypt permissions, and Account A's S3 bucket policy grants Account B's role s3:GetObject. However, reading an SSE-KMS encrypted object (encrypted with Account A's customer managed KMS key) still returns AccessDenied. What is missing?", "id": "Fungsi Lambda di Akun B memiliki IAM execution role dengan izin s3:GetObject dan kms:Decrypt, serta S3 bucket policy Akun A mengizinkan s3:GetObject untuk role Akun B. Namun membaca objek terenkripsi SSE-KMS (memakai customer managed KMS key Akun A) tetap mengembalikan AccessDenied. Apa yang masih kurang?"},
     options: [
-      { en: 'Account B must also enable S3 Versioning on the bucket in Account A.', id: 'Akun B juga harus mengaktifkan S3 Versioning pada bucket di Akun A.' },
-      { en: 'Account A must disable automatic key rotation on the KMS key.', id: 'Akun A harus mematikan rotasi kunci otomatis pada KMS key.' },
-      { en: 'Account B\'s Lambda must switch from kms:Decrypt to kms:GenerateDataKey.', id: 'Lambda Akun B harus mengganti kms:Decrypt menjadi kms:GenerateDataKey.' },
-      { en: 'Account A\'s KMS Key Policy must also explicitly grant kms:Decrypt permission to Account B (or Account B\'s IAM role), because cross-account KMS access requires BOTH the KMS Key Policy and the calling IAM Policy.', id: 'KMS Key Policy di Akun A juga wajib secara eksplisit memberi izin kms:Decrypt ke Akun B (atau IAM role Akun B), karena akses KMS lintas akun membutuhkan KEDUANYA: KMS Key Policy DAN IAM Policy pemanggil.' }
+      {"en": "Grant B s3:ListBucket in A’s bucket policy", "id": "Izinkan B s3:ListBucket di bucket policy A"},
+      {"en": "Grant B kms:GenerateDataKey on A’s key", "id": "Izinkan B kms:GenerateDataKey pada kunci A"},
+      {"en": "Allow A to assume B’s execution role", "id": "Izinkan A memakai role eksekusi B"},
+      {"en": "Allow B’s role to decrypt in A’s key policy", "id": "Izinkan role B mendekripsi lewat key policy A"}
     ],
     answer: 3,
-    why: {
-      en: 'For cross-account KMS key usage, IAM policies in Account B alone are never sufficient. Account A\'s KMS Key Policy MUST explicitly allow Account B (or the specific role ARN) to perform kms:Decrypt in addition to Account B\'s IAM policy.',
-      id: 'Untuk pemakaian KMS key lintas akun, IAM policy di Akun B saja tidak cukup. KMS Key Policy di Akun A WAJIB secara eksplisit mengizinkan Akun B (atau ARN role-nya) melakukan kms:Decrypt, selain IAM policy di Akun B.'
-    },
+    why: {"en": "Without a separate grant, cross-account use needs permission in A’s key policy as well as B’s IAM policy.", "id": "Tanpa grant terpisah, akses lintas akun perlu izin key policy A serta kebijakan IAM B."},
     wrong: [
-      { en: 'S3 Versioning has nothing to do with KMS decryption permissions.', id: 'S3 Versioning tidak berhubungan dengan izin dekripsi KMS.' },
-      { en: 'Key rotation does not break decryption of previously encrypted objects or cross-account access.', id: 'Rotasi kunci tidak mengganggu dekripsi objek lama maupun akses lintas akun.' },
-      { en: 'Reading/decrypting an existing SSE-KMS object requires kms:Decrypt, not kms:GenerateDataKey.', id: 'Membaca/mendekripsi objek SSE-KMS membutuhkan kms:Decrypt, bukan kms:GenerateDataKey.' },
-      { en: '', id: '' }
+      {"en": "Listing does not decrypt.", "id": "Daftar objek tidak mendekripsi."},
+      {"en": "Generation serves writes.", "id": "Pembuatan key untuk penulisan."},
+      {"en": "The caller already has the role.", "id": "Pemanggil sudah memakai role itu."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['Account B', 'akses KMS key lintas akun (cross-account)', 'Butuh KMS Key Policy + IAM Policy'],
-      ['SSE-KMS encrypted object', 'izin dekripsi lintas akun kurang di pemilik kunci', 'Tambahkan izin di KMS Key Policy Akun A']
+      ["Account B", "Akun B", "Lintas akun"],
+      ["kms:Decrypt", "kms:Decrypt", "Izin sisi pemanggil"]
     ],
-    tip: {
-      en: 'Cross-account AWS KMS access ALWAYS requires BOTH the KMS Key Policy (owner account) AND the IAM Policy (caller account).',
-      id: 'Akses AWS KMS lintas akun SELALU wajib ada di KMS Key Policy (akun pemilik) DAN IAM Policy (akun pemanggil).'
-    }
+    tip: {"en": "Check the key owner’s policy.", "id": "Cek kebijakan pemilik kunci."}
   },
   {
-    id: 'dva-d2-17',
+    id: "dva-d2-17",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A compliance officer asks a developer to enable automatic key rotation every 180 days on a symmetric AWS KMS customer managed key (AWS-generated key material). Which statement about KMS automatic key rotation is accurate?',
-      id: 'Seorang compliance officer meminta developer mengaktifkan rotasi kunci otomatis setiap 180 hari pada symmetric customer managed key AWS KMS (dengan key material buatan AWS). Pernyataan mana tentang rotasi kunci otomatis KMS yang akurat?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/APIReference/API_EnableKeyRotation.html",
+    q: {"en": "A compliance officer asks a developer to enable automatic key rotation every 180 days on a symmetric AWS KMS customer managed key (AWS-generated key material). Which statement about KMS automatic key rotation is accurate?", "id": "Seorang compliance officer meminta developer mengaktifkan rotasi kunci otomatis setiap 180 hari pada symmetric customer managed key AWS KMS (dengan key material buatan AWS). Pernyataan mana tentang rotasi kunci otomatis KMS yang akurat?"},
     options: [
-      { en: 'Symmetric customer managed keys with AWS-generated key material support optional automatic rotation with a configurable period between 90 and 2,560 days, and previous key material is retained to decrypt older ciphertext.', id: 'Symmetric customer managed keys dengan key material buatan AWS mendukung rotasi otomatis opsional dengan periode yang dapat diatur antara 90 hingga 2.560 hari, dan material kunci lama tetap disimpan untuk mendekripsi data lama.' },
-      { en: 'Automatic rotation is fixed at 365 days and cannot be configured to 180 days.', id: 'Rotasi otomatis terkunci di 365 hari dan tidak bisa diatur menjadi 180 hari.' },
-      { en: 'Enabling automatic rotation re-encrypts every S3 object in the account immediately and deletes old key material.', id: 'Mengaktifkan rotasi otomatis langsung mengenkripsi ulang semua objek S3 di akun dan menghapus material kunci lama.' },
-      { en: 'Automatic rotation only works on asymmetric keys and imported key material.', id: 'Rotasi otomatis hanya bekerja pada asymmetric keys dan imported key material.' }
+      {"en": "Set RotationPeriodInDays to 180", "id": "Atur RotationPeriodInDays ke 180"},
+      {"en": "Enable rotation with the default period", "id": "Aktifkan rotasi dengan periode bawaan"},
+      {"en": "Request one on-demand rotation", "id": "Minta satu rotasi sesuai permintaan"},
+      {"en": "Set a 180-day reminder on the alias", "id": "Pasang pengingat 180 hari untuk alias"}
     ],
     answer: 0,
-    why: {
-      en: 'AWS KMS supports configurable automatic key rotation from 90 to 2,560 days on symmetric customer managed keys with KMS-generated key material, while keeping prior backing key material so previously encrypted data still decrypts seamlessly.',
-      id: 'AWS KMS mendukung rotasi otomatis yang bisa diatur antara 90 hingga 2.560 hari pada symmetric customer managed key (material buatan AWS), dan tetap menyimpan material lama agar data lama tetap bisa didekripsi.'
-    },
+    why: {"en": "A 180-day period falls within the supported 90–2,560 days for this key.", "id": "Periode 180 hari masuk rentang 90–2.560 hari untuk kunci ini."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'AWS KMS now allows configuring the rotation period for symmetric customer managed keys anywhere from 90 to 2,560 days.', id: 'AWS KMS kini mengizinkan pengaturan periode rotasi symmetric customer managed key antara 90 sampai 2.560 hari.' },
-      { en: 'KMS never deletes older backing key material during rotation and does not automatically re-encrypt existing S3 objects.', id: 'KMS tidak pernah menghapus material kunci lama saat rotasi dan tidak otomatis mengenkripsi ulang objek S3 yang sudah ada.' },
-      { en: 'The exact opposite is true: asymmetric keys and imported key material CANNOT auto-rotate.', id: 'Justru sebaliknya: asymmetric keys dan imported key material TIDAK bisa auto-rotate.' }
+      {"en": "", "id": ""},
+      {"en": "The default is annual.", "id": "Bawaannya tahunan."},
+      {"en": "That creates no schedule.", "id": "Tidak membuat jadwal."},
+      {"en": "A reminder needs manual action.", "id": "Pengingat masih perlu aksi manual."}
     ],
     keywords: [
-      ['every 180 days', 'periode rotasi kustom symmetric CMK', 'Configurable 90–2.560 hari'],
-      ['symmetric AWS KMS customer managed key', 'mendukung rotasi otomatis opsional', 'Material lama disimpan untuk dekripsi']
+      ["180 days", "180 hari", "Interval khusus"],
+      ["AWS-generated", "buatan AWS", "Asal material"]
     ],
-    tip: {
-      en: 'KMS auto-rotation: symmetric CMK = configurable 90–2,560 days; AWS managed = yearly; asymmetric & imported key material = CANNOT auto-rotate.',
-      id: 'Rotasi otomatis KMS: symmetric CMK = 90–2.560 hari; AWS managed = tahunan; asymmetric & imported = TIDAK bisa auto-rotate.'
-    }
+    tip: {"en": "Check both key ownership and origin.", "id": "Periksa pemilik dan asal kunci."}
   },
   {
-    id: 'dva-d2-18',
+    id: "dva-d2-18",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A security team imported their own external key material (BYOK) into an AWS KMS key and also created an asymmetric RSA KMS key for signing JWTs. They try to turn on KMS automatic key rotation for both keys. What will happen?',
-      id: 'Tim keamanan mengimpor key material eksternal mereka sendiri (BYOK) ke AWS KMS key dan juga membuat asymmetric RSA KMS key untuk menandatangani JWT. Mereka mencoba menyalakan rotasi kunci otomatis KMS untuk kedua kunci tersebut. Apa yang akan terjadi?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    q: {"en": "A security team imports material into a symmetric encryption key in AWS KMS. It also creates an asymmetric RSA signing key. The team wants to rotate material on demand without changing key IDs. Which keys support that operation?", "id": "Tim keamanan mengimpor material ke kunci enkripsi simetris AWS KMS. Tim juga membuat kunci tanda tangan RSA asimetris. Tim ingin merotasi material sesuai permintaan tanpa mengganti ID kunci. Kunci mana yang mendukungnya?"},
     options: [
-      { en: 'Both keys automatically rotate every 365 days.', id: 'Kedua kunci otomatis berotasi setiap 365 hari.' },
-      { en: 'Automatic rotation is NOT supported for imported key material or asymmetric KMS keys; they must be rotated manually by creating a new KMS key and updating the key alias.', id: 'Rotasi otomatis TIDAK didukung untuk imported key material maupun asymmetric KMS keys; keduanya harus dirotasi manual dengan membuat KMS key baru dan memperbarui key alias.' },
-      { en: 'Only the asymmetric key auto-rotates; imported key material rotates every 90 days.', id: 'Hanya asymmetric key yang berotasi otomatis; imported key material berotasi tiap 90 hari.' },
-      { en: 'AWS automatically converts both keys into AWS managed keys so they can rotate.', id: 'AWS otomatis mengubah kedua kunci menjadi AWS managed keys agar bisa berotasi.' }
+      {"en": "The RSA signing key alone", "id": "Hanya kunci tanda tangan RSA"},
+      {"en": "The symmetric key alone", "id": "Hanya kunci simetris"},
+      {"en": "Both customer managed keys", "id": "Kedua kunci kelolaan pelanggan"},
+      {"en": "Neither of these two keys", "id": "Tidak satu pun"}
     ],
     answer: 1,
-    why: {
-      en: 'AWS KMS automatic rotation does not apply to asymmetric keys or keys with imported key material. To rotate them, create a new KMS key and point the existing KMS alias to the new key ID.',
-      id: 'Rotasi otomatis AWS KMS tidak berlaku untuk asymmetric keys maupun imported key material. Rotasinya harus manual dengan membuat KMS key baru lalu mengarahkan KMS alias ke key baru tersebut.'
-    },
+    why: {"en": "Imported symmetric encryption material supports on-demand rotation with new material. RSA signing keys require manual replacement.", "id": "Material enkripsi simetris impor mendukung rotasi sesuai permintaan dengan material baru. Kunci RSA perlu penggantian manual."},
     wrong: [
-      { en: 'Yearly automatic rotation applies to AWS managed keys, not imported key material or asymmetric keys.', id: 'Rotasi otomatis tahunan berlaku untuk AWS managed keys, bukan imported key material atau asymmetric keys.' },
-      { en: '', id: '' },
-      { en: 'Neither asymmetric keys nor imported key material support KMS automatic key rotation.', id: 'Baik asymmetric keys maupun imported key material sama-sama tidak mendukung rotasi otomatis.' },
-      { en: 'AWS KMS never silently converts customer managed keys into AWS managed keys.', id: 'AWS KMS tidak pernah mengubah customer managed key menjadi AWS managed key secara diam-diam.' }
+      {"en": "Asymmetric keys lack this operation.", "id": "Kunci asimetris tidak mendukungnya."},
+      {"en": "", "id": ""},
+      {"en": "Ownership alone is insufficient.", "id": "Kepemilikan saja tidak cukup."},
+      {"en": "Imported symmetric material is eligible.", "id": "Material simetris impor memenuhi syarat."}
     ],
     keywords: [
-      ['imported their own external key material', 'tidak mendukung auto-rotate KMS', 'Rotasi manual + update KMS alias'],
-      ['asymmetric RSA KMS key', 'tidak mendukung auto-rotate KMS', 'Buat key baru + pindahkan alias']
+      ["imports", "mengimpor", "Material eksternal"],
+      ["on demand", "sesuai permintaan", "Mode rotasi"]
     ],
-    tip: {
-      en: 'Asymmetric KMS keys & imported key material cannot auto-rotate → manual rotation by creating a new key and updating the alias.',
-      id: 'Asymmetric KMS key & imported key material tidak bisa auto-rotate → rotasi manual lewat key baru + pindah alias.'
-    }
+    tip: {"en": "Separate scheduled and on-demand rotation.", "id": "Bedakan rotasi terjadwal dan sesuai permintaan."}
   },
   {
-    id: 'dva-d2-19',
+    id: "dva-d2-19",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A healthcare regulator mandates that sensitive patient files must be encrypted inside the application BEFORE they leave the client server so that Amazon S3 never receives or handles plaintext bytes at any point. Which encryption approach is required?',
-      id: 'Regulator kesehatan mewajibkan file pasien sensitif dienkripsi di dalam aplikasi SEBELUM meninggalkan server klien sehingga Amazon S3 tidak pernah menerima atau memproses byte plaintext sama sekali. Pendekatan enkripsi mana yang wajib dipakai?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html",
+    q: {"en": "A healthcare regulator mandates that sensitive patient files must be encrypted inside the application BEFORE they leave the client server so that Amazon S3 never receives or handles plaintext bytes at any point. Which encryption approach is required?", "id": "Regulator kesehatan mewajibkan file pasien sensitif dienkripsi di dalam aplikasi SEBELUM meninggalkan server klien sehingga Amazon S3 tidak pernah menerima atau memproses byte plaintext sama sekali. Pendekatan enkripsi mana yang wajib dipakai?"},
     options: [
-      { en: 'Server-Side Encryption with Amazon S3 managed keys (SSE-S3)', id: 'Server-Side Encryption dengan kunci terkelola S3 (SSE-S3)' },
-      { en: 'Server-Side Encryption with AWS KMS (SSE-KMS)', id: 'Server-Side Encryption dengan AWS KMS (SSE-KMS)' },
-      { en: 'Client-Side Encryption (e.g., using the AWS Encryption SDK or S3 Encryption Client with KMS) before uploading to S3', id: 'Client-Side Encryption (mis. memakai AWS Encryption SDK atau S3 Encryption Client dengan KMS) sebelum mengunggah ke S3' },
-      { en: 'Enabling S3 Bucket Keys only', id: 'Mengaktifkan S3 Bucket Keys saja' }
+      {"en": "SSE-S3 with HTTPS", "id": "SSE-S3 dengan HTTPS"},
+      {"en": "SSE-KMS with a customer managed key", "id": "SSE-KMS dengan kunci kelolaan pelanggan"},
+      {"en": "Amazon S3 Encryption Client", "id": "Amazon S3 Encryption Client"},
+      {"en": "Dual-layer server-side encryption", "id": "Enkripsi sisi server dua lapis"}
     ],
     answer: 2,
-    why: {
-      en: 'With Client-Side Encryption, the application encrypts data locally before sending it over the network so S3 stores only pre-encrypted ciphertext and never sees plaintext.',
-      id: 'Dengan Client-Side Encryption, aplikasi mengenkripsi data secara lokal sebelum dikirim lewat jaringan sehingga S3 hanya menyimpan ciphertext dan tidak pernah melihat plaintext.'
-    },
+    why: {"en": "Client-side encryption sends ciphertext to S3. TLS alone ends at the service.", "id": "Enkripsi sisi klien mengirim ciphertext ke S3. TLS saja berakhir di layanan."},
     wrong: [
-      { en: 'With SSE-S3, S3 receives the plaintext over TLS and encrypts it on the server side.', id: 'Pada SSE-S3, S3 menerima plaintext (via TLS) lalu mengenkripsinya di sisi server.' },
-      { en: 'With SSE-KMS, encryption happens server-side inside S3 after receiving the payload.', id: 'Pada SSE-KMS, enkripsi tetap terjadi di sisi server S3 setelah payload tiba.' },
-      { en: '', id: '' },
-      { en: 'S3 Bucket Keys reduce KMS API call costs for SSE-KMS and are still server-side encryption.', id: 'S3 Bucket Keys hanya menghemat biaya panggilan API KMS pada SSE-KMS (tetap server-side).' }
+      {"en": "S3 encrypts after receipt.", "id": "S3 mengenkripsi setelah menerima."},
+      {"en": "S3 still processes plaintext.", "id": "S3 tetap memproses data polos."},
+      {"en": "", "id": ""},
+      {"en": "Both layers run server-side.", "id": "Kedua lapisan berjalan di server."}
     ],
     keywords: [
-      ['encrypted inside the application BEFORE they leave', 'enkripsi di sisi klien sebelum kirim ke AWS', 'Client-Side Encryption'],
-      ['S3 never receives or handles plaintext', 'bedakan Client-Side vs Server-Side', 'AWS Encryption SDK / Client-Side Encryption']
+      ["BEFORE", "SEBELUM", "Lokasi enkripsi"],
+      ["plaintext", "plaintext", "Batas data polos"]
     ],
-    tip: {
-      en: 'AWS must never see plaintext → Client-Side Encryption (encrypt locally before upload).',
-      id: 'AWS tidak boleh melihat plaintext → Client-Side Encryption (enkripsi lokal sebelum upload).'
-    }
+    tip: {"en": "Follow the bytes leaving the app.", "id": "Ikuti data yang keluar dari aplikasi."}
   },
   {
-    id: 'dva-d2-20',
+    id: "dva-d2-20",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A security audit requires an Amazon S3 bucket to reject every unencrypted HTTP request so all data in transit is strictly protected by TLS/HTTPS. How should the developer enforce this?',
-      id: 'Audit keamanan mewajibkan bucket Amazon S3 menolak setiap request HTTP tidak terenkripsi agar seluruh data in transit terlindungi ketat oleh TLS/HTTPS. Bagaimana developer menerapkannya?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+    q: {"en": "A security audit requires an Amazon S3 bucket to reject every unencrypted HTTP request so all data in transit is strictly protected by TLS/HTTPS. How should the developer enforce this?", "id": "Audit keamanan mewajibkan bucket Amazon S3 menolak setiap request HTTP tidak terenkripsi agar seluruh data in transit terlindungi ketat oleh TLS/HTTPS. Bagaimana developer menerapkannya?"},
     options: [
-      { en: 'Enable SSE-KMS default encryption on the S3 bucket.', id: 'Aktifkan enkripsi default SSE-KMS pada bucket S3.' },
-      { en: 'Enable S3 Object Lock in Compliance mode.', id: 'Aktifkan S3 Object Lock dalam mode Compliance.' },
-      { en: 'Attach a KMS Key Policy requiring HTTPS.', id: 'Pasang KMS Key Policy yang mewajibkan HTTPS.' },
-      { en: 'Add an S3 bucket policy statement with Effect: Deny for s3:* when the Condition Bool aws:SecureTransport is false.', id: 'Tambahkan pernyataan S3 bucket policy dengan Effect: Deny untuk s3:* ketika Condition Bool aws:SecureTransport bernilai false.' }
+      {"en": "Require SSE-KMS headers on uploads", "id": "Wajibkan header SSE-KMS saat unggah"},
+      {"en": "Allow requests when aws:SecureTransport is true", "id": "Izinkan saat aws:SecureTransport bernilai true"},
+      {"en": "Deny requests when aws:PrincipalOrgID differs", "id": "Tolak jika aws:PrincipalOrgID berbeda"},
+      {"en": "Deny requests when aws:SecureTransport is false", "id": "Tolak jika aws:SecureTransport bernilai false"}
     ],
     answer: 3,
-    why: {
-      en: 'An S3 bucket policy explicitly denying all S3 actions when aws:SecureTransport is false enforces TLS/HTTPS in transit for every caller, overriding any Allow.',
-      id: 'S3 bucket policy dengan Explicit Deny untuk semua aksi S3 saat kondisi aws:SecureTransport bernilai false memaksa seluruh request memakai TLS/HTTPS dan mengalahkan Allow mana pun.'
-    },
+    why: {"en": "A bucket policy can deny insecure transport on the bucket and its objects.", "id": "Bucket policy bisa menolak koneksi tidak aman pada bucket dan objeknya."},
     wrong: [
-      { en: 'SSE-KMS encrypts data at rest on disk, not HTTP traffic in transit.', id: 'SSE-KMS mengenkripsi data at rest di penyimpanan, bukan trafik HTTP in transit.' },
-      { en: 'S3 Object Lock prevents object deletion/overwrite (WORM), not unencrypted HTTP transport.', id: 'S3 Object Lock mencegah penghapusan/penimpaan (WORM), bukan memblokir HTTP.' },
-      { en: 'KMS Key Policies control key API calls, not S3 bucket HTTP requests.', id: 'KMS Key Policy mengatur akses kunci KMS, bukan protokol HTTP ke bucket S3.' },
-      { en: '', id: '' }
+      {"en": "This covers storage encryption.", "id": "Ini mengatur enkripsi penyimpanan."},
+      {"en": "Other allows may still apply.", "id": "Izin lain masih bisa berlaku."},
+      {"en": "This tests membership.", "id": "Ini menguji keanggotaan."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['reject every unencrypted HTTP request', 'paksa enkripsi in transit HTTPS saja di S3', 'Deny aws:SecureTransport = false'],
-      ['data in transit', 'enkripsi saat perjalanan lewat TLS', 'S3 bucket policy Condition aws:SecureTransport']
+      ["reject", "menolak", "Deny eksplisit"],
+      ["in transit", "in transit", "Kondisi transport"]
     ],
-    tip: {
-      en: 'Enforce HTTPS-only on S3 → Bucket Policy: Effect Deny + Condition {"Bool": {"aws:SecureTransport": "false"}}.',
-      id: 'Wajibkan HTTPS-only di S3 → Bucket Policy: Effect Deny + Condition aws:SecureTransport = false.'
-    }
+    tip: {"en": "Check the connection, not the object.", "id": "Periksa koneksi saat permintaan masuk."}
   },
   {
-    id: 'dva-d2-21',
+    id: "dva-d2-21",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'An enterprise builds an internal microservices mesh requiring private X.509 certificates for mutual TLS (mTLS) between internal non-public domains (e.g., payments.corp.internal). Meanwhile, its public API Gateway custom domain needs a publicly trusted TLS certificate with automatic renewal. Which services should be used?',
-      id: 'Sebuah perusahaan membangun mesh microservice internal yang membutuhkan sertifikat X.509 privat untuk mutual TLS (mTLS) antar-domain internal non-publik (mis. payments.corp.internal). Sementara itu, custom domain API Gateway publiknya butuh sertifikat TLS terpercaya publik dengan perpanjangan otomatis. Layanan mana yang harus dipakai?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+    q: {"en": "An enterprise builds an internal microservices mesh requiring private X.509 certificates for mutual TLS (mTLS) between internal non-public domains (e.g., payments.corp.internal). Meanwhile, its public API Gateway custom domain needs a publicly trusted TLS certificate with automatic renewal. Which services should be used?", "id": "Sebuah perusahaan membangun mesh microservice internal yang membutuhkan sertifikat X.509 privat untuk mutual TLS (mTLS) antar-domain internal non-publik (mis. payments.corp.internal). Sementara itu, custom domain API Gateway publiknya butuh sertifikat TLS terpercaya publik dengan perpanjangan otomatis. Layanan mana yang harus dipakai?"},
     options: [
-      { en: 'AWS Private CA for internal private/mTLS certificates, and AWS Certificate Manager (ACM) for the publicly trusted auto-renewed TLS certificate.', id: 'AWS Private CA untuk sertifikat internal/mTLS privat, dan AWS Certificate Manager (ACM) untuk sertifikat TLS publik yang diperpanjang otomatis.' },
-      { en: 'AWS Certificate Manager (ACM) public certificates for both payments.corp.internal and the public domain.', id: 'Sertifikat publik AWS Certificate Manager (ACM) untuk payments.corp.internal maupun domain publik.' },
-      { en: 'AWS KMS asymmetric keys to issue public browser-trusted TLS certificates.', id: 'Asymmetric key AWS KMS untuk menerbitkan sertifikat TLS terpercaya browser publik.' },
-      { en: 'AWS Secrets Manager to act as a public Certificate Authority.', id: 'AWS Secrets Manager sebagai Certificate Authority publik.' }
+      {"en": "AWS Private CA internally and ACM public certificates externally", "id": "AWS Private CA di dalam dan sertifikat publik ACM di luar"},
+      {"en": "AWS Private CA internally and imported public certificates externally", "id": "AWS Private CA di dalam dan sertifikat publik impor di luar"},
+      {"en": "Private certificates issued by AWS Private CA for both", "id": "Sertifikat privat AWS Private CA untuk keduanya"},
+      {"en": "Public certificates issued by ACM for both domains", "id": "Sertifikat publik ACM untuk kedua domain"}
     ],
     answer: 0,
-    why: {
-      en: 'AWS Private CA acts as a managed private PKI for internal/non-public domains and mTLS client/server certificates, while ACM provisions and auto-renews free publicly trusted TLS certificates for public domains on ALB, CloudFront, and API Gateway.',
-      id: 'AWS Private CA berperan sebagai PKI privat terkelola untuk domain internal dan sertifikat mTLS, sedangkan ACM menerbitkan dan memperpanjang otomatis sertifikat TLS publik untuk ALB, CloudFront, dan API Gateway.'
-    },
+    why: {"en": "AWS Private CA issues internal certificates. An eligible ACM public certificate in use supports managed renewal.", "id": "AWS Private CA menerbitkan sertifikat internal. Sertifikat publik ACM yang memenuhi syarat dan dipakai mendukung perpanjangan terkelola."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'Public ACM certificates cannot be issued for non-public internal domains like .internal.', id: 'Sertifikat publik ACM tidak dapat diterbitkan untuk domain internal non-publik seperti .internal.' },
-      { en: 'AWS KMS manages cryptographic keys and does not act as a public X.509 Certificate Authority.', id: 'AWS KMS mengelola kunci kriptografi, bukan Certificate Authority X.509 publik.' },
-      { en: 'Secrets Manager stores secrets and is not a Certificate Authority.', id: 'Secrets Manager menyimpan rahasia dan bukan Certificate Authority.' }
+      {"en": "", "id": ""},
+      {"en": "Imported certificates require external renewal.", "id": "Sertifikat impor perlu diperpanjang dari luar."},
+      {"en": "Public clients lack the private trust root.", "id": "Klien publik tidak memercayai root privat."},
+      {"en": "The internal name lacks public validation.", "id": "Nama internal tidak bisa divalidasi publik."}
     ],
     keywords: [
-      ['private X.509 certificates for mutual TLS (mTLS)', 'PKI internal / domain non-publik', 'AWS Private CA'],
-      ['publicly trusted TLS certificate with automatic renewal', 'sertifikat TLS publik auto-renew', 'AWS Certificate Manager (ACM)']
+      ["internal", "internal", "Kepercayaan privat"],
+      ["publicly trusted", "terpercaya publik", "Kepercayaan browser"]
     ],
-    tip: {
-      en: 'Public TLS auto-renew → ACM. Internal private PKI / mTLS / .internal domains → AWS Private CA.',
-      id: 'TLS publik auto-renew → ACM. PKI privat internal / mTLS / domain .internal → AWS Private CA.'
-    }
+    tip: {"en": "Check the trust chain at each endpoint.", "id": "Periksa rantai kepercayaan tiap endpoint."}
   },
   {
-    id: 'dva-d2-22',
+    id: "dva-d2-22",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A developer creates a custom domain name for an Edge-Optimized Amazon API Gateway REST API (which uses an AWS-managed CloudFront distribution) in the ap-southeast-1 Region. However, the ACM TLS certificate created in ap-southeast-1 does not appear in the dropdown. Why?',
-      id: 'Seorang developer membuat custom domain name untuk Edge-Optimized Amazon API Gateway REST API (yang memakai distribusi CloudFront terkelola AWS) di Region ap-southeast-1. Namun sertifikat TLS ACM yang dibuat di ap-southeast-1 tidak muncul di daftar pilihan. Mengapa?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-edge-optimized-custom-domain-name.html",
+    q: {"en": "A developer creates a custom domain name for an Edge-Optimized Amazon API Gateway REST API (which uses an AWS-managed CloudFront distribution) in the ap-southeast-1 Region. However, the ACM TLS certificate created in ap-southeast-1 does not appear in the dropdown. Why?", "id": "Seorang developer membuat custom domain name untuk Edge-Optimized Amazon API Gateway REST API (yang memakai distribusi CloudFront terkelola AWS) di Region ap-southeast-1. Namun sertifikat TLS ACM yang dibuat di ap-southeast-1 tidak muncul di daftar pilihan. Mengapa?"},
     options: [
-      { en: 'API Gateway custom domains require AWS Private CA certificates instead of ACM.', id: 'Custom domain API Gateway wajib memakai sertifikat AWS Private CA, bukan ACM.' },
-      { en: 'ACM certificates for Edge-Optimized API Gateway endpoints (and Amazon CloudFront) MUST be requested or imported in the us-east-1 (N. Virginia) Region (whereas Regional endpoints use the same Region).', id: 'Sertifikat ACM untuk Edge-Optimized API Gateway (dan Amazon CloudFront) WAJIB dibuat atau diimpor di Region us-east-1 (N. Virginia), sedangkan Regional endpoint memakai Region yang sama.' },
-      { en: 'ACM certificates only work after waiting 7 days from DNS validation.', id: 'Sertifikat ACM baru bisa dipakai setelah menunggu 7 hari sejak DNS validation.' },
-      { en: 'API Gateway does not support HTTPS on custom domain names.', id: 'API Gateway tidak mendukung HTTPS pada custom domain names.' }
+      {"en": "It must be in ap-northeast-1", "id": "Harus di ap-northeast-1"},
+      {"en": "It must be in us-east-1", "id": "Harus di us-east-1"},
+      {"en": "It must be in us-west-2", "id": "Harus di us-west-2"},
+      {"en": "It must be imported into ap-southeast-1", "id": "Harus diimpor ke ap-southeast-1"}
     ],
     answer: 1,
-    why: {
-      en: 'Because Edge-Optimized API Gateway endpoints sit behind CloudFront, their ACM TLS certificates MUST reside in us-east-1. For Regional API Gateway endpoints, the ACM certificate must be in the same Region as the API.',
-      id: 'Karena Edge-Optimized API Gateway menggunakan CloudFront, sertifikat ACM-nya WAJIB berada di Region us-east-1. Untuk Regional API Gateway, sertifikat ACM harus di Region yang sama dengan API.'
-    },
+    why: {"en": "The managed CloudFront distribution requires the viewer certificate in Northern Virginia even when the API runs elsewhere.", "id": "Distribusi CloudFront terkelola perlu sertifikat klien di Virginia Utara walau API berjalan di tempat lain."},
     wrong: [
-      { en: 'Public custom domains use standard public ACM certificates, not AWS Private CA.', id: 'Custom domain publik memakai sertifikat ACM publik standar, bukan AWS Private CA.' },
-      { en: '', id: '' },
-      { en: 'DNS-validated ACM certificates usually issue within minutes, not 7 days.', id: 'Sertifikat ACM dengan DNS validation biasanya terbit dalam hitungan menit.' },
-      { en: 'API Gateway requires HTTPS on custom domains.', id: 'API Gateway justru mewajibkan HTTPS pada custom domains.' }
+      {"en": "Nearby Regions do not qualify.", "id": "Region terdekat tidak berlaku."},
+      {"en": "", "id": ""},
+      {"en": "Oregon is not the edge certificate Region.", "id": "Oregon bukan Region sertifikat edge."},
+      {"en": "Importing locally changes no Region.", "id": "Impor lokal tidak mengubah Region."}
     ],
     keywords: [
-      ['Edge-Optimized Amazon API Gateway', 'menggunakan CloudFront di balik layar', 'Sertifikat ACM wajib di us-east-1'],
-      ['does not appear in the dropdown', 'Region sertifikat salah', 'Buat/impor sertifikat ACM di us-east-1']
+      ["Edge-Optimized", "Edge-Optimized", "Distribusi global"],
+      ["ap-southeast-1", "ap-southeast-1", "Region API"]
     ],
-    tip: {
-      en: 'ACM cert for CloudFront or Edge-Optimized API Gateway → MUST be in us-east-1. Regional API GW → same Region.',
-      id: 'Sertifikat ACM untuk CloudFront / Edge-Optimized API GW → WAJIB di us-east-1. Regional API GW → Region sama.'
-    }
+    tip: {"en": "Locate the certificate for the edge.", "id": "Cari lokasi sertifikat edge."}
   },
   {
-    id: 'dva-d2-23',
+    id: "dva-d2-23",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A team uses AWS managed keys (e.g., aws/s3, aws/dynamodb) for encrypting dev resources and asks how often AWS rotates them and whether developers can disable their rotation. What is correct?',
-      id: 'Sebuah tim memakai AWS managed keys (mis. aws/s3, aws/dynamodb) untuk mengenkripsi resource dev dan bertanya seberapa sering AWS merotasinya serta apakah developer bisa mematikan rotasinya. Mana yang benar?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    q: {"en": "A team uses AWS managed keys (e.g., aws/s3, aws/dynamodb) for encrypting dev resources and asks how often AWS rotates them and whether developers can disable their rotation. What is correct?", "id": "Sebuah tim memakai AWS managed keys (mis. aws/s3, aws/dynamodb) untuk mengenkripsi resource dev dan bertanya seberapa sering AWS merotasinya serta apakah developer bisa mematikan rotasinya. Mana yang benar?"},
     options: [
-      { en: 'AWS managed keys rotate every 30 days and developers can disable rotation in the console.', id: 'AWS managed keys berotasi tiap 30 hari dan developer bisa mematikan rotasinya di konsol.' },
-      { en: 'AWS managed keys never rotate unless manually replaced.', id: 'AWS managed keys tidak pernah berotasi kecuali diganti manual.' },
-      { en: 'AWS managed keys automatically rotate once every year, and their rotation schedule cannot be disabled or modified.', id: 'AWS managed keys otomatis berotasi setiap tahun, dan jadwal rotasinya tidak dapat dimatikan maupun diubah.' },
-      { en: 'AWS managed keys support custom rotation between 90 and 2,560 days.', id: 'AWS managed keys mendukung rotasi kustom antara 90 hingga 2.560 hari.' }
+      {"en": "Annual, with an opt-out", "id": "Tahunan, bisa dimatikan"},
+      {"en": "On demand by the account owner", "id": "Sesuai permintaan pemilik akun"},
+      {"en": "Annual, controlled by AWS", "id": "Tahunan, dikendalikan AWS"},
+      {"en": "Configurable by the key user", "id": "Bisa diatur pengguna kunci"}
     ],
     answer: 2,
-    why: {
-      en: 'AWS managed keys are rotated automatically by AWS once every year (365 days), and customers cannot disable or customize that rotation period (custom 90–2,560 day rotation is for symmetric customer managed keys).',
-      id: 'AWS managed keys dirotasi otomatis oleh AWS setiap tahun, dan pengguna tidak bisa mematikan maupun mengubah periodenya (rotasi kustom 90–2.560 hari hanya untuk symmetric customer managed keys).'
-    },
+    why: {"en": "AWS rotates AWS managed keys approximately annually and controls the schedule.", "id": "AWS merotasi kunci kelolaan AWS sekitar setahun sekali dan mengatur jadwalnya."},
     wrong: [
-      { en: 'AWS managed keys rotate yearly and cannot have rotation disabled.', id: 'AWS managed keys berotasi tahunan dan rotasinya tidak dapat dimatikan.' },
-      { en: 'AWS managed keys do rotate automatically every year.', id: 'AWS managed keys selalu berotasi otomatis setiap tahun.' },
-      { en: '', id: '' },
-      { en: 'Configurable 90–2,560 day rotation applies to symmetric customer managed keys, not AWS managed keys.', id: 'Periode kustom 90–2.560 hari berlaku untuk symmetric customer managed keys, bukan AWS managed keys.' }
+      {"en": "Customers cannot disable it.", "id": "Pelanggan tidak bisa mematikannya."},
+      {"en": "The account owner lacks this control.", "id": "Pemilik akun tidak punya kontrol itu."},
+      {"en": "", "id": ""},
+      {"en": "Users cannot choose the interval.", "id": "Pengguna tidak bisa memilih interval."}
     ],
     keywords: [
-      ['AWS managed keys', 'kunci bawaan layanan (aws/s3, aws/dynamodb)', 'Rotasi otomatis tiap tahun'],
-      ['whether developers can disable', 'tidak dapat dimatikan/diubah', 'Kontrol rotasi penuh hanya di customer managed keys']
+      ["AWS managed keys", "AWS managed keys", "Jadwal milik AWS"],
+      ["disable", "mematikan", "Kontrol pelanggan"]
     ],
-    tip: {
-      en: 'AWS managed KMS keys = automatic yearly rotation (cannot disable/change). Symmetric CMK = optional 90–2,560 days.',
-      id: 'AWS managed KMS keys = rotasi otomatis tahunan (tidak bisa diubah). Symmetric CMK = opsional 90–2.560 hari.'
-    }
+    tip: {"en": "Identify who manages rotation.", "id": "Kenali pengelola rotasi."}
   },
   {
-    id: 'dva-d2-24',
+    id: "dva-d2-24",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'Developers frequently need interactive shell access to private EC2 development instances for debugging. Management wants to eliminate managing SSH keys, bastion hosts, and inbound TCP port 22 rules altogether while logging every session command. Which AWS capability solves this?',
-      id: 'Developer sering butuh akses shell interaktif ke instance EC2 development privat untuk debugging. Manajemen ingin menghilangkan pengelolaan kunci SSH, bastion host, dan aturan inbound port 22 sepenuhnya sekaligus mencatat setiap perintah sesi. Kemampuan AWS mana yang menyelesaikan ini?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html",
+    q: {"en": "A developer asks Amazon EC2 to generate an SSH key pair for a Linux development instance. The developer plans to connect from a local OpenSSH client and needs to retain the credential returned at creation. What should the developer save securely?", "id": "Developer meminta Amazon EC2 membuat pasangan kunci SSH untuk instance Linux development. Developer akan terhubung dari klien OpenSSH lokal dan perlu menyimpan kredensial yang dikembalikan saat pembuatan. Apa yang harus disimpan dengan aman?"},
     options: [
-      { en: 'Generate shared SSH key pairs with ssh-keygen and commit the private key to Git.', id: 'Buat pasangan kunci SSH bersama dengan ssh-keygen dan commit private key ke Git.' },
-      { en: 'Open TCP port 22 to 0.0.0.0/0 in the EC2 Security Group.', id: 'Buka port TCP 22 ke 0.0.0.0/0 di Security Group EC2.' },
-      { en: 'Assign Elastic IP addresses to all private EC2 instances.', id: 'Pasang alamat Elastic IP ke semua instance EC2 privat.' },
-      { en: 'Use AWS Systems Manager Session Manager with an IAM instance profile (AmazonSSMManagedInstanceCore) and CloudWatch/S3 session logging.', id: 'Gunakan AWS Systems Manager Session Manager dengan IAM instance profile (AmazonSSMManagedInstanceCore) dan pencatatan sesi ke CloudWatch/S3.' }
+      {"en": "The key pair ID", "id": "ID pasangan kunci"},
+      {"en": "The public key fingerprint", "id": "Sidik jari kunci publik"},
+      {"en": "The public key material", "id": "Material kunci publik"},
+      {"en": "The private key material", "id": "Material kunci privat"}
     ],
     answer: 3,
-    why: {
-      en: 'AWS Systems Manager Session Manager provides browser/CLI interactive shell access to private EC2 instances controlled by IAM, with zero SSH keys, zero bastion hosts, zero open port 22, and built-in session audit logging to CloudWatch Logs or S3.',
-      id: 'AWS Systems Manager Session Manager memberi akses shell interaktif ke EC2 privat yang diatur IAM tanpa SSH key, tanpa bastion host, tanpa membuka port 22, serta lengkap dengan log sesi ke CloudWatch/S3.'
-    },
+    why: {"en": "EC2 returns private material at creation. Keep it protected and restrict local file permissions.", "id": "EC2 memberi material privat saat pembuatan. Lindungi dan batasi izin file lokal."},
     wrong: [
-      { en: 'Sharing and committing SSH private keys to Git is a critical security flaw.', id: 'Membagikan dan meng-commit private key SSH ke Git adalah celah keamanan fatal.' },
-      { en: 'Opening port 22 to the entire internet exposes instances to brute-force attacks and keeps SSH key management.', id: 'Membuka port 22 ke seluruh internet mengundang serangan brute-force.' },
-      { en: 'Assigning Elastic IPs exposes private instances publicly and still requires SSH keys.', id: 'Memberi Elastic IP mengekspos instance privat ke publik dan tetap butuh kunci SSH.' },
-      { en: '', id: '' }
+      {"en": "It identifies the resource.", "id": "Hanya penanda resource."},
+      {"en": "It verifies identity.", "id": "Untuk memeriksa identitas."},
+      {"en": "The instance uses it to verify signatures.", "id": "Instance memakainya untuk verifikasi."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['eliminate managing SSH keys, bastion hosts, and inbound TCP port 22', 'akses shell aman tanpa SSH/port 22', 'AWS Systems Manager Session Manager'],
-      ['logging every session command', 'audit sesi ke CloudWatch Logs / S3', 'SSM Session Manager']
+      ["generate", "membuat", "EC2 pembuat"],
+      ["local OpenSSH", "OpenSSH lokal", "Kunci sisi klien"]
     ],
-    tip: {
-      en: 'Shell access to private EC2 without SSH keys, bastion hosts, or port 22 → SSM Session Manager.',
-      id: 'Akses shell ke EC2 privat tanpa SSH key, bastion, atau port 22 → SSM Session Manager.'
-    }
+    tip: {"en": "Keep the private half on the client.", "id": "Simpan bagian privat di klien."}
   },
   {
-    id: 'dva-d2-25',
+    id: "dva-d2-25",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A developer encrypts a 2 KB API token directly using kms:Encrypt with a KMS customer managed key and specifies an EncryptionContext of {"service":"billing","env":"prod"}. Later, another function calls kms:Decrypt on the ciphertext WITHOUT passing that exact EncryptionContext. What happens?',
-      id: 'Seorang developer mengenkripsi API token 2 KB secara langsung memakai kms:Encrypt dengan customer managed key KMS dan menyertakan EncryptionContext {"service":"billing","env":"prod"}. Kemudian fungsi lain memanggil kms:Decrypt pada ciphertext TANPA menyertakan EncryptionContext yang persis sama. Apa yang terjadi?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html",
+    q: {"en": "A developer encrypts a 2 KB API token directly using kms:Encrypt with a KMS customer managed key and specifies an EncryptionContext of {\"service\":\"billing\",\"env\":\"prod\"}. Later, another function calls kms:Decrypt on the ciphertext WITHOUT passing that exact EncryptionContext. What happens?", "id": "Seorang developer mengenkripsi API token 2 KB secara langsung memakai kms:Encrypt dengan customer managed key KMS dan menyertakan EncryptionContext {\"service\":\"billing\",\"env\":\"prod\"}. Kemudian fungsi lain memanggil kms:Decrypt pada ciphertext TANPA menyertakan EncryptionContext yang persis sama. Apa yang terjadi?"},
     options: [
-      { en: 'kms:Decrypt fails with InvalidCiphertextException because the exact same EncryptionContext (additional authenticated data) must be provided to decrypt.', id: 'kms:Decrypt gagal dengan InvalidCiphertextException karena EncryptionContext (additional authenticated data) yang persis sama wajib diberikan saat dekripsi.' },
-      { en: 'kms:Decrypt succeeds because EncryptionContext is purely an optional log tag.', id: 'kms:Decrypt berhasil karena EncryptionContext hanyalah tag log opsional.' },
-      { en: 'kms:Decrypt returns the plaintext masked with asterisks.', id: 'kms:Decrypt mengembalikan plaintext yang disamarkan dengan tanda bintang.' },
-      { en: 'AWS KMS automatically rotates the key and retries decryption.', id: 'AWS KMS otomatis merotasi kunci dan mencoba dekripsi ulang.' }
+      {"en": "InvalidCiphertextException", "id": "InvalidCiphertextException"},
+      {"en": "DisabledException", "id": "DisabledException"},
+      {"en": "NotFoundException", "id": "NotFoundException"},
+      {"en": "KeyUnavailableException", "id": "KeyUnavailableException"}
     ],
     answer: 0,
-    why: {
-      en: 'In AWS KMS, EncryptionContext is cryptographically bound as Additional Authenticated Data (AAD). If kms:Decrypt does not supply the exact same key-value pairs (order-independent), decryption fails with InvalidCiphertextException.',
-      id: 'Di AWS KMS, EncryptionContext terikat secara kriptografis sebagai Additional Authenticated Data (AAD). Jika kms:Decrypt tidak mengirim pasangan key-value yang sama persis, dekripsi gagal dengan InvalidCiphertextException.'
-    },
+    why: {"en": "Symmetric decryption authenticates the original context. A mismatch fails even for authorized callers.", "id": "Dekripsi simetris memeriksa konteks asli. Ketidakcocokan tetap gagal meski pemanggil berizin."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'Although EncryptionContext appears in CloudTrail logs, it is cryptographically checked during Decrypt, not just a passive label.', id: 'Meski muncul di log CloudTrail, EncryptionContext benar-benar diverifikasi kriptografis saat dekripsi.' },
-      { en: 'KMS does not return masked plaintext on context mismatch; it fails the call.', id: 'KMS tidak mengembalikan teks tersamar; panggilan langsung gagal.' },
-      { en: 'Key rotation has nothing to do with an EncryptionContext mismatch.', id: 'Rotasi kunci tidak ada kaitannya dengan ketidakcocokan EncryptionContext.' }
+      {"en": "", "id": ""},
+      {"en": "This concerns key state.", "id": "Terkait status kunci."},
+      {"en": "This concerns missing resources.", "id": "Terkait resource yang tidak ditemukan."},
+      {"en": "This signals key unavailability.", "id": "Menandakan kunci tidak tersedia."}
     ],
     keywords: [
-      ['EncryptionContext', 'Additional Authenticated Data (AAD) di KMS', 'Wajib sama persis saat Decrypt'],
-      ['WITHOUT passing that exact EncryptionContext', 'dekripsi pasti gagal', 'InvalidCiphertextException']
+      ["EncryptionContext", "EncryptionContext", "Data terautentikasi"],
+      ["WITHOUT", "TANPA", "Konteks hilang"]
     ],
-    tip: {
-      en: 'KMS EncryptionContext = Additional Authenticated Data (AAD): exact same key-value map MUST be passed to kms:Decrypt (also great for multi-tenant checks!).',
-      id: 'KMS EncryptionContext = AAD: pasangan key-value yang sama persis WAJIB dikirim saat kms:Decrypt!'
-    }
+    tip: {"en": "Replay the exact context.", "id": "Sertakan kembali konteks yang persis sama."}
   },
   {
-    id: 'dva-d2-26',
+    id: "dva-d2-26",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A security policy requires that all data stored on Amazon EBS volumes, Amazon RDS instances, and Amazon DynamoDB tables be encrypted at rest using keys where the company controls key policies and audit logs in CloudTrail. Which AWS service provides this centralized key management?',
-      id: 'Kebijakan keamanan mewajibkan semua data yang tersimpan di volume Amazon EBS, instance Amazon RDS, dan tabel Amazon DynamoDB dienkripsi at rest memakai kunci di mana perusahaan mengendalikan key policy serta jejak audit di CloudTrail. Layanan AWS mana yang menyediakan manajemen kunci terpusat ini?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+    q: {"en": "A security policy requires that all data stored on Amazon EBS volumes, Amazon RDS instances, and Amazon DynamoDB tables be encrypted at rest using keys where the company controls key policies and audit logs in CloudTrail. Which AWS service provides this centralized key management?", "id": "Kebijakan keamanan mewajibkan semua data yang tersimpan di volume Amazon EBS, instance Amazon RDS, dan tabel Amazon DynamoDB dienkripsi at rest memakai kunci di mana perusahaan mengendalikan key policy serta jejak audit di CloudTrail. Layanan AWS mana yang menyediakan manajemen kunci terpusat ini?"},
     options: [
-      { en: 'AWS WAF', id: 'AWS WAF' },
-      { en: 'AWS Key Management Service (AWS KMS) with Customer Managed Keys (CMKs)', id: 'AWS Key Management Service (AWS KMS) dengan Customer Managed Keys (CMKs)' },
-      { en: 'AWS Certificate Manager (ACM)', id: 'AWS Certificate Manager (ACM)' },
-      { en: 'Amazon Cognito', id: 'Amazon Cognito' }
+      {"en": "AWS managed KMS keys", "id": "Kunci KMS kelolaan AWS"},
+      {"en": "Customer managed KMS keys", "id": "Kunci KMS kelolaan pelanggan"},
+      {"en": "AWS owned encryption keys", "id": "Kunci enkripsi milik AWS"},
+      {"en": "Application-managed data keys", "id": "Data key kelolaan aplikasi"}
     ],
     answer: 1,
-    why: {
-      en: 'AWS KMS Customer Managed Keys integrate natively across EBS, RDS, DynamoDB, S3, SQS, and Lambda while giving the organization full control over Key Policies, rotation, and CloudTrail usage audit logs.',
-      id: 'AWS KMS Customer Managed Keys terintegrasi native ke EBS, RDS, DynamoDB, S3, SQS, dan Lambda sekaligus memberi kendali penuh atas Key Policy, rotasi, dan audit pemakaian di CloudTrail.'
-    },
+    why: {"en": "Customer managed KMS keys let the company edit key policies and inspect usage through CloudTrail.", "id": "Kunci KMS kelolaan pelanggan memungkinkan perusahaan mengubah key policy dan memeriksa penggunaan lewat CloudTrail."},
     wrong: [
-      { en: 'AWS WAF is a Layer 7 web firewall, not an encryption key management service.', id: 'AWS WAF adalah firewall web Layer 7, bukan layanan manajemen kunci enkripsi.' },
-      { en: '', id: '' },
-      { en: 'ACM manages TLS certificates for data in transit, not encryption at rest for EBS/RDS/DynamoDB.', id: 'ACM mengelola sertifikat TLS in transit, bukan enkripsi at rest EBS/RDS/DynamoDB.' },
-      { en: 'Cognito handles user authentication and federation, not encryption at rest key management.', id: 'Cognito menangani autentikasi user, bukan manajemen kunci enkripsi at rest.' }
+      {"en": "AWS sets their policies.", "id": "Kebijakannya ditentukan AWS."},
+      {"en": "", "id": ""},
+      {"en": "These sit outside the customer account.", "id": "Kunci berada di luar akun pelanggan."},
+      {"en": "These lack independent KMS key policies.", "id": "Tidak punya key policy KMS sendiri."}
     ],
     keywords: [
-      ['encrypted at rest', 'enkripsi EBS/RDS/DynamoDB di penyimpanan', 'AWS KMS'],
-      ['controls key policies and audit logs in CloudTrail', 'kendali penuh kebijakan & audit kunci', 'KMS Customer Managed Keys (CMKs)']
+      ["key policies", "key policy", "Kendali pelanggan"],
+      ["CloudTrail", "CloudTrail", "Jejak audit"]
     ],
-    tip: {
-      en: 'Control key policies, rotation, and CloudTrail audit for at-rest encryption → AWS KMS Customer Managed Keys.',
-      id: 'Kontrol key policy, rotasi, dan audit CloudTrail untuk enkripsi at rest → AWS KMS Customer Managed Keys.'
-    }
+    tip: {"en": "Check who edits policy.", "id": "Periksa siapa yang mengubah kebijakan."}
   },
   {
-    id: 'dva-d2-27',
+    id: "dva-d2-27",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'An application connects to an Amazon Aurora PostgreSQL database and must store database credentials securely with built-in automatic password rotation every 30 days without downtime or manual scripting. Which AWS service should the developer choose?',
-      id: 'Sebuah aplikasi terhubung ke database Amazon Aurora PostgreSQL dan harus menyimpan kredensial database dengan aman dilengkapi rotasi password otomatis bawaan setiap 30 hari tanpa downtime atau skrip manual. Layanan AWS mana yang harus dipilih developer?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html",
+    q: {"en": "A database administrator wants Amazon Aurora to manage its master user password. An operations tool must retrieve the current value through an AWS API. The password must change automatically on a schedule without a custom Lambda function. Which integration meets these requirements?", "id": "Admin database ingin Amazon Aurora mengelola password master. Alat operasional perlu mengambil nilai terkini lewat API AWS. Password harus berubah otomatis sesuai jadwal tanpa fungsi Lambda kustom. Integrasi mana yang sesuai?"},
     options: [
-      { en: 'AWS Systems Manager Parameter Store (Standard String)', id: 'AWS Systems Manager Parameter Store (Standard String)' },
-      { en: 'AWS Lambda environment variables in plain text', id: 'AWS Lambda environment variables dalam bentuk teks biasa' },
-      { en: 'AWS Secrets Manager with automatic rotation enabled', id: 'AWS Secrets Manager dengan rotasi otomatis aktif' },
-      { en: 'Amazon S3 with SSE-S3 encryption', id: 'Amazon S3 dengan enkripsi SSE-S3' }
+      {"en": "Parameter Store expiration policies", "id": "Kebijakan kedaluwarsa Parameter Store"},
+      {"en": "KMS automatic key rotation", "id": "Rotasi kunci otomatis KMS"},
+      {"en": "Secrets Manager managed rotation", "id": "Rotasi terkelola Secrets Manager"},
+      {"en": "IAM database authentication", "id": "Autentikasi database IAM"}
     ],
     answer: 2,
-    why: {
-      en: 'AWS Secrets Manager provides native, built-in automatic credential rotation for Amazon Aurora, RDS, Redshift, and DocumentDB using managed Lambda rotation functions.',
-      id: 'AWS Secrets Manager menyediakan rotasi kredensial otomatis bawaan secara native untuk Amazon Aurora, RDS, Redshift, dan DocumentDB memakai fungsi Lambda rotasi terkelola.'
-    },
+    why: {"en": "Aurora integrates with Secrets Manager for managed master password rotation and retrieval.", "id": "Aurora terintegrasi dengan Secrets Manager untuk rotasi terkelola dan pengambilan password master."},
     wrong: [
-      { en: 'SSM Parameter Store does not have native built-in automatic DB credential rotation (and Standard String is unencrypted).', id: 'SSM Parameter Store tidak memiliki rotasi otomatis bawaan untuk password DB (dan Standard String tidak terenkripsi).' },
-      { en: 'Plain-text Lambda environment variables have no rotation and expose secrets in console/deployment configs.', id: 'Environment variables teks biasa tidak punya rotasi dan membocorkan password di konsol.' },
-      { en: '', id: '' },
-      { en: 'Amazon S3 does not provide automatic database password rotation.', id: 'Amazon S3 tidak menyediakan fitur rotasi password database otomatis.' }
+      {"en": "Expiry does not update Aurora.", "id": "Kedaluwarsa tidak memperbarui Aurora."},
+      {"en": "Key material changes, not passwords.", "id": "Material kunci berubah, password tetap."},
+      {"en": "", "id": ""},
+      {"en": "Tokens do not rotate master passwords.", "id": "Token tidak merotasi password master."}
     ],
     keywords: [
-      ['Amazon Aurora PostgreSQL', 'integrasi rotasi DB native', 'AWS Secrets Manager'],
-      ['built-in automatic password rotation every 30 days', 'rotasi rahasia otomatis bawaan', 'AWS Secrets Manager']
+      ["master user", "master", "Kredensial utama"],
+      ["automatically", "otomatis", "Rotasi terkelola"]
     ],
-    tip: {
-      en: 'Need automatic secret rotation (especially RDS/Aurora/Redshift) → AWS Secrets Manager. Low-cost config/secrets without built-in rotation → Parameter Store SecureString.',
-      id: 'Butuh rotasi secret otomatis (terutama RDS/Aurora) → AWS Secrets Manager. Config/secret hemat tanpa rotasi bawaan → Parameter Store SecureString.'
-    }
+    tip: {"en": "Check which service updates the database.", "id": "Cari layanan yang memperbarui database."}
   },
   {
-    id: 'dva-d2-28',
+    id: "dva-d2-28",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A startup wants to store 40 hierarchical application configuration values (such as /prod/orders/timeout and encrypted API keys) encrypted with KMS at the LOWEST possible cost. Automatic credential rotation is NOT required. Which AWS service is the BEST choice?',
-      id: 'Sebuah startup ingin menyimpan 40 nilai konfigurasi aplikasi hierarkis (seperti /prod/orders/timeout dan API key terenkripsi) yang dienkripsi KMS dengan biaya SERENDAH mungkin. Rotasi kredensial otomatis TIDAK dibutuhkan. Layanan AWS mana yang menjadi pilihan TERBAIK?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html",
+    q: {"en": "A startup stores configuration under hierarchical paths such as /prod/orders/timeout. The team also needs a small API token stored under the same hierarchy, protected by AWS KMS. It uses Systems Manager Parameter Store and needs no automatic rotation. Which parameter type should hold the token?", "id": "Startup menyimpan konfigurasi di jalur bertingkat seperti /prod/orders/timeout. Tim juga perlu menyimpan token API kecil dalam hierarki yang sama dengan perlindungan AWS KMS. Tim memakai Systems Manager Parameter Store tanpa rotasi otomatis. Jenis parameter mana untuk token?"},
     options: [
-      { en: 'AWS Secrets Manager for all 40 parameters', id: 'AWS Secrets Manager untuk seluruh 40 parameter' },
-      { en: 'Amazon DynamoDB Global Tables', id: 'Amazon DynamoDB Global Tables' },
-      { en: 'AWS CloudHSM dedicated cluster', id: 'Cluster dedicated AWS CloudHSM' },
-      { en: 'AWS Systems Manager Parameter Store using SecureString parameters (with KMS)', id: 'AWS Systems Manager Parameter Store memakai parameter SecureString (dengan KMS)' }
+      {"en": "Standard String", "id": "Standard String"},
+      {"en": "Advanced String", "id": "Advanced String"},
+      {"en": "Standard StringList", "id": "Standard StringList"},
+      {"en": "Standard SecureString", "id": "Standard SecureString"}
     ],
     answer: 3,
-    why: {
-      en: 'SSM Parameter Store Standard tier supports hierarchical paths (/prod/orders/...) and KMS-encrypted SecureString parameters with no per-secret monthly fee, making it much cheaper than Secrets Manager when built-in rotation is unnecessary.',
-      id: 'SSM Parameter Store Standard tier mendukung path hierarkis (/prod/orders/...) dan parameter SecureString terenkripsi KMS tanpa biaya bulanan per secret, jauh lebih hemat daripada Secrets Manager saat rotasi otomatis tidak diperlukan.'
-    },
+    why: {"en": "SecureString encrypts the parameter value with KMS at either tier.", "id": "SecureString mengenkripsi nilai parameter lewat KMS di kedua tier."},
     wrong: [
-      { en: 'Secrets Manager charges a monthly fee per secret, making it significantly more expensive for 40 simple config parameters without rotation.', id: 'Secrets Manager menarik biaya bulanan per secret sehingga jauh lebih mahal untuk 40 konfigurasi sederhana tanpa rotasi.' },
-      { en: 'DynamoDB Global Tables add database management and replication cost where Parameter Store is purpose-built and free at standard tier.', id: 'DynamoDB Global Tables menambah biaya dan pengelolaan yang tidak perlu untuk konfigurasi aplikasi.' },
-      { en: 'CloudHSM is an expensive dedicated hardware appliance, overkill for app config parameters.', id: 'CloudHSM adalah perangkat keras HSM mahal yang jauh berlebihan untuk parameter konfigurasi.' },
-      { en: '', id: '' }
+      {"en": "Plain string values lack this protection.", "id": "String biasa tidak punya perlindungan ini."},
+      {"en": "Tier alone does not encrypt.", "id": "Tier saja tidak mengenkripsi."},
+      {"en": "This stores a list of plaintext values.", "id": "Berisi daftar nilai polos."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['hierarchical application configuration', 'path /prod/orders/timeout', 'SSM Parameter Store'],
-      ['LOWEST possible cost', 'tanpa biaya bulanan per secret + tanpa rotasi otomatis', 'Parameter Store SecureString (KMS)']
+      ["hierarchical", "bertingkat", "Jalur parameter"],
+      ["AWS KMS", "AWS KMS", "Enkripsi"]
     ],
-    tip: {
-      en: 'Hierarchical config + KMS SecureString + lowest cost + no rotation → SSM Parameter Store.',
-      id: 'Config hierarkis + KMS SecureString + termurah + tanpa rotasi → SSM Parameter Store.'
-    }
+    tip: {"en": "Tier and type are separate.", "id": "Tier dan tipe berbeda."}
   },
   {
-    id: 'dva-d2-29',
+    id: "dva-d2-29",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A developer stores a third-party webhook secret in an AWS Lambda environment variable (total env vars well under 4 KB). By default AWS encrypts environment variables at rest, but the security team also requires that developers viewing the Lambda console cannot see the plaintext value before deployment or in configuration snapshots. What should the developer use?',
-      id: 'Seorang developer menyimpan rahasia webhook pihak ketiga di environment variable AWS Lambda (total env vars jauh di bawah 4 KB). Secara default AWS mengenkripsi env vars at rest, tetapi tim keamanan juga mewajibkan agar orang yang melihat konsol Lambda tidak dapat melihat nilai plaintext-nya. Apa yang harus digunakan developer?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html",
+    q: {"en": "A developer stores a third-party webhook secret in an AWS Lambda environment variable (total env vars well under 4 KB). By default AWS encrypts environment variables at rest, but the security team also requires that developers viewing the Lambda console cannot see the plaintext value before deployment or in configuration snapshots. What should the developer use?", "id": "Seorang developer menyimpan rahasia webhook pihak ketiga di environment variable AWS Lambda (total env vars jauh di bawah 4 KB). Secara default AWS mengenkripsi env vars at rest, tetapi tim keamanan juga mewajibkan agar orang yang melihat konsol Lambda tidak dapat melihat nilai plaintext-nya. Apa yang harus digunakan developer?"},
     options: [
-      { en: 'Use Lambda KMS encryption helpers (encrypt the value client-side with a KMS CMK before storing it in the env var) and decrypt it in code via kms:Decrypt (cached globally).', id: 'Gunakan Lambda KMS encryption helpers (enkripsi nilai di sisi klien memakai KMS CMK sebelum disimpan di env var) lalu dekripsi di kode lewat kms:Decrypt (di-cache di scope global).' },
-      { en: 'Switch the Lambda memory from 256 MB to 1,024 MB to hide environment variables.', id: 'Ubah memori Lambda dari 256 MB menjadi 1.024 MB untuk menyembunyikan environment variables.' },
-      { en: 'Rename the environment variable to start with an underscore so Lambda masks it.', id: 'Ubah nama environment variable diawali garis bawah agar Lambda menyamarkannya.' },
-      { en: 'Store the secret inside a public Lambda Layer.', id: 'Simpan rahasia tersebut di dalam Lambda Layer publik.' }
+      {"en": "Use Lambda’s client-side encryption helper", "id": "Pakai helper enkripsi sisi klien Lambda"},
+      {"en": "Retain default encryption at rest alone", "id": "Pertahankan enkripsi bawaan saat tersimpan saja"},
+      {"en": "Encode the variable with Base64 before upload", "id": "Enkode variabel dengan Base64 sebelum unggah"},
+      {"en": "Use TLS when updating the configuration", "id": "Gunakan TLS saat memperbarui konfigurasi"}
     ],
     answer: 0,
-    why: {
-      en: 'Lambda\'s KMS encryption helpers encrypt sensitive environment variable values before they are stored in function configuration so console viewers only see ciphertext, and the function decrypts them at runtime using kms:Decrypt.',
-      id: 'KMS encryption helpers di Lambda mengenkripsi nilai env var sensitif sebelum disimpan di konfigurasi fungsi sehingga yang terlihat di konsol hanyalah ciphertext, lalu fungsi mendekripsinya saat runtime dengan kms:Decrypt.'
-    },
+    why: {"en": "The console helper encrypts the value client-side. Allow only the runtime role to decrypt it in code.", "id": "Helper konsol mengenkripsi nilai di sisi klien. Hanya izinkan role runtime mendekripsi lewat kode."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'Memory settings have no effect on environment variable encryption or visibility.', id: 'Pengaturan memori tidak berpengaruh pada enkripsi atau visibilitas environment variables.' },
-      { en: 'Prefixing an env var name with an underscore does not encrypt or mask it in Lambda.', id: 'Menambah garis bawah di nama env var tidak mengenkripsi atau menyamarkannya.' },
-      { en: 'Placing a secret in a public Lambda Layer exposes it to everyone.', id: 'Menaruh rahasia di Lambda Layer publik justru membocorkannya ke publik.' }
+      {"en": "", "id": ""},
+      {"en": "Authorized configuration readers see plaintext.", "id": "Pembaca konfigurasi bisa melihat teks polos."},
+      {"en": "Readers can reverse the encoding.", "id": "Pembaca bisa membalik enkode."},
+      {"en": "This protects only transport.", "id": "Hanya melindungi pengiriman."}
     ],
     keywords: [
-      ['Lambda environment variable', 'batas 4 KB total + lindungi nilai sensitif', 'KMS encryption helpers'],
-      ['viewing the Lambda console cannot see the plaintext', 'enkripsi in-transit sebelum simpan + kms:Decrypt', 'KMS encryption helpers']
+      ["environment variable", "environment variable", "Lokasi tetap"],
+      ["plaintext", "plaintext", "Lindungi dari pembaca"]
     ],
-    tip: {
-      en: 'Sensitive Lambda env vars (4 KB total max) → KMS encryption helpers (+ decrypt & cache in code) or Secrets Manager / Parameter Store.',
-      id: 'Env var sensitif Lambda (total maks 4 KB) → KMS encryption helpers (+ dekripsi & cache di kode) atau Secrets Manager.'
-    }
+    tip: {"en": "Encrypt before saving configuration.", "id": "Enkripsi sebelum menyimpan konfigurasi."}
   },
   {
-    id: 'dva-d2-30',
+    id: "dva-d2-30",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A high-traffic Lambda function retrieves a database password from AWS Secrets Manager inside the handler on every single invocation, causing rising Secrets Manager API costs and occasional throttling during spikes. What is the BEST optimization?',
-      id: 'Fungsi Lambda bertrafik tinggi mengambil password database dari AWS Secrets Manager di dalam handler pada setiap invokasi, menyebabkan biaya API Secrets Manager melonjak dan sesekali kena throttling saat trafik ramai. Apa optimasi TERBAIK?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html",
+    q: {"en": "A high-traffic Lambda function retrieves a database password from AWS Secrets Manager inside the handler on every single invocation, causing rising Secrets Manager API costs and occasional throttling during spikes. What is the BEST optimization?", "id": "Fungsi Lambda bertrafik tinggi mengambil password database dari AWS Secrets Manager di dalam handler pada setiap invokasi, menyebabkan biaya API Secrets Manager melonjak dan sesekali kena throttling saat trafik ramai. Apa optimasi TERBAIK?"},
     options: [
-      { en: 'Hardcode the database password directly inside the Lambda source code.', id: 'Hardcode password database langsung di dalam kode sumber Lambda.' },
-      { en: 'Cache the secret in memory outside the handler (or use the AWS Parameters and Secrets Lambda Extension) with a sensible TTL and refresh on auth error.', id: 'Cache secret di memori di luar handler (atau gunakan AWS Parameters and Secrets Lambda Extension) dengan TTL wajar dan muat ulang bila terjadi auth error.' },
-      { en: 'Disable Secrets Manager encryption so API calls become faster.', id: 'Matikan enkripsi Secrets Manager agar panggilan API lebih cepat.' },
-      { en: 'Increase Lambda /tmp storage to 10 GB.', id: 'Naikkan storage /tmp Lambda menjadi 10 GB.' }
+      {"en": "Increase the SDK retry budget", "id": "Naikkan batas retry SDK"},
+      {"en": "Cache through the Lambda extension", "id": "Pakai cache ekstensi Lambda"},
+      {"en": "Request a higher API throughput quota", "id": "Minta kuota throughput API lebih tinggi"},
+      {"en": "Rotate the database password less often", "id": "Kurangi frekuensi rotasi password database"}
     ],
     answer: 1,
-    why: {
-      en: 'Caching secrets across warm Lambda invocations—in global memory (with a TTL / cache refresh on DB auth failure) or via the AWS Parameters and Secrets Lambda Extension—drastically reduces Secrets Manager API calls, latency, and throttling.',
-      id: 'Meng-cache secret lintas warm invocations—di memori global (dengan TTL & refresh jika auth gagal) atau memakai AWS Parameters and Secrets Lambda Extension—secara drastis menekan panggilan API, latensi, dan throttling.'
-    },
+    why: {"en": "The Parameters and Secrets Lambda Extension caches values locally. Choose a TTL compatible with rotation.", "id": "Parameters and Secrets Lambda Extension menyimpan nilai secara lokal. Sesuaikan TTL dengan rotasi."},
     wrong: [
-      { en: 'Hardcoding passwords violates basic security practices and breaks automatic rotation.', id: 'Hardcode password melanggar keamanan dasar dan merusak rotasi otomatis.' },
-      { en: '', id: '' },
-      { en: 'Secrets Manager always encrypts secrets with KMS; encryption cannot be turned off.', id: 'Secrets Manager selalu mengenkripsi rahasia dengan KMS dan tidak bisa dimatikan.' },
-      { en: 'Raising /tmp size alone does not stop the handler from calling GetSecretValue on every invoke.', id: 'Membesarkan /tmp saja tidak menghentikan handler memanggil GetSecretValue di tiap invokasi.' }
+      {"en": "Call volume may rise.", "id": "Volume panggilan bisa naik."},
+      {"en": "", "id": ""},
+      {"en": "Request costs continue.", "id": "Biaya permintaan tetap ada."},
+      {"en": "Reads still happen per invocation.", "id": "Pembacaan tetap terjadi tiap invokasi."}
     ],
     keywords: [
-      ['inside the handler on every single invocation', 'panggilan GetSecretValue berulang boros & throttling', 'Cache di luar handler / Lambda Extension'],
-      ['AWS Secrets Manager', 'hemat API call & latensi', 'AWS Parameters and Secrets Lambda Extension']
+      ["every single invocation", "setiap invokasi", "Pengambilan berulang"],
+      ["throttling", "throttling", "Kurangi panggilan"]
     ],
-    tip: {
-      en: 'Avoid Secrets Manager / Parameter Store throttling in Lambda → cache outside handler or use AWS Parameters and Secrets Lambda Extension.',
-      id: 'Hindari throttling Secrets Manager / Parameter Store di Lambda → cache di luar handler atau pakai Parameters & Secrets Lambda Extension.'
-    }
+    tip: {"en": "Reuse secrets briefly across warm calls.", "id": "Gunakan ulang rahasia sebentar saat warm."}
   },
   {
-    id: 'dva-d2-31',
+    id: "dva-d2-31",
     domain: 2,
-    task: '2.3',
-    q: {
-      en: 'A compliance review discovers that developers accidentally logged full customer credit card numbers and Social Security Numbers (PII) into Amazon CloudWatch Logs from a checkout microservice. What should the team do to prevent sensitive data from appearing in logs going forward?',
-      id: 'Tinjauan kepatuhan menemukan bahwa developer tidak sengaja mencatat nomor kartu kredit lengkap dan data identitas (PII) pelanggan ke Amazon CloudWatch Logs dari microservice checkout. Apa yang harus dilakukan tim agar data sensitif tidak muncul di log ke depannya?'
-    },
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+    q: {"en": "A team uses Amazon Bedrock Runtime for private customer chats. Model invocation logging is currently disabled. Operations needs aggregate latency and invocation counts in CloudWatch, but security prohibits copying prompt and response bodies to log storage. Which configuration meets both requirements?", "id": "Tim memakai Amazon Bedrock Runtime untuk chat privat pelanggan. Model invocation logging sedang nonaktif. Tim operasi perlu latensi agregat dan jumlah invokasi di CloudWatch, tetapi keamanan melarang penyalinan isi prompt dan respons ke penyimpanan log. Konfigurasi mana yang memenuhi keduanya?"},
     options: [
-      { en: 'Turn off all CloudWatch Logs for the checkout microservice completely.', id: 'Matikan seluruh CloudWatch Logs untuk microservice checkout secara total.' },
-      { en: 'Move the raw logs into a public Amazon S3 bucket.', id: 'Pindahkan log mentah tersebut ke bucket Amazon S3 publik.' },
-      { en: 'Sanitize and mask sensitive PII fields in application logging code before emitting logs, and enable CloudWatch Logs Data Protection policies as an extra guardrail to mask/audit PII.', id: 'Lakukan sanitasi dan masking field PII sensitif di kode logging aplikasi sebelum dikirim, lalu aktifkan kebijakan CloudWatch Logs Data Protection sebagai guardrail tambahan untuk menyamarkan/mengaudit PII.' },
-      { en: 'Set the CloudWatch Log Group retention to Never Expire.', id: 'Setel retensi CloudWatch Log Group menjadi Never Expire.' }
+      {"en": "Log full invocations to an encrypted S3 bucket", "id": "Catat invokasi lengkap ke bucket S3 terenkripsi"},
+      {"en": "Send text logs to a restricted log group", "id": "Kirim log teks ke log group terbatas"},
+      {"en": "Use service metrics and leave invocation logging off", "id": "Gunakan metrik layanan dan biarkan invocation logging mati"},
+      {"en": "Enable text logging with a short retention period", "id": "Aktifkan log teks dengan retensi singkat"}
     ],
     answer: 2,
-    why: {
-      en: 'Defense in depth: scrub/mask PII fields (credit card numbers, SSNs, tokens) in application code before logging, and add CloudWatch Logs Data Protection policies to detect and mask sensitive data automatically.',
-      id: 'Pertahanan berlapis: sanitasi dan samarkan field PII di kode logging sebelum ditulis, lalu tambahkan CloudWatch Logs Data Protection policies untuk mendeteksi dan menyamarkan data sensitif otomatis.'
-    },
+    why: {"en": "Bedrock publishes service metrics separately. Leaving invocation logging off avoids creating payload logs through this feature.", "id": "Bedrock menerbitkan metrik terpisah. Jika invocation logging tetap mati, fitur ini tidak menyalin isi percakapan."},
     wrong: [
-      { en: 'Disabling all logging blinds the team during outages and root cause analysis.', id: 'Mematikan seluruh logging membuat tim buta saat terjadi gangguan produksi.' },
-      { en: 'Moving raw PII logs to a public S3 bucket causes a massive data breach.', id: 'Memindahkan log berisi PII ke bucket S3 publik menimbulkan kebocoran data parah.' },
-      { en: '', id: '' },
-      { en: 'Keeping PII logs forever increases compliance exposure instead of removing sensitive data.', id: 'Menyimpan log PII selamanya justru memperbesar risiko pelanggaran regulasi.' }
+      {"en": "Encryption still leaves a copy.", "id": "Enkripsi tetap menyisakan salinan."},
+      {"en": "Access restrictions still permit storage.", "id": "Pembatasan akses tetap menyimpan data."},
+      {"en": "", "id": ""},
+      {"en": "Short retention still stores content.", "id": "Retensi singkat tetap menyimpan isi."}
     ],
     keywords: [
-      ['logged full customer credit card numbers and Social Security Numbers (PII)', 'kebocoran PII di log aplikasi', 'Sanitasi & masking di kode'],
-      ['Amazon CloudWatch Logs', 'guardrail masking otomatis di CloudWatch', 'CloudWatch Logs Data Protection']
+      ["aggregate latency", "latensi agregat", "Metrik cukup"],
+      ["response bodies", "isi prompt dan respons", "Hindari salinan"]
     ],
-    tip: {
-      en: 'PII leaking into logs → sanitize/mask in application code + CloudWatch Logs Data Protection.',
-      id: 'PII bocor ke log → sanitasi/masking di kode aplikasi + CloudWatch Logs Data Protection.'
-    }
+    tip: {"en": "Distinguish metrics from content logs.", "id": "Bedakan metrik dan log isi."}
   },
   {
-    id: 'dva-d2-32',
+    id: "dva-d2-32",
     domain: 2,
-    task: '2.1',
-    q: {
-      en: 'A multi-tenant SaaS platform stores records for hundreds of tenants inside one shared Amazon DynamoDB table (partition key = tenantId) and files inside one shared Amazon S3 bucket (prefix = <tenantId>/). How can backend microservices enforce strict tenant isolation at the IAM layer on every request?',
-      id: 'Platform SaaS multi-tenant menyimpan record ratusan tenant di dalam satu tabel Amazon DynamoDB bersama (partition key = tenantId) dan file di satu bucket Amazon S3 bersama (prefix = <tenantId>/). Bagaimana microservice backend menegakkan isolasi tenant ketat di lapisan IAM pada setiap request?'
-    },
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+    q: {"en": "A multi-tenant SaaS platform stores records for hundreds of tenants inside one shared Amazon DynamoDB table (partition key = tenantId) and files inside one shared Amazon S3 bucket (prefix = <tenantId>/). How can backend microservices enforce strict tenant isolation at the IAM layer on every request?", "id": "Platform SaaS multi-tenant menyimpan record ratusan tenant di dalam satu tabel Amazon DynamoDB bersama (partition key = tenantId) dan file di satu bucket Amazon S3 bersama (prefix = <tenantId>/). Bagaimana microservice backend menegakkan isolasi tenant ketat di lapisan IAM pada setiap request?"},
     options: [
-      { en: 'Grant the backend role s3:* and dynamodb:* on "*" and rely solely on developer code reviews.', id: 'Berikan role backend izin s3:* dan dynamodb:* pada "*" lalu andalkan code review developer saja.' },
-      { en: 'Store all tenants\' data in one shared S3 object and filter lines in memory.', id: 'Simpan data semua tenant dalam satu objek S3 dan saring barisnya di memori.' },
-      { en: 'Assign every tenant an AWS Root User login.', id: 'Berikan login AWS Root User kepada setiap tenant.' },
-      { en: 'Extract the verified tenantId from the user\'s JWT and call STS AssumeRole with a dynamically generated inline session policy restricting dynamodb:LeadingKeys and S3 prefix to that tenantId (and optionally pass tenantId in KMS EncryptionContext).', id: 'Ekstrak tenantId terverifikasi dari JWT user lalu panggil STS AssumeRole dengan inline session policy dinamis yang membatasi dynamodb:LeadingKeys dan prefix S3 hanya ke tenantId tersebut (serta opsional sertakan tenantId di KMS EncryptionContext).' }
+      {"en": "Set a unique role session name per tenant", "id": "Beri nama sesi role unik per tenant"},
+      {"en": "Issue a shared role session for all tenants", "id": "Gunakan sesi role bersama untuk semua tenant"},
+      {"en": "Apply a fixed boundary covering all tenant resources", "id": "Terapkan batas tetap untuk semua resource tenant"},
+      {"en": "Assume a role with a tenant-scoped session policy", "id": "Ambil role dengan kebijakan sesi khusus tenant"}
     ],
     answer: 3,
-    why: {
-      en: 'Passing a scoped inline session policy to STS AssumeRole dynamically narrows temporary credentials to only the authenticated tenant\'s DynamoDB LeadingKeys and S3 prefix—preventing accidental cross-tenant data leaks even if a bug exists in application code.',
-      id: 'Mengirim inline session policy terbatasi saat STS AssumeRole mempersempit kredensial sementara secara dinamis hanya ke DynamoDB LeadingKeys dan prefix S3 milik tenant aktif—mencegah kebocoran antar-tenant meski ada bug kode.'
-    },
+    why: {"en": "A session policy intersects role permissions. Derive allowed partition keys and object paths from verified tenant claims.", "id": "Kebijakan sesi membatasi izin role. Turunkan partition key dan jalur objek dari klaim tenant terverifikasi."},
     wrong: [
-      { en: 'Wildcard "*" permissions allow any code bug to read or corrupt another tenant\'s data.', id: 'Izin wildcard "*" memungkinkan bug kecil di kode membaca atau merusak data tenant lain.' },
-      { en: 'Mixing all tenants into a single S3 object eliminates IAM-level isolation completely.', id: 'Mencampur semua tenant dalam satu objek S3 menghapus isolasi level IAM sepenuhnya.' },
-      { en: 'Tenants should never be given AWS root user access.', id: 'Tenant tidak pernah boleh diberi akses root user AWS.' },
-      { en: '', id: '' }
+      {"en": "A name alone helps auditing.", "id": "Nama saja membantu audit."},
+      {"en": "All tenants share permissions.", "id": "Semua tenant berbagi izin."},
+      {"en": "The ceiling still includes other tenants.", "id": "Batasnya tetap mencakup tenant lain."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['multi-tenant SaaS', 'isolasi data antar tenant di tabel/bucket bersama', 'STS AssumeRole inline session policy'],
-      ['strict tenant isolation at the IAM layer', 'kunci LeadingKeys & S3 prefix per tenant', 'dynamodb:LeadingKeys + S3 prefix + KMS EncryptionContext']
+      ["hundreds of tenants", "ratusan tenant", "Role bersama"],
+      ["every request", "setiap request", "Persempit sesi"]
     ],
-    tip: {
-      en: 'Multi-tenant pool isolation at IAM layer → STS AssumeRole + inline session policy scoping dynamodb:LeadingKeys, S3 prefix, and KMS EncryptionContext.',
-      id: 'Isolasi multi-tenant di lapisan IAM → STS AssumeRole + inline session policy (dynamodb:LeadingKeys + prefix S3 + KMS EncryptionContext).'
-    }
+    tip: {"en": "Pass only verified tenant identity.", "id": "Gunakan identitas tenant terverifikasi."}
   },
   {
-    id: 'dva-d2-33',
+    id: "dva-d2-33",
     domain: 2,
-    task: '2.3',
-    q: {
-      en: 'A healthcare company stores both public marketing brochures and sensitive patient PHI/PII documents across dozens of Amazon S3 buckets and needs automated discovery and classification of buckets that unexpectedly contain PII or PHI. Which AWS service should they enable?',
-      id: 'Sebuah perusahaan kesehatan menyimpan brosur pemasaran publik sekaligus dokumen PHI/PII pasien sensitif di puluhan bucket Amazon S3, dan membutuhkan penemuan serta klasifikasi otomatis terhadap bucket yang tak terduga berisi PII atau PHI. Layanan AWS mana yang harus mereka aktifkan?'
-    },
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html",
+    q: {"en": "An AI assistant records diagnostic events in Amazon CloudWatch Logs. A new log group may receive email addresses in error messages. Regular support staff should see masked values, while a small investigation team needs access to the originals. Which control supports this distinction?", "id": "Asisten AI mencatat event diagnostik di Amazon CloudWatch Logs. Log group baru bisa menerima alamat email dalam pesan error. Staf dukungan biasa perlu melihat nilai tersamarkan, sedangkan tim investigasi kecil perlu akses ke nilai asli. Kontrol mana yang membedakannya?"},
     options: [
-      { en: 'Amazon Macie', id: 'Amazon Macie' },
-      { en: 'AWS CodeArtifact', id: 'AWS CodeArtifact' },
-      { en: 'Amazon CloudFront', id: 'Amazon CloudFront' },
-      { en: 'AWS AppConfig', id: 'AWS AppConfig' }
+      {"en": "A log group data protection policy", "id": "Data protection policy log group"},
+      {"en": "A customer managed KMS key policy", "id": "Kebijakan kunci KMS kelolaan pelanggan"},
+      {"en": "A metric filter for email patterns", "id": "Filter metrik pola email"},
+      {"en": "Permanent redaction before ingestion", "id": "Penghapusan permanen sebelum log masuk"}
     ],
     answer: 0,
-    why: {
-      en: 'Amazon Macie uses machine learning and pattern matching to automatically discover, classify, and alert on sensitive data such as PII, PHI, and financial identifiers inside Amazon S3 buckets.',
-      id: 'Amazon Macie memakai machine learning dan pencocokan pola untuk secara otomatis menemukan, mengklasifikasikan, dan memberi peringatan terkait data sensitif seperti PII/PHI di dalam bucket Amazon S3.'
-    },
+    why: {"en": "A data protection policy masks detected fields at egress. Restrict logs:Unmask to investigators and minimize data at collection.", "id": "Data protection policy menyamarkan field terdeteksi saat dibaca. Batasi logs:Unmask ke penyelidik dan minimalkan data saat pengumpulan."},
     wrong: [
-      { en: '', id: '' },
-      { en: 'AWS CodeArtifact is a managed package repository for software dependencies.', id: 'AWS CodeArtifact adalah repositori paket dependensi perangkat lunak.' },
-      { en: 'CloudFront is a CDN and does not scan S3 buckets for PII/PHI classification.', id: 'CloudFront adalah CDN dan tidak memindai bucket S3 untuk klasifikasi PII/PHI.' },
-      { en: 'AppConfig manages application feature flags and runtime configurations.', id: 'AppConfig mengelola feature flags dan konfigurasi runtime aplikasi.' }
+      {"en": "", "id": ""},
+      {"en": "Encryption protects stored data, not individual fields on display.", "id": "Enkripsi melindungi penyimpanan, bukan tampilan field."},
+      {"en": "Counting matches leaves text visible.", "id": "Menghitung kecocokan tetap menampilkan teks."},
+      {"en": "Investigators lose the originals.", "id": "Penyelidik kehilangan nilai asli."}
     ],
     keywords: [
-      ['PHI/PII documents across dozens of Amazon S3 buckets', 'deteksi otomatis PII/PHI di S3', 'Amazon Macie'],
-      ['automated discovery and classification', 'klasifikasi data sensitif berbasis ML', 'Amazon Macie']
+      ["masked values", "nilai tersamarkan", "Samarkan saat dibaca"],
+      ["originals", "nilai asli", "Pengecualian terbatas"]
     ],
-    tip: {
-      en: 'Automatically discover & classify PII / PHI in Amazon S3 → Amazon Macie.',
-      id: 'Temukan & klasifikasikan PII / PHI di Amazon S3 secara otomatis → Amazon Macie.'
-    }
+    tip: {"en": "Keep unmask permission narrow.", "id": "Batasi izin membuka samaran."}
   },
   {
-    id: 'dva-d2-34',
+    id: "dva-d2-34",
     domain: 1,
-    task: '1.1',
-    q: {
-      en: 'A public REST API on Amazon API Gateway is being probed with SQL injection strings, cross-site scripting (XSS) payloads, and rapid HTTP request floods from abusive IP addresses. Which AWS service should the developer associate with the API Gateway stage to block these Layer 7 attacks with minimal code changes?',
-      id: 'Sebuah REST API publik di Amazon API Gateway sedang diserang dengan string SQL injection, payload cross-site scripting (XSS), dan banjir request HTTP cepat dari alamat IP mencurigakan. Layanan AWS mana yang harus dihubungkan developer ke stage API Gateway untuk memblokir serangan Layer 7 ini dengan perubahan kode minimal?'
-    },
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-sqli-match.html",
+    q: {"en": "A public REST API on Amazon API Gateway is being probed with SQL injection strings, cross-site scripting (XSS) payloads, and rapid HTTP request floods from abusive IP addresses. Which AWS service should the developer associate with the API Gateway stage to block these Layer 7 attacks with minimal code changes?", "id": "Sebuah REST API publik di Amazon API Gateway sedang diserang dengan string SQL injection, payload cross-site scripting (XSS), dan banjir request HTTP cepat dari alamat IP mencurigakan. Layanan AWS mana yang harus dihubungkan developer ke stage API Gateway untuk memblokir serangan Layer 7 ini dengan perubahan kode minimal?"},
     options: [
-      { en: 'Amazon VPC Network ACLs', id: 'Amazon VPC Network ACLs' },
-      { en: 'AWS WAF (with managed SQLi/XSS rule groups and rate-based rules)', id: 'AWS WAF (dengan managed SQLi/XSS rule groups dan rate-based rules)' },
-      { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' },
-      { en: 'AWS X-Ray Sampling Rules', id: 'AWS X-Ray Sampling Rules' }
+      {"en": "API Gateway usage plans", "id": "Usage plan API Gateway"},
+      {"en": "AWS WAF web ACL", "id": "Web ACL AWS WAF"},
+      {"en": "API Gateway request models", "id": "Model permintaan API Gateway"},
+      {"en": "API Gateway resource policies", "id": "Resource policy API Gateway"}
     ],
     answer: 1,
-    why: {
-      en: 'AWS WAF integrates directly with API Gateway REST API stages (as well as CloudFront and ALB) to inspect Layer 7 HTTP payloads and block SQL injection, XSS, and high-rate IP floods using managed and rate-based rules.',
-      id: 'AWS WAF terintegrasi langsung ke stage API Gateway REST API (juga CloudFront & ALB) untuk memeriksa payload HTTP Layer 7 serta memblokir SQL injection, XSS, dan banjir request IP lewat managed & rate-based rules.'
-    },
+    why: {"en": "Associate a WAF web ACL with the REST stage. Combine SQL injection and XSS inspection with rate-based rules.", "id": "Pasang web ACL WAF pada stage REST. Gabungkan inspeksi SQL injection dan XSS dengan aturan berbasis laju."},
     wrong: [
-      { en: 'VPC NACLs operate at Layer 3/4 on VPC subnets and cannot inspect HTTP SQLi/XSS payloads on public API Gateway endpoints.', id: 'VPC NACL bekerja di Layer 3/4 pada subnet VPC dan tidak bisa memeriksa payload SQLi/XSS di API Gateway.' },
-      { en: '', id: '' },
-      { en: 'Secrets Manager stores credentials and does not filter web attacks.', id: 'Secrets Manager menyimpan rahasia dan tidak memfilter serangan web.' },
-      { en: 'X-Ray sampling controls distributed tracing rates, not web attack blocking.', id: 'X-Ray sampling mengatur laju tracing, bukan memblokir serangan web.' }
+      {"en": "Quotas skip payload inspection.", "id": "Kuota tidak memeriksa isi."},
+      {"en": "", "id": ""},
+      {"en": "Valid fields can carry malicious text.", "id": "Field valid bisa memuat teks berbahaya."},
+      {"en": "These restrict callers and sources.", "id": "Ini membatasi pemanggil dan sumber."}
     ],
     keywords: [
-      ['SQL injection', 'serangan aplikasi web Layer 7', 'AWS WAF'],
-      ['rapid HTTP request floods', 'aturan batas laju per IP', 'AWS WAF rate-based rules']
+      ["SQL injection", "SQL injection", "Inspeksi isi"],
+      ["API Gateway stage", "stage API Gateway", "Proteksi di depan API"]
     ],
-    tip: {
-      en: 'Block SQLi, XSS, bots, or HTTP rate floods on API Gateway / CloudFront / ALB → AWS WAF (plus parameterized SQL in code!).',
-      id: 'Blokir SQLi, XSS, bot, atau HTTP flood di API Gateway / CloudFront / ALB → AWS WAF (+ parameterized SQL di kode!).'
-    }
+    tip: {"en": "Inspect web requests before integration.", "id": "Periksa permintaan web sebelum integrasi."}
   },
   {
-    id: 'dva-d2-35',
+    id: "dva-d2-35",
     domain: 2,
-    task: '2.2',
-    q: {
-      en: 'A customer support API returns user profile JSON objects fetched from DynamoDB. Support agents should see only the last four digits of a customer\'s phone number and must never receive the internal passwordHash field. What is the BEST defense-in-depth practice in application code?',
-      id: 'API layanan pelanggan mengembalikan objek JSON profil pengguna dari DynamoDB. Agen support hanya boleh melihat empat digit terakhir nomor telepon pelanggan dan tidak pernah boleh menerima field internal passwordHash. Apa praktik defense-in-depth TERBAIK di dalam kode aplikasi?'
-    },
+    task: "2.2",
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html",
+    q: {"en": "A customer support API returns user profile JSON objects fetched from DynamoDB. Support agents should see only the last four digits of a customer's phone number and must never receive the internal passwordHash field. What is the BEST defense-in-depth practice in application code?", "id": "API layanan pelanggan mengembalikan objek JSON profil pengguna dari DynamoDB. Agen support hanya boleh melihat empat digit terakhir nomor telepon pelanggan dan tidak pernah boleh menerima field internal passwordHash. Apa praktik defense-in-depth TERBAIK di dalam kode aplikasi?"},
     options: [
-      { en: 'Return the entire DynamoDB item to the browser and hide passwordHash using CSS.', id: 'Kembalikan seluruh item DynamoDB ke browser lalu sembunyikan passwordHash memakai CSS.' },
-      { en: 'Base64-encode passwordHash in the API response so agents cannot read it easily.', id: 'Enkode passwordHash dengan Base64 di respons API agar agen tidak mudah membacanya.' },
-      { en: 'Use DynamoDB ProjectionExpression to fetch only needed attributes and apply explicit server-side DTO allowlisting and data masking (e.g., ***-***-1234) before serializing the HTTP response.', id: 'Gunakan DynamoDB ProjectionExpression untuk mengambil atribut yang diperlukan saja, lalu terapkan allowlist DTO dan data masking di sisi server (mis. ***-***-1234) sebelum serialisasi respons HTTP.' },
-      { en: 'Store passwordHash in Lambda environment variables instead of DynamoDB.', id: 'Simpan passwordHash di environment variables Lambda alih-alih di DynamoDB.' }
+      {"en": "Return the full profile and mask fields in the UI", "id": "Kirim profil lengkap dan samarkan field di UI"},
+      {"en": "Project the phone field and return its full value", "id": "Proyeksikan field telepon dan kirim nilai lengkap"},
+      {"en": "Project safe fields and mask the phone server-side", "id": "Proyeksikan field aman dan samarkan telepon di server"},
+      {"en": "Mask the phone and serialize the entire profile", "id": "Samarkan telepon dan serialisasi seluruh profil"}
     ],
     answer: 2,
-    why: {
-      en: 'Combining ProjectionExpression (never fetching unnecessary sensitive attributes) with explicit server-side allowlist serialization and masking guarantees sensitive fields never leave the backend.',
-      id: 'Memadukan ProjectionExpression (tidak mengambil atribut sensitif yang tak perlu) dengan allowlist DTO dan masking di sisi server memastikan data sensitif tidak pernah keluar dari backend.'
-    },
+    why: {"en": "Projection omits the hash at read time. An explicit response schema exposes only the masked phone value.", "id": "Proyeksi menghilangkan hash saat dibaca. Skema respons eksplisit hanya menampilkan nilai telepon tersamarkan."},
     wrong: [
-      { en: 'Hiding fields in CSS still exposes the full secret in browser developer tools and network traffic.', id: 'Menyembunyikan di CSS tetap membocorkan data penuh di network tab browser.' },
-      { en: 'Base64 is trivially reversible and exposes passwordHash to any client.', id: 'Base64 mudah sekali di-decode kembali oleh siapa saja.' },
-      { en: '', id: '' },
-      { en: 'Lambda environment variables (4 KB max) are for service configuration, not per-user database records.', id: 'Environment variables Lambda (maks 4 KB) untuk konfigurasi layanan, bukan menyimpan record jutaan user.' }
+      {"en": "Raw data reaches the client.", "id": "Data mentah sampai ke klien."},
+      {"en": "The number remains exposed.", "id": "Nomor masih terbuka."},
+      {"en": "", "id": ""},
+      {"en": "The hash still leaks.", "id": "Hash tetap bocor."}
     ],
     keywords: [
-      ['last four digits', 'penyamaran data sensitif di respons API', 'Server-side data masking'],
-      ['never receive the internal passwordHash', 'hindari kirim atribut sensitif keluar backend', 'ProjectionExpression + server-side DTO allowlist']
+      ["last four digits", "empat digit terakhir", "Masking"],
+      ["passwordHash", "passwordHash", "Keluarkan field"]
     ],
-    tip: {
-      en: 'Never strip/mask sensitive data on the client—always project only needed fields and mask/sanitize on the server.',
-      id: 'Jangan pernah menyaring/masking data sensitif di sisi klien—selalu lakukan ProjectionExpression & masking di sisi server.'
-    }
+    tip: {"en": "Limit both reads and responses.", "id": "Batasi bacaan dan respons."}
   },
   {
-    id: 'dva-d2-36',
+    id: "dva-d2-36",
     domain: 3,
-    task: '3.1',
-    q: {
-      en: 'A developer is building an AWS Lambda function that needs 12 KB of structured JSON configuration and several sensitive API tokens. Attempting to put all of it into Lambda environment variables fails. Why did it fail and what is the recommended alternative?',
-      id: 'Seorang developer membangun fungsi AWS Lambda yang membutuhkan 12 KB konfigurasi JSON terstruktur dan beberapa API token sensitif. Memasukkan semuanya ke dalam environment variables Lambda gagal. Mengapa gagal dan apa alternatif yang direkomendasikan?'
-    },
+    task: "3.1",
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+    q: {"en": "A developer is building an AWS Lambda function that needs 12 KB of structured JSON configuration and several sensitive API tokens. Attempting to put all of it into Lambda environment variables fails. Why did it fail and what is the recommended alternative?", "id": "Seorang developer membangun fungsi AWS Lambda yang membutuhkan 12 KB konfigurasi JSON terstruktur dan beberapa API token sensitif. Memasukkan semuanya ke dalam environment variables Lambda gagal. Mengapa gagal dan apa alternatif yang direkomendasikan?"},
     options: [
-      { en: 'Lambda environment variables cannot contain JSON characters.', id: 'Environment variables Lambda tidak boleh berisi karakter JSON.' },
-      { en: 'Lambda environment variables are only allowed when the function is inside a VPC.', id: 'Environment variables Lambda hanya diizinkan bila fungsi berada di dalam VPC.' },
-      { en: 'Lambda allows at most 3 environment variable keys.', id: 'Lambda hanya mengizinkan maksimal 3 key environment variable.' },
-      { en: 'Lambda environment variables have a hard total size limit of 4 KB; move the configuration and secrets to AWS AppConfig, SSM Parameter Store (SecureString), or AWS Secrets Manager and cache them in memory.', id: 'Environment variables Lambda punya batas ukuran total 4 KB; pindahkan konfigurasi dan rahasia ke AWS AppConfig, SSM Parameter Store (SecureString), atau AWS Secrets Manager lalu cache di memori.' }
+      {"en": "Split the JSON across several environment variables", "id": "Bagi JSON ke beberapa variabel lingkungan"},
+      {"en": "Store tokens externally and keep the JSON inline", "id": "Simpan token di luar dan JSON di variabel"},
+      {"en": "Base64-encode the JSON and tokens into a variable", "id": "Enkode JSON dan token ke variabel dengan Base64"},
+      {"en": "Keep only configuration and secret references inline", "id": "Simpan hanya referensi konfigurasi dan rahasia di variabel"}
     ],
     answer: 3,
-    why: {
-      en: 'AWS Lambda enforces a 4 KB aggregate size limit across all environment variables of a function. Larger configuration and secrets belong in AWS AppConfig, SSM Parameter Store (SecureString), or AWS Secrets Manager.',
-      id: 'AWS Lambda membatasi total ukuran seluruh environment variables sebesar 4 KB. Konfigurasi dan rahasia yang lebih besar harus disimpan di AWS AppConfig, SSM Parameter Store (SecureString), atau AWS Secrets Manager.'
-    },
+    why: {"en": "The combined limit is 4 KB. Store configuration in AppConfig and secrets in Secrets Manager, referencing them by ID.", "id": "Batas gabungan 4 KB. Simpan konfigurasi di AppConfig dan rahasia di Secrets Manager lalu rujuk lewat ID."},
     wrong: [
-      { en: 'Stringified JSON is allowed in env vars as long as the total size stays within 4 KB.', id: 'JSON dalam bentuk string boleh disimpan di env vars selama totalnya tidak lewat 4 KB.' },
-      { en: 'Lambda environment variables work both inside and outside a VPC.', id: 'Environment variables Lambda bekerja baik di dalam maupun di luar VPC.' },
-      { en: 'There is no 3-key limit; the constraint is the 4 KB combined size limit.', id: 'Tidak ada batas 3 key; batasnya adalah ukuran gabungan 4 KB.' },
-      { en: '', id: '' }
+      {"en": "The total is unchanged.", "id": "Total tetap."},
+      {"en": "JSON alone exceeds the limit.", "id": "JSON saja melebihi batas."},
+      {"en": "Encoding adds bytes.", "id": "Enkode menambah byte."},
+      {"en": "", "id": ""}
     ],
     keywords: [
-      ['12 KB of structured JSON configuration', 'melebihi batas total env vars Lambda (4 KB)', 'AppConfig / Parameter Store / Secrets Manager'],
-      ['Lambda environment variables fails', 'batas keras 4 KB total', 'Pindahkan ke Secrets Manager / Parameter Store / AppConfig']
+      ["12 KB", "12 KB", "Melebihi batas"],
+      ["sensitive API tokens", "API token sensitif", "Pisahkan rahasia"]
     ],
-    tip: {
-      en: 'Lambda env vars max = 4 KB total. Larger config or secrets → AppConfig, Parameter Store SecureString, or Secrets Manager.',
-      id: 'Maks env vars Lambda = 4 KB total. Lebih besar → AppConfig, Parameter Store SecureString, atau Secrets Manager.'
-    }
+    tip: {"en": "Count all variables together.", "id": "Hitung semua variabel bersama."}
   },
   {
     id: 'dva-d3-01',
