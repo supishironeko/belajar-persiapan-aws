@@ -938,7 +938,7 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: 'S3 bucket policies and data access permissions are customer responsibilities ("Security IN the Cloud").', id: 'Kebijakan bucket S3 dan izin data adalah tanggung jawab pelanggan ("Security IN the Cloud").' },
-      { en: 'Patching the guest operating system on Amazon EC2 instances is always the customer responsibility.', id: 'Patching sistem operasi tamu pada instance Amazon EC2 selalu menjadi tanggung jawab pelanggan.' },
+      { en: 'Patching the guest operating system on Amazon EC2 instances is always the customer\'s responsibility.', id: 'Patching sistem operasi tamu pada instance Amazon EC2 selalu menjadi tanggung jawab pelanggan.' },
       { en: '', id: '' },
       { en: 'Managing IAM users and enabling MFA are customer identity responsibilities.', id: 'Mengelola user IAM dan mengaktifkan MFA adalah tanggung jawab identitas milik pelanggan.' }
     ],
@@ -957,7 +957,7 @@ window.CLF_QUESTIONS = [
     task: '2.1',
     source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'When running workloads on Amazon EC2, which task is the customer duty under the AWS Shared Responsibility Model?',
+      en: 'When running workloads on Amazon EC2, which task is the customer\'s responsibility under the AWS Shared Responsibility Model?',
       id: 'Saat menjalankan beban kerja di Amazon EC2, tugas mana yang menjadi kewajiban pelanggan dalam AWS Shared Responsibility Model?'
     },
     options: [
@@ -978,8 +978,8 @@ window.CLF_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['workloads on Amazon EC2', 'beban kerja di Amazon EC2', 'Pelanggan kelola guest OS, aplikasi, dan firewall'],
-      ['customer duty', 'kewajiban pelanggan', 'Patching guest OS pada EC2 adalah tugas pelanggan']
+      ['running workloads on Amazon EC2', 'beban kerja di Amazon EC2', 'Pelanggan kelola guest OS, aplikasi, dan firewall'],
+      ['customer\'s responsibility', 'kewajiban pelanggan', 'Patching guest OS pada EC2 adalah tugas pelanggan']
     ],
     tip: {
       en: 'Amazon EC2 -> Customer patches guest OS & configures security groups',
@@ -1009,7 +1009,7 @@ window.CLF_QUESTIONS = [
     wrong: [
       { en: '', id: '' },
       { en: 'Customers always design and maintain their own application schemas and data models in Amazon RDS.', id: 'Pelanggan selalu merancang dan merawat skema serta model data aplikasinya sendiri di Amazon RDS.' },
-      { en: 'Database accounts, IAM authentication, and user permissions remain the customer responsibility.', id: 'Akun database, autentikasi IAM, dan izin pengguna tetap menjadi tanggung jawab pelanggan.' },
+      { en: 'Database accounts, IAM authentication, and user permissions remain the customer\'s responsibility.', id: 'Akun database, autentikasi IAM, dan izin pengguna tetap menjadi tanggung jawab pelanggan.' },
       { en: 'Customers decide whether to enable encryption and configure backup retention windows in RDS.', id: 'Pelanggan sendiri yang menentukan aktivasi enkripsi serta masa retensi backup di RDS.' }
     ],
     keywords: [
@@ -1027,7 +1027,7 @@ window.CLF_QUESTIONS = [
     task: '2.1',
     source: 'https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html',
     q: {
-      en: 'Under the AWS Shared Responsibility Model, which task remains the customer responsibility when using AWS Lambda?',
+      en: 'Under the AWS Shared Responsibility Model, which task remains the customer\'s responsibility when using AWS Lambda?',
       id: 'Dalam AWS Shared Responsibility Model, tugas mana yang tetap menjadi tanggung jawab pelanggan saat menggunakan AWS Lambda?'
     },
     options: [
@@ -1049,7 +1049,7 @@ window.CLF_QUESTIONS = [
     ],
     keywords: [
       ['using AWS Lambda', 'menggunakan AWS Lambda', 'AWS urus infra & OS host; pelanggan urus kode, IAM, data'],
-      ['customer responsibility', 'tanggung jawab pelanggan', 'Kode fungsi dan IAM role selalu milik pelanggan']
+      ['customer\'s responsibility', 'tanggung jawab pelanggan', 'Kode fungsi dan IAM role selalu milik pelanggan']
     ],
     tip: {
       en: 'AWS Lambda -> AWS manages host OS & infra; customer owns code, IAM roles & data',
@@ -1132,7 +1132,7 @@ window.CLF_QUESTIONS = [
     task: '2.1',
     source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html',
     q: {
-      en: 'When storing files in Amazon S3, which security task is the customer responsibility under the Shared Responsibility Model?',
+      en: 'When storing files in Amazon S3, which security task is the customer\'s responsibility under the Shared Responsibility Model?',
       id: 'Saat menyimpan file di Amazon S3, tugas keamanan mana yang menjadi tanggung jawab pelanggan dalam Shared Responsibility Model?'
     },
     options: [
@@ -1154,7 +1154,7 @@ window.CLF_QUESTIONS = [
     ],
     keywords: [
       ['storing files in Amazon S3', 'menyimpan file di Amazon S3', 'AWS urus hardware S3; pelanggan urus akses & enkripsi'],
-      ['customer responsibility', 'tanggung jawab pelanggan', 'Bucket policy dan izin akses adalah milik pelanggan']
+      ['customer\'s responsibility', 'tanggung jawab pelanggan', 'Bucket policy dan izin akses adalah milik pelanggan']
     ],
     tip: {
       en: 'Amazon S3 -> AWS secures storage hardware; customer controls bucket policies, permissions & encryption',
@@ -1919,7 +1919,7 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: 'AWS Artifact provides AWS compliance reports and legal agreements, not third-party firewall software.', id: 'AWS Artifact berisi laporan kepatuhan dan perjanjian AWS, bukan produk firewall pihak ketiga.' },
-      { en: 'AWS Service Catalog distributes an organization own pre-approved internal templates rather than serving as a public vendor catalog.', id: 'AWS Service Catalog membagikan katalog template internal perusahaan sendiri, bukan katalog produk vendor pihak ketiga.' },
+      { en: 'AWS Service Catalog distributes an organization\'s own pre-approved internal templates rather than serving as a public vendor catalog.', id: 'AWS Service Catalog membagikan katalog template internal perusahaan sendiri, bukan katalog produk vendor pihak ketiga.' },
       { en: '', id: '' },
       { en: 'AWS Knowledge Center hosts troubleshooting articles and FAQs rather than deployable software subscriptions.', id: 'AWS Knowledge Center berisi artikel FAQ dan troubleshooting, bukan langganan software yang bisa di-deploy.' }
     ],
@@ -2008,13 +2008,13 @@ window.CLF_QUESTIONS = [
     task: '2.4',
     source: 'https://docs.aws.amazon.com/ram/latest/userguide/what-is.html',
     q: {
-      en: 'Which AWS service securely shares VPC subnets and AWS Transit Gateways across multiple accounts without duplicating them?',
-      id: 'Layanan AWS mana yang membagikan subnet VPC dan AWS Transit Gateway secara aman lintas banyak akun tanpa menduplikasinya?'
+      en: 'Which AWS option securely shares VPC subnets and AWS Transit Gateways across multiple accounts without duplicating them?',
+      id: 'Opsi AWS mana yang membagikan subnet VPC dan AWS Transit Gateway secara aman lintas banyak akun tanpa menduplikasinya?'
     },
     options: [
-      { en: 'AWS Certificate Manager (ACM)', id: 'AWS Certificate Manager (ACM)' },
+      { en: 'AWS Organizations service control policies', id: 'AWS Organizations service control policies' },
       { en: 'AWS Resource Access Manager (AWS RAM)', id: 'AWS Resource Access Manager (AWS RAM)' },
-      { en: 'Amazon Macie', id: 'Amazon Macie' },
+      { en: 'AWS IAM Identity Center', id: 'AWS IAM Identity Center' },
       { en: 'AWS CloudHSM', id: 'AWS CloudHSM' }
     ],
     answer: 1,
@@ -2023,9 +2023,9 @@ window.CLF_QUESTIONS = [
       id: 'AWS Resource Access Manager (AWS RAM) memungkinkan kamu membagikan resource AWS yang didukung, seperti subnet VPC dan Transit Gateway, secara aman lintas akun atau di dalam AWS Organizations tanpa duplikasi.'
     },
     wrong: [
-      { en: 'ACM manages SSL/TLS certificates rather than sharing VPC subnets or Transit Gateways across accounts.', id: 'ACM mengelola sertifikat SSL/TLS, bukan membagikan subnet VPC atau Transit Gateway lintas akun.' },
+      { en: 'Service control policies limit permissions in member accounts; sharing a subnet or Transit Gateway is done with AWS RAM.', id: 'Service control policies membatasi izin di akun anggota; berbagi subnet atau Transit Gateway dilakukan dengan AWS RAM.' },
       { en: '', id: '' },
-      { en: 'Amazon Macie discovers sensitive data in S3 rather than sharing network resources across accounts.', id: 'Amazon Macie menemukan data sensitif di S3, bukan membagikan resource jaringan lintas akun.' },
+      { en: 'AWS IAM Identity Center gives employees sign-in access to accounts rather than sharing network resources.', id: 'AWS IAM Identity Center memberi karyawan akses login ke akun, bukan membagikan resource jaringan.' },
       { en: 'AWS CloudHSM provides dedicated hardware cryptographic modules rather than multi-account resource sharing.', id: 'AWS CloudHSM adalah hardware enkripsi khusus, bukan layanan berbagi resource antar akun.' }
     ],
     keywords: [
@@ -4113,7 +4113,7 @@ window.CLF_QUESTIONS = [
     task: '2.3',
     source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html',
     q: {
-      en: 'Which AWS IAM feature generates a downloadable CSV listing all users password ages, access key dates, and MFA status?',
+      en: 'Which AWS IAM feature generates a downloadable CSV listing every user\'s password age, access key dates, and MFA status?',
       id: 'Fitur AWS IAM mana yang menghasilkan file CSV yang dapat diunduh berisi umur password, tanggal access key, dan status MFA semua pengguna?'
     },
     options: [
@@ -4135,7 +4135,7 @@ window.CLF_QUESTIONS = [
     ],
     keywords: [
       ['downloadable CSV', 'file CSV yang dapat diunduh', 'Format khas IAM credential report'],
-      ['password ages, access key dates, and MFA status', 'umur password, tanggal access key, status MFA', 'Audit kredensial pengguna -> IAM credential report']
+      ['password age, access key dates, and MFA status', 'umur password, tanggal access key, status MFA', 'Audit kredensial pengguna -> IAM credential report']
     ],
     tip: {
       en: 'Downloadable CSV auditing IAM user passwords, access keys & MFA -> IAM credential report',
@@ -4648,7 +4648,6 @@ window.CLF_QUESTIONS = [
     id: 'cq-m05',
     domain: 2,
     task: '2.2',
-    select: 2,
     source: 'https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html',
     q: {
       en: 'A team needs official third-party audit documents for AWS and confirmation that a specific AWS service meets a regulatory standard. Which two resources provide this? (Select TWO.)',
@@ -4656,11 +4655,12 @@ window.CLF_QUESTIONS = [
     },
     options: [
       { en: 'AWS Artifact', id: 'AWS Artifact' },
-      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' },
       { en: 'AWS Services in Scope', id: 'AWS Services in Scope' },
-      { en: 'Amazon VPC Flow Logs', id: 'Amazon VPC Flow Logs' },
-      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' }
+      { en: 'AWS Config', id: 'AWS Config' },
+      { en: 'Amazon Inspector', id: 'Amazon Inspector' }
     ],
+    select: 2,
     answer: [0, 2],
     why: {
       en: 'AWS Artifact provides on-demand downloads of AWS audit and compliance reports (such as SOC and ISO), and the AWS Services in Scope by Compliance Program list confirms whether a specific service is covered.',
@@ -4668,10 +4668,10 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Cost Explorer analyzes historical and forecasted spending rather than audit assurance.', id: 'AWS Cost Explorer menganalisis riwayat dan proyeksi biaya, bukan jaminan audit.' },
+      { en: 'AWS Trusted Advisor checks your account against best practices rather than providing AWS audit documents.', id: 'AWS Trusted Advisor memeriksa akunmu terhadap best practice, bukan menyediakan dokumen audit AWS.' },
       { en: '', id: '' },
-      { en: 'VPC Flow Logs record IP traffic accept/reject metadata rather than AWS compliance coverage.', id: 'VPC Flow Logs mencatat metadata arus IP, bukan laporan atau cakupan kepatuhan AWS.' },
-      { en: 'AWS Pricing Calculator estimates projected cloud costs rather than compliance coverage.', id: 'AWS Pricing Calculator memperkirakan biaya cloud, bukan cakupan kepatuhan layanan.' }
+      { en: 'AWS Config evaluates the settings of your own resources, not whether an AWS service is covered by a standard.', id: 'AWS Config mengevaluasi pengaturan resource milikmu, bukan apakah layanan AWS tercakup dalam suatu standar.' },
+      { en: 'Amazon Inspector scans workloads for software vulnerabilities rather than confirming compliance coverage.', id: 'Amazon Inspector memindai beban kerja untuk kerentanan software, bukan memastikan cakupan kepatuhan.' }
     ],
     keywords: [
       ['official third-party audit documents', 'dokumen audit pihak ketiga resmi', 'Unduh laporan SOC/ISO -> AWS Artifact'],
