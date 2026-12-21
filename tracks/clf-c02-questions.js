@@ -4492,6 +4492,182 @@ window.CLF_QUESTIONS = [
       id: 'Kelompokkan biaya per departemen atau proyek -> Cost allocation tags (aktifkan di Billing)'
     }
   },
+  // ===================== STAGE 3: DOMAIN 1 EXAM-STYLE ADDITIONS (cg-01..cg-05) =====================
+  {
+    id: 'cg-01',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html',
+    q: {
+      en: 'How can a company reduce network latency for users located in a specific country?',
+      id: 'Bagaimana perusahaan dapat menurunkan latensi jaringan bagi pengguna yang berada di suatu negara tertentu?'
+    },
+    options: [
+      { en: 'Deploy workloads in the nearest AWS Region', id: 'Deploy beban kerja di AWS Region terdekat' },
+      { en: 'Move application files to Amazon S3 Glacier', id: 'Pindahkan berkas aplikasi ke Amazon S3 Glacier' },
+      { en: 'Enable AWS CloudTrail across all accounts', id: 'Aktifkan AWS CloudTrail di seluruh akun' },
+      { en: 'Run all servers on Dedicated Hosts in one AZ', id: 'Jalankan semua server di Dedicated Hosts dalam satu AZ' }
+    ],
+    answer: 0,
+    why: {
+      en: 'Selecting an AWS Region geographically close to end users shortens the network distance requests travel, directly reducing latency and improving responsiveness.',
+      id: 'Memilih AWS Region yang secara geografis dekat dengan pengguna memperpendek jarak tempuh jaringan sehingga langsung menurunkan latensi dan meningkatkan kecepatan respons.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Amazon S3 Glacier is designed for low-cost archival storage with slower retrieval times rather than lowering live user latency.', id: 'Amazon S3 Glacier dirancang untuk arsip berbiaya rendah dengan waktu pengambilan lebih lambat, bukan menurunkan latensi pengguna.' },
+      { en: 'AWS CloudTrail records account API calls for auditing and does not accelerate network traffic for end users.', id: 'AWS CloudTrail mencatat panggilan API akun untuk audit dan tidak mempercepat lalu lintas jaringan pengguna.' },
+      { en: 'Running servers on Dedicated Hosts provides physical server isolation for licensing or compliance rather than placing workloads closer to users.', id: 'Dedicated Hosts menyediakan isolasi server fisik untuk lisensi atau kepatuhan, bukan mendekatkan beban kerja ke pengguna.' }
+    ],
+    keywords: [
+      ['reduce network latency', 'menurunkan latensi jaringan', 'Jarak geografis memengaruhi kecepatan respons'],
+      ['users located in a specific country', 'pengguna di negara tertentu', 'Dekatkan ke pengguna -> Deploy workloads in the nearest AWS Region']
+    ],
+    tip: {
+      en: 'Lower network latency for local users -> Deploy workloads in the nearest AWS Region',
+      id: 'Turunkan latensi jaringan bagi pengguna lokal -> Deploy di AWS Region terdekat'
+    }
+  },
+  {
+    id: 'cg-02',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html',
+    q: {
+      en: 'A team reduces monthly compute spending by running a single server in one Availability Zone, which lowers fault tolerance. Which AWS Well-Architected Framework pillars are being traded off?',
+      id: 'Sebuah tim menekan pengeluaran komputasi bulanan dengan menjalankan satu server di satu Availability Zone, yang menurunkan toleransi gangguan. Pilar AWS Well-Architected Framework mana yang sedang dipertukarkan?'
+    },
+    options: [
+      { en: 'Security and Operational Excellence', id: 'Security dan Operational Excellence' },
+      { en: 'Cost Optimization and Reliability', id: 'Cost Optimization dan Reliability' },
+      { en: 'Sustainability and Security', id: 'Sustainability dan Security' },
+      { en: 'Operational Excellence and Sustainability', id: 'Operational Excellence dan Sustainability' }
+    ],
+    answer: 1,
+    why: {
+      en: 'The AWS Well-Architected Framework helps teams evaluate architectural trade-offs across pillars. Cutting spend by removing redundancy in one Availability Zone prioritizes Cost Optimization at the expense of Reliability.',
+      id: 'AWS Well-Architected Framework membantu tim menimbang kompromi arsitektur antar pilar. Memangkas biaya dengan menghilangkan redundansi di satu Availability Zone mengutamakan Cost Optimization dengan mengorbankan Reliability.'
+    },
+    wrong: [
+      { en: 'Security covers data and access protection while Operational Excellence covers runbooks and automated operations, neither of which is the trade-off described.', id: 'Security mencakup perlindungan data dan akses sedangkan Operational Excellence mencakup operasi otomatis, bukan kompromi pada skenario ini.' },
+      { en: '', id: '' },
+      { en: 'Sustainability focuses on environmental impact and Security focuses on protecting assets rather than cutting compute spend versus fault tolerance.', id: 'Sustainability berfokus pada dampak lingkungan dan Security pada perlindungan aset, bukan kompromi biaya versus toleransi gangguan.' },
+      { en: 'Neither Operational Excellence nor Sustainability directly represents the trade-off between monthly spending and multi-AZ fault tolerance.', id: 'Baik Operational Excellence maupun Sustainability tidak secara langsung menggambarkan kompromi antara biaya bulanan dan ketahanan multi-AZ.' }
+    ],
+    keywords: [
+      ['reduces monthly compute spending', 'menekan pengeluaran komputasi bulanan', 'Fokus pilar -> Cost Optimization'],
+      ['lowers fault tolerance', 'menurunkan toleransi gangguan', 'Pilar yang dikorbankan -> Reliability']
+    ],
+    tip: {
+      en: 'Cutting spend by giving up redundancy -> Trade-off between Cost Optimization and Reliability',
+      id: 'Hemat biaya dengan mengorbankan redundansi -> Kompromi antara Cost Optimization dan Reliability'
+    }
+  },
+  {
+    id: 'cg-03',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/governance-perspective.html',
+    q: {
+      en: 'Which AWS Cloud Adoption Framework (AWS CAF) perspective focuses on orchestrating cloud initiatives while managing organizational risk?',
+      id: 'Perspektif AWS Cloud Adoption Framework (AWS CAF) mana yang berfokus mengorkestrasi inisiatif cloud sambil mengelola risiko organisasi?'
+    },
+    options: [
+      { en: 'Operations', id: 'Operations' },
+      { en: 'Platform', id: 'Platform' },
+      { en: 'Governance', id: 'Governance' },
+      { en: 'People', id: 'People' }
+    ],
+    answer: 2,
+    why: {
+      en: 'In AWS CAF, the Governance perspective helps organizations orchestrate cloud initiatives, maximize organizational benefits, and minimize transformation-related risks through program, portfolio, financial, and data governance.',
+      id: 'Dalam AWS CAF, perspektif Governance membantu organisasi mengorkestrasi inisiatif cloud, memaksimalkan manfaat bisnis, dan menekan risiko transformasi melalui tata kelola program, portofolio, keuangan, dan data.'
+    },
+    wrong: [
+      { en: 'The Operations perspective focuses on running and monitoring cloud workloads reliably at agreed service levels.', id: 'Perspektif Operations berfokus menjalankan dan memantau beban kerja cloud secara andal sesuai tingkat layanan.' },
+      { en: 'The Platform perspective focuses on designing and building the enterprise cloud architecture and landing zone.', id: 'Perspektif Platform berfokus merancang dan membangun arsitektur cloud serta landing zone perusahaan.' },
+      { en: '', id: '' },
+      { en: 'The People perspective focuses on culture, organizational change management, and workforce cloud skills.', id: 'Perspektif People berfokus pada budaya kerja, manajemen perubahan organisasi, dan keterampilan cloud karyawan.' }
+    ],
+    keywords: [
+      ['orchestrating cloud initiatives', 'mengorkestrasi inisiatif cloud', 'Ciri khas perspektif Governance di AWS CAF'],
+      ['managing organizational risk', 'mengelola risiko organisasi', 'Kontrol dan pengawasan -> Governance']
+    ],
+    tip: {
+      en: 'AWS CAF orchestrate initiatives + manage organizational risk -> Governance perspective',
+      id: 'AWS CAF orkestrasi inisiatif + kelola risiko organisasi -> Perspektif Governance'
+    }
+  },
+  {
+    id: 'cg-04',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html',
+    q: {
+      en: 'Which AWS tool converts database schemas and stored procedures when migrating from Oracle to Amazon Aurora PostgreSQL?',
+      id: 'Alat AWS mana yang mengonversi skema database dan stored procedure saat bermigrasi dari Oracle ke Amazon Aurora PostgreSQL?'
+    },
+    options: [
+      { en: 'AWS Application Migration Service', id: 'AWS Application Migration Service' },
+      { en: 'AWS Migration Hub', id: 'AWS Migration Hub' },
+      { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' },
+      { en: 'AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Schema Conversion Tool (AWS SCT)' }
+    ],
+    answer: 3,
+    why: {
+      en: 'AWS Schema Conversion Tool (AWS SCT) converts existing database schemas, views, and stored procedures from one database engine (such as Oracle) to another (such as Amazon Aurora PostgreSQL) during heterogeneous migrations.',
+      id: 'AWS Schema Conversion Tool (AWS SCT) mengonversi skema database, view, dan stored procedure dari satu engine database (seperti Oracle) ke engine lain (seperti Amazon Aurora PostgreSQL) pada migrasi heterogen.'
+    },
+    wrong: [
+      { en: 'AWS Application Migration Service automates lift-and-shift server rehosting to Amazon EC2 rather than converting database schemas between engines.', id: 'AWS Application Migration Service mengotomatiskan rehost server ke Amazon EC2, bukan mengonversi skema antar engine database.' },
+      { en: 'AWS Migration Hub tracks the progress of migrations across AWS tools rather than converting database schemas or stored procedures.', id: 'AWS Migration Hub melacak progres migrasi lintas alat AWS, bukan mengonversi skema atau stored procedure database.' },
+      { en: 'AWS Storage Gateway connects on-premises applications to AWS cloud storage rather than converting relational database schemas.', id: 'AWS Storage Gateway menghubungkan aplikasi on-premises ke penyimpanan cloud AWS, bukan mengonversi skema database.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['converts database schemas and stored procedures', 'mengonversi skema database dan stored procedure', 'Konversi antar engine berbeda -> AWS SCT'],
+      ['Oracle to Amazon Aurora PostgreSQL', 'Oracle ke Amazon Aurora PostgreSQL', 'Migrasi database heterogen']
+    ],
+    tip: {
+      en: 'Convert schema/code between different DB engines -> AWS SCT | Copy and replicate table data -> AWS DMS',
+      id: 'Konversi skema antar engine DB berbeda -> AWS SCT | Salin & replikasi data tabel -> AWS DMS'
+    }
+  },
+  {
+    id: 'cg-05',
+    domain: 1,
+    task: '1.4',
+    source: 'https://aws.amazon.com/windows/resources/licensing/',
+    q: {
+      en: 'A startup wants to run Windows Server on Amazon EC2 without purchasing separate Microsoft agreements or tracking license compliance itself. Which licensing model meets this need?',
+      id: 'Sebuah startup ingin menjalankan Windows Server di Amazon EC2 tanpa membeli perjanjian Microsoft terpisah atau melacak kepatuhan lisensi sendiri. Model lisensi mana yang memenuhi kebutuhan ini?'
+    },
+    options: [
+      { en: 'AWS license-included instances', id: 'Instance license-included dari AWS' },
+      { en: 'Bring Your Own License (BYOL)', id: 'Bring Your Own License (BYOL)' },
+      { en: 'Dedicated Host socket licensing', id: 'Lisensi per soket pada Dedicated Host' },
+      { en: 'On-premises volume agreements', id: 'Perjanjian volume on-premises' }
+    ],
+    answer: 0,
+    why: {
+      en: 'AWS license-included Amazon EC2 instances bundle fully compliant Windows Server licenses directly into the pay-as-you-go instance price, eliminating separate vendor agreements and manual license tracking.',
+      id: 'Instance Amazon EC2 license-included dari AWS sudah menyertakan lisensi Windows Server resmi dalam harga bayar sesuai pakai, sehingga menghilangkan perjanjian vendor terpisah dan pelacakan lisensi manual.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Bring Your Own License (BYOL) requires the customer to purchase and manage existing vendor licenses and verify compliance themselves.', id: 'Bring Your Own License (BYOL) mengharuskan pelanggan membeli dan mengelola lisensi vendor sendiri serta menjaga kepatuhannya.' },
+      { en: 'Dedicated Host socket licensing is used for bringing existing per-socket licenses rather than avoiding separate vendor agreements.', id: 'Lisensi per soket pada Dedicated Host dipakai untuk membawa lisensi fisik yang sudah ada, bukan menghindari perjanjian terpisah.' },
+      { en: 'On-premises volume agreements require negotiating and tracking separate Microsoft licenses outside AWS pay-as-you-go billing.', id: 'Perjanjian volume on-premises tetap mewajibkan pembelian dan pelacakan lisensi Microsoft secara terpisah.' }
+    ],
+    keywords: [
+      ['without purchasing separate Microsoft agreements', 'tanpa membeli perjanjian Microsoft terpisah', 'Lisensi sudah termasuk di tagihan AWS'],
+      ['tracking license compliance itself', 'melacak kepatuhan lisensi sendiri', 'Dikelola AWS -> AWS license-included instances']
+    ],
+    tip: {
+      en: 'Pay-as-you-go with no separate vendor license tracking -> License-included | Reuse existing licenses -> BYOL',
+      id: 'Bayar sesuai pakai tanpa urus kontrak vendor -> License-included | Pakai ulang lisensi lama -> BYOL'
+    }
+  },
   {
     id: 'cq-m01',
     domain: 1,
