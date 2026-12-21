@@ -3583,750 +3583,772 @@ window.SOA_QUESTIONS = [
     id: 'soa-d5-01',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html',
     q: {
-      en: 'A CloudOps engineer runs dual-stack (IPv4 + IPv6) EC2 instances inside a private subnet. The instances must initiate outbound IPv6 connections to download OS patches from the internet, while strictly blocking any unsolicited inbound IPv6 connections from the internet. Which VPC component should the engineer attach and route ::/0 to?',
-      id: 'Seorang CloudOps engineer menjalankan instance EC2 dual-stack (IPv4 + IPv6) di dalam private subnet. Instance harus dapat melakukan koneksi keluar IPv6 untuk mengunduh patch OS dari internet, sambil memblokir keras seluruh koneksi masuk IPv6 dari internet. Komponen VPC mana yang harus dipasang dan dijadikan target rute ::/0?'
+      en: 'A CloudOps engineer runs dual-stack EC2 instances inside a private subnet. The instances must initiate outbound IPv6 connections to download OS patches from the internet, while strictly blocking any unsolicited inbound IPv6 connections from the internet. Which VPC component should serve as the ::/0 route target?',
+      id: 'Seorang CloudOps engineer menjalankan instance EC2 dual-stack di dalam private subnet. Instance harus bisa memulai koneksi keluar IPv6 untuk mengunduh patch OS dari internet, sambil memblokir keras semua koneksi masuk IPv6 dari internet. Komponen VPC mana yang harus menjadi target rute ::/0?'
     },
     options: [
       { en: 'An Internet Gateway attached directly to the private subnet route table for ::/0.', id: 'Internet Gateway yang dipasang langsung ke route table private subnet untuk ::/0.' },
-      { en: 'A NAT Gateway configured with an Elastic IPv4 address.', id: 'NAT Gateway yang dikonfigurasi dengan alamat Elastic IPv4.' },
-      { en: 'An Egress-Only Internet Gateway (which works for IPv6 traffic only) as the target for the ::/0 route in the private subnet route table.', id: 'Egress-Only Internet Gateway (yang bekerja khusus untuk trafik IPv6 saja) sebagai target rute ::/0 di route table private subnet.' },
-      { en: 'A Gateway VPC Endpoint for Amazon S3.', id: 'Gateway VPC Endpoint untuk Amazon S3.' }
+      { en: 'A public NAT Gateway configured with an Elastic IPv4 address for outbound traffic.', id: 'Public NAT Gateway yang dikonfigurasi dengan alamat Elastic IPv4 untuk trafik keluar.' },
+      { en: 'An Egress-Only Internet Gateway targeted by the ::/0 route in the subnet route table.', id: 'Egress-Only Internet Gateway sebagai target rute ::/0 di route table private subnet.' },
+      { en: 'A Gateway VPC Endpoint attached to the private subnet route table for internet updates.', id: 'Gateway VPC Endpoint yang dipasang ke route table private subnet untuk pembaruan internet.' }
     ],
     answer: 2,
     why: {
-      en: 'An Egress-Only Internet Gateway is stateful and strictly for IPv6 traffic: it allows instances in a private subnet to initiate outbound IPv6 connections to the internet (::/0) while preventing external internet hosts from initiating inbound IPv6 connections to those instances.',
-      id: 'Egress-Only Internet Gateway bersifat stateful dan khusus untuk IPv6 saja: mengizinkan instance di private subnet memulai koneksi keluar IPv6 ke internet (::/0) sembari mencegah koneksi masuk dari internet.'
+      en: 'An Egress-Only Internet Gateway is stateful and works strictly for IPv6 traffic: it allows private-subnet instances to initiate outbound IPv6 connections to the internet (::/0) while preventing external hosts from initiating inbound IPv6 connections back to those instances.',
+      id: 'Egress-Only Internet Gateway bersifat stateful dan khusus untuk IPv6 saja: ia mengizinkan instance di private subnet memulai koneksi keluar IPv6 ke internet (::/0) sambil mencegah host eksternal membuka koneksi masuk IPv6 ke instance tersebut.'
     },
     wrong: [
-      { en: 'Routing ::/0 to an Internet Gateway allows unsolicited inbound IPv6 connectivity from the internet, effectively making the subnet public for IPv6.', id: 'Mengarahkan ::/0 ke Internet Gateway membuka jalur masuk IPv6 dari internet sehingga subnet tidak lagi privat untuk IPv6.' },
-      { en: 'NAT Gateways translate IPv4 traffic (and NAT64 for IPv6-to-IPv4), whereas native outbound-only IPv6-to-IPv6 egress uses an Egress-Only Internet Gateway.', id: 'NAT Gateway untuk translasi IPv4, sedangkan akses keluar IPv6-ke-IPv6 murni tanpa koneksi masuk menggunakan Egress-Only Internet Gateway.' },
+      { en: 'Routing ::/0 to an Internet Gateway allows unsolicited inbound IPv6 connections from the internet, making the subnet effectively public for IPv6.', id: 'Mengarahkan ::/0 ke Internet Gateway membuka koneksi masuk IPv6 dari internet sehingga subnet tidak lagi privat untuk IPv6.' },
+      { en: 'A NAT Gateway handles IPv4 egress (and NAT64 for IPv6-to-IPv4); native outbound-only IPv6-to-IPv6 internet access uses an Egress-Only Internet Gateway.', id: 'NAT Gateway untuk egress IPv4 (dan NAT64 untuk IPv6-ke-IPv4), sedangkan akses keluar IPv6-ke-IPv6 murni memakai Egress-Only Internet Gateway.' },
       { en: '', id: '' },
-      { en: 'A Gateway VPC Endpoint only routes traffic to S3 or DynamoDB, not general internet IPv6 patch repositories.', id: 'Gateway VPC Endpoint hanya merutekan trafik ke S3 atau DynamoDB, bukan internet IPv6.' }
+      { en: 'A Gateway VPC Endpoint routes traffic only to Amazon S3 or DynamoDB, not external IPv6 OS patch repositories.', id: 'Gateway VPC Endpoint hanya merutekan trafik ke Amazon S3 atau DynamoDB, bukan repositori patch IPv6 di internet.' }
     ],
     keywords: [
-      ['outbound IPv6 connections', 'koneksi keluar khusus IPv6', 'Egress-Only Internet Gateway (hanya IPv6)'],
-      ['blocking any unsolicited inbound IPv6 connections', 'blokir koneksi masuk IPv6', 'Target rute ::/0 di private subnet']
+      ['outbound IPv6 connections', 'koneksi keluar IPv6', 'Egress-Only Internet Gateway (khusus IPv6)'],
+      ['blocking any unsolicited inbound IPv6 connections', 'memblokir keras semua koneksi masuk IPv6', 'Target rute ::/0 di route table private subnet']
     ],
     tip: {
-      en: 'Private subnet outbound-only IPv6 internet access → Egress-Only Internet Gateway (IPv6 ONLY)',
-      id: 'Akses internet keluar IPv6 saja dari private subnet → Egress-Only Internet Gateway (khusus IPv6)'
+      en: 'Private subnet outbound-only IPv6 internet access -> Egress-Only Internet Gateway (IPv6 only).',
+      id: 'Akses internet keluar IPv6 saja dari private subnet -> Egress-Only Internet Gateway (khusus IPv6).'
     }
   },
   {
     id: 'soa-d5-02',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html',
     q: {
-      en: 'A CloudOps engineer needs to immediately block a specific abusive external IP address (198.51.100.42/32) from reaching any EC2 instance in a public web subnet. Security Groups currently allow inbound HTTPS (443) from 0.0.0.0/0. Which VPC firewall control supports explicit Deny rules at the subnet level, and what must the engineer remember when editing its rules?',
-      id: 'Seorang CloudOps engineer perlu segera memblokir satu alamat IP eksternal pengganggu (198.51.100.42/32) agar tidak bisa menjangkau EC2 mana pun di public web subnet. Security Group saat ini mengizinkan inbound HTTPS (443) dari 0.0.0.0/0. Kontrol firewall VPC mana yang mendukung aturan explicit Deny di level subnet, dan apa yang wajib diingat saat mengedit aturannya?'
+      en: 'A CloudOps engineer must immediately block one abusive external IP address (198.51.100.42/32) from reaching EC2 instances in a public web subnet whose security group permits inbound HTTPS from 0.0.0.0/0. Which VPC control supports an explicit subnet-level Deny rule while preserving legitimate HTTPS return traffic?',
+      id: 'Seorang CloudOps engineer harus segera memblokir satu alamat IP eksternal pengganggu (198.51.100.42/32) agar tidak menjangkau EC2 di public web subnet yang security group-nya mengizinkan inbound HTTPS dari 0.0.0.0/0. Kontrol VPC mana yang mendukung aturan explicit Deny level subnet sambil menjaga trafik balasan HTTPS sah tetap lancar?'
     },
     options: [
-      { en: 'Add a Deny rule inside the EC2 Security Group because Security Groups support both Allow and Deny rules.', id: 'Tambahkan aturan Deny di dalam Security Group EC2 karena Security Group mendukung aturan Allow dan Deny.' },
-      { en: 'Delete the VPC Internet Gateway so the abusive IP cannot connect.', id: 'Hapus Internet Gateway VPC agar IP pengganggu tidak bisa terhubung.' },
-      { en: 'Attach an Egress-Only Internet Gateway to drop inbound IPv4 packets.', id: 'Pasang Egress-Only Internet Gateway untuk membuang paket inbound IPv4.' },
-      { en: 'Add a low-numbered explicit Deny rule for 198.51.100.42/32 to the subnet Network ACL (NACL), remembering that NACLs are evaluated in rule-number order and are stateless (requiring explicit outbound ephemeral port rules for return traffic).', id: 'Tambahkan aturan explicit Deny bernomor kecil untuk 198.51.100.42/32 di Network ACL (NACL) subnet, sambil mengingat NACL dievaluasi berurutan sesuai nomor dan bersifat stateless (wajib punya aturan outbound ephemeral ports untuk return traffic).' }
+      { en: 'Add a top-priority Deny rule for 198.51.100.42/32 directly inside the EC2 security group.', id: 'Tambahkan aturan Deny prioritas tertinggi untuk 198.51.100.42/32 di dalam security group EC2.' },
+      { en: 'Add a blackhole route for 198.51.100.42/32 in the VPC route table pointing to the Internet Gateway.', id: 'Tambahkan rute blackhole untuk 198.51.100.42/32 di route table VPC yang menunjuk ke Internet Gateway.' },
+      { en: 'Add a low-numbered Deny rule in the subnet NACL and remove all outbound ephemeral port rules.', id: 'Tambahkan aturan Deny bernomor kecil di NACL subnet lalu hapus semua aturan outbound ephemeral port.' },
+      { en: 'Add a low-numbered Deny rule in the subnet NACL and keep outbound ephemeral ports allowed.', id: 'Tambahkan aturan Deny bernomor kecil di NACL subnet dan tetap izinkan outbound ephemeral ports.' }
     ],
     answer: 3,
     why: {
-      en: 'Security Groups are stateful and Allow-only—they cannot explicitly deny a single IP while allowing 0.0.0.0/0. Network ACLs operate at the subnet boundary, support explicit Deny rules evaluated in ascending rule number order, and are stateless (so return traffic on ephemeral ports 1024–65535 must be explicitly allowed).',
-      id: 'Security Group bersifat stateful dan hanya mendukung Allow—tidak bisa memblokir satu IP tertentu. Network ACL bekerja di level subnet, mendukung aturan explicit Deny (dievaluasi dari nomor terkecil), dan bersifat stateless sehingga return traffic di ephemeral ports 1024–65535 harus diizinkan secara eksplisit.'
+      en: 'Security groups are stateful and allow-only, so they cannot deny a single IP while allowing 0.0.0.0/0. Subnet Network ACLs support explicit Deny rules evaluated in ascending rule-number order, and because NACLs are stateless, outbound ephemeral ports (1024-65535) must remain allowed for legitimate return traffic.',
+      id: 'Security group bersifat stateful dan hanya punya aturan Allow sehingga tidak bisa memblokir satu IP. Network ACL di level subnet mendukung aturan explicit Deny berurutan dari nomor terkecil, dan karena NACL stateless, outbound ephemeral ports (1024-65535) wajib tetap diizinkan agar trafik balasan sah tetap jalan.'
     },
     wrong: [
-      { en: 'Security Groups only support Allow rules; they have no explicit Deny option.', id: 'Security Group hanya mendukung aturan Allow, tidak memiliki opsi explicit Deny.' },
-      { en: 'Deleting the Internet Gateway would disconnect all legitimate users from the entire public VPC.', id: 'Menghapus Internet Gateway akan memutus seluruh pengguna sah di seluruh VPC publik.' },
-      { en: 'Egress-Only Internet Gateways work for IPv6 only, not IPv4 address blocking.', id: 'Egress-Only Internet Gateway hanya untuk IPv6, bukan memblokir alamat IPv4.' },
+      { en: 'Security groups support Allow rules only and cannot define explicit Deny entries for specific IPs.', id: 'Security group hanya mendukung aturan Allow dan tidak memiliki aturan explicit Deny untuk IP tertentu.' },
+      { en: 'VPC route tables route outbound destinations to gateways; pointing 198.51.100.42/32 to the Internet Gateway forwards packets rather than blocking inbound traffic.', id: 'Route table VPC meneruskan paket keluar; mengarahkan IP ke Internet Gateway justru meneruskan paket, bukan memblokir inbound.' },
+      { en: 'Removing outbound ephemeral port rules on a stateless NACL breaks return HTTPS responses for all legitimate web users.', id: 'Menghapus aturan outbound ephemeral port pada NACL stateless akan memutus respons HTTPS ke semua pengguna sah.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['block a specific abusive external IP address', 'blokir satu IP dengan explicit Deny', 'Network ACL (NACL) di level subnet'],
-      ['at the subnet level', 'firewall level subnet', 'NACL bersifat stateless (cek nomor aturan & ephemeral ports)']
+      ['block one abusive external IP address', 'memblokir satu alamat IP eksternal pengganggu', 'Network ACL (NACL) mendukung explicit Deny bernomor kecil'],
+      ['preserving legitimate HTTPS return traffic', 'menjaga trafik balasan HTTPS sah tetap lancar', 'NACL stateless -> izinkan outbound ephemeral ports 1024-65535']
     ],
     tip: {
-      en: 'Security Group = stateful, allow-only; NACL = stateless (ephemeral ports!), subnet-level, explicit Deny by lowest rule number',
-      id: 'SG = stateful, allow saja; NACL = stateless (ephemeral ports!), level subnet, explicit Deny urutan nomor terkecil'
+      en: 'Security group = stateful allow-only; NACL = stateless (ephemeral ports), subnet-level explicit Deny by rule number.',
+      id: 'Security group = stateful allow-only; NACL = stateless (ephemeral ports), explicit Deny level subnet berurutan.'
     }
   },
   {
     id: 'soa-d5-03',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html',
     q: {
-      en: 'A data-processing fleet in private subnets uploads and downloads 60 TB of files every month to Amazon S3 and queries Amazon DynamoDB heavily. AWS Cost Explorer shows thousands of dollars per month in NAT Gateway data processing charges. What is the MOST cost-effective and operationally efficient way to eliminate those NAT Gateway charges for S3 and DynamoDB?',
-      id: 'Armada pemroses data di private subnet mengunggah dan mengunduh 60 TB file tiap bulan ke Amazon S3 serta banyak melakukan query ke Amazon DynamoDB. AWS Cost Explorer menunjukkan biaya data processing NAT Gateway mencapai ribuan dolar per bulan. Cara mana yang PALING hemat biaya dan efisien untuk menghilangkan biaya NAT Gateway bagi S3 dan DynamoDB tersebut?'
+      en: 'A data-processing fleet in private subnets transfers 60 TB per month to and from Amazon S3 and queries Amazon DynamoDB heavily. AWS Cost Explorer shows high monthly NAT Gateway data processing charges for this traffic. What is the MOST cost-effective way to eliminate those NAT Gateway charges?',
+      id: 'Armada pemroses data di private subnet mentransfer 60 TB per bulan ke dan dari Amazon S3 serta banyak melakukan kueri Amazon DynamoDB. AWS Cost Explorer menunjukkan biaya data processing NAT Gateway yang tinggi untuk trafik ini. Cara mana yang PALING hemat biaya untuk menghilangkan biaya NAT Gateway tersebut?'
     },
     options: [
-      { en: 'Create Gateway VPC Endpoints for Amazon S3 and Amazon DynamoDB and associate them with the private subnet route tables (zero hourly or per-GB endpoint data processing charges).', id: 'Buat Gateway VPC Endpoints untuk Amazon S3 dan Amazon DynamoDB lalu asosiasikan ke route table private subnet (tanpa biaya per jam maupun biaya data processing per GB).' },
-      { en: 'Assign public IPv4 addresses to every EC2 instance and move them into public subnets.', id: 'Berikan alamat IPv4 publik ke setiap instance EC2 lalu pindahkan ke public subnet.' },
-      { en: 'Add a second NAT Gateway in the same Availability Zone.', id: 'Tambahkan NAT Gateway kedua di Availability Zone yang sama.' },
-      { en: 'Route S3 traffic over an AWS Site-to-Site VPN back to on-premises and out to the internet.', id: 'Rutekan trafik S3 lewat AWS Site-to-Site VPN ke on-premises lalu keluar ke internet.' }
+      { en: 'Create Gateway VPC Endpoints for S3 and DynamoDB attached to the private route tables.', id: 'Buat Gateway VPC Endpoints untuk S3 dan DynamoDB yang dipasang di private route table.' },
+      { en: 'Create Interface VPC Endpoints for S3 and DynamoDB across all private subnets.', id: 'Buat Interface VPC Endpoints untuk S3 dan DynamoDB di semua private subnet.' },
+      { en: 'Deploy one NAT Gateway in each Availability Zone to distribute the 60 TB transfer load.', id: 'Deploy satu NAT Gateway di setiap Availability Zone untuk membagi beban transfer 60 TB.' },
+      { en: 'Move the data-processing EC2 instances into public subnets with Elastic IP addresses.', id: 'Pindahkan instance EC2 pemroses data ke public subnet dengan alamat Elastic IP.' }
     ],
     answer: 0,
     why: {
-      en: 'Gateway VPC Endpoints exist specifically for Amazon S3 and Amazon DynamoDB, have no hourly or per-GB data processing charges, and route private-subnet traffic directly over the AWS private network instead of paying NAT Gateway per-GB charges.',
-      id: 'Gateway VPC Endpoints dibuat khusus untuk Amazon S3 dan Amazon DynamoDB tanpa biaya per jam maupun per GB, sehingga trafik dari private subnet langsung lewat jaringan privat AWS tanpa melewati NAT Gateway.'
+      en: 'Gateway VPC Endpoints are purpose-built for Amazon S3 and Amazon DynamoDB with zero hourly or per-GB data processing fees, routing private-subnet traffic directly over the AWS private network instead of paying NAT Gateway per-GB charges.',
+      id: 'Gateway VPC Endpoints tersedia khusus untuk Amazon S3 dan Amazon DynamoDB tanpa biaya per jam maupun per GB, sehingga trafik dari private subnet langsung lewat jaringan privat AWS tanpa melewati NAT Gateway.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Moving private data-processing servers into public subnets weakens security and incurs public IPv4 charges.', id: 'Memindahkan server privat ke public subnet melemahkan keamanan dan memicu biaya IPv4 publik.' },
-      { en: 'Adding another NAT Gateway still pays the exact same per-GB NAT Gateway data processing charges on 60 TB.', id: 'Menambah NAT Gateway tetap membayar biaya data processing per GB untuk 60 TB.' },
-      { en: 'Hairpinning 60 TB over VPN to on-premises adds huge latency and egress costs.', id: 'Memutar 60 TB lewat VPN ke on-premises justru sangat lambat dan mahal.' }
+      { en: 'Interface VPC Endpoints incur hourly per-AZ fees and per-GB data processing charges on 60 TB, making them far costlier than free Gateway Endpoints.', id: 'Interface VPC Endpoints mengenakan biaya per jam per AZ dan biaya per GB untuk 60 TB, jauh lebih mahal daripada Gateway Endpoint yang gratis.' },
+      { en: 'Adding more NAT Gateways still incurs the same per-GB NAT Gateway data processing fees on 60 TB plus extra hourly NAT charges.', id: 'Menambah NAT Gateway tetap membayar biaya data processing per GB untuk 60 TB ditambah biaya per jam tambahan.' },
+      { en: 'Moving private processing hosts to public subnets weakens network isolation and incurs public IPv4 charges.', id: 'Memindahkan host pemroses ke public subnet mengurangi isolasi jaringan dan memicu biaya alamat IPv4 publik.' }
     ],
     keywords: [
-      ['Amazon S3 and queries Amazon DynamoDB', 'akses S3 & DynamoDB dari private subnet', 'Gateway VPC Endpoint (gratis)'],
-      ['NAT Gateway data processing charges', 'tagihan NAT Gateway membengkak', 'Bypass NAT Gateway dengan Gateway VPC Endpoint']
+      ['Amazon S3 and queries Amazon DynamoDB', 'Amazon S3 serta banyak melakukan kueri Amazon DynamoDB', 'Gateway VPC Endpoints gratis untuk S3 dan DynamoDB'],
+      ['eliminate those NAT Gateway charges', 'menghilangkan biaya NAT Gateway', 'Pasang Gateway Endpoint di private route table']
     ],
     tip: {
-      en: 'Eliminate NAT Gateway cost for private-subnet S3/DynamoDB traffic → Gateway VPC Endpoints (free)',
-      id: 'Hilangkan biaya NAT Gateway untuk trafik S3/DynamoDB dari private subnet → Gateway VPC Endpoints (gratis)'
+      en: 'Eliminate NAT Gateway cost for private-subnet S3 and DynamoDB traffic -> Gateway VPC Endpoints (no hourly or per-GB fee).',
+      id: 'Hilangkan biaya NAT Gateway untuk trafik S3 dan DynamoDB dari private subnet -> Gateway VPC Endpoints (gratis).'
     }
   },
   {
     id: 'soa-d5-04',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html',
     q: {
-      en: 'A SaaS provider hosts a proprietary API inside its own VPC (10.0.0.0/16) and needs to expose it privately—without crossing the public internet—to 50 customer VPCs, several of which also use the overlapping CIDR 10.0.0.0/16. Only unidirectional connections from customers to the API should be allowed. Which connectivity option works despite overlapping CIDRs?',
-      id: 'Sebuah penyedia SaaS meng-host API internal di VPC-nya (10.0.0.0/16) dan perlu mengeksposnya secara privat—tanpa melewati internet publik—ke 50 VPC pelanggan, di mana beberapa di antaranya juga memakai CIDR bertabrakan 10.0.0.0/16. Hanya koneksi satu arah dari pelanggan ke API yang boleh diizinkan. Opsi konektivitas mana yang bekerja meski CIDR bertabrakan?'
+      en: 'A SaaS provider hosts an API in a VPC using CIDR 10.0.0.0/16 and must expose it privately to 50 customer VPCs without crossing the public internet. Several customer VPCs also use 10.0.0.0/16, and only unidirectional connections from customers to the API may be allowed. Which connectivity option fits BEST?',
+      id: 'Sebuah penyedia SaaS meng-host API di VPC ber-CIDR 10.0.0.0/16 dan harus mengeksposnya secara privat ke 50 VPC pelanggan tanpa lewat internet publik. Beberapa VPC pelanggan juga memakai 10.0.0.0/16, dan hanya koneksi satu arah dari pelanggan ke API yang diizinkan. Opsi konektivitas mana yang PALING cocok?'
     },
     options: [
-      { en: 'VPC Peering between the provider VPC and all 50 customer VPCs.', id: 'VPC Peering antara VPC penyedia dan seluruh 50 VPC pelanggan.' },
-      { en: 'AWS PrivateLink (an Endpoint Service fronted by an NLB in the provider VPC, accessed via Interface VPC Endpoints in each customer VPC).', id: 'AWS PrivateLink (Endpoint Service di depan NLB pada VPC penyedia, diakses lewat Interface VPC Endpoints di masing-masing VPC pelanggan).' },
-      { en: 'AWS Transit Gateway attaching all 51 VPCs with overlapping 10.0.0.0/16 CIDRs directly.', id: 'AWS Transit Gateway yang langsung menautkan seluruh 51 VPC dengan CIDR 10.0.0.0/16 yang tumpang tindih.' },
-      { en: 'A public Internet Gateway with an NACL allowing all traffic.', id: 'Public Internet Gateway dengan NACL yang mengizinkan semua traffic.' }
+      { en: 'Amazon VPC peering connections between the provider VPC and all 50 customer VPCs.', id: 'Koneksi Amazon VPC peering antara VPC penyedia dan seluruh 50 VPC pelanggan.' },
+      { en: 'AWS PrivateLink exposing an NLB Endpoint Service to customer Interface VPC Endpoints.', id: 'AWS PrivateLink yang mengekspos NLB Endpoint Service ke Interface VPC Endpoints pelanggan.' },
+      { en: 'AWS Transit Gateway attaching the provider VPC and all 50 overlapping customer VPCs.', id: 'AWS Transit Gateway yang menautkan VPC penyedia dan seluruh 50 VPC pelanggan bertabrakan.' },
+      { en: 'AWS Site-to-Site VPN tunnels terminated between the provider VPC and customer VPCs.', id: 'Tunnel AWS Site-to-Site VPN yang dipasang antara VPC penyedia dan VPC pelanggan.' }
     ],
     answer: 1,
     why: {
-      en: 'AWS PrivateLink exposes a service behind a Network Load Balancer (or GWLB) as a VPC Endpoint Service, letting hundreds of consumer VPCs connect privately and unidirectionally via Interface VPC Endpoints—even when consumer and provider VPC CIDR blocks overlap.',
-      id: 'AWS PrivateLink mengekspos layanan di belakang NLB sebagai VPC Endpoint Service sehingga puluhan/ratusan VPC konsumen bisa terhubung privat satu arah lewat Interface VPC Endpoint meskipun blok CIDR-nya bertabrakan.'
+      en: 'AWS PrivateLink exposes a service behind a Network Load Balancer (or Gateway Load Balancer) as a VPC Endpoint Service, letting dozens or hundreds of consumer VPCs connect privately and unidirectionally through Interface VPC Endpoints even when VPC CIDR blocks overlap.',
+      id: 'AWS PrivateLink mengekspos layanan di belakang Network Load Balancer sebagai VPC Endpoint Service sehingga puluhan hingga ratusan VPC konsumen bisa terhubung privat satu arah via Interface VPC Endpoint meski blok CIDR bertabrakan.'
     },
     wrong: [
-      { en: 'VPC Peering strictly forbids overlapping CIDR blocks (10.0.0.0/16 cannot peer with 10.0.0.0/16) and creates bidirectional network routing.', id: 'VPC Peering tidak mendukung CIDR yang tumpang tindih dan sifatnya dua arah.' },
+      { en: 'VPC peering rejects overlapping CIDR blocks (10.0.0.0/16 cannot peer with 10.0.0.0/16) and establishes bidirectional routing.', id: 'VPC peering menolak blok CIDR yang tumpang tindih dan membuat routing jaringan dua arah.' },
       { en: '', id: '' },
-      { en: 'Transit Gateway routing tables cannot route cleanly between identical overlapping 10.0.0.0/16 CIDRs without complex NAT workarounds.', id: 'Transit Gateway tidak dapat merutekan langsung blok CIDR 10.0.0.0/16 yang tumpang tindih.' },
-      { en: 'An Internet Gateway routes over the public internet and violates the private connectivity requirement.', id: 'Internet Gateway melewati internet publik sehingga melanggar syarat konektivitas privat.' }
+      { en: 'Transit Gateway route tables cannot route directly between identical overlapping 10.0.0.0/16 CIDRs without complex NAT workarounds.', id: 'Route table Transit Gateway tidak dapat merutekan langsung blok CIDR 10.0.0.0/16 yang bertabrakan tanpa NAT rumit.' },
+      { en: 'Site-to-Site VPN traverses internet endpoints, struggles with overlapping CIDRs without NAT, and adds heavy tunnel overhead across 50 customers.', id: 'Site-to-Site VPN melewati internet, terkendala CIDR bentrok, dan menambah beban pengelolaan 50 tunnel.' }
     ],
     keywords: [
-      ['overlapping CIDR 10.0.0.0/16', 'CIDR bertabrakan', 'VPC Peering gagal; gunakan AWS PrivateLink'],
-      ['unidirectional connections from customers to the API', 'ekspos layanan privat satu arah ke banyak VPC', 'AWS PrivateLink (NLB + Endpoint Service + Interface Endpoint)']
+      ['Several customer VPCs also use 10.0.0.0/16', 'Beberapa VPC pelanggan juga memakai 10.0.0.0/16', 'CIDR bertabrakan -> VPC Peering gagal, pakai AWS PrivateLink'],
+      ['unidirectional connections from customers to the API', 'koneksi satu arah dari pelanggan ke API', 'NLB Endpoint Service + Interface VPC Endpoints']
     ],
     tip: {
-      en: 'Expose service privately to many VPCs + unidirectional + overlapping CIDRs allowed → AWS PrivateLink',
-      id: 'Ekspos layanan privat satu arah ke banyak VPC walau CIDR bentrok → AWS PrivateLink'
+      en: 'Expose a service privately and unidirectionally to many VPCs even with overlapping CIDRs -> AWS PrivateLink.',
+      id: 'Ekspos layanan privat satu arah ke banyak VPC meski CIDR bentrok -> AWS PrivateLink.'
     }
   },
   {
     id: 'soa-d5-05',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html',
     q: {
-      en: 'An enterprise connects three VPCs (VPC-A, VPC-B, VPC-C) using VPC Peering: VPC-A is peered with VPC-B, and VPC-B is peered with VPC-C, but instances in VPC-A cannot reach VPC-C. The company plans to grow to 40 VPCs plus two on-premises data centers over Site-to-Site VPN and Direct Connect. Why does VPC-A fail to reach VPC-C, and what is the MOST scalable architecture?',
-      id: 'Sebuah perusahaan menghubungkan tiga VPC (VPC-A, VPC-B, VPC-C) memakai VPC Peering: VPC-A di-peer dengan VPC-B, dan VPC-B di-peer dengan VPC-C, tetapi instance di VPC-A tidak bisa menjangkau VPC-C. Perusahaan berencana berkembang menjadi 40 VPC plus dua data center on-premises via Site-to-Site VPN dan Direct Connect. Mengapa VPC-A gagal menjangkau VPC-C, dan apa arsitektur PALING skalabel?'
+      en: 'An enterprise connects three VPCs with VPC peering: VPC-A peers with VPC-B, and VPC-B peers with VPC-C, yet hosts in VPC-A cannot reach VPC-C. The company will expand to 40 VPCs plus two on-premises data centers over Site-to-Site VPN and Direct Connect. Why does VPC-A fail to reach VPC-C, and what is the MOST scalable topology?',
+      id: 'Sebuah perusahaan menghubungkan tiga VPC dengan VPC peering: VPC-A terhubung ke VPC-B, dan VPC-B terhubung ke VPC-C, tetapi host di VPC-A tidak bisa menjangkau VPC-C. Perusahaan akan berkembang ke 40 VPC plus dua data center lokal lewat Site-to-Site VPN dan Direct Connect. Mengapa VPC-A gagal menjangkau VPC-C, dan topologi mana yang PALING skalabel?'
     },
     options: [
-      { en: 'VPC Peering only works inside a single Availability Zone; move all 40 VPCs into one AZ.', id: 'VPC Peering hanya bekerja di satu Availability Zone; pindahkan seluruh 40 VPC ke satu AZ.' },
-      { en: 'VPC-B needs a NAT Gateway to forward VPC Peering packets to VPC-C.', id: 'VPC-B membutuhkan NAT Gateway untuk meneruskan paket VPC Peering ke VPC-C.' },
-      { en: 'VPC Peering is non-transitive (VPC-A cannot route through VPC-B to VPC-C); adopt AWS Transit Gateway as a central regional hub connecting all 40 VPCs, VPNs, and Direct Connect with transitive routing.', id: 'VPC Peering bersifat non-transitif (VPC-A tidak bisa melewati VPC-B menuju VPC-C); gunakan AWS Transit Gateway sebagai hub regional terpusat untuk menghubungkan seluruh 40 VPC, VPN, dan Direct Connect dengan routing transitif.' },
-      { en: 'Replace VPC Peering with Amazon CloudFront distributions between the VPCs.', id: 'Ganti VPC Peering dengan distribusi Amazon CloudFront antar VPC.' }
+      { en: 'VPC peering lacks default route propagation; add static routes in VPC-B pointing to VPC-C.', id: 'VPC peering tidak menyebarkan rute default; tambahkan rute statis di VPC-B ke arah VPC-C.' },
+      { en: 'VPC peering works only within one AZ; deploy a NAT Gateway in VPC-B to bridge VPC-C.', id: 'VPC peering hanya bekerja di satu AZ; pasang NAT Gateway di VPC-B untuk menjembatani VPC-C.' },
+      { en: 'VPC peering is non-transitive; adopt AWS Transit Gateway as a central transitive regional hub.', id: 'VPC peering bersifat non-transitif; gunakan AWS Transit Gateway sebagai hub regional transitif pusat.' },
+      { en: 'VPC peering caps at two peers per VPC; use AWS PrivateLink to mesh all 40 VPCs together.', id: 'VPC peering mentok di dua peer per VPC; pakai AWS PrivateLink untuk menghubungkan penuh 40 VPC.' }
     ],
     answer: 2,
     why: {
-      en: 'VPC Peering does not support transitive routing—a full mesh of 40 VPCs would require 780 peering connections. AWS Transit Gateway acts as a central hub-and-spoke router supporting transitive routing across dozens or thousands of VPCs, Site-to-Site VPNs, and Direct Connect.',
-      id: 'VPC Peering tidak bersifat transitif—membuat full mesh untuk 40 VPC butuh 780 koneksi peering. AWS Transit Gateway menjadi hub-and-spoke terpusat dengan routing transitif bagi puluhan hingga ribuan VPC, VPN, dan Direct Connect.'
+      en: 'VPC peering does not support transitive routing, so traffic from VPC-A cannot hop through VPC-B to VPC-C, and full-meshing 40 VPCs would require 780 peering links. AWS Transit Gateway acts as a central hub-and-spoke router supporting transitive routing across VPCs, Site-to-Site VPNs, and Direct Connect.',
+      id: 'VPC peering tidak mendukung routing transitif sehingga trafik dari VPC-A tidak bisa melompat lewat VPC-B ke VPC-C, dan full mesh 40 VPC butuh 780 koneksi. AWS Transit Gateway menjadi hub-and-spoke pusat yang mendukung routing transitif lintas VPC, VPN, dan Direct Connect.'
     },
     wrong: [
-      { en: 'VPC Peering works across AZs and even across Regions; the failure is due to non-transitivity.', id: 'VPC Peering bekerja lintas AZ dan lintas Region; kegagalannya murni karena sifat non-transitif.' },
-      { en: 'Adding a NAT Gateway in VPC-B does not make VPC Peering transitive.', id: 'Memasang NAT Gateway di VPC-B tidak membuat VPC Peering menjadi transitif.' },
+      { en: 'Even with manual route entries, VPC peering strictly forbids transitive routing from VPC-A through VPC-B to VPC-C.', id: 'Meskipun rute statis ditambahkan, VPC peering tetap melarang routing transitif dari VPC-A lewat VPC-B ke VPC-C.' },
+      { en: 'VPC peering spans Availability Zones and Regions, and adding a NAT Gateway in VPC-B does not make peering transitive.', id: 'VPC peering bekerja lintas AZ dan Region, dan memasang NAT Gateway di VPC-B tidak membuat peering jadi transitif.' },
       { en: '', id: '' },
-      { en: 'CloudFront is a public edge CDN, not a private inter-VPC router.', id: 'CloudFront adalah CDN publik, bukan router jaringan privat antar VPC.' }
+      { en: 'VPC peering supports far more than two connections per VPC, and PrivateLink exposes individual services rather than full transitive VPN/Direct Connect routing.', id: 'VPC peering mendukung lebih dari dua koneksi per VPC, dan PrivateLink mengekspos layanan individual bukan routing transitif penuh.' }
     ],
     keywords: [
-      ['VPC-A is peered with VPC-B, and VPC-B is peered with VPC-C, but instances in VPC-A cannot reach VPC-C', 'VPC Peering tidak transitif', 'Non-transitive routing'],
-      ['grow to 40 VPCs plus two on-premises data centers', 'banyak VPC + hybrid VPN/DX', 'Gunakan AWS Transit Gateway']
+      ['VPC-A peers with VPC-B, and VPC-B peers with VPC-C', 'VPC-A terhubung ke VPC-B, dan VPC-B terhubung ke VPC-C', 'VPC peering bersifat non-transitif'],
+      ['expand to 40 VPCs plus two on-premises data centers', 'berkembang ke 40 VPC plus dua data center lokal', 'Gunakan hub pusat AWS Transit Gateway']
     ],
     tip: {
-      en: 'VPC Peering is non-transitive; connecting many VPCs + VPN/Direct Connect → AWS Transit Gateway',
-      id: 'VPC Peering non-transitif; hubungkan banyak VPC + VPN/DX terpusat → AWS Transit Gateway'
+      en: 'VPC peering is non-transitive; connect dozens of VPCs + VPN/Direct Connect centrally -> AWS Transit Gateway.',
+      id: 'VPC peering non-transitif; hubungkan banyak VPC + VPN/Direct Connect terpusat -> AWS Transit Gateway.'
     }
   },
   {
     id: 'soa-d5-06',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html',
     q: {
-      en: 'A single-account workload runs across three Availability Zones with heavy outbound internet API calls (50 TB/month). Currently, all three private subnets share a single NAT Gateway in AZ-a. A CloudOps engineer notices both high cross-AZ data transfer costs on AWS Cost Explorer and a single point of failure if AZ-a goes down. What change resolves BOTH reliability and cross-AZ transfer costs?',
-      id: 'Sebuah workload single-account berjalan di tiga Availability Zone dengan panggilan API internet keluar yang besar (50 TB/bulan). Saat ini ketiga private subnet berbagi satu NAT Gateway di AZ-a. CloudOps engineer melihat biaya cross-AZ data transfer tinggi di Cost Explorer sekaligus adanya single point of failure jika AZ-a padam. Perubahan apa yang mengatasi reliabilitas SEKALIGUS biaya transfer lintas AZ tersebut?'
+      en: 'A workload runs across three Availability Zones with 50 TB per month of outbound internet API traffic. Currently, all three private subnets share a single NAT Gateway in AZ-a, creating both high cross-AZ data transfer charges and a single point of failure. Which change resolves BOTH reliability and cross-AZ costs?',
+      id: 'Sebuah workload berjalan di tiga Availability Zone dengan 50 TB per bulan trafik API keluar ke internet. Saat ini ketiga private subnet berbagi satu NAT Gateway di AZ-a sehingga memicu biaya transfer lintas AZ tinggi sekaligus single point of failure. Perubahan mana yang menyelesaikan reliabilitas SEKALIGUS biaya lintas AZ?'
     },
     options: [
-      { en: 'Keep the single NAT Gateway in AZ-a and increase its EBS volume size.', id: 'Pertahankan satu NAT Gateway di AZ-a lalu perbesar ukuran volume EBS-nya.' },
-      { en: 'Replace the NAT Gateway with an Egress-Only Internet Gateway for IPv4.', id: 'Ganti NAT Gateway dengan Egress-Only Internet Gateway untuk IPv4.' },
-      { en: 'Disable Route Tables in AZ-b and AZ-c so traffic stops leaving those AZs.', id: 'Matikan Route Table di AZ-b dan AZ-c agar trafik berhenti keluar dari kedua AZ tersebut.' },
-      { en: 'Deploy one NAT Gateway in a public subnet in EACH Availability Zone (AZ-a, AZ-b, AZ-c) and update each AZ private subnet route table to point 0.0.0.0/0 to the NAT Gateway in its own local AZ.', id: 'Deploy satu NAT Gateway di public subnet pada MASING-MASING Availability Zone (AZ-a, AZ-b, AZ-c) lalu arahkan route table 0.0.0.0/0 tiap private subnet ke NAT Gateway di AZ lokalnya sendiri.' }
+      { en: 'Deploy a second NAT Gateway inside AZ-a and split the three private subnets across both.', id: 'Deploy NAT Gateway kedua di dalam AZ-a lalu bagi ketiga private subnet ke keduanya.' },
+      { en: 'Replace the NAT Gateway in AZ-a with an Egress-Only Internet Gateway for outbound IPv4 traffic.', id: 'Ganti NAT Gateway di AZ-a dengan Egress-Only Internet Gateway untuk trafik keluar IPv4.' },
+      { en: 'Create an Interface VPC Endpoint in AZ-b and AZ-c to proxy external internet API calls.', id: 'Buat Interface VPC Endpoint di AZ-b dan AZ-c untuk meneruskan panggilan API internet eksternal.' },
+      { en: 'Deploy one NAT Gateway per AZ and route each private subnet 0.0.0.0/0 to its local NAT Gateway.', id: 'Deploy satu NAT Gateway per AZ lalu arahkan 0.0.0.0/0 tiap private subnet ke NAT Gateway lokalnya.' }
     ],
     answer: 3,
     why: {
-      en: 'When AZ-b and AZ-c route 50 TB/month through a shared NAT Gateway in AZ-a, AWS charges cross-AZ data transfer fees (in addition to creating an AZ-a single point of failure). Placing one NAT Gateway per AZ and routing each private subnet locally eliminates cross-AZ data transfer charges and ensures AZ-independent High Availability.',
-      id: 'Saat AZ-b dan AZ-c mengirim 50 TB/bulan melewati satu NAT Gateway di AZ-a, timbul biaya transfer data lintas AZ sekaligus single point of failure. Memasang satu NAT Gateway per AZ dan merutekan setiap private subnet ke NAT Gateway di AZ-nya sendiri menghilangkan biaya cross-AZ dan menjaga HA.'
+      en: 'Routing 50 TB/month from AZ-b and AZ-c through a NAT Gateway in AZ-a incurs cross-AZ data transfer fees and fails if AZ-a becomes impaired. Deploying one NAT Gateway in each Availability Zone and pointing each local private subnet route table to its own AZ NAT Gateway eliminates cross-AZ fees and removes the single point of failure.',
+      id: 'Merutekan 50 TB/bulan dari AZ-b dan AZ-c lewat NAT Gateway di AZ-a memicu biaya transfer lintas AZ sekaligus gagal saat AZ-a terganggu. Memasang satu NAT Gateway per AZ dan mengarahkan tiap private subnet ke NAT Gateway di AZ lokalnya menghilangkan biaya lintas AZ dan single point of failure.'
     },
     wrong: [
-      { en: 'NAT Gateways are AWS-managed appliances without customer-configurable EBS volumes, and keeping one in AZ-a preserves both the SPOF and cross-AZ fees.', id: 'NAT Gateway tidak memiliki volume EBS yang bisa diubah, dan tetap di satu AZ mempertahankan SPOF serta biaya cross-AZ.' },
-      { en: 'Egress-Only Internet Gateways only support IPv6, not IPv4.', id: 'Egress-Only Internet Gateway hanya mendukung IPv6, bukan IPv4.' },
-      { en: 'Removing routes breaks internet API calls for instances in AZ-b and AZ-c.', id: 'Menghapus rute akan memutus koneksi API dari instance di AZ-b dan AZ-c.' },
+      { en: 'Placing a second NAT Gateway in AZ-a still incurs cross-AZ data transfer fees from AZ-b and AZ-c and still fails if AZ-a goes down.', id: 'Menaruh NAT Gateway kedua di AZ-a tetap memicu biaya lintas AZ dari AZ-b/AZ-c dan tetap gagal bila AZ-a padam.' },
+      { en: 'Egress-Only Internet Gateways handle IPv6 traffic only, not IPv4 outbound internet API calls.', id: 'Egress-Only Internet Gateway hanya menangani trafik IPv6, bukan trafik keluar IPv4.' },
+      { en: 'Interface VPC Endpoints connect privately to AWS services or PrivateLink services, not arbitrary external internet APIs.', id: 'Interface VPC Endpoint hanya untuk layanan AWS atau PrivateLink, bukan panggilan API internet umum.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['share a single NAT Gateway in AZ-a', '1 NAT GW dipakai bersama lintas AZ', 'Menimbulkan biaya cross-AZ transfer + SPOF'],
-      ['both reliability and cross-AZ transfer costs', 'HA + hemat cross-AZ', 'Pasang 1 NAT Gateway per AZ dan rutekan secara lokal']
+      ['all three private subnets share a single NAT Gateway in AZ-a', 'ketiga private subnet berbagi satu NAT Gateway di AZ-a', 'Memicu biaya transfer lintas AZ dan SPOF'],
+      ['resolves BOTH reliability and cross-AZ costs', 'menyelesaikan reliabilitas SEKALIGUS biaya lintas AZ', 'Satu NAT Gateway per AZ dengan rute lokal']
     ],
     tip: {
-      en: 'High-volume multi-AZ outbound IPv4 → deploy one NAT Gateway per AZ (HA + eliminates cross-AZ transfer fees)',
-      id: 'Trafik keluar IPv4 besar lintas AZ → pasang 1 NAT Gateway per AZ (HA + hapus biaya transfer lintas AZ)'
+      en: 'Multi-AZ outbound IPv4 traffic -> one NAT Gateway per AZ with local private subnet routes (HA + zero cross-AZ fee).',
+      id: 'Trafik keluar IPv4 multi-AZ -> satu NAT Gateway per AZ dengan rute lokal (HA + hapus biaya lintas AZ).'
     }
   },
   {
     id: 'soa-d5-07',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html',
     q: {
-      en: 'A security team auditing a single AWS account needs three distinct network protection controls: (1) block outbound DNS queries from VPC instances to known malware/command-and-control domains, (2) filter HTTP/HTTPS SQL injection and rate-limit abusive web clients at the ALB/CloudFront layer, and (3) perform stateful deep packet inspection (IDS/IPS with Suricata rules) on VPC ingress/egress traffic. Which set of AWS services matches (1), (2), and (3)?',
-      id: 'Tim keamanan yang mengaudit satu akun AWS membutuhkan tiga kontrol proteksi jaringan berbeda: (1) memblokir query DNS keluar dari instance VPC ke domain malware/C2, (2) memfilter SQL injection HTTP/HTTPS serta rate-limiting klien nakal di lapisan ALB/CloudFront, dan (3) melakukan deep packet inspection stateful (IDS/IPS dengan aturan Suricata) pada trafik keluar-masuk VPC. Paket layanan AWS mana yang cocok untuk (1), (2), dan (3)?'
+      en: 'A security team auditing a single AWS account requires three network protection controls in order: block outbound VPC DNS queries to known malware domains, filter HTTP SQL injection and rate-limit abusive web clients at the ALB, and run stateful Suricata IDS/IPS deep packet inspection on VPC traffic. Which three AWS services match those controls?',
+      id: 'Tim keamanan yang mengaudit satu akun AWS butuh tiga kontrol proteksi jaringan berurutan: memblokir kueri DNS keluar VPC ke domain malware, menyaring SQL injection HTTP dan rate-limiting di ALB, serta menjalankan inspeksi paket stateful IDS/IPS Suricata pada trafik VPC. Tiga layanan AWS mana yang sesuai?'
     },
     options: [
-      { en: '(1) Route 53 Resolver DNS Firewall, (2) AWS WAF, and (3) AWS Network Firewall.', id: '(1) Route 53 Resolver DNS Firewall, (2) AWS WAF, dan (3) AWS Network Firewall.' },
-      { en: '(1) AWS Shield Standard, (2) Security Groups, and (3) VPC Flow Logs.', id: '(1) AWS Shield Standard, (2) Security Groups, dan (3) VPC Flow Logs.' },
-      { en: '(1) Amazon Macie, (2) AWS KMS, and (3) AWS CloudTrail.', id: '(1) Amazon Macie, (2) AWS KMS, dan (3) AWS CloudTrail.' },
-      { en: '(1) Amazon Inspector, (2) Network ACLs, and (3) Amazon CloudFront OAC.', id: '(1) Amazon Inspector, (2) Network ACLs, dan (3) Amazon CloudFront OAC.' }
+      { en: 'Route 53 Resolver DNS Firewall, AWS WAF, and AWS Network Firewall.', id: 'Route 53 Resolver DNS Firewall, AWS WAF, dan AWS Network Firewall.' },
+      { en: 'AWS Shield Advanced, Amazon EC2 security groups, and VPC Flow Logs.', id: 'AWS Shield Advanced, security group Amazon EC2, dan VPC Flow Logs.' },
+      { en: 'Amazon GuardDuty, AWS Network Firewall, and Network ACLs.', id: 'Amazon GuardDuty, AWS Network Firewall, dan Network ACLs.' },
+      { en: 'Route 53 Resolver Query Logging, AWS Shield Standard, and AWS WAF.', id: 'Route 53 Resolver Query Logging, AWS Shield Standard, dan AWS WAF.' }
     ],
     answer: 0,
     why: {
-      en: 'Route 53 Resolver DNS Firewall filters outbound VPC DNS queries against domain allow/block lists; AWS WAF provides Layer 7 HTTP/HTTPS filtering (SQLi, XSS, rate-based rules) on ALB/CloudFront/API Gateway; AWS Network Firewall delivers stateful VPC-level deep packet inspection and Suricata IDS/IPS rules.',
-      id: 'Route 53 Resolver DNS Firewall memfilter query DNS keluar VPC; AWS WAF menyaring serangan HTTP Layer 7 (SQLi, rate limiting) di ALB/CloudFront; AWS Network Firewall menjalankan inspeksi paket mendalam stateful/IDS-IPS berbasis Suricata di tingkat VPC.'
+      en: 'Route 53 Resolver DNS Firewall blocks outbound VPC DNS queries to malicious domains; AWS WAF filters Layer 7 HTTP/HTTPS attacks (SQL injection, rate-based blocking) at the ALB or CloudFront; and AWS Network Firewall provides stateful VPC-level deep packet inspection using Suricata IDS/IPS rules.',
+      id: 'Route 53 Resolver DNS Firewall memblokir kueri DNS keluar VPC ke domain berbahaya; AWS WAF menyaring serangan HTTP Layer 7 (SQL injection, rate limiting) di ALB/CloudFront; dan AWS Network Firewall menjalankan deep packet inspection stateful dengan aturan Suricata IDS/IPS di tingkat VPC.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Shield Standard mitigates DDoS, Security Groups do not inspect SQLi payloads, and VPC Flow Logs only log metadata without blocking traffic.', id: 'Shield Standard untuk DDoS, SG tidak menyaring SQLi, dan VPC Flow Logs hanya mencatat metadata tanpa memblokir paket.' },
-      { en: 'Macie, KMS, and CloudTrail handle S3 PII discovery, encryption keys, and API auditing rather than DNS/WAF/IDS network filtering.', id: 'Macie, KMS, dan CloudTrail untuk PII S3, kunci enkripsi, dan audit API, bukan firewall jaringan.' },
-      { en: 'Inspector scans CVEs, NACLs are stateless IP/port filters (not SQLi/rate-limit WAFs), and CloudFront OAC secures S3 origins.', id: 'Inspector memindai CVE, NACL hanya filter IP/port stateless, dan OAC mengamankan origin S3.' }
+      { en: 'Shield Advanced mitigates DDoS, security groups do not inspect SQL injection payloads, and VPC Flow Logs only log metadata without blocking.', id: 'Shield Advanced untuk DDoS, security group tidak menyaring SQL injection, dan VPC Flow Logs hanya mencatat metadata tanpa memblokir.' },
+      { en: 'GuardDuty detects threats passively without blocking DNS queries, and Network ACLs are stateless IP/port filters rather than stateful Suricata IDS/IPS.', id: 'GuardDuty hanya mendeteksi pasif tanpa memblokir DNS, dan NACL adalah filter IP/port stateless bukan IDS/IPS Suricata stateful.' },
+      { en: 'Resolver Query Logging only records DNS queries without blocking malware domains, and Shield Standard does not inspect SQL injection or run Suricata rules.', id: 'Resolver Query Logging hanya mencatat kueri DNS tanpa memblokir, dan Shield Standard tidak menyaring SQL injection atau aturan Suricata.' }
     ],
     keywords: [
-      ['block outbound DNS queries from VPC', 'filter domain DNS keluar', 'Route 53 Resolver DNS Firewall'],
-      ['SQL injection and rate-limit abusive web clients', 'filter HTTP Layer 7', 'AWS WAF'],
-      ['stateful deep packet inspection (IDS/IPS with Suricata rules)', 'IDS/IPS stateful level VPC', 'AWS Network Firewall']
+      ['block outbound VPC DNS queries', 'memblokir kueri DNS keluar VPC', 'Route 53 Resolver DNS Firewall'],
+      ['filter HTTP SQL injection and rate-limit', 'menyaring SQL injection HTTP dan rate-limiting', 'AWS WAF'],
+      ['stateful Suricata IDS/IPS deep packet inspection', 'inspeksi paket stateful IDS/IPS Suricata', 'AWS Network Firewall']
     ],
     tip: {
-      en: 'DNS filtering → Route 53 DNS Firewall; HTTP L7 SQLi/rate limit → AWS WAF; VPC stateful IDS/IPS → AWS Network Firewall',
-      id: 'Filter DNS → DNS Firewall; HTTP L7 SQLi/rate limit → AWS WAF; VPC stateful IDS/IPS → AWS Network Firewall'
+      en: 'Outbound DNS blocking -> Route 53 DNS Firewall; HTTP L7 SQLi/rate limit -> AWS WAF; VPC Suricata IDS/IPS -> Network Firewall.',
+      id: 'Blokir DNS keluar -> Route 53 DNS Firewall; HTTP L7 SQLi/rate limit -> AWS WAF; VPC Suricata IDS/IPS -> Network Firewall.'
     }
   },
   {
     id: 'soa-d5-08',
     domain: 5,
     task: '5.1',
+    source: 'https://docs.aws.amazon.com/vpc/latest/ipam/how-it-works-ipam.html',
     q: {
-      en: 'A CloudOps team manages 35 VPCs across multiple Regions and accounts and previously tracked CIDR allocations in a spreadsheet, resulting in overlapping IP blocks that broke Transit Gateway peering. Which AWS networking tool automates planning, tracking, and auditing IPv4/IPv6 CIDR pools across accounts and Regions?',
-      id: 'Tim CloudOps mengelola 35 VPC di beberapa Region dan akun, dan sebelumnya mencatat alokasi CIDR di spreadsheet hingga terjadi bentrokan blok IP yang mengganggu Transit Gateway. Alat jaringan AWS mana yang mengotomatisasi perencanaan, pelacakan, dan audit pool CIDR IPv4/IPv6 lintas akun dan Region?'
+      en: 'A CloudOps team operates 35 VPCs across multiple AWS accounts and Regions and previously tracked IP ranges in a spreadsheet, leading to overlapping CIDR blocks that broke Transit Gateway routing. Which AWS service automates planning, allocating, monitoring, and auditing IPv4 and IPv6 CIDR pools across accounts and Regions?',
+      id: 'Tim CloudOps mengoperasikan 35 VPC di beberapa akun AWS dan Region, dan sebelumnya mencatat rentang IP di spreadsheet hingga terjadi blok CIDR bertabrakan yang merusak routing Transit Gateway. Layanan AWS mana yang mengotomatisasi perencanaan, alokasi, pemantauan, dan audit pool CIDR IPv4 dan IPv6 lintas akun dan Region?'
     },
     options: [
-      { en: 'AWS Resource Access Manager alone.', id: 'AWS Resource Access Manager saja.' },
+      { en: 'AWS Resource Access Manager sharing VPC subnets.', id: 'AWS Resource Access Manager yang membagikan subnet VPC.' },
       { en: 'Amazon VPC IP Address Manager (IPAM).', id: 'Amazon VPC IP Address Manager (IPAM).' },
-      { en: 'Amazon Route 53 Geoproximity routing.', id: 'Amazon Route 53 Geoproximity routing.' },
-      { en: 'AWS Cost and Usage Reports (CUR).', id: 'AWS Cost and Usage Reports (CUR).' }
+      { en: 'Amazon VPC Reachability Analyzer across accounts.', id: 'Amazon VPC Reachability Analyzer lintas akun.' },
+      { en: 'AWS Network Firewall centralized inspection pools.', id: 'Pool inspeksi terpusat AWS Network Firewall.' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon VPC IP Address Manager (IPAM) centrally plans, allocates, monitors, and audits IPv4 and IPv6 CIDR blocks across AWS Organizations accounts and Regions, preventing accidental overlapping VPC CIDRs.',
-      id: 'Amazon VPC IP Address Manager (IPAM) merencanakan, mengalokasikan, memantau, dan mengaudit blok CIDR IPv4/IPv6 secara terpusat lintas akun AWS Organizations dan Region sehingga mencegah bentrokan CIDR VPC.'
+      en: 'Amazon VPC IP Address Manager (IPAM) centrally plans, allocates, tracks, and audits IPv4 and IPv6 CIDR blocks across AWS Organizations accounts and Regions, preventing overlapping VPC CIDRs automatically.',
+      id: 'Amazon VPC IP Address Manager (IPAM) merencanakan, mengalokasikan, melacak, dan mengaudit blok CIDR IPv4 dan IPv6 secara terpusat lintas akun AWS Organizations dan Region sehingga mencegah bentrokan CIDR VPC otomatis.'
     },
     wrong: [
-      { en: 'AWS RAM can share IPAM pools across accounts, but it does not plan, track, or audit CIDR allocation itself.', id: 'AWS RAM hanya membagikan pool lintas akun, bukan mengelola perencanaan dan audit CIDR.' },
+      { en: 'AWS RAM can share IPAM pools or subnets across accounts, but it does not plan, allocate, or audit non-overlapping CIDR hierarchies by itself.', id: 'AWS RAM hanya membagikan subnet atau pool lintas akun, bukan merencanakan dan mengaudit alokasi CIDR bebas bentrok.' },
       { en: '', id: '' },
-      { en: 'Route 53 Geoproximity routes DNS queries by geographic bias, not VPC CIDR management.', id: 'Route 53 Geoproximity untuk routing DNS geografis, bukan manajemen CIDR VPC.' },
-      { en: 'CUR provides detailed billing files in S3, not IP address pool management.', id: 'CUR menyediakan laporan tagihan rinci di S3, bukan pengelolaan alamat IP.' }
+      { en: 'Reachability Analyzer troubleshoots static network paths between resources rather than managing IPv4/IPv6 CIDR address pools.', id: 'Reachability Analyzer memeriksa jalur konektivitas jaringan secara statis, bukan mengelola pool alokasi CIDR IP.' },
+      { en: 'AWS Network Firewall inspects VPC packet traffic rather than planning and auditing CIDR pools across accounts.', id: 'AWS Network Firewall memfilter paket trafik VPC, bukan merencanakan dan mengaudit pool CIDR lintas akun.' }
     ],
     keywords: [
-      ['overlapping IP blocks', 'cegah bentrokan CIDR VPC', 'Amazon VPC IP Address Manager (IPAM)'],
-      ['planning, tracking, and auditing IPv4/IPv6 CIDR pools', 'kelola alokasi IP lintas akun & Region', 'Fungsi utama VPC IPAM']
+      ['overlapping CIDR blocks', 'blok CIDR bertabrakan', 'Cegah bentrokan CIDR dengan Amazon VPC IPAM'],
+      ['planning, allocating, monitoring, and auditing IPv4 and IPv6 CIDR pools', 'perencanaan, alokasi, pemantauan, dan audit pool CIDR IPv4 dan IPv6', 'Fungsi inti Amazon VPC IPAM']
     ],
     tip: {
-      en: 'Centrally plan/track/audit VPC CIDRs and avoid overlapping IPs → Amazon VPC IPAM',
-      id: 'Rencanakan & lacak alokasi CIDR VPC lintas akun/Region agar tidak bentrok → Amazon VPC IPAM'
+      en: 'Centrally plan, allocate, and audit non-overlapping VPC CIDRs across accounts and Regions -> Amazon VPC IPAM.',
+      id: 'Rencanakan, alokasikan, dan audit CIDR VPC bebas bentrok lintas akun dan Region -> Amazon VPC IPAM.'
     }
   },
   {
     id: 'soa-d5-09',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html',
     q: {
-      en: 'A hybrid enterprise connects its on-premises data center to an AWS VPC over AWS Direct Connect. Two DNS requirements exist: (1) on-premises servers must resolve private domain names in an Amazon Route 53 Private Hosted Zone (aws.corp.internal), and (2) EC2 instances in the VPC must resolve internal on-premises Active Directory DNS names (onprem.corp.local). Which Route 53 Resolver configuration satisfies BOTH directions?',
-      id: 'Sebuah perusahaan hybrid menghubungkan data center on-premises ke VPC AWS lewat AWS Direct Connect. Ada dua kebutuhan DNS: (1) server on-premises harus bisa me-resolve nama domain privat di Amazon Route 53 Private Hosted Zone (aws.corp.internal), dan (2) instance EC2 di VPC harus bisa me-resolve nama DNS Active Directory on-premises (onprem.corp.local). Konfigurasi Route 53 Resolver mana yang memenuhi KEDUA arah tersebut?'
+      en: 'A hybrid enterprise links its on-premises data center to an AWS VPC over AWS Direct Connect. On-premises servers must resolve private records in a Route 53 private hosted zone (aws.corp.internal), and VPC EC2 instances must resolve on-premises Active Directory names (onprem.corp.local). Which Route 53 Resolver setup satisfies BOTH directions?',
+      id: 'Sebuah perusahaan hybrid menghubungkan data center lokal ke VPC AWS lewat AWS Direct Connect. Server lokal harus bisa me-resolve record privat di Route 53 private hosted zone (aws.corp.internal), dan EC2 di VPC harus me-resolve nama Active Directory lokal (onprem.corp.local). Pengaturan Route 53 Resolver mana yang memenuhi KEDUA arah?'
     },
     options: [
-      { en: 'Create only a Route 53 public hosted zone and expose internal IPs to the public internet.', id: 'Buat hanya Route 53 public hosted zone dan ekspos IP internal ke internet publik.' },
-      { en: 'Configure only an Outbound Endpoint for both directions.', id: 'Konfigurasikan hanya Outbound Endpoint untuk kedua arah.' },
-      { en: 'Create a Route 53 Resolver Inbound Endpoint (so on-premises DNS forwarders send aws.corp.internal queries into the VPC) AND a Route 53 Resolver Outbound Endpoint with a Forwarding Rule for onprem.corp.local pointing to on-premises DNS servers.', id: 'Buat Route 53 Resolver Inbound Endpoint (agar DNS forwarder on-premises mengirim query aws.corp.internal ke VPC) DAN Route 53 Resolver Outbound Endpoint dengan Forwarding Rule untuk onprem.corp.local yang menunjuk ke server DNS on-premises.' },
-      { en: 'Attach an Internet Gateway and edit /etc/hosts manually on every EC2 instance and on-premises server.', id: 'Pasang Internet Gateway dan edit /etc/hosts secara manual di setiap EC2 dan server on-premises.' }
+      { en: 'Associate the Route 53 private hosted zone with a public hosted zone sharing both domains.', id: 'Hubungkan Route 53 private hosted zone dengan public hosted zone yang memuat kedua domain.' },
+      { en: 'Deploy a Route 53 Resolver Outbound Endpoint with a Forwarding Rule for both DNS directions.', id: 'Deploy Route 53 Resolver Outbound Endpoint dengan Forwarding Rule untuk kedua arah DNS.' },
+      { en: 'Deploy a Resolver Inbound Endpoint for on-premises queries and an Outbound Endpoint with a Forwarding Rule.', id: 'Deploy Resolver Inbound Endpoint untuk kueri dari lokal serta Outbound Endpoint dengan Forwarding Rule.' },
+      { en: 'Deploy a Resolver Inbound Endpoint alone and add conditional forwarders on the EC2 instances.', id: 'Deploy Resolver Inbound Endpoint saja lalu tambahkan conditional forwarder di tiap instance EC2.' }
     ],
     answer: 2,
     why: {
-      en: 'Route 53 Resolver Inbound Endpoints provide private VPC IP addresses that accept DNS queries coming FROM on-premises INTO AWS (resolving Private Hosted Zones). Outbound Endpoints paired with Forwarding Rules send matching DNS queries FROM AWS VPCs OUT TO on-premises DNS servers.',
-      id: 'Route 53 Resolver Inbound Endpoint menerima query DNS masuk DARI on-premises KE AWS (untuk Private Hosted Zone), sedangkan Outbound Endpoint + Forwarding Rule meneruskan query DNS keluar DARI VPC AWS KE server DNS on-premises.'
+      en: 'A Route 53 Resolver Inbound Endpoint provides private VPC IPs so on-premises DNS forwarders can send aws.corp.internal queries into the VPC to resolve the Private Hosted Zone. An Outbound Endpoint paired with a Forwarding Rule sends onprem.corp.local queries from the VPC out to on-premises DNS servers.',
+      id: 'Route 53 Resolver Inbound Endpoint menyediakan IP privat VPC agar DNS forwarder lokal bisa mengirim kueri aws.corp.internal ke VPC untuk Private Hosted Zone. Outbound Endpoint bersama Forwarding Rule meneruskan kueri onprem.corp.local dari VPC keluar ke server DNS lokal.'
     },
     wrong: [
-      { en: 'Putting private internal hostnames and IPs into a public hosted zone leaks internal network architecture.', id: 'Menaruh hostname internal ke public hosted zone membocorkan struktur jaringan privat ke publik.' },
-      { en: 'An Outbound Endpoint only forwards queries outward from AWS to on-premises; it cannot receive inbound queries from on-premises.', id: 'Outbound Endpoint hanya mengirim query keluar dari AWS ke on-premises, tidak menerima query masuk dari on-premises.' },
+      { en: 'Moving internal domains into a public hosted zone exposes private hostnames and IPs to the internet and cannot query internal AD servers.', id: 'Menaruh domain internal di public hosted zone membocorkan struktur jaringan ke internet dan tidak bisa meneruskan kueri ke AD lokal.' },
+      { en: 'An Outbound Endpoint only forwards queries outward from AWS to on premises; it cannot receive inbound DNS queries from on premises.', id: 'Outbound Endpoint hanya meneruskan kueri keluar dari AWS ke lokal dan tidak menerima kueri masuk dari lokal.' },
       { en: '', id: '' },
-      { en: 'Editing /etc/hosts manually across hybrid servers does not scale and breaks dynamic AWS IP resolution.', id: 'Mengedit /etc/hosts manual tidak skalabel dan gagal mengikuti perubahan IP dinamis di AWS.' }
+      { en: 'An Inbound Endpoint receives queries into AWS only; without an Outbound Endpoint and Forwarding Rule, VPC Resolver cannot forward onprem.corp.local to on premises.', id: 'Inbound Endpoint hanya menerima kueri masuk ke AWS; tanpa Outbound Endpoint dan Forwarding Rule, VPC tidak meneruskan kueri ke DNS lokal.' }
     ],
     keywords: [
-      ['on-premises servers must resolve private domain names in an Amazon Route 53 Private Hosted Zone', 'on-prem → AWS DNS', 'Route 53 Resolver Inbound Endpoint'],
-      ['EC2 instances in the VPC must resolve internal on-premises', 'AWS → on-prem DNS', 'Route 53 Resolver Outbound Endpoint + Forwarding Rule']
+      ['On-premises servers must resolve private records', 'Server lokal harus bisa me-resolve record privat', 'On-prem -> AWS memakai Resolver Inbound Endpoint'],
+      ['VPC EC2 instances must resolve on-premises Active Directory names', 'EC2 di VPC harus me-resolve nama Active Directory lokal', 'AWS -> on-prem memakai Resolver Outbound Endpoint + Forwarding Rule']
     ],
     tip: {
-      en: 'Hybrid DNS: on-prem → AWS PHZ = Inbound Endpoint; AWS VPC → on-prem DNS = Outbound Endpoint + Forwarding Rule',
-      id: 'DNS hybrid: on-prem → AWS = Inbound Endpoint; AWS → on-prem = Outbound Endpoint + Forwarding Rule'
+      en: 'Hybrid DNS: on-prem -> AWS PHZ uses Inbound Endpoint; AWS VPC -> on-prem DNS uses Outbound Endpoint + Forwarding Rule.',
+      id: 'DNS hybrid: lokal -> AWS pakai Inbound Endpoint; VPC AWS -> lokal pakai Outbound Endpoint + Forwarding Rule.'
     }
   },
   {
     id: 'soa-d5-10',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html',
     q: {
-      en: 'A security compliance audit requires recording every DNS query made by EC2 instances and Lambda functions inside a VPC—including source instance ID, queried domain name, and response code—and storing those records in Amazon S3 (or CloudWatch Logs) for threat hunting. Which Route 53 feature enables this with minimal operational overhead?',
-      id: 'Audit kepatuhan keamanan mewajibkan pencatatan setiap query DNS yang dilakukan oleh instance EC2 dan fungsi Lambda di dalam VPC—termasuk source instance ID, nama domain yang dicari, dan response code—lalu menyimpannya di Amazon S3 (atau CloudWatch Logs) untuk threat hunting. Fitur Route 53 mana yang mengaktifkan ini dengan beban operasional minimal?'
+      en: 'A security compliance audit requires recording every DNS query originating from EC2 instances and Lambda functions inside a VPC, including source instance ID, queried domain name, and DNS response code, and storing those logs in Amazon S3 or CloudWatch Logs for threat hunting. Which feature enables this with minimal operational overhead?',
+      id: 'Audit keamanan mewajibkan pencatatan setiap kueri DNS yang berasal dari instance EC2 dan fungsi Lambda di dalam VPC, termasuk source instance ID, nama domain yang dicari, dan response code DNS, lalu menyimpannya di Amazon S3 atau CloudWatch Logs untuk threat hunting. Fitur mana yang mengaktifkan ini dengan beban operasional minimal?'
     },
     options: [
-      { en: 'Route 53 Domain Registration Privacy Protection.', id: 'Route 53 Domain Registration Privacy Protection.' },
-      { en: 'Route 53 Traffic Flow visual policy editor.', id: 'Editor visual Route 53 Traffic Flow.' },
-      { en: 'VPC Flow Logs on port 53.', id: 'VPC Flow Logs pada port 53.' },
-      { en: 'Route 53 Resolver Query Logging associated with the VPC, sending logs to CloudWatch Logs, Amazon S3, or Amazon Data Firehose.', id: 'Route 53 Resolver Query Logging yang diasosiasikan ke VPC, mengirim log ke CloudWatch Logs, Amazon S3, atau Amazon Data Firehose.' }
+      { en: 'Amazon VPC Flow Logs capturing UDP and TCP port 53 traffic to Amazon S3.', id: 'Amazon VPC Flow Logs yang menangkap trafik UDP dan TCP port 53 ke Amazon S3.' },
+      { en: 'Route 53 public hosted zone query logging delivered to CloudWatch Logs.', id: 'Logging kueri Route 53 public hosted zone yang dikirim ke CloudWatch Logs.' },
+      { en: 'AWS CloudTrail data events capturing DNS API requests across the account.', id: 'AWS CloudTrail data events yang menangkap permintaan API DNS di seluruh akun.' },
+      { en: 'Route 53 Resolver Query Logging associated with the VPC to S3 or CloudWatch Logs.', id: 'Route 53 Resolver Query Logging yang dihubungkan ke VPC menuju S3 atau CloudWatch Logs.' }
     ],
     answer: 3,
     why: {
-      en: 'Route 53 Resolver Query Logging captures full DNS query details originating from resources inside associated VPCs (queried domain, query type, response code, source instance ID) and delivers them directly to CloudWatch Logs, S3, or Amazon Data Firehose.',
-      id: 'Route 53 Resolver Query Logging mencatat detail lengkap query DNS dari resource di dalam VPC (domain yang diminta, tipe query, response code, instance ID sumber) dan langsung mengirimnya ke CloudWatch Logs, S3, atau Amazon Data Firehose.'
+      en: 'Route 53 Resolver Query Logging records full outbound DNS query details made by resources inside associated VPCs—including queried domain name, record type, response code, and source instance ID—and delivers logs directly to Amazon S3, CloudWatch Logs, or Amazon Data Firehose.',
+      id: 'Route 53 Resolver Query Logging mencatat detail lengkap kueri DNS dari resource di dalam VPC (domain yang diminta, tipe record, response code, dan instance ID sumber) lalu mengirimnya langsung ke Amazon S3, CloudWatch Logs, atau Amazon Data Firehose.'
     },
     wrong: [
-      { en: 'Domain registration privacy hides WHOIS contact details; it does not log VPC DNS queries.', id: 'Privacy Protection hanya menyembunyikan data kontak WHOIS, bukan mencatat query DNS VPC.' },
-      { en: 'Traffic Flow designs routing policies and does not log outbound VPC DNS lookups.', id: 'Traffic Flow untuk merancang kebijakan routing DNS, bukan logging query DNS.' },
-      { en: 'VPC Flow Logs only log IP/port metadata (e.g., UDP 53 ACCEPT/REJECT) and NEVER capture the queried domain name inside the DNS packet payload.', id: 'VPC Flow Logs hanya mencatat metadata IP/port dan TIDAK pernah merekam nama domain di dalam isi paket DNS.' },
+      { en: 'VPC Flow Logs capture IP/port metadata (ACCEPT/REJECT on port 53) only and never record the queried domain name or DNS response code.', id: 'VPC Flow Logs hanya mencatat metadata IP/port pada port 53 dan tidak pernah merekam nama domain atau kode respons DNS.' },
+      { en: 'Public hosted zone query logging records external lookups for your own public domain, not outbound DNS queries made by VPC instances.', id: 'Public hosted zone query logging hanya mencatat kueri eksternal untuk domain publikmu, bukan kueri keluar dari instance VPC.' },
+      { en: 'CloudTrail records AWS control-plane API management calls rather than DNS resolution traffic inside a VPC.', id: 'CloudTrail mencatat panggilan API manajemen AWS, bukan lalu lintas resolusi DNS di dalam VPC.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['recording every DNS query made by EC2 instances', 'catat semua query DNS dari VPC', 'Route 53 Resolver Query Logging'],
-      ['queried domain name, and response code', 'nama domain & kode respons DNS', 'Flow Logs tidak melihat isi paket; pakai Resolver Query Logging']
+      ['every DNS query originating from EC2 instances', 'setiap kueri DNS yang berasal dari instance EC2', 'Route 53 Resolver Query Logging'],
+      ['queried domain name, and DNS response code', 'nama domain yang dicari, dan response code DNS', 'VPC Flow Logs tidak melihat isi domain; pakai Resolver Query Logging']
     ],
     tip: {
-      en: 'Log domain names queried by VPC resources → Route 53 Resolver Query Logging (to S3 / CloudWatch / Data Firehose)',
-      id: 'Catat nama domain yang di-query resource VPC → Route 53 Resolver Query Logging'
+      en: 'Log domain names queried by VPC resources -> Route 53 Resolver Query Logging (to S3, CloudWatch Logs, or Data Firehose).',
+      id: 'Catat nama domain yang dicari resource VPC -> Route 53 Resolver Query Logging.'
     }
   },
   {
     id: 'soa-d5-11',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html',
     q: {
-      en: 'A CloudOps engineer manages a multi-Region website in us-east-1 and eu-west-1. Two different DNS routing scenarios arise: (1) for the main production site, users worldwide should automatically be routed to whichever Region gives them the fastest network response time; (2) for a new checkout beta feature, exactly 5% of traffic should go to the new environment while 95% stays on the stable environment. Which two Route 53 routing policies fit (1) and (2)?',
-      id: 'Seorang CloudOps engineer mengelola situs multi-Region di us-east-1 dan eu-west-1. Ada dua skenario routing DNS berbeda: (1) untuk situs produksi utama, pengguna di seluruh dunia otomatis diarahkan ke Region dengan waktu respons jaringan tercepat; (2) untuk fitur beta checkout baru, tepat 5% traffic diarahkan ke environment baru dan 95% tetap di environment stabil. Dua kebijakan routing Route 53 mana yang cocok untuk (1) dan (2)?'
+      en: 'A CloudOps engineer manages a multi-Region website in us-east-1 and eu-west-1 with two DNS goals: send global production visitors to whichever Region gives the fastest network response time, and route exactly 5% of traffic to a new checkout beta while keeping 95% on the stable stack. Which two Route 53 routing policies fit?',
+      id: 'Seorang CloudOps engineer mengelola situs multi-Region di us-east-1 dan eu-west-1 dengan dua target DNS: mengarahkan pengunjung global ke Region dengan waktu respons jaringan tercepat, dan mengirim tepat 5% trafik ke beta checkout baru sementara 95% tetap di stack stabil. Dua kebijakan routing Route 53 mana yang cocok?'
     },
     options: [
-      { en: '(1) Latency routing policy and (2) Weighted routing policy.', id: '(1) Latency routing policy dan (2) Weighted routing policy.' },
-      { en: '(1) Simple routing policy and (2) Failover routing policy.', id: '(1) Simple routing policy dan (2) Failover routing policy.' },
-      { en: '(1) Geolocation routing policy and (2) Multivalue Answer routing policy.', id: '(1) Geolocation routing policy dan (2) Multivalue Answer routing policy.' },
-      { en: '(1) IP-based routing policy and (2) Geoproximity routing policy.', id: '(1) IP-based routing policy dan (2) Geoproximity routing policy.' }
+      { en: 'Latency routing policy and Weighted routing policy.', id: 'Kebijakan Latency routing dan kebijakan Weighted routing.' },
+      { en: 'Simple routing policy and Failover routing policy.', id: 'Kebijakan Simple routing dan kebijakan Failover routing.' },
+      { en: 'Geolocation routing policy and Multivalue Answer routing policy.', id: 'Kebijakan Geolocation routing dan kebijakan Multivalue Answer routing.' },
+      { en: 'IP-based routing policy and Geoproximity routing policy.', id: 'Kebijakan IP-based routing dan kebijakan Geoproximity routing.' }
     ],
     answer: 0,
     why: {
-      en: 'Route 53 Latency routing selects the AWS Region that provides the lowest measured network latency for each user, while Weighted routing splits traffic across endpoints according to assigned numeric weights (such as 5 and 95 for canary/A-B testing).',
-      id: 'Route 53 Latency routing memilih Region AWS dengan latensi jaringan terendah bagi tiap pengguna, sedangkan Weighted routing membagi porsi traffic sesuai bobot angka (mis. 5 dan 95 untuk canary/A-B testing).'
+      en: 'Route 53 Latency routing selects the AWS Region with the lowest measured network latency for each user, while Weighted routing distributes requests according to configured numeric weights such as 5 and 95 for canary or beta releases.',
+      id: 'Route 53 Latency routing memilih AWS Region dengan latensi jaringan terendah bagi tiap pengguna, sedangkan Weighted routing membagi porsi trafik sesuai bobot angka seperti 5 dan 95 untuk uji beta atau canary.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Simple routing does not measure regional latency, and Failover routing is active-passive rather than a 5%/95% traffic split.', id: 'Simple routing tidak mengukur latensi, dan Failover bersifat active-passive bukan bagi persentase 5%/95%.' },
-      { en: 'Geolocation routes strictly by country/continent (not fastest latency), and Multivalue Answer returns up to 8 healthy IPs rather than exact 5%/95% weights.', id: 'Geolocation berdasarkan negara/benua (bukan latensi tercepat), dan Multivalue Answer tidak membagi bobot 5%/95%.' },
-      { en: 'IP-based routes by user CIDR blocks and Geoproximity uses geographic distance plus bias rather than latency + exact 5%/95% weights.', id: 'IP-based berdasarkan blok CIDR pengguna dan Geoproximity memakai jarak geografis + bias, bukan latensi & bobot 5%/95%.' }
+      { en: 'Simple routing does not measure regional latency, and Failover routing is active-passive rather than a 5%/95% traffic split.', id: 'Simple routing tidak mengukur latensi, dan Failover bersifat active-passive bukan pembagian 5%/95%.' },
+      { en: 'Geolocation routes strictly by country or continent rather than fastest latency, and Multivalue Answer does not split exact 5%/95% weights.', id: 'Geolocation memilih berdasar negara/benua bukan latensi tercepat, dan Multivalue Answer tidak membagi bobot 5%/95%.' },
+      { en: 'IP-based routes by client CIDR blocks and Geoproximity uses physical distance plus bias rather than measured latency and 5%/95% splits.', id: 'IP-based memakai blok CIDR klien dan Geoproximity memakai jarak geografis + bias, bukan latensi dan bobot 5%/95%.' }
     ],
     keywords: [
-      ['fastest network response time', 'Region dengan latensi terendah', 'Route 53 Latency routing'],
-      ['exactly 5% of traffic should go to the new environment while 95% stays', 'bagi persentase traffic 5%/95%', 'Route 53 Weighted routing']
+      ['fastest network response time', 'waktu respons jaringan tercepat', 'Route 53 Latency routing'],
+      ['exactly 5% of traffic to a new checkout beta while keeping 95%', 'tepat 5% trafik ke beta checkout baru sementara 95%', 'Route 53 Weighted routing']
     ],
     tip: {
-      en: 'Lowest latency Region → Latency routing; split % traffic (e.g., 95/5) → Weighted routing',
-      id: 'Region paling cepat → Latency routing; bagi persentase traffic → Weighted routing'
+      en: 'Lowest-latency AWS Region -> Latency routing; percentage traffic split (5%/95%) -> Weighted routing.',
+      id: 'Region paling cepat -> Latency routing; bagi persentase trafik (5%/95%) -> Weighted routing.'
     }
   },
   {
     id: 'soa-d5-12',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html',
     q: {
-      en: 'A media streaming company has three specialized DNS routing requirements across different products: (1) serve region-locked licensing content strictly based on the user country/continent, (2) gradually shift traffic from a busy Region to a neighboring Region by adjusting a geographic bias value, and (3) route traffic from a specific partner ISP CIDR block (203.0.113.0/24) to a dedicated endpoint. Which three Route 53 routing policies match (1), (2), and (3)?',
-      id: 'Sebuah perusahaan streaming media memiliki tiga kebutuhan routing DNS khusus: (1) menyajikan konten berlisensi wilayah secara ketat berdasarkan negara/benua pengguna, (2) menggeser sebagian traffic dari Region padat ke Region tetangga secara bertahap dengan mengubah nilai bias geografis, dan (3) mengarahkan traffic dari blok CIDR ISP mitra tertentu (203.0.113.0/24) ke endpoint khusus. Tiga kebijakan routing Route 53 mana yang cocok untuk (1), (2), dan (3)?'
+      en: 'A media platform needs three distinct Route 53 routing policies in order: restrict licensed content strictly by user country or continent, gradually shift load from a busy Region to a neighboring Region using a geographic bias value, and send a partner ISP CIDR block (203.0.113.0/24) to a dedicated endpoint. Which policies match?',
+      id: 'Sebuah platform media butuh tiga kebijakan routing Route 53 berbeda secara berurutan: membatasi konten berlisensi ketat berdasar negara atau benua pengguna, menggeser beban dari Region padat ke Region tetangga memakai nilai bias geografis, dan mengarahkan blok CIDR ISP mitra (203.0.113.0/24) ke endpoint khusus. Kebijakan mana yang sesuai?'
     },
     options: [
-      { en: '(1) Latency, (2) Simple, and (3) Failover.', id: '(1) Latency, (2) Simple, dan (3) Failover.' },
-      { en: '(1) Geolocation, (2) Geoproximity (with bias), and (3) IP-based routing.', id: '(1) Geolocation, (2) Geoproximity (dengan bias), dan (3) IP-based routing.' },
-      { en: '(1) Weighted, (2) Multivalue Answer, and (3) Latency.', id: '(1) Weighted, (2) Multivalue Answer, dan (3) Latency.' },
-      { en: '(1) Failover, (2) IP-based, and (3) Simple.', id: '(1) Failover, (2) IP-based, dan (3) Simple.' }
+      { en: 'Latency, Simple, and Failover routing policies.', id: 'Kebijakan Latency, Simple, dan Failover routing.' },
+      { en: 'Geolocation, Geoproximity, and IP-based routing policies.', id: 'Kebijakan Geolocation, Geoproximity, dan IP-based routing.' },
+      { en: 'Weighted, Multivalue Answer, and Latency routing policies.', id: 'Kebijakan Weighted, Multivalue Answer, dan Latency routing.' },
+      { en: 'Failover, IP-based, and Simple routing policies.', id: 'Kebijakan Failover, IP-based, dan Simple routing.' }
     ],
     answer: 1,
     why: {
-      en: 'Geolocation routes strictly by user country/state/continent (ideal for content licensing/localization); Geoproximity routes by physical proximity and lets you expand or shrink an endpoint geographic region using a bias (-99 to +99); IP-based routing maps specific client CIDR blocks directly to chosen endpoints.',
-      id: 'Geolocation merutekan ketat berdasarkan negara/benua (cocok untuk lisensi konten); Geoproximity memakai kedekatan geografis + nilai bias (-99 s.d. +99) untuk menggeser cakupan; IP-based routing memetakan blok CIDR pengguna/ISP langsung ke endpoint tertentu.'
+      en: 'Geolocation routing maps users strictly by country, state, or continent for content licensing; Geoproximity routing uses physical proximity with an adjustable bias (-99 to +99) to expand or shrink a Region geographic reach; and IP-based routing maps specific client CIDR blocks directly to chosen endpoints.',
+      id: 'Geolocation routing memilih endpoint berdasar negara/benua untuk lisensi konten; Geoproximity routing memakai kedekatan geografis dengan bias (-99 sampai +99) untuk menggeser cakupan Region; dan IP-based routing memetakan blok CIDR klien langsung ke endpoint pilihan.'
     },
     wrong: [
-      { en: 'Latency, Simple, and Failover do not support country restrictions, geographic bias, or client CIDR matching.', id: 'Latency, Simple, dan Failover tidak mendukung pembatasan negara, bias geografis, maupun pencocokan CIDR klien.' },
+      { en: 'Latency, Simple, and Failover do not support country restrictions, geographic bias, or client CIDR matching.', id: 'Latency, Simple, dan Failover tidak mendukung pembatasan negara, bias geografis, atau pencocokan CIDR klien.' },
       { en: '', id: '' },
-      { en: 'Weighted, Multivalue Answer, and Latency do not enforce country licensing or client CIDR-based routing.', id: 'Weighted, Multivalue Answer, dan Latency tidak mendukung aturan negara atau blok CIDR klien.' },
-      { en: 'Failover is active-passive and Simple cannot match client CIDR blocks.', id: 'Failover adalah active-passive dan Simple tidak dapat mencocokkan blok CIDR klien.' }
+      { en: 'Weighted, Multivalue Answer, and Latency do not enforce country licensing or partner CIDR-based routing.', id: 'Weighted, Multivalue Answer, dan Latency tidak menegakkan lisensi negara atau routing berdasar blok CIDR.' },
+      { en: 'Failover is active-passive and Simple routing cannot match specific client CIDR blocks.', id: 'Failover bersifat active-passive dan Simple routing tidak bisa mencocokkan blok CIDR klien.' }
     ],
     keywords: [
-      ['strictly based on the user country/continent', 'berdasarkan negara/benua', 'Route 53 Geolocation'],
-      ['adjusting a geographic bias value', 'jarak geografis + bias', 'Route 53 Geoproximity'],
-      ['specific partner ISP CIDR block', 'berdasarkan blok CIDR pengguna', 'Route 53 IP-based routing']
+      ['strictly by user country or continent', 'ketat berdasar negara atau benua pengguna', 'Route 53 Geolocation routing'],
+      ['using a geographic bias value', 'memakai nilai bias geografis', 'Route 53 Geoproximity routing'],
+      ['partner ISP CIDR block', 'blok CIDR ISP mitra', 'Route 53 IP-based routing']
     ],
     tip: {
-      en: 'Country/continent → Geolocation; distance + bias → Geoproximity; client CIDR block → IP-based routing',
-      id: 'Negara/benua → Geolocation; jarak + bias → Geoproximity; blok CIDR klien → IP-based routing'
+      en: 'Country/continent -> Geolocation; distance + bias -> Geoproximity; client CIDR block -> IP-based routing.',
+      id: 'Negara/benua -> Geolocation; jarak + bias -> Geoproximity; blok CIDR klien -> IP-based routing.'
     }
   },
   {
     id: 'soa-d5-13',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html',
     q: {
-      en: 'An operations team wants Route 53 to return up to 8 healthy IP addresses at random for client-side load distribution while automatically omitting any endpoint whose health check fails—AND for the apex domain (example.com) pointing to an Application Load Balancer, they need a record type that works at the zone apex without violating DNS RFC rules. Which Route 53 features should they use?',
-      id: 'Tim operasi ingin Route 53 mengembalikan hingga 8 alamat IP sehat secara acak untuk distribusi beban di sisi klien sambil otomatis mengecualikan endpoint yang health check-nya gagal—DAN untuk domain puncak/apex (example.com) yang menunjuk ke Application Load Balancer, mereka butuh tipe record yang sah di zone apex tanpa melanggar aturan DNS. Fitur Route 53 mana yang harus dipakai?'
+      en: 'An operations team wants Route 53 to return up to 8 healthy IP addresses randomly while automatically omitting any unhealthy target, and separately needs to point the zone apex (example.com) directly to an Application Load Balancer without breaking DNS standards. Which Route 53 features should they configure?',
+      id: 'Tim operasi ingin Route 53 mengembalikan hingga 8 alamat IP sehat secara acak sambil otomatis mengecualikan target tidak sehat, dan secara terpisah perlu mengarahkan zone apex (example.com) langsung ke Application Load Balancer tanpa melanggar standar DNS. Fitur Route 53 mana yang harus dikonfigurasi?'
     },
     options: [
-      { en: 'Simple routing with a CNAME record at the zone apex.', id: 'Simple routing dengan record CNAME di zone apex.' },
-      { en: 'Failover routing with an NS record pointing to the ALB.', id: 'Failover routing dengan record NS yang menunjuk ke ALB.' },
-      { en: 'Multivalue Answer routing (returns up to 8 healthy records with health checks) and an Alias A/AAAA record for the zone apex pointing to the ALB.', id: 'Multivalue Answer routing (mengembalikan hingga 8 record sehat dengan health check) serta Alias A/AAAA record untuk zone apex yang menunjuk ke ALB.' },
-      { en: 'Geolocation routing with a TXT record pointing to the ALB.', id: 'Geolocation routing dengan record TXT yang menunjuk ke ALB.' }
+      { en: 'Simple routing with multiple IPs and a CNAME record at the zone apex.', id: 'Simple routing dengan banyak IP dan record CNAME pada zone apex.' },
+      { en: 'Failover routing with health checks and an NS record pointing to the ALB.', id: 'Failover routing dengan health check dan record NS yang menunjuk ke ALB.' },
+      { en: 'Multivalue Answer routing with health checks and an Alias A record at the apex.', id: 'Multivalue Answer routing dengan health check dan Alias A record pada apex.' },
+      { en: 'Weighted routing with equal weights and a TXT record pointing to the ALB.', id: 'Weighted routing dengan bobot sama dan record TXT yang menunjuk ke ALB.' }
     ],
     answer: 2,
     why: {
-      en: 'Route 53 Multivalue Answer routing responds with up to 8 healthy records selected at random (checking endpoint health, unlike Simple routing). For the zone apex (example.com), DNS standards forbid CNAME records, so Route 53 Alias records (A/AAAA) are required to point directly to an ALB, CloudFront distribution, or S3 website.',
-      id: 'Route 53 Multivalue Answer routing mengembalikan hingga 8 IP sehat sekaligus sambil memfilter endpoint yang mati. Untuk zone apex (example.com), standar DNS melarang CNAME sehingga harus memakai Alias record (A/AAAA) ke ALB/CloudFront.'
+      en: 'Route 53 Multivalue Answer routing returns up to 8 healthy records at random and filters out endpoints that fail health checks (unlike Simple routing). Because DNS RFC standards forbid CNAME records at the zone apex (example.com), a Route 53 Alias A/AAAA record is required to map the apex directly to an ALB.',
+      id: 'Route 53 Multivalue Answer routing mengembalikan hingga 8 record sehat secara acak dan menyaring endpoint yang gagal health check (berbeda dari Simple routing). Karena standar DNS melarang CNAME di zone apex (example.com), Alias A/AAAA record wajib dipakai untuk menunjuk ke ALB.'
     },
     wrong: [
-      { en: 'Simple routing does not filter individual IPs by health check, and DNS standards forbid placing a CNAME record at the zone apex.', id: 'Simple routing tidak memfilter health check per IP, dan CNAME dilarang pada zone apex.' },
-      { en: 'Failover returns only the active primary (or secondary), not up to 8 healthy IPs, and NS records delegate DNS zones rather than routing to an ALB.', id: 'Failover hanya mengembalikan primary/secondary aktif, dan NS record untuk delegasi zona DNS.' },
+      { en: 'Simple routing cannot associate health checks with individual IPs, and DNS standards prohibit a CNAME record at the zone apex.', id: 'Simple routing tidak memfilter health check per IP, dan standar DNS melarang record CNAME pada zone apex.' },
+      { en: 'Failover returns only the active primary or secondary rather than up to 8 healthy IPs, and NS records delegate DNS zones.', id: 'Failover hanya mengembalikan primary/secondary aktif bukan hingga 8 IP sehat, dan NS record untuk delegasi zona DNS.' },
       { en: '', id: '' },
-      { en: 'TXT records hold verification metadata, not IP routing targets for an ALB.', id: 'TXT record hanya menyimpan teks verifikasi, bukan target routing ALB.' }
+      { en: 'Weighted routing returns one weighted record per query rather than up to 8 IPs at once, and TXT records hold text metadata rather than ALB routing.', id: 'Weighted routing mengembalikan satu record berbobot bukan 8 IP sekaligus, dan TXT record bukan target routing ALB.' }
     ],
     keywords: [
-      ['return up to 8 healthy IP addresses', 'hingga 8 IP sehat dengan health check', 'Route 53 Multivalue Answer routing'],
-      ['apex domain (example.com) pointing to an Application Load Balancer', 'zone apex ke ALB (CNAME tidak boleh)', 'Route 53 Alias record (A/AAAA)']
+      ['return up to 8 healthy IP addresses randomly', 'mengembalikan hingga 8 alamat IP sehat secara acak', 'Route 53 Multivalue Answer routing'],
+      ['point the zone apex (example.com) directly to an Application Load Balancer', 'mengarahkan zone apex (example.com) langsung ke Application Load Balancer', 'Route 53 Alias A/AAAA record (bukan CNAME)']
     ],
     tip: {
-      en: 'Up to 8 healthy IPs → Multivalue Answer; zone apex (example.com) to ALB/CloudFront → Alias record (never CNAME)',
-      id: 'Hingga 8 IP sehat → Multivalue Answer; zone apex ke ALB/CloudFront → Alias record (bukan CNAME)'
+      en: 'Up to 8 healthy IPs -> Multivalue Answer; zone apex (example.com) to ALB/CloudFront -> Alias record (never CNAME).',
+      id: 'Hingga 8 IP sehat -> Multivalue Answer; zone apex ke ALB/CloudFront -> Alias record (jangan CNAME).'
     }
   },
   {
     id: 'soa-d5-14',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html',
     q: {
-      en: 'A CloudOps engineer hosts a static web frontend in a private Amazon S3 bucket behind Amazon CloudFront. Users must ONLY be able to access the files through CloudFront—direct S3 URLs must be rejected—while keeping S3 Block Public Access enabled. What is the current AWS-recommended way to configure this?',
-      id: 'Seorang CloudOps engineer meng-host frontend web statis di bucket Amazon S3 privat di belakang Amazon CloudFront. Pengguna HANYA boleh mengakses file melalui CloudFront—URL S3 langsung harus ditolak—sambil tetap menyalakan S3 Block Public Access. Apa cara rekomendasi AWS saat ini untuk mengonfigurasinya?'
+      en: 'A CloudOps engineer hosts a static web frontend in a private Amazon S3 bucket encrypted with SSE-KMS behind Amazon CloudFront. Users must access files strictly through CloudFront, direct S3 bucket URLs must be rejected, and S3 Block Public Access must stay enabled. Which setup meets all requirements?',
+      id: 'Seorang CloudOps engineer meng-host frontend web statis di bucket Amazon S3 privat terenkripsi SSE-KMS di belakang Amazon CloudFront. Pengguna hanya boleh mengakses file lewat CloudFront, URL S3 langsung harus ditolak, dan S3 Block Public Access wajib tetap aktif. Pengaturan mana yang memenuhi semua syarat?'
     },
     options: [
-      { en: 'Turn off S3 Block Public Access and attach a public read bucket policy.', id: 'Matikan S3 Block Public Access dan pasang bucket policy publik read.' },
-      { en: 'Move the static files onto an EC2 instance behind a Network Load Balancer.', id: 'Pindahkan file statis ke instance EC2 di belakang Network Load Balancer.' },
-      { en: 'Generate pre-signed S3 URLs manually every hour and paste them into HTML.', id: 'Buat pre-signed URL S3 secara manual tiap jam lalu tempel ke HTML.' },
-      { en: 'Configure CloudFront Origin Access Control (OAC) on the S3 origin and update the S3 bucket policy to allow s3:GetObject only from the CloudFront service principal conditioned on your distribution ARN (AWS:SourceArn).', id: 'Konfigurasikan CloudFront Origin Access Control (OAC) pada origin S3 lalu perbarui S3 bucket policy agar mengizinkan s3:GetObject hanya dari principal CloudFront dengan kondisi ARN distribusi (AWS:SourceArn).' }
+      { en: 'Use CloudFront Origin Access Identity (OAI) with S3 Block Public Access disabled.', id: 'Gunakan CloudFront Origin Access Identity (OAI) dengan S3 Block Public Access dimatikan.' },
+      { en: 'Enable S3 static website hosting and filter direct requests with an S3 IP bucket policy.', id: 'Aktifkan S3 static website hosting lalu saring akses langsung dengan bucket policy IP S3.' },
+      { en: 'Attach a Gateway VPC Endpoint to CloudFront so the S3 bucket only accepts VPC traffic.', id: 'Pasang Gateway VPC Endpoint ke CloudFront agar bucket S3 hanya menerima trafik VPC.' },
+      { en: 'Configure CloudFront Origin Access Control (OAC) with a bucket policy scoped to SourceArn.', id: 'Konfigurasikan CloudFront Origin Access Control (OAC) dengan bucket policy berdasar SourceArn.' }
     ],
     answer: 3,
     why: {
-      en: 'CloudFront Origin Access Control (OAC)—the modern successor to legacy OAI—signs requests to private S3 origins (including SSE-KMS buckets) while keeping S3 Block Public Access enabled and restricting the bucket policy strictly to your CloudFront distribution ARN.',
-      id: 'CloudFront Origin Access Control (OAC) adalah cara modern rekomendasi AWS untuk mengakses origin S3 privat secara aman (termasuk bucket terenkripsi SSE-KMS) sambil tetap menjaga S3 Block Public Access aktif dan membatasi bucket policy hanya ke ARN distribusi CloudFront-mu.'
+      en: 'CloudFront Origin Access Control (OAC) is the modern AWS-recommended mechanism for private S3 origins. Unlike legacy OAI, OAC supports SSE-KMS encrypted buckets, keeps S3 Block Public Access enabled, and pairs with an S3 bucket policy allowing s3:GetObject only from cloudfront.amazonaws.com conditioned on your distribution AWS:SourceArn.',
+      id: 'CloudFront Origin Access Control (OAC) adalah mekanisme modern rekomendasi AWS untuk origin S3 privat. Berbeda dari OAI lama, OAC mendukung bucket terenkripsi SSE-KMS, menjaga S3 Block Public Access tetap aktif, serta dipadukan dengan bucket policy yang membatasi akses ke AWS:SourceArn distribusi CloudFront.'
     },
     wrong: [
-      { en: 'Making the S3 bucket public violates the requirement to block direct S3 URLs and keep Block Public Access enabled.', id: 'Membuka bucket S3 ke publik melanggar syarat memblokir akses langsung URL S3.' },
-      { en: 'Serving static assets from EC2 adds unnecessary servers and operational overhead.', id: 'Menyajikan aset statis dari EC2 menambah beban server yang tidak perlu.' },
-      { en: 'Hourly manual pre-signed URLs are operationally unworkable for a production website.', id: 'Membuat pre-signed URL manual tiap jam tidak layak untuk website produksi.' },
+      { en: 'Legacy OAI does not support SSE-KMS encrypted S3 buckets natively, and disabling Block Public Access violates the security requirement.', id: 'OAI lama tidak mendukung bucket S3 terenkripsi SSE-KMS secara native, dan mematikan Block Public Access melanggar syarat keamanan.' },
+      { en: 'S3 static website endpoints require public bucket access and do not integrate with OAC or SSE-KMS private signing.', id: 'Endpoint S3 static website membutuhkan akses bucket publik dan tidak mendukung penandatanganan privat OAC/SSE-KMS.' },
+      { en: 'CloudFront edge locations do not run inside your VPC and cannot attach a Gateway VPC Endpoint.', id: 'Edge location CloudFront tidak berjalan di dalam VPC dan tidak bisa dipasangi Gateway VPC Endpoint.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['ONLY be able to access the files through CloudFront', 'S3 privat hanya lewat CloudFront', 'CloudFront Origin Access Control (OAC)'],
-      ['keeping S3 Block Public Access enabled', 'bucket tetap privat', 'Bucket policy izinkan CloudFront dengan AWS:SourceArn']
+      ['private Amazon S3 bucket encrypted with SSE-KMS behind Amazon CloudFront', 'bucket Amazon S3 privat terenkripsi SSE-KMS di belakang Amazon CloudFront', 'CloudFront Origin Access Control (OAC)'],
+      ['S3 Block Public Access must stay enabled', 'S3 Block Public Access wajib tetap aktif', 'Bucket policy izinkan CloudFront dengan kondisi AWS:SourceArn']
     ],
     tip: {
-      en: 'Private S3 bucket accessible ONLY via CloudFront → Origin Access Control (OAC) + S3 bucket policy',
-      id: 'Bucket S3 privat hanya bisa diakses lewat CloudFront → Origin Access Control (OAC)'
+      en: 'Private S3 bucket (including SSE-KMS) accessible only through CloudFront -> Origin Access Control (OAC) + SourceArn policy.',
+      id: 'Bucket S3 privat (termasuk SSE-KMS) hanya lewat CloudFront -> Origin Access Control (OAC) + policy SourceArn.'
     }
   },
   {
     id: 'soa-d5-15',
     domain: 5,
     task: '5.2',
+    source: 'https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html',
     q: {
-      en: 'A multiplayer gaming platform uses custom non-HTTP UDP protocols across Regions in North America, Europe, and Asia. Players need consistent low-jitter connections entering the AWS global network as close to them as possible, corporate partners require two static IP addresses for firewall allowlisting, and regional failover must happen in seconds without being delayed by client DNS TTL caching. Which AWS service is the BEST fit?',
-      id: 'Sebuah platform game multiplayer memakai protokol UDP non-HTTP kustom di Region Amerika Utara, Eropa, dan Asia. Pemain butuh koneksi stabil rendah jitter yang masuk ke jaringan global AWS sedekat mungkin, mitra korporat meminta dua alamat IP statis untuk firewall allowlist, dan failover lintas Region harus terjadi dalam hitungan detik tanpa tertahan cache TTL DNS klien. Layanan AWS mana yang PALING tepat?'
+      en: 'A multiplayer gaming platform uses custom non-HTTP UDP protocols across North America, Europe, and Asia. Players need low-jitter routing over the AWS global backbone, partners require two static IP addresses for firewall allowlists, and regional failover must occur in seconds without client DNS TTL delays. Which AWS service fits BEST?',
+      id: 'Sebuah platform game multiplayer memakai protokol UDP non-HTTP kustom di Amerika Utara, Eropa, dan Asia. Pemain butuh routing rendah jitter di backbone global AWS, mitra meminta dua alamat IP statis untuk allowlist firewall, dan failover lintas Region harus terjadi dalam hitungan detik tanpa tertahan TTL DNS klien. Layanan AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'AWS Global Accelerator (providing two static Anycast IPs, TCP/UDP routing over the AWS global backbone, and rapid health-checked regional failover independent of DNS caching).', id: 'AWS Global Accelerator (menyediakan dua IP Anycast statis, routing TCP/UDP di jaringan backbone global AWS, serta failover regional cepat yang tidak terhambat cache DNS).' },
-      { en: 'Amazon CloudFront caching UDP packets at Edge Locations.', id: 'Amazon CloudFront yang meng-cache paket UDP di Edge Locations.' },
-      { en: 'Amazon Route 53 Failover routing with a 24-hour DNS TTL.', id: 'Amazon Route 53 Failover routing dengan TTL DNS 24 jam.' },
-      { en: 'Amazon S3 Transfer Acceleration.', id: 'Amazon S3 Transfer Acceleration.' }
+      { en: 'AWS Global Accelerator providing static Anycast IPs and fast TCP/UDP failover.', id: 'AWS Global Accelerator yang menyediakan IP Anycast statis dan failover TCP/UDP cepat.' },
+      { en: 'Amazon CloudFront caching UDP traffic across global Edge Locations.', id: 'Amazon CloudFront yang meng-cache trafik UDP di seluruh Edge Locations global.' },
+      { en: 'Amazon Route 53 Latency routing paired with regional Network Load Balancers.', id: 'Amazon Route 53 Latency routing yang dipasangkan dengan Network Load Balancer regional.' },
+      { en: 'Amazon S3 Transfer Acceleration paired with regional Elastic IP addresses.', id: 'Amazon S3 Transfer Acceleration yang dipasangkan dengan alamat Elastic IP regional.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Global Accelerator assigns two static global Anycast IP addresses, routes TCP and UDP traffic over the private AWS global backbone from the nearest edge point of presence, and performs sub-minute health-checked failover without depending on client DNS TTL caches.',
-      id: 'AWS Global Accelerator memberikan dua IP Anycast statis global, merutekan trafik TCP dan UDP lewat backbone privat AWS dari edge terdekat, serta melakukan failover regional cepat tanpa menunggu TTL DNS klien kedaluwarsa.'
+      en: 'AWS Global Accelerator provides two static global Anycast IP addresses, routes non-HTTP TCP and UDP traffic over the private AWS global backbone from the nearest edge point of presence, and performs rapid health-checked regional failover independent of client DNS TTL caching.',
+      id: 'AWS Global Accelerator menyediakan dua alamat IP Anycast statis global, merutekan trafik TCP dan UDP non-HTTP di backbone privat AWS dari edge terdekat, serta menjalankan failover regional cepat tanpa tergantung cache TTL DNS klien.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'CloudFront is an HTTP/HTTPS CDN and does not route arbitrary non-HTTP UDP game protocols or provide two static anycast IPs for NLB/EC2 UDP.', id: 'CloudFront adalah CDN HTTP/HTTPS dan tidak merutekan protokol UDP non-HTTP kustom.' },
-      { en: 'A 24-hour DNS TTL causes clients to cache failed regional IPs for up to a day, violating fast failover and static IP requirements.', id: 'TTL DNS 24 jam membuat klien menyimpan IP mati hingga sehari penuh dan tidak menyediakan IP Anycast statis.' },
-      { en: 'S3 Transfer Acceleration only accelerates HTTP uploads/downloads to Amazon S3 buckets.', id: 'S3 Transfer Acceleration hanya mempercepat upload/download HTTP ke bucket S3.' }
+      { en: 'CloudFront is an HTTP/HTTPS content delivery network and does not route arbitrary non-HTTP UDP gaming protocols or give two static Anycast IPs.', id: 'CloudFront adalah CDN HTTP/HTTPS dan tidak merutekan protokol UDP non-HTTP kustom atau memberi dua IP Anycast statis.' },
+      { en: 'Route 53 Latency routing relies on DNS resolution and client TTL caching, and NLBs provide per-AZ IPs per Region rather than two global static IPs.', id: 'Route 53 Latency routing bergantung pada cache TTL DNS klien dan NLB memberi IP per AZ per Region, bukan dua IP statis global.' },
+      { en: 'S3 Transfer Acceleration only accelerates HTTP transfers to Amazon S3 buckets, not UDP multiplayer game servers.', id: 'S3 Transfer Acceleration hanya mempercepat transfer HTTP ke bucket S3, bukan server game UDP.' }
     ],
     keywords: [
-      ['non-HTTP UDP protocols', 'protokol TCP/UDP non-HTTP', 'AWS Global Accelerator (bukan CloudFront)'],
-      ['two static IP addresses', '2 IP Anycast statis', 'Global Accelerator + failover cepat bebas DNS TTL']
+      ['custom non-HTTP UDP protocols', 'protokol UDP non-HTTP kustom', 'AWS Global Accelerator (bukan CloudFront)'],
+      ['two static IP addresses', 'dua alamat IP statis', 'Global Accelerator memberi 2 IP Anycast statis + failover bebas DNS TTL']
     ],
     tip: {
-      en: 'Static Anycast IPs + non-HTTP TCP/UDP + instant failover bypassing DNS TTL → AWS Global Accelerator',
-      id: 'IP Anycast statis + TCP/UDP non-HTTP + failover cepat bebas DNS TTL → AWS Global Accelerator'
+      en: 'Two static global Anycast IPs + non-HTTP TCP/UDP + instant failover without DNS TTL lag -> AWS Global Accelerator.',
+      id: 'Dua IP Anycast statis global + TCP/UDP non-HTTP + failover cepat tanpa jeda DNS TTL -> AWS Global Accelerator.'
     }
   },
   {
     id: 'soa-d5-16',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html',
     q: {
-      en: 'An EC2 instance in VPC-A cannot connect over TCP port 5432 to an Amazon RDS instance in VPC-B connected via AWS Transit Gateway. Rather than manually inspecting dozens of route tables, Security Groups, NACLs, and Transit Gateway attachments across both VPCs, the CloudOps engineer wants an AWS diagnostic tool that statically models the network configuration and pinpoints the exact blocking rule without sending live packets. Which tool should the engineer run?',
-      id: 'Sebuah instance EC2 di VPC-A tidak bisa terhubung ke port TCP 5432 pada Amazon RDS di VPC-B yang tersambung lewat AWS Transit Gateway. Alih-alih memeriksa manual puluhan route table, Security Group, NACL, dan attachment Transit Gateway di kedua VPC, CloudOps engineer menginginkan alat diagnostik AWS yang memodelkan konfigurasi jaringan secara statis dan langsung menunjukkan aturan pemblokirnya tanpa mengirim paket nyata. Alat mana yang harus dijalankan?'
+      en: 'An EC2 instance in VPC-A cannot connect over TCP port 5432 to an Amazon RDS instance in VPC-B linked through AWS Transit Gateway. The CloudOps engineer wants an AWS diagnostic tool that statically analyzes route tables, security groups, NACLs, and Transit Gateway attachments to pinpoint the exact blocking component without sending live packets. Which tool should they run?',
+      id: 'Sebuah instance EC2 di VPC-A tidak bisa terhubung lewat port TCP 5432 ke Amazon RDS di VPC-B yang tersambung melalui AWS Transit Gateway. CloudOps engineer butuh alat diagnostik AWS yang menganalisis route table, security group, NACL, dan attachment Transit Gateway secara statis untuk menunjuk komponen pemblokirnya tanpa mengirim paket nyata. Alat mana yang harus dijalankan?'
     },
     options: [
-      { en: 'Amazon GuardDuty.', id: 'Amazon GuardDuty.' },
+      { en: 'Amazon VPC Flow Logs queried with Amazon Athena.', id: 'Amazon VPC Flow Logs yang dikueri memakai Amazon Athena.' },
       { en: 'Amazon VPC Reachability Analyzer.', id: 'Amazon VPC Reachability Analyzer.' },
-      { en: 'AWS Trusted Advisor.', id: 'AWS Trusted Advisor.' },
-      { en: 'Amazon Athena.', id: 'Amazon Athena.' }
+      { en: 'Amazon CloudWatch Network Flow Monitor.', id: 'Amazon CloudWatch Network Flow Monitor.' },
+      { en: 'Amazon VPC Traffic Mirroring to an analyzer EC2 host.', id: 'Amazon VPC Traffic Mirroring ke host EC2 penganalisis.' }
     ],
     answer: 1,
     why: {
-      en: 'VPC Reachability Analyzer performs static configuration analysis between a chosen source and destination (even across Transit Gateways, VPC Peering, and accounts) without transmitting actual traffic, immediately reporting whether the path is reachable and identifying the exact blocking Security Group, NACL, or route table.',
-      id: 'VPC Reachability Analyzer menganalisis jalur konfigurasi secara statis antara sumber dan tujuan (termasuk lintas Transit Gateway dan VPC Peering) tanpa mengirim paket nyata, lalu langsung menunjukkan Security Group, NACL, atau route table mana yang memblokir koneksi.'
+      en: 'Amazon VPC Reachability Analyzer performs static configuration modeling between a source and destination across VPCs, Transit Gateways, and VPC peering without transmitting live packets, directly identifying the exact blocking security group, NACL, or route table rule.',
+      id: 'Amazon VPC Reachability Analyzer memodelkan konfigurasi jaringan secara statis antara sumber dan tujuan lintas VPC, Transit Gateway, dan VPC peering tanpa mengirim paket nyata, lalu langsung menunjuk aturan security group, NACL, atau route table yang memblokir.'
     },
     wrong: [
-      { en: 'GuardDuty detects malicious threats from logs; it does not perform static source-to-destination path diagnostics.', id: 'GuardDuty mendeteksi ancaman dari log, bukan analisis jalur konektivitas sumber-ke-tujuan.' },
+      { en: 'VPC Flow Logs record live packet ACCEPT/REJECT metadata after traffic is sent, without identifying which specific SG, NACL, or TGW route blocked it.', id: 'VPC Flow Logs butuh paket nyata dan hanya mencatat ACCEPT/REJECT tanpa menunjuk aturan SG, NACL, atau rute TGW spesifik.' },
       { en: '', id: '' },
-      { en: 'Trusted Advisor checks general account best practices and does not trace specific port 5432 paths across Transit Gateway.', id: 'Trusted Advisor mengecek best practice umum akun, bukan melacak jalur port 5432 lintas Transit Gateway.' },
-      { en: 'Athena queries log files in S3 and does not statically model VPC route tables and security rules.', id: 'Athena hanya menjalankan SQL pada log di S3, bukan memodelkan konfigurasi rute & firewall VPC.' }
+      { en: 'Network Flow Monitor measures live TCP network performance via agents on running hosts rather than statically modeling blocked VPC paths.', id: 'Network Flow Monitor mengukur performa TCP live lewat agen di host, bukan memodelkan jalur konfigurasi VPC yang terblokir.' },
+      { en: 'VPC Traffic Mirroring copies live network packets to an appliance rather than statically identifying blocking rules without sending packets.', id: 'VPC Traffic Mirroring menyalin paket jaringan live ke appliance, bukan analisis statis tanpa paket.' }
     ],
     keywords: [
-      ['statically models the network configuration', 'analisis jalur konfigurasi tanpa paket', 'Amazon VPC Reachability Analyzer'],
-      ['pinpoints the exact blocking rule without sending live packets', 'tunjukkan langsung SG/NACL/rute pemblokir', 'VPC Reachability Analyzer']
+      ['statically analyzes route tables, security groups, NACLs, and Transit Gateway', 'menganalisis route table, security group, NACL, dan attachment Transit Gateway secara statis', 'Amazon VPC Reachability Analyzer'],
+      ['without sending live packets', 'tanpa mengirim paket nyata', 'Reachability Analyzer menunjuk langsung komponen pemblokir']
     ],
     tip: {
-      en: 'Diagnose blocked VPC/TGW path & find exact blocking SG/NACL/route without sending packets → VPC Reachability Analyzer',
-      id: 'Cari SG/NACL/route table yang memblokir jalur VPC tanpa kirim paket → VPC Reachability Analyzer'
+      en: 'Find exact blocking SG, NACL, or route across VPC/TGW without sending live packets -> VPC Reachability Analyzer.',
+      id: 'Cari SG, NACL, atau rute pemblokir lintas VPC/TGW tanpa mengirim paket nyata -> VPC Reachability Analyzer.'
     }
   },
   {
     id: 'soa-d5-17',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html',
     q: {
-      en: 'A security engineer investigates suspected data exfiltration from an EC2 instance. The engineer enables VPC Flow Logs and expects to inspect the HTTP headers and file contents inside the packets leaving the EC2 instance. What can VPC Flow Logs actually show, and what is needed if full packet payload inspection is required?',
-      id: 'Seorang security engineer menyelidiki dugaan pencurian data dari sebuah instance EC2. Engineer mengaktifkan VPC Flow Logs dan berharap dapat memeriksa HTTP header serta isi file di dalam paket yang keluar dari EC2 tersebut. Apa yang sebenarnya bisa ditampilkan VPC Flow Logs, dan apa yang dibutuhkan jika inspeksi isi payload paket penuh diperlukan?'
+      en: 'A security engineer investigates suspected data exfiltration from an EC2 instance and enables VPC Flow Logs expecting to view HTTP headers and transferred file contents. What does VPC Flow Logs actually capture, and which AWS feature is needed for full packet payload inspection?',
+      id: 'Seorang security engineer menyelidiki dugaan pencurian data dari instance EC2 dan mengaktifkan VPC Flow Logs dengan harapan bisa melihat HTTP header serta isi file yang dikirim. Apa yang sebenarnya direkam VPC Flow Logs, dan fitur AWS mana yang dibutuhkan untuk inspeksi isi payload paket penuh?'
     },
     options: [
-      { en: 'VPC Flow Logs capture complete unencrypted HTTP headers and file contents by default.', id: 'VPC Flow Logs menangkap seluruh HTTP header dan isi file secara default.' },
-      { en: 'VPC Flow Logs only log DNS domain names and IAM user ARNs.', id: 'VPC Flow Logs hanya mencatat nama domain DNS dan ARN IAM user.' },
-      { en: 'VPC Flow Logs capture IP traffic metadata only (source/destination IP, ports, protocol, byte/packet counts, and ACCEPT/REJECT)—never packet contents; for deep packet payload inspection, use VPC Traffic Mirroring or AWS Network Firewall.', id: 'VPC Flow Logs hanya mencatat metadata trafik IP (IP sumber/tujuan, port, protokol, jumlah byte/paket, dan ACCEPT/REJECT)—bukan isi paket; untuk inspeksi isi payload paket, gunakan VPC Traffic Mirroring atau AWS Network Firewall.' },
-      { en: 'VPC Flow Logs automatically decrypt TLS traffic and store the payloads in CloudWatch Metrics.', id: 'VPC Flow Logs otomatis mendekripsi trafik TLS dan menyimpan payload-nya di CloudWatch Metrics.' }
+      { en: 'Flow Logs capture full unencrypted HTTP headers; enable CloudWatch Logs Insights for TLS payloads.', id: 'Flow Logs merekam penuh HTTP header tak terenkripsi; aktifkan CloudWatch Logs Insights untuk payload TLS.' },
+      { en: 'Flow Logs capture DNS domain names and IAM principals; enable Route 53 Query Logging for payloads.', id: 'Flow Logs merekam nama domain DNS dan principal IAM; aktifkan Route 53 Query Logging untuk payload.' },
+      { en: 'Flow Logs capture IP/port/action metadata only; use VPC Traffic Mirroring or Network Firewall for payloads.', id: 'Flow Logs hanya merekam metadata IP/port/aksi; pakai VPC Traffic Mirroring atau Network Firewall untuk payload.' },
+      { en: 'Flow Logs capture packet payloads on ENI level only; switch Flow Logs from VPC level to ENI level.', id: 'Flow Logs merekam payload paket hanya di level ENI; pindahkan Flow Logs dari level VPC ke level ENI.' }
     ],
     answer: 2,
     why: {
-      en: 'VPC Flow Logs record network flow metadata (source/destination IP, ports, protocol, packet/byte counts, ACCEPT/REJECT) at the VPC, subnet, or ENI level—they NEVER capture packet payloads or HTTP contents. Inspecting actual packet contents requires VPC Traffic Mirroring (to an IDS/packet analyzer) or AWS Network Firewall.',
-      id: 'VPC Flow Logs hanya merekam metadata aliran jaringan (IP, port, protokol, jumlah byte/paket, ACCEPT/REJECT) dan TIDAK PERNAH merekam isi paket. Untuk memeriksa isi payload paket dibutuhkan VPC Traffic Mirroring atau AWS Network Firewall.'
+      en: 'VPC Flow Logs record network flow metadata (source/destination IP, ports, protocol, packet/byte counts, and ACCEPT/REJECT) at the VPC, subnet, or ENI level and never capture packet contents or HTTP headers. Inspecting actual packet payloads requires VPC Traffic Mirroring or AWS Network Firewall.',
+      id: 'VPC Flow Logs hanya merekam metadata aliran IP (IP sumber/tujuan, port, protokol, jumlah paket/byte, dan ACCEPT/REJECT) di level VPC, subnet, maupun ENI dan tidak pernah merekam isi paket. Untuk memeriksa isi payload paket dibutuhkan VPC Traffic Mirroring atau AWS Network Firewall.'
     },
     wrong: [
-      { en: 'VPC Flow Logs never capture HTTP headers, request bodies, or file contents.', id: 'VPC Flow Logs tidak pernah menangkap HTTP header atau isi file.' },
-      { en: 'VPC Flow Logs do not record DNS domain names or IAM user ARNs.', id: 'VPC Flow Logs tidak mencatat nama domain DNS maupun ARN IAM user.' },
+      { en: 'VPC Flow Logs never capture HTTP headers or file contents, and CloudWatch Logs Insights cannot decrypt TLS packet payloads.', id: 'VPC Flow Logs tidak pernah menangkap HTTP header atau isi file, dan Logs Insights tidak bisa mendekripsi payload TLS.' },
+      { en: 'VPC Flow Logs do not record queried DNS domain names or IAM principals, and Route 53 Query Logging logs DNS queries rather than packet payloads.', id: 'VPC Flow Logs tidak merekam nama domain DNS atau IAM principal, dan Route 53 Query Logging hanya mencatat kueri DNS.' },
       { en: '', id: '' },
-      { en: 'VPC Flow Logs cannot decrypt TLS or store packet payloads in CloudWatch Metrics.', id: 'VPC Flow Logs tidak bisa mendekripsi TLS maupun menyimpan payload di CloudWatch Metrics.' }
+      { en: 'Whether configured at the VPC, subnet, or ENI level, VPC Flow Logs record metadata only and never packet payloads.', id: 'Baik di level VPC, subnet, maupun ENI, VPC Flow Logs tetap hanya merekam metadata tanpa isi payload paket.' }
     ],
     keywords: [
-      ['VPC Flow Logs', 'log trafik jaringan VPC', 'Hanya mencatat metadata (IP, port, ACCEPT/REJECT)'],
-      ['inspect the HTTP headers and file contents inside the packets', 'isi payload paket', 'VPC Flow Logs TIDAK mencatat isi paket (pakai Traffic Mirroring / Network Firewall)']
+      ['enables VPC Flow Logs', 'mengaktifkan VPC Flow Logs', 'Hanya merekam metadata IP, port, dan ACCEPT/REJECT'],
+      ['full packet payload inspection', 'inspeksi isi payload paket penuh', 'Gunakan VPC Traffic Mirroring atau AWS Network Firewall']
     ],
     tip: {
-      en: 'VPC Flow Logs = IP/port/ACCEPT-REJECT metadata ONLY, NEVER packet contents (payloads → Traffic Mirroring / Network Firewall)',
-      id: 'VPC Flow Logs = HANYA metadata (IP/port/ACCEPT-REJECT), BUKAN isi paket'
+      en: 'VPC Flow Logs = IP/port/ACCEPT-REJECT metadata only, never packet contents (payloads -> Traffic Mirroring / Network Firewall).',
+      id: 'VPC Flow Logs = hanya metadata IP/port/ACCEPT-REJECT, bukan isi paket (payload -> Traffic Mirroring / Network Firewall).'
     }
   },
   {
     id: 'soa-d5-18',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html',
     q: {
-      en: 'A CloudOps engineer creates a new custom Network ACL for a public web subnet to harden security. The engineer adds Inbound rule 100 allowing TCP port 443 from 0.0.0.0/0 and Outbound rule 100 allowing TCP port 443 to 0.0.0.0/0, leaving the default deny-all rule at the end. Immediately afterward, users can no longer load the HTTPS website and VPC Flow Logs show inbound ACCEPT on port 443 followed by outbound REJECT on high random ports. Why did the site break?',
-      id: 'Seorang CloudOps engineer membuat Network ACL kustom baru untuk public web subnet. Engineer menambahkan aturan Inbound 100 mengizinkan TCP port 443 dari 0.0.0.0/0 dan Outbound 100 mengizinkan TCP port 443 ke 0.0.0.0/0, membiarkan aturan default deny-all di bawah. Seketika pengguna tidak bisa membuka situs HTTPS dan VPC Flow Logs menunjukkan inbound ACCEPT di port 443 diikuti outbound REJECT di port tinggi acak. Mengapa situs itu gagal diakses?'
+      en: 'A CloudOps engineer attaches a custom Network ACL to a public web subnet with Inbound rule 100 allowing TCP 443 from 0.0.0.0/0 and Outbound rule 100 allowing TCP 443 to 0.0.0.0/0. Users immediately lose HTTPS access, and VPC Flow Logs show inbound ACCEPT on port 443 followed by outbound REJECT on high random ports. What fixes the outage?',
+      id: 'Seorang CloudOps engineer memasang Network ACL kustom di public web subnet dengan aturan Inbound 100 mengizinkan TCP 443 dari 0.0.0.0/0 dan Outbound 100 mengizinkan TCP 443 ke 0.0.0.0/0. Pengguna langsung gagal mengakses HTTPS, dan VPC Flow Logs menampilkan inbound ACCEPT di port 443 diikuti outbound REJECT di port tinggi acak. Apa perbaikannya?'
     },
     options: [
-      { en: 'The EC2 Security Group needs an inbound rule for port 80.', id: 'Security Group EC2 membutuhkan aturan inbound untuk port 80.' },
-      { en: 'The Internet Gateway blocked the return packets because port 443 is encrypted.', id: 'Internet Gateway memblokir paket balasan karena port 443 terenkripsi.' },
-      { en: 'Route 53 deleted the domain A record when the NACL changed.', id: 'Route 53 menghapus A record domain saat NACL diubah.' },
-      { en: 'NACLs are stateless, so outbound return traffic from the web server goes to the client random ephemeral ports (1024–65535), not port 443; add an outbound NACL rule allowing TCP 1024–65535 to 0.0.0.0/0.', id: 'NACL bersifat stateless, sehingga trafik balasan keluar dari web server menuju ephemeral ports acak klien (1024–65535), bukan port 443; tambahkan aturan outbound NACL yang mengizinkan TCP 1024–65535 ke 0.0.0.0/0.' }
+      { en: 'Add an inbound rule to the EC2 security group allowing TCP port 80 from 0.0.0.0/0.', id: 'Tambahkan aturan inbound di security group EC2 yang mengizinkan TCP port 80 dari 0.0.0.0/0.' },
+      { en: 'Add an inbound NACL rule 110 allowing TCP ephemeral ports 1024-65535 from 0.0.0.0/0.', id: 'Tambahkan aturan inbound NACL 110 yang mengizinkan TCP ephemeral ports 1024-65535 dari 0.0.0.0/0.' },
+      { en: 'Change Outbound NACL rule 100 priority number from 100 to 50 for TCP port 443.', id: 'Ubah nomor prioritas aturan Outbound NACL 100 menjadi 50 untuk TCP port 443.' },
+      { en: 'Add an outbound NACL rule allowing TCP ephemeral ports 1024-65535 to 0.0.0.0/0.', id: 'Tambahkan aturan outbound NACL yang mengizinkan TCP ephemeral ports 1024-65535 ke 0.0.0.0/0.' }
     ],
     answer: 3,
     why: {
-      en: 'Because Network ACLs are stateless, return packets from the web server to the user browser use ephemeral destination ports (typically 1024–65535). Allowing only outbound port 443 causes the NACL to REJECT every response packet back to clients.',
-      id: 'Karena NACL bersifat stateless, paket balasan dari server ke browser klien dikirim ke ephemeral ports tujuan (1024–65535). Mengizinkan outbound hanya port 443 membuat seluruh paket balasan ditolak (REJECT) oleh NACL.'
+      en: 'Network ACLs are stateless, so outbound return packets from the HTTPS web server travel to each client browser random ephemeral destination port (1024-65535), not port 443. Allowing outbound TCP 1024-65535 to 0.0.0.0/0 stops the outbound REJECT entries and restores HTTPS access.',
+      id: 'Network ACL bersifat stateless sehingga paket balasan keluar dari web server HTTPS menuju port tujuan ephemeral acak di browser klien (1024-65535), bukan port 443. Mengizinkan outbound TCP 1024-65535 ke 0.0.0.0/0 menghilangkan outbound REJECT dan memulihkan akses HTTPS.'
     },
     wrong: [
-      { en: 'The VPC Flow Log clearly shows inbound port 443 was ACCEPTed and outbound high random ports were REJECTed by the stateless NACL.', id: 'VPC Flow Log jelas menunjukkan inbound port 443 ACCEPT dan outbound port tinggi acak REJECT akibat NACL stateless.' },
-      { en: 'Internet Gateways do not block encrypted HTTPS return traffic.', id: 'Internet Gateway tidak memblokir paket balasan HTTPS.' },
-      { en: 'Editing a VPC NACL has no effect on Route 53 DNS records.', id: 'Mengubah NACL tidak memengaruhi DNS record Route 53.' },
+      { en: 'Flow Logs confirm inbound port 443 already reached the server; the drops occur on outbound return packets at the stateless NACL.', id: 'Flow Logs memastikan inbound port 443 sudah lolos; paket jatuh pada respons keluar di NACL stateless.' },
+      { en: 'Clients connect inbound to port 443 (already allowed); the blocked packets are outbound return responses to client ephemeral ports.', id: 'Klien masuk lewat port 443 (sudah diizinkan); paket yang ditolak adalah respons keluar menuju ephemeral ports klien.' },
+      { en: 'Changing rule 100 to 50 still permits only outbound port 443 and continues rejecting return traffic on ports 1024-65535.', id: 'Mengubah nomor aturan 100 menjadi 50 tetap hanya mengizinkan outbound port 443 dan terus menolak port 1024-65535.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['custom Network ACL', 'NACL bersifat stateless', 'Return traffic harus diizinkan eksplisit'],
-      ['outbound REJECT on high random ports', 'port tinggi acak ditolak saat keluar', 'Izinkan outbound ephemeral ports TCP 1024–65535 di NACL']
+      ['custom Network ACL', 'Network ACL kustom', 'NACL bersifat stateless -> return traffic wajib diizinkan'],
+      ['outbound REJECT on high random ports', 'outbound REJECT di port tinggi acak', 'Tambahkan aturan outbound TCP ephemeral ports 1024-65535']
     ],
     tip: {
-      en: 'Custom NACL allows inbound 443 but Flow Logs show outbound REJECT on high ports → allow outbound ephemeral ports (1024–65535)',
-      id: 'NACL izinkan inbound 443 tapi Flow Log tampilkan outbound REJECT di port tinggi → buka outbound ephemeral ports (1024–65535)'
+      en: 'Custom NACL allows inbound 443 but Flow Logs show outbound REJECT on high ports -> allow outbound ephemeral ports 1024-65535.',
+      id: 'NACL izinkan inbound 443 tapi Flow Logs tampilkan outbound REJECT di port tinggi -> izinkan outbound ephemeral ports 1024-65535.'
     }
   },
   {
     id: 'soa-d5-19',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html',
     q: {
-      en: 'Users report intermittent HTTP 502 Bad Gateway and 504 Gateway Timeout errors on a web application behind an Application Load Balancer, and the CloudOps engineer needs to determine which specific backend EC2 target IP, request path, and backend processing time caused each 502/504 response. Which networking log should the engineer enable and analyze with Amazon Athena?',
-      id: 'Pengguna melaporkan error HTTP 502 Bad Gateway dan 504 Gateway Timeout secara sporadis pada aplikasi web di belakang Application Load Balancer. CloudOps engineer perlu mengetahui IP target EC2 backend spesifik mana, path request mana, dan waktu proses backend berapa yang memicu setiap 502/504 tersebut. Log jaringan mana yang harus diaktifkan dan dianalisis dengan Amazon Athena?'
+      en: 'Users report intermittent HTTP 502 Bad Gateway and 504 Gateway Timeout errors on an app behind an Application Load Balancer. The CloudOps engineer needs to identify which backend EC2 target IP, request path, and backend processing time produced each 502 or 504 response. Which log should the engineer enable and query with Amazon Athena?',
+      id: 'Pengguna melaporkan error HTTP 502 Bad Gateway dan 504 Gateway Timeout secara berkala pada aplikasi di belakang Application Load Balancer. CloudOps engineer perlu mengetahui IP target EC2 backend mana, path request mana, dan waktu proses backend berapa yang memicu setiap 502 atau 504. Log mana yang harus diaktifkan dan dikueri dengan Amazon Athena?'
     },
     options: [
-      { en: 'ELB (ALB) Access Logs delivered to Amazon S3, then queried with Amazon Athena to inspect elb_status_code, target_status_code, target:port, and target_processing_time.', id: 'ELB (ALB) Access Logs yang dikirim ke Amazon S3, lalu di-query dengan Amazon Athena untuk memeriksa elb_status_code, target_status_code, target:port, dan target_processing_time.' },
-      { en: 'AWS CloudTrail Management Events.', id: 'AWS CloudTrail Management Events.' },
-      { en: 'Amazon VPC Flow Logs.', id: 'Amazon VPC Flow Logs.' },
-      { en: 'Route 53 Resolver Query Logs.', id: 'Route 53 Resolver Query Logs.' }
+      { en: 'ALB Access Logs delivered to Amazon S3.', id: 'ALB Access Logs yang dikirim ke Amazon S3.' },
+      { en: 'Amazon VPC Flow Logs delivered to Amazon S3.', id: 'Amazon VPC Flow Logs yang dikirim ke Amazon S3.' },
+      { en: 'AWS WAF web ACL logs delivered to Amazon S3.', id: 'Log web ACL AWS WAF yang dikirim ke Amazon S3.' },
+      { en: 'AWS CloudTrail management logs delivered to Amazon S3.', id: 'Log manajemen AWS CloudTrail yang dikirim ke Amazon S3.' }
     ],
     answer: 0,
     why: {
-      en: 'ALB Access Logs capture request-level HTTP details for every request handled by the load balancer—including client IP, request URL, target IP/port, elb_status_code, target_status_code, and target_processing_time—making Athena queries ideal for pinpointing 502/504 root causes.',
-      id: 'ALB Access Logs mencatat detail setiap request HTTP termasuk IP klien, URL, IP/port target backend, elb_status_code, target_status_code, dan target_processing_time, sehingga sangat tepat dianalisis memakai Amazon Athena untuk melacak sumber 502/504.'
+      en: 'ALB Access Logs deliver per-request HTTP records to Amazon S3 capturing client IP, request URL, target:port, elb_status_code, target_status_code, and target_processing_time, letting Athena pinpoint which backend EC2 target caused each 502 or 504 error.',
+      id: 'ALB Access Logs mengirim catatan per-request HTTP ke Amazon S3 lengkap dengan IP klien, URL, target:port, elb_status_code, target_status_code, dan target_processing_time sehingga Athena langsung menemukan target EC2 pemicu 502/504.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'CloudTrail records AWS control-plane API calls (like ModifyListener), not end-user HTTP 502/504 web requests.', id: 'CloudTrail mencatat panggilan API manajemen AWS, bukan request HTTP 502/504 dari pengguna web.' },
-      { en: 'VPC Flow Logs only log IP/port metadata and do not see HTTP paths, 502/504 status codes, or backend processing latency.', id: 'VPC Flow Logs hanya mencatat metadata IP/port dan tidak melihat path HTTP atau status 502/504.' },
-      { en: 'Route 53 Query Logs record DNS lookups, not ALB HTTP status codes.', id: 'Route 53 Query Logs hanya mencatat pencarian DNS, bukan kode status HTTP ALB.' }
+      { en: 'VPC Flow Logs record Layer 3/4 IP and port metadata only, without HTTP URLs, 502/504 status codes, or backend processing times.', id: 'VPC Flow Logs hanya mencatat metadata IP/port Layer 3/4 tanpa URL HTTP, status 502/504, atau waktu proses backend.' },
+      { en: 'AWS WAF logs inspect matched web ACL rules on incoming requests and do not report ALB backend target IPs or target processing latency.', id: 'Log AWS WAF mencatat kecocokan aturan web ACL dan tidak melaporkan IP target backend atau waktu proses target ALB.' },
+      { en: 'CloudTrail records AWS control-plane API calls such as ModifyListener rather than end-user HTTP 502/504 traffic.', id: 'CloudTrail mencatat panggilan API manajemen AWS, bukan trafik HTTP 502/504 pengguna akhir.' }
     ],
     keywords: [
-      ['HTTP 502 Bad Gateway and 504 Gateway Timeout', 'error HTTP 5xx di ALB', 'Aktifkan ELB (ALB) Access Logs'],
-      ['specific backend EC2 target IP, request path, and backend processing time', 'detail target, URL & latensi backend', 'Query ELB Access Logs di S3 memakai Amazon Athena']
+      ['HTTP 502 Bad Gateway and 504 Gateway Timeout', 'HTTP 502 Bad Gateway dan 504 Gateway Timeout', 'Aktifkan ALB Access Logs ke S3'],
+      ['backend EC2 target IP, request path, and backend processing time', 'IP target EC2 backend mana, path request mana, dan waktu proses backend', 'Kueri field target:port dan target_processing_time di Athena']
     ],
     tip: {
-      en: 'Troubleshoot ALB 502/504, target IP & request latency → ELB Access Logs in S3 + Amazon Athena',
-      id: 'Troubleshoot error ALB 502/504, IP target & latensi request → ELB Access Logs di S3 + Amazon Athena'
+      en: 'Troubleshoot ALB 502/504, backend target IP, URL, and target processing time -> ALB Access Logs in S3 + Athena.',
+      id: 'Troubleshoot error ALB 502/504, IP target backend, URL, dan waktu proses -> ALB Access Logs di S3 + Athena.'
     }
   },
   {
     id: 'soa-d5-20',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html',
     q: {
-      en: 'After deploying a new Amazon CloudFront distribution in front of an ALB, CloudFront logs show a Cache Hit Ratio of only 4%, causing heavy origin load. Investigation reveals that the Cache Policy forwards all incoming HTTP headers (Accept-Language, User-Agent, Authorization), all cookies, and all query strings as part of the Cache Key—even though the origin only needs the currency query parameter to render different content and only needs the User-Agent header for analytics without varying the cached response. How should the engineer fix the low cache hit ratio?',
-      id: 'Setelah men-deploy distribusi Amazon CloudFront baru di depan ALB, log CloudFront menunjukkan Cache Hit Ratio hanya 4% sehingga beban origin tinggi. Investigasi menunjukkan Cache Policy meneruskan semua header HTTP (Accept-Language, User-Agent, Authorization), semua cookie, dan semua query string ke dalam Cache Key—padahal origin hanya butuh parameter query currency untuk membedakan isi halaman, dan header User-Agent hanya untuk analitik origin tanpa mengubah isi cache. Bagaimana engineer memperbaiki Cache Hit Ratio yang rendah ini?'
+      en: 'A CloudFront distribution in front of an ALB shows a 4% Cache Hit Ratio because its Cache Policy adds all headers, cookies, and query strings to the Cache Key. The origin varies content only by the currency query string and reads the User-Agent header strictly for analytics without changing cached output. How should the engineer raise the hit ratio?',
+      id: 'Sebuah distribusi CloudFront di depan ALB hanya mencatat Cache Hit Ratio 4% karena Cache Policy memasukkan semua header, cookie, dan query string ke Cache Key. Origin hanya membedakan konten dari query string currency, sedangkan header User-Agent cuma untuk analitik tanpa mengubah isi cache. Bagaimana cara menaikkan hit ratio?'
     },
     options: [
-      { en: 'Run a CloudFront wildcard invalidation (/*) every 5 minutes.', id: 'Jalankan CloudFront invalidation wildcard (/*) setiap 5 menit.' },
-      { en: 'Update the CloudFront Cache Policy so the Cache Key includes ONLY the currency query string (removing unneeded headers and cookies), and move User-Agent to an Origin Request Policy so it is forwarded to the origin without fragmenting the cache.', id: 'Perbarui CloudFront Cache Policy agar Cache Key HANYA menyertakan query string currency (menghapus header dan cookie yang tak perlu), lalu pindahkan User-Agent ke Origin Request Policy agar diteruskan ke origin tanpa memecah cache.' },
-      { en: 'Lower the CloudFront Minimum TTL and Maximum TTL to 0 seconds.', id: 'Turunkan Minimum TTL dan Maximum TTL CloudFront menjadi 0 detik.' },
-      { en: 'Disable gzip/Brotli compression on the CloudFront distribution.', id: 'Matikan kompresi gzip/Brotli pada distribusi CloudFront.' }
+      { en: 'Schedule a CloudFront wildcard invalidation every 5 minutes and raise the default TTL.', id: 'Jadwalkan CloudFront wildcard invalidation tiap 5 menit dan naikkan default TTL.' },
+      { en: 'Include only currency in the Cache Policy and forward User-Agent in an Origin Request Policy.', id: 'Sertakan hanya currency di Cache Policy dan teruskan User-Agent lewat Origin Request Policy.' },
+      { en: 'Include both currency and User-Agent in the Cache Policy while removing all cookies.', id: 'Sertakan currency dan User-Agent di Cache Policy sambil menghapus semua cookie.' },
+      { en: 'Set Minimum TTL and Default TTL to 0 seconds so CloudFront revalidates headers dynamically.', id: 'Atur Minimum TTL dan Default TTL ke 0 detik agar CloudFront memvalidasi header secara dinamis.' }
     ],
     answer: 1,
     why: {
-      en: 'Including unnecessary headers, cookies, and query strings in the CloudFront Cache Key fragments the cache so almost every request becomes a Cache Miss. Trimming the Cache Policy to only currency maximizes cache hits, while an Origin Request Policy still passes User-Agent to the origin without adding it to the Cache Key.',
-      id: 'Memasukkan terlalu banyak header, cookie, dan query string ke Cache Key memecah cache sehingga hampir semua request menjadi Cache Miss. Merapikan Cache Policy hanya ke currency menaikkan Cache Hit Ratio, sementara Origin Request Policy tetap meneruskan User-Agent ke origin tanpa memecah cache.'
+      en: 'Unneeded headers, cookies, and query strings in the CloudFront Cache Key fragment cached objects and drive Cache Misses. Limiting the Cache Policy to only the currency query string maximizes cache hits, while an Origin Request Policy forwards User-Agent to the origin for analytics without adding it to the Cache Key.',
+      id: 'Header, cookie, dan query string yang tidak perlu di Cache Key memecah cache dan memicu Cache Miss. Membatasi Cache Policy hanya pada query string currency memaksimalkan cache hit, sedangkan Origin Request Policy tetap meneruskan User-Agent ke origin untuk analitik tanpa memecah Cache Key.'
     },
     wrong: [
-      { en: 'Running invalidations every 5 minutes purges cached objects and makes the cache hit ratio even worse.', id: 'Menjalankan invalidation tiap 5 menit justru menghapus cache dan makin memperburuk Cache Hit Ratio.' },
+      { en: 'Running wildcard invalidations every 5 minutes purges cached objects repeatedly and lowers the Cache Hit Ratio further.', id: 'Menjalankan wildcard invalidation tiap 5 menit terus menghapus cache dan makin menurunkan Cache Hit Ratio.' },
       { en: '', id: '' },
-      { en: 'Setting TTL to 0 disables caching entirely and sends 100% of requests to the origin.', id: 'Menyetel TTL ke 0 mematikan caching sepenuhnya sehingga 100% request menghantam origin.' },
-      { en: 'Disabling compression increases payload size and latency without improving the Cache Hit Ratio.', id: 'Mematikan kompresi memperbesar ukuran payload tanpa memperbaiki Cache Hit Ratio.' }
+      { en: 'Keeping User-Agent in the Cache Key still fragments cached objects across thousands of distinct browser strings.', id: 'Menyimpan User-Agent di Cache Key tetap memecah cache karena ribuan variasi string browser pengguna.' },
+      { en: 'Setting TTL to 0 seconds disables edge caching and sends every request back to the ALB origin.', id: 'Menyetel TTL ke 0 detik mematikan caching edge sehingga semua request langsung menghantam ALB origin.' }
     ],
     keywords: [
-      ['Cache Hit Ratio of only 4%', 'rasio cache hit sangat rendah', 'Cache Key terlalu ramai header/cookie/query'],
-      ['only needs the User-Agent header for analytics without varying the cached response', 'teruskan ke origin tanpa masuk Cache Key', 'Pisahkan Cache Policy vs Origin Request Policy']
+      ['4% Cache Hit Ratio', 'Cache Hit Ratio 4%', 'Pangkas Cache Key di CloudFront Cache Policy'],
+      ['reads the User-Agent header strictly for analytics without changing cached output', 'header User-Agent cuma untuk analitik tanpa mengubah isi cache', 'Pindahkan User-Agent ke Origin Request Policy']
     ],
     tip: {
-      en: 'Low CloudFront cache hit ratio → minimize Cache Policy (Cache Key) and put origin-only headers in Origin Request Policy',
-      id: 'CloudFront Cache Hit rendah → rapikan Cache Policy (Cache Key) & taruh header khusus origin di Origin Request Policy'
+      en: 'Low CloudFront Cache Hit Ratio -> trim Cache Policy to varying fields only; pass analytics-only headers via Origin Request Policy.',
+      id: 'Cache Hit Ratio CloudFront rendah -> sisakan pembeda konten saja di Cache Policy; header analitik taruh di Origin Request Policy.'
     }
   },
   {
     id: 'soa-d5-21',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html',
     q: {
-      en: 'A marketing team updates promo-banner.jpg in Amazon S3 behind CloudFront, but customers continue seeing the old banner because CloudFront has a 24-hour TTL. The team needs an immediate one-time fix right now AND a best-practice long-term process for future asset updates that avoids recurring invalidation charges and propagation delays. What should the CloudOps engineer recommend?',
-      id: 'Tim marketing memperbarui promo-banner.jpg di Amazon S3 di belakang CloudFront, tetapi pelanggan masih melihat banner lama karena CloudFront memiliki TTL 24 jam. Tim butuh perbaikan darurat satu kali sekarang SEKALIGUS proses jangka panjang terbaik untuk pembaruan aset berikutnya agar terhindar dari biaya invalidation berulang dan jeda propagasi. Apa rekomendasi CloudOps engineer?'
+      en: 'A marketing team overwrites promo-banner.jpg in Amazon S3 behind CloudFront, yet visitors keep seeing the old image under a 24-hour TTL. The team needs an immediate one-time fix today and a long-term release practice that avoids recurring invalidation charges and edge propagation waits. What should the CloudOps engineer recommend?',
+      id: 'Tim marketing menimpa promo-banner.jpg di Amazon S3 di belakang CloudFront, tetapi pengunjung tetap melihat gambar lama karena TTL 24 jam. Tim butuh perbaikan cepat satu kali hari ini sekaligus praktik rilis jangka panjang yang menghindari biaya invalidation berulang dan jeda propagasi edge. Apa rekomendasi CloudOps engineer?'
     },
     options: [
-      { en: 'Delete and recreate the entire CloudFront distribution every time an image changes.', id: 'Hapus dan buat ulang seluruh distribusi CloudFront setiap kali gambar berubah.' },
-      { en: 'Set the S3 bucket to S3 Glacier Deep Archive so CloudFront always fetches fresh copies.', id: 'Ubah bucket S3 ke S3 Glacier Deep Archive agar CloudFront selalu mengambil salinan baru.' },
-      { en: 'Create a targeted CloudFront Invalidation for /promo-banner.jpg right now for the urgent fix, and adopt versioned object filenames (such as promo-banner-v2.jpg or content hashes) long term alongside appropriate Cache-Control / TTL headers.', id: 'Buat CloudFront Invalidation spesifik untuk /promo-banner.jpg sekarang untuk perbaikan cepat, lalu terapkan penamaan file berversi (seperti promo-banner-v2.jpg atau hash konten) untuk jangka panjang bersama header Cache-Control / TTL yang tepat.' },
-      { en: 'Disable CloudFront permanently and serve all global traffic directly from S3.', id: 'Matikan CloudFront permanen dan layani seluruh traffic global langsung dari S3.' }
+      { en: 'Lower the distribution TTL to 0 seconds today and keep 0-second TTLs for all future images.', id: 'Turunkan TTL distribusi ke 0 detik hari ini dan pertahankan TTL 0 detik untuk semua gambar.' },
+      { en: 'Run a wildcard invalidation for /* today and schedule automated wildcard invalidations on every S3 upload.', id: 'Jalankan wildcard invalidation /* hari ini dan jadwalkan wildcard invalidation otomatis di tiap unggahan S3.' },
+      { en: 'Run a targeted invalidation for /promo-banner.jpg today and adopt versioned object filenames long term.', id: 'Jalankan invalidation spesifik untuk /promo-banner.jpg hari ini dan pakai nama file berversi jangka panjang.' },
+      { en: 'Turn off S3 Versioning today and recreate the CloudFront distribution on every major campaign update.', id: 'Matikan S3 Versioning hari ini dan buat ulang distribusi CloudFront pada tiap pembaruan kampanye besar.' }
     ],
     answer: 2,
     why: {
-      en: 'A targeted CloudFront Invalidation clears the stale /promo-banner.jpg from Edge Locations immediately for an urgent overwrite. Long term, versioned filenames (promo-banner-v2.jpg) bypass stale caches immediately, avoid invalidation costs at scale, and let you keep long TTLs for high cache hit ratios.',
-      id: 'CloudFront Invalidation spesifik segera membersihkan /promo-banner.jpg basi dari Edge saat darurat. Untuk jangka panjang, penamaan file berversi (promo-banner-v2.jpg) langsung menampilkan versi baru tanpa biaya invalidation dan tetap menjaga TTL panjang.'
+      en: 'A targeted CloudFront invalidation for /promo-banner.jpg clears the stale cached object immediately for the urgent overwrite. Long term, versioned filenames (such as promo-banner-v2.jpg or content hashes) serve updated assets immediately without recurring invalidation costs while preserving long TTLs and high cache hit ratios.',
+      id: 'CloudFront invalidation spesifik untuk /promo-banner.jpg langsung membersihkan file basi untuk perbaikan darurat hari ini. Untuk jangka panjang, penamaan file berversi (misalnya promo-banner-v2.jpg) langsung menyajikan aset baru tanpa biaya invalidation berulang sambil tetap mempertahankan TTL panjang.'
     },
     wrong: [
-      { en: 'Recreating a CloudFront distribution causes downtime and takes far longer than a targeted invalidation.', id: 'Menghapus dan membuat ulang distribusi CloudFront menyebabkan downtime dan jauh lebih lama.' },
-      { en: 'S3 Glacier Deep Archive cannot serve live CloudFront web images.', id: 'S3 Glacier Deep Archive tidak bisa melayani gambar web CloudFront secara langsung.' },
+      { en: 'Setting TTL to 0 seconds permanently disables edge caching, hurting global latency and increasing S3 origin load.', id: 'Menyetel TTL 0 detik secara permanen mematikan cache edge, memperlambat akses global, dan menaikkan beban origin S3.' },
+      { en: 'Wildcard invalidations on every upload purge unrelated cached assets, hurt cache hit ratios, and incur recurring invalidation charges.', id: 'Wildcard invalidation di tiap unggahan menghapus aset cache lain, menurunkan hit ratio, dan menimbulkan biaya invalidation berulang.' },
       { en: '', id: '' },
-      { en: 'Disabling CloudFront hurts global latency and increases origin data transfer costs.', id: 'Mematikan CloudFront memperburuk latensi global dan menaikkan biaya transfer data origin.' }
+      { en: 'S3 Versioning does not clear CloudFront edge caches, and recreating a CloudFront distribution causes downtime and DNS delays.', id: 'S3 Versioning tidak menghapus cache CloudFront, dan membuat ulang distribusi memicu downtime serta jeda DNS.' }
     ],
     keywords: [
-      ['customers continue seeing the old banner because CloudFront has a 24-hour TTL', 'konten lama / stale di CloudFront', 'Invalidation untuk darurat'],
-      ['avoids recurring invalidation charges and propagation delays', 'best practice jangka panjang', 'Gunakan versioned filenames (cache busting) + Cache-Control/TTL']
+      ['immediate one-time fix today', 'perbaikan cepat satu kali hari ini', 'Targeted CloudFront invalidation (/promo-banner.jpg)'],
+      ['avoids recurring invalidation charges and edge propagation waits', 'menghindari biaya invalidation berulang dan jeda propagasi edge', 'Gunakan versioned object filenames jangka panjang']
     ],
     tip: {
-      en: 'CloudFront stale content: urgent fix → targeted Invalidation; best practice long-term → versioned filenames + Cache-Control/TTL',
-      id: 'Konten basi di CloudFront: darurat → Invalidation; jangka panjang → nama file berversi + Cache-Control/TTL'
+      en: 'Stale CloudFront asset: urgent fix -> targeted invalidation; long-term best practice -> versioned object filenames.',
+      id: 'Aset basi di CloudFront: perbaikan darurat -> targeted invalidation; jangka panjang -> nama file berversi.'
     }
   },
   {
     id: 'soa-d5-22',
     domain: 5,
     task: '5.3',
+    source: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html',
     q: {
-      en: 'A global SaaS company faces two separate network troubleshooting challenges: (1) hybrid users connected over AWS Site-to-Site VPN and AWS Direct Connect report intermittent packet loss and high round-trip time (RTT) between on-premises and AWS VPCs; (2) public internet users in a specific country report slow page loads even though AWS origin servers and CloudFront health metrics look normal, suggesting a local ISP routing issue. Which two Amazon CloudWatch network monitoring services address (1) and (2)?',
-      id: 'Sebuah perusahaan SaaS global menghadapi dua masalah troubleshooting jaringan berbeda: (1) pengguna hybrid yang terhubung lewat AWS Site-to-Site VPN dan AWS Direct Connect melaporkan packet loss intermiten dan round-trip time (RTT) tinggi antara on-premises dan VPC AWS; (2) pengguna internet publik di suatu negara melaporkan halaman lambat padahal metrik server origin AWS dan CloudFront terlihat normal, mengindikasikan gangguan ISP lokal. Dua layanan monitoring jaringan Amazon CloudWatch mana yang menangani (1) dan (2)?'
+      en: 'A global SaaS company faces two network troubleshooting problems in order: hybrid users over AWS Site-to-Site VPN and Direct Connect suffer intermittent packet loss and high round-trip time, and public internet users in one country report slow loads even though origin metrics look healthy. Which two CloudWatch network monitoring services address these issues?',
+      id: 'Sebuah perusahaan SaaS global menghadapi dua masalah jaringan secara berurutan: pengguna hybrid lewat AWS Site-to-Site VPN dan Direct Connect mengalami packet loss intermiten dan round-trip time tinggi, sementara pengguna internet publik di satu negara melaporkan akses lambat padahal metrik origin sehat. Dua layanan monitoring jaringan CloudWatch mana yang menangani keduanya?'
     },
     options: [
-      { en: '(1) CloudWatch Logs Insights and (2) AWS CloudTrail.', id: '(1) CloudWatch Logs Insights dan (2) AWS CloudTrail.' },
-      { en: '(1) CloudWatch Container Insights and (2) CloudWatch Composite Alarms.', id: '(1) CloudWatch Container Insights dan (2) CloudWatch Composite Alarms.' },
-      { en: '(1) Amazon Inspector and (2) AWS WAF Web ACL Logs.', id: '(1) Amazon Inspector dan (2) AWS WAF Web ACL Logs.' },
-      { en: '(1) Amazon CloudWatch Network Monitor (for hybrid VPN/Direct Connect packet loss and RTT) and (2) Amazon CloudWatch Internet Monitor (for public internet/ISP availability and performance between end users and AWS workloads).', id: '(1) Amazon CloudWatch Network Monitor (untuk packet loss dan RTT koneksi hybrid VPN/Direct Connect) dan (2) Amazon CloudWatch Internet Monitor (untuk ketersediaan dan performa internet publik/ISP antara pengguna dan workload AWS).' }
+      { en: 'CloudWatch Synthetics canaries and CloudWatch RUM.', id: 'CloudWatch Synthetics canaries dan CloudWatch RUM.' },
+      { en: 'CloudWatch Network Flow Monitor and VPC Flow Logs.', id: 'CloudWatch Network Flow Monitor dan VPC Flow Logs.' },
+      { en: 'VPC Reachability Analyzer and CloudWatch Container Insights.', id: 'VPC Reachability Analyzer dan CloudWatch Container Insights.' },
+      { en: 'CloudWatch Network Monitor and CloudWatch Internet Monitor.', id: 'CloudWatch Network Monitor dan CloudWatch Internet Monitor.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon CloudWatch Network Monitor continuously monitors packet loss and round-trip time across hybrid connectivity (Site-to-Site VPN and Direct Connect) between on-premises networks and AWS VPCs. Amazon CloudWatch Internet Monitor observes global public internet weather/ISP performance between end users and AWS resources (VPC, CloudFront, WorkSpaces) to isolate ISP issues from AWS origin problems.',
-      id: 'Amazon CloudWatch Network Monitor memantau packet loss dan RTT pada koneksi hybrid (VPN & Direct Connect) antara on-premises dan VPC. Amazon CloudWatch Internet Monitor memantau ketersediaan dan performa internet publik/ISP antara pengguna global dan workload AWS untuk memisahkan masalah ISP dari masalah aplikasi.'
+      en: 'Amazon CloudWatch Network Monitor (referred to as Network Synthetic Monitor in current CloudWatch documentation) monitors packet loss and round-trip time across hybrid Site-to-Site VPN and Direct Connect paths without OS agents. Amazon CloudWatch Internet Monitor tracks global public internet and local ISP availability and latency between end users and AWS workloads.',
+      id: 'Amazon CloudWatch Network Monitor (kini disebut Network Synthetic Monitor di dokumentasi CloudWatch terbaru) memantau packet loss dan round-trip time pada jalur hybrid VPN dan Direct Connect tanpa agen OS. Amazon CloudWatch Internet Monitor memantau ketersediaan dan latensi internet publik serta ISP lokal antara pengguna global dan workload AWS.'
     },
     wrong: [
-      { en: 'Logs Insights queries text logs and CloudTrail records API calls; neither measures hybrid RTT/packet loss or global ISP internet weather.', id: 'Logs Insights untuk query teks log dan CloudTrail untuk audit API, bukan mengukur RTT hybrid atau gangguan ISP.' },
-      { en: 'Container Insights monitors ECS/EKS containers and Composite Alarms aggregate alarms, not hybrid RTT or global ISP performance.', id: 'Container Insights untuk container ECS/EKS dan Composite Alarms untuk menggabung alarm.' },
-      { en: 'Inspector scans software CVEs and WAF logs track HTTP web attacks, not VPN packet loss or regional ISP routing outages.', id: 'Inspector memindai CVE dan WAF logs mencatat serangan HTTP, bukan packet loss VPN atau gangguan ISP.' },
+      { en: 'Synthetics probes HTTP endpoints and RUM measures browser UX; neither provides native hybrid VPN/Direct Connect probes or global AWS ISP weather maps.', id: 'Synthetics menguji endpoint HTTP dan RUM mengukur pengalaman browser; keduanya tidak memantau jalur hybrid VPN/DX atau peta gangguan ISP global.' },
+      { en: 'Network Flow Monitor uses agents for EC2/EKS intra-AWS TCP flows and VPC Flow Logs record IP metadata; neither diagnoses global ISP outages.', id: 'Network Flow Monitor memakai agen untuk aliran TCP EC2/EKS di AWS dan VPC Flow Logs hanya metadata IP; keduanya tidak mendiagnosis gangguan ISP global.' },
+      { en: 'Reachability Analyzer checks static VPC paths and Container Insights monitors ECS/EKS containers rather than hybrid RTT or ISP performance.', id: 'Reachability Analyzer mengecek jalur konfigurasi statis dan Container Insights memantau kontainer, bukan RTT hybrid atau performa ISP.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['Site-to-Site VPN and AWS Direct Connect report intermittent packet loss and high round-trip time (RTT)', 'pantau packet loss & RTT koneksi hybrid', 'Amazon CloudWatch Network Monitor'],
-      ['public internet users in a specific country', 'gangguan ISP / internet publik global', 'Amazon CloudWatch Internet Monitor']
+      ['Site-to-Site VPN and Direct Connect suffer intermittent packet loss and high round-trip time', 'AWS Site-to-Site VPN dan Direct Connect mengalami packet loss intermiten dan round-trip time tinggi', 'CloudWatch Network Monitor (kini Network Synthetic Monitor)'],
+      ['public internet users in one country report slow loads', 'pengguna internet publik di satu negara melaporkan akses lambat', 'CloudWatch Internet Monitor']
     ],
     tip: {
-      en: 'Hybrid VPN/DX packet loss & RTT → CloudWatch Network Monitor; global public internet/ISP issues → CloudWatch Internet Monitor',
-      id: 'Packet loss & RTT hybrid (VPN/DX) → CloudWatch Network Monitor; masalah ISP/internet publik → CloudWatch Internet Monitor'
+      en: 'Hybrid VPN/DX packet loss & RTT -> CloudWatch Network Monitor (Network Synthetic Monitor); public ISP issues -> Internet Monitor.',
+      id: 'Packet loss & RTT hybrid VPN/DX -> CloudWatch Network Monitor (Network Synthetic Monitor); gangguan ISP publik -> Internet Monitor.'
     }
   }
 ];
