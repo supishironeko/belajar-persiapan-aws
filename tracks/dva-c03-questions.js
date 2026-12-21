@@ -3951,5 +3951,441 @@ window.DVA_QUESTIONS = [
       ["cost-latency gains", "efisiensi biaya-latensi", "Benchmark memori"]
     ],
     tip: {"en": "Validate AI optimization suggestions with both regression tests and realistic staging benchmarks.", "id": "Validasi saran optimasi AI dengan tes regresi sekaligus benchmark staging yang realistis."}
+  },
+  // Pilih dua (15 soal)
+  {
+    id: "dva-m01",
+    domain: 1,
+    task: "1.1",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+    select: 2,
+    q: {"en": "A web chat backend calls Amazon Bedrock through AWS SDK v3. Users complain that long model replies appear only after several seconds of blank screen, and peak-hour traffic occasionally fails with ThrottlingException errors. The team wants users to see partial tokens as they arrive while handling transient throttling gracefully. Which actions meet both goals? (Select TWO.)", "id": "Backend chat web memanggil Amazon Bedrock lewat AWS SDK v3. Pengguna mengeluh jawaban model yang panjang baru muncul setelah layar kosong beberapa detik, dan trafik jam sibuk sesekali gagal dengan error ThrottlingException. Tim ingin pengguna melihat token parsial segera saat tiba sambil menangani throttling sementara dengan baik. Tindakan mana yang memenuhi kedua tujuan? (Pilih DUA.)"},
+    options: [
+      {"en": "Call the ConverseStream API operation", "id": "Panggil operasi API ConverseStream"},
+      {"en": "Switch inference to batch jobs from S3", "id": "Alihkan inferensi ke job batch dari S3"},
+      {"en": "Disable SDK retries to fail immediately", "id": "Matikan retry SDK agar langsung gagal"},
+      {"en": "Configure exponential backoff with jitter", "id": "Atur backoff eksponensial dengan jitter"},
+      {"en": "Buffer the complete reply before flushing", "id": "Tampung jawaban utuh sebelum mengirim"}
+    ],
+    answer: [0, 3],
+    why: {"en": "ConverseStream delivers incremental response chunks to lower time-to-first-token, and exponential backoff with jitter absorbs transient Bedrock throttling without synchronizing client retries.", "id": "ConverseStream mengirim potongan respons bertahap untuk memangkas waktu tunggu awal, sedangkan backoff eksponensial dengan jitter meredam throttling Bedrock sementara tanpa memicu retry serentak."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Batch inference runs offline asynchronously rather than serving interactive chat.", "id": "Inferensi batch berjalan asinkron offline, bukan untuk chat interaktif."},
+      {"en": "Disabling retries surfaces every brief throttling error directly to users.", "id": "Mematikan retry langsung memunculkan tiap error throttling sesaat ke pengguna."},
+      {"en": "", "id": ""},
+      {"en": "Buffering the entire reply recreates the blank-screen delay.", "id": "Menampung seluruh jawaban kembali menimbulkan jeda layar kosong."}
+    ],
+    keywords: [
+      ["partial tokens as they arrive", "token parsial segera saat tiba", "Streaming respons"],
+      ["transient throttling", "throttling sementara", "Backoff dan jitter"]
+    ],
+    tip: {"en": "Pair streaming inference for user latency with jittered backoff for transient throttling.", "id": "Pasangkan inferensi streaming untuk latensi awal dengan backoff ber-jitter untuk throttling sementara."}
+  },
+  {
+    id: "dva-m02",
+    domain: 1,
+    task: "1.2",
+    source: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
+    select: 2,
+    q: {"en": "An AWS Lambda function runs inside isolated private VPC subnets with no NAT gateway or internet gateway. The function must read items from Amazon DynamoDB and retrieve an API key from AWS Secrets Manager in the same Region without sending traffic over the public internet. Which two VPC endpoints should the team create? (Select TWO.)", "id": "Fungsi AWS Lambda berjalan di subnet VPC privat terisolasi tanpa NAT gateway maupun internet gateway. Fungsi harus membaca item dari Amazon DynamoDB dan mengambil API key dari AWS Secrets Manager di Region yang sama tanpa melewatkan trafik lewat internet publik. Dua VPC endpoint mana yang harus dibuat tim? (Pilih DUA.)"},
+    options: [
+      {"en": "A gateway endpoint for Secrets Manager", "id": "Gateway endpoint untuk Secrets Manager"},
+      {"en": "A gateway endpoint for DynamoDB", "id": "Gateway endpoint untuk DynamoDB"},
+      {"en": "An interface endpoint for DynamoDB", "id": "Interface endpoint untuk DynamoDB"},
+      {"en": "A VPC peering link to the AWS Region", "id": "VPC peering ke Region AWS"},
+      {"en": "An interface endpoint for Secrets Manager", "id": "Interface endpoint untuk Secrets Manager"}
+    ],
+    answer: [1, 4],
+    why: {"en": "DynamoDB uses a free gateway VPC endpoint configured via subnet route tables, while Secrets Manager requires an AWS PrivateLink interface VPC endpoint backed by ENIs in the VPC.", "id": "DynamoDB memakai gateway VPC endpoint gratis lewat route table subnet, sedangkan Secrets Manager membutuhkan interface VPC endpoint AWS PrivateLink berbasis ENI di dalam VPC."},
+    wrong: [
+      {"en": "Gateway VPC endpoints are supported only for Amazon S3 and Amazon DynamoDB.", "id": "Gateway VPC endpoint hanya didukung untuk Amazon S3 dan Amazon DynamoDB."},
+      {"en": "", "id": ""},
+      {"en": "An interface endpoint for DynamoDB is billed per hour and per GB, whereas a gateway endpoint is free for same-VPC access.", "id": "Interface endpoint untuk DynamoDB berbayar per jam dan per GB, padahal gateway endpoint gratis untuk akses dalam VPC yang sama."},
+      {"en": "VPC peering connects two VPCs rather than exposing regional AWS APIs privately.", "id": "VPC peering menghubungkan dua VPC, bukan menyediakan akses privat ke API regional AWS."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["no NAT gateway", "tanpa NAT gateway", "Akses privat VPC"],
+      ["DynamoDB", "DynamoDB", "Gateway endpoint"]
+    ],
+    tip: {"en": "Gateway endpoints cover S3 and DynamoDB; other regional AWS APIs use interface endpoints.", "id": "Gateway endpoint hanya untuk S3 dan DynamoDB; API regional AWS lainnya memakai interface endpoint."}
+  },
+  {
+    id: "dva-m03",
+    domain: 1,
+    task: "1.3",
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+    select: 2,
+    q: {"en": "A media ingestion service uploads 2 GB video files to Amazon S3 over an unstable branch network. Single-request PUT uploads frequently fail halfway and restart from byte zero, and canceled transfers leave hidden partial storage charges in the bucket. Which practices solve both reliability and orphaned-part billing? (Select TWO.)", "id": "Layanan ingest media mengunggah file video 2 GB ke Amazon S3 lewat jaringan cabang yang kurang stabil. Unggahan PUT tunggal sering gagal di tengah jalan dan mengulang dari nol, serta transfer yang batal menyisakan biaya penyimpanan parsial tersembunyi di bucket. Praktik mana yang mengatasi keandalan sekaligus tagihan bagian yatim? (Pilih DUA.)"},
+    options: [
+      {"en": "Upload parts in parallel via S3 multipart upload", "id": "Unggah bagian paralel lewat S3 multipart upload"},
+      {"en": "Increase the single PutObject HTTP timeout", "id": "Perpanjang timeout HTTP PutObject tunggal"},
+      {"en": "Add an AbortIncompleteMultipartUpload lifecycle rule", "id": "Pasang aturan lifecycle AbortIncompleteMultipartUpload"},
+      {"en": "Enable S3 Versioning to clean partial parts", "id": "Aktifkan S3 Versioning untuk menghapus bagian parsial"},
+      {"en": "Move objects immediately to Glacier Deep Archive", "id": "Pindahkan objek langsung ke Glacier Deep Archive"}
+    ],
+    answer: [0, 2],
+    why: {"en": "S3 multipart upload splits large files into independently retryable parts for resilience and speed, and an S3 Lifecycle AbortIncompleteMultipartUpload rule automatically deletes unfinished parts after a set number of days.", "id": "S3 multipart upload memecah file besar menjadi bagian yang bisa diulang terpisah untuk keandalan dan kecepatan, sedangkan aturan lifecycle AbortIncompleteMultipartUpload menghapus otomatis bagian tak selesai setelah beberapa hari."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "A longer single PUT still restarts from zero on dropped connections.", "id": "PUT tunggal lebih lama tetap mengulang dari nol saat koneksi putus."},
+      {"en": "", "id": ""},
+      {"en": "Versioning preserves completed object versions rather than aborting incomplete uploads.", "id": "Versioning menyimpan versi objek selesai, bukan membatalkan unggahan tak lengkap."},
+      {"en": "Glacier Deep Archive changes storage class for completed objects and adds restore latency.", "id": "Glacier Deep Archive mengubah kelas objek selesai dan menambah jeda pemulihan."}
+    ],
+    keywords: [
+      ["2 GB video files", "file video 2 GB", "Unggah terpecah"],
+      ["hidden partial storage charges", "biaya penyimpanan parsial tersembunyi", "Bersihkan sisa multipart"]
+    ],
+    tip: {"en": "Always pair S3 multipart uploads with an AbortIncompleteMultipartUpload lifecycle rule.", "id": "Selalu pasangkan multipart upload S3 dengan aturan lifecycle AbortIncompleteMultipartUpload."}
+  },
+  {
+    id: "dva-m04",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tagging.html",
+    select: 2,
+    q: {"en": "A RAG assistant built on Amazon Bedrock retrieves external supplier PDFs and summarizes them for buyers. Security warns that a malicious PDF could embed hidden instructions telling the model to ignore system rules or invoke internal tools—an indirect prompt injection risk that no single filter fully eliminates. Which two layered defenses help reduce this risk? (Select TWO.)", "id": "Asisten RAG di Amazon Bedrock mengambil PDF pemasok eksternal dan meringkasnya untuk tim pembelian. Keamanan memperingatkan bahwa PDF berbahaya bisa menyisipkan instruksi tersembunyi agar model mengabaikan aturan sistem atau memanggil tool internal—risiko indirect prompt injection yang tidak bisa dituntaskan satu filter saja. Dua pertahanan berlapis mana yang membantu mengurangi risiko ini? (Pilih DUA.)"},
+    options: [
+      {"en": "Enable Amazon Bedrock prompt caching on retrieved PDFs", "id": "Aktifkan prompt caching Amazon Bedrock untuk PDF hasil ambil"},
+      {"en": "Apply Guardrails attack checks with tagged untrusted input", "id": "Terapkan cek serangan Guardrails dengan input tak tepercaya bertag"},
+      {"en": "Add a Guardrails word filter for static phrases alone", "id": "Pasang filter kata Guardrails untuk frasa statis saja"},
+      {"en": "Enforce least-privilege authorization on every tool call", "id": "Terapkan otorisasi least privilege pada tiap panggilan tool"},
+      {"en": "Expand the model context window for longer supplier files", "id": "Perbesar context window model untuk file pemasok yang panjang"}
+    ],
+    answer: [1, 3],
+    why: {"en": "No single safeguard eliminates indirect prompt injection. Combining Bedrock Guardrails prompt attack filtering (using dynamic input tagging around untrusted retrieved content) with strict server-side least-privilege tool authorization reduces both injection success and blast radius.", "id": "Tidak ada satu kontrol yang menghilangkan indirect prompt injection sepenuhnya. Menggabungkan filter prompt attack Bedrock Guardrails (dengan input tagging dinamis pada teks eksternal) bersama otorisasi tool least privilege di sisi server menekan keberhasilan serangan sekaligus dampaknya."},
+    wrong: [
+      {"en": "Prompt caching lowers latency and token costs without mitigating injected instructions.", "id": "Prompt caching menurunkan latensi dan biaya token tanpa mencegah instruksi sisipan."},
+      {"en": "", "id": ""},
+      {"en": "Static word lists miss novel phrasing used in indirect prompt attacks.", "id": "Daftar kata statis mudah dilewati oleh variasi kalimat baru pada serangan prompt tidak langsung."},
+      {"en": "", "id": ""},
+      {"en": "A larger context window fits more document text without separating instructions from untrusted data.", "id": "Context window lebih besar hanya menampung teks lebih panjang tanpa memisahkan instruksi dari data tak tepercaya."}
+    ],
+    keywords: [
+      ["indirect prompt injection", "indirect prompt injection", "Pertahanan berlapis"],
+      ["invoke internal tools", "memanggil tool internal", "Batasi dampak tool"]
+    ],
+    tip: {"en": "Treat retrieved content as untrusted data and combine input filtering with least-privilege authorization.", "id": "Perlakukan konten hasil retrieval sebagai data tak tepercaya dan gabungkan filter input dengan otorisasi least privilege."}
+  },
+  {
+    id: "dva-m05",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+    select: 2,
+    q: {"en": "A fintech team deploys an AI customer-operations agent on Amazon Bedrock AgentCore that can look up account balances, draft emails, and trigger wire refunds through internal APIs. Security requires deterministic enforcement of which tools and parameter limits the agent may call, plus mandatory human sign-off before any wire refund executes. Which controls should the team combine? (Select TWO.)", "id": "Tim fintech men-deploy agen AI operasional pelanggan di Amazon Bedrock AgentCore yang bisa mengecek saldo akun, menyusun email, dan memicu refund transfer lewat API internal. Keamanan mewajibkan penegakan deterministik atas tool serta batas parameter yang boleh dipanggil agen, ditambah persetujuan manusia wajib sebelum refund transfer dijalankan. Kontrol mana yang harus digabungkan tim? (Pilih DUA.)"},
+    options: [
+      {"en": "Define tool-call boundaries with Policy in AgentCore", "id": "Tetapkan batas panggilan tool lewat Policy di AgentCore"},
+      {"en": "Rely solely on system prompt text to forbid refunds", "id": "Andalkan teks system prompt saja untuk melarang refund"},
+      {"en": "Attach a read-only IAM policy to the AgentCore runtime", "id": "Pasang kebijakan IAM read-only ke runtime AgentCore"},
+      {"en": "Use Guardrails denied topics to block all refund chats", "id": "Pakai denied topics Guardrails untuk memblokir semua chat refund"},
+      {"en": "Require a human-in-the-loop approval step for refunds", "id": "Wajibkan langkah persetujuan human-in-the-loop untuk refund"}
+    ],
+    answer: [0, 4],
+    why: {"en": "Policy in Amazon Bedrock AgentCore enforces deterministic security boundaries around agent-to-tool interactions outside the model, while a human-in-the-loop approval workflow gates high-impact actions such as wire refunds before execution.", "id": "Policy di Amazon Bedrock AgentCore menegakkan batas keamanan deterministik di sekitar interaksi agen dengan tool di luar model, sedangkan alur persetujuan human-in-the-loop menahan aksi berdampak tinggi seperti refund transfer sebelum dieksekusi."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Prompt instructions alone are probabilistic and can be bypassed or misinterpreted.", "id": "Instruksi prompt saja bersifat probabilistik dan bisa dilewati atau disalahartikan."},
+      {"en": "Read-only permissions would prevent the agent from executing approved refunds or drafting actions.", "id": "Izin read-only justru menghalangi agen menjalankan refund yang sudah disetujui atau aksi tulis."},
+      {"en": "Blocking all refund topics stops legitimate customer support conversations about refunds.", "id": "Memblokir seluruh topik refund menghentikan percakapan dukungan pelanggan yang sah tentang refund."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["deterministic enforcement", "penegakan deterministik", "Batas di luar model"],
+      ["human sign-off", "persetujuan manusia wajib", "Approval aksi sensitif"]
+    ],
+    tip: {"en": "Enforce tool permissions deterministically outside the LLM and gate high-impact actions with human approval.", "id": "Tegakkan izin tool secara deterministik di luar LLM dan tahan aksi berisiko tinggi dengan persetujuan manusia."}
+  },
+  {
+    id: "dva-m06",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html",
+    select: 2,
+    q: {"en": "An insurance backend inside a private VPC calls Amazon Bedrock Runtime to summarize claims. Security requires all inference traffic to remain off the public internet AND wants network-level policy enforcement ensuring only callers from the company's AWS account can invoke two approved foundation model ARNs through that private path. Which two configurations are needed? (Select TWO.)", "id": "Backend asuransi di dalam VPC privat memanggil Amazon Bedrock Runtime untuk meringkas klaim. Keamanan mewajibkan seluruh trafik inferensi tetap di luar internet publik SEKALIGUS penegakan kebijakan tingkat jaringan agar hanya pemanggil dari akun AWS perusahaan yang bisa memanggil dua ARN foundation model resmi melalui jalur privat itu. Dua konfigurasi mana yang diperlukan? (Pilih DUA.)"},
+    options: [
+      {"en": "Route Bedrock calls through a public NAT gateway", "id": "Rutekan panggilan Bedrock lewat NAT gateway publik"},
+      {"en": "Attach a gateway VPC endpoint with a bucket policy", "id": "Pasang gateway VPC endpoint dengan bucket policy"},
+      {"en": "Create an AWS PrivateLink bedrock-runtime endpoint", "id": "Buat endpoint AWS PrivateLink bedrock-runtime"},
+      {"en": "Create an AWS PrivateLink bedrock control-plane endpoint", "id": "Buat endpoint AWS PrivateLink control-plane bedrock"},
+      {"en": "Restrict principals and model ARNs in the endpoint policy", "id": "Batasi principal dan ARN model di kebijakan endpoint"}
+    ],
+    answer: [2, 4],
+    why: {"en": "An AWS PrivateLink interface endpoint for bedrock-runtime keeps inference traffic private within AWS, and attaching a VPC endpoint policy restricts which AWS principals and foundation model ARNs may be accessed through that endpoint.", "id": "Interface endpoint AWS PrivateLink untuk bedrock-runtime menjaga trafik inferensi tetap privat di AWS, dan VPC endpoint policy membatasi principal AWS serta ARN foundation model yang boleh diakses lewat endpoint tersebut."},
+    wrong: [
+      {"en": "A NAT gateway routes traffic across the public internet.", "id": "NAT gateway mengirim trafik keluar melalui internet publik."},
+      {"en": "Gateway endpoints apply only to Amazon S3 and Amazon DynamoDB.", "id": "Gateway endpoint hanya berlaku untuk Amazon S3 dan Amazon DynamoDB."},
+      {"en": "", "id": ""},
+      {"en": "The bedrock control-plane endpoint manages configuration APIs rather than runtime inference calls.", "id": "Endpoint control-plane bedrock mengelola API konfigurasi, bukan panggilan inferensi runtime."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["off the public internet", "di luar internet publik", "PrivateLink"],
+      ["network-level policy enforcement", "penegakan kebijakan tingkat jaringan", "VPC endpoint policy"]
+    ],
+    tip: {"en": "Combine the bedrock-runtime interface endpoint with a scoped VPC endpoint policy.", "id": "Gabungkan interface endpoint bedrock-runtime dengan VPC endpoint policy yang dibatasi."}
+  },
+  {
+    id: "dva-m07",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    select: 2,
+    q: {"en": "A consumer forum adds an Amazon Bedrock assistant to answer product questions. Before launch, trust-and-safety requires two runtime controls applied consistently to prompts and replies: blocking hate speech or violent instructions, and redacting personal email addresses and phone numbers before any text is displayed or stored. Which two Amazon Bedrock Guardrails policies address these needs? (Select TWO.)", "id": "Forum konsumen menambahkan asisten Amazon Bedrock untuk menjawab pertanyaan produk. Sebelum rilis, tim trust-and-safety mewajibkan dua kontrol runtime yang diterapkan konsisten pada prompt dan balasan: memblokir ujaran kebencian atau instruksi kekerasan, serta menyamarkan alamat email dan nomor telepon pribadi sebelum teks ditampilkan atau disimpan. Dua kebijakan Amazon Bedrock Guardrails mana yang memenuhi kebutuhan ini? (Pilih DUA.)"},
+    options: [
+      {"en": "Model invocation logging to Amazon S3", "id": "Model invocation logging ke Amazon S3"},
+      {"en": "Content filters for harmful categories", "id": "Content filters untuk kategori berbahaya"},
+      {"en": "Sensitive information filters with PII masking", "id": "Sensitive information filters dengan masking PII"},
+      {"en": "Automated reasoning checks for math proofs", "id": "Automated reasoning checks untuk bukti logika"},
+      {"en": "Provisioned Throughput commitment tiers", "id": "Komitmen kapasitas Provisioned Throughput"}
+    ],
+    answer: [1, 2],
+    why: {"en": "Guardrails content filters block harmful categories such as hate, violence, and misconduct on inputs and outputs, while sensitive information filters detect and mask PII such as email addresses and phone numbers.", "id": "Content filters Guardrails memblokir kategori berbahaya seperti ujaran kebencian dan kekerasan pada input maupun output, sedangkan sensitive information filters mendeteksi dan menyamarkan PII seperti email dan nomor telepon."},
+    wrong: [
+      {"en": "Invocation logging records payloads rather than blocking or masking them.", "id": "Invocation logging mencatat payload alih-alih memblokir atau menyamarkannya."},
+      {"en": "", "id": ""},
+      {"en": "", "id": ""},
+      {"en": "Automated reasoning checks validate formal logical rules rather than moderating hate speech or masking PII.", "id": "Automated reasoning checks memeriksa aturan logika formal, bukan moderasi kebencian atau masking PII."},
+      {"en": "Provisioned Throughput reserves inference capacity rather than filtering content.", "id": "Provisioned Throughput memesan kapasitas inferensi, bukan menyaring konten."}
+    ],
+    keywords: [
+      ["hate speech or violent instructions", "ujaran kebencian atau instruksi kekerasan", "Content filters"],
+      ["email addresses and phone numbers", "alamat email dan nomor telepon", "Sensitive information filters"]
+    ],
+    tip: {"en": "Use content filters for harmful categories and sensitive information filters for PII masking.", "id": "Pakai content filters untuk kategori berbahaya dan sensitive information filters untuk masking PII."}
+  },
+  {
+    id: "dva-m08",
+    domain: 2,
+    task: "2.3",
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+    select: 2,
+    q: {"en": "A financial firm must enable Amazon Bedrock model invocation logging to Amazon CloudWatch Logs and Amazon S3 for regulatory audits, even though prompts occasionally contain customer account numbers. The security team wants stored logs encrypted under customer-controlled keys and wants sensitive fields masked for support engineers viewing CloudWatch Logs. Which two measures meet these requirements? (Select TWO.)", "id": "Perusahaan keuangan wajib mengaktifkan Amazon Bedrock model invocation logging ke Amazon CloudWatch Logs dan Amazon S3 untuk audit regulasi, meski prompt sesekali memuat nomor rekening pelanggan. Tim keamanan ingin log tersimpan dienkripsi dengan kunci kelolaan pelanggan dan field sensitif tersamarkan bagi staf dukungan yang membaca CloudWatch Logs. Dua langkah mana yang memenuhi syarat ini? (Pilih DUA.)"},
+    options: [
+      {"en": "Encrypt the S3 bucket and log group with KMS CMKs", "id": "Enkripsi bucket S3 dan log group memakai KMS CMK"},
+      {"en": "Rely on SSE-S3 default encryption without key policies", "id": "Andalkan enkripsi default SSE-S3 tanpa key policy"},
+      {"en": "Use CloudWatch Logs Live Tail for support engineers", "id": "Gunakan CloudWatch Logs Live Tail untuk staf dukungan"},
+      {"en": "Attach a CloudWatch Logs data protection policy", "id": "Pasang data protection policy di CloudWatch Logs"},
+      {"en": "Log text payloads with a short seven-day retention", "id": "Catat payload teks dengan retensi singkat tujuh hari"}
+    ],
+    answer: [0, 3],
+    why: {"en": "Encrypting the S3 log destination and CloudWatch Log Group with customer managed KMS keys protects stored invocation logs with strict key policies, while a CloudWatch Logs data protection policy masks sensitive data in logs unless callers hold logs:Unmask.", "id": "Mengenkripsi tujuan log S3 dan CloudWatch Log Group dengan customer managed KMS key melindungi log tersimpan dengan key policy ketat, sedangkan data protection policy CloudWatch Logs menyamarkan data sensitif kecuali pemanggil punya logs:Unmask."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "SSE-S3 does not provide customer-managed KMS key policies or apply to CloudWatch log groups.", "id": "SSE-S3 tidak menyediakan KMS key policy kelolaan pelanggan dan tidak berlaku untuk log group CloudWatch."},
+      {"en": "Live Tail streams incoming log events without masking sensitive fields by itself.", "id": "Live Tail menampilkan aliran log langsung tanpa menyamarkan field sensitif dengan sendirinya."},
+      {"en": "", "id": ""},
+      {"en": "Short retention removes older records without encrypting under customer keys or masking fields.", "id": "Retensi singkat hanya menghapus log lama tanpa enkripsi kunci pelanggan atau masking field."}
+    ],
+    keywords: [
+      ["customer-controlled keys", "kunci kelolaan pelanggan", "KMS CMK"],
+      ["masked for support engineers", "tersamarkan bagi staf dukungan", "Data protection policy"]
+    ],
+    tip: {"en": "Protect mandatory AI invocation logs with KMS encryption, narrow IAM access, and log masking.", "id": "Lindungi log invokasi AI yang wajib aktif dengan enkripsi KMS, IAM ketat, dan masking log."}
+  },
+  {
+    id: "dva-m09",
+    domain: 3,
+    task: "3.3",
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html",
+    select: 2,
+    q: {"en": "A payments team is switching an Amazon ECS Fargate service behind an Application Load Balancer from rolling updates to blue/green deployments managed by AWS CodeDeploy. Engineers must run automated smoke tests against the green tasks BEFORE any live user traffic shifts, and abort with automatic rollback if error alarms fire during traffic shifting. Which two configurations are required? (Select TWO.)", "id": "Tim pembayaran memindahkan layanan Amazon ECS Fargate di belakang Application Load Balancer dari rolling update ke deployment blue/green yang dikelola AWS CodeDeploy. Engineer harus menjalankan smoke test otomatis ke task green SEBELUM trafik live berpindah, serta membatalkan dengan rollback otomatis jika alarm error menyala saat perpindahan trafik. Dua konfigurasi mana yang diperlukan? (Pilih DUA.)"},
+    options: [
+      {"en": "Share one ALB target group between blue and green", "id": "Bagikan satu target group ALB untuk blue dan green"},
+      {"en": "Configure two target groups with a test listener", "id": "Atur dua target group dengan test listener"},
+      {"en": "Use the ECS rolling update circuit breaker alone", "id": "Pakai circuit breaker rolling update ECS saja"},
+      {"en": "Set zero termination wait time for blue tasks", "id": "Atur waktu tunggu henti nol untuk task blue"},
+      {"en": "Monitor deployment health with CloudWatch alarms", "id": "Pantau kesehatan deployment dengan alarm CloudWatch"}
+    ],
+    answer: [1, 4],
+    why: {"en": "CodeDeploy blue/green for ECS alternates between two ALB target groups and routes pre-cutover verification through an optional test listener, while attached CloudWatch alarms trigger automatic rollback if errors spike during traffic shifting.", "id": "Blue/green CodeDeploy untuk ECS bergantian memakai dua target group ALB dan mengarahkan verifikasi pra-cutover lewat test listener, sedangkan alarm CloudWatch memicu rollback otomatis saat error melonjak selama perpindahan trafik."},
+    wrong: [
+      {"en": "Blue and green task sets must register with separate target groups so traffic can shift cleanly.", "id": "Task blue dan green harus memakai target group terpisah agar trafik bisa berpindah bersih."},
+      {"en": "", "id": ""},
+      {"en": "The rolling update circuit breaker does not provide blue/green test-listener traffic validation.", "id": "Circuit breaker rolling update tidak menyediakan validasi trafik test listener blue/green."},
+      {"en": "Terminating blue tasks immediately removes fast fallback while green is still shifting traffic.", "id": "Menghentikan task blue segera menghilangkan cadangan cepat saat green masih menggeser trafik."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["BEFORE any live user traffic shifts", "SEBELUM trafik live berpindah", "Test listener + 2 target group"],
+      ["automatic rollback", "rollback otomatis", "Alarm CloudWatch"]
+    ],
+    tip: {"en": "ECS blue/green relies on paired target groups, a test listener for validation, and alarms for rollback.", "id": "Blue/green ECS mengandalkan sepasang target group, test listener untuk uji, dan alarm untuk rollback."}
+  },
+  {
+    id: "dva-m10",
+    domain: 3,
+    task: "3.3",
+    source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html",
+    select: 2,
+    q: {"en": "A CI/CD pipeline builds container images, pushes them to Amazon ECR using the mutable :latest tag, and deploys them to Amazon EKS. After a faulty release, rolling back the EKS Deployment still pulls the broken image because :latest was overwritten in ECR. Which two practices prevent tag overwrites and ensure deterministic rollbacks? (Select TWO.)", "id": "Pipeline CI/CD membangun image kontainer, mendorongnya ke Amazon ECR memakai tag :latest yang bisa ditimpa, lalu men-deploy ke Amazon EKS. Setelah rilis bermasalah, rollback Deployment EKS tetap menarik image rusak karena :latest sudah tertimpa di ECR. Dua praktik mana yang mencegah penimpaan tag dan menjamin rollback deterministik? (Pilih DUA.)"},
+    options: [
+      {"en": "Enable tag immutability on the ECR repository", "id": "Aktifkan tag immutability pada repositori ECR"},
+      {"en": "Enable ECR enhanced image scanning on push", "id": "Aktifkan pemindaian image lanjutan ECR saat push"},
+      {"en": "Tag builds by commit SHA and pin digests in manifests", "id": "Beri tag commit SHA dan kunci digest di manifest"},
+      {"en": "Set imagePullPolicy to Always on every EKS pod", "id": "Atur imagePullPolicy ke Always di semua pod EKS"},
+      {"en": "Add an ECR lifecycle rule expiring untagged images", "id": "Tambah aturan lifecycle ECR penghapus image tanpa tag"}
+    ],
+    answer: [0, 2],
+    why: {"en": "Enabling ECR tag immutability blocks accidental overwrites of existing tags, and tagging builds with unique identifiers such as the Git commit SHA (or pinning the SHA-256 image digest in EKS manifests) guarantees rollbacks pull the exact previous artifact.", "id": "Mengaktifkan tag immutability ECR memblokir penimpaan tag yang sudah ada, dan menandai build dengan pengenal unik seperti commit SHA (atau mengunci digest SHA-256 di manifest EKS) menjamin rollback menarik artefak lama yang persis sama."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Vulnerability scanning checks CVEs without stopping mutable tag overwrites.", "id": "Pemindaian kerentanan memeriksa CVE tanpa menghentikan penimpaan tag mutable."},
+      {"en": "", "id": ""},
+      {"en": "Always pulling :latest still fetches the overwritten broken image during rollback.", "id": "Selalu menarik :latest tetap mengambil image rusak yang menimpanya saat rollback."},
+      {"en": "Lifecycle rules clean untagged images rather than locking release tags or digests.", "id": "Aturan lifecycle membersihkan image tanpa tag, bukan mengunci tag rilis atau digest."}
+    ],
+    keywords: [
+      ["prevent tag overwrites", "mencegah penimpaan tag", "Tag immutability"],
+      ["deterministic rollbacks", "rollback deterministik", "Pin SHA / digest"]
+    ],
+    tip: {"en": "Combine ECR immutable tags with unique version tags or digests in manifests.", "id": "Gabungkan tag immutable ECR dengan tag versi unik atau digest di manifest."}
+  },
+  {
+    id: "dva-m11",
+    domain: 4,
+    task: "4.1",
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
+    select: 2,
+    q: {"en": "An e-commerce API backed by Amazon API Gateway, AWS Lambda, and Amazon DynamoDB shows intermittent 5-second spikes for a small percentage of checkouts. Plain-text CloudWatch logs are hard to filter across services, and engineers cannot tell whether delays occur in Lambda code or DynamoDB calls. Which two observability changes expose per-call timings and link logs per request? (Select TWO.)", "id": "API e-commerce dengan Amazon API Gateway, AWS Lambda, dan Amazon DynamoDB mengalami lonjakan 5 detik sesekali pada sebagian kecil checkout. Log CloudWatch teks biasa sulit disaring lintas layanan, dan engineer tidak tahu apakah jeda terjadi di kode Lambda atau panggilan DynamoDB. Dua perubahan observabilitas mana yang mengungkap waktu tiap panggilan dan menautkan log per permintaan? (Pilih DUA.)"},
+    options: [
+      {"en": "Switch DynamoDB tables to On-Demand capacity", "id": "Ubah tabel DynamoDB ke kapasitas On-Demand"},
+      {"en": "Enable X-Ray tracing across the API and Lambda", "id": "Aktifkan tracing X-Ray di API dan Lambda"},
+      {"en": "Increase CloudWatch Log Group retention to one year", "id": "Perpanjang retensi CloudWatch Log Group jadi setahun"},
+      {"en": "Emit structured JSON logs with a correlation ID", "id": "Keluarkan log JSON terstruktur dengan correlation ID"},
+      {"en": "Raise the Lambda timeout to thirty minutes", "id": "Naikkan timeout Lambda menjadi tiga puluh menit"}
+    ],
+    answer: [1, 3],
+    why: {"en": "Enabling AWS X-Ray active tracing across API Gateway and Lambda (with instrumented AWS SDK calls) breaks down latency by downstream DynamoDB subsegment, while structured JSON logs carrying a correlation or request ID allow fast cross-service filtering in Logs Insights.", "id": "Mengaktifkan tracing aktif AWS X-Ray di API Gateway dan Lambda (dengan SDK terinstrumentasi) memecah latensi per subsegment DynamoDB, sedangkan log JSON terstruktur berisi correlation/request ID memudahkan filter lintas layanan di Logs Insights."},
+    wrong: [
+      {"en": "Changing billing mode does not instrument latency breakdowns or correlate logs.", "id": "Mengubah mode kapasitas tidak memberi rincian latensi maupun korelasi log."},
+      {"en": "", "id": ""},
+      {"en": "Longer retention stores older logs without making fields searchable or adding traces.", "id": "Retensi lebih lama hanya menyimpan log lebih awet tanpa menambah struktur atau trace."},
+      {"en": "", "id": ""},
+      {"en": "Raising timeout lets slow calls run longer without revealing why they are slow.", "id": "Menaikkan timeout membiarkan panggilan lambat berjalan lebih lama tanpa mengungkap penyebabnya."}
+    ],
+    keywords: [
+      ["per-call timings", "waktu tiap panggilan", "Distributed tracing"],
+      ["link logs per request", "menautkan log per permintaan", "Log JSON + correlation ID"]
+    ],
+    tip: {"en": "Combine distributed tracing for downstream timings with structured JSON logs for cross-service correlation.", "id": "Gabungkan distributed tracing untuk waktu panggilan hilir dengan log JSON terstruktur untuk korelasi lintas layanan."}
+  },
+  {
+    id: "dva-m12",
+    domain: 4,
+    task: "4.2",
+    source: "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html",
+    select: 2,
+    q: {"en": "A platform team wants proactive alerts before an account approaches its AWS Lambda regional concurrency quota, and also wants immediate Slack or email notifications whenever an AWS CodeDeploy deployment fails in production. Which two AWS monitoring configurations deliver both alerts without custom polling scripts? (Select TWO.)", "id": "Tim platform menginginkan peringatan proaktif sebelum akun mendekati kuota concurrency regional AWS Lambda, serta notifikasi segera ke Slack atau email setiap kali deployment AWS CodeDeploy gagal di produksi. Dua konfigurasi pemantauan AWS mana yang memberikan kedua peringatan tanpa skrip polling kustom? (Pilih DUA.)"},
+    options: [
+      {"en": "Run a daily AWS CLI script via cron on EC2", "id": "Jalankan skrip AWS CLI harian lewat cron di EC2"},
+      {"en": "Inspect CloudTrail events manually every morning", "id": "Periksa event CloudTrail secara manual tiap pagi"},
+      {"en": "Set a CloudWatch alarm on quota usage metrics", "id": "Pasang alarm CloudWatch pada metrik pemakaian kuota"},
+      {"en": "Log CodeDeploy API calls in an AWS CloudTrail trail", "id": "Catat panggilan API CodeDeploy di trail AWS CloudTrail"},
+      {"en": "Route CodeDeploy failure events via EventBridge to SNS", "id": "Rutekan event gagal CodeDeploy lewat EventBridge ke SNS"}
+    ],
+    answer: [2, 4],
+    why: {"en": "Service Quotas integrates with Amazon CloudWatch usage metrics so an alarm can fire before concurrency hits the quota ceiling, and an Amazon EventBridge rule matching CodeDeploy Deployment State-change FAILURE events can notify subscribers through Amazon SNS immediately.", "id": "Service Quotas terintegrasi dengan metrik pemakaian Amazon CloudWatch agar alarm menyala sebelum concurrency menyentuh batas kuota, sedangkan aturan Amazon EventBridge untuk event gagal CodeDeploy langsung mengirim notifikasi lewat Amazon SNS."},
+    wrong: [
+      {"en": "A daily cron script adds custom polling overhead and misses real-time failures.", "id": "Skrip cron harian menambah beban polling kustom dan melewatkan kegagalan real-time."},
+      {"en": "Manual morning reviews are reactive rather than proactive alerts.", "id": "Pemeriksaan manual pagi hari bersifat reaktif, bukan peringatan proaktif."},
+      {"en": "", "id": ""},
+      {"en": "CloudTrail records management API calls rather than pushing real-time deployment failure alerts to SNS.", "id": "CloudTrail mencatat panggilan API manajemen, bukan mendorong notifikasi gagal deployment secara real-time ke SNS."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["approaches its AWS Lambda regional concurrency quota", "mendekati kuota concurrency regional AWS Lambda", "Alarm usage quota"],
+      ["CodeDeploy deployment fails", "deployment AWS CodeDeploy gagal", "EventBridge ke SNS"]
+    ],
+    tip: {"en": "Alarm on CloudWatch usage metrics for quotas and use EventBridge-to-SNS rules for deployment events.", "id": "Pasang alarm metrik pemakaian CloudWatch untuk kuota dan aturan EventBridge ke SNS untuk event deployment."}
+  },
+  {
+    id: "dva-m13",
+    domain: 4,
+    task: "4.3",
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+    select: 2,
+    q: {"en": "A product-details Lambda function fetches 25 related item records from Amazon DynamoDB on every page view by running 25 sequential GetItem requests. Each item is 18 KB, although the page displays only title and price (under 200 bytes). Latency and network payload overhead are high. Which two DynamoDB SDK optimizations cut round trips and response payload size? (Select TWO.)", "id": "Fungsi Lambda detail produk mengambil 25 record item terkait dari Amazon DynamoDB di tiap kunjungan halaman dengan menjalankan 25 permintaan GetItem berurutan. Tiap item berukuran 18 KB, padahal halaman hanya menampilkan judul dan harga (di bawah 200 byte). Latensi dan ukuran payload jaringan tinggi. Dua optimasi SDK DynamoDB mana yang memangkas round trip dan ukuran payload respons? (Pilih DUA.)"},
+    options: [
+      {"en": "Combine lookups into a BatchGetItem call", "id": "Gabungkan pencarian ke satu panggilan BatchGetItem"},
+      {"en": "Replace GetItem calls with a full table Scan", "id": "Ganti panggilan GetItem dengan Scan seluruh tabel"},
+      {"en": "Enable strongly consistent reads on every item", "id": "Aktifkan strongly consistent read pada tiap item"},
+      {"en": "Specify a ProjectionExpression for needed fields", "id": "Tentukan ProjectionExpression untuk field yang perlu"},
+      {"en": "Duplicate the full 18 KB item in a new GSI", "id": "Duplikasi seluruh item 18 KB ke GSI baru"}
+    ],
+    answer: [0, 3],
+    why: {"en": "BatchGetItem retrieves up to 100 items in parallel in a single network request (checking UnprocessedKeys for retries), and ProjectionExpression returns only title and price over the wire to cut network transfer and deserialization time.", "id": "BatchGetItem mengambil hingga 100 item secara paralel dalam satu permintaan jaringan (dengan memeriksa UnprocessedKeys untuk retry), sedangkan ProjectionExpression hanya mengirim judul dan harga lewat jaringan untuk memangkas transfer dan deserialisasi."},
+    wrong: [
+      {"en": "", "id": ""},
+      {"en": "Scanning the entire table reads unrelated items and dramatically raises cost and latency.", "id": "Scan seluruh tabel membaca item tak terkait dan menaikkan biaya serta latensi drastis."},
+      {"en": "Strong consistency doubles RCU usage without reducing round trips or payload size.", "id": "Strong consistency menggandakan RCU tanpa mengurangi round trip atau ukuran payload."},
+      {"en": "", "id": ""},
+      {"en": "Projecting full 18 KB items into a GSI duplicates storage and write costs.", "id": "Menyalin seluruh item 18 KB ke GSI menggandakan biaya penyimpanan dan tulis."}
+    ],
+    keywords: [
+      ["25 sequential GetItem requests", "25 permintaan GetItem berurutan", "BatchGetItem"],
+      ["displays only title and price", "hanya menampilkan judul dan harga", "ProjectionExpression"]
+    ],
+    tip: {"en": "Use BatchGetItem to cut network round trips and ProjectionExpression to trim wire payload size.", "id": "Pakai BatchGetItem untuk memangkas round trip jaringan dan ProjectionExpression untuk memperkecil payload."}
+  },
+  {
+    id: "dva-m14",
+    domain: 4,
+    task: "4.3",
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batch-api-actions.html",
+    select: 2,
+    q: {"en": "A high-throughput telemetry pipeline sends 50 million small JSON events per day through an Amazon SQS standard queue. Producers call SendMessage once per event, and EC2 workers receive and delete messages one at a time, driving up SQS per-request billing and CPU overhead. Which two SQS API optimizations reduce total request volume significantly? (Select TWO.)", "id": "Pipeline telemetri ber-throughput tinggi mengirim 50 juta event JSON kecil per hari lewat antrean standar Amazon SQS. Produsen memanggil SendMessage satu kali per event, dan worker EC2 menerima serta menghapus pesan satu per satu sehingga tagihan per permintaan SQS dan beban CPU membengkak. Dua optimasi API SQS mana yang menurunkan total volume permintaan secara signifikan? (Pilih DUA.)"},
+    options: [
+      {"en": "Switch the queue to FIFO with content deduplication", "id": "Ubah antrean ke FIFO dengan deduplikasi konten"},
+      {"en": "Group up to 10 items using SendMessageBatch", "id": "Kelompokkan hingga 10 item lewat SendMessageBatch"},
+      {"en": "Lower MessageRetentionPeriod to sixty seconds", "id": "Turunkan MessageRetentionPeriod menjadi enam puluh detik"},
+      {"en": "Set WaitTimeSeconds to zero on every poll", "id": "Atur WaitTimeSeconds ke nol di tiap polling"},
+      {"en": "Poll up to 10 items and call DeleteMessageBatch", "id": "Ambil hingga 10 item lalu panggil DeleteMessageBatch"}
+    ],
+    answer: [1, 4],
+    why: {"en": "SQS batch APIs (SendMessageBatch and DeleteMessageBatch) and setting MaxNumberOfMessages to 10 on ReceiveMessage let producers and workers handle up to 10 messages per API request (within the 1 MiB batch payload limit), reducing SQS request volume up to 10x.", "id": "API batch SQS (SendMessageBatch dan DeleteMessageBatch) serta MaxNumberOfMessages=10 pada ReceiveMessage memungkinkan produsen dan worker memproses hingga 10 pesan per panggilan API (dalam batas payload batch 1 MiB), menurunkan volume permintaan hingga 10x."},
+    wrong: [
+      {"en": "FIFO queues cost more per request and do not reduce the number of API calls.", "id": "Antrean FIFO bertarif lebih tinggi per permintaan dan tidak mengurangi jumlah panggilan API."},
+      {"en": "", "id": ""},
+      {"en": "Shorter retention risks dropping unprocessed messages without reducing API calls.", "id": "Retensi singkat berisiko menghilangkan pesan belum diproses tanpa mengurangi panggilan API."},
+      {"en": "Short polling (WaitTimeSeconds 0) increases empty ReceiveMessage calls.", "id": "Short polling (WaitTimeSeconds 0) justru menambah panggilan ReceiveMessage kosong."},
+      {"en": "", "id": ""}
+    ],
+    keywords: [
+      ["SendMessage once per event", "SendMessage satu kali per event", "Batch kirim"],
+      ["receive and delete messages one at a time", "menerima serta menghapus pesan satu per satu", "Batch terima dan hapus"]
+    ],
+    tip: {"en": "Use SQS batch send, receive (up to 10), and batch delete to cut request volume dramatically.", "id": "Pakai kirim batch, terima hingga 10, dan hapus batch di SQS untuk memangkas volume permintaan drastis."}
+  },
+  {
+    id: "dva-m15",
+    domain: 2,
+    task: "2.1",
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html",
+    select: 2,
+    q: {"en": "An online course platform distributes private paid video files globally from Amazon S3 through Amazon CloudFront. Viewers must only access a specific video for a short time window via edge locations, and direct requests to the underlying S3 bucket URL must be blocked. Which two controls should the developer combine? (Select TWO.)", "id": "Platform kursus online mendistribusikan file video berbayar privat secara global dari Amazon S3 melalui Amazon CloudFront. Penonton hanya boleh mengakses satu video tertentu dalam jendela waktu singkat lewat lokasi edge, dan akses langsung ke URL bucket S3 asal harus diblokir. Dua kontrol mana yang harus digabungkan developer? (Pilih DUA.)"},
+    options: [
+      {"en": "Issue S3 presigned URLs pointing directly to S3", "id": "Terbitkan presigned URL S3 yang menunjuk langsung ke S3"},
+      {"en": "Issue CloudFront signed URLs with trusted key groups", "id": "Terbitkan signed URL CloudFront dengan trusted key group"},
+      {"en": "Restrict S3 bucket access with CloudFront OAC", "id": "Batasi akses bucket S3 memakai CloudFront OAC"},
+      {"en": "Forward all headers in a CloudFront origin policy", "id": "Teruskan semua header di origin policy CloudFront"},
+      {"en": "Enable S3 Transfer Acceleration on the video bucket", "id": "Aktifkan S3 Transfer Acceleration pada bucket video"}
+    ],
+    answer: [1, 2],
+    why: {"en": "CloudFront signed URLs backed by a trusted key group enforce time-limited viewer access at edge locations, while Origin Access Control (OAC) with a matching S3 bucket policy ensures only the CloudFront distribution can read objects from S3.", "id": "Signed URL CloudFront berbasis trusted key group menegakkan akses penonton berbatas waktu di lokasi edge, sedangkan Origin Access Control (OAC) dengan bucket policy S3 memastikan hanya distribusi CloudFront yang boleh membaca objek S3."},
+    wrong: [
+      {"en": "Direct S3 presigned URLs bypass CloudFront edge caching and allow direct bucket URL access.", "id": "Presigned URL langsung ke S3 melewati cache edge CloudFront dan membuka akses URL bucket langsung."},
+      {"en": "", "id": ""},
+      {"en": "", "id": ""},
+      {"en": "Origin request policies control forwarded headers rather than signing viewer links or blocking direct S3 access.", "id": "Origin request policy mengatur header yang diteruskan, bukan menandatangani tautan atau memblokir akses langsung S3."},
+      {"en": "Transfer Acceleration speeds direct S3 transfers rather than locking S3 behind CloudFront.", "id": "Transfer Acceleration mempercepat transfer langsung ke S3, bukan mengunci S3 di belakang CloudFront."}
+    ],
+    keywords: [
+      ["short time window via edge locations", "jendela waktu singkat lewat lokasi edge", "CloudFront signed URL"],
+      ["direct requests to the underlying S3 bucket", "akses langsung ke URL bucket S3", "Origin Access Control"]
+    ],
+    tip: {"en": "Pair CloudFront signed URLs for time-limited viewer access with OAC to lock down S3.", "id": "Pasangkan signed URL CloudFront untuk akses penonton berbatas waktu dengan OAC untuk mengunci S3."}
   }
 ];
