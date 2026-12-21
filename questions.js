@@ -4668,6 +4668,322 @@ window.QUESTIONS = [
     },
     source: "https://aws.amazon.com/what-is/data-governance/"
   },
+  // ===================== STAGE 3: DOMAIN 1 EXAM-STYLE ADDITIONS (ag-01..ag-09) =====================
+  {
+    id: "ag-01",
+    domain: 1,
+    task: "1.1",
+    q: {
+      en: "Which statement accurately describes how artificial intelligence, machine learning, deep learning, and generative AI relate to each other?",
+      id: "Pernyataan mana yang secara akurat menggambarkan hubungan antara artificial intelligence, machine learning, deep learning, dan generative AI?"
+    },
+    options: [
+      { en: "Generative AI is a subset of deep learning within ML and AI", id: "Generative AI adalah bagian dari deep learning di dalam ML dan AI" },
+      { en: "Machine learning is a subset of generative AI within deep learning", id: "Machine learning adalah bagian dari generative AI di dalam deep learning" },
+      { en: "Deep learning operates independently from machine learning and AI", id: "Deep learning beroperasi terpisah dari machine learning dan AI" },
+      { en: "Artificial intelligence is a narrower subfield inside deep learning", id: "Artificial intelligence adalah subbidang lebih sempit di dalam deep learning" }
+    ],
+    answer: 0,
+    why: {
+      en: "Artificial intelligence is the broadest field. Machine learning is a subset of AI, deep learning is a subset of ML that uses multi-layered neural networks, and generative AI is a subset of deep learning that creates new content.",
+      id: "Artificial intelligence adalah bidang paling luas. Machine learning merupakan bagian dari AI, deep learning adalah bagian dari ML yang memakai jaringan saraf berlapis, dan generative AI adalah bagian dari deep learning untuk menghasilkan konten baru."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Machine learning is broader than both deep learning and generative AI, not a subset inside them.", id: "Machine learning lebih luas dibanding deep learning dan generative AI, bukan bagian di dalamnya." },
+      { en: "Deep learning is a core subfield of machine learning and artificial intelligence rather than a separate discipline.", id: "Deep learning merupakan subbidang inti dari machine learning dan artificial intelligence, bukan disiplin terpisah." },
+      { en: "Artificial intelligence is the overarching umbrella that encompasses ML, deep learning, and generative AI.", id: "Artificial intelligence adalah payung terbesar yang mencakup ML, deep learning, dan generative AI." }
+    ],
+    keywords: [
+      ["artificial intelligence, machine learning, deep learning, and generative AI", "AI, ML, deep learning, dan generative AI", "Hirarki bersarang: AI > ML > Deep Learning > Generative AI"],
+      ["relate to each other", "hubungan satu sama lain", "Generative AI berada di dalam deep learning, ML, dan AI"]
+    ],
+    tip: {
+      en: "Nested hierarchy from broadest to narrowest -> AI > Machine Learning > Deep Learning > Generative AI",
+      id: "Urutan dari paling luas ke spesifik -> AI > Machine Learning > Deep Learning > Generative AI"
+    },
+    source: "https://aws.amazon.com/what-is/generative-ai/"
+  },
+  {
+    id: "ag-02",
+    domain: 1,
+    task: "1.1",
+    q: {
+      en: "A data science team has already fitted a fraud model on historical transactions and now sends live card payments to it for risk scores. Which stage of the ML workflow is running?",
+      id: "Sebuah tim data science sudah melatih model penipuan pada transaksi historis dan sekarang mengirim pembayaran kartu langsung ke model tersebut untuk mendapat skor risiko. Tahap alur kerja ML mana yang sedang berjalan?"
+    },
+    options: [
+      { en: "Model training", id: "Model training" },
+      { en: "Model inference", id: "Model inference" },
+      { en: "Data labeling", id: "Data labeling" },
+      { en: "Data ingestion", id: "Data ingestion" }
+    ],
+    answer: 1,
+    why: {
+      en: "Training teaches a model by adjusting internal parameters on historical data, whereas inference uses the trained model on new live inputs to produce predictions such as risk scores.",
+      id: "Training melatih model dengan menyesuaikan parameter internal pada data historis, sedangkan inference memakai model yang sudah dilatih pada input baru secara langsung untuk menghasilkan prediksi seperti skor risiko."
+    },
+    wrong: [
+      { en: "Model training already finished when the team fitted the model on historical transactions.", id: "Model training sudah selesai saat tim melatih model menggunakan data transaksi historis." },
+      { en: "", id: "" },
+      { en: "Data labeling assigns ground-truth target values to raw examples before training rather than scoring live payments.", id: "Data labeling memberi label target pada contoh mentah sebelum pelatihan, bukan memberi skor pembayaran langsung." },
+      { en: "Data ingestion collects and moves raw records into storage rather than generating predictions from a deployed model.", id: "Data ingestion mengumpulkan dan memindahkan data mentah ke penyimpanan, bukan menghasilkan prediksi dari model." }
+    ],
+    keywords: [
+      ["already fitted a fraud model", "model sudah dilatih sebelumnya", "Tahap training sudah selesai"],
+      ["sends live card payments to it for risk scores", "kirim pembayaran langsung untuk skor risiko", "Menghasilkan prediksi dari data baru -> Model inference"]
+    ],
+    tip: {
+      en: "Learning patterns from historical data -> Training | Scoring new live inputs -> Inference",
+      id: "Belajar pola dari data historis -> Training | Memprediksi input baru -> Inference"
+    },
+    source: "https://aws.amazon.com/what-is/machine-learning/"
+  },
+  {
+    id: "ag-03",
+    domain: 1,
+    task: "1.2",
+    q: {
+      en: "A small accounting office reviews 20 travel receipts each month using a simple spreadsheet. Building and maintaining a custom ML system would cost far more than the time saved. Which feasibility factor weighs against adopting ML?",
+      id: "Sebuah kantor akuntansi kecil memeriksa 20 kuitansi perjalanan setiap bulan memakai spreadsheet sederhana. Membangun dan merawat sistem ML kustom akan jauh lebih mahal daripada waktu yang dihemat. Faktor kelayakan mana yang menjadi alasan menunda adopsi ML?"
+    },
+    options: [
+      { en: "Lack of real-time inference latency", id: "Kurangnya latensi inference real-time" },
+      { en: "Absence of unstructured video inputs", id: "Tidak adanya input video tidak terstruktur" },
+      { en: "Unfavorable cost-benefit return", id: "Perbandingan biaya dan manfaat yang tidak sepadan" },
+      { en: "Strict multi-Region residency rules", id: "Aturan residensi data multi-Region yang ketat" }
+    ],
+    answer: 2,
+    why: {
+      en: "Before adopting ML, organizations weigh implementation and maintenance costs against expected business value. When a low-volume task is handled cheaply with simple tools, an unfavorable cost-benefit return means ML is not warranted.",
+      id: "Sebelum mengadopsi ML, organisasi membandingkan biaya pembangunan dan perawatan dengan nilai bisnis yang dihasilkan. Jika tugas bervolume kecil sudah murah ditangani alat sederhana, perbandingan biaya-manfaat yang tidak sepadan membuat ML tidak layak dipakai."
+    },
+    wrong: [
+      { en: "Monthly receipt checks do not require low-latency real-time inference, so latency is not the blocker here.", id: "Pemeriksaan kuitansi bulanan tidak membutuhkan latensi real-time, sehingga latensi bukan hambatannya." },
+      { en: "ML works well on tabular and text data without needing video inputs, so missing video is irrelevant.", id: "ML bekerja baik pada data tabel maupun teks tanpa perlu input video." },
+      { en: "", id: "" },
+      { en: "The scenario describes high build and maintenance cost versus minimal savings rather than geographic residency rules.", id: "Skenario ini menyoroti mahalnya biaya bangun dan rawat dibanding penghematan, bukan aturan residensi geografis." }
+    ],
+    keywords: [
+      ["20 travel receipts each month", "20 kuitansi per bulan", "Volume tugas sangat kecil"],
+      ["cost far more than the time saved", "biaya jauh lebih mahal dari waktu yang dihemat", "Alasan tidak memakai ML -> Unfavorable cost-benefit return"]
+    ],
+    tip: {
+      en: "Low-volume simple task where ML build and upkeep exceed value -> Unfavorable cost-benefit return",
+      id: "Tugas sederhana bervolume kecil saat biaya ML melebihi manfaat -> Cost-benefit tidak sepadan"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+  },
+  {
+    id: "ag-04",
+    domain: 1,
+    task: "1.2",
+    q: {
+      en: "A legal team wants an assistant that can summarize varied contracts, rewrite clauses in plain English, and draft replies to open-ended policy questions without building separate labeled datasets. Which type of model fits BEST?",
+      id: "Sebuah tim hukum menginginkan asisten yang bisa meringkas beragam kontrak, menulis ulang klausul dengan bahasa sederhana, dan menyusun balasan untuk pertanyaan kebijakan terbuka tanpa membangun dataset berlabel terpisah. Jenis model mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Binary classification model", id: "Model klasifikasi biner" },
+      { en: "Linear regression model", id: "Model regresi linear" },
+      { en: "Unsupervised clustering model", id: "Model clustering unsupervised" },
+      { en: "Pre-trained foundation model", id: "Foundation model pra-latih" }
+    ],
+    answer: 3,
+    why: {
+      en: "A pre-trained foundation model excels at open-ended unstructured language tasks such as summarization, rewriting, and question answering across varied documents without training a separate supervised model for each task.",
+      id: "Foundation model pra-latih unggul pada tugas bahasa tidak terstruktur yang terbuka seperti meringkas, menulis ulang, dan menjawab pertanyaan lintas dokumen tanpa melatih model supervised terpisah untuk setiap tugas."
+    },
+    wrong: [
+      { en: "A binary classification model outputs one of two labels such as yes or no rather than generating summaries or rewritten clauses.", id: "Model klasifikasi biner hanya menghasilkan dua label seperti ya atau tidak, bukan ringkasan atau penulisan ulang klausul." },
+      { en: "A linear regression model predicts a continuous numeric value from structured features rather than drafting natural language.", id: "Model regresi linear memprediksi angka kontinu dari fitur terstruktur, bukan menyusun teks bahasa alami." },
+      { en: "Unsupervised clustering groups similar items together and cannot rewrite text or answer open-ended policy questions.", id: "Clustering unsupervised hanya mengelompokkan item serupa dan tidak bisa menulis ulang teks atau menjawab pertanyaan terbuka." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["summarize varied contracts, rewrite clauses", "ringkas kontrak dan tulis ulang klausul", "Tugas bahasa terbuka dan beragam"],
+      ["without building separate labeled datasets", "tanpa dataset berlabel terpisah", "Satu model serbaguna -> Pre-trained foundation model"]
+    ],
+    tip: {
+      en: "Open-ended text summarization, rewriting, and Q&A without separate labeled sets -> Pre-trained foundation model",
+      id: "Ringkas, tulis ulang, dan tanya-jawab teks terbuka tanpa dataset berlabel terpisah -> Pre-trained foundation model"
+    },
+    source: "https://aws.amazon.com/what-is/foundation-models/"
+  },
+  {
+    id: "ag-05",
+    domain: 1,
+    task: "1.2",
+    q: {
+      en: "A manufacturing plant monitors continuous vibration and heat readings from factory turbines and wants an ML approach to automatically flag sudden, rare deviations from normal operating patterns. Which ML task fits BEST?",
+      id: "Sebuah pabrik memantau pembacaan getaran dan suhu secara terus-menerus dari turbin pabrik dan menginginkan pendekatan ML untuk otomatis menandai penyimpangan mendadak yang jarang terjadi dari pola operasi normal. Tugas ML mana yang PALING cocok?"
+    },
+    options: [
+      { en: "Anomaly detection", id: "Anomaly detection" },
+      { en: "Time-series forecasting", id: "Time-series forecasting" },
+      { en: "Sentiment analysis", id: "Sentiment analysis" },
+      { en: "Document summarization", id: "Document summarization" }
+    ],
+    answer: 0,
+    why: {
+      en: "Anomaly detection identifies rare, unexpected data points or events that deviate sharply from established normal behavior, making it ideal for spotting unusual equipment sensor spikes before failure.",
+      id: "Anomaly detection mengidentifikasi titik data atau kejadian langka yang menyimpang tajam dari pola normal, sehingga sangat cocok untuk mendeteksi lonjakan sensor mesin yang tidak biasa sebelum kerusakan."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Time-series forecasting predicts expected future values over upcoming periods rather than specifically flagging unexpected abnormal spikes.", id: "Time-series forecasting memprediksi nilai masa depan yang diperkirakan, bukan secara khusus menandai lonjakan abnormal yang tidak terduga." },
+      { en: "Sentiment analysis determines positive, negative, or neutral opinions in written text rather than numeric sensor readings.", id: "Sentiment analysis menilai opini positif, negatif, atau netral pada teks, bukan pembacaan sensor mesin." },
+      { en: "Document summarization condenses long text passages into short overviews rather than monitoring turbine telemetry.", id: "Document summarization meringkas teks panjang menjadi ikhtisar singkat, bukan memantau telemetri turbin." }
+    ],
+    keywords: [
+      ["continuous vibration and heat readings", "pembacaan getaran dan suhu berkelanjutan", "Data telemetri sensor mesin"],
+      ["flag sudden, rare deviations from normal", "tandai penyimpangan mendadak yang jarang dari pola normal", "Deteksi penyimpangan langka -> Anomaly detection"]
+    ],
+    tip: {
+      en: "Flag rare, sudden deviations from normal sensor behavior -> Anomaly detection",
+      id: "Tandai penyimpangan mendadak yang jarang dari pola normal -> Anomaly detection"
+    },
+    source: "https://aws.amazon.com/what-is/anomaly-detection/"
+  },
+  {
+    id: "ag-06",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "During an audit, a data science team cannot reproduce a six-month-old model because notebooks were run manually and earlier datasets were overwritten. Which MLOps practice directly solves this problem?",
+      id: "Saat audit, tim data science tidak dapat mereproduksi model berusia enam bulan karena notebook dijalankan manual dan dataset lama sudah tertimpa. Praktik MLOps mana yang langsung menyelesaikan masalah ini?"
+    },
+    options: [
+      { en: "Increasing endpoint instance capacity", id: "Menaikkan kapasitas instance endpoint" },
+      { en: "Automating pipelines and artifact versioning", id: "Mengotomatiskan pipeline dan pencatatan versi artefak" },
+      { en: "Switching to batch inference jobs", id: "Beralih ke pekerjaan batch inference" },
+      { en: "Collecting additional unlabeled data", id: "Mengumpulkan tambahan data tidak berlabel" }
+    ],
+    answer: 1,
+    why: {
+      en: "MLOps relies on automated, repeatable pipelines and versioning of datasets, code, and model artifacts so teams can trace lineage and reproduce any past model build reliably during audits.",
+      id: "MLOps mengandalkan pipeline otomatis yang dapat diulang serta pencatatan versi dataset, kode, dan artefak model agar tim dapat melacak asal-usul dan mereproduksi model lama secara andal saat audit."
+    },
+    wrong: [
+      { en: "Adding larger endpoint instances affects serving throughput and does not restore overwritten datasets or manual notebook steps.", id: "Menambah ukuran instance endpoint hanya memengaruhi throughput dan tidak mengatasi hilangnya jejak dataset atau langkah manual." },
+      { en: "", id: "" },
+      { en: "Changing from online to batch inference alters how predictions are delivered rather than making model builds reproducible.", id: "Beralih ke batch inference hanya mengubah cara pengiriman prediksi, bukan membuat proses pembangunan model bisa diulang." },
+      { en: "Gathering more unlabeled records expands raw data volume without tracking which code and dataset versions built a prior model.", id: "Mengumpulkan lebih banyak data tak berlabel tidak melacak versi kode dan dataset yang membentuk model sebelumnya." }
+    ],
+    keywords: [
+      ["cannot reproduce a six-month-old model", "tidak dapat mereproduksi model lama", "Reproducibility adalah tujuan inti MLOps"],
+      ["notebooks were run manually and earlier datasets were overwritten", "notebook manual dan dataset lama tertimpa", "Solusi -> Automating pipelines and artifact versioning"]
+    ],
+    tip: {
+      en: "Reproduce past models + prevent overwritten datasets -> Automated pipelines and artifact versioning",
+      id: "Reproduksi model lama + cegah dataset tertimpa -> Otomatisasi pipeline dan versioning artefak"
+    },
+    source: "https://aws.amazon.com/what-is/mlops/"
+  },
+  {
+    id: "ag-07",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "An online retailer deploys a recommendation model that works well at launch, but seasonal trends gradually change shopper behavior over the year. Which ongoing lifecycle practice keeps the model accurate in production?",
+      id: "Sebuah peritel online men-deploy model rekomendasi yang bekerja baik saat rilis, tetapi tren musiman perlahan mengubah perilaku pembeli sepanjang tahun. Praktik siklus hidup berkelanjutan mana yang menjaga akurasi model di produksi?"
+    },
+    options: [
+      { en: "Freezing the initial training dataset permanently", id: "Membekukan dataset latih awal secara permanen" },
+      { en: "Removing the validation split before deployment", id: "Menghapus bagian validasi sebelum deployment" },
+      { en: "Continuous monitoring and periodic retraining", id: "Pemantauan berkelanjutan dan pelatihan ulang berkala" },
+      { en: "Converting the model to a rule-based script", id: "Mengubah model menjadi skrip berbasis aturan" }
+    ],
+    answer: 2,
+    why: {
+      en: "In production, changing customer patterns degrade model quality over time. Continuous monitoring detects performance drops early and triggers periodic retraining on fresh data so predictions stay accurate.",
+      id: "Di produksi, perubahan pola pelanggan menurunkan kualitas model seiring waktu. Pemantauan berkelanjutan mendeteksi penurunan performa sejak dini dan memicu pelatihan ulang berkala pada data terbaru agar prediksi tetap akurat."
+    },
+    wrong: [
+      { en: "Freezing the initial training dataset prevents the model from ever adapting to new seasonal preferences.", id: "Membekukan dataset latih awal membuat model tidak pernah bisa beradaptasi dengan preferensi musiman baru." },
+      { en: "Removing the validation split weakens quality checks prior to launch and does not help maintain accuracy afterward.", id: "Menghapus data validasi justru melemahkan pemeriksaan kualitas sebelum rilis dan tidak menjaga akurasi setelah berjalan." },
+      { en: "", id: "" },
+      { en: "Replacing a recommendation model with static rules cannot dynamically personalize shifting seasonal shopping trends.", id: "Mengganti model rekomendasi dengan skrip aturan statis tidak mampu menyesuaikan tren belanja musiman yang dinamis." }
+    ],
+    keywords: [
+      ["gradually change shopper behavior", "perilaku pembeli perlahan berubah", "Data produksi bergeser seiring waktu"],
+      ["keeps the model accurate in production", "menjaga akurasi model di produksi", "Praktik MLOps -> Continuous monitoring and periodic retraining"]
+    ],
+    tip: {
+      en: "Changing live trends after launch -> Continuous monitoring and periodic retraining",
+      id: "Tren berubah setelah rilis -> Pemantauan berkelanjutan dan pelatihan ulang berkala"
+    },
+    source: "https://aws.amazon.com/what-is/mlops/"
+  },
+  {
+    id: "ag-08",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "Over time, an ML team piles up ad-hoc preprocessing scripts, undocumented data fixes, and fragile glue code around a live model, making every small change slow and risky. Which MLOps concept describes this accumulated burden?",
+      id: "Seiring waktu, tim ML menumpuk skrip pra-pemrosesan dadakan, perbaikan data tanpa dokumentasi, dan kode penghubung rapuh di sekitar model aktif, sehingga setiap perubahan kecil menjadi lambat dan berisiko. Konsep MLOps mana yang menggambarkan beban menumpuk ini?"
+    },
+    options: [
+      { en: "Model underfitting", id: "Model underfitting" },
+      { en: "Cold-start latency", id: "Cold-start latency" },
+      { en: "Class imbalance", id: "Class imbalance" },
+      { en: "Technical debt", id: "Technical debt" }
+    ],
+    answer: 3,
+    why: {
+      en: "Technical debt in ML systems accumulates when teams take shortcuts such as undocumented scripts, manual fixes, and tangled dependencies, increasing long-term maintenance cost and deployment risk.",
+      id: "Technical debt pada sistem ML menumpuk ketika tim mengambil jalan pintas seperti skrip tanpa dokumentasi, perbaikan manual, dan ketergantungan rumit, sehingga meningkatkan biaya perawatan dan risiko deployment jangka panjang."
+    },
+    wrong: [
+      { en: "Model underfitting occurs when a model is too simple to capture training patterns, not when surrounding scripts become messy.", id: "Model underfitting terjadi saat model terlalu sederhana untuk menangkap pola latih, bukan karena tumpukan skrip berantakan." },
+      { en: "Cold-start latency is the brief delay when idle serverless compute starts up, not accumulated maintenance complexity.", id: "Cold-start latency adalah jeda singkat saat komputasi serverless yang menganggur menyala, bukan kompleksitas perawatan menumpuk." },
+      { en: "Class imbalance means one target label appears far less often in training data than another, rather than fragile operational code.", id: "Class imbalance berarti satu kelas target jauh lebih jarang muncul di data latih, bukan kode operasional yang rapuh." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["ad-hoc preprocessing scripts, undocumented data fixes", "skrip dadakan dan perbaikan tanpa dokumentasi", "Jalan pintas operasional yang menumpuk"],
+      ["every small change slow and risky", "setiap perubahan kecil lambat dan berisiko", "Beban perawatan jangka panjang -> Technical debt"]
+    ],
+    tip: {
+      en: "Shortcuts + fragile glue code + costly slow updates -> Technical debt",
+      id: "Jalan pintas + kode penghubung rapuh + update lambat dan berisiko -> Technical debt"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+  },
+  {
+    id: "ag-09",
+    domain: 1,
+    task: "1.3",
+    q: {
+      en: "A healthcare startup needs a specialized text classifier quickly on a limited budget and small labeled dataset, while retaining control to host the model itself. Which approach is MOST practical?",
+      id: "Sebuah startup kesehatan membutuhkan pengklasifikasi teks khusus secara cepat dengan anggaran terbatas dan dataset berlabel kecil, sambil tetap memegang kendali untuk menghosting modelnya sendiri. Pendekatan mana yang PALING praktis?"
+    },
+    options: [
+      { en: "Adapt a pre-trained open-source model", id: "Mengadaptasi model open-source pra-latih" },
+      { en: "Train a new custom model from scratch", id: "Melatih model kustom baru dari nol" },
+      { en: "Build manual keyword filtering rules", id: "Membangun aturan penyaringan kata kunci manual" },
+      { en: "Run unsupervised clustering on files", id: "Menjalankan clustering unsupervised pada berkas" }
+    ],
+    answer: 0,
+    why: {
+      en: "Adapting a pre-trained open-source model (for example via Amazon SageMaker JumpStart) reuses existing language knowledge so teams need far less labeled data, time, and compute than training from scratch while keeping hosting control.",
+      id: "Mengadaptasi model open-source pra-latih (misalnya lewat Amazon SageMaker JumpStart) memanfaatkan pengetahuan bahasa yang sudah ada sehingga butuh jauh lebih sedikit data berlabel, waktu, dan komputasi dibanding melatih dari nol sambil tetap memegang kendali hosting."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Training a custom model from scratch requires huge labeled datasets, extensive compute budgets, and long development cycles.", id: "Melatih model kustom dari nol membutuhkan dataset berlabel raksasa, anggaran komputasi besar, dan waktu pengembangan lama." },
+      { en: "Manual keyword rules become brittle across clinical phrasing variations and do not generalize like a text classifier.", id: "Aturan kata kunci manual mudah gagal pada variasi istilah klinis dan tidak menggeneralisasi seperti model klasifikasi." },
+      { en: "Unsupervised clustering groups files without target classes and does not classify text into predefined clinical categories.", id: "Clustering unsupervised mengelompokkan berkas tanpa kelas target, bukan mengklasifikasikan teks ke kategori tertentu." }
+    ],
+    keywords: [
+      ["limited budget and small labeled dataset", "anggaran terbatas dan dataset berlabel kecil", "Tidak cocok melatih dari nol"],
+      ["retaining control to host the model itself", "tetap memegang kendali hosting model sendiri", "Pakai ulang fondasi terbuka -> Adapt a pre-trained open-source model"]
+    ],
+    tip: {
+      en: "Small labeled set + tight budget + self-hosting control -> Adapt a pre-trained open-source model",
+      id: "Data berlabel kecil + hemat biaya + kendali hosting sendiri -> Adaptasi model open-source pra-latih"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+  },
   {
     id: "aq-m01",
     domain: 1,
