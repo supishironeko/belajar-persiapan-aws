@@ -5,15 +5,16 @@ window.CLF_QUESTIONS = [
     id: 'clf-d1-01',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'An online ticket platform experiences 15 times its normal traffic during major concert launches, then drops back to minimal load within two hours. The company wants capacity to grow and shrink automatically so it does not pay for idle servers. Which AWS Cloud benefit BEST describes this capability?',
-      id: 'Sebuah platform tiket online mengalami lonjakan traffic 15 kali lipat saat penjualan konser besar, lalu turun kembali ke beban minimal dalam dua jam. Perusahaan ingin kapasitas naik dan turun otomatis agar tidak membayar server yang menganggur. Manfaat AWS Cloud mana yang PALING tepat menggambarkan kemampuan ini?'
+      en: 'Which AWS Cloud benefit allows compute capacity to grow during traffic spikes and shrink automatically when demand drops?',
+      id: 'Manfaat AWS Cloud mana yang memungkinkan kapasitas komputasi bertambah saat lonjakan traffic dan menyusut otomatis ketika permintaan turun?'
     },
     options: [
-      { en: 'Elasticity', id: 'Elasticity (elastisitas)' },
-      { en: 'High availability', id: 'High availability (ketersediaan tinggi)' },
-      { en: 'Global reach', id: 'Global reach (jangkauan global)' },
-      { en: 'Economies of scale', id: 'Economies of scale (skala ekonomi)' }
+      { en: 'Elasticity', id: 'Elasticity' },
+      { en: 'High availability', id: 'High availability' },
+      { en: 'Global reach', id: 'Global reach' },
+      { en: 'Economies of scale', id: 'Economies of scale' }
     ],
     answer: 0,
     why: {
@@ -27,191 +28,197 @@ window.CLF_QUESTIONS = [
       { en: 'Economies of scale describes AWS passing lower unit prices to customers due to massive aggregate volume, not automatic resource scaling.', id: 'Economies of scale berarti harga satuan AWS lebih murah berkat skala pengguna raksasa, bukan penskalaan kapasitas otomatis.' }
     ],
     keywords: [
-      ['grow and shrink automatically', 'naik dan turun otomatis', 'Definisi inti dari elasticity'],
-      ['pay for idle servers', 'bayar server menganggur', 'Elasticity menghindari kapasitas berlebih']
+      ['grow during traffic spikes', 'bertambah saat lonjakan traffic', 'Kapasitas naik otomatis saat ramai -> Elasticity'],
+      ['shrink automatically when demand drops', 'menyusut otomatis ketika permintaan turun', 'Kapasitas turun saat sepi -> Elasticity']
     ],
     tip: {
-      en: 'Automatically scale up AND down with demand → Elasticity',
-      id: 'Otomatis membesar DAN mengecil ikut traffic → Elasticity'
+      en: 'Automatically scale up AND down with demand -> Elasticity',
+      id: 'Otomatis membesar DAN mengecil ikut traffic -> Elasticity'
     }
   },
   {
     id: 'clf-d1-02',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'A gaming studio based in Jakarta wants to launch a multiplayer title for players in Europe and North America within a single afternoon without buying overseas hardware. Which advantage of cloud computing BEST enables this?',
-      id: 'Sebuah studio game di Jakarta ingin meluncurkan game multiplayer untuk pemain di Eropa dan Amerika Utara dalam satu sore tanpa membeli hardware di luar negeri. Keuntungan cloud computing mana yang PALING memungkinkan hal ini?'
+      en: 'Which cloud computing advantage lets a company reach users across multiple continents quickly without buying local hardware?',
+      id: 'Keunggulan cloud computing mana yang memungkinkan perusahaan menjangkau pengguna di berbagai benua dengan cepat tanpa membeli hardware lokal?'
     },
     options: [
-      { en: 'Trade fixed expense for variable expense', id: 'Mengubah biaya tetap menjadi biaya variabel' },
-      { en: 'Go global in minutes', id: 'Go global in minutes (menjangkau global dalam hitungan menit)' },
-      { en: 'Stop guessing capacity', id: 'Berhenti menebak kapasitas' },
-      { en: 'High fault tolerance', id: 'Fault tolerance tinggi' }
+      { en: 'Trade fixed expense for variable expense', id: 'Trade fixed expense for variable expense' },
+      { en: 'Go global in minutes', id: 'Go global in minutes' },
+      { en: 'Stop guessing capacity', id: 'Stop guessing capacity' },
+      { en: 'Benefit from economies of scale', id: 'Benefit from economies of scale' }
     ],
     answer: 1,
     why: {
-      en: 'AWS global infrastructure lets teams deploy applications into multiple Regions around the world in minutes with a few clicks or templates, providing low latency to international users without physical setup.',
-      id: 'Infrastruktur global AWS memungkinkan tim men-deploy aplikasi ke berbagai Region di dunia dalam hitungan menit sehingga pemain luar negeri mendapat latensi rendah tanpa beli server fisik.'
+      en: 'AWS global infrastructure lets teams deploy applications into multiple Regions around the world in minutes, providing low latency to international users without physical setup.',
+      id: 'Infrastruktur global AWS memungkinkan tim men-deploy aplikasi ke berbagai Region di dunia dalam hitungan menit sehingga pengguna lintas benua mendapat latensi rendah tanpa beli server fisik.'
     },
     wrong: [
-      { en: 'Trading fixed for variable expense focuses on the OpEx billing model rather than rapid international deployment.', id: 'Mengubah biaya tetap jadi variabel membahas pola pembayaran OpEx, bukan kecepatan deployment lintas benua.' },
+      { en: 'Trading fixed for variable expense focuses on the pay-as-you-go billing model rather than rapid international deployment.', id: 'Mengubah biaya tetap menjadi biaya variabel membahas model pembayaran sesuai pakai, bukan kecepatan deployment lintas benua.' },
       { en: '', id: '' },
-      { en: 'Stopping capacity guessing addresses matching compute size to workload demand, not launching across continents.', id: 'Berhenti menebak kapasitas membahas ukuran kapasitas sesuai beban, bukan peluncuran lintas benua.' },
-      { en: 'Fault tolerance focuses on surviving hardware failures gracefully rather than expanding rapidly to new geographic markets.', id: 'Fault tolerance berfokus pada ketahanan terhadap kegagalan hardware, bukan ekspansi cepat ke negara lain.' }
+      { en: 'Stopping capacity guessing addresses matching compute size to workload demand, not launching across continents.', id: 'Berhenti menebak kapasitas membahas penyesuaian ukuran kapasitas dengan beban, bukan peluncuran lintas benua.' },
+      { en: 'Economies of scale lowers unit pricing through aggregated AWS usage rather than deploying workloads near global users.', id: 'Economies of scale menurunkan harga satuan lewat skala agregat AWS, bukan men-deploy aplikasi dekat pengguna global.' }
     ],
     keywords: [
-      ['Europe and North America', 'Eropa dan Amerika Utara', 'Menunjukkan kebutuhan jangkauan global'],
-      ['within a single afternoon', 'dalam satu sore', 'Menekankan kecepatan deploy global (go global in minutes)']
+      ['across multiple continents', 'di berbagai benua', 'Menunjukkan kebutuhan jangkauan global'],
+      ['quickly without buying local hardware', 'dengan cepat tanpa membeli hardware lokal', 'Menekankan kecepatan deploy global -> Go global in minutes']
     ],
     tip: {
-      en: 'Deploy near international users quickly without local data centers → Go global in minutes',
-      id: 'Deploy cepat ke berbagai benua tanpa beli server fisik → Go global in minutes'
+      en: 'Deploy near international users quickly without local data centers -> Go global in minutes',
+      id: 'Deploy cepat ke berbagai benua tanpa beli server fisik -> Go global in minutes'
     }
   },
   {
     id: 'clf-d1-03',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'Previously, a retail engineering team waited six weeks for IT procurement to deliver test servers for new product ideas. After moving to AWS, developers spin up test environments in minutes and shut them down once experiments finish. Which cloud benefit does this illustrate?',
-      id: 'Sebelumnya, tim engineering ritel harus menunggu enam minggu agar pengadaan IT menyediakan server uji coba untuk ide produk baru. Setelah pindah ke AWS, developer bisa menyalakan environment uji coba dalam hitungan menit dan mematikannya setelah selesai. Manfaat cloud mana yang tergambarkan?'
+      en: 'A retail team previously waited weeks for IT procurement to supply servers. On AWS, developers launch resources immediately to test new ideas. Which cloud benefit does this demonstrate?',
+      id: 'Sebuah tim ritel sebelumnya menunggu berminggu-minggu agar pengadaan IT menyediakan server. Di AWS, developer langsung menyalakan resource untuk menguji ide baru. Manfaat cloud mana yang ditunjukkan ini?'
     },
     options: [
-      { en: 'High durability', id: 'Durabilitas tinggi' },
-      { en: 'Benefit from massive economies of scale', id: 'Manfaat economies of scale yang masif' },
-      { en: 'Increased speed and agility', id: 'Peningkatan kecepatan dan agility' },
-      { en: 'Shared responsibility', id: 'Tanggung jawab bersama' }
+      { en: 'Stop guessing capacity', id: 'Stop guessing capacity' },
+      { en: 'Go global in minutes', id: 'Go global in minutes' },
+      { en: 'Increased speed and agility', id: 'Increased speed and agility' },
+      { en: 'Stop running data centers', id: 'Stop running data centers' }
     ],
     answer: 2,
     why: {
-      en: 'Agility in the cloud means reducing the time to make IT resources available from weeks to minutes, lowering the cost and risk of experimentation and speeding up innovation.',
-      id: 'Agility di cloud berarti memangkas waktu penyediaan resource dari berminggu-minggu menjadi hitungan menit sehingga tim bebas bereksperimen dan berinovasi lebih cepat.'
+      en: 'Increased speed and agility means reducing the time to make IT resources available from weeks to minutes, lowering the cost of experimentation and speeding up innovation.',
+      id: 'Increased speed and agility berarti memangkas waktu penyediaan resource IT dari berminggu-minggu menjadi hitungan menit sehingga tim bebas bereksperimen dan berinovasi lebih cepat.'
     },
     wrong: [
-      { en: 'Durability measures protection against data loss over time (such as S3 11 nines), not speed of provisioning test environments.', id: 'Durabilitas mengukur ketahanan data agar tidak hilang, bukan kecepatan menyalakan server uji coba.' },
-      { en: 'Economies of scale reduces unit pricing because AWS aggregates global customer usage, rather than enabling rapid developer experimentation.', id: 'Economies of scale menekan harga satuan lewat skala raksasa AWS, bukan kecepatan eksperimen developer.' },
+      { en: 'Stopping capacity guessing addresses scaling resources up or down to avoid idle hardware rather than accelerating developer innovation.', id: 'Berhenti menebak kapasitas membahas penyesuaian kapasitas agar tidak mubazir, bukan mempercepat inovasi developer.' },
+      { en: 'Going global in minutes focuses on deploying applications into worldwide AWS Regions rather than speeding up internal server provisioning.', id: 'Go global in minutes berfokus pada deployment ke berbagai Region dunia, bukan memangkas waktu pengadaan server internal.' },
       { en: '', id: '' },
-      { en: 'Shared responsibility defines security ownership boundaries between AWS and customers, not innovation speed.', id: 'Shared responsibility membagi tugas keamanan antara AWS dan pelanggan, bukan kecepatan inovasi.' }
+      { en: 'Stopping data center operations focuses on avoiding physical facility upkeep rather than cutting provisioning lead times for new ideas.', id: 'Berhenti menjalankan data center berfokus pada penghapusan perawatan fasilitas fisik, bukan mempercepat uji coba ide baru.' }
     ],
     keywords: [
-      ['waited six weeks', 'menunggu enam minggu', 'Hambatan pengadaan server tradisional'],
-      ['spin up test environments in minutes', 'menyalakan environment dalam menit', 'Ciri khas speed and agility di cloud']
+      ['waited weeks for IT procurement', 'menunggu berminggu-minggu untuk pengadaan IT', 'Hambatan pengadaan server tradisional'],
+      ['launch resources immediately', 'langsung menyalakan resource', 'Ciri khas Increased speed and agility di cloud']
     ],
     tip: {
-      en: 'Provision in minutes instead of weeks + fast experimentation → Speed and agility',
-      id: 'Dari berminggu-minggu jadi menit + cepat eksperimen → Speed and agility'
+      en: 'Provision in minutes instead of weeks + test new ideas fast -> Increased speed and agility',
+      id: 'Dari berminggu-minggu jadi langsung tersedia + cepat uji ide -> Increased speed and agility'
     }
   },
   {
     id: 'clf-d1-04',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html',
     q: {
-      en: 'A healthcare portal must remain accessible to patients even if an entire physical data center loses power. The architects distribute web servers and databases across multiple isolated facilities within the same AWS Region. Which cloud advantage are they implementing?',
-      id: 'Sebuah portal kesehatan harus tetap bisa diakses pasien meskipun satu gedung data center fisik kehilangan daya listrik. Arsitek menyebar web server dan database ke beberapa fasilitas terpisah dalam satu AWS Region. Keuntungan cloud mana yang sedang mereka terapkan?'
+      en: 'Which AWS Cloud benefit keeps an application accessible to users even when a physical data center loses power?',
+      id: 'Manfaat AWS Cloud mana yang menjaga aplikasi tetap dapat diakses pengguna meskipun sebuah data center fisik kehilangan daya listrik?'
     },
     options: [
-      { en: 'Stop guessing capacity', id: 'Berhenti menebak kapasitas' },
       { en: 'Economies of scale', id: 'Economies of scale' },
-      { en: 'Variable pricing', id: 'Harga variabel' },
-      { en: 'High availability', id: 'High availability (ketersediaan tinggi)' }
+      { en: 'Pay-as-you-go pricing', id: 'Pay-as-you-go pricing' },
+      { en: 'Rapid elasticity', id: 'Rapid elasticity' },
+      { en: 'High availability', id: 'High availability' }
     ],
     answer: 3,
     why: {
-      en: 'Deploying redundant components across multiple isolated Availability Zones ensures the application remains available to users even when a single facility experiences an outage.',
-      id: 'Menyebar komponen cadangan ke beberapa Availability Zone terpisah memastikan aplikasi tetap online meskipun satu fasilitas mengalami gangguan daya.'
+      en: 'Deploying redundant components across multiple isolated Availability Zones delivers high availability so the application remains accessible even if a single facility loses power.',
+      id: 'Menyebar komponen cadangan ke beberapa Availability Zone terpisah menghadirkan high availability sehingga aplikasi tetap dapat diakses meski satu fasilitas kehilangan listrik.'
     },
     wrong: [
-      { en: 'Stopping capacity guessing refers to scaling compute up or down based on demand rather than surviving a power outage.', id: 'Berhenti menebak kapasitas berkaitan dengan penyesuaian kapasitas beban, bukan bertahan saat listrik padam.' },
-      { en: 'Economies of scale refers to lower costs from aggregate cloud volume, not uptime during hardware failures.', id: 'Economies of scale adalah penghematan harga karena skala besar, bukan menjaga uptime saat gangguan.' },
-      { en: 'Variable pricing describes pay-as-you-go billing, not resilience against facility outages.', id: 'Harga variabel membahas model bayar sesuai pakai, bukan ketahanan terhadap gangguan data center.' },
+      { en: 'Economies of scale refers to lower costs from aggregate cloud volume, not uptime during facility outages.', id: 'Economies of scale adalah penghematan harga karena skala besar, bukan menjaga uptime saat gangguan.' },
+      { en: 'Pay-as-you-go pricing describes consumption billing rather than resilience against power failures.', id: 'Pay-as-you-go pricing membahas model bayar sesuai pakai, bukan ketahanan terhadap pemadaman listrik.' },
+      { en: 'Rapid elasticity adjusts capacity up and down with traffic demand rather than keeping services online during a facility outage.', id: 'Rapid elasticity menyesuaikan kapasitas naik-turun sesuai traffic, bukan menjaga layanan aktif saat data center padam.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['remain accessible', 'tetap bisa diakses', 'Tujuan utama high availability'],
-      ['multiple isolated facilities', 'beberapa fasilitas terpisah', 'Pola Multi-AZ untuk ketersediaan tinggi']
+      ['keeps an application accessible', 'menjaga aplikasi tetap dapat diakses', 'Tujuan utama High availability'],
+      ['physical data center loses power', 'data center fisik kehilangan daya listrik', 'Pola Multi-AZ menjaga ketersediaan tinggi']
     ],
     tip: {
-      en: 'Stay online across multiple AZs despite a data center failure → High availability',
-      id: 'Tetap aktif lintas AZ saat satu data center tumbang → High availability'
+      en: 'Stay online across multiple AZs despite a data center failure -> High availability',
+      id: 'Tetap aktif lintas AZ saat satu data center tumbang -> High availability'
     }
   },
   {
     id: 'clf-d1-05',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'A logistics company spends 40% of its IT budget racking physical servers, replacing failed power supplies, and maintaining cooling systems instead of building features for customers. Which AWS Cloud value proposition directly addresses this problem?',
-      id: 'Sebuah perusahaan logistik menghabiskan 40% anggaran IT-nya untuk memasang rak server fisik, mengganti power supply rusak, dan merawat pendingin ruangan ketimbang membuat fitur bagi pelanggan. Nilai jual AWS Cloud mana yang langsung mengatasi masalah ini?'
+      en: 'Which AWS Cloud benefit lets a company focus on customers instead of racking, powering, and cooling servers?',
+      id: 'Manfaat AWS Cloud mana yang memungkinkan perusahaan fokus pada pelanggan alih-alih memasang rak, daya, dan pendingin server?'
     },
     options: [
-      { en: 'Stop spending money running and maintaining data centers', id: 'Berhenti menghabiskan biaya untuk menjalankan dan merawat data center' },
-      { en: 'Go global in minutes', id: 'Menjangkau global dalam hitungan menit' },
-      { en: 'Elastic scaling of workloads', id: 'Penskalaan elastis beban kerja' },
-      { en: 'Pay-as-you-go storage tiers', id: 'Tingkatan storage bayar sesuai pakai' }
+      { en: 'Stop running and maintaining data centers', id: 'Berhenti menjalankan dan merawat data center' },
+      { en: 'Trade capital expense for variable expense', id: 'Mengubah biaya modal menjadi biaya variabel' },
+      { en: 'Benefit from massive economies of scale', id: 'Mendapat manfaat economies of scale yang masif' },
+      { en: 'Stop guessing about compute capacity', id: 'Berhenti menebak kebutuhan kapasitas komputasi' }
     ],
     answer: 0,
     why: {
-      en: 'Moving to AWS eliminates undifferentiated heavy lifting—racking, stacking, powering, and cooling hardware—so IT teams can focus their budget and time on projects that differentiate the business.',
-      id: 'Pindah ke AWS menghilangkan pekerjaan rutin fisik (racking, listrik, pendingin, ganti hardware) sehingga tim IT bisa fokus membangun fitur yang benar-benar memberi nilai bagi pelanggan.'
+      en: 'Moving to AWS eliminates undifferentiated heavy lifting such as racking, stacking, powering, and cooling servers, so IT teams can focus on projects that differentiate the business.',
+      id: 'Pindah ke AWS menghilangkan pekerjaan rutin fisik seperti memasang rak, listrik, dan pendingin server sehingga tim IT bisa fokus membangun nilai bagi pelanggan.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Going global in minutes enables fast international expansion, not removing physical server maintenance in an existing headquarters.', id: 'Go global in minutes membahas ekspansi cepat ke luar negeri, bukan menghapus perawatan hardware fisik.' },
-      { en: 'Elastic scaling handles fluctuating traffic demand, whereas the scenario focuses on physical data center upkeep.', id: 'Penskalaan elastis menangani fluktuasi traffic, sedangkan skenario menyoroti perawatan data center fisik.' },
-      { en: 'Storage tiers optimize object storage cost, not the overhead of running physical server rooms.', id: 'Tingkatan storage menghemat biaya simpan objek, bukan menghilangkan beban operasional ruang server fisik.' }
+      { en: 'Trading capital expense for variable expense addresses shifting from upfront purchases to pay-as-you-go billing rather than removing physical server upkeep.', id: 'Mengubah biaya modal menjadi biaya variabel membahas pergeseran ke model bayar sesuai pakai, bukan menghapus pekerjaan fisik ruang server.' },
+      { en: 'Massive economies of scale explains lower unit pricing from aggregated customer demand rather than eliminating racking and cooling tasks.', id: 'Economies of scale menjelaskan harga satuan lebih rendah dari skala pelanggan AWS, bukan penghapusan tugas pasang rak dan pendingin.' },
+      { en: 'Stopping capacity guesswork addresses matching resources to changing demand rather than avoiding physical data center upkeep.', id: 'Berhenti menebak kapasitas membahas penyesuaian resource terhadap permintaan, bukan menghindari perawatan fisik data center.' }
     ],
     keywords: [
-      ['racking physical servers', 'memasang rak server fisik', 'Contoh undifferentiated heavy lifting'],
-      ['maintaining cooling systems', 'merawat pendingin ruangan', 'Biaya operasional data center fisik']
+      ['racking, powering, and cooling servers', 'memasang rak, daya, dan pendingin server', 'Contoh undifferentiated heavy lifting data center fisik'],
+      ['focus on customers', 'fokus pada pelanggan', 'Tujuan berhenti menjalankan dan merawat data center sendiri']
     ],
     tip: {
-      en: 'Stop racking servers, power, cooling & focus on customers → Stop running/maintaining data centers',
-      id: 'Lepas urusan rak server, listrik, pendingin → Stop running and maintaining data centers'
+      en: 'Avoid racking, powering, and cooling hardware -> Stop running and maintaining data centers',
+      id: 'Lepas urusan rak, listrik, dan pendingin server -> Stop running and maintaining data centers'
     }
   },
   {
     id: 'clf-d1-06',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'An e-commerce company previously bought servers sized for its annual holiday sale, leaving 75% of that hardware unused during the rest of the year. How does migrating to AWS solve this inefficiency?',
-      id: 'Sebuah perusahaan e-commerce sebelumnya membeli server berukuran besar demi puncak promo tahunan, sehingga 75% hardware menganggur sepanjang sisa tahun. Bagaimana migrasi ke AWS menyelesaikan ketidakefisienan ini?'
+      en: 'An online retailer previously bought servers sized for peak holiday sales, leaving most hardware idle all year. Which cloud benefit directly solves this problem?',
+      id: 'Sebuah perusahaan ritel online sebelumnya membeli server berukuran besar demi puncak promo liburan, sehingga sebagian besar hardware menganggur sepanjang tahun. Manfaat cloud mana yang langsung mengatasi masalah ini?'
     },
     options: [
-      { en: 'By requiring three-year hardware leases for every server', id: 'Dengan mewajibkan sewa hardware tiga tahun untuk setiap server' },
-      { en: 'By eliminating the need to guess capacity upfront and scaling on demand', id: 'Dengan menghilangkan kebutuhan menebak kapasitas di awal dan menskalakan sesuai permintaan' },
-      { en: 'By transferring customer data ownership to AWS', id: 'Dengan mengalihkan kepemilikan data pelanggan ke AWS' },
-      { en: 'By replacing all applications with static websites', id: 'Dengan mengganti semua aplikasi menjadi situs statis' }
+      { en: 'Go global in minutes', id: 'Go global in minutes' },
+      { en: 'Stop guessing capacity', id: 'Stop guessing capacity' },
+      { en: 'Benefit from economies of scale', id: 'Benefit from economies of scale' },
+      { en: 'Stop running data centers', id: 'Stop running data centers' }
     ],
     answer: 1,
     why: {
-      en: 'One of the core AWS Cloud benefits is "stop guessing capacity." Instead of over-provisioning for peak seasonal sales, you provision only what you need and scale automatically during peaks.',
-      id: 'Salah satu manfaat inti AWS Cloud adalah "stop guessing capacity". Kamu tidak perlu membeli kapasitas berlebih demi satu musim puncak; cukup pakai seperlunya lalu skala naik otomatis saat promo.'
+      en: 'Stopping capacity guessing lets you access only the compute capacity you need and scale up or down on demand instead of over-provisioning servers for rare seasonal peaks.',
+      id: 'Stop guessing capacity memungkinkan kamu memakai kapasitas seperlunya dan menskalakannya naik atau turun sesuai permintaan, tanpa membeli server berlebih demi satu musim puncak.'
     },
     wrong: [
-      { en: 'AWS does not require three-year leases; on-demand capacity can be used and stopped at any time.', id: 'AWS tidak mewajibkan kontrak tiga tahun; kapasitas on-demand bisa dinyalakan dan dimatikan kapan saja.' },
+      { en: 'Going global in minutes addresses rapid international deployment rather than avoiding over-provisioned idle servers.', id: 'Go global in minutes membahas deployment cepat ke luar negeri, bukan menghindari server menganggur akibat salah taksir kapasitas.' },
       { en: '', id: '' },
-      { en: 'Customers always retain full ownership and control of their data on AWS.', id: 'Pelanggan selalu memegang kepemilikan dan kendali penuh atas datanya di AWS.' },
-      { en: 'Dynamic e-commerce workloads run on elastic compute and databases rather than static websites.', id: 'Aplikasi e-commerce dinamis berjalan di compute dan database elastis, bukan sekadar situs statis.' }
+      { en: 'Economies of scale lowers AWS unit costs through aggregate global demand rather than preventing seasonal over-provisioning.', id: 'Economies of scale menurunkan harga satuan AWS lewat skala global, bukan mengatasi kelebihan beli kapasitas musiman.' },
+      { en: 'Stopping data center operations avoids physical facility upkeep rather than specifically addressing capacity over-provisioning.', id: 'Berhenti menjalankan data center menghindari perawatan ruang server fisik, bukan secara khusus menyelesaikan salah prediksi kapasitas.' }
     ],
     keywords: [
-      ['sized for its annual holiday sale', 'diukur demi puncak promo tahunan', 'Ciri khas over-provisioning di on-prem'],
-      ['75% of that hardware unused', '75% hardware menganggur', 'Masalah yang diselesaikan oleh stop guessing capacity']
+      ['sized for peak holiday sales', 'berukuran besar demi puncak promo liburan', 'Ciri over-provisioning di on-premises'],
+      ['most hardware idle all year', 'sebagian besar hardware menganggur', 'Diselesaikan oleh Stop guessing capacity']
     ],
     tip: {
-      en: 'Over-provisioned for peak / idle most of the year → Stop guessing capacity',
-      id: 'Beli kebesaran demi puncak lalu menganggur → Stop guessing capacity'
+      en: 'Over-provisioned for peak / idle most of the year -> Stop guessing capacity',
+      id: 'Beli kebesaran demi puncak lalu menganggur -> Stop guessing capacity'
     }
   },
   {
     id: 'clf-d1-07',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html',
     q: {
-      en: 'A DevOps team standardizes all infrastructure deployments as code, makes small frequent reversible releases, and conducts blameless reviews after every incident. Which pillar of the AWS Well-Architected Framework do these practices BEST represent?',
-      id: 'Sebuah tim DevOps menstandardisasi semua deployment infrastruktur sebagai kode, merilis perubahan kecil yang bisa dibatalkan (reversible), dan melakukan evaluasi pasca-insiden secara rutin. Pilar AWS Well-Architected Framework mana yang PALING tepat menggambarkan praktik ini?'
+      en: 'Which AWS Well-Architected Framework pillar emphasizes performing operations as code and making small, frequent, reversible changes?',
+      id: 'Pilar AWS Well-Architected Framework mana yang menekankan pelaksanaan operasi sebagai kode serta perubahan kecil yang sering dan dapat dibatalkan?'
     },
     options: [
       { en: 'Performance Efficiency', id: 'Performance Efficiency' },
@@ -221,31 +228,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'The Operational Excellence pillar focuses on performing operations as code, making frequent, small, reversible changes, anticipating failure, and learning from operational events to continuously improve.',
-      id: 'Pilar Operational Excellence berfokus pada menjalankan operasi sebagai kode, perubahan kecil yang sering dan reversible, mengantisipasi kegagalan, serta belajar dari setiap insiden.'
+      en: 'The Operational Excellence pillar focuses on performing operations as code, making frequent, small, reversible changes, anticipating failure, and learning from operational events.',
+      id: 'Pilar Operational Excellence berfokus pada menjalankan operasi sebagai kode, perubahan kecil yang sering dan dapat dibatalkan, mengantisipasi kegagalan, serta belajar dari setiap insiden.'
     },
     wrong: [
-      { en: 'Performance Efficiency focuses on selecting the right compute, storage, and database resources for workload efficiency, not release procedures.', id: 'Performance Efficiency berfokus memilih tipe compute/storage/DB yang tepat, bukan prosedur rilis dan evaluasi insiden.' },
+      { en: 'Performance Efficiency focuses on selecting the right compute, storage, and database resources for workload efficiency, not release procedures.', id: 'Performance Efficiency berfokus memilih tipe compute, storage, dan database yang tepat, bukan prosedur rilis.' },
       { en: 'Reliability focuses on recovering automatically from infrastructure failures and scaling horizontally to meet demand.', id: 'Reliability berfokus pada pemulihan otomatis dari kegagalan infrastruktur dan penskalaan horizontal.' },
       { en: '', id: '' },
       { en: 'Sustainability focuses on minimizing environmental impact and energy usage of cloud workloads.', id: 'Sustainability berfokus pada pengurangan dampak lingkungan dan konsumsi energi beban kerja cloud.' }
     ],
     keywords: [
-      ['deployments as code', 'deployment sebagai kode', 'Prinsip utama Operational Excellence (operations as code)'],
-      ['small frequent reversible releases', 'rilis kecil yang reversible', 'Desain prinsip khas Operational Excellence']
+      ['performing operations as code', 'pelaksanaan operasi sebagai kode', 'Prinsip utama Operational Excellence'],
+      ['small, frequent, reversible changes', 'perubahan kecil yang sering dan dapat dibatalkan', 'Desain prinsip khas Operational Excellence']
     ],
     tip: {
-      en: 'Operations as code + small reversible changes + learn from failures → Operational Excellence',
-      id: 'Operasi sebagai kode + perubahan kecil reversible + belajar dari insiden → Operational Excellence'
+      en: 'Operations as code + small reversible changes -> Operational Excellence',
+      id: 'Operasi sebagai kode + perubahan kecil yang dapat dibatalkan -> Operational Excellence'
     }
   },
   {
     id: 'clf-d1-08',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-design-principles.html',
     q: {
-      en: 'An engineering lead configures automated recovery scripts, tests failover procedures regularly, and replaces one large monolithic server with multiple smaller instances behind a load balancer. Which AWS Well-Architected Framework pillar is the lead prioritizing?',
-      id: 'Seorang engineering lead mengatur skrip pemulihan otomatis, rutin menguji prosedur failover, dan mengganti satu server monolitik besar dengan beberapa instance kecil di belakang load balancer. Pilar AWS Well-Architected Framework mana yang sedang diprioritaskan?'
+      en: 'Which AWS Well-Architected Framework pillar focuses on automatic failure recovery, failover testing, and horizontal scaling?',
+      id: 'Pilar AWS Well-Architected Framework mana yang berfokus pada pemulihan kegagalan otomatis, pengujian failover, dan penskalaan horizontal?'
     },
     options: [
       { en: 'Cost Optimization', id: 'Cost Optimization' },
@@ -256,7 +264,7 @@ window.CLF_QUESTIONS = [
     answer: 3,
     why: {
       en: 'The Reliability pillar emphasizes automatically recovering from failure, testing recovery procedures, and scaling horizontally to eliminate single points of failure.',
-      id: 'Pilar Reliability menekankan pemulihan otomatis dari kegagalan, rutin menguji prosedur recovery/failover, dan skala horizontal untuk menghilangkan single point of failure.'
+      id: 'Pilar Reliability menekankan pemulihan otomatis dari kegagalan, rutin menguji prosedur recovery dan failover, serta skala horizontal untuk menghilangkan single point of failure.'
     },
     wrong: [
       { en: 'Cost Optimization focuses on avoiding unnecessary spending and matching pricing models to usage rather than failover testing.', id: 'Cost Optimization berfokus menghindari biaya tak perlu dan memilih model harga, bukan uji failover.' },
@@ -265,22 +273,23 @@ window.CLF_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['automated recovery', 'pemulihan otomatis', 'Prinsip desain pilar Reliability'],
-      ['tests failover procedures', 'menguji prosedur failover', 'Test recovery procedures → Reliability'],
-      ['multiple smaller instances', 'beberapa instance kecil', 'Scale horizontally untuk hindari single point of failure']
+      ['automatic failure recovery', 'pemulihan kegagalan otomatis', 'Prinsip desain pilar Reliability'],
+      ['failover testing', 'pengujian failover', 'Test recovery procedures -> Reliability'],
+      ['horizontal scaling', 'penskalaan horizontal', 'Menghindari single point of failure -> Reliability']
     ],
     tip: {
-      en: 'Auto-recover + test recovery + scale horizontally → Reliability',
-      id: 'Pulih otomatis + uji failover + skala horizontal → Reliability'
+      en: 'Auto-recover + test recovery + scale horizontally -> Reliability',
+      id: 'Pulih otomatis + uji failover + skala horizontal -> Reliability'
     }
   },
   {
     id: 'clf-d1-09',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/sus-design-principles.html',
     q: {
-      en: 'A sustainability officer asks the cloud team to reduce the environmental footprint of its analytics platform by choosing Graviton-based processors, using managed serverless services, and shutting down unused test environments overnight. Which Well-Architected pillar aligns with this initiative?',
-      id: 'Seorang sustainability officer meminta tim cloud mengurangi jejak lingkungan platform analitiknya dengan memilih prosesor Graviton yang hemat energi, memakai layanan serverless terkelola, dan mematikan environment tes di malam hari. Pilar Well-Architected mana yang sesuai dengan inisiatif ini?'
+      en: 'Which AWS Well-Architected Framework pillar focuses on minimizing environmental impact and maximizing resource utilization for cloud workloads?',
+      id: 'Pilar AWS Well-Architected Framework mana yang berfokus meminimalkan dampak lingkungan dan memaksimalkan utilisasi resource untuk beban kerja cloud?'
     },
     options: [
       { en: 'Sustainability', id: 'Sustainability' },
@@ -290,8 +299,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'The Sustainability pillar focuses on minimizing the environmental impacts of running cloud workloads by maximizing resource utilization, using energy-efficient hardware (like Graviton), and adopting managed services.',
-      id: 'Pilar Sustainability berfokus meminimalkan dampak lingkungan dari beban kerja cloud dengan memaksimalkan utilisasi resource, memakai hardware hemat energi seperti Graviton, dan layanan terkelola.'
+      en: 'The Sustainability pillar focuses on minimizing the environmental impacts of running cloud workloads by maximizing resource utilization, choosing efficient hardware, and adopting managed services.',
+      id: 'Pilar Sustainability berfokus meminimalkan dampak lingkungan dari beban kerja cloud dengan memaksimalkan utilisasi resource, memilih hardware hemat energi, dan memakai layanan terkelola.'
     },
     wrong: [
       { en: '', id: '' },
@@ -300,21 +309,22 @@ window.CLF_QUESTIONS = [
       { en: 'Operational Excellence addresses automated operations and continuous process improvement rather than environmental impact.', id: 'Operational Excellence membahas otomatisasi operasi dan perbaikan proses, bukan dampak lingkungan.' }
     ],
     keywords: [
-      ['environmental footprint', 'jejak lingkungan', 'Tujuan langsung pilar Sustainability'],
-      ['Graviton-based processors', 'prosesor hemat energi', 'Efisiensi energi hardware → Sustainability']
+      ['minimizing environmental impact', 'meminimalkan dampak lingkungan', 'Tujuan langsung pilar Sustainability'],
+      ['maximizing resource utilization', 'memaksimalkan utilisasi resource', 'Mengurangi pemborosan energi -> Sustainability']
     ],
     tip: {
-      en: 'Reduce energy use / environmental impact / maximize utilization → Sustainability',
-      id: 'Kurangi konsumsi energi & dampak lingkungan → Sustainability'
+      en: 'Reduce energy use / environmental impact / maximize utilization -> Sustainability',
+      id: 'Kurangi konsumsi energi & dampak lingkungan -> Sustainability'
     }
   },
   {
     id: 'clf-d1-10',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/perf-design-principles.html',
     q: {
-      en: 'A media streaming startup wants to use managed serverless services instead of administering virtual machines, experiment quickly with newer storage engines, and deploy closer to viewers to lower response times. Which Well-Architected Framework pillar BEST matches these goals?',
-      id: 'Sebuah startup streaming media ingin memakai layanan serverless terkelola ketimbang mengelola VM sendiri, cepat bereksperimen dengan engine storage baru, dan deploy lebih dekat ke penonton agar waktu respons rendah. Pilar Well-Architected Framework mana yang PALING cocok?'
+      en: 'Which AWS Well-Architected Framework pillar focuses on selecting efficient compute resources, adopting managed serverless services, and lowering user latency?',
+      id: 'Pilar AWS Well-Architected Framework mana yang berfokus memilih resource komputasi yang efisien, mengadopsi layanan serverless terkelola, dan menurunkan latensi pengguna?'
     },
     options: [
       { en: 'Security', id: 'Security' },
@@ -324,31 +334,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'The Performance Efficiency pillar focuses on using IT and computing resources efficiently—adopting serverless architectures, democratizing advanced technologies, experimenting more often, and going global in minutes for low latency.',
-      id: 'Pilar Performance Efficiency berfokus memakai resource komputasi secara efisien: memakai arsitektur serverless, mengadopsi teknologi baru dengan mudah, bereksperimen lebih sering, dan deploy global untuk latensi rendah.'
+      en: 'The Performance Efficiency pillar focuses on using IT and computing resources efficiently by selecting the right resource types, adopting managed serverless architectures, and deploying close to users for low latency.',
+      id: 'Pilar Performance Efficiency berfokus memakai resource komputasi secara efisien dengan memilih tipe resource yang tepat, memakai arsitektur serverless terkelola, dan deploy dekat pengguna demi latensi rendah.'
     },
     wrong: [
       { en: 'Security covers identity, encryption, and threat protection rather than workload speed and technology selection.', id: 'Security mencakup identitas, enkripsi, dan proteksi ancaman, bukan kecepatan beban kerja.' },
       { en: '', id: '' },
-      { en: 'Cost Optimization centers on minimizing financial spend rather than lowering viewer latency and adopting faster architectures.', id: 'Cost Optimization berpusat pada efisiensi biaya, bukan menurunkan latensi penonton.' },
-      { en: 'Sustainability targets energy and carbon efficiency rather than latency and rapid tech experimentation.', id: 'Sustainability menargetkan efisiensi energi dan karbon, bukan latensi dan eksperimen teknologi cepat.' }
+      { en: 'Cost Optimization centers on minimizing financial spend rather than lowering latency and selecting faster architectures.', id: 'Cost Optimization berpusat pada efisiensi biaya, bukan menurunkan latensi pengguna.' },
+      { en: 'Sustainability targets energy and carbon efficiency rather than latency and compute performance.', id: 'Sustainability menargetkan efisiensi energi dan karbon, bukan latensi dan performa komputasi.' }
     ],
     keywords: [
-      ['managed serverless services', 'layanan serverless terkelola', 'Prinsip Use serverless architectures (Performance Efficiency)'],
-      ['lower response times', 'waktu respons rendah', 'Fokus performa → Performance Efficiency']
+      ['managed serverless services', 'layanan serverless terkelola', 'Prinsip Performance Efficiency'],
+      ['lowering user latency', 'menurunkan latensi pengguna', 'Fokus performa -> Performance Efficiency']
     ],
     tip: {
-      en: 'Serverless + right compute/storage choice + low latency → Performance Efficiency',
-      id: 'Serverless + pilih tipe resource tepat + latensi rendah → Performance Efficiency'
+      en: 'Serverless + right compute/storage choice + low latency -> Performance Efficiency',
+      id: 'Serverless + pilih tipe resource tepat + latensi rendah -> Performance Efficiency'
     }
   },
   {
     id: 'clf-d1-11',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html',
     q: {
-      en: 'A financial company enforces least-privilege IAM permissions, encrypts all customer records at rest and in transit, and enables automated audit trails for every API call. Which pillar of the AWS Well-Architected Framework are they applying?',
-      id: 'Sebuah perusahaan keuangan menerapkan izin IAM least privilege, mengenkripsi semua data nasabah saat tersimpan maupun dikirim, dan mengaktifkan jejak audit otomatis untuk setiap panggilan API. Pilar AWS Well-Architected Framework mana yang diterapkan?'
+      en: 'Which AWS Well-Architected Framework pillar focuses on strong identity foundations, data encryption, and enabling traceability across workloads?',
+      id: 'Pilar AWS Well-Architected Framework mana yang berfokus pada fondasi identitas yang kuat, enkripsi data, dan keterlacakan aktivitas di seluruh beban kerja?'
     },
     options: [
       { en: 'Reliability', id: 'Reliability' },
@@ -365,25 +376,26 @@ window.CLF_QUESTIONS = [
       { en: 'Reliability deals with fault tolerance and failover rather than encryption and access control.', id: 'Reliability membahas ketahanan gangguan dan failover, bukan enkripsi dan kontrol akses.' },
       { en: 'Operational Excellence deals with deployment automation and runbooks rather than data encryption.', id: 'Operational Excellence membahas otomatisasi deployment dan runbook, bukan enkripsi data.' },
       { en: '', id: '' },
-      { en: 'Performance Efficiency deals with selecting efficient resource types rather than IAM and audit trails.', id: 'Performance Efficiency membahas pemilihan resource cepat, bukan IAM dan jejak audit.' }
+      { en: 'Performance Efficiency deals with selecting efficient resource types rather than identity controls and traceability.', id: 'Performance Efficiency membahas pemilihan resource cepat, bukan kontrol identitas dan jejak audit.' }
     ],
     keywords: [
-      ['least-privilege IAM', 'izin IAM seminimal mungkin', 'Prinsip Implement a strong identity foundation (Security)'],
-      ['encrypts all customer records', 'enkripsi seluruh data', 'Protect data in transit and at rest → Security'],
-      ['automated audit trails', 'jejak audit otomatis', 'Enable traceability → Security']
+      ['strong identity foundations', 'fondasi identitas yang kuat', 'Prinsip utama pilar Security'],
+      ['data encryption', 'enkripsi data', 'Protect data in transit and at rest -> Security'],
+      ['enabling traceability', 'keterlacakan aktivitas', 'Enable traceability -> Security']
     ],
     tip: {
-      en: 'Least privilege + encryption + traceability → Security pillar',
-      id: 'Least privilege + enkripsi + jejak audit → Pilar Security'
+      en: 'Strong identity + encryption + traceability -> Security pillar',
+      id: 'Fondasi identitas + enkripsi + jejak audit -> Pilar Security'
     }
   },
   {
     id: 'clf-d1-12',
     domain: 1,
     task: '1.2',
+    source: 'https://aws.amazon.com/well-architected-tool/',
     q: {
-      en: 'A cloud architect wants to evaluate a production workload against AWS best practices across all six Well-Architected pillars and receive a prioritized improvement plan at no extra cost. Which AWS tool should the architect use?',
-      id: 'Seorang arsitek cloud ingin mengevaluasi beban kerja produksi terhadap best practice AWS di keenam pilar Well-Architected dan mendapatkan rencana perbaikan prioritas tanpa biaya tambahan. Alat AWS mana yang sebaiknya digunakan?'
+      en: 'Which free AWS service helps teams review cloud workloads against AWS architectural best practices and track improvement plans?',
+      id: 'Layanan AWS gratis mana yang membantu tim meninjau beban kerja cloud terhadap best practice arsitektur AWS dan melacak rencana perbaikan?'
     },
     options: [
       { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' },
@@ -397,27 +409,28 @@ window.CLF_QUESTIONS = [
       id: 'AWS Well-Architected Tool adalah layanan gratis di AWS Console untuk meninjau arsitektur terhadap 6 pilar Well-Architected dan menghasilkan daftar perbaikan yang terukur.'
     },
     wrong: [
-      { en: 'AWS Pricing Calculator estimates monthly AWS charges before deployment rather than reviewing architecture pillars.', id: 'AWS Pricing Calculator menghitung estimasi tagihan bulanan sebelum deploy, bukan meninjau 6 pilar arsitektur.' },
+      { en: 'AWS Pricing Calculator estimates monthly AWS charges before deployment rather than reviewing architectural best practices.', id: 'AWS Pricing Calculator menghitung estimasi tagihan bulanan sebelum deploy, bukan meninjau best practice arsitektur.' },
       { en: 'AWS CloudFormation provisions infrastructure from templates rather than assessing architectural risk.', id: 'AWS CloudFormation membuat resource dari template IaC, bukan menilai risiko arsitektur.' },
-      { en: 'AWS Service Catalog distributes approved IT templates to teams rather than performing Well-Architected reviews.', id: 'AWS Service Catalog membagikan katalog template IT resmi ke tim, bukan melakukan review Well-Architected.' },
+      { en: 'AWS Service Catalog distributes approved IT templates to teams rather than performing architectural reviews.', id: 'AWS Service Catalog membagikan katalog template IT resmi ke tim, bukan melakukan tinjauan arsitektur.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['evaluate a production workload', 'evaluasi beban kerja produksi', 'Fungsi utama AWS Well-Architected Tool'],
-      ['six Well-Architected pillars', 'enam pilar Well-Architected', 'Peninjauan arsitektur langsung mengarah ke Well-Architected Tool']
+      ['review cloud workloads', 'meninjau beban kerja cloud', 'Fungsi utama AWS Well-Architected Tool'],
+      ['AWS architectural best practices', 'best practice arsitektur AWS', 'Tinjauan 6 pilar gratis -> AWS Well-Architected Tool']
     ],
     tip: {
-      en: 'Free self-service review of workloads against the 6 pillars → AWS Well-Architected Tool',
-      id: 'Review gratis beban kerja terhadap 6 pilar → AWS Well-Architected Tool'
+      en: 'Free self-service review of workloads against AWS best practices -> AWS Well-Architected Tool',
+      id: 'Review gratis beban kerja terhadap best practice AWS -> AWS Well-Architected Tool'
     }
   },
   {
     id: 'clf-d1-13',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-design-principles.html',
     q: {
-      en: 'A company adopts consumption-based pricing, attributes cloud bills to each product team, and replaces self-managed databases with managed services to lower total spending. Which Well-Architected pillar is being applied?',
-      id: 'Sebuah perusahaan menerapkan model bayar sesuai konsumsi, mengatribusikan tagihan cloud ke setiap tim produk, dan mengganti database yang dikelola sendiri dengan layanan terkelola demi menekan pengeluaran. Pilar Well-Architected mana yang diterapkan?'
+      en: 'Which AWS Well-Architected Framework pillar emphasizes adopting a consumption model, attributing expenditure to teams, and avoiding unnecessary spending?',
+      id: 'Pilar AWS Well-Architected Framework mana yang menekankan penerapan model konsumsi, atribusi pengeluaran ke tiap tim, dan penghindaran biaya yang tidak perlu?'
     },
     options: [
       { en: 'Cost Optimization', id: 'Cost Optimization' },
@@ -437,43 +450,44 @@ window.CLF_QUESTIONS = [
       { en: 'Security targets access control, encryption, and compliance rather than billing attribution.', id: 'Security menargetkan kontrol akses, enkripsi, dan kepatuhan, bukan atribusi biaya.' }
     ],
     keywords: [
-      ['consumption-based pricing', 'harga sesuai konsumsi', 'Prinsip Adopt a consumption model (Cost Optimization)'],
-      ['attributes cloud bills', 'mengatribusikan tagihan cloud', 'Measure & attribute spend → Cost Optimization']
+      ['consumption model', 'model konsumsi', 'Prinsip Adopt a consumption model -> Cost Optimization'],
+      ['attributing expenditure', 'atribusi pengeluaran', 'Lacak biaya per tim -> Cost Optimization']
     ],
     tip: {
-      en: 'Consumption model + attribute spend + avoid waste → Cost Optimization',
-      id: 'Model konsumsi + atribusi biaya + kurangi pemborosan → Cost Optimization'
+      en: 'Consumption model + attribute spend + avoid waste -> Cost Optimization',
+      id: 'Model konsumsi + atribusi biaya + kurangi pemborosan -> Cost Optimization'
     }
   },
   {
     id: 'clf-d1-14',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html',
     q: {
-      en: 'An enterprise planning its cloud journey wants to align IT strategy with business goals, upskill employees for cloud roles, and establish financial and compliance guardrails. Which group of AWS Cloud Adoption Framework (AWS CAF) perspectives focuses on these capabilities?',
-      id: 'Sebuah perusahaan yang merencanakan migrasi cloud ingin menyelaraskan strategi IT dengan target bisnis, melatih ulang karyawan untuk peran cloud, dan menetapkan pagar tata kelola keuangan serta kepatuhan. Kelompok perspektif AWS Cloud Adoption Framework (AWS CAF) mana yang berfokus pada hal-hal tersebut?'
+      en: 'Which group of AWS Cloud Adoption Framework (AWS CAF) perspectives focuses on strategy alignment, workforce readiness, and organizational risk controls?',
+      id: 'Kelompok perspektif AWS Cloud Adoption Framework (AWS CAF) mana yang berfokus pada penyelarasan strategi, kesiapan tenaga kerja, dan kontrol risiko organisasi?'
     },
     options: [
       { en: 'Platform, Security, and Operations', id: 'Platform, Security, dan Operations' },
       { en: 'Business, People, and Governance', id: 'Business, People, dan Governance' },
-      { en: 'Compute, Storage, and Networking', id: 'Compute, Storage, dan Networking' },
-      { en: 'Reliability, Performance, and Sustainability', id: 'Reliability, Performance, dan Sustainability' }
+      { en: 'Business, Platform, and Security', id: 'Business, Platform, dan Security' },
+      { en: 'People, Governance, and Operations', id: 'People, Governance, dan Operations' }
     ],
     answer: 1,
     why: {
-      en: 'AWS CAF organizes capabilities into six perspectives: three business-focused (Business, People, Governance) and three technical (Platform, Security, Operations). Strategy alignment, workforce readiness, and risk/financial controls belong to Business, People, and Governance.',
-      id: 'AWS CAF memiliki 6 perspektif: 3 fokus bisnis (Business, People, Governance) dan 3 fokus teknis (Platform, Security, Operations). Strategi bisnis, kesiapan SDM, dan kontrol tata kelola masuk ke Business, People, dan Governance.'
+      en: 'AWS CAF organizes capabilities into six perspectives: three business-focused (Business, People, Governance) and three technical (Platform, Security, Operations). Strategy alignment, workforce readiness, and risk controls belong to Business, People, and Governance.',
+      id: 'AWS CAF memiliki 6 perspektif: 3 fokus bisnis (Business, People, Governance) dan 3 fokus teknis (Platform, Security, Operations). Strategi, kesiapan SDM, dan kontrol risiko masuk ke Business, People, dan Governance.'
     },
     wrong: [
       { en: 'Platform, Security, and Operations are the three technical perspectives of AWS CAF, focused on architecture, protection, and running workloads.', id: 'Platform, Security, dan Operations adalah 3 perspektif teknis AWS CAF yang berfokus pada arsitektur, keamanan, dan operasional.' },
       { en: '', id: '' },
-      { en: 'Compute, Storage, and Networking are service categories, not AWS CAF perspectives.', id: 'Compute, Storage, dan Networking adalah kategori layanan, bukan perspektif AWS CAF.' },
-      { en: 'Reliability, Performance Efficiency, and Sustainability are pillars of the Well-Architected Framework, not AWS CAF perspectives.', id: 'Reliability, Performance Efficiency, dan Sustainability adalah pilar Well-Architected Framework, bukan perspektif AWS CAF.' }
+      { en: 'Platform and Security are technical perspectives rather than workforce readiness and organizational governance.', id: 'Platform dan Security adalah perspektif teknis, bukan kesiapan tenaga kerja dan tata kelola organisasi.' },
+      { en: 'Operations is a technical perspective focused on running workloads reliably rather than aligning strategic investment.', id: 'Operations adalah perspektif teknis untuk menjaga keandalan operasional, bukan penyelarasan strategi.' }
     ],
     keywords: [
-      ['align IT strategy with business goals', 'selaraskan strategi IT & bisnis', 'Fokus perspektif Business'],
-      ['upskill employees', 'melatih ulang karyawan', 'Fokus perspektif People'],
-      ['financial and compliance guardrails', 'pagar tata kelola keuangan & kepatuhan', 'Fokus perspektif Governance']
+      ['strategy alignment', 'penyelarasan strategi', 'Fokus perspektif Business'],
+      ['workforce readiness', 'kesiapan tenaga kerja', 'Fokus perspektif People'],
+      ['organizational risk controls', 'kontrol risiko organisasi', 'Fokus perspektif Governance']
     ],
     tip: {
       en: 'AWS CAF Business perspectives: Business, People, Governance | Technical: Platform, Security, Operations',
@@ -484,9 +498,10 @@ window.CLF_QUESTIONS = [
     id: 'clf-d1-15',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
     q: {
-      en: 'A company must vacate its leased data center within 45 days. To meet the tight deadline, the team decides to move its existing virtual machines directly to Amazon EC2 without modifying application code. Which of the 7 Rs migration strategies is this?',
-      id: 'Sebuah perusahaan harus mengosongkan data center sewaannya dalam 45 hari. Demi mengejar tenggat ketat, tim memutuskan memindahkan VM yang ada langsung ke Amazon EC2 tanpa mengubah kode aplikasi. Strategi migrasi 7 Rs mana yang dipakai?'
+      en: 'A company must exit a leased data center quickly and moves its virtual machines to Amazon EC2 without code changes. Which migration strategy is this?',
+      id: 'Sebuah perusahaan harus segera keluar dari data center sewaannya dan memindahkan mesin virtual ke Amazon EC2 tanpa perubahan kode. Strategi migrasi mana ini?'
     },
     options: [
       { en: 'Refactor', id: 'Refactor' },
@@ -496,8 +511,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Rehost (also called "lift-and-shift") moves applications to the cloud without code changes, making it the fastest way to meet urgent data center exit deadlines (often automated with AWS Transform MGN, formerly AWS Application Migration Service).',
-      id: 'Rehost ("lift-and-shift") memindahkan aplikasi langsung ke cloud tanpa ubah kode, sehingga paling cepat untuk mengejar tenggat penutupan data center (sering memakai AWS Transform MGN, dulu AWS Application Migration Service).'
+      en: 'Rehost (also called lift-and-shift) moves applications to the cloud without code changes, making it the fastest way to meet urgent data center exit deadlines.',
+      id: 'Rehost (lift-and-shift) memindahkan aplikasi langsung ke cloud tanpa ubah kode, sehingga paling cepat untuk mengejar tenggat penutupan data center.'
     },
     wrong: [
       { en: 'Refactor (re-architect) redesigns applications using cloud-native features, which requires significant time and code changes.', id: 'Refactor mendesain ulang aplikasi jadi cloud-native sehingga butuh perubahan kode dan waktu lama.' },
@@ -506,21 +521,22 @@ window.CLF_QUESTIONS = [
       { en: 'Retain keeps the application in the on-premises environment rather than migrating it now.', id: 'Retain berarti membiarkan aplikasi tetap berada di on-premises tanpa dimigrasikan dulu.' }
     ],
     keywords: [
-      ['vacate its leased data center within 45 days', 'tenggat ketat keluar data center', 'Cocok untuk migrasi cepat Rehost'],
-      ['without modifying application code', 'tanpa mengubah kode aplikasi', 'Definisi lift-and-shift / Rehost']
+      ['exit a leased data center quickly', 'segera keluar dari data center sewaan', 'Cocok untuk migrasi cepat Rehost'],
+      ['without code changes', 'tanpa perubahan kode', 'Definisi lift-and-shift -> Rehost']
     ],
     tip: {
-      en: 'Move fast as-is without code changes (lift-and-shift) → Rehost',
-      id: 'Pindah cepat apa adanya tanpa ubah kode (lift-and-shift) → Rehost'
+      en: 'Move fast as-is without code changes (lift-and-shift) -> Rehost',
+      id: 'Pindah cepat apa adanya tanpa ubah kode (lift-and-shift) -> Rehost'
     }
   },
   {
     id: 'clf-d1-16',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
     q: {
-      en: 'A company migrates its legacy Java application to AWS. It keeps the core application code unchanged, but moves its self-managed MySQL database to Amazon RDS to reduce database administration overhead. Which migration strategy BEST describes this?',
-      id: 'Sebuah perusahaan memigrasikan aplikasi Java lamanya ke AWS. Kode inti aplikasi dibiarkan tetap sama, tetapi database MySQL yang tadinya dikelola sendiri dipindahkan ke Amazon RDS untuk mengurangi beban administrasi DB. Strategi migrasi mana yang PALING tepat?'
+      en: 'A company moves an application to AWS without changing its core code, but switches its self-managed database to Amazon RDS. Which migration strategy is this?',
+      id: 'Sebuah perusahaan memindahkan aplikasi ke AWS tanpa mengubah kode intinya, tetapi mengganti database yang dikelola sendiri ke Amazon RDS. Strategi migrasi mana ini?'
     },
     options: [
       { en: 'Retire', id: 'Retire' },
@@ -530,31 +546,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Replatform ("lift, tinker, and shift") makes targeted cloud optimizations—such as switching to a managed database like Amazon RDS—without rewriting the core architecture of the application.',
-      id: 'Replatform ("lift, tinker, and shift") melakukan optimasi cloud ringan—seperti pindah ke database terkelola Amazon RDS—tanpa menulis ulang arsitektur inti aplikasi.'
+      en: 'Replatform (lift, tinker, and shift) makes targeted cloud optimizations, such as switching to a managed database like Amazon RDS, without rewriting the core architecture of the application.',
+      id: 'Replatform (lift, tinker, and shift) melakukan optimasi cloud ringan, seperti pindah ke database terkelola Amazon RDS, tanpa menulis ulang arsitektur inti aplikasi.'
     },
     wrong: [
       { en: 'Retire means decommissioning applications that are no longer needed.', id: 'Retire berarti mematikan aplikasi yang sudah tidak terpakai.' },
       { en: 'Rehost moves both app and self-managed database as-is onto EC2 without adopting managed database services.', id: 'Rehost memindahkan aplikasi dan database apa adanya ke EC2 tanpa menggantinya ke layanan terkelola.' },
-      { en: 'Repurchase means switching to a completely different SaaS product rather than running the existing Java application.', id: 'Repurchase berarti berpindah ke produk SaaS baru, bukan tetap menjalankan aplikasi Java yang lama.' },
+      { en: 'Repurchase means switching to a completely different SaaS product rather than running the existing application.', id: 'Repurchase berarti berpindah ke produk SaaS baru, bukan tetap menjalankan aplikasi yang lama.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['core application code unchanged', 'kode inti tetap sama', 'Bukan Refactor penuh'],
-      ['self-managed MySQL database to Amazon RDS', 'pindah MySQL mandiri ke Amazon RDS', 'Optimasi ringan → Replatform']
+      ['without changing its core code', 'tanpa mengubah kode intinya', 'Bukan Refactor penuh'],
+      ['self-managed database to Amazon RDS', 'database mandiri ke Amazon RDS', 'Optimasi ringan -> Replatform']
     ],
     tip: {
-      en: 'Keep core code + swap self-managed DB to RDS (lift-tinker-shift) → Replatform',
-      id: 'Kode inti sama + ganti DB mandiri ke RDS → Replatform'
+      en: 'Keep core code + swap self-managed DB to RDS (lift-tinker-shift) -> Replatform',
+      id: 'Kode inti sama + ganti DB mandiri ke RDS -> Replatform'
     }
   },
   {
     id: 'clf-d1-17',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
     q: {
-      en: 'Instead of migrating its aging on-premises CRM server to AWS, a company decides to cancel the legacy license and subscribe to a cloud-based CRM SaaS solution. Which of the 7 Rs migration strategies is this?',
-      id: 'Alih-alih memigrasikan server CRM on-premises yang sudah tua ke AWS, perusahaan memutuskan menghentikan lisensi lama dan berlangganan solusi CRM berbasis SaaS. Strategi migrasi 7 Rs mana ini?'
+      en: 'Which migration strategy replaces a legacy licensed on-premises application with a cloud-based SaaS subscription?',
+      id: 'Strategi migrasi mana yang mengganti aplikasi on-premises berlisensi lama dengan langganan SaaS berbasis cloud?'
     },
     options: [
       { en: 'Repurchase', id: 'Repurchase' },
@@ -564,329 +581,337 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'Repurchase (often called "drop and shop") means moving from a traditional license to a different commercial product, typically a SaaS offering.',
-      id: 'Repurchase ("drop and shop") berarti meninggalkan software berlisensi lama dan beralih membeli/berlangganan produk baru, biasanya berupa layanan SaaS.'
+      en: 'Repurchase (often called drop and shop) means moving from a traditional license to a different commercial product, typically a SaaS offering.',
+      id: 'Repurchase (drop and shop) berarti meninggalkan software berlisensi lama dan beralih membeli atau berlangganan produk baru, biasanya berupa layanan SaaS.'
     },
     wrong: [
       { en: '', id: '' },
       { en: 'Refactor means rewriting and re-architecting your own application using cloud-native services rather than buying a SaaS tool.', id: 'Refactor berarti menulis ulang aplikasi sendiri menjadi cloud-native, bukan berlangganan SaaS.' },
-      { en: 'Relocate moves workloads at the hypervisor level (such as VMware Cloud on AWS) without changing applications.', id: 'Relocate memindahkan workload di level hypervisor (seperti VMware) tanpa mengganti aplikasi.' },
-      { en: 'Replatform keeps your application while optimizing underlying components like moving a DB to RDS.', id: 'Replatform tetap memakai aplikasi lama dengan optimasi komponen seperti pindah ke RDS.' }
+      { en: 'Relocate moves workloads at the hypervisor level without changing applications.', id: 'Relocate memindahkan workload di level hypervisor tanpa mengganti aplikasi.' },
+      { en: 'Replatform keeps your application while optimizing underlying components like moving a database to RDS.', id: 'Replatform tetap memakai aplikasi lama dengan optimasi komponen seperti pindah ke RDS.' }
     ],
     keywords: [
-      ['cancel the legacy license', 'hentikan lisensi lama', 'Ciri strategi drop-and-shop'],
-      ['subscribe to a cloud-based CRM SaaS', 'berlangganan CRM SaaS', 'Pindah ke SaaS → Repurchase']
+      ['legacy licensed on-premises', 'berlisensi lama di on-premises', 'Ciri strategi drop-and-shop'],
+      ['cloud-based SaaS subscription', 'langganan SaaS berbasis cloud', 'Pindah ke SaaS -> Repurchase']
     ],
     tip: {
-      en: 'Replace legacy software with a SaaS subscription (drop and shop) → Repurchase',
-      id: 'Ganti aplikasi lama dengan langganan SaaS → Repurchase'
+      en: 'Replace legacy software with a SaaS subscription (drop and shop) -> Repurchase',
+      id: 'Ganti aplikasi lama dengan langganan SaaS -> Repurchase'
     }
   },
   {
     id: 'clf-d1-18',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html',
     q: {
-      en: 'After converting its database schema, a company needs to copy existing tables and continuously replicate ongoing changes from an on-premises database to Amazon Aurora PostgreSQL with minimal downtime during cutover. Which AWS service performs this continuous database replication?',
-      id: 'Setelah skema database dikonversi, sebuah perusahaan perlu menyalin tabel yang ada dan mereplikasi perubahan berkelanjutan dari database on-premises ke Amazon Aurora PostgreSQL dengan downtime minimal saat cutover. Layanan AWS mana yang melakukan replikasi database berkelanjutan ini?'
+      en: 'Which AWS service copies existing tables and continuously replicates ongoing changes to Amazon Aurora with minimal downtime?',
+      id: 'Layanan AWS mana yang menyalin tabel yang ada dan mereplikasi perubahan berkelanjutan ke Amazon Aurora dengan downtime minimal?'
     },
     options: [
       { en: 'AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Schema Conversion Tool (AWS SCT)' },
       { en: 'AWS Database Migration Service (AWS DMS)', id: 'AWS Database Migration Service (AWS DMS)' },
-      { en: 'AWS Transform MGN (formerly AWS Application Migration Service)', id: 'AWS Transform MGN (dulu AWS Application Migration Service)' },
+      { en: 'AWS Application Migration Service', id: 'AWS Application Migration Service' },
       { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' }
     ],
     answer: 1,
     why: {
-      en: 'AWS Database Migration Service (AWS DMS) copies database data and supports ongoing change data capture (CDC) replication so the source database stays operational with minimal downtime during cutover. (Schema conversion between different engines is handled separately by AWS SCT or DMS schema conversion.)',
-      id: 'AWS Database Migration Service (AWS DMS) menyalin data dan mendukung replikasi perubahan berkelanjutan agar database sumber tetap beroperasi dengan downtime minimal saat cutover. (Konversi struktur skema antar engine berbeda adalah tahap terpisah, misalnya dengan AWS SCT.)'
+      en: 'AWS Database Migration Service (AWS DMS) copies database data and supports ongoing change replication so the source stays operational with minimal downtime during cutover. Schema conversion between different engines is handled separately by AWS SCT or DMS schema conversion.',
+      id: 'AWS Database Migration Service (AWS DMS) menyalin data dan mendukung replikasi perubahan berkelanjutan agar sumber tetap beroperasi dengan downtime minimal saat cutover. Konversi skema antar engine berbeda ditangani terpisah oleh AWS SCT atau DMS schema conversion.'
     },
     wrong: [
-      { en: 'AWS SCT is a desktop tool that converts database schemas and stored procedure code between different engines; it does not continuously replicate live table changes.', id: 'AWS SCT adalah alat desktop untuk mengonversi skema dan kode database antar engine berbeda, bukan mereplikasi perubahan data secara berkelanjutan.' },
+      { en: 'AWS SCT converts database schemas and stored procedure code between different engines; it does not continuously replicate live table changes.', id: 'AWS SCT mengonversi skema dan kode database antar engine berbeda, bukan mereplikasi perubahan data secara berkelanjutan.' },
       { en: '', id: '' },
-      { en: 'AWS Transform MGN (formerly AWS Application Migration Service) rehosts entire physical or virtual servers to Amazon EC2 rather than performing live logical database replication to Aurora.', id: 'AWS Transform MGN (dulu Application Migration Service) merehost server fisik/VM utuh ke EC2, bukan replikasi database logis ke Aurora.' },
+      { en: 'AWS Application Migration Service (also called AWS Transform MGN) rehosts physical or virtual servers to Amazon EC2 rather than performing live logical table replication to Aurora.', id: 'AWS Application Migration Service (kini juga disebut AWS Transform MGN) me-rehost server fisik atau VM ke EC2, bukan replikasi tabel database ke Aurora.' },
       { en: 'AWS Storage Gateway connects on-premises apps to cloud file, volume, or tape storage rather than replicating live relational databases.', id: 'AWS Storage Gateway adalah jembatan storage hybrid on-premises ke cloud, bukan layanan replikasi database.' }
     ],
     keywords: [
-      ['continuously replicate ongoing changes', 'replikasi perubahan berkelanjutan', 'Replikasi data DB live → AWS DMS'],
-      ['minimal downtime during cutover', 'downtime minimal saat cutover', 'Konversi skema terpisah (SCT), penyalinan & replikasi = AWS DMS']
+      ['continuously replicates ongoing changes', 'mereplikasi perubahan berkelanjutan', 'Replikasi data DB live -> AWS DMS'],
+      ['minimal downtime', 'downtime minimal', 'Penyalinan & replikasi berkelanjutan -> AWS DMS']
     ],
     tip: {
-      en: 'Copy & continuously replicate database changes with minimal downtime → AWS DMS (Convert heterogeneous schema → AWS SCT)',
-      id: 'Salin & replikasi perubahan database dengan downtime minimal → AWS DMS (Konversi skema heterogen → AWS SCT)'
+      en: 'Copy & continuously replicate database changes with minimal downtime -> AWS DMS (Convert schema -> AWS SCT)',
+      id: 'Salin & replikasi perubahan database dengan downtime minimal -> AWS DMS (Konversi skema -> AWS SCT)'
     }
   },
   {
     id: 'clf-d1-19',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html',
     q: {
-      en: 'An enterprise wants to automate lift-and-shift rehosting of 40 on-premises Linux and Windows servers onto Amazon EC2 with minimal cutover downtime using AWS current server-migration service. Which service is designed for this?',
-      id: 'Sebuah perusahaan ingin mengotomatiskan migrasi lift-and-shift (rehost) 40 server Linux dan Windows on-premises ke Amazon EC2 dengan downtime cutover minimal memakai layanan migrasi server AWS saat ini. Layanan mana yang dirancang untuk ini?'
+      en: 'Which AWS service automates lift-and-shift rehosting of physical and virtual servers onto Amazon EC2 with minimal downtime?',
+      id: 'Layanan AWS mana yang mengotomatiskan rehost lift-and-shift server fisik dan virtual ke Amazon EC2 dengan downtime minimal?'
     },
     options: [
       { en: 'AWS Direct Connect', id: 'AWS Direct Connect' },
-      { en: 'AWS Database Migration Service (DMS)', id: 'AWS Database Migration Service (DMS)' },
-      { en: 'AWS Transform MGN (formerly AWS Application Migration Service)', id: 'AWS Transform MGN (dulu AWS Application Migration Service)' },
-      { en: 'AWS Data Transfer Terminal', id: 'AWS Data Transfer Terminal' }
+      { en: 'AWS Database Migration Service (AWS DMS)', id: 'AWS Database Migration Service (AWS DMS)' },
+      { en: 'AWS Application Migration Service', id: 'AWS Application Migration Service' },
+      { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Transform MGN (formerly AWS Application Migration Service) automates lift-and-shift rehosting by continuously replicating physical or virtual servers to Amazon EC2 with minimal cutover downtime. Note: Migration Hub and Application Discovery Service are closed to new customers (shutdown 31 Jan 2027), and Snowball Edge is closed to new customers (commercial-Region support ends 31 Dec 2026); AWS DataSync or Data Transfer Terminal handle large file transfers.',
-      id: 'AWS Transform MGN (dulu AWS Application Migration Service) mengotomatiskan rehost lift-and-shift dengan mereplikasi server fisik/VM ke Amazon EC2 secara berkelanjutan. Catatan: Migration Hub & Application Discovery Service ditutup bagi pelanggan baru (berakhir 31 Jan 2027), dan Snowball Edge ditutup bagi pelanggan baru (dukungan Region komersial berakhir 31 Des 2026); transfer data besar kini memakai DataSync atau Data Transfer Terminal.'
+      en: 'AWS Application Migration Service (product docs also refer to it as AWS Transform MGN) automates lift-and-shift rehosting by continuously replicating physical or virtual servers to Amazon EC2 with minimal cutover downtime.',
+      id: 'AWS Application Migration Service (dokumentasi produk kini juga menyebutnya AWS Transform MGN) mengotomatiskan rehost lift-and-shift dengan mereplikasi server fisik atau virtual ke Amazon EC2 secara berkelanjutan.'
     },
     wrong: [
-      { en: 'AWS Direct Connect provides a dedicated private fiber network link to AWS, not automated server replication and EC2 cutover.', id: 'AWS Direct Connect adalah koneksi jaringan fiber privat ke AWS, bukan layanan replikasi server dan cutover ke EC2.' },
-      { en: 'AWS DMS migrates and replicates databases rather than rehosting full Linux and Windows operating systems to EC2.', id: 'AWS DMS untuk migrasi dan replikasi database, bukan rehost server Linux/Windows utuh ke EC2.' },
+      { en: 'AWS Direct Connect provides a dedicated private network link to AWS, not automated server replication and EC2 cutover.', id: 'AWS Direct Connect adalah koneksi jaringan privat ke AWS, bukan layanan replikasi server dan cutover ke EC2.' },
+      { en: 'AWS DMS migrates and replicates databases rather than rehosting full physical and virtual servers to EC2.', id: 'AWS DMS untuk migrasi dan replikasi database, bukan rehost server fisik atau VM utuh ke EC2.' },
       { en: '', id: '' },
-      { en: 'AWS Data Transfer Terminal lets customers bring physical storage media to an AWS facility for high-speed data upload to AWS, rather than replicating live servers to EC2.', id: 'AWS Data Transfer Terminal digunakan dengan membawa media penyimpanan fisik ke fasilitas AWS untuk unggah data cepat, bukan mereplikasi server aktif ke EC2.' }
+      { en: 'AWS Storage Gateway provides hybrid cloud storage access for on-premises applications rather than automated server rehosting to EC2.', id: 'AWS Storage Gateway menyediakan akses storage cloud hybrid untuk aplikasi on-premises, bukan rehost server otomatis ke EC2.' }
     ],
     keywords: [
-      ['automate lift-and-shift rehosting', 'otomatisasi rehost lift-and-shift', 'Rehost server ke EC2 → AWS Transform MGN (dulu Application Migration Service)'],
-      ['on-premises Linux and Windows servers onto Amazon EC2', 'server fisik/VM ke EC2', 'Berbeda dari DMS (database) dan Data Transfer Terminal (bawa media fisik)']
+      ['automates lift-and-shift rehosting', 'mengotomatiskan rehost lift-and-shift', 'Rehost server ke EC2 -> AWS Application Migration Service'],
+      ['physical and virtual servers onto Amazon EC2', 'server fisik dan virtual ke EC2', 'Berbeda dari DMS (database) dan Storage Gateway (storage hybrid)']
     ],
     tip: {
-      en: 'Automated server rehosting to EC2 → AWS Transform MGN (formerly Application Migration Service); Snowball Edge is closed to new customers',
-      id: 'Rehost server otomatis ke EC2 → AWS Transform MGN (dulu Application Migration Service); Snowball Edge tutup pelanggan baru'
+      en: 'Automated lift-and-shift server rehosting to EC2 -> AWS Application Migration Service',
+      id: 'Rehost server lift-and-shift otomatis ke EC2 -> AWS Application Migration Service'
     }
   },
   {
     id: 'clf-d1-20',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/accelerating-business-outcomes.html',
     q: {
-      en: 'Executive leadership asks what business outcomes adopting the AWS Cloud Adoption Framework (AWS CAF) helps accelerate beyond pure IT cost savings. Which of the following is an official business benefit highlighted by AWS CAF?',
-      id: 'Pimpinan perusahaan menanyakan hasil bisnis apa yang dibantu percepatannya oleh AWS Cloud Adoption Framework (AWS CAF) selain sekadar hemat biaya IT. Manakah manfaat bisnis resmi yang disoroti dalam AWS CAF?'
+      en: 'Which outcome is highlighted by the AWS Cloud Adoption Framework (AWS CAF) as a core result of cloud transformation?',
+      id: 'Hasil mana yang disoroti oleh AWS Cloud Adoption Framework (AWS CAF) sebagai capaian inti dari transformasi cloud?'
     },
     options: [
-      { en: 'Eliminating the need for customer IAM governance', id: 'Menghilangkan kebutuhan tata kelola IAM pelanggan' },
-      { en: 'Guaranteeing zero software bugs in custom code', id: 'Menjamin nol bug software pada kode custom' },
-      { en: 'Transferring all regulatory compliance responsibility to AWS', id: 'Mengalihkan seluruh tanggung jawab kepatuhan regulasi ke AWS' },
+      { en: 'Automatic migration of legacy code to serverless', id: 'Migrasi otomatis kode legacy ke serverless' },
+      { en: 'Full transfer of workload compliance to AWS', id: 'Pengalihan penuh kepatuhan beban kerja ke AWS' },
+      { en: 'Fixed monthly billing across all compute services', id: 'Tagihan bulanan tetap di semua layanan komputasi' },
       { en: 'Reduced business risk and improved ESG performance', id: 'Penurunan risiko bisnis dan peningkatan kinerja ESG' }
     ],
     answer: 3,
     why: {
       en: 'AWS CAF specifically connects cloud transformation to four key business outcomes: reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency.',
-      id: 'AWS CAF secara resmi menyoroti 4 hasil bisnis utama: penurunan risiko bisnis (reduced business risk), peningkatan kinerja ESG, peningkatan pendapatan (increased revenue), dan peningkatan efisiensi operasional.'
+      id: 'AWS CAF secara resmi menghubungkan transformasi cloud ke 4 hasil bisnis utama: penurunan risiko bisnis (reduced business risk), peningkatan kinerja ESG, peningkatan pendapatan (increased revenue), dan peningkatan efisiensi operasional.'
     },
     wrong: [
-      { en: 'Under the shared responsibility model, customers always manage their own IAM policies and governance.', id: 'Dalam shared responsibility model, pelanggan tetap wajib mengelola kebijakan dan tata kelola IAM sendiri.' },
-      { en: 'AWS CAF is a cloud transformation framework and cannot guarantee bug-free custom application code.', id: 'AWS CAF adalah kerangka transformasi cloud, bukan jaminan kode aplikasi bebas bug.' },
+      { en: 'AWS CAF is an organizational guidance framework, not a tool that automatically rewrites legacy code into serverless functions.', id: 'AWS CAF adalah kerangka panduan organisasi, bukan alat yang otomatis menulis ulang kode lama menjadi serverless.' },
       { en: 'Compliance is shared between AWS and the customer; customers remain responsible for their own data and workload compliance.', id: 'Kepatuhan adalah tanggung jawab bersama; pelanggan tetap bertanggung jawab atas kepatuhan data dan aplikasinya.' },
+      { en: 'AWS uses consumption-based variable pricing rather than flat fixed monthly billing across all compute services.', id: 'AWS memakai model harga variabel sesuai pemakaian, bukan tagihan tetap bulanan untuk semua layanan komputasi.' },
       { en: '', id: '' }
     ],
     keywords: [
       ['AWS Cloud Adoption Framework (AWS CAF)', 'kerangka adopsi cloud AWS', 'Merujuk pada 4 manfaat bisnis resmi AWS CAF'],
-      ['business outcomes', 'hasil bisnis', 'Reduced risk, improved ESG, increased revenue, operational efficiency']
+      ['core result of cloud transformation', 'capaian inti transformasi cloud', 'Reduced risk, improved ESG, increased revenue, operational efficiency']
     ],
     tip: {
-      en: 'AWS CAF business outcomes: reduced risk, improved ESG, increased revenue, operational efficiency',
-      id: '4 hasil bisnis AWS CAF: risiko turun, ESG naik, revenue naik, efisiensi operasional naik'
+      en: 'AWS CAF outcomes: reduced business risk, improved ESG, increased revenue, operational efficiency',
+      id: '4 hasil AWS CAF: risiko bisnis turun, ESG naik, revenue naik, efisiensi operasional naik'
     }
   },
   {
     id: 'clf-d1-21',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'A startup founder wants to avoid large upfront capital expenditure (CapEx) on servers and instead treat IT infrastructure as an ongoing variable operating expense (OpEx) that tracks customer growth. Which cloud economics principle describes this shift?',
-      id: 'Seorang pendiri startup ingin menghindari belanja modal besar di awal (CapEx) untuk membeli server dan memilih memperlakukan infrastruktur IT sebagai biaya operasional variabel (OpEx) yang mengikuti pertumbuhan pelanggan. Prinsip ekonomi cloud mana yang menggambarkan pergeseran ini?'
+      en: 'Which cloud economics principle describes replacing large upfront server purchases with ongoing pay-as-you-go IT spending?',
+      id: 'Prinsip ekonomi cloud mana yang menggambarkan penggantian pembelian server besar di awal dengan pengeluaran IT bayar sesuai pakai yang berkelanjutan?'
     },
     options: [
-      { en: 'Trading fixed expenses for variable expenses', id: 'Mengubah biaya tetap (fixed) menjadi biaya variabel' },
-      { en: 'Bring Your Own License (BYOL)', id: 'Bring Your Own License (BYOL)' },
-      { en: 'Data sovereignty', id: 'Data sovereignty' },
-      { en: 'Multi-Region replication', id: 'Replikasi Multi-Region' }
+      { en: 'Trading fixed expenses for variable expenses', id: 'Mengubah biaya tetap menjadi biaya variabel' },
+      { en: 'Benefiting from massive economies of scale', id: 'Mendapat manfaat economies of scale yang masif' },
+      { en: 'Eliminating upfront capacity guesswork', id: 'Menghilangkan tebakan kapasitas di awal' },
+      { en: 'Deploying globally across multiple Regions', id: 'Men-deploy secara global di beberapa Region' }
     ],
     answer: 0,
     why: {
-      en: 'Moving from buying hardware upfront (CapEx / fixed expense) to paying only for the cloud resources consumed (OpEx / variable expense) is a foundational cloud economics advantage.',
-      id: 'Berpindah dari membeli hardware di depan (CapEx / biaya tetap) menjadi membayar sesuai pemakaian cloud (OpEx / biaya variabel) adalah prinsip dasar ekonomi cloud.'
+      en: 'Moving from buying hardware upfront (fixed capital expense) to paying only for the cloud resources consumed (variable operating expense) is a foundational cloud economics advantage.',
+      id: 'Berpindah dari membeli hardware di depan (biaya tetap/CapEx) menjadi membayar sesuai pemakaian cloud (biaya variabel/OpEx) adalah prinsip dasar ekonomi cloud.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'BYOL is a software licensing option for bringing existing vendor licenses to AWS, not the CapEx-to-OpEx shift.', id: 'BYOL adalah strategi membawa lisensi software sendiri ke AWS, bukan pergeseran CapEx ke OpEx.' },
-      { en: 'Data sovereignty requires storing data within specific national borders for legal compliance.', id: 'Data sovereignty adalah aturan penyimpanan data di dalam wilayah hukum negara tertentu.' },
-      { en: 'Multi-Region replication improves disaster recovery and global latency rather than describing CapEx vs OpEx.', id: 'Replikasi Multi-Region untuk disaster recovery dan latensi global, bukan konsep CapEx vs OpEx.' }
+      { en: 'Economies of scale explains lower unit costs from aggregated AWS demand rather than shifting upfront purchases to variable spend.', id: 'Economies of scale menjelaskan harga satuan lebih rendah dari skala AWS, bukan pergeseran belanja awal ke biaya variabel.' },
+      { en: 'Stopping capacity guesswork focuses on matching resources to demand spikes rather than changing CapEx into OpEx.', id: 'Menghilangkan tebakan kapasitas berfokus pada penyesuaian kapasitas saat lonjakan, bukan perubahan CapEx ke OpEx.' },
+      { en: 'Deploying globally across Regions improves international user latency rather than describing the CapEx-to-OpEx shift.', id: 'Deploy global lintas Region menurunkan latensi pengguna internasional, bukan menjelaskan pergeseran CapEx ke OpEx.' }
     ],
     keywords: [
-      ['upfront capital expenditure (CapEx)', 'belanja modal awal (CapEx)', 'Biaya tetap di on-premises'],
-      ['variable operating expense (OpEx)', 'biaya operasional variabel (OpEx)', 'Trade fixed expense for variable expense']
+      ['large upfront server purchases', 'pembelian server besar di awal', 'Biaya tetap (CapEx) di on-premises'],
+      ['ongoing pay-as-you-go IT spending', 'pengeluaran IT bayar sesuai pakai', 'Trade fixed expenses for variable expenses']
     ],
     tip: {
-      en: 'CapEx (upfront hardware) → OpEx (pay as you use) = Trade fixed for variable expense',
-      id: 'CapEx (modal awal) → OpEx (bayar sesuai pakai) = Ubah biaya tetap jadi variabel'
+      en: 'CapEx (upfront hardware) -> OpEx (pay as you use) = Trade fixed for variable expense',
+      id: 'CapEx (modal awal) -> OpEx (bayar sesuai pakai) = Ubah biaya tetap jadi variabel'
     }
   },
   {
     id: 'clf-d1-22',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html',
     q: {
-      en: 'An audit reveals that 30 production Amazon EC2 instances have average CPU utilization below 8% and memory usage below 15%. Moving these workloads to smaller, better-matched instance types is an example of which cloud economics practice?',
-      id: 'Sebuah audit menemukan 30 instance Amazon EC2 produksi memiliki rata-rata pemakaian CPU di bawah 8% dan memori di bawah 15%. Memindahkan beban kerja ini ke tipe instance yang lebih kecil dan sesuai kebutuhan adalah contoh praktik ekonomi cloud apa?'
+      en: 'What is the cloud economics practice of matching Amazon EC2 instance sizes to actual workload demand to avoid overpaying?',
+      id: 'Apa praktik ekonomi cloud untuk mencocokkan ukuran instance Amazon EC2 dengan kebutuhan beban kerja nyata agar tidak membayar berlebih?'
     },
     options: [
       { en: 'Economies of scale', id: 'Economies of scale' },
       { en: 'Rightsizing', id: 'Rightsizing' },
-      { en: 'License consolidation', id: 'Konsolidasi lisensi' },
-      { en: 'Vertical partitioning', id: 'Partisi vertikal' }
+      { en: 'Consolidated billing', id: 'Consolidated billing' },
+      { en: 'Elastic load balancing', id: 'Elastic load balancing' }
     ],
     answer: 1,
     why: {
-      en: 'Rightsizing is the process of matching instance types and sizes to actual workload performance and capacity requirements at the lowest possible cost—often guided by AWS Compute Optimizer.',
-      id: 'Rightsizing adalah proses mencocokkan ukuran dan tipe instance dengan kebutuhan pemakaian nyata agar biaya paling efisien—sering dibantu oleh AWS Compute Optimizer.'
+      en: 'Rightsizing is the process of matching instance types and sizes to actual workload performance and capacity requirements at the lowest possible cost, often guided by AWS Compute Optimizer.',
+      id: 'Rightsizing adalah proses mencocokkan ukuran dan tipe instance dengan kebutuhan pemakaian nyata agar biaya paling efisien, sering dibantu oleh AWS Compute Optimizer.'
     },
     wrong: [
       { en: 'Economies of scale refers to AWS lowering prices due to massive aggregate customer volume across its platform.', id: 'Economies of scale adalah penurunan harga oleh AWS karena skala raksasa seluruh pelanggannya.' },
       { en: '', id: '' },
-      { en: 'License consolidation deals with managing software license entitlements rather than downsizing underutilized EC2 compute.', id: 'Konsolidasi lisensi membahas pengelolaan hak lisensi software, bukan mengecilkan EC2 yang kebesaran.' },
-      { en: 'Vertical partitioning is a database table design technique, not a cloud cost-sizing practice.', id: 'Partisi vertikal adalah teknik desain tabel database, bukan penyesuaian ukuran instance.' }
+      { en: 'Consolidated billing combines bills across AWS Organizations accounts for volume discounts rather than resizing underutilized instances.', id: 'Consolidated billing menggabungkan tagihan akun di AWS Organizations demi diskon volume, bukan menyesuaikan ukuran instance.' },
+      { en: 'Elastic load balancing distributes incoming traffic across targets rather than adjusting instance sizes to reduce waste.', id: 'Elastic load balancing membagi traffic masuk ke target, bukan mengecilkan ukuran instance yang terlalu besar.' }
     ],
     keywords: [
-      ['CPU utilization below 8%', 'pemakaian CPU di bawah 8%', 'Tanda instance over-provisioned'],
-      ['smaller, better-matched instance types', 'tipe instance lebih kecil & sesuai', 'Definisi tepat dari rightsizing']
+      ['matching Amazon EC2 instance sizes', 'mencocokkan ukuran instance EC2', 'Menyesuaikan tipe & ukuran instance -> Rightsizing'],
+      ['actual workload demand', 'kebutuhan beban kerja nyata', 'Hindari over-provisioning -> Rightsizing']
     ],
     tip: {
-      en: 'Downsize over-provisioned instances to match real usage → Rightsizing (Compute Optimizer)',
-      id: 'Sesuaikan ukuran instance yang kebesaran ke pemakaian nyata → Rightsizing'
+      en: 'Match over-provisioned instances to real usage -> Rightsizing (Compute Optimizer)',
+      id: 'Sesuaikan ukuran instance yang kebesaran ke pemakaian nyata -> Rightsizing'
     }
   },
   {
     id: 'clf-d1-23',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html',
     q: {
-      en: 'A company already owns enterprise Windows Server and SQL Server licenses bound to physical CPU sockets and wants to reuse them on AWS while tracking license compliance centrally. Which approach and service BEST fit this requirement?',
-      id: 'Sebuah perusahaan sudah memiliki lisensi enterprise Windows Server dan SQL Server yang terikat pada socket CPU fisik dan ingin memakainya ulang di AWS sambil melacak kepatuhan lisensi secara terpusat. Pendekatan dan layanan mana yang PALING sesuai?'
+      en: 'A company wants to reuse existing per-socket software licenses on AWS with visibility into underlying physical servers. Which Amazon EC2 purchasing option meets this need?',
+      id: 'Sebuah perusahaan ingin memakai ulang lisensi software per-socket yang sudah dimilikinya di AWS dengan visibilitas ke server fisik dasarnya. Opsi pembelian Amazon EC2 mana yang memenuhi kebutuhan ini?'
     },
     options: [
-      { en: 'License Included pricing with Amazon Lightsail', id: 'Harga License Included dengan Amazon Lightsail' },
-      { en: 'On-Demand Spot Instances with AWS Budgets', id: 'Spot Instances dengan AWS Budgets' },
-      { en: 'Bring Your Own License (BYOL) on EC2 Dedicated Hosts with AWS License Manager', id: 'Bring Your Own License (BYOL) di EC2 Dedicated Hosts dengan AWS License Manager' },
-      { en: 'AWS Lambda with AWS Pricing Calculator', id: 'AWS Lambda dengan AWS Pricing Calculator' }
+      { en: 'Amazon EC2 Spot Instances', id: 'Amazon EC2 Spot Instances' },
+      { en: 'Amazon EC2 On-Demand Instances', id: 'Amazon EC2 On-Demand Instances' },
+      { en: 'Amazon EC2 Dedicated Hosts', id: 'Amazon EC2 Dedicated Hosts' },
+      { en: 'Amazon EC2 Reserved Instances', id: 'Amazon EC2 Reserved Instances' }
     ],
     answer: 2,
     why: {
-      en: 'EC2 Dedicated Hosts expose underlying physical sockets and cores required for per-socket BYOL agreements, and AWS License Manager tracks and enforces software license rules across AWS and on-premises.',
-      id: 'EC2 Dedicated Hosts menampilkan socket dan core fisik yang dibutuhkan aturan lisensi BYOL per-socket, sementara AWS License Manager melacak dan menegakkan aturan lisensi secara terpusat.'
+      en: 'Amazon EC2 Dedicated Hosts provide physical servers dedicated to your use with visibility into sockets and physical cores, enabling Bring Your Own License (BYOL) compliance (which can also be tracked with AWS License Manager).',
+      id: 'Amazon EC2 Dedicated Hosts menyediakan server fisik khusus dengan visibilitas ke socket dan core fisik sehingga mendukung aturan Bring Your Own License (BYOL), yang juga dapat dilacak dengan AWS License Manager.'
     },
     wrong: [
-      { en: 'License Included buys new hourly licenses from AWS instead of reusing existing socket-bound enterprise licenses.', id: 'License Included membeli lisensi baru per jam dari AWS, bukan memakai ulang lisensi fisik yang sudah dimiliki.' },
-      { en: 'Spot Instances run on shared multi-tenant hosts and can be interrupted, making them unsuitable for per-socket BYOL.', id: 'Spot Instances berjalan di host bersama dan bisa diinterupsi, tidak cocok untuk lisensi BYOL per-socket.' },
+      { en: 'Spot Instances run on shared multi-tenant capacity and can be interrupted, so they do not support per-socket BYOL licensing.', id: 'Spot Instances berjalan di kapasitas bersama dan bisa diinterupsi, sehingga tidak mendukung lisensi BYOL per-socket.' },
+      { en: 'On-Demand Instances default to shared tenancy without exposing physical socket and core counts for per-socket licensing.', id: 'On-Demand Instances memakai tenancy bersama secara default tanpa menampilkan jumlah socket dan core fisik untuk lisensi per-socket.' },
       { en: '', id: '' },
-      { en: 'AWS Lambda runs serverless functions and does not host traditional socket-licensed Windows/SQL Server VMs.', id: 'AWS Lambda adalah fungsi serverless dan tidak menjalankan VM Windows/SQL Server berlisensi socket.' }
+      { en: 'Reserved Instances provide a billing discount for steady usage rather than exposing dedicated physical host sockets for BYOL.', id: 'Reserved Instances memberikan diskon tagihan untuk pemakaian stabil, bukan menyediakan visibilitas socket server fisik untuk BYOL.' }
     ],
     keywords: [
-      ['bound to physical CPU sockets', 'terikat pada socket CPU fisik', 'Butuh EC2 Dedicated Hosts'],
-      ['reuse them on AWS', 'memakainya ulang di AWS', 'Strategi Bring Your Own License (BYOL)'],
-      ['tracking license compliance', 'melacak kepatuhan lisensi', 'Fungsi AWS License Manager']
+      ['reuse existing per-socket software licenses', 'memakai ulang lisensi software per-socket', 'Strategi Bring Your Own License (BYOL) butuh Dedicated Hosts'],
+      ['visibility into underlying physical servers', 'visibilitas ke server fisik dasarnya', 'Ciri khas Amazon EC2 Dedicated Hosts']
     ],
     tip: {
-      en: 'Reuse existing socket/core licenses + track rules → BYOL on Dedicated Hosts + AWS License Manager',
-      id: 'Pakai ulang lisensi socket/core + lacak aturan → BYOL di Dedicated Hosts + License Manager'
+      en: 'Reuse per-socket/per-core licenses + physical server visibility -> Amazon EC2 Dedicated Hosts',
+      id: 'Pakai ulang lisensi per-socket/core + visibilitas server fisik -> Amazon EC2 Dedicated Hosts'
     }
   },
   {
     id: 'clf-d1-24',
     domain: 1,
     task: '1.4',
+    source: 'https://aws.amazon.com/economics/',
     q: {
-      en: 'A finance director compares an on-premises server quote with an AWS estimate and notices the quote only lists hardware purchase prices. Which on-premises costs are commonly overlooked in a Total Cost of Ownership (TCO) comparison?',
-      id: 'Seorang direktur keuangan membandingkan penawaran server on-premises dengan estimasi AWS dan menyadari penawaran itu hanya mencantumkan harga beli hardware. Biaya on-premises apa yang sering terlewat dalam perbandingan Total Cost of Ownership (TCO)?'
+      en: 'Which facility expenses should be included alongside server purchase costs in an on-premises Total Cost of Ownership (TCO) analysis?',
+      id: 'Biaya fasilitas mana yang harus disertakan bersama harga beli server dalam analisis Total Cost of Ownership (TCO) on-premises?'
     },
     options: [
-      { en: 'AWS Support plan fees and CloudFront edge caching', id: 'Biaya paket AWS Support dan caching edge CloudFront' },
-      { en: 'Outbound AWS inter-Region data transfer charges', id: 'Biaya transfer data antar-Region AWS' },
-      { en: 'AWS Marketplace third-party SaaS subscriptions', id: 'Langganan SaaS pihak ketiga di AWS Marketplace' },
-      { en: 'Power, cooling, data center real estate, physical security, and hardware maintenance labor', id: 'Listrik, pendingin, sewa ruang data center, keamanan fisik, dan tenaga perawatan hardware' }
+      { en: 'AWS Support fees and data transfer charges', id: 'Biaya AWS Support dan tarif transfer data' },
+      { en: 'CloudFront edge caching and DNS query fees', id: 'Biaya caching edge CloudFront dan query DNS' },
+      { en: 'Third-party SaaS subscriptions on AWS', id: 'Langganan SaaS pihak ketiga di AWS' },
+      { en: 'Power, cooling, real estate, and maintenance', id: 'Listrik, pendingin, sewa ruang, dan perawatan' }
     ],
     answer: 3,
     why: {
-      en: 'True on-premises TCO includes far more than server hardware: facility real estate, electricity, cooling, physical security, networking gear, maintenance contracts, and IT staff overhead.',
-      id: 'Perhitungan TCO on-premises yang akurat mencakup lebih dari sekadar harga server: sewa ruang, listrik, pendingin, keamanan fisik, perangkat jaringan, maintenance, dan biaya tenaga operasional IT.'
+      en: 'True on-premises TCO includes far more than server purchase prices: facility real estate, electricity, cooling, physical security, networking equipment, and ongoing maintenance labor.',
+      id: 'Perhitungan TCO on-premises yang akurat mencakup lebih dari sekadar harga beli server: sewa ruang, listrik, pendingin, keamanan fisik, perangkat jaringan, dan biaya perawatan operasional.'
     },
     wrong: [
-      { en: 'AWS Support and CloudFront are AWS cloud expenses, not hidden on-premises facility costs.', id: 'AWS Support dan CloudFront adalah biaya cloud AWS, bukan biaya tersembunyi data center on-premises.' },
-      { en: 'Inter-Region transfer is an AWS networking cost rather than an on-premises operational expense.', id: 'Transfer antar-Region adalah biaya jaringan AWS, bukan biaya operasional on-premises.' },
-      { en: 'AWS Marketplace subscriptions are cloud software charges rather than on-premises data center costs.', id: 'Langganan AWS Marketplace adalah biaya software cloud, bukan biaya data center on-premises.' },
+      { en: 'AWS Support and AWS data transfer are cloud operating expenses, not on-premises facility costs.', id: 'AWS Support dan transfer data AWS adalah biaya operasional cloud, bukan biaya fasilitas on-premises.' },
+      { en: 'CloudFront caching and DNS query fees are AWS cloud networking costs rather than on-premises data center expenses.', id: 'Biaya caching CloudFront dan query DNS adalah biaya jaringan cloud AWS, bukan biaya data center on-premises.' },
+      { en: 'Third-party SaaS subscriptions on AWS are cloud software charges rather than on-premises facility overhead.', id: 'Langganan SaaS pihak ketiga di AWS adalah biaya software cloud, bukan beban fasilitas on-premises.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['on-premises server quote', 'penawaran server on-premises', 'Fokus biaya tersembunyi data center fisik'],
-      ['Total Cost of Ownership (TCO)', 'total biaya kepemilikan', 'Harus hitung listrik, cooling, ruang, keamanan fisik, maintenance']
+      ['on-premises Total Cost of Ownership (TCO)', 'Total Cost of Ownership (TCO) on-premises', 'Harus menghitung seluruh biaya fasilitas di luar harga server'],
+      ['facility expenses', 'biaya fasilitas', 'Listrik, pendingin, sewa ruang, dan perawatan']
     ],
     tip: {
-      en: 'On-prem hidden TCO = power + cooling + real estate + physical security + maintenance staff',
-      id: 'Biaya tersembunyi on-prem = listrik + pendingin + ruang + keamanan fisik + tenaga perawatan'
+      en: 'On-prem TCO beyond server price = power + cooling + real estate + maintenance',
+      id: 'TCO on-prem di luar harga server = listrik + pendingin + ruang + perawatan'
     }
   },
   {
     id: 'clf-d1-25',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'Why is AWS able to offer lower pay-as-you-go prices over time than most individual enterprises can achieve in their own private data centers?',
-      id: 'Mengapa AWS mampu menawarkan harga pay-as-you-go yang lebih rendah dari waktu ke waktu dibanding kebanyakan perusahaan di data center pribadi mereka sendiri?'
+      en: 'Which cloud economics benefit enables AWS to offer lower pay-as-you-go prices by aggregating usage across millions of customers?',
+      id: 'Manfaat ekonomi cloud mana yang memungkinkan AWS menawarkan harga pay-as-you-go lebih rendah dengan menggabungkan pemakaian jutaan pelanggan?'
     },
     options: [
-      { en: 'Massive economies of scale achieved by aggregating usage from millions of customers', id: 'Economies of scale yang masif berkat penggabungan pemakaian jutaan pelanggan' },
-      { en: 'Because AWS only uses single-tenant physical servers for every customer', id: 'Karena AWS hanya memakai server fisik single-tenant untuk setiap pelanggan' },
-      { en: 'Because AWS eliminates all data encryption overhead by default', id: 'Karena AWS menghapus seluruh enkripsi data secara default' },
-      { en: 'Because customers are prohibited from scaling resources down', id: 'Karena pelanggan dilarang menurunkan skala resource' }
+      { en: 'Economies of scale', id: 'Economies of scale' },
+      { en: 'Dedicated physical tenancy', id: 'Dedicated physical tenancy' },
+      { en: 'Global edge distribution', id: 'Global edge distribution' },
+      { en: 'Automated workload scaling', id: 'Automated workload scaling' }
     ],
     answer: 0,
     why: {
-      en: 'By aggregating demand from millions of customers worldwide, AWS achieves massive economies of scale in hardware purchasing and operations, translating into lower variable prices for customers.',
-      id: 'Dengan menggabungkan kebutuhan jutaan pelanggan di seluruh dunia, AWS mencapai economies of scale besar-besaran dalam pengadaan hardware dan operasional sehingga harga per unit jauh lebih rendah.'
+      en: 'By aggregating demand from millions of customers worldwide, AWS achieves massive economies of scale in hardware purchasing and operations, translating into lower pay-as-you-go prices.',
+      id: 'Dengan menggabungkan kebutuhan jutaan pelanggan di seluruh dunia, AWS mencapai economies of scale besar-besaran dalam pengadaan hardware dan operasional sehingga harga pay-as-you-go lebih rendah.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Most AWS services use multi-tenant shared infrastructure to maximize efficiency; single-tenant hosts are optional and cost more.', id: 'Sebagian besar layanan AWS memakai infrastruktur multi-tenant agar efisien; host single-tenant bersifat opsional dan lebih mahal.' },
-      { en: 'AWS strongly supports and defaults to encryption (for example, S3 default encryption) and never disables security to cut costs.', id: 'AWS mendukung dan mengaktifkan enkripsi secara luas (mis. enkripsi default S3), bukan mematikan keamanan demi murah.' },
-      { en: 'Elasticity explicitly allows customers to scale down or terminate resources anytime to save money.', id: 'Elasticity justru memungkinkan pelanggan mengecilkan atau mematikan resource kapan saja demi hemat.' }
+      { en: 'Dedicated physical tenancy isolates hardware for one customer and typically costs more than shared multi-tenant infrastructure.', id: 'Dedicated physical tenancy mengisolasi hardware untuk satu pelanggan dan biasanya lebih mahal daripada infrastruktur bersama.' },
+      { en: 'Global edge distribution lowers content delivery latency for end users rather than reducing unit pricing via aggregate customer volume.', id: 'Distribusi edge global menurunkan latensi pengiriman konten, bukan menurunkan harga satuan lewat skala pemakaian jutaan pelanggan.' },
+      { en: 'Automated workload scaling matches capacity to traffic changes rather than explaining AWS platform-wide unit price reductions.', id: 'Penskalaan otomatis menyesuaikan kapasitas dengan traffic, bukan menjelaskan penurunan harga satuan dari skala platform AWS.' }
     ],
     keywords: [
       ['lower pay-as-you-go prices', 'harga pay-as-you-go lebih rendah', 'Hasil dari skala ekonomi'],
-      ['own private data centers', 'data center pribadi', 'Kalah skala dibanding jutaan pelanggan AWS → economies of scale']
+      ['aggregating usage across millions of customers', 'menggabungkan pemakaian jutaan pelanggan', 'Definisi Economies of scale']
     ],
     tip: {
-      en: 'Millions of customers aggregated → lower unit costs = Economies of scale',
-      id: 'Gabungan jutaan pelanggan → biaya satuan turun = Economies of scale'
+      en: 'Millions of customers aggregated -> lower unit costs = Economies of scale',
+      id: 'Gabungan jutaan pelanggan -> biaya satuan turun = Economies of scale'
     }
   },
   {
     id: 'clf-d1-26',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html',
     q: {
-      en: 'An operations team replaces manual server setup checklists with automated AWS CloudFormation templates and scheduled AWS Systems Manager patching. What is a primary cloud economics benefit of this automation?',
-      id: 'Sebuah tim operasi mengganti daftar periksa setup server manual dengan template AWS CloudFormation otomatis dan patching terjadwal AWS Systems Manager. Apa manfaat utama ekonomi cloud dari otomatisasi ini?'
+      en: 'A team replaces manual server setup with automated AWS CloudFormation templates. What is a primary operational and economic benefit of this automation?',
+      id: 'Sebuah tim mengganti konfigurasi server manual dengan template AWS CloudFormation otomatis. Apa manfaat operasional dan ekonomi utama dari otomatisasi ini?'
     },
     options: [
-      { en: 'It removes the need for AWS IAM permissions', id: 'Menghilangkan kebutuhan izin AWS IAM' },
-      { en: 'It reduces human error, lowers labor costs, and enables repeatable, faster deployments', id: 'Mengurangi human error, menekan biaya tenaga kerja, dan memungkinkan deployment berulang lebih cepat' },
-      { en: 'It automatically converts all On-Demand instances into Spot Instances', id: 'Otomatis mengubah semua instance On-Demand menjadi Spot Instances' },
-      { en: 'It makes outbound internet data transfer free of charge', id: 'Membuat transfer data keluar ke internet menjadi gratis' }
+      { en: 'Eliminating IAM permissions for deployments', id: 'Menghilangkan kebutuhan izin IAM untuk deployment' },
+      { en: 'Reducing human error and repetitive labor', id: 'Mengurangi human error dan pekerjaan manual berulang' },
+      { en: 'Removing charges for outbound data transfer', id: 'Menghapus biaya transfer data keluar ke internet' },
+      { en: 'Converting On-Demand instances to Spot pricing', id: 'Mengubah instance On-Demand menjadi harga Spot' }
     ],
     answer: 1,
     why: {
-      en: 'Automation lowers operational labor costs, minimizes costly configuration mistakes (human error), and lets teams repeat consistent deployments quickly across environments.',
-      id: 'Otomatisasi menekan biaya kerja manual, meminimalkan kesalahan konfigurasi yang mahal (human error), dan membuat deployment konsisten bisa diulang dengan cepat.'
+      en: 'Automating infrastructure provisioning with AWS CloudFormation templates reduces costly configuration mistakes (human error), lowers manual labor costs, and enables fast, repeatable deployments.',
+      id: 'Mengotomatiskan penyediaan infrastruktur dengan template AWS CloudFormation mengurangi kesalahan konfigurasi manual (human error), menekan biaya tenaga kerja, dan memungkinkan deployment berulang yang cepat.'
     },
     wrong: [
-      { en: 'Automated tools like CloudFormation and Systems Manager still operate strictly under IAM permissions.', id: 'Alat otomatis seperti CloudFormation dan Systems Manager tetap berjalan mengikuti izin IAM.' },
+      { en: 'Automated tools like AWS CloudFormation still operate strictly under IAM permissions.', id: 'Alat otomatis seperti AWS CloudFormation tetap berjalan mengikuti izin IAM.' },
       { en: '', id: '' },
-      { en: 'CloudFormation deploys whatever pricing model you specify; it does not silently switch On-Demand to Spot.', id: 'CloudFormation men-deploy model harga sesuai template, tidak diam-diam mengubah On-Demand menjadi Spot.' },
-      { en: 'Outbound data transfer to the internet remains billed according to AWS data transfer pricing.', id: 'Transfer data keluar ke internet tetap dikenakan biaya sesuai tarif data transfer AWS.' }
+      { en: 'Outbound data transfer to the internet remains billed according to AWS data transfer pricing.', id: 'Transfer data keluar ke internet tetap dikenakan biaya sesuai tarif data transfer AWS.' },
+      { en: 'CloudFormation deploys whatever pricing model you specify; it does not automatically convert On-Demand to Spot.', id: 'CloudFormation men-deploy model harga sesuai template, tidak otomatis mengubah On-Demand menjadi Spot.' }
     ],
     keywords: [
-      ['replaces manual server setup', 'ganti setup manual', 'Manfaat otomatisasi'],
-      ['benefit of this automation', 'manfaat otomatisasi', 'Lebih sedikit error, hemat tenaga, deployment cepat & repeatable']
+      ['replaces manual server setup', 'mengganti konfigurasi server manual', 'Manfaat otomatisasi infrastruktur'],
+      ['AWS CloudFormation templates', 'template AWS CloudFormation', 'Mengurangi human error & kerja manual berulang']
     ],
     tip: {
-      en: 'Automation in cloud economics → less human error + lower labor cost + repeatable speed',
-      id: 'Otomatisasi di ekonomi cloud → minim error + hemat tenaga + cepat & repeatable'
+      en: 'Automation with CloudFormation -> less human error + lower labor cost + repeatable speed',
+      id: 'Otomatisasi dengan CloudFormation -> minim error + hemat tenaga + cepat & repeatable'
     }
   },
 
@@ -3705,19 +3730,19 @@ window.CLF_QUESTIONS = [
     task: '1.1',
     source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html',
     q: {
-      en: 'A product engineering team creates new test environments in minutes to run short experiments and discards them immediately afterward without waiting for hardware procurement. Which advantage of cloud computing does this illustrate BEST?',
-      id: 'Sebuah tim produk membuat environment pengujian baru dalam hitungan menit untuk eksperimen singkat lalu langsung menghapusnya tanpa menunggu proses pengadaan hardware. Keunggulan cloud computing mana yang PALING tepat digambarkan?'
+      en: 'Which AWS Cloud advantage lets teams create test environments quickly and discard them immediately after short experiments?',
+      id: 'Keunggulan AWS Cloud mana yang memungkinkan tim membuat lingkungan uji dengan cepat dan langsung menghapusnya setelah eksperimen singkat?'
     },
     options: [
-      { en: 'Increased speed and agility', id: 'Increased speed and agility (kecepatan dan kelincahan)' },
-      { en: 'High availability', id: 'High availability (ketersediaan tinggi)' },
-      { en: 'Fault tolerance', id: 'Fault tolerance (toleransi kegagalan)' },
-      { en: 'Data sovereignty', id: 'Data sovereignty (kedaulatan data)' }
+      { en: 'Speed and agility', id: 'Speed and agility' },
+      { en: 'High availability', id: 'High availability' },
+      { en: 'Fault tolerance', id: 'Fault tolerance' },
+      { en: 'Data sovereignty', id: 'Data sovereignty' }
     ],
     answer: 0,
     why: {
-      en: 'Agility (increased speed and agility) means teams can provision IT resources in minutes instead of waiting weeks for hardware procurement, making experimentation fast and low-cost.',
-      id: 'Agility berarti tim bisa menyiapkan resource IT dalam hitungan menit tanpa menunggu berminggu-minggu untuk pengadaan hardware, sehingga eksperimen jauh lebih cepat dan murah.'
+      en: 'Speed and agility means teams can provision IT resources in minutes instead of waiting weeks for hardware procurement, making experimentation fast and low-cost.',
+      id: 'Speed and agility berarti tim bisa menyiapkan resource IT dalam hitungan menit tanpa menunggu berminggu-minggu untuk pengadaan hardware, sehingga eksperimen jauh lebih cepat dan murah.'
     },
     wrong: [
       { en: '', id: '' },
@@ -3726,12 +3751,12 @@ window.CLF_QUESTIONS = [
       { en: 'Data sovereignty governs where data is stored under local laws rather than provisioning speed.', id: 'Data sovereignty mengatur lokasi penyimpanan data sesuai hukum setempat, bukan kecepatan eksperimen.' }
     ],
     keywords: [
-      ['creates new test environments in minutes', 'buat environment tes dalam hitungan menit', 'Cepat mencoba eksperimen = Agility'],
-      ['without waiting for hardware procurement', 'tanpa menunggu pengadaan hardware', 'Keunggulan cloud: speed and agility']
+      ['create test environments quickly', 'buat lingkungan uji dengan cepat', 'Cepat mencoba eksperimen -> Speed and agility'],
+      ['short experiments', 'eksperimen singkat', 'Keunggulan cloud: speed and agility']
     ],
     tip: {
-      en: 'Provision and discard test environments in minutes without procurement wait -> Agility',
-      id: 'Buat dan hapus environment tes dalam menit tanpa tunggu beli server -> Agility'
+      en: 'Provision and discard test environments quickly -> Speed and agility',
+      id: 'Buat dan hapus lingkungan uji dengan cepat -> Speed and agility'
     }
   },
   {
@@ -3740,8 +3765,8 @@ window.CLF_QUESTIONS = [
     task: '1.2',
     source: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-design-principles.html',
     q: {
-      en: 'An operations team reduces deployment risk by shipping small, reversible changes regularly and updating its operational runbooks after every review. Which AWS Well-Architected Framework pillar aligns BEST with these practices?',
-      id: 'Sebuah tim operasional menurunkan risiko deployment dengan merilis perubahan kecil yang mudah dibatalkan secara rutin serta memperbarui runbook operasional setelah tiap evaluasi. Pilar AWS Well-Architected Framework mana yang PALING sesuai?'
+      en: 'Which AWS Well-Architected Framework pillar recommends anticipating failure through game days and refining runbooks after every incident?',
+      id: 'Pilar AWS Well-Architected Framework mana yang menganjurkan antisipasi kegagalan melalui game day dan penyempurnaan runbook setelah setiap insiden?'
     },
     options: [
       { en: 'Sustainability', id: 'Sustainability' },
@@ -3751,22 +3776,22 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'The Operational Excellence pillar includes making frequent, small, reversible changes and refining operations procedures (runbooks) frequently so teams learn and lower release risk.',
-      id: 'Pilar Operational Excellence mencakup prinsip perubahan kecil yang rutin dan mudah dibatalkan (small, reversible changes) serta rutin menyempurnakan runbook operasional.'
+      en: 'The Operational Excellence pillar recommends anticipating failure (such as running game days), learning from all operational events, and refining runbooks regularly.',
+      id: 'Pilar Operational Excellence menganjurkan antisipasi kegagalan (seperti menjalankan game day), belajar dari setiap kejadian operasional, dan menyempurnakan runbook secara rutin.'
     },
     wrong: [
       { en: 'Sustainability focuses on minimizing environmental impact and energy usage of cloud workloads.', id: 'Sustainability fokus mengurangi dampak lingkungan dan konsumsi energi workload cloud.' },
       { en: '', id: '' },
-      { en: 'Cost Optimization focuses on avoiding unnecessary spend and matching capacity to business value.', id: 'Cost Optimization fokus menghindari pemborosan biaya, bukan cara aman merilis perubahan dan runbook.' },
+      { en: 'Cost Optimization focuses on avoiding unnecessary spend and matching capacity to business value.', id: 'Cost Optimization fokus menghindari pemborosan biaya, bukan cara melatih kesiapan insiden dan runbook.' },
       { en: 'Performance Efficiency focuses on selecting the right compute, storage, and database resources for speed.', id: 'Performance Efficiency fokus memilih resource yang tepat demi kinerja optimal.' }
     ],
     keywords: [
-      ['small, reversible changes', 'perubahan kecil mudah dibatalkan', 'Prinsip utama Operational Excellence'],
-      ['operational runbooks', 'runbook operasional', 'Menyempurnakan prosedur operasi = Operational Excellence']
+      ['anticipating failure through game days', 'antisipasi kegagalan melalui game day', 'Prinsip utama Operational Excellence'],
+      ['refining runbooks after every incident', 'penyempurnaan runbook setelah insiden', 'Belajar dari insiden -> Operational Excellence']
     ],
     tip: {
-      en: 'Frequent small reversible changes + continually refined runbooks -> Operational Excellence',
-      id: 'Perubahan kecil mudah dibatalkan + perbaikan runbook rutin -> Operational Excellence'
+      en: 'Anticipate failure (game days) + continually refine runbooks -> Operational Excellence',
+      id: 'Antisipasi kegagalan (game day) + perbaikan runbook rutin -> Operational Excellence'
     }
   },
   {
@@ -3775,8 +3800,8 @@ window.CLF_QUESTIONS = [
     task: '1.3',
     source: 'https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html',
     q: {
-      en: 'During a cloud migration guided by the AWS Cloud Adoption Framework (AWS CAF), one workstream closes staff cloud skills gaps through training while another builds a standardized multi-account landing environment and CI/CD pipelines. Which pair of AWS CAF perspectives covers these two workstreams?',
-      id: 'Dalam migrasi cloud memakai AWS Cloud Adoption Framework (AWS CAF), satu tim menutup kesenjangan keahlian staf lewat pelatihan sementara tim lain membangun landing environment multi-akun standar dan pipeline CI/CD. Pasangan perspektif AWS CAF mana yang mencakup kedua tim ini?'
+      en: 'In an AWS CAF migration, one team trains staff on cloud skills while another builds a standardized multi-account landing environment. Which AWS CAF perspectives cover these two workstreams?',
+      id: 'Dalam migrasi AWS CAF, satu tim melatih staf tentang keterampilan cloud sementara tim lain membangun landing environment multi-akun yang terstandar. Perspektif AWS CAF mana yang mencakup kedua pekerjaan ini?'
     },
     options: [
       { en: 'Business and Governance', id: 'Business dan Governance' },
@@ -3786,8 +3811,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'The People perspective focuses on workforce readiness, culture, and closing skills gaps, while the Platform perspective builds the enterprise-grade technical foundation such as multi-account landing zones and delivery pipelines.',
-      id: 'Perspektif People fokus pada kesiapan SDM, budaya, dan pelatihan, sedangkan perspektif Platform membangun fondasi teknis seperti landing environment dan pipeline delivery.'
+      en: 'The People perspective focuses on workforce readiness, culture, and closing skills gaps, while the Platform perspective builds the enterprise-grade technical foundation such as multi-account landing zones.',
+      id: 'Perspektif People fokus pada kesiapan SDM, budaya, dan pelatihan, sedangkan perspektif Platform membangun fondasi teknis seperti landing environment multi-akun.'
     },
     wrong: [
       { en: 'Business aligns cloud investments with business value and Governance orchestrates compliance, risk, and financial controls.', id: 'Business menyelaraskan nilai bisnis dan Governance mengatur tata kelola, risiko, serta kontrol keuangan.' },
@@ -3796,8 +3821,8 @@ window.CLF_QUESTIONS = [
       { en: 'Business and Operations do not cover workforce skills development or platform architecture foundations.', id: 'Business dan Operations tidak mencakup pengembangan keahlian SDM maupun pembangunan fondasi teknis.' }
     ],
     keywords: [
-      ['closes staff cloud skills gaps', 'menutup kesenjangan keahlian staf', 'Pelatihan dan SDM = People perspective'],
-      ['standardized multi-account landing environment', 'landing environment standar', 'Fondasi teknis = Platform perspective']
+      ['trains staff on cloud skills', 'melatih staf tentang keterampilan cloud', 'Pelatihan dan SDM -> People perspective'],
+      ['standardized multi-account landing environment', 'landing environment multi-akun terstandar', 'Fondasi teknis -> Platform perspective']
     ],
     tip: {
       en: 'CAF skills/training -> People | Technical landing foundation -> Platform',
@@ -3810,33 +3835,33 @@ window.CLF_QUESTIONS = [
     task: '1.3',
     source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
     q: {
-      en: 'During portfolio discovery, a migration team finds an obsolete internal application with zero active users and a second legacy application that must remain on premises until its vendor license expires next year. Which 7 Rs migration strategy pairing applies to these two applications?',
-      id: 'Saat inventarisasi aplikasi, tim migrasi menemukan satu aplikasi lama yang sudah tidak punya pengguna aktif, dan aplikasi legacy kedua yang harus tetap di on-premises sampai lisensi vendor habis tahun depan. Pasangan strategi migrasi 7 Rs mana yang tepat untuk kedua aplikasi itu?'
+      en: 'Which migration strategy involves re-architecting an application using cloud-native features to add new capabilities and improve agility?',
+      id: 'Strategi migrasi mana yang melibatkan perancangan ulang arsitektur aplikasi menggunakan fitur cloud-native untuk menambah kapabilitas baru dan meningkatkan kelincahan?'
     },
     options: [
-      { en: 'Unused app -> Rehost; license-constrained app -> Repurchase immediately', id: 'Aplikasi mati -> Rehost; aplikasi terikat lisensi -> Repurchase sekarang' },
-      { en: 'Unused app -> Refactor; license-constrained app -> Retire immediately', id: 'Aplikasi mati -> Refactor; aplikasi terikat lisensi -> Retire sekarang' },
-      { en: 'Unused app -> Retain; license-constrained app -> Replatform', id: 'Aplikasi mati -> Retain; aplikasi terikat lisensi -> Replatform' },
-      { en: 'Unused app -> Retire; license-constrained app -> Retain', id: 'Aplikasi mati -> Retire; aplikasi terikat lisensi -> Retain' }
+      { en: 'Rehost', id: 'Rehost' },
+      { en: 'Relocate', id: 'Relocate' },
+      { en: 'Retain', id: 'Retain' },
+      { en: 'Refactor', id: 'Refactor' }
     ],
     answer: 3,
     why: {
-      en: 'Retire decommissions applications that are no longer needed, saving cost and reducing surface area. Retain keeps an application in its source environment for now when constraints such as licensing make migration premature.',
-      id: 'Retire menonaktifkan aplikasi yang tidak dipakai lagi, sedangkan Retain menunda migrasi dan mempertahankan aplikasi di tempat asal sementara waktu misalnya karena kendala lisensi.'
+      en: 'Refactor (or re-architect) redesigns and modifies an application using cloud-native features such as microservices or serverless to add features, improve scaling, or boost agility.',
+      id: 'Refactor (re-architect) merancang ulang dan memodifikasi aplikasi memakai fitur cloud-native seperti microservices atau serverless untuk menambah fitur, meningkatkan skala, atau mempercepat kelincahan.'
     },
     wrong: [
-      { en: 'Rehosting an unused application wastes money migrating dead workloads, and repurchasing now violates the active license constraint.', id: 'Me-rehost aplikasi tanpa pengguna hanya membuang biaya, dan langsung repurchase menabrak kendala lisensi.' },
-      { en: 'Refactoring a dead app wastes engineering effort, and retiring an active app before its license expires breaks business continuity.', id: 'Me-refactor aplikasi mati buang waktu, dan langsung mematikan aplikasi yang masih terikat lisensi merusak operasi.' },
-      { en: 'Retaining an unused app keeps unnecessary maintenance costs instead of decommissioning it.', id: 'Menahan aplikasi tanpa pengguna tetap menimbulkan biaya perawatan, padahal seharusnya di-retire.' },
+      { en: 'Rehost moves an application to the cloud as-is without modifying its code or architecture.', id: 'Rehost memindahkan aplikasi apa adanya ke cloud tanpa mengubah kode atau arsitekturnya.' },
+      { en: 'Relocate moves workloads at the hypervisor level without rewriting or redesigning applications.', id: 'Relocate memindahkan beban kerja di level hypervisor tanpa menulis atau merancang ulang aplikasi.' },
+      { en: 'Retain keeps an application in its source environment for now rather than redesigning it for the cloud.', id: 'Retain mempertahankan aplikasi di lingkungan asal untuk sementara waktu, bukan merancangnya ulang untuk cloud.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['zero active users', 'tidak punya pengguna aktif', 'Aplikasi tidak terpakai -> Retire'],
-      ['remain on premises until its vendor license expires', 'tetap on-premises sampai lisensi habis', 'Migrasi ditunda -> Retain']
+      ['re-architecting an application', 'perancangan ulang arsitektur aplikasi', 'Definisi utama Refactor'],
+      ['cloud-native features', 'fitur cloud-native', 'Merombak aplikasi menjadi cloud-native -> Refactor']
     ],
     tip: {
-      en: 'Unused app -> Retire (decommission) | Wait for license/constraint -> Retain (revisit later)',
-      id: 'Aplikasi mati -> Retire | Tunda migrasi karena lisensi/kendala -> Retain'
+      en: 'Re-architect and rewrite using cloud-native features -> Refactor',
+      id: 'Rancang ulang dan ubah kode menjadi cloud-native -> Refactor'
     }
   },
   {
@@ -3845,8 +3870,8 @@ window.CLF_QUESTIONS = [
     task: '1.3',
     source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html',
     q: {
-      en: 'An enterprise moves an entire on-premises virtualization platform and its hosted virtual machines to AWS at the hypervisor level without rewriting the guest applications or buying new hardware. Which of the 7 Rs migration strategies is this?',
-      id: 'Sebuah perusahaan memindahkan seluruh platform virtualisasi on-premises beserta VM di dalamnya ke AWS di level hypervisor tanpa menulis ulang aplikasi guest atau membeli hardware baru. Strategi migrasi 7 Rs mana yang dimaksud?'
+      en: 'Which 7 Rs migration strategy moves an on-premises virtualization platform to AWS at the hypervisor level without rewriting applications?',
+      id: 'Strategi migrasi 7 Rs mana yang memindahkan platform virtualisasi on-premises ke AWS pada level hypervisor tanpa menulis ulang aplikasi?'
     },
     options: [
       { en: 'Relocate', id: 'Relocate' },
@@ -3857,7 +3882,7 @@ window.CLF_QUESTIONS = [
     answer: 0,
     why: {
       en: 'Relocate (hypervisor-level lift and shift) moves infrastructure or a virtualization platform to the cloud without rewriting applications, modifying existing operations, or purchasing new hardware.',
-      id: 'Relocate memindahkan seluruh platform virtualisasi di level hypervisor ke cloud sekaligus tanpa menulis ulang aplikasi guest atau membeli hardware baru.'
+      id: 'Relocate memindahkan seluruh platform virtualisasi di level hypervisor ke cloud sekaligus tanpa menulis ulang aplikasi atau membeli hardware baru.'
     },
     wrong: [
       { en: '', id: '' },
@@ -3866,8 +3891,8 @@ window.CLF_QUESTIONS = [
       { en: 'Retire turns off applications that are no longer useful instead of migrating them.', id: 'Retire mematikan aplikasi yang tidak dibutuhkan lagi, bukan memindahkannya.' }
     ],
     keywords: [
-      ['entire on-premises virtualization platform', 'seluruh platform virtualisasi on-premises', 'Pindah platform virtualisasi sekaligus = Relocate'],
-      ['without rewriting the guest applications', 'tanpa menulis ulang aplikasi guest', 'Ciri khas Relocate di level hypervisor']
+      ['on-premises virtualization platform', 'platform virtualisasi on-premises', 'Pindah platform virtualisasi sekaligus -> Relocate'],
+      ['hypervisor level without rewriting', 'level hypervisor tanpa menulis ulang', 'Ciri khas Relocate']
     ],
     tip: {
       en: 'Move an entire virtualization platform at hypervisor level without rewriting apps -> Relocate',
@@ -4489,7 +4514,7 @@ window.CLF_QUESTIONS = [
       { en: 'Retire the application that has no users', id: 'Retire aplikasi yang sudah tidak memiliki pengguna' },
       { en: 'Rehost the unused application onto Amazon EC2', id: 'Rehost aplikasi yang tidak terpakai ke Amazon EC2' },
       { en: 'Refactor the unused application for cloud-native code', id: 'Refactor aplikasi yang tidak terpakai menjadi cloud-native' },
-      { en: 'Retain the application waiting on vendor licensing', id: 'Retain aplikasi yang menunggu masa lisensi vendor' },
+      { en: 'Retain the application until licensing permits', id: 'Retain aplikasi hingga ketentuan lisensi memungkinkan' },
       { en: 'Repurchase the constrained application before license expiry', id: 'Repurchase aplikasi yang terikat lisensi sebelum berakhir' }
     ],
     answer: [0, 3],
