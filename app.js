@@ -415,6 +415,8 @@
     const scoresKey = opts.scoresKey || 'aif_c01_scores';
     const langKey = opts.langKey || 'aif_c01_lang';
     const domainSel = opts.domainSel;
+    const taskSel = opts.taskSel || null;
+    const domainsMeta = Array.isArray(opts.domainsMeta) ? opts.domainsMeta : [];
     const countSel = opts.countSel;
     const genBtn = opts.genBtn;
     const langEnBtn = opts.langEnBtn;
@@ -423,16 +425,51 @@
     const scoresEl = opts.scoresEl;
     const bankNote = opts.bankNote;
 
-    if (!domainSel || !countSel || !genBtn || !stage) return;
+    if (!domainSel || !countSel || !genBtn || !stage) return null;
 
     const domainShort = { all: 'Semua' };
     const scoreKeysOrder = ['all'];
     const byDom = {};
+    const byTask = Object.create(null);
     domainNums.forEach(function (n) {
       domainShort[n] = isStudy ? ('Bab ' + n) : ('D' + n);
       scoreKeysOrder.push(String(n));
       byDom[n] = 0;
     });
+    bank.forEach(function (q) {
+      if (q && q.task) {
+        byTask[q.task] = (byTask[q.task] || 0) + 1;
+      }
+    });
+
+    function buildTaskOptions(domVal, selectedTask) {
+      if (!taskSel) return;
+      const allTasks = [];
+      domainsMeta.forEach(function (d) {
+        if (domVal !== 'all' && String(d.n) !== String(domVal)) return;
+        (Array.isArray(d.tasks) ? d.tasks : []).forEach(function (t) {
+          allTasks.push({ code: t.c, title: t.t, dom: d.n });
+        });
+      });
+      let html = '<option value="all">' + (domVal === 'all' ? 'Semua topik' : ('Semua topik Bab ' + esc(domVal))) + '</option>';
+      allTasks.forEach(function (t) {
+        const cnt = byTask[t.code] || 0;
+        html += '<option value="' + esc(t.code) + '">' + esc(t.code) + ' · ' + esc(t.title) + ' (' + cnt + ')</option>';
+      });
+      taskSel.innerHTML = html;
+      if (selectedTask && allTasks.some(function (t) { return t.code === selectedTask; })) {
+        taskSel.value = selectedTask;
+      } else {
+        taskSel.value = 'all';
+      }
+    }
+
+    if (taskSel) {
+      buildTaskOptions(domainSel.value, 'all');
+      domainSel.addEventListener('change', function () {
+        buildTaskOptions(domainSel.value, 'all');
+      });
+    }
 
     function loadScores() {
       const raw = storageGet(scoresKey);
@@ -481,6 +518,7 @@
       lang: loadSavedLang(), // 'en' | 'id'
       peekId: false,         // show Indonesian translation below English question
       domainFilter: 'all',
+      taskFilter: 'all',
       isRetryMissed: false,
       items: [],
       optionOrders: [],      // per-item option index order (stable across EN/ID switch)
@@ -549,18 +587,35 @@
         }).join('');
     }
 
+    function orderUnseenFirst(pool) {
+      if (typeof opts.getAttemptedIds !== 'function') return shuffle(pool);
+      const seenSet = opts.getAttemptedIds() || {};
+      const unseen = [];
+      const seen = [];
+      pool.forEach(function (q) {
+        if (q && q.id && seenSet[q.id]) seen.push(q);
+        else unseen.push(q);
+      });
+      return shuffle(unseen).concat(shuffle(seen));
+    }
+
     function startQuiz(customItems, isRetry, focusStem) {
       const domVal = domainSel.value;
+      const taskVal = taskSel ? taskSel.value : 'all';
       const countVal = countSel.value;
       let pool;
 
       if (Array.isArray(customItems) && customItems.length) {
         pool = shuffle(customItems);
       } else {
-        pool = domVal === 'all'
-          ? bank.slice()
-          : bank.filter(function (q) { return String(q.domain) === domVal; });
-        pool = shuffle(pool);
+        pool = bank.slice();
+        if (domVal !== 'all') {
+          pool = pool.filter(function (q) { return String(q.domain) === domVal; });
+        }
+        if (taskVal && taskVal !== 'all') {
+          pool = pool.filter(function (q) { return q.task === taskVal; });
+        }
+        pool = isStudy ? orderUnseenFirst(pool) : shuffle(pool);
         if (countVal !== 'all') {
           const n = parseInt(countVal, 10);
           if (n > 0 && n < pool.length) pool = pool.slice(0, n);
@@ -573,6 +628,7 @@
       }
 
       state.domainFilter = domVal;
+      state.taskFilter = taskVal || 'all';
       state.isRetryMissed = Boolean(isRetry);
       state.items = pool;
       state.optionOrders = pool.map(function (it) {
@@ -948,7 +1004,7 @@
 
     function finishQuiz() {
       const score = getScoreSoFar();
-      if (!state.isRetryMissed) {
+      if (!state.isRetryMissed && (!state.taskFilter || state.taskFilter === 'all')) {
         saveScore(state.domainFilter, score.correct, state.items.length);
         renderScores();
       }
@@ -1061,6 +1117,34 @@
 
     renderScores();
     renderIdle();
+
+    return {
+      practiceTask: function (taskCode, focusStem) {
+        const code = String(taskCode || '').trim();
+        if (!code) return;
+        const domPart = code.split('.')[0];
+        if (domPart && Array.from(domainSel.options).some(function (o) { return o.value === domPart; })) {
+          domainSel.value = domPart;
+        } else {
+          domainSel.value = 'all';
+        }
+        if (taskSel) {
+          buildTaskOptions(domainSel.value, code);
+        }
+        if (Array.from(countSel.options).some(function (o) { return o.value === 'all'; })) {
+          countSel.value = 'all';
+        }
+        startQuiz(null, false, Boolean(focusStem));
+      },
+      refreshScores: renderScores,
+      resetView: function () {
+        state.phase = 'idle';
+        state.items = [];
+        state.answers = [];
+        renderScores();
+        renderIdle();
+      }
+    };
   }
 
   /* =========================================================
@@ -1358,13 +1442,17 @@
     const base = (qIdx === -1 ? clean : clean.slice(0, qIdx)).trim();
     const qs = qIdx === -1 ? '' : clean.slice(qIdx + 1);
     let query = '';
+    let taskParam = '';
     if (qs) {
       try {
         const params = new URLSearchParams(qs);
         query = params.get('q') || '';
+        taskParam = params.get('task') || '';
       } catch (e) {
         const m = qs.match(/(?:^|&)q=([^&]*)/);
         if (m) query = decodeURIComponent(m[1].replace(/\+/g, ' '));
+        const mt = qs.match(/(?:^|&)task=([^&]*)/);
+        if (mt) taskParam = decodeURIComponent(mt[1].replace(/\+/g, ' '));
       }
     }
 
@@ -1386,7 +1474,7 @@
       }
     }
     if (/^(?:[a-z]+-)?latihan$/i.test(base)) {
-      return { view: 'latihan', babNum: null, taskCode: null, query: '' };
+      return { view: 'latihan', babNum: null, taskCode: taskParam || null, query: '' };
     }
     if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
       return { view: 'layanan', babNum: null, taskCode: null, query: query };
@@ -1790,6 +1878,12 @@
                   domOpts +
                 '</select>' +
               '</div>' +
+              '<div class="q-field">' +
+                '<label for="' + prefix + 'quiz-task">Topik</label>' +
+                '<select class="q-select" id="' + prefix + 'quiz-task">' +
+                  '<option value="all">Semua topik</option>' +
+                '</select>' +
+              '</div>' +
               '<div class="q-field small">' +
                 '<label for="' + prefix + 'quiz-count">Jumlah soal</label>' +
                 '<select class="q-select" id="' + prefix + 'quiz-count">' +
@@ -1882,23 +1976,38 @@
         '</main>' +
       '</div>';
 
+    const studyKey = track.studyKey || (track.key + '_study_v1');
+
     // Wire Quiz
+    let quizCtrl = null;
     if (questions.length > 0) {
-      initQuiz({
+      quizCtrl = initQuiz({
         bank: questions,
         domainNums: domains.map(function (d) { return d.n; }),
+        domainsMeta: domains,
         idPrefix: prefix,
         isStudy: true,
         scoresKey: track.scoresKey || (track.key + '_scores'),
         langKey: track.langKey || (track.key + '_lang'),
         domainSel: document.getElementById(prefix + 'quiz-domain'),
+        taskSel: document.getElementById(prefix + 'quiz-task'),
         countSel: document.getElementById(prefix + 'quiz-count'),
         genBtn: document.getElementById(prefix + 'quiz-generate'),
         langEnBtn: document.getElementById(prefix + 'quiz-lang-en'),
         langIdBtn: document.getElementById(prefix + 'quiz-lang-id'),
         stage: document.getElementById(prefix + 'quiz-stage'),
         scoresEl: document.getElementById(prefix + 'quiz-scores'),
-        bankNote: document.getElementById(prefix + 'quiz-bank-count')
+        bankNote: document.getElementById(prefix + 'quiz-bank-count'),
+        getAttemptedIds: function () {
+          if (!window.StudyStorage) return {};
+          const st = window.StudyStorage.load(studyKey, data.code);
+          return (st && st.attempts) || {};
+        },
+        onAnswer: function (item, isCorrect, isRetry) {
+          if (window.StudyStorage && item && item.id) {
+            window.StudyStorage.recordAttempt(studyKey, data.code, item.id, item.task, isCorrect, isRetry, 'quiz');
+          }
+        }
       });
     }
 
@@ -2064,6 +2173,11 @@
         dictCtrl.setQuery(parsed.query || '');
         const clearEl = document.getElementById(prefix + 'q-clear');
         if (clearEl) clearEl.hidden = !(parsed.query && parsed.query.trim());
+      }
+
+      // Handle quiz task deep link (#latihan?task=2.3)
+      if (targetView === 'latihan' && parsed.taskCode && quizCtrl) {
+        quizCtrl.practiceTask(parsed.taskCode, false);
       }
 
       if (scroll) {
