@@ -10,8 +10,8 @@ Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indone
 
 | Ujian | Level | Status | Isi |
 |---|---|---|---|
-| **AWS Certified AI Practitioner (AIF-C01)** | Foundational | ✅ Tersedia | Peta 5 domain, 146 latihan soal EN/ID (134 pilihan ganda + 12 pilih dua), simulasi 90 menit, kartu ulang, beda tipis, kemajuan, mind map, kamus layanan, sumber belajar gratis |
-| **AWS Certified Cloud Practitioner (CLF-C02)** | Foundational | ✅ Tersedia | Peta 4 domain, 140 latihan soal EN/ID (128 pilihan ganda + 12 pilih dua), simulasi 90 menit, kartu ulang, beda tipis, kemajuan, mind map, kamus layanan, sumber belajar gratis |
+| **AWS Certified AI Practitioner (AIF-C01)** | Foundational | ✅ Tersedia | Peta 5 domain, 190 latihan soal EN/ID (174 pilihan ganda + 16 pilih dua), simulasi 90 menit, kartu ulang, beda tipis, kemajuan, mind map, kamus layanan, sumber belajar gratis |
+| **AWS Certified Cloud Practitioner (CLF-C02)** | Foundational | ✅ Tersedia | Peta 4 domain, 162 latihan soal EN/ID (148 pilihan ganda + 14 pilih dua), simulasi 90 menit, kartu ulang, beda tipis, kemajuan, mind map, kamus layanan, sumber belajar gratis |
 | **AWS Certified CloudOps Engineer - Associate (SOA-C03)** | Associate | ✅ Tersedia | Peta 5 domain, 124 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Solutions Architect - Associate (SAA-C03)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
 | **AWS Certified Data Engineer - Associate (DEA-C01)** | Associate | ✅ Tersedia | Peta 4 domain, 136 latihan soal EN/ID, mind map, kamus layanan |
@@ -25,13 +25,17 @@ Ujian lainnya dapat ditambahkan bertahap mengikuti struktur registry.
 
 - **Pilih materi**: setelah login (atau masuk sebagai tamu), pilih ujian yang dikelompokkan berdasarkan level (**Foundational**, **Associate**, **Specialty**, dan **Business** — kelompok khusus profesional bisnis non-teknis tanpa coding atau hands-on AWS, mengikuti panduan resmi AIB-C01 yang tidak menetapkan level Foundational/Associate). Pilihan terakhir diingat, dan bisa diganti kapan saja lewat tombol **Ganti materi**. Data tiap ujian non-AIF dimuat secara *lazy loading* saat pertama kali dibuka agar halaman awal tetap cepat.
 - **Peta domain**: diagram alur antar-domain yang saling nyambung, dengan penjelasan singkat, kata kunci soal, dan layanan AWS terkait untuk setiap topik.
-- **Latihan soal**: soal acak gaya ujian (146 soal AIF-C01, 140 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain (dan per topik untuk AIF & CLF), mendukung pilihan ganda dan soal **Pilih dua** (AIF & CLF), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
+- **Latihan soal**: soal acak gaya ujian (190 soal AIF-C01, 162 soal CLF-C02, 124 soal SOA-C03, 136 soal SAA-C03, 136 soal DEA-C01, 136 soal DVA-C02, 128 soal AIB-C01, 136 soal ANS-C01). Bisa difilter per domain (dan per topik untuk AIF & CLF), mendukung pilihan ganda dan soal **Pilih dua** (AIF & CLF), dan pembahasannya tersedia dalam **EN / ID**: kenapa jawabannya benar, kenapa pilihan lain salah, kata kunci, dan tips. Di akhir ada skor (tersimpan terpisah per ujian) dan opsi mengulang soal yang salah.
 - **Mind map**: ringkasan semua domain dan topik. Cabangnya bisa dibuka dan ditutup.
 - **Kamus layanan AWS**: fungsi tiap layanan dan kata pemicunya di soal. Bisa dicari.
 - **Tema**: Sistem, Terang, atau Gelap.
 - **Login (opsional)**: daftar/masuk dengan email. Data akun disimpan di Google Sheet pribadi pemilik situs, dan password hanya disimpan dalam bentuk hash.
 
 Semua berjalan sebagai file statis (HTML, CSS, JS) di GitHub Pages maupun langsung lewat `file://`, tanpa build step, server, atau API berbayar.
+
+## Gaya soal
+
+Seluruh latihan soal di situs ini merupakan soal orisinal yang ditulis untuk mengikuti gaya, cakupan topik, dan tingkat kesulitan panduan ujian resmi AWS (*exam guide*), bukan soal ujian asli.
 
 ## Tampilan belajar (AIF & CLF)
 
