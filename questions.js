@@ -281,6 +281,7 @@ window.QUESTIONS = [
   },
   {
     id: "d1-09",
+    source: "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
     domain: 1,
     task: "1.2",
     q: {
@@ -290,7 +291,7 @@ window.QUESTIONS = [
     options: [
       { en: "Amazon Rekognition", id: "Amazon Rekognition" },
       { en: "Amazon Textract", id: "Amazon Textract" },
-      { en: "Amazon Kendra", id: "Amazon Kendra" },
+      { en: "Amazon OpenSearch Service", id: "Amazon OpenSearch Service" },
       { en: "Amazon Comprehend", id: "Amazon Comprehend" }
     ],
     answer: 1,
@@ -301,7 +302,7 @@ window.QUESTIONS = [
     wrong: [
       { en: "Amazon Rekognition analyzes images and videos for objects, faces, scenes, and unsafe content rather than structured document forms and tables.", id: "Amazon Rekognition untuk analisis objek/wajah di gambar & video, bukan ekstraksi form dan tabel dokumen." },
       { en: "", id: "" },
-      { en: "Amazon Kendra provides intelligent natural-language enterprise search across repositories, not form/table extraction.", id: "Amazon Kendra adalah mesin pencari enterprise cerdas, bukan ekstraktor form dan tabel." },
+      { en: "OpenSearch Service indexes and searches document content. It needs the form fields and table cells extracted first.", id: "OpenSearch Service mengindeks dan mencari isi dokumen. Kolom formulir dan sel tabel perlu diekstrak dulu." },
       { en: "Amazon Comprehend analyzes plain text for sentiment, entities, and topics after text has already been extracted.", id: "Amazon Comprehend menganalisis teks biasa (sentimen, entitas), bukan mengekstrak tabel dari PDF hasil scan." }
     ],
     keywords: [
@@ -1219,6 +1220,7 @@ window.QUESTIONS = [
   },
   {
     id: "d2-13",
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
     domain: 2,
     task: "2.3",
     q: {
@@ -1227,9 +1229,9 @@ window.QUESTIONS = [
     },
     options: [
       { en: "Amazon Bedrock", id: "Amazon Bedrock" },
-      { en: "Amazon Q Business", id: "Amazon Q Business" },
+      { en: "Amazon Personalize", id: "Amazon Personalize" },
       { en: "Amazon SageMaker AI", id: "Amazon SageMaker AI" },
-      { en: "Amazon Kendra", id: "Amazon Kendra" }
+      { en: "Amazon Rekognition Custom Labels", id: "Amazon Rekognition Custom Labels" }
     ],
     answer: 2,
     why: {
@@ -1238,9 +1240,9 @@ window.QUESTIONS = [
     },
     wrong: [
       { en: "Amazon Bedrock provides serverless API access to managed foundation models rather than full control over custom Docker containers and GPU clusters.", id: "Amazon Bedrock adalah API serverless untuk mengakses FM siap pakai, bukan untuk kontrol penuh container Docker dan cluster GPU." },
-      { en: "Amazon Q Business is a ready-made enterprise assistant for employees, not a custom model training platform.", id: "Amazon Q Business adalah asisten siap pakai untuk karyawan, bukan platform training model custom." },
+      { en: "Personalize trains recommendation models with managed recipes. It does not run arbitrary training scripts in custom containers.", id: "Personalize melatih model rekomendasi dengan resep yang disediakan AWS. Kamu tidak bisa menjalankan skrip training sendiri di container khusus." },
       { en: "", id: "" },
-      { en: "Amazon Kendra is a managed enterprise search service, not a model development environment.", id: "Amazon Kendra adalah layanan pencarian dokumen enterprise, bukan platform melatih model." }
+      { en: "Rekognition Custom Labels trains models to recognize objects or scenes in images. The service manages the training infrastructure and algorithms.", id: "Rekognition Custom Labels melatih model untuk mengenali objek atau adegan di gambar. Layanan ini yang mengatur infrastruktur dan algoritma training." }
     ],
     keywords: [
       ["full control over custom training scripts", "kontrol penuh atas skrip training", "Kontrol penuh = Amazon SageMaker AI"],
@@ -1253,6 +1255,7 @@ window.QUESTIONS = [
   },
   {
     id: "d2-14",
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
     domain: 2,
     task: "2.3",
     q: {
@@ -1260,9 +1263,9 @@ window.QUESTIONS = [
       id: "Seorang data scientist ingin menjelajahi katalog foundation model open-weight pre-trained lalu men-deploy salah satunya ke endpoint khusus di lingkungan Amazon SageMaker AI miliknya dengan langkah setup minimal. Fitur SageMaker mana yang harus dipakai?"
     },
     options: [
-      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
+      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" },
       { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
-      { en: "Amazon SageMaker Model Monitor", id: "Amazon SageMaker Model Monitor" },
+      { en: "Amazon SageMaker Pipelines", id: "Amazon SageMaker Pipelines" },
       { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" }
     ],
     answer: 1,
@@ -1271,9 +1274,9 @@ window.QUESTIONS = [
       id: "Amazon SageMaker JumpStart adalah hub model ML yang menyediakan berbagai model pre-trained dan open-weight siap pakai yang bisa langsung di-deploy ke endpoint SageMaker hanya dengan beberapa klik."
     },
     wrong: [
-      { en: "SageMaker Clarify detects bias and explains feature attributions, rather than serving as a pre-trained model hub.", id: "SageMaker Clarify dipakai untuk deteksi bias dan explainability, bukan katalog model." },
+      { en: "Model Registry catalogs versions of models that a team registers and tracks their approval status. It does not supply a public library of pretrained models.", id: "Model Registry mencatat versi model yang didaftarkan tim dan status persetujuannya. Fitur ini tidak menyediakan katalog publik model siap pakai." },
       { en: "", id: "" },
-      { en: "SageMaker Model Monitor tracks production drift after deployment.", id: "SageMaker Model Monitor memantau drift setelah model berjalan di produksi." },
+      { en: "Pipelines automates steps such as training and deployment. The team still needs to choose a model to deploy.", id: "Pipelines mengotomatiskan langkah seperti training dan deployment. Tim tetap perlu memilih model yang akan dipakai." },
       { en: "SageMaker Model Cards store model documentation and governance details.", id: "SageMaker Model Cards menyimpan dokumentasi tata kelola model." }
     ],
     keywords: [
@@ -3133,6 +3136,7 @@ window.QUESTIONS = [
   },
   {
     id: "d4-09",
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
     domain: 4,
     task: "4.2",
     q: {
@@ -3141,8 +3145,8 @@ window.QUESTIONS = [
     },
     options: [
       { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
-      { en: "Amazon SageMaker Model Monitor", id: "Amazon SageMaker Model Monitor" },
-      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
+      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" },
+      { en: "AWS CloudTrail", id: "AWS CloudTrail" },
       { en: "AWS Artifact", id: "AWS Artifact" }
     ],
     answer: 0,
@@ -3152,8 +3156,8 @@ window.QUESTIONS = [
     },
     wrong: [
       { en: "", id: "" },
-      { en: "SageMaker Model Monitor continuously tracks live endpoints for data and model quality drift, rather than serving as a centralized intended-use and risk documentation record.", id: "SageMaker Model Monitor memantau drift data dan kualitas model di produksi, bukan catatan dokumentasi standar tujuan dan risiko model." },
-      { en: "SageMaker Clarify computes bias metrics and SHAP feature attributions, rather than storing centralized governance records of intended use, training details, and risk ratings.", id: "SageMaker Clarify menghitung metrik bias dan nilai SHAP, bukan repositori dokumentasi tata kelola model." },
+      { en: "Model Registry manages model versions and approvals. A model card can be linked to a version to document intended use and risk.", id: "Model Registry mengelola versi dan persetujuan model. Tim bisa menautkan kartu model ke suatu versi untuk mencatat tujuan penggunaan dan risiko." },
+      { en: "CloudTrail records API activity such as who created an endpoint. Its event history does not document the intended use or risk rating of the model.", id: "CloudTrail mencatat aktivitas API, misalnya siapa yang membuat endpoint. Riwayat ini tidak memuat tujuan penggunaan atau tingkat risiko model." },
       { en: "AWS Artifact provides downloadable AWS infrastructure compliance reports (such as SOC and ISO), not documentation for your own ML models.", id: "AWS Artifact menyediakan laporan kepatuhan resmi milik AWS (SOC, ISO), bukan catatan dokumentasi untuk model ML buatan timmu." }
     ],
     keywords: [
@@ -3691,6 +3695,7 @@ window.QUESTIONS = [
   },
   {
     id: "d5-08",
+    source: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
     domain: 5,
     task: "5.2",
     q: {
@@ -3699,7 +3704,7 @@ window.QUESTIONS = [
     },
     options: [
       { en: "AWS Config", id: "AWS Config" },
-      { en: "AWS Audit Manager", id: "AWS Audit Manager" },
+      { en: "AWS CloudTrail", id: "AWS CloudTrail" },
       { en: "AWS Trusted Advisor", id: "AWS Trusted Advisor" },
       { en: "AWS Artifact", id: "AWS Artifact" }
     ],
@@ -3710,7 +3715,7 @@ window.QUESTIONS = [
     },
     wrong: [
       { en: "AWS Config tracks and evaluates your own AWS resource configuration changes, not downloading AWS SOC/ISO reports.", id: "AWS Config merekam perubahan konfigurasi resource milikmu, bukan tempat unduh laporan SOC/ISO AWS." },
-      { en: "AWS Audit Manager continuously gathers automated audit evidence for your own AWS account usage, rather than providing AWS's downloadable third-party SOC 2 and ISO 27001 certification reports.", id: "AWS Audit Manager mengumpulkan bukti audit dari pemakaian akun AWS milikmu sendiri, bukan portal unduh laporan sertifikasi SOC 2 / ISO 27001 milik AWS." },
+      { en: "CloudTrail records activity in your AWS account for audits. Its logs do not contain third-party certifications of AWS controls.", id: "CloudTrail mencatat aktivitas akun AWS untuk audit. Log ini tidak berisi sertifikasi pihak ketiga atas kontrol AWS." },
       { en: "AWS Trusted Advisor provides automated best-practice checks for cost, security, and performance in your account, not downloadable AWS compliance certificates.", id: "AWS Trusted Advisor memberi rekomendasi best practice untuk akunmu, bukan tempat mengunduh sertifikat kepatuhan resmi AWS." },
       { en: "", id: "" }
     ],

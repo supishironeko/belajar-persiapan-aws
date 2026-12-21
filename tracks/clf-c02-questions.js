@@ -4609,7 +4609,7 @@ window.CLF_QUESTIONS = [
     },
     options: [
       { en: 'AWS Application Migration Service', id: 'AWS Application Migration Service' },
-      { en: 'AWS Migration Hub', id: 'AWS Migration Hub' },
+      { en: 'Migration Evaluator', id: 'Migration Evaluator' },
       { en: 'AWS Storage Gateway', id: 'AWS Storage Gateway' },
       { en: 'AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Schema Conversion Tool (AWS SCT)' }
     ],
@@ -4620,7 +4620,7 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: 'AWS Application Migration Service automates lift-and-shift server rehosting to Amazon EC2 rather than converting database schemas between engines.', id: 'AWS Application Migration Service mengotomatiskan rehost server ke Amazon EC2, bukan mengonversi skema antar engine database.' },
-      { en: 'AWS Migration Hub tracks the progress of migrations across AWS tools rather than converting database schemas or stored procedures.', id: 'AWS Migration Hub melacak progres migrasi lintas alat AWS, bukan mengonversi skema atau stored procedure database.' },
+      { en: 'Migration Evaluator estimates the costs and savings of moving workloads to AWS. It does not convert database code.', id: 'Migration Evaluator memperkirakan biaya dan penghematan saat memindahkan beban kerja ke AWS. Alat ini tidak mengonversi kode database.' },
       { en: 'AWS Storage Gateway connects on-premises applications to AWS cloud storage rather than converting relational database schemas.', id: 'AWS Storage Gateway menghubungkan aplikasi on-premises ke penyimpanan cloud AWS, bukan mengonversi skema database.' },
       { en: '', id: '' }
     ],

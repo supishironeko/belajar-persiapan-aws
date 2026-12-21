@@ -1832,7 +1832,7 @@
         '<header class="study-res-head">' +
           '<p class="study-kicker">Sumber · ' + esc(data.code) + '</p>' +
           '<h1>Sumber belajar gratis</h1>' +
-          '<p class="study-res-note">Semua sumber di sini gratis dan bisa dibuka langsung tanpa login.</p>' +
+          '<p class="study-res-note">Gunakan bagian gratis dari setiap sumber. AWS Skill Builder memerlukan akun gratis.</p>' +
         '</header>' +
         groupsHtml +
       '</div>' +

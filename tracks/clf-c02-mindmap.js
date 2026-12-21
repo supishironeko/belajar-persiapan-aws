@@ -52,7 +52,7 @@ window.CLF_MINDMAP = {
             '7 Rs: Retire, Retain, Rehost, Relocate',
             '7 Rs: Replatform, Repurchase, Refactor',
             'AWS DMS, SCT, AWS Transform MGN, DataSync',
-            'Migration Hub & Snowball (tutup pelanggan baru)'
+            'Migration Hub (pelanggan lama), Snowball Edge (dihentikan)'
           ]
         },
         {
