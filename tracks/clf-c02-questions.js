@@ -4286,7 +4286,7 @@ window.CLF_QUESTIONS = [
     id: 'cq-15',
     domain: 3,
     task: '3.5',
-    source: 'https://aws.amazon.com/global-accelerator/faqs/',
+    source: 'https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html',
     q: {
       en: 'Which AWS networking service provides static public IP addresses and health-based routing over the AWS backbone to the nearest Region?',
       id: 'Layanan jaringan AWS mana yang menyediakan alamat IP publik statis dan routing berbasis health check melalui jaringan backbone AWS ke Region terdekat?'
@@ -4839,7 +4839,7 @@ window.CLF_QUESTIONS = [
     domain: 3,
     task: '3.6',
     select: 2,
-    source: 'https://aws.amazon.com/fsx/windows/',
+    source: 'https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html',
     q: {
       en: 'A team running Microsoft file workloads needs native SMB shared files and centralized recovery protection across multiple AWS storage services. Which AWS services meet these requirements? (Select TWO.)',
       id: 'Sebuah tim yang menjalankan beban kerja file Microsoft membutuhkan file bersama SMB bawaan dan perlindungan pemulihan terpusat lintas beberapa layanan penyimpanan AWS. Layanan AWS mana yang memenuhi syarat ini? (Pilih DUA.)'
