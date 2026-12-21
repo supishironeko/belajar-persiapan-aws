@@ -1,218 +1,224 @@
 /* AWS Certified Data Engineer - Associate (DEA-C01) - Original Bilingual Practice Question Bank */
 window.DEA_QUESTIONS = [
-  // ===================== DOMAIN 1: Data Ingestion and Transformation (46 questions) =====================
+  // ===================== DOMAIN 1: Data Ingestion and Transformation =====================
   {
     id: 'dea-d1-01',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html',
     q: {
-      en: 'An e-commerce platform streams clickstream events at 6 MB/s into an Amazon Kinesis Data Streams stream with 4 provisioned shards. Producers frequently receive ProvisionedThroughputExceededException errors, and CloudWatch shows one shard receiving 80% of all writes. What should a data engineer do to resolve this MOST effectively?',
-      id: 'Sebuah platform e-commerce mengalirkan event clickstream sebesar 6 MB/s ke Amazon Kinesis Data Streams dengan 4 shard provisioned. Produser sering mendapat error ProvisionedThroughputExceededException, dan CloudWatch menunjukkan satu shard menerima 80% dari seluruh tulis. Apa yang harus dilakukan data engineer secara PALING efektif?'
+      en: 'An e-commerce platform streams clickstream events at 6 MB/s into an Amazon Kinesis Data Streams stream configured with 4 provisioned shards. Producers frequently receive ProvisionedThroughputExceededException errors, and Amazon CloudWatch metrics show one shard receiving 80% of all writes. What should a data engineer do to resolve both bottlenecks?',
+      id: 'Sebuah platform e-commerce mengalirkan event clickstream sebesar 6 MB/s ke Amazon Kinesis Data Streams yang memakai 4 shard provisioned. Produser sering mendapat error ProvisionedThroughputExceededException, dan metrik Amazon CloudWatch menunjukkan satu shard menerima 80% dari semua penulisan. Apa yang harus dilakukan data engineer untuk mengatasi kedua hambatan ini?'
     },
     options: [
-      { en: 'Use a higher-cardinality partition key to distribute records evenly across shards, increase shard count (or switch to On-Demand mode), and implement retry with exponential backoff.', id: 'Gunakan partition key berkardinalitas lebih tinggi agar record tersebar merata ke semua shard, tambah jumlah shard (atau pindah ke mode On-Demand), dan terapkan retry dengan exponential backoff.' },
-      { en: 'Enable Kinesis Enhanced Fan-Out on the stream so producers receive dedicated write throughput per shard.', id: 'Aktifkan Kinesis Enhanced Fan-Out di stream agar produser mendapat throughput tulis khusus per shard.' },
-      { en: 'Increase the Kinesis Data Streams retention period from 24 hours to 7 days to buffer incoming bursts.', id: 'Naikkan masa retensi Kinesis Data Streams dari 24 jam menjadi 7 hari untuk menampung lonjakan data masuk.' },
-      { en: 'Place an Amazon CloudFront distribution in front of the Kinesis stream to cache duplicate clickstream records.', id: 'Pasang distribusi Amazon CloudFront di depan Kinesis stream untuk meng-cache record clickstream yang duplikat.' }
+      { en: 'Increase partition key cardinality, scale shard count or enable On-Demand mode, and add retry backoff.', id: 'Naikkan kardinalitas partition key, tambah jumlah shard atau aktifkan mode On-Demand, lalu pasang retry backoff.' },
+      { en: 'Register producers with Kinesis Enhanced Fan-Out and double the consumer batch window on every shard.', id: 'Daftarkan produser ke Kinesis Enhanced Fan-Out lalu gandakan batch window konsumer di setiap shard.' },
+      { en: 'Extend the Kinesis stream data retention period to 7 days and enable server-side encryption with KMS.', id: 'Perpanjang masa retensi data stream Kinesis menjadi 7 hari lalu aktifkan enkripsi sisi server dengan KMS.' },
+      { en: 'Keep the same partition key, switch to Provisioned mode with 2 shards, and enable shard-level metrics.', id: 'Pertahankan partition key yang sama, ubah ke mode Provisioned dengan 2 shard, lalu aktifkan metrik level shard.' }
     ],
     answer: 0,
     why: {
-      en: 'Each provisioned Kinesis shard supports 1 MB/s (or 1,000 records/s) write capacity, so 4 shards (4 MB/s max) cannot sustain 6 MB/s, and an uneven partition key creates a hot shard. Fixing the partition key, scaling shards (or using On-Demand mode), and retrying with exponential backoff directly solve both bottlenecks.',
-      id: 'Tiap shard provisioned Kinesis hanya mendukung 1 MB/s (atau 1.000 record/dtk) untuk tulis, sehingga 4 shard (maks 4 MB/s) tidak cukup untuk 6 MB/s, ditambah partition key tidak merata memicu hot shard. Memperbaiki partition key, menambah shard (atau On-Demand), dan retry exponential backoff menyelesaikan kedua masalah tersebut.'
+      en: 'Each provisioned Kinesis shard supports 1 MB/s or 1,000 records/s of write capacity (with individual records up to 10 MiB), so 4 shards cannot sustain 6 MB/s, and a low-cardinality partition key creates a hot shard. Using a higher-cardinality partition key spreads writes across shards, adding shards or switching to On-Demand mode provides enough aggregate throughput, and exponential backoff handles transient throttling.',
+      id: 'Setiap shard provisioned Kinesis hanya mendukung kapasitas tulis 1 MB/s atau 1.000 record/dtk (ukuran tiap record hingga 10 MiB), sehingga 4 shard tidak cukup untuk 6 MB/s, dan partition key berkardinalitas rendah memicu hot shard. Menaikkan kardinalitas partition key meratakan tulis ke semua shard, menambah shard atau beralih ke mode On-Demand memberi kapasitas total yang cukup, dan exponential backoff menangani throttling sesaat.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Enhanced Fan-Out increases read throughput for consumers (2 MB/s per consumer per shard), not producer write throughput.', id: 'Enhanced Fan-Out hanya meningkatkan throughput baca untuk konsumer (2 MB/s per konsumer/shard), bukan throughput tulis produser.' },
-      { en: 'Retention controls how long records stay replayable after ingestion; it does not raise write throughput limits.', id: 'Retensi hanya mengatur lama penyimpanan record agar bisa diputar ulang, bukan menaikkan batas throughput tulis.' },
-      { en: 'CloudFront caches HTTP content at edge locations and does not buffer or shard Kinesis streaming writes.', id: 'CloudFront adalah CDN HTTP dan tidak menyelesaikan throttling tulis pada shard Kinesis.' }
+      { en: 'Enhanced Fan-Out gives consumers dedicated 2 MB/s read throughput per shard; it does not raise producer write limits or fix a hot shard.', id: 'Enhanced Fan-Out memberi throughput baca khusus 2 MB/s per shard untuk konsumer, bukan menaikkan kapasitas tulis produser atau mengatasi hot shard.' },
+      { en: 'Retention controls how long records stay replayable after ingestion, and KMS handles encryption; neither fixes write throttling or shard skew.', id: 'Retensi hanya mengatur lama penyimpanan record untuk replay dan KMS untuk enkripsi; keduanya tidak mengatasi throttling tulis atau hot shard.' },
+      { en: 'Reducing shards to 2 lowers aggregate write capacity to 2 MB/s, and keeping the same partition key leaves 80% of traffic hitting one shard.', id: 'Mengurangi shard menjadi 2 menurunkan kapasitas tulis ke 2 MB/s, dan mempertahankan partition key lama tetap menumpuk 80% trafik di satu shard.' }
     ],
     keywords: [
-      ['ProvisionedThroughputExceededException', 'error batas kapasitas tulis Kinesis', 'Perbaiki partition key, tambah shard/On-Demand, retry backoff'],
-      ['one shard receiving 80%', 'indikasi hot shard', 'Naikkan kardinalitas partition key']
+      ['ProvisionedThroughputExceededException', 'ProvisionedThroughputExceededException', 'Kapasitas tulis shard terlampaui: tambah shard/On-Demand + retry backoff'],
+      ['one shard receiving 80%', 'satu shard menerima 80%', 'Indikasi hot shard: perbaiki kardinalitas partition key']
     ],
     tip: {
-      en: 'Kinesis shard = 1 MB/s write, 2 MB/s read. Hot shard → better partition key + more shards/On-Demand + backoff.',
-      id: 'Shard Kinesis = 1 MB/s tulis, 2 MB/s baca. Hot shard → perbaiki partition key + tambah shard/On-Demand + backoff.'
+      en: 'Kinesis shard = 1 MB/s or 1,000 records/s write, 2 MB/s shared read. Hot shard -> high-cardinality partition key + more shards or On-Demand.',
+      id: 'Shard Kinesis = 1 MB/s atau 1.000 record/dtk tulis, 2 MB/s baca bersama. Hot shard -> partition key lebih beragam + tambah shard atau On-Demand.'
     }
   },
   {
     id: 'dea-d1-02',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html',
     q: {
-      en: 'Five independent analytics applications read simultaneously from the same Amazon Kinesis Data Streams stream. Consumers are experiencing ReadProvisionedThroughputExceeded errors and higher latency during peak traffic. Which solution gives each consumer dedicated read throughput with the LEAST architectural complexity?',
-      id: 'Lima aplikasi analitik independen membaca secara bersamaan dari satu stream Amazon Kinesis Data Streams yang sama. Para konsumer mengalami error ReadProvisionedThroughputExceeded dan latensi tinggi saat puncak trafik. Solusi mana yang memberi tiap konsumer throughput baca khusus dengan kompleksitas arsitektur PALING rendah?'
+      en: 'Five independent analytics applications read simultaneously from the same Amazon Kinesis Data Streams stream. During peak traffic, applications hit ReadProvisionedThroughputExceeded errors and high read latency. Which solution gives each application isolated read capacity per shard with the LEAST architectural complexity?',
+      id: 'Lima aplikasi analitik independen membaca secara bersamaan dari satu stream Amazon Kinesis Data Streams yang sama. Saat puncak trafik, aplikasi mengalami error ReadProvisionedThroughputExceeded dan latensi baca tinggi. Solusi mana yang memberi tiap aplikasi kapasitas baca terisolasi per shard dengan kompleksitas arsitektur PALING rendah?'
     },
     options: [
-      { en: 'Duplicate the incoming data into five separate Kinesis Data Streams using a custom EC2 forwarder.', id: 'Gandakan data masuk ke lima Kinesis Data Streams terpisah memakai forwarder EC2 kustom.' },
-      { en: 'Register each consumer with Kinesis Enhanced Fan-Out so every consumer gets a dedicated 2 MB/s read pipe per shard.', id: 'Daftarkan tiap konsumer dengan Kinesis Enhanced Fan-Out sehingga setiap konsumer mendapat jalur baca khusus 2 MB/s per shard.' },
-      { en: 'Replace Kinesis Data Streams with Amazon Data Firehose so all five applications can poll Firehose directly.', id: 'Ganti Kinesis Data Streams dengan Amazon Data Firehose agar kelima aplikasi bisa melakukan polling langsung ke Firehose.' },
-      { en: 'Increase the stream retention period to 365 days so consumers can read older shards separately.', id: 'Perpanjang masa retensi stream menjadi 365 hari agar konsumer bisa membaca shard lama secara terpisah.' }
+      { en: 'Replicate incoming events into five separate Kinesis Data Streams using a Lambda fan-out forwarder.', id: 'Salin event masuk ke lima Kinesis Data Streams terpisah memakai fungsi Lambda fan-out forwarder.' },
+      { en: 'Register each application as an Enhanced Fan-Out consumer on the existing Kinesis stream.', id: 'Daftarkan setiap aplikasi sebagai konsumer Enhanced Fan-Out pada stream Kinesis yang sudah ada.' },
+      { en: 'Replace Kinesis Data Streams with Amazon Data Firehose so all five applications poll the stream directly.', id: 'Ganti Kinesis Data Streams dengan Amazon Data Firehose agar kelima aplikasi melakukan polling langsung ke stream.' },
+      { en: 'Extend the Kinesis stream retention period to 365 days and assign each application a different iterator.', id: 'Perpanjang masa retensi stream Kinesis menjadi 365 hari lalu beri tiap aplikasi iterator berbeda.' }
     ],
     answer: 1,
     why: {
-      en: 'Standard Kinesis consumers share 2 MB/s per shard. Registering consumers with Enhanced Fan-Out gives each consumer its own dedicated 2 MB/s per shard read throughput over HTTP/2 with lower latency.',
-      id: 'Konsumer standar Kinesis berbagi jatah 2 MB/s per shard. Mendaftarkan konsumer ke Enhanced Fan-Out memberi setiap konsumer jalur baca khusus 2 MB/s per shard lewat HTTP/2 dengan latensi lebih rendah.'
+      en: 'Standard Kinesis consumers share a single 2 MB/s read quota per shard. Registering each application with Enhanced Fan-Out gives each consumer a dedicated 2 MB/s per shard push pipe over HTTP/2 (supporting up to 20 registered consumers per stream, or 50 with On-Demand Advantage) without duplicating streams.',
+      id: 'Konsumer standar Kinesis berbagi satu kuota baca 2 MB/s per shard. Mendaftarkan tiap aplikasi ke Enhanced Fan-Out memberi masing-masing konsumer jalur push khusus 2 MB/s per shard lewat HTTP/2 (hingga 20 konsumer terdaftar per stream, atau 50 di On-Demand Advantage) tanpa menggandakan stream.'
     },
     wrong: [
-      { en: 'Duplicating data across five streams increases ingestion cost and adds unnecessary operational overhead.', id: 'Menggandakan data ke lima stream menaikkan biaya ingest dan menambah beban operasional yang tidak perlu.' },
+      { en: 'Duplicating events into five streams multiplies ingestion cost and adds Lambda operational complexity.', id: 'Menggandakan event ke lima stream melipatgandakan biaya ingest dan menambah kompleksitas operasional Lambda.' },
       { en: '', id: '' },
-      { en: 'Amazon Data Firehose pushes data to destinations (S3, Redshift, OpenSearch) and does not support custom multi-consumer stream polling.', id: 'Amazon Data Firehose mendorong data ke destinasi (S3, Redshift, OpenSearch), bukan untuk polling banyak konsumer kustom.' },
-      { en: 'Extending retention does not increase the shared 2 MB/s read limit per shard.', id: 'Memperpanjang retensi tidak menaikkan batas baca bersama 2 MB/s per shard.' }
+      { en: 'Amazon Data Firehose pushes buffered data to destinations like S3 or Redshift and does not support multiple custom polling applications.', id: 'Amazon Data Firehose mendorong data ke destinasi seperti S3 atau Redshift dan tidak mendukung banyak aplikasi polling kustom.' },
+      { en: 'Longer retention keeps older records replayable, but all standard consumers still contend for the same shared 2 MB/s per shard read limit.', id: 'Retensi lebih lama hanya memperpanjang replay; semua konsumer standar tetap berebut batas baca bersama 2 MB/s per shard.' }
     ],
     keywords: [
-      ['Five independent analytics applications read simultaneously', 'banyak konsumer baca satu stream bersamaan', 'Kinesis Enhanced Fan-Out'],
-      ['dedicated read throughput', 'jalur baca khusus 2 MB/s per konsumer/shard', 'Gunakan Enhanced Fan-Out']
+      ['Five independent analytics applications read simultaneously', 'Lima aplikasi analitik independen membaca secara bersamaan', 'Banyak konsumer berebut kuota 2 MB/s per shard -> Enhanced Fan-Out'],
+      ['isolated read capacity per shard', 'kapasitas baca terisolasi per shard', 'Enhanced Fan-Out memberi 2 MB/s khusus per konsumer per shard']
     ],
     tip: {
-      en: 'Multiple consumers fighting over 2 MB/s read per shard → Kinesis Enhanced Fan-Out.',
-      id: 'Banyak konsumer berebut jatah baca 2 MB/s per shard → Kinesis Enhanced Fan-Out.'
+      en: 'Multiple consumers contending for Kinesis 2 MB/s shared read per shard -> Enhanced Fan-Out.',
+      id: 'Banyak konsumer berebut jatah baca bersama 2 MB/s per shard di Kinesis -> Enhanced Fan-Out.'
     }
   },
   {
     id: 'dea-d1-03',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html',
     q: {
-      en: 'A media company wants to ingest near real-time JSON click events into an Amazon S3 data lake, automatically convert the records to Apache Parquet using a Glue Data Catalog schema, and partition output files by event_type and date without managing shards or writing ETL jobs. Which service should the data engineer choose?',
-      id: 'Sebuah perusahaan media ingin menarik event klik JSON secara near real-time ke data lake Amazon S3, otomatis mengubah record menjadi Apache Parquet memakai skema Glue Data Catalog, dan mempartisi file output berdasarkan event_type dan tanggal tanpa mengelola shard atau menulis job ETL. Layanan mana yang harus dipilih data engineer?'
+      en: 'A media company wants to deliver near real-time JSON click events into an Amazon S3 data lake, transform records automatically into columnar files using an AWS Glue table schema, and organize output prefixes by event_type and date without managing shards or writing ETL code. Which service meets all of these requirements?',
+      id: 'Sebuah perusahaan media ingin mengirim event klik JSON secara near real-time ke data lake Amazon S3, mengubah record otomatis menjadi file kolumnar memakai skema tabel AWS Glue, dan menata prefix output menurut event_type dan tanggal tanpa mengelola shard atau menulis kode ETL. Layanan mana yang memenuhi seluruh syarat ini?'
     },
     options: [
-      { en: 'Amazon Kinesis Data Streams with a custom EC2 consumer fleet', id: 'Amazon Kinesis Data Streams dengan armada konsumer EC2 kustom' },
-      { en: 'Amazon Managed Streaming for Apache Kafka (Amazon MSK) Provisioned', id: 'Amazon Managed Streaming for Apache Kafka (Amazon MSK) Provisioned' },
-      { en: 'Amazon Data Firehose with record format conversion to Parquet and Dynamic Partitioning enabled', id: 'Amazon Data Firehose dengan konversi format record ke Parquet dan Dynamic Partitioning aktif' },
-      { en: 'Amazon SQS FIFO queues polling directly into Amazon S3', id: 'Antrean Amazon SQS FIFO yang langsung menulis ke Amazon S3' }
+      { en: 'Amazon Kinesis Data Streams with a scheduled AWS Glue Spark job converting JSON to Parquet.', id: 'Amazon Kinesis Data Streams dengan job AWS Glue Spark terjadwal untuk mengonversi JSON ke Parquet.' },
+      { en: 'Amazon MSK Serverless with a self-managed Kafka Connect S3 Sink connector running on Amazon ECS.', id: 'Amazon MSK Serverless dengan konektor Kafka Connect S3 Sink yang dikelola sendiri di Amazon ECS.' },
+      { en: 'Amazon Data Firehose with Glue Data Catalog record conversion and Dynamic Partitioning enabled.', id: 'Amazon Data Firehose dengan konversi record memakai Glue Data Catalog dan Dynamic Partitioning aktif.' },
+      { en: 'Amazon SQS FIFO queues wired to an AWS Lambda function that batches and writes Parquet files to S3.', id: 'Antrean Amazon SQS FIFO yang terhubung ke fungsi AWS Lambda untuk menggabungkan dan menulis file Parquet ke S3.' }
     ],
     answer: 2,
     why: {
-      en: 'Amazon Data Firehose (formerly Amazon Kinesis Data Firehose) is fully serverless, scales automatically without shard management, natively converts JSON to Parquet/ORC using the AWS Glue Data Catalog, and supports Dynamic Partitioning into S3 prefixes.',
-      id: 'Amazon Data Firehose (dulu Amazon Kinesis Data Firehose) sepenuhnya serverless tanpa kelola shard, mendukung konversi bawaan JSON ke Parquet/ORC memakai AWS Glue Data Catalog, serta Dynamic Partitioning langsung ke prefix S3.'
+      en: 'Amazon Data Firehose (formerly Amazon Kinesis Data Firehose) is fully serverless with no shards to manage, natively converts JSON records to Apache Parquet or Apache ORC using an AWS Glue Data Catalog table schema, and supports Dynamic Partitioning to route records into S3 prefixes by fields like event_type and date.',
+      id: 'Amazon Data Firehose (dulu Amazon Kinesis Data Firehose) sepenuhnya serverless tanpa kelola shard, mendukung konversi bawaan JSON ke Apache Parquet atau ORC memakai skema tabel AWS Glue Data Catalog, serta Dynamic Partitioning untuk menaruh output ke prefix S3 sesuai event_type dan tanggal.'
     },
     wrong: [
-      { en: 'Kinesis Data Streams requires shard management (unless On-Demand) plus custom consumer code to convert to Parquet and write to S3.', id: 'Kinesis Data Streams tetap butuh kode konsumer sendiri untuk konversi Parquet dan penulisan partisi ke S3.' },
-      { en: 'MSK Provisioned requires managing Kafka brokers and connectors rather than serverless direct S3 Parquet delivery.', id: 'MSK Provisioned mengharuskan pengelolaan broker/konektor Kafka, bukan delivery S3 Parquet tanpa manajemen.' },
+      { en: 'Running a scheduled Glue Spark job adds ETL code maintenance and batch delay instead of serverless inline conversion.', id: 'Menjalankan job Glue Spark terjadwal menambah kode ETL yang harus dirawat dan jeda batch, bukan konversi bawaan tanpa kode.' },
+      { en: 'Operating Kafka Connect on ECS requires managing connector containers and configuration instead of zero-ETL delivery.', id: 'Mengoperasikan Kafka Connect di ECS menuntut pengelolaan container konektor dan konfigurasi, bukan delivery tanpa kode ETL.' },
       { en: '', id: '' },
-      { en: 'SQS cannot write directly to S3 or convert JSON into Parquet files.', id: 'SQS tidak bisa menulis langsung ke S3 maupun mengubah JSON menjadi Parquet.' }
+      { en: 'Using SQS FIFO plus Lambda requires writing and maintaining custom Parquet serialization and partitioning code.', id: 'Memakai SQS FIFO ditambah Lambda mengharuskan penulisan dan pemeliharaan kode kustom untuk serialisasi Parquet dan partisi.' }
     ],
     keywords: [
-      ['near real-time', 'pengiriman cepat dengan buffering serverless', 'Amazon Data Firehose'],
-      ['convert the records to Apache Parquet', 'konversi format bawaan via Glue Catalog', 'Fitur native Amazon Data Firehose'],
-      ['partition output files by event_type', 'partisi dinamis dari isi JSON', 'Firehose Dynamic Partitioning']
+      ['near real-time JSON click events', 'event klik JSON secara near real-time', 'Delivery streaming serverless ke S3 -> Amazon Data Firehose'],
+      ['without managing shards or writing ETL code', 'tanpa mengelola shard atau menulis kode ETL', 'Firehose punya konversi Parquet/ORC bawaan dan Dynamic Partitioning']
     ],
     tip: {
-      en: 'Near real-time to S3 + auto Parquet/ORC + dynamic partitioning + no shards → Amazon Data Firehose.',
-      id: 'Near real-time ke S3 + auto Parquet/ORC + partisi dinamis + tanpa shard → Amazon Data Firehose.'
+      en: 'Near real-time to S3 + built-in Parquet/ORC conversion + Dynamic Partitioning + no ETL code -> Amazon Data Firehose.',
+      id: 'Near real-time ke S3 + konversi Parquet/ORC bawaan + Dynamic Partitioning + tanpa kode ETL -> Amazon Data Firehose.'
     }
   },
   {
     id: 'dea-d1-04',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html',
     q: {
-      en: 'A financial services firm has an on-premises Apache Kafka cluster feeding trading telemetry and wants to migrate the streaming backbone to AWS with minimal changes to existing Kafka producer/consumer code and automatic scaling for unpredictable market bursts. Which service fits BEST?',
-      id: 'Sebuah perusahaan jasa keuangan memiliki cluster Apache Kafka on-premises untuk telemetri transaksi dan ingin memindahkan tulang punggung streaming ke AWS dengan perubahan minimal pada kode produser/konsumer Kafka serta skala otomatis untuk lonjakan pasar tak terduga. Layanan mana yang PALING pas?'
+      en: 'A financial services firm operates an on-premises Apache Kafka cluster for trading telemetry and wants to move its streaming backbone to AWS. The team must reuse existing Kafka producer and consumer code with minimal changes while scaling capacity automatically for unpredictable market spikes. Which service fits BEST?',
+      id: 'Sebuah perusahaan jasa keuangan menjalankan cluster Apache Kafka on-premises untuk telemetri transaksi dan ingin memindahkan tulang punggung streaming ke AWS. Tim harus tetap memakai kode produser dan konsumer Kafka yang ada dengan perubahan minimal sambil menskalakan kapasitas otomatis saat lonjakan pasar tak terduga. Layanan mana yang PALING pas?'
     },
     options: [
-      { en: 'Amazon Data Firehose', id: 'Amazon Data Firehose' },
-      { en: 'Amazon Simple Queue Service (Amazon SQS)', id: 'Amazon Simple Queue Service (Amazon SQS)' },
-      { en: 'Amazon Kinesis Data Streams Provisioned', id: 'Amazon Kinesis Data Streams Provisioned' },
-      { en: 'Amazon MSK Serverless', id: 'Amazon MSK Serverless' }
+      { en: 'Amazon Data Firehose with direct PUT delivery', id: 'Amazon Data Firehose dengan pengiriman direct PUT' },
+      { en: 'Amazon Kinesis Data Streams in On-Demand mode', id: 'Amazon Kinesis Data Streams dalam mode On-Demand' },
+      { en: 'Amazon MSK Provisioned with fixed broker counts and manual cluster scaling', id: 'Amazon MSK Provisioned dengan jumlah broker tetap dan skala cluster manual' },
+      { en: 'Amazon MSK Serverless with automatic compute and storage scaling', id: 'Amazon MSK Serverless dengan skala otomatis compute dan storage' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon MSK Serverless is fully Kafka API-compatible (requiring minimal client code changes) and automatically provisions and scales compute and storage capacity for unpredictable bursts.',
-      id: 'Amazon MSK Serverless sepenuhnya kompatibel dengan API Apache Kafka (hampir tanpa ubah kode klien) serta otomatis menskalakan kapasitas compute dan storage saat terjadi lonjakan tak terduga.'
+      en: 'Amazon MSK Serverless is wire-compatible with Apache Kafka so existing producers and consumers need minimal changes, and it automatically provisions and scales compute and storage capacity during unpredictable market bursts without manual broker sizing.',
+      id: 'Amazon MSK Serverless kompatibel penuh dengan protokol Apache Kafka sehingga kode produser dan konsumer hampir tidak perlu diubah, sekaligus otomatis menyediakan dan menskalakan kapasitas compute dan storage saat lonjakan pasar tanpa mengatur ukuran broker manual.'
     },
     wrong: [
-      { en: 'Data Firehose is not Kafka-compatible and requires rewriting producers to use Firehose APIs.', id: 'Data Firehose tidak kompatibel dengan protokol Kafka sehingga kode produser harus ditulis ulang.' },
-      { en: 'SQS uses its own queue API and lacks Kafka log-streaming semantics and consumer group compatibility.', id: 'SQS memakai API antrean sendiri dan tidak kompatibel dengan protokol streaming Apache Kafka.' },
-      { en: 'Kinesis Data Streams requires migrating producers/consumers away from Kafka APIs and manually managing shards in provisioned mode.', id: 'Kinesis Data Streams mengharuskan perubahan kode dari Kafka API serta pengelolaan shard di mode provisioned.' },
+      { en: 'Data Firehose uses its own delivery API rather than the Kafka protocol, requiring producer rewrites and lacking Kafka consumer groups.', id: 'Data Firehose memakai API sendiri bukan protokol Kafka, sehingga produser harus ditulis ulang dan tidak mendukung consumer group Kafka.' },
+      { en: 'Kinesis Data Streams scales automatically in On-Demand mode, but it is not Kafka API-compatible and requires rewriting all Kafka clients.', id: 'Kinesis Data Streams On-Demand memang skalabel otomatis, tetapi tidak kompatibel dengan Kafka API sehingga semua klien harus ditulis ulang.' },
+      { en: 'MSK Provisioned preserves Kafka compatibility, but fixed broker counts do not automatically scale compute for unpredictable bursts.', id: 'MSK Provisioned memang kompatibel dengan Kafka, tetapi jumlah broker tetap tidak otomatis menambah kapasitas compute saat lonjakan tak terduga.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['existing Kafka producer/consumer code', 'kompatibel protokol Apache Kafka', 'Amazon MSK'],
-      ['automatic scaling for unpredictable market bursts', 'skala otomatis tanpa atur broker', 'Amazon MSK Serverless']
+      ['reuse existing Kafka producer and consumer code', 'tetap memakai kode produser dan konsumer Kafka yang ada', 'Kompatibilitas protokol Apache Kafka -> Amazon MSK'],
+      ['unpredictable market spikes', 'lonjakan pasar tak terduga', 'Kapasitas otomatis tanpa kelola broker -> Amazon MSK Serverless']
     ],
     tip: {
-      en: 'Existing Apache Kafka apps + unpredictable bursts → Amazon MSK Serverless.',
-      id: 'Aplikasi Apache Kafka eksisting + lonjakan tak terduga → Amazon MSK Serverless.'
+      en: 'Existing Apache Kafka clients + unpredictable bursts without broker sizing -> Amazon MSK Serverless.',
+      id: 'Klien Apache Kafka eksisting + lonjakan tak terduga tanpa atur broker -> Amazon MSK Serverless.'
     }
   },
   {
     id: 'dea-d1-05',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html',
     q: {
-      en: 'A payment analytics pipeline must compute 5-minute tumbling window revenue totals and join two live Kinesis Data Streams in real time, maintaining state safely across failures. Which AWS service should a data engineer use?',
-      id: 'Sebuah pipeline analitik pembayaran harus menghitung total pendapatan per jendela waktu 5 menit (tumbling window) dan menggabungkan dua stream Kinesis Data Streams secara real-time sambil menjaga state dengan aman saat terjadi gangguan. Layanan AWS mana yang harus dipakai data engineer?'
+      en: 'A payment analytics pipeline must compute 5-minute tumbling window revenue totals and join two live Amazon Kinesis Data Streams in real time while preserving intermediate state safely across failures. Which AWS service should a data engineer use?',
+      id: 'Sebuah pipeline analitik pembayaran harus menghitung total pendapatan per jendela waktu 5 menit (tumbling window) dan menggabungkan dua stream Amazon Kinesis Data Streams secara real-time sambil menjaga state sementara dengan aman saat gangguan. Layanan AWS mana yang harus dipakai data engineer?'
     },
     options: [
       { en: 'Amazon Managed Service for Apache Flink', id: 'Amazon Managed Service for Apache Flink' },
       { en: 'Amazon Data Firehose with Lambda transformation', id: 'Amazon Data Firehose dengan transformasi Lambda' },
-      { en: 'Amazon Athena Federated Query', id: 'Amazon Athena Federated Query' },
-      { en: 'Amazon AppFlow', id: 'Amazon AppFlow' }
+      { en: 'Amazon Athena with federated SQL queries', id: 'Amazon Athena dengan federated SQL queries' },
+      { en: 'AWS Lambda event source mapping with batching', id: 'AWS Lambda event source mapping dengan batching' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon Managed Service for Apache Flink (formerly Kinesis Data Analytics) is built for stateful real-time stream processing—including windowed aggregations, stream-to-stream joins, and durable checkpointing.',
-      id: 'Amazon Managed Service for Apache Flink (dulu Kinesis Data Analytics) dirancang khusus untuk pemrosesan streaming stateful real-time seperti agregasi berjendela waktu (windowing), stream-to-stream join, dan checkpointing.'
+      en: 'Amazon Managed Service for Apache Flink (formerly Amazon Kinesis Data Analytics for Apache Flink; note that Kinesis Data Analytics for SQL has been shut down) is purpose-built for stateful real-time stream processing, supporting tumbling/sliding windows, stream-to-stream joins, and durable checkpoints/snapshots.',
+      id: 'Amazon Managed Service for Apache Flink (dulu Kinesis Data Analytics for Apache Flink; versi SQL sudah ditutup) dirancang khusus untuk pemrosesan streaming stateful real-time termasuk tumbling/sliding window, stream-to-stream join, serta checkpoint dan snapshot yang tahan gangguan.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Firehose + Lambda performs stateless per-record/batch transformations and cannot natively maintain windowed join state across two streams.', id: 'Firehose + Lambda bersifat stateless per record/batch dan tidak dirancang untuk join stateful antar dua stream.' },
-      { en: 'Athena runs batch/ad-hoc SQL queries over stored or federated sources rather than continuous stateful streaming joins.', id: 'Athena ditujukan untuk query SQL batch/ad-hoc, bukan pemrosesan stream stateful kontinu.' },
-      { en: 'AppFlow transfers data between SaaS applications and AWS services rather than doing real-time windowed stream joins.', id: 'AppFlow dipakai untuk integrasi data SaaS ke AWS, bukan agregasi windowing streaming.' }
+      { en: 'Data Firehose with Lambda executes stateless per-record transformations and cannot maintain stateful joins across two live streams.', id: 'Data Firehose dengan Lambda bersifat stateless per record dan tidak bisa menjaga state join lintas dua stream aktif.' },
+      { en: 'Amazon Athena runs batch and ad-hoc SQL queries over stored or federated data rather than continuous stateful streaming joins.', id: 'Amazon Athena menjalankan query SQL batch/ad-hoc pada data tersimpan atau federated, bukan pemrosesan stream stateful kontinu.' },
+      { en: 'Lambda event source mapping processes each stream independently and does not provide native durable stateful joins across two streams.', id: 'Event source mapping Lambda memproses tiap stream secara terpisah dan tidak menyediakan join stateful persisten bawaan lintas dua stream.' }
     ],
     keywords: [
-      ['5-minute tumbling window', 'agregasi jendela waktu stateful', 'Amazon Managed Service for Apache Flink'],
-      ['join two live Kinesis Data Streams', 'stream-to-stream join real-time', 'Pemrosesan stateful di Apache Flink']
+      ['5-minute tumbling window', 'jendela waktu 5 menit (tumbling window)', 'Agregasi berjendela stateful -> Managed Service for Apache Flink'],
+      ['join two live Amazon Kinesis Data Streams', 'menggabungkan dua stream Amazon Kinesis Data Streams', 'Stream-to-stream join dengan checkpointing -> Apache Flink']
     ],
     tip: {
-      en: 'Stateful streaming (windowed aggregation, stream joins, checkpoints) → Amazon Managed Service for Apache Flink.',
-      id: 'Streaming stateful (windowing, stream join, checkpoint) → Amazon Managed Service for Apache Flink.'
+      en: 'Stateful real-time streaming (windowing, stream-to-stream joins, checkpoints) -> Amazon Managed Service for Apache Flink.',
+      id: 'Streaming stateful real-time (windowing, stream join, checkpoint) -> Amazon Managed Service for Apache Flink.'
     }
   },
   {
     id: 'dea-d1-06',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html',
     q: {
-      en: 'An AWS Lambda function consumes batches of 200 records from Amazon Kinesis Data Streams. Occasionally, a single malformed JSON record causes the entire batch to fail and block shard progress until the record expires. How should a data engineer isolate bad records with minimal custom code?',
-      id: 'Sebuah fungsi AWS Lambda memproses batch berisi 200 record dari Amazon Kinesis Data Streams. Kadang ada satu record JSON rusak yang membuat seluruh batch gagal dan menghambat proses shard sampai record kedaluwarsa. Bagaimana data engineer mengisolasi record rusak dengan kode kustom minimal?'
+      en: 'An AWS Lambda function consumes batches of 200 records from Amazon Kinesis Data Streams. Occasionally, a single malformed JSON record causes the entire batch to fail and blocks shard progress until the record expires. How should a data engineer isolate failing records with the LEAST custom code?',
+      id: 'Sebuah fungsi AWS Lambda memproses batch berisi 200 record dari Amazon Kinesis Data Streams. Kadang satu record JSON rusak membuat seluruh batch gagal dan menghentikan progres shard sampai record kedaluwarsa. Bagaimana data engineer mengisolasi record gagal dengan kode kustom PALING sedikit?'
     },
     options: [
-      { en: 'Set the Lambda function timeout to 15 minutes and increase memory to 10,240 MB.', id: 'Naikkan timeout fungsi Lambda menjadi 15 menit dan memori ke 10.240 MB.' },
-      { en: 'Enable Bisect Batch on Function Error, set a Maximum Retry Attempts limit, and configure an On-Failure Destination (SQS or SNS) on the event source mapping.', id: 'Aktifkan Bisect Batch on Function Error, batasi Maximum Retry Attempts, dan pasang On-Failure Destination (SQS atau SNS) pada event source mapping.' },
-      { en: 'Disable Kinesis shard iterators and switch the Lambda trigger to an EventBridge cron rule.', id: 'Matikan shard iterator Kinesis dan ubah pemicu Lambda ke aturan cron EventBridge.' },
-      { en: 'Reduce the Kinesis retention period to 1 hour so bad records expire faster.', id: 'Turunkan masa retensi Kinesis menjadi 1 jam agar record rusak lebih cepat kedaluwarsa.' }
+      { en: 'Increase Lambda memory to 10,240 MB and raise the function timeout to 30 minutes for slow retries.', id: 'Naikkan memori Lambda menjadi 10.240 MB lalu tingkatkan timeout fungsi ke 30 menit untuk retry lambat.' },
+      { en: 'Enable Bisect Batch on Function Error, set Maximum Retry Attempts, and add an On-Failure Destination.', id: 'Aktifkan Bisect Batch on Function Error, atur Maximum Retry Attempts, lalu pasang On-Failure Destination.' },
+      { en: 'Attach an asynchronous Lambda Dead-Letter Queue directly to the function and disable batch windowing.', id: 'Pasang Dead-Letter Queue asinkron Lambda langsung pada fungsi lalu matikan batch windowing.' },
+      { en: 'Shorten the Kinesis stream retention period to 1 hour and increase the event source Batch Size.', id: 'Perpendek masa retensi stream Kinesis menjadi 1 jam lalu naikkan Batch Size event source.' }
     ],
     answer: 1,
     why: {
-      en: 'Lambda event source mapping for Kinesis supports Bisect Batch on Function Error (splitting failing batches in half to isolate the poison-pill record), limiting retry attempts, and routing failed metadata to an SQS/SNS On-Failure Destination.',
-      id: 'Event source mapping Lambda untuk Kinesis mendukung Bisect Batch on Function Error (memecah batch gagal jadi dua untuk mengisolasi record rusak), membatasi jumlah retry, dan mengirim metadata record gagal ke On-Failure Destination (SQS/SNS).'
+      en: 'The Kinesis event source mapping natively supports Bisect Batch on Function Error (splitting failing batches in half until the poison-pill record is isolated), Maximum Retry Attempts to stop infinite blocking, and an On-Failure Destination (SQS, SNS, or S3) to store metadata of discarded records for later inspection.',
+      id: 'Event source mapping Kinesis mendukung secara native Bisect Batch on Function Error (membelah batch gagal jadi dua hingga record rusak terisolasi), Maximum Retry Attempts agar shard tidak tertahan terus-menerus, dan On-Failure Destination (SQS, SNS, atau S3) untuk menyimpan metadata record gagal.'
     },
     wrong: [
-      { en: 'Increasing timeout or memory will not fix a malformed record and wastes compute retrying the same failure.', id: 'Menaikkan timeout atau memori tidak memperbaiki JSON rusak dan malah membuang biaya retry.' },
+      { en: 'More memory or a 30-minute timeout does not fix a malformed JSON payload and wastes compute retrying the same failure.', id: 'Menambah memori atau timeout 30 menit tidak memperbaiki payload JSON rusak dan membuang biaya retry.' },
       { en: '', id: '' },
-      { en: 'EventBridge cron cannot replace Kinesis event source mapping for streaming shard consumption.', id: 'Cron EventBridge tidak menggantikan event source mapping untuk konsumsi stream Kinesis.' },
-      { en: 'Shortening retention risks losing valid data during outages and does not isolate bad records cleanly.', id: 'Memperpendek retensi berisiko menghilangkan data valid saat gangguan dan bukan cara isolasi error.' }
+      { en: 'Function-level asynchronous Dead-Letter Queues apply to async invocations, not synchronous Kinesis event source mapping polls.', id: 'Dead-Letter Queue level fungsi hanya berlaku untuk invokasi asinkron, bukan polling event source mapping Kinesis.' },
+      { en: 'Kinesis minimum retention is 24 hours (cannot be set to 1 hour), and larger batches delay isolation even more.', id: 'Retensi minimum Kinesis adalah 24 jam (tidak bisa 1 jam), dan batch lebih besar justru memperburuk blokir shard.' }
     ],
     keywords: [
-      ['single malformed JSON record causes the entire batch to fail', 'poison-pill record di batch Kinesis → Lambda', 'Bisect Batch on Function Error'],
-      ['isolate bad records', 'pisahkan record gagal tanpa blokir shard', 'Maximum Retry Attempts + On-Failure Destination']
+      ['single malformed JSON record causes the entire batch to fail', 'satu record JSON rusak membuat seluruh batch gagal', 'Poison pill di Kinesis -> Lambda: Bisect Batch on Function Error'],
+      ['isolate failing records', 'mengisolasi record gagal', 'Atur Maximum Retry Attempts + On-Failure Destination di ESM']
     ],
     tip: {
-      en: 'Lambda + Kinesis poison pill → Bisect Batch on Function Error + Max Retries + On-Failure Destination (SQS/SNS).',
-      id: 'Record rusak di Lambda + Kinesis → Bisect Batch on Function Error + Max Retries + On-Failure Destination.'
+      en: 'Lambda + Kinesis poison pill -> Bisect Batch on Function Error + Maximum Retry Attempts + On-Failure Destination on the ESM.',
+      id: 'Record rusak di Lambda + Kinesis -> Bisect Batch on Function Error + Maximum Retry Attempts + On-Failure Destination pada ESM.'
     }
   },
   {
     id: 'dea-d1-07',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html',
     q: {
-      en: 'A marketing team needs to ingest customer accounts and campaign records every hour from Salesforce and ServiceNow into an Amazon S3 data lake with field mapping and filtering, using a no-code managed AWS service. Which service should they choose?',
-      id: 'Tim marketing perlu menarik data akun pelanggan dan kampanye setiap jam dari Salesforce dan ServiceNow ke data lake Amazon S3 dengan pemetaan kolom dan filter, memakai layanan AWS terkelola tanpa kode (no-code). Layanan mana yang harus dipilih?'
+      en: 'A marketing team needs to ingest customer accounts and campaign records hourly from Salesforce and ServiceNow into an Amazon S3 data lake with field mapping, masking, and row filtering using a no-code managed AWS service. Which service should they choose?',
+      id: 'Tim marketing perlu menarik data akun pelanggan dan kampanye setiap jam dari Salesforce dan ServiceNow ke data lake Amazon S3 lengkap dengan pemetaan kolom, masking, dan filter baris memakai layanan AWS terkelola tanpa kode. Layanan mana yang harus dipilih?'
     },
     options: [
       { en: 'AWS Database Migration Service (AWS DMS)', id: 'AWS Database Migration Service (AWS DMS)' },
@@ -222,1351 +228,1390 @@ window.DEA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon AppFlow provides fully managed, no-code, scheduled or event-driven data integration between SaaS applications (such as Salesforce and ServiceNow) and AWS services like Amazon S3 and Amazon Redshift, including built-in field mapping and filtering.',
-      id: 'Amazon AppFlow menyediakan integrasi data terkelola tanpa kode (terjadwal atau event-driven) antara aplikasi SaaS seperti Salesforce dan ServiceNow dengan Amazon S3/Redshift lengkap dengan mapping dan filter.'
+      en: 'Amazon AppFlow is a fully managed, no-code integration service connecting SaaS applications such as Salesforce and ServiceNow directly to Amazon S3 and Amazon Redshift on schedules or events, with built-in field mapping, filtering, validation, and masking.',
+      id: 'Amazon AppFlow adalah layanan integrasi terkelola tanpa kode yang menghubungkan aplikasi SaaS seperti Salesforce dan ServiceNow langsung ke Amazon S3 atau Amazon Redshift secara terjadwal maupun event-driven, lengkap dengan mapping kolom, filter, validasi, dan masking.'
     },
     wrong: [
-      { en: 'AWS DMS migrates and replicates databases (RDS, Oracle, SQL Server, etc.), not SaaS APIs like Salesforce.', id: 'AWS DMS ditujukan untuk migrasi/CDC database, bukan konektor SaaS seperti Salesforce.' },
-      { en: 'AWS DataSync transfers files from storage systems (NFS, SMB, HDFS) to AWS storage, not SaaS APIs.', id: 'AWS DataSync memindahkan file dari sistem storage (NFS/SMB/HDFS), bukan API SaaS.' },
+      { en: 'AWS DMS migrates and replicates relational or NoSQL databases, not SaaS application APIs like Salesforce and ServiceNow.', id: 'AWS DMS ditujukan untuk migrasi dan replikasi database, bukan API aplikasi SaaS seperti Salesforce dan ServiceNow.' },
+      { en: 'AWS DataSync transfers files and objects between storage systems (NFS, SMB, HDFS, S3), not SaaS application records.', id: 'AWS DataSync memindahkan file antar sistem penyimpanan (NFS, SMB, HDFS, S3), bukan menarik record dari SaaS.' },
       { en: '', id: '' },
-      { en: 'AWS Transfer Family provides managed SFTP/FTPS/FTP/AS2 file transfer endpoints rather than SaaS API connectors.', id: 'AWS Transfer Family menyediakan endpoint SFTP/FTPS/FTP/AS2, bukan konektor SaaS.' }
+      { en: 'AWS Transfer Family provides managed SFTP, FTPS, FTP, and AS2 endpoints for file exchange rather than SaaS API connectors.', id: 'AWS Transfer Family menyediakan endpoint transfer file SFTP/FTPS/FTP/AS2, bukan konektor API SaaS.' }
     ],
     keywords: [
-      ['Salesforce and ServiceNow', 'sumber aplikasi SaaS', 'Amazon AppFlow'],
-      ['no-code managed AWS service', 'integrasi SaaS tanpa tulis kode', 'Amazon AppFlow']
+      ['Salesforce and ServiceNow', 'Salesforce dan ServiceNow', 'Integrasi data dari aplikasi SaaS -> Amazon AppFlow'],
+      ['no-code managed AWS service', 'layanan AWS terkelola tanpa kode', 'AppFlow punya mapping, filter, dan masking bawaan']
     ],
     tip: {
-      en: 'No-code ingestion from SaaS (Salesforce, SAP, ServiceNow, Zendesk) → Amazon AppFlow.',
-      id: 'Ingest tanpa kode dari SaaS (Salesforce, SAP, ServiceNow) → Amazon AppFlow.'
+      en: 'No-code scheduled or event-driven ingestion from SaaS (Salesforce, ServiceNow, Zendesk, SAP) -> Amazon AppFlow.',
+      id: 'Ingest tanpa kode dari aplikasi SaaS (Salesforce, ServiceNow, Zendesk, SAP) -> Amazon AppFlow.'
     }
   },
   {
     id: 'dea-d1-08',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html',
     q: {
-      en: 'An order management system runs on Amazon RDS for PostgreSQL and must continuously replicate inserts, updates, and deletes to an Amazon S3 data lake in near real time with minimal impact on the production database. Which approach is MOST appropriate?',
-      id: 'Sistem manajemen pesanan berjalan di Amazon RDS for PostgreSQL dan harus terus-menerus mereplikasi operasi insert, update, dan delete ke data lake Amazon S3 secara near real-time dengan dampak minimal ke database produksi. Pendekatan mana yang PALING tepat?'
+      en: 'An order management system runs on Amazon RDS for PostgreSQL and must continuously replicate inserts, updates, and hard deletes to an Amazon S3 data lake in near real time with minimal load on the primary production database. Which approach is MOST appropriate?',
+      id: 'Sistem manajemen pesanan berjalan di Amazon RDS for PostgreSQL dan harus terus mereplikasi insert, update, dan hard delete ke data lake Amazon S3 secara near real-time dengan beban minimal pada database produksi utama. Pendekatan mana yang PALING tepat?'
     },
     options: [
-      { en: 'Schedule an AWS Glue batch job every minute to run SELECT * across all RDS tables.', id: 'Jadwalkan job batch AWS Glue tiap menit untuk menjalankan SELECT * ke semua tabel RDS.' },
-      { en: 'Export RDS snapshots to Amazon S3 every 5 minutes using Lambda.', id: 'Ekspor snapshot RDS ke Amazon S3 setiap 5 menit memakai Lambda.' },
-      { en: 'Configure Amazon Data Firehose to connect directly to PostgreSQL via JDBC.', id: 'Konfigurasikan Amazon Data Firehose untuk konek langsung ke PostgreSQL lewat JDBC.' },
-      { en: 'Use AWS DMS with ongoing replication (CDC) reading from a PostgreSQL Read Replica (or logical replication) with Amazon S3 as the target.', id: 'Gunakan AWS DMS dengan ongoing replication (CDC) membaca dari Read Replica PostgreSQL (atau logical replication) dengan target Amazon S3.' }
+      { en: 'Schedule an AWS Glue Spark job every 5 minutes to query updated rows via JDBC from the primary.', id: 'Jadwalkan job AWS Glue Spark tiap 5 menit untuk men-query baris terbaru via JDBC dari database utama.' },
+      { en: 'Export automated RDS snapshots to Amazon S3 every hour using AWS Lambda and Step Functions.', id: 'Ekspor snapshot RDS otomatis ke Amazon S3 setiap jam memakai AWS Lambda dan Step Functions.' },
+      { en: 'Use Amazon AppFlow with a scheduled connector pulling PostgreSQL tables directly into S3.', id: 'Gunakan Amazon AppFlow dengan konektor terjadwal yang menarik tabel PostgreSQL langsung ke S3.' },
+      { en: 'Use AWS DMS ongoing replication with CDC from a PostgreSQL Read Replica targeting Amazon S3.', id: 'Gunakan AWS DMS ongoing replication dengan CDC dari Read Replica PostgreSQL ke target Amazon S3.' }
     ],
     answer: 3,
     why: {
-      en: 'AWS DMS Change Data Capture (CDC) reads database transaction logs continuously to capture inserts, updates, and deletes in near real time and writes them to S3 (even as Parquet) with far lower load than repeated full-table queries.',
-      id: 'AWS DMS Change Data Capture (CDC) membaca log transaksi database secara berkelanjutan untuk menangkap insert, update, dan delete secara near real-time ke S3 (bisa berformat Parquet) dengan beban jauh lebih ringan daripada query penuh berulang.'
+      en: 'AWS DMS Change Data Capture (CDC) reads PostgreSQL logical replication transaction logs continuously to capture inserts, updates, and hard deletes in near real time and writes them to Amazon S3 (including Parquet format). Reading from a Read Replica keeps replication load off the primary OLTP instance.',
+      id: 'AWS DMS Change Data Capture (CDC) membaca log transaksi logical replication PostgreSQL secara berkelanjutan untuk menangkap insert, update, dan hard delete secara near real-time ke Amazon S3 (bisa langsung Parquet). Membaca dari Read Replica menjaga database produksi utama tetap ringan.'
     },
     wrong: [
-      { en: 'Running full SELECT * scans every minute severely degrades production OLTP performance and misses hard deletes.', id: 'Menjalankan SELECT * setiap menit membebani DB produksi berat dan tidak bisa menangkap baris yang dihapus (delete).' },
-      { en: 'RDS snapshot exports to S3 are batch operations that take many minutes and cannot provide near real-time CDC.', id: 'Ekspor snapshot RDS ke S3 bersifat batch lambat dan bukan replikasi CDC near real-time.' },
-      { en: 'Amazon Data Firehose does not pull directly from PostgreSQL over JDBC.', id: 'Amazon Data Firehose tidak menarik data langsung dari PostgreSQL lewat JDBC.' },
+      { en: 'Polling via JDBC timestamp queries misses hard deletes and puts recurring read load on the primary database.', id: 'Polling JDBC berdasarkan timestamp tidak menangkap hard delete dan menambah beban baca berulang pada database utama.' },
+      { en: 'RDS snapshot exports to S3 are batch full-copy operations that take significant time and cannot deliver near real-time CDC.', id: 'Ekspor snapshot RDS ke S3 adalah salinan penuh secara batch yang lambat dan tidak memberi CDC near real-time.' },
+      { en: 'Amazon AppFlow integrates SaaS applications rather than streaming database transaction-log CDC from RDS for PostgreSQL.', id: 'Amazon AppFlow ditujukan untuk aplikasi SaaS, bukan menangkap CDC log transaksi dari RDS for PostgreSQL.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['continuously replicate inserts, updates, and deletes', 'menangkap perubahan DB (CDC)', 'AWS DMS ongoing replication (CDC)'],
-      ['minimal impact on the production database', 'hindari full scan berulang di DB utama', 'DMS CDC dari Read Replica / logical replication']
+      ['continuously replicate inserts, updates, and hard deletes', 'terus mereplikasi insert, update, dan hard delete', 'Menangkap CDC termasuk delete -> AWS DMS ongoing replication'],
+      ['minimal load on the primary production database', 'beban minimal pada database produksi utama', 'Baca CDC dari PostgreSQL Read Replica']
     ],
     tip: {
-      en: 'Continuous near real-time DB changes (inserts/updates/deletes) to S3/Redshift/Kinesis → AWS DMS CDC.',
-      id: 'Perubahan DB near real-time (insert/update/delete) ke S3/Redshift → AWS DMS CDC.'
+      en: 'Near real-time DB inserts, updates, and deletes to S3 with low primary impact -> AWS DMS CDC from a Read Replica.',
+      id: 'Replikasi near real-time insert, update, dan delete DB ke S3 dengan dampak minimal -> AWS DMS CDC dari Read Replica.'
     }
   },
   {
     id: 'dea-d1-09',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html',
     q: {
-      en: 'A data pipeline pulls daily partner records from an external vendor REST API that strictly enforces an IP address allowlist. The ingestion job runs in AWS Lambda inside a VPC. How should the data engineer provide a stable allowlisted source IP address?',
-      id: 'Sebuah pipeline data menarik data harian mitra dari REST API eksternal yang mewajibkan IP address allowlist ketat. Job ingest berjalan di AWS Lambda di dalam VPC. Bagaimana data engineer menyediakan alamat IP sumber yang statis untuk didaftarkan di allowlist?'
+      en: 'A daily ingestion job runs in AWS Lambda inside an Amazon VPC and fetches partner records from an external vendor REST API that strictly enforces an IP address allowlist. How should the data engineer provide a fixed outbound IP address for the vendor allowlist?',
+      id: 'Sebuah job ingest harian berjalan di AWS Lambda di dalam Amazon VPC dan mengambil data mitra dari REST API vendor eksternal yang mewajibkan IP address allowlist ketat. Bagaimana data engineer menyediakan alamat IP keluar tetap untuk didaftarkan di allowlist vendor?'
     },
     options: [
-      { en: 'Place the Lambda function in private subnets that route outbound internet traffic through a NAT Gateway associated with a static Elastic IP, and share that Elastic IP with the vendor.', id: 'Tempatkan fungsi Lambda di private subnet yang mengarahkan trafik keluar internet melalui NAT Gateway dengan Elastic IP statis, lalu berikan Elastic IP tersebut ke vendor.' },
-      { en: 'Attach an Elastic IP directly to the Lambda function execution environment.', id: 'Pasang Elastic IP secara langsung ke lingkungan eksekusi fungsi Lambda.' },
-      { en: 'Deploy the Lambda function in public subnets with an Internet Gateway so it always keeps the same public IP.', id: 'Deploy fungsi Lambda di public subnet dengan Internet Gateway agar selalu punya IP publik yang sama.' },
-      { en: 'Create a Gateway VPC Endpoint for the external vendor REST API.', id: 'Buat Gateway VPC Endpoint untuk REST API eksternal milik vendor.' }
+      { en: 'Run Lambda in private subnets routing egress through a NAT Gateway with a static Elastic IP.', id: 'Jalankan Lambda di private subnet yang mengarahkan trafik keluar lewat NAT Gateway dengan Elastic IP statis.' },
+      { en: 'Deploy Lambda in public subnets with an Internet Gateway route and assign an Elastic IP to the ENI.', id: 'Deploy Lambda di public subnet dengan rute Internet Gateway lalu tempelkan Elastic IP pada ENI.' },
+      { en: 'Create an Interface VPC Endpoint for the vendor API domain and register the endpoint private IPs.', id: 'Buat Interface VPC Endpoint untuk domain API vendor lalu daftarkan IP privat endpoint tersebut.' },
+      { en: 'Attach a Gateway VPC Endpoint to the Lambda subnet route table and share its managed prefix list.', id: 'Pasang Gateway VPC Endpoint pada route table subnet Lambda lalu bagikan managed prefix list-nya.' }
     ],
     answer: 0,
     why: {
-      en: 'VPC-connected Lambda functions do not receive static public IPs. Routing private-subnet Lambda egress through a NAT Gateway with an Elastic IP provides a fixed public IP address that external partners can safely allowlist.',
-      id: 'Fungsi Lambda di VPC tidak mendapat IP publik statis. Mengarahkan egress Lambda dari private subnet melalui NAT Gateway ber-Elastic IP menghasilkan IP publik tetap yang bisa dimasukkan ke allowlist vendor.'
+      en: 'VPC-connected Lambda functions never receive public IP addresses even in public subnets. Placing the function in private subnets whose route table sends internet-bound traffic to a NAT Gateway associated with an Elastic IP provides a stable public source IP for the vendor allowlist.',
+      id: 'Fungsi Lambda di dalam VPC tidak pernah mendapat IP publik walau ditaruh di public subnet. Menempatkan Lambda di private subnet yang rute keluarnya mengarah ke NAT Gateway ber-Elastic IP menghasilkan IP publik sumber yang tetap untuk allowlist vendor.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Elastic IPs cannot be attached directly to AWS Lambda functions.', id: 'Elastic IP tidak bisa dipasang langsung ke fungsi AWS Lambda.' },
-      { en: 'Lambda functions placed in public subnets do not get public IP addresses and cannot reach the internet through an IGW directly.', id: 'Lambda di public subnet tidak mendapat IP publik sehingga tidak bisa langsung keluar lewat Internet Gateway.' },
-      { en: 'Gateway VPC Endpoints only exist for Amazon S3 and Amazon DynamoDB, not external vendor APIs.', id: 'Gateway VPC Endpoint hanya tersedia untuk S3 dan DynamoDB, bukan API vendor luar.' }
+      { en: 'Lambda-managed ENIs do not receive public IP addresses and cannot have Elastic IPs attached directly, so public-subnet Lambda loses internet access.', id: 'ENI yang dikelola Lambda tidak mendapat IP publik dan tidak bisa ditempeli Elastic IP langsung, sehingga Lambda di public subnet gagal mengakses internet.' },
+      { en: 'Interface VPC Endpoints connect privately to AWS services or PrivateLink services inside AWS, not an external internet REST API requiring a public IP allowlist.', id: 'Interface VPC Endpoint untuk koneksi privat ke layanan AWS atau PrivateLink, bukan REST API publik eksternal yang butuh allowlist IP publik.' },
+      { en: 'Gateway VPC Endpoints only support Amazon S3 and Amazon DynamoDB, not external vendor REST APIs.', id: 'Gateway VPC Endpoint hanya mendukung Amazon S3 dan Amazon DynamoDB, bukan REST API vendor eksternal.' }
     ],
     keywords: [
-      ['strictly enforces an IP address allowlist', 'butuh IP egress statis', 'Private subnet + NAT Gateway (Elastic IP)'],
-      ['AWS Lambda inside a VPC', 'Lambda butuh akses keluar internet ber-IP tetap', 'Route ke NAT Gateway dengan Elastic IP']
+      ['strictly enforces an IP address allowlist', 'mewajibkan IP address allowlist ketat', 'Butuh IP keluar publik statis -> NAT Gateway dengan Elastic IP'],
+      ['AWS Lambda inside an Amazon VPC', 'AWS Lambda di dalam Amazon VPC', 'Taruh Lambda di private subnet -> rute ke NAT Gateway']
     ],
     tip: {
-      en: 'Static outbound IP allowlist for Lambda/Glue in VPC → Private subnet + NAT Gateway with Elastic IP.',
-      id: 'Allowlist IP keluar statis untuk Lambda/Glue di VPC → Private subnet + NAT Gateway + Elastic IP.'
+      en: 'Static outbound IP allowlist for VPC-connected Lambda or Glue -> Private subnet + NAT Gateway with Elastic IP.',
+      id: 'IP keluar statis untuk allowlist dari Lambda atau Glue di VPC -> Private subnet + NAT Gateway dengan Elastic IP.'
     }
   },
   {
     id: 'dea-d1-10',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html',
     q: {
-      en: 'A bug in a downstream transformation consumer corrupted analytics tables over the past 4 days. The ingestion layer uses Amazon Kinesis Data Streams. What guarantees that the team can reprocess the exact original events from the past 4 days without asking upstream producers to resend data?',
-      id: 'Sebuah bug pada konsumer transformasi hilir merusak tabel analitik selama 4 hari terakhir. Lapisan ingest menggunakan Amazon Kinesis Data Streams. Apa yang menjamin tim bisa memproses ulang event asli dari 4 hari terakhir tanpa meminta produser hulu mengirim ulang data?'
+      en: 'A bug in a downstream consumer corrupted curated tables over the past 4 days. The ingestion layer uses Amazon Kinesis Data Streams. Which stream configuration ensures the team can replay the exact original events from the past 4 days without asking upstream producers to resend data?',
+      id: 'Sebuah bug di konsumer hilir merusak tabel olahan selama 4 hari terakhir. Lapisan ingest memakai Amazon Kinesis Data Streams. Konfigurasi stream mana yang memastikan tim bisa memutar ulang event asli dari 4 hari terakhir tanpa meminta produser hulu mengirim ulang data?'
     },
     options: [
-      { en: 'Enabling Kinesis Enhanced Fan-Out automatically archives all historical records for 30 days.', id: 'Mengaktifkan Kinesis Enhanced Fan-Out secara otomatis mengarsipkan semua record historis selama 30 hari.' },
-      { en: 'Configuring the Kinesis Data Streams retention period to at least 5 days (up to 365 days max) so consumers can replay records from an earlier timestamp or sequence number.', id: 'Mengatur masa retensi Kinesis Data Streams minimal 5 hari (maks hingga 365 hari) agar konsumer bisa memutar ulang (replay) record dari timestamp atau sequence number sebelumnya.' },
-      { en: 'Enabling Kinesis On-Demand mode, which stores stream data indefinitely by default.', id: 'Mengaktifkan mode Kinesis On-Demand yang menyimpan data stream tanpa batas waktu secara default.' },
-      { en: 'Switching from Kinesis Data Streams to Amazon Data Firehose, which retains replayable shards for 14 days.', id: 'Berpindah dari Kinesis Data Streams ke Amazon Data Firehose yang menyimpan shard replayable selama 14 hari.' }
+      { en: 'Enable Enhanced Fan-Out on the stream so registered consumers retain a 30-day event archive.', id: 'Aktifkan Enhanced Fan-Out pada stream agar konsumer terdaftar menyimpan arsip event selama 30 hari.' },
+      { en: 'Extend the stream data retention period beyond 4 days so consumers can read from an earlier timestamp.', id: 'Perpanjang masa retensi data stream melampaui 4 hari agar konsumer bisa membaca dari timestamp sebelumnya.' },
+      { en: 'Switch the stream to On-Demand capacity mode so Kinesis stores all historical shard records indefinitely.', id: 'Ubah stream ke mode kapasitas On-Demand agar Kinesis menyimpan semua record shard historis tanpa batas.' },
+      { en: 'Increase the provisioned shard count so older sequence numbers remain accessible across multiple days.', id: 'Tambah jumlah shard provisioned agar sequence number lama tetap dapat diakses selama beberapa hari.' }
     ],
     answer: 1,
     why: {
-      en: 'Kinesis Data Streams defaults to 24-hour retention, which can be extended up to 365 days. Keeping retention longer than the recovery window makes the ingestion stream replayable from any timestamp or sequence number.',
-      id: 'Retensi default Kinesis Data Streams adalah 24 jam, dan bisa diperpanjang hingga 365 hari. Mengatur retensi lebih panjang dari jendela pemulihan membuat stream bersifat replayable dari timestamp atau sequence number mana saja.'
+      en: 'Kinesis Data Streams defaults to 24 hours of retention, which can be extended up to 365 days (8,760 hours). Setting retention to at least 5 days (beyond the 4-day window) preserves original records so consumers can replay from an AT_TIMESTAMP or AT_SEQUENCE_NUMBER shard iterator.',
+      id: 'Retensi default Kinesis Data Streams hanya 24 jam, dan bisa diperpanjang hingga 365 hari (8.760 jam). Mengatur retensi melampaui 4 hari menjaga record asli tetap tersimpan sehingga konsumer bisa melakukan replay dari shard iterator AT_TIMESTAMP atau AT_SEQUENCE_NUMBER.'
     },
     wrong: [
-      { en: 'Enhanced Fan-Out provides dedicated read throughput, not extended data retention.', id: 'Enhanced Fan-Out hanya menambah throughput baca khusus, bukan memperpanjang masa retensi.' },
+      { en: 'Enhanced Fan-Out provides dedicated read throughput per consumer, not extended multi-day record retention.', id: 'Enhanced Fan-Out hanya menyediakan throughput baca khusus per konsumer, bukan memperpanjang retensi data.' },
       { en: '', id: '' },
-      { en: 'On-Demand mode still uses the default 24-hour retention unless explicitly extended.', id: 'Mode On-Demand tetap memakai retensi default 24 jam kecuali diperpanjang secara eksplisit.' },
-      { en: 'Amazon Data Firehose is a delivery stream with no replayable shard retention.', id: 'Amazon Data Firehose tidak memiliki retensi shard yang bisa diputar ulang.' }
+      { en: 'On-Demand mode automates shard scaling, but its default retention is still 24 hours unless explicitly extended.', id: 'Mode On-Demand hanya mengotomatisasi skala shard; retensi default-nya tetap 24 jam kecuali diperpanjang.' },
+      { en: 'Adding more shards increases write/read throughput, not how many days Kinesis keeps records before expiring them.', id: 'Menambah shard menaikkan kapasitas tulis/baca, bukan memperpanjang berapa hari Kinesis menyimpan record.' }
     ],
     keywords: [
-      ['reprocess the exact original events from the past 4 days', 'kebutuhan replayability > 24 jam', 'Perpanjang retensi Kinesis Data Streams (hingga 365 hari)'],
-      ['Amazon Kinesis Data Streams', 'default retensi 24 jam', 'Extend retention period untuk replay']
+      ['replay the exact original events from the past 4 days', 'memutar ulang event asli dari 4 hari terakhir', 'Default retensi Kinesis 24 jam -> perpanjang masa retensi (maks 365 hari)'],
+      ['without asking upstream producers to resend data', 'tanpa meminta produser hulu mengirim ulang data', 'Replay dari timestamp atau sequence number lama']
     ],
     tip: {
-      en: 'Kinesis Data Streams retention: default 24 hours, extendable up to 365 days for replayability.',
-      id: 'Retensi Kinesis Data Streams: default 24 jam, bisa diperpanjang sampai 365 hari untuk replay.'
+      en: 'Kinesis Data Streams replayability past 24 hours -> extend data retention period (up to 365 days).',
+      id: 'Replay Kinesis Data Streams lebih dari 24 jam -> perpanjang data retention period (hingga 365 hari).'
     }
   },
   {
     id: 'dea-d1-11',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.html',
     q: {
-      en: 'An operations team writes product catalog updates to an Amazon DynamoDB table and wants every item change to trigger a near real-time search index update in Amazon OpenSearch Service with the LEAST operational overhead. Which architecture should they implement?',
-      id: 'Tim operasional menulis pembaruan katalog produk ke tabel Amazon DynamoDB dan ingin setiap perubahan item memicu pembaruan indeks pencarian di Amazon OpenSearch Service secara near real-time dengan beban operasional PALING kecil. Arsitektur mana yang harus mereka terapkan?'
+      en: 'An operations team updates product catalog items in an Amazon DynamoDB table and wants every create, update, and delete to refresh an Amazon OpenSearch Service search index in near real time with the LEAST operational overhead. Which architecture meets these requirements?',
+      id: 'Tim operasional memperbarui item katalog produk di tabel Amazon DynamoDB dan ingin setiap operasi tambah, ubah, dan hapus langsung menyegarkan indeks pencarian di Amazon OpenSearch Service secara near real-time dengan beban operasional PALING kecil. Arsitektur mana yang memenuhi syarat ini?'
     },
     options: [
-      { en: 'Run a scheduled hourly AWS Glue crawler over DynamoDB and overwrite the OpenSearch index.', id: 'Jalankan AWS Glue crawler tiap jam ke DynamoDB lalu timpa ulang indeks OpenSearch.' },
-      { en: 'Export the full DynamoDB table to Amazon S3 every 10 minutes and run an EMR job to load OpenSearch.', id: 'Ekspor seluruh tabel DynamoDB ke S3 setiap 10 menit lalu jalankan job EMR untuk memuat OpenSearch.' },
-      { en: 'Enable Amazon DynamoDB Streams and trigger an AWS Lambda function (or OpenSearch Ingestion pipeline) to index item changes into OpenSearch.', id: 'Aktifkan Amazon DynamoDB Streams dan picu fungsi AWS Lambda (atau pipeline OpenSearch Ingestion) untuk mengindeks perubahan item ke OpenSearch.' },
-      { en: 'Enable DynamoDB TTL on the catalog table so changed items are automatically forwarded to OpenSearch.', id: 'Aktifkan DynamoDB TTL pada tabel katalog agar item yang berubah otomatis diteruskan ke OpenSearch.' }
+      { en: 'Schedule an AWS Glue crawler and Spark job every hour to sync DynamoDB items to OpenSearch.', id: 'Jadwalkan AWS Glue crawler dan job Spark setiap jam untuk menyinkronkan item DynamoDB ke OpenSearch.' },
+      { en: 'Export the DynamoDB table to Amazon S3 periodically and run an EMR job to reload OpenSearch.', id: 'Ekspor tabel DynamoDB ke Amazon S3 secara berkala lalu jalankan job EMR untuk memuat ulang OpenSearch.' },
+      { en: 'Enable Amazon DynamoDB Streams and use AWS Lambda to index each item change into OpenSearch.', id: 'Aktifkan Amazon DynamoDB Streams lalu gunakan AWS Lambda untuk mengindeks setiap perubahan item ke OpenSearch.' },
+      { en: 'Configure DynamoDB Time to Live and forward expired change records directly into OpenSearch.', id: 'Konfigurasikan DynamoDB Time to Live lalu teruskan record perubahan kedaluwarsa langsung ke OpenSearch.' }
     ],
     answer: 2,
     why: {
-      en: 'DynamoDB Streams captures item-level inserts, updates, and deletes in near real time (24-hour retention) and integrates natively with AWS Lambda or Amazon OpenSearch Ingestion for serverless indexing.',
-      id: 'DynamoDB Streams menangkap perubahan level item (insert, update, delete) secara near real-time (retensi 24 jam) dan terintegrasi langsung dengan AWS Lambda atau OpenSearch Ingestion secara serverless.'
+      en: 'Amazon DynamoDB Streams captures item-level inserts, updates, and deletes in near real time with 24-hour retention. Connecting an AWS Lambda event source mapping (or a zero-ETL Amazon OpenSearch Ingestion pipeline) propagates changes to OpenSearch serverlessly with minimal overhead.',
+      id: 'Amazon DynamoDB Streams menangkap setiap insert, update, dan delete level item secara near real-time (retensi 24 jam). Menghubungkannya ke AWS Lambda (atau pipeline zero-ETL OpenSearch Ingestion) menyinkronkan indeks OpenSearch secara serverless dengan beban minimal.'
     },
     wrong: [
-      { en: 'Hourly crawlers are batch-oriented, slow, and cause high read costs on DynamoDB.', id: 'Crawler per jam bersifat batch lambat dan membebani biaya baca DynamoDB.' },
-      { en: 'Full table exports plus EMR are costly, high-latency, and add heavy operational overhead.', id: 'Ekspor penuh plus EMR mahal, latensinya tinggi, dan beban operasionalnya besar.' },
+      { en: 'Hourly batch Glue runs introduce up to an hour of lag, scan the table repeatedly, and do not capture near real-time deletes cleanly.', id: 'Job batch Glue per jam menimbulkan jeda hingga satu jam, membebani baca tabel, dan tidak menangkap delete secara near real-time.' },
+      { en: 'Exporting full tables to S3 and running EMR clusters is batch-oriented, slow, and adds heavy cluster operations.', id: 'Ekspor penuh ke S3 ditambah EMR bersifat batch lambat dan menambah beban pengelolaan cluster yang besar.' },
       { en: '', id: '' },
-      { en: 'DynamoDB TTL deletes expired items; it does not stream normal catalog updates to OpenSearch.', id: 'DynamoDB TTL hanya menghapus item kadaluwarsa, bukan mengalirkan update katalog.' }
+      { en: 'DynamoDB TTL only deletes expired items on a best-effort basis; it does not stream normal catalog creates and updates.', id: 'DynamoDB TTL hanya menghapus item kedaluwarsa secara best-effort, bukan mengalirkan perubahan katalog normal.' }
     ],
     keywords: [
-      ['every item change', 'CDC perubahan item DynamoDB', 'Amazon DynamoDB Streams'],
-      ['near real-time search index update in Amazon OpenSearch Service', 'sinkronisasi cepat ke OpenSearch', 'DynamoDB Streams → Lambda / OpenSearch Ingestion']
+      ['every create, update, and delete', 'setiap operasi tambah, ubah, dan hapus', 'CDC level item DynamoDB -> DynamoDB Streams'],
+      ['refresh an Amazon OpenSearch Service search index in near real time', 'menyegarkan indeks pencarian di Amazon OpenSearch Service secara near real-time', 'DynamoDB Streams + Lambda / OpenSearch Ingestion']
     ],
     tip: {
-      en: 'Near real-time reaction to DynamoDB item changes → DynamoDB Streams + Lambda (or OpenSearch Ingestion).',
-      id: 'Reaksi near real-time atas perubahan item DynamoDB → DynamoDB Streams + Lambda.'
+      en: 'Near real-time DynamoDB item changes to OpenSearch -> DynamoDB Streams + Lambda (or OpenSearch Ingestion zero-ETL).',
+      id: 'Perubahan item DynamoDB near real-time ke OpenSearch -> DynamoDB Streams + Lambda (atau OpenSearch Ingestion).'
     }
   },
   {
     id: 'dea-d1-12',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion.html',
     q: {
-      en: 'A company wants to ingest streaming clickstream JSON events directly from Amazon Kinesis Data Streams into Amazon Redshift with sub-minute latency and minimal custom ETL code. Which feature should the data engineer use?',
-      id: 'Sebuah perusahaan ingin mengalirkan event clickstream JSON langsung dari Amazon Kinesis Data Streams ke Amazon Redshift dengan latensi di bawah satu menit dan kode ETL kustom seminimal mungkin. Fitur mana yang harus digunakan data engineer?'
+      en: 'A company wants to land live JSON clickstream events from Amazon Kinesis Data Streams into Amazon Redshift with sub-minute latency, without staging files in Amazon S3 or maintaining external ETL jobs. Which Redshift capability should the data engineer configure?',
+      id: 'Sebuah perusahaan ingin memasukkan event clickstream JSON langsung dari Amazon Kinesis Data Streams ke Amazon Redshift dengan latensi di bawah satu menit, tanpa staging file di Amazon S3 atau merawat job ETL eksternal. Fitur Redshift mana yang harus dikonfigurasi data engineer?'
     },
     options: [
-      { en: 'Write a custom Python daemon on EC2 to run single-row INSERT statements into Redshift.', id: 'Tulis daemon Python kustom di EC2 untuk menjalankan pernyataan INSERT satu baris ke Redshift.' },
-      { en: 'Stage data in Amazon EFS and schedule Redshift UNLOAD commands every minute.', id: 'Simpan sementara data di Amazon EFS lalu jadwalkan perintah Redshift UNLOAD tiap menit.' },
-      { en: 'Use AWS DataSync to continuously sync Kinesis shards into Redshift tables.', id: 'Gunakan AWS DataSync untuk menyinkronkan shard Kinesis secara kontinu ke tabel Redshift.' },
-      { en: 'Configure Amazon Redshift Streaming Ingestion using an external schema and an auto-refreshing materialized view pointing to the Kinesis stream.', id: 'Konfigurasikan Amazon Redshift Streaming Ingestion memakai external schema dan materialized view dengan auto-refresh yang mengarah ke stream Kinesis.' }
+      { en: 'Redshift COPY commands executed from a scheduled Lambda function polling the Kinesis shards.', id: 'Perintah Redshift COPY yang dijalankan dari fungsi Lambda terjadwal yang mem-polling shard Kinesis.' },
+      { en: 'Redshift Spectrum external tables querying the Kinesis Data Streams endpoint directly via Glue.', id: 'Tabel eksternal Redshift Spectrum yang men-query endpoint Kinesis Data Streams langsung via Glue.' },
+      { en: 'Amazon Data Firehose buffering stream records to Amazon S3 before issuing Redshift COPY loads.', id: 'Amazon Data Firehose yang menampung record stream ke Amazon S3 sebelum menjalankan Redshift COPY.' },
+      { en: 'Redshift Streaming Ingestion with an external schema and an auto-refreshing materialized view.', id: 'Redshift Streaming Ingestion dengan external schema dan materialized view yang auto-refresh.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon Redshift Streaming Ingestion natively ingests data directly from Kinesis Data Streams or Amazon MSK into a materialized view at low latency without staging through S3 or maintaining external ETL scripts.',
-      id: 'Amazon Redshift Streaming Ingestion menarik data langsung secara native dari Kinesis Data Streams atau Amazon MSK ke dalam materialized view berlatensi rendah tanpa staging S3 atau skrip ETL eksternal.'
+      en: 'Amazon Redshift Streaming Ingestion natively pulls events directly from Amazon Kinesis Data Streams or Amazon MSK into an auto-refreshing materialized view via an external schema, achieving seconds-level latency with zero S3 staging or external ETL pipelines.',
+      id: 'Amazon Redshift Streaming Ingestion menarik event langsung secara native dari Amazon Kinesis Data Streams atau Amazon MSK ke materialized view yang auto-refresh melalui external schema, menghasilkan latensi hitungan detik tanpa staging S3 atau pipeline ETL eksternal.'
     },
     wrong: [
-      { en: 'Single-row INSERT statements perform very poorly in Redshift and add server maintenance.', id: 'INSERT satu baris sangat lambat di Redshift dan menambah beban pengelolaan server EC2.' },
-      { en: 'UNLOAD exports data out of Redshift to S3; it does not load data into Redshift, and EFS is not a Redshift staging target.', id: 'UNLOAD mengekspor data keluar dari Redshift ke S3, bukan memuat data masuk.' },
-      { en: 'AWS DataSync transfers file/object storage, not Kinesis streams into Redshift.', id: 'AWS DataSync untuk transfer file/object storage, bukan stream Kinesis ke Redshift.' },
+      { en: 'Redshift COPY loads files from S3, DynamoDB, or EMR rather than polling Kinesis shards directly, and Lambda polling adds custom code.', id: 'Redshift COPY memuat file dari S3, DynamoDB, atau EMR bukan polling shard Kinesis langsung, serta menambah kode Lambda.' },
+      { en: 'Redshift Spectrum queries files stored in Amazon S3; it cannot query live Kinesis Data Streams endpoints.', id: 'Redshift Spectrum hanya men-query file di Amazon S3 dan tidak dapat men-query stream Kinesis secara langsung.' },
+      { en: 'Data Firehose to Redshift stages buffered files in an intermediate Amazon S3 bucket before running COPY, violating the no-S3-staging constraint.', id: 'Data Firehose ke Redshift wajib menyimpan file sementara di bucket Amazon S3 sebelum COPY, melanggar syarat tanpa staging S3.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['directly from Amazon Kinesis Data Streams into Amazon Redshift', 'ingest stream langsung ke Redshift', 'Amazon Redshift Streaming Ingestion'],
-      ['minimal custom ETL code', 'tanpa kode ETL atau staging manual', 'External schema + materialized view']
+      ['live JSON clickstream events from Amazon Kinesis Data Streams into Amazon Redshift', 'event clickstream JSON langsung dari Amazon Kinesis Data Streams ke Amazon Redshift', 'Ingest langsung Kinesis/MSK ke Redshift -> Redshift Streaming Ingestion'],
+      ['without staging files in Amazon S3', 'tanpa staging file di Amazon S3', 'External schema + auto-refresh materialized view']
     ],
     tip: {
-      en: 'Direct low-latency Kinesis/MSK → Redshift without S3 staging → Redshift Streaming Ingestion (materialized view).',
-      id: 'Langsung Kinesis/MSK → Redshift latensi rendah tanpa S3 staging → Redshift Streaming Ingestion.'
+      en: 'Direct low-latency Kinesis/MSK -> Redshift without S3 staging -> Redshift Streaming Ingestion (external schema + materialized view).',
+      id: 'Langsung Kinesis/MSK -> Redshift latensi rendah tanpa staging S3 -> Redshift Streaming Ingestion.'
     }
   },
   {
     id: 'dea-d1-13',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html',
     q: {
-      en: 'An AWS Lambda function triggered by Amazon Kinesis Data Streams falls behind during traffic peaks even though the stream has 10 shards and each shard has plenty of distinct partition keys. Lambda invocations take 4 seconds per batch and average memory usage is low. How can the data engineer increase processing throughput without adding more Kinesis shards?',
-      id: 'Sebuah fungsi AWS Lambda yang dipicu Amazon Kinesis Data Streams mulai tertinggal saat puncak trafik meski stream memiliki 10 shard dan tiap shard punya banyak partition key berbeda. Tiap eksekusi Lambda butuh 4 detik per batch dengan pemakaian memori rendah. Bagaimana data engineer menaikkan throughput pemrosesan tanpa menambah shard Kinesis?'
+      en: 'An AWS Lambda function reading from a 10-shard Amazon Kinesis Data Streams stream shows rising IteratorAge during traffic peaks. Each shard has thousands of distinct partition keys, invocations take 4 seconds per batch, and memory usage is low. How can the data engineer raise processing throughput without adding more shards?',
+      id: 'Sebuah fungsi AWS Lambda yang membaca dari Amazon Kinesis Data Streams 10 shard menunjukkan kenaikan IteratorAge saat puncak trafik. Tiap shard punya ribuan partition key berbeda, tiap invokasi butuh 4 detik per batch, dan pemakaian memori rendah. Bagaimana data engineer menaikkan throughput pemrosesan tanpa menambah shard?'
     },
     options: [
-      { en: 'Increase the Parallelization Factor (up to 10 concurrent batches per shard) and tune Batch Size on the Lambda event source mapping.', id: 'Naikkan Parallelization Factor (hingga 10 batch paralel per shard) dan sesuaikan Batch Size pada event source mapping Lambda.' },
-      { en: 'Switch the Lambda function to run inside a VPC with a NAT Gateway.', id: 'Pindahkan fungsi Lambda agar berjalan di dalam VPC dengan NAT Gateway.' },
-      { en: 'Lower the Lambda function timeout from 30 seconds to 5 seconds.', id: 'Turunkan timeout fungsi Lambda dari 30 detik menjadi 5 detik.' },
-      { en: 'Disable Kinesis record ordering by replacing Kinesis Data Streams with Amazon SNS.', id: 'Matikan urutan record Kinesis dengan mengganti Kinesis Data Streams menjadi Amazon SNS.' }
+      { en: 'Raise the Parallelization Factor and tune Batch Size on the Lambda event source mapping.', id: 'Naikkan Parallelization Factor dan sesuaikan Batch Size pada event source mapping Lambda.' },
+      { en: 'Attach the Lambda function to private VPC subnets with a high-throughput NAT Gateway.', id: 'Hubungkan fungsi Lambda ke private subnet VPC dengan NAT Gateway ber-throughput tinggi.' },
+      { en: 'Reduce the Lambda Maximum Batching Window to zero and lower function memory to 256 MB.', id: 'Turunkan Maximum Batching Window Lambda ke nol lalu kecilkan memori fungsi menjadi 256 MB.' },
+      { en: 'Switch the event source mapping starting position from LATEST to TRIM_HORIZON on the function.', id: 'Ubah posisi awal event source mapping dari LATEST menjadi TRIM_HORIZON pada fungsi.' }
     ],
     answer: 0,
     why: {
-      en: 'By default, Lambda processes 1 batch per Kinesis shard at a time. Raising the Parallelization Factor (up to 10) lets Lambda process multiple batches concurrently per shard while preserving ordering per partition key.',
-      id: 'Secara default, Lambda hanya memproses 1 batch per shard Kinesis pada satu waktu. Menaikkan Parallelization Factor (hingga 10) membuat Lambda memproses beberapa batch bersamaan per shard sambil tetap menjaga urutan per partition key.'
+      en: 'By default, Lambda processes 1 batch per Kinesis shard at a time. Raising the Parallelization Factor (from 1 up to 10 concurrent batches per shard) multiplies concurrent invocations per shard while preserving strict ordering per partition key, reducing IteratorAge without resharding.',
+      id: 'Secara default, Lambda hanya memproses 1 batch per shard Kinesis dalam satu waktu. Menaikkan Parallelization Factor (dari 1 hingga 10 batch paralel per shard) melipatgandakan eksekusi serentak per shard sambil tetap menjaga urutan per partition key, menurunkan IteratorAge tanpa menambah shard.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Moving Lambda into a VPC does not increase Kinesis shard concurrency.', id: 'Memindahkan Lambda ke VPC tidak menaikkan konkurensi pemrosesan shard Kinesis.' },
-      { en: 'Reducing timeout risks prematurely killing legitimate 4-second batches.', id: 'Menurunkan timeout malah berisiko memutus eksekusi batch yang normal.' },
-      { en: 'Replacing Kinesis with SNS removes stream replayability and ordering per partition key.', id: 'Mengganti Kinesis dengan SNS menghilangkan fitur replay dan urutan per partition key.' }
+      { en: 'Attaching Lambda to a VPC adds networking hops and does not raise per-shard Lambda concurrency.', id: 'Menempatkan Lambda di VPC tidak menambah konkurensi pemrosesan per shard Kinesis.' },
+      { en: 'Lowering memory reduces CPU allocation and slows each 4-second batch further, worsening IteratorAge.', id: 'Mengecilkan memori mengurangi jatah CPU sehingga tiap batch makin lambat dan IteratorAge makin naik.' },
+      { en: 'TRIM_HORIZON starts reading from the oldest available record in the stream; it does not increase concurrent shard throughput.', id: 'TRIM_HORIZON hanya mengubah titik awal baca ke record tertua di stream, bukan menaikkan throughput paralel per shard.' }
     ],
     keywords: [
-      ['falls behind during traffic peaks', 'iterator age naik / konsumsi lambat', 'Naikkan Parallelization Factor pada Lambda ESM'],
-      ['without adding more Kinesis shards', 'tambah paralelisme per shard', 'Parallelization Factor (maks 10 per shard)']
+      ['rising IteratorAge during traffic peaks', 'kenaikan IteratorAge saat puncak trafik', 'Konsumsi Lambda tertinggal di shard Kinesis -> naikkan Parallelization Factor'],
+      ['without adding more shards', 'tanpa menambah shard', 'Parallelization Factor hingga 10 batch paralel per shard']
     ],
     tip: {
-      en: 'Speed up Lambda reading Kinesis without adding shards → increase Parallelization Factor (1–10 per shard).',
-      id: 'Percepat Lambda baca Kinesis tanpa tambah shard → naikkan Parallelization Factor (1–10 per shard).'
+      en: 'Reduce Lambda IteratorAge on Kinesis without adding shards -> increase Parallelization Factor (1 to 10 per shard).',
+      id: 'Turunkan IteratorAge Lambda di Kinesis tanpa tambah shard -> naikkan Parallelization Factor (1 sampai 10 per shard).'
     }
   },
   {
     id: 'dea-d1-14',
     domain: 1,
     task: '1.1',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html',
     q: {
-      en: 'A retail company receives thousands of small order CSV files every hour into an Amazon S3 bucket. Whenever a new file lands under the prefix incoming/orders/, a serverless ingestion pipeline must immediately start validating and routing the file without polling S3. Which trigger mechanism should be configured?',
-      id: 'Sebuah perusahaan ritel menerima ribuan file CSV pesanan kecil setiap jam ke bucket Amazon S3. Setiap kali file baru masuk di bawah prefix incoming/orders/, pipeline ingest serverless harus segera memvalidasi dan merutekan file tersebut tanpa polling S3. Mekanisme pemicu mana yang harus dikonfigurasi?'
+      en: 'A retail company receives thousands of small order CSV files every hour into an Amazon S3 bucket. Whenever a new CSV lands under a specific folder path, a serverless pipeline must start validating and routing the file immediately without polling S3. Which mechanism should be configured?',
+      id: 'Sebuah perusahaan ritel menerima ribuan file CSV pesanan kecil tiap jam ke bucket Amazon S3. Setiap kali file CSV baru masuk di jalur folder tertentu, pipeline serverless harus langsung memvalidasi dan merutekan file tersebut tanpa polling S3. Mekanisme mana yang harus dikonfigurasi?'
     },
     options: [
-      { en: 'Schedule an AWS Glue Crawler every 15 minutes to scan the entire S3 bucket.', id: 'Jadwalkan AWS Glue Crawler setiap 15 menit untuk memindai seluruh bucket S3.' },
-      { en: 'Enable Amazon S3 Event Notifications (with prefix incoming/orders/ and suffix .csv) sending events to EventBridge, SQS, or Lambda.', id: 'Aktifkan Amazon S3 Event Notifications (dengan prefix incoming/orders/ dan suffix .csv) yang mengirim event ke EventBridge, SQS, atau Lambda.' },
-      { en: 'Deploy an EC2 cron script that runs aws s3 ls every 30 seconds.', id: 'Pasang skrip cron EC2 yang menjalankan aws s3 ls setiap 30 detik.' },
-      { en: 'Configure Amazon Redshift Spectrum to watch S3 folders and invoke Lambda.', id: 'Konfigurasikan Amazon Redshift Spectrum untuk memantau folder S3 dan memanggil Lambda.' }
+      { en: 'Run an AWS Glue Crawler on a 5-minute schedule to detect newly arrived CSV files in the bucket.', id: 'Jalankan AWS Glue Crawler dengan jadwal 5 menit untuk mendeteksi file CSV baru di bucket.' },
+      { en: 'Enable Amazon S3 Event Notifications filtered by prefix and suffix targeting EventBridge, SQS, or Lambda.', id: 'Aktifkan Amazon S3 Event Notifications berfilter prefix dan suffix yang mengarah ke EventBridge, SQS, atau Lambda.' },
+      { en: 'Trigger an EventBridge Scheduler rule every minute calling Lambda to list new S3 objects.', id: 'Picu aturan EventBridge Scheduler setiap menit yang memanggil Lambda untuk mendaftar objek S3 baru.' },
+      { en: 'Enable daily Amazon S3 Inventory reports and process the manifest file with Amazon Athena.', id: 'Aktifkan laporan Amazon S3 Inventory harian lalu proses file manifesnya memakai Amazon Athena.' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon S3 Event Notifications (directly to Lambda/SQS/SNS or via Amazon EventBridge for rich rule filtering and multiple targets) react instantly to s3:ObjectCreated events with zero polling overhead.',
-      id: 'Amazon S3 Event Notifications (langsung ke Lambda/SQS/SNS atau lewat Amazon EventBridge untuk filter aturan dan banyak target) langsung bereaksi terhadap event s3:ObjectCreated tanpa polling.'
+      en: 'Amazon S3 Event Notifications react immediately to s3:ObjectCreated events with prefix and suffix filtering, invoking AWS Lambda, Amazon SQS, Amazon SNS, or Amazon EventBridge directly with zero polling overhead.',
+      id: 'Amazon S3 Event Notifications langsung bereaksi saat event s3:ObjectCreated terjadi dengan filter prefix dan suffix, memicu AWS Lambda, Amazon SQS, Amazon SNS, atau Amazon EventBridge secara instan tanpa polling.'
     },
     wrong: [
-      { en: 'Scheduled crawlers introduce up to 15-minute delays and incur recurring DPU costs.', id: 'Crawler terjadwal menimbulkan jeda hingga 15 menit dan biaya DPU berulang.' },
+      { en: 'A 5-minute scheduled Glue Crawler polls S3 periodically, adds delay, and incurs recurring DPU costs.', id: 'Glue Crawler terjadwal tiap 5 menit tetap melakukan polling berkala, menimbulkan jeda, dan menambah biaya DPU.' },
       { en: '', id: '' },
-      { en: 'Polling with aws s3 ls on EC2 is not serverless, adds latency, and generates unnecessary S3 LIST costs.', id: 'Polling memakai aws s3 ls di EC2 bukan serverless, menambah latensi, dan memboroskan biaya LIST S3.' },
-      { en: 'Redshift Spectrum is a query engine and cannot watch S3 prefixes or trigger Lambda functions.', id: 'Redshift Spectrum adalah mesin query, bukan pemantau event S3.' }
+      { en: 'Calling ListObjects every minute from Lambda is polling S3, adding latency and unnecessary S3 LIST request charges.', id: 'Memanggil ListObjects tiap menit dari Lambda tetap merupakan polling S3, menambah latensi dan biaya request LIST.' },
+      { en: 'S3 Inventory generates batch manifests daily or weekly and cannot trigger immediate per-file validation.', id: 'S3 Inventory hanya membuat manifes harian atau mingguan, tidak bisa memicu validasi instan per file.' }
     ],
     keywords: [
-      ['immediately start validating', 'reaksi event-driven instan', 'Amazon S3 Event Notifications / EventBridge'],
-      ['without polling S3', 'hindari cron/list berulang', 'S3 Event Notifications + prefix/suffix filter']
+      ['start validating and routing the file immediately', 'langsung memvalidasi dan merutekan file tersebut', 'Pemicu event instan di S3 -> S3 Event Notifications'],
+      ['without polling S3', 'tanpa polling S3', 'Filter prefix/suffix ke Lambda, SQS, atau EventBridge']
     ],
     tip: {
-      en: 'Instant reaction to new S3 files with no polling → S3 Event Notifications (to Lambda, SQS, SNS, or EventBridge).',
-      id: 'Reaksi instan file baru di S3 tanpa polling → S3 Event Notifications (ke Lambda/SQS/SNS/EventBridge).'
+      en: 'Immediate serverless trigger on new S3 files without polling -> S3 Event Notifications (with prefix/suffix filter or EventBridge).',
+      id: 'Pemicu serverless instan untuk file baru di S3 tanpa polling -> S3 Event Notifications (atau lewat EventBridge).'
     }
   },
   {
     id: 'dea-d1-15',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/add-job.html',
     q: {
-      en: 'A data engineering team runs a nightly non-urgent AWS Glue Spark ETL job that processes 800 GB of raw logs into Parquet. The job has flexible completion windows and runs well with spare capacity. How can the team reduce Glue ETL costs with the LEAST effort?',
-      id: 'Tim data engineering menjalankan job AWS Glue Spark ETL malam hari yang tidak mendesak untuk mengolah 800 GB log mentah menjadi Parquet. Job ini punya jendela waktu selesai yang fleksibel. Bagaimana cara menekan biaya Glue ETL dengan usaha PALING minimal?'
+      en: 'A data engineering team runs a nightly non-urgent AWS Glue Spark ETL job that processes 800 GB of raw logs into Apache Parquet using G.1X workers. The job has flexible completion windows and uneven stage workloads. How can the team lower Glue ETL costs with the LEAST effort?',
+      id: 'Tim data engineering menjalankan job AWS Glue Spark ETL malam hari yang tidak mendesak untuk mengolah 800 GB log mentah menjadi Apache Parquet memakai worker G.1X. Job ini punya jendela waktu selesai yang fleksibel dan beban antar tahap yang tidak merata. Bagaimana tim menekan biaya Glue ETL dengan usaha PALING sedikit?'
     },
     options: [
-      { en: 'Migrate the entire PySpark job to a fleet of On-Demand EC2 instances managed manually.', id: 'Pindahkan seluruh job PySpark ke armada instance EC2 On-Demand yang dikelola manual.' },
-      { en: 'Switch the Glue worker type to Standard and disable Glue Auto Scaling.', id: 'Ubah tipe worker Glue ke Standard dan matikan Glue Auto Scaling.' },
-      { en: 'Enable AWS Glue Flex execution class and Glue Auto Scaling on the job.', id: 'Aktifkan kelas eksekusi AWS Glue Flex dan Glue Auto Scaling pada job tersebut.' },
-      { en: 'Split the single Glue job into 500 separate AWS Lambda functions triggered sequentially.', id: 'Pecah satu job Glue menjadi 500 fungsi AWS Lambda terpisah yang dipicu berurutan.' }
+      { en: 'Migrate the PySpark job to a self-managed Apache Spark cluster on On-Demand EC2 instances.', id: 'Pindahkan job PySpark ke cluster Apache Spark kelola sendiri di instance EC2 On-Demand.' },
+      { en: 'Upgrade the Glue workers to G.4X and keep a fixed maximum worker count throughout the run.', id: 'Naikkan tipe worker Glue ke G.4X lalu pertahankan jumlah worker maksimum tetap sepanjang eksekusi.' },
+      { en: 'Enable the AWS Glue Flex execution class and turn on AWS Glue Auto Scaling for the job.', id: 'Aktifkan kelas eksekusi AWS Glue Flex dan nyalakan AWS Glue Auto Scaling untuk job tersebut.' },
+      { en: 'Rewrite the 800 GB Spark transformation into chained AWS Lambda functions invoked by Step Functions.', id: 'Tulis ulang transformasi Spark 800 GB menjadi rangkaian fungsi AWS Lambda yang dipicu Step Functions.' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Glue Flex execution runs non-urgent ETL workloads on spare capacity at significantly lower DPU pricing (~34% savings), and Glue Auto Scaling dynamically adjusts workers so you do not pay for idle DPUs.',
-      id: 'AWS Glue Flex execution menjalankan job ETL non-mendesak di kapasitas cadangan dengan tarif DPU jauh lebih murah (hemat ~34%), sementara Glue Auto Scaling menaik-turunkan worker dinamis agar tidak membayar DPU menganggur.'
+      en: 'AWS Glue Flex execution runs time-flexible ETL jobs on spare capacity at significantly lower DPU rates (supported on G.1X and G.2X workers), while Glue Auto Scaling dynamically adds and removes workers across uneven Spark stages so you avoid paying for idle DPUs.',
+      id: 'Kelas eksekusi AWS Glue Flex menjalankan job ETL non-mendesak di kapasitas cadangan dengan tarif DPU jauh lebih murah (mendukung worker G.1X dan G.2X), sedangkan Glue Auto Scaling menaik-turunkan worker dinamis mengikuti beban tiap tahap agar tidak membayar DPU menganggur.'
     },
     wrong: [
-      { en: 'Self-managing Spark on On-Demand EC2 increases operational overhead and loses serverless benefits.', id: 'Mengelola Spark sendiri di EC2 On-Demand menambah beban operasional dan menghilangkan keunggulan serverless.' },
-      { en: 'Disabling Auto Scaling causes over-provisioning during low-utilization stages and increases cost.', id: 'Mematikan Auto Scaling membuat DPU terbuang menganggur saat tahap job ringan dan menaikkan biaya.' },
+      { en: 'Managing Spark on On-Demand EC2 adds heavy operational overhead and does not provide the least-effort cost reduction.', id: 'Mengelola Spark sendiri di EC2 On-Demand menambah beban operasional besar, bukan cara paling minim usaha.' },
+      { en: 'G.4X workers are not supported with Flex execution, and a fixed worker count wastes DPUs during lighter job stages.', id: 'Worker G.4X tidak didukung di Flex execution, dan jumlah worker tetap memboroskan DPU saat tahap job ringan.' },
       { en: '', id: '' },
-      { en: 'Rewriting 800 GB Spark ETL into 500 sequential Lambda invocations requires major rework and risks hitting 15-minute limits.', id: 'Menulis ulang 800 GB Spark ETL menjadi 500 Lambda butuh usaha besar dan rawan kena batas 15 menit.' }
+      { en: 'Rewriting an 800 GB distributed Spark job into chained Lambda functions requires heavy rework and complex state coordination.', id: 'Menulis ulang job Spark 800 GB menjadi rangkaian Lambda butuh perubahan kode besar dan koordinasi state yang rumit.' }
     ],
     keywords: [
-      ['non-urgent AWS Glue Spark ETL job', 'job Glue tidak mendesak / toleran waktu', 'AWS Glue Flex execution'],
-      ['reduce Glue ETL costs with the LEAST effort', 'hemat biaya Glue tanpa ubah arsitektur', 'Glue Flex + Auto Scaling']
+      ['flexible completion windows', 'jendela waktu selesai yang fleksibel', 'Job non-mendesak -> AWS Glue Flex execution (G.1X / G.2X)'],
+      ['uneven stage workloads', 'beban antar tahap yang tidak merata', 'Hindari DPU menganggur -> AWS Glue Auto Scaling']
     ],
     tip: {
-      en: 'Non-urgent / flexible AWS Glue job at lowest cost → AWS Glue Flex execution + Auto Scaling.',
-      id: 'Job AWS Glue non-mendesak paling hemat → AWS Glue Flex execution + Auto Scaling.'
+      en: 'Non-urgent Glue Spark job with variable stages -> Glue Flex execution (G.1X/G.2X) + Glue Auto Scaling.',
+      id: 'Job Glue Spark non-mendesak dengan beban berubah-ubah -> Glue Flex execution (G.1X/G.2X) + Glue Auto Scaling.'
     }
   },
   {
     id: 'dea-d1-16',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html',
     q: {
-      en: 'An analytics team runs a long-running Apache Spark cluster on Amazon EMR to transform 20 TB of data daily. The cluster relies on HDFS for intermediate shuffle and checkpoint data. How can the data engineer optimize EMR compute costs while keeping HDFS data safe from interruptions?',
-      id: 'Tim analitik menjalankan cluster Apache Spark di Amazon EMR untuk mengolah 20 TB data per hari. Cluster ini mengandalkan HDFS untuk data shuffle dan checkpoint sementara. Bagaimana data engineer mengoptimalkan biaya compute EMR sambil menjaga data HDFS tetap aman dari interupsi?'
+      en: 'An analytics team runs a long-running Apache Spark cluster on Amazon EMR to transform 20 TB of data daily. The cluster relies on HDFS for intermediate shuffle and checkpoint files. Which node purchasing strategy lowers compute costs while protecting HDFS data from interruptions?',
+      id: 'Tim analitik menjalankan cluster Apache Spark jangka panjang di Amazon EMR untuk mengolah 20 TB data harian. Cluster ini mengandalkan HDFS untuk file shuffle dan checkpoint sementara. Strategi pembelian node mana yang menekan biaya compute sambil melindungi data HDFS dari interupsi?'
     },
     options: [
-      { en: 'Run Master and Core nodes on Spot Instances and Task nodes on On-Demand Instances.', id: 'Jalankan Master dan Core nodes di Spot Instances serta Task nodes di On-Demand Instances.' },
-      { en: 'Run all Master, Core, and Task nodes on Spot Instances with a 2-minute warning script.', id: 'Jalankan seluruh Master, Core, dan Task nodes di Spot Instances dengan skrip peringatan 2 menit.' },
-      { en: 'Move HDFS data onto Amazon S3 Glacier Deep Archive during active Spark shuffles.', id: 'Pindahkan data HDFS ke Amazon S3 Glacier Deep Archive selama Spark shuffle berlangsung.' },
-      { en: 'Use On-Demand or Reserved Instances for Master and Core nodes (which store HDFS) and use Spot Instances for Task nodes (which only perform compute).', id: 'Gunakan On-Demand atau Reserved Instances untuk Master dan Core nodes (penyimpan HDFS) serta gunakan Spot Instances untuk Task nodes (khusus komputasi).' }
+      { en: 'Use Spot Instances for primary and core nodes, and On-Demand Instances for task nodes.', id: 'Gunakan Spot Instances untuk primary dan core nodes, lalu On-Demand Instances untuk task nodes.' },
+      { en: 'Use Spot Instances across primary, core, and task nodes with EMR Managed Scaling enabled.', id: 'Gunakan Spot Instances di seluruh primary, core, dan task nodes dengan EMR Managed Scaling aktif.' },
+      { en: 'Use On-Demand Instances for primary and task nodes, and Spot Instances for core nodes.', id: 'Gunakan On-Demand Instances untuk primary dan task nodes, lalu Spot Instances untuk core nodes.' },
+      { en: 'Use On-Demand or Reserved Instances for primary and core nodes, and Spot Instances for task nodes.', id: 'Gunakan On-Demand atau Reserved Instances untuk primary dan core nodes, lalu Spot Instances untuk task nodes.' }
     ],
     answer: 3,
     why: {
-      en: 'In Amazon EMR, Core nodes store HDFS data while Task nodes only run compute tasks. Placing Task nodes on Spot Instances saves up to 90% on burst compute without risking HDFS block loss if a Spot instance is reclaimed.',
-      id: 'Di Amazon EMR, Core nodes menyimpan data HDFS sedangkan Task nodes hanya menjalankan tugas komputasi. Menaruh Task nodes di Spot Instances menghemat biaya secara drastis tanpa risiko kehilangan blok HDFS saat Spot ditarik.'
+      en: 'In Amazon EMR, the primary node coordinates the cluster and core nodes store HDFS data blocks, whereas task nodes perform compute tasks only. Running primary and core nodes on On-Demand or Reserved Instances protects HDFS integrity, while running task nodes on Spot Instances cuts compute cost safely.',
+      id: 'Di Amazon EMR, primary node mengoordinasikan cluster dan core nodes menyimpan blok data HDFS, sedangkan task nodes hanya menjalankan tugas komputasi. Menaruh primary dan core nodes di On-Demand atau Reserved Instances melindungi HDFS, sementara task nodes di Spot Instances menghemat biaya komputasi dengan aman.'
     },
     wrong: [
-      { en: 'Putting Master and Core nodes on Spot risks losing the cluster controller and HDFS data blocks.', id: 'Menaruh Master dan Core nodes di Spot berisiko menghentikan cluster dan merusak data HDFS.' },
-      { en: 'Two minutes is not sufficient to safely drain multi-terabyte HDFS blocks from Core nodes.', id: 'Peringatan 2 menit tidak cukup untuk mengevakuasi blok HDFS multi-terabyte dari Core nodes.' },
-      { en: 'Glacier Deep Archive has 12-48 hour retrieval times and cannot be used for active Spark storage.', id: 'Glacier Deep Archive butuh waktu ambil 12–48 jam sehingga tidak bisa dipakai untuk Spark aktif.' },
+      { en: 'Putting primary and core nodes on Spot risks terminating cluster coordination and losing HDFS data blocks.', id: 'Menaruh primary dan core nodes di Spot berisiko menghentikan kendali cluster dan menghilangkan blok data HDFS.' },
+      { en: 'Running core nodes on Spot exposes HDFS blocks to sudden reclamation even when Managed Scaling is enabled.', id: 'Menjalankan core nodes di Spot tetap membuat blok HDFS rawan hilang saat kapasitas ditarik meski Managed Scaling aktif.' },
+      { en: 'Core nodes store HDFS data, so placing them on Spot risks HDFS corruption while leaving compute-only task nodes on expensive On-Demand.', id: 'Core nodes menyimpan data HDFS sehingga rawan rusak di Spot, sementara task nodes yang aman di Spot justru dibayar mahal dengan On-Demand.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['relies on HDFS', 'Core nodes pegang HDFS', 'Master & Core pakai On-Demand/RI'],
-      ['optimize EMR compute costs', 'hemat compute EMR secara aman', 'Spot Instances untuk Task nodes']
+      ['relies on HDFS', 'mengandalkan HDFS', 'Core nodes simpan HDFS -> wajib On-Demand atau Reserved'],
+      ['lowers compute costs while protecting HDFS data', 'menekan biaya compute sambil melindungi data HDFS', 'Task nodes hanya komputasi -> aman pakai Spot Instances']
     ],
     tip: {
-      en: 'EMR cost rule: Core nodes hold HDFS (On-Demand/RI); Task nodes do compute only (Spot Instances).',
-      id: 'Aturan biaya EMR: Core nodes simpan HDFS (On-Demand/RI); Task nodes komputasi saja (Spot Instances).'
+      en: 'EMR node purchasing: Primary & Core (HDFS) -> On-Demand/RI; Task (compute only) -> Spot Instances.',
+      id: 'Strategi biaya node EMR: Primary & Core (HDFS) -> On-Demand/RI; Task (komputasi saja) -> Spot Instances.'
     }
   },
   {
     id: 'dea-d1-17',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/grouping-input-files.html',
     q: {
-      en: 'An AWS Glue ETL job reads 500,000 tiny 20 KB JSON files from Amazon S3 every night. The job frequently fails with driver OutOfMemory (OOM) errors and takes over an hour due to listing and task scheduling overhead. What is the BEST way to fix this in AWS Glue?',
-      id: 'Sebuah job AWS Glue ETL membaca 500.000 file JSON kecil berukuran 20 KB dari Amazon S3 setiap malam. Job ini sering gagal dengan error OutOfMemory (OOM) di driver dan memakan waktu lebih dari satu jam akibat overhead daftar file dan penjadwalan task. Apa cara TERBAIK memperbaikinya di AWS Glue?'
+      en: 'An AWS Glue Spark ETL job reads 500,000 tiny 20 KB JSON files from Amazon S3 every night. The job frequently fails with Spark driver OutOfMemory errors and takes over an hour because of file listing and task scheduling overhead. What is the BEST fix in AWS Glue?',
+      id: 'Sebuah job AWS Glue Spark ETL membaca 500.000 file JSON kecil berukuran 20 KB dari Amazon S3 setiap malam. Job ini sering gagal dengan error Spark driver OutOfMemory dan berjalan lebih dari satu jam akibat overhead daftar file dan penjadwalan task. Apa perbaikan TERBAIK di AWS Glue?'
     },
     options: [
-      { en: 'Enable AWS Glue file grouping (groupFiles: inPartition with groupSize) on the DynamicFrame reader and compact output into larger Parquet files.', id: 'Aktifkan AWS Glue file grouping (groupFiles: inPartition dengan groupSize) pada pembaca DynamicFrame dan kompaksikan output menjadi file Parquet yang lebih besar.' },
-      { en: 'Convert the 500,000 JSON files into 500,000 individual Gzip-compressed CSV files.', id: 'Konversi 500.000 file JSON menjadi 500.000 file CSV terkompresi Gzip terpisah.' },
-      { en: 'Disable Glue Job Bookmarks so Glue re-reads all historical partitions every night.', id: 'Matikan Glue Job Bookmarks agar Glue membaca ulang seluruh partisi historis tiap malam.' },
-      { en: 'Replace Glue with Amazon Athena Partition Projection without compacting any files.', id: 'Ganti Glue dengan Amazon Athena Partition Projection tanpa mengompaksi file.' }
+      { en: 'Enable AWS Glue input file grouping on the DynamicFrame and write compacted Parquet output files.', id: 'Aktifkan AWS Glue input file grouping pada DynamicFrame lalu tulis output Parquet yang sudah dikompaksi.' },
+      { en: 'Compress each of the 500,000 JSON files individually with Gzip before starting the Glue job.', id: 'Kompres masing-masing dari 500.000 file JSON dengan Gzip sebelum memulai job Glue.' },
+      { en: 'Disable AWS Glue Job Bookmarks so Spark recalculates partition splits across the entire bucket.', id: 'Matikan AWS Glue Job Bookmarks agar Spark menghitung ulang pembagian partisi di seluruh bucket.' },
+      { en: 'Enable Amazon Athena Partition Projection on the Glue Data Catalog table before running Spark.', id: 'Aktifkan Amazon Athena Partition Projection pada tabel Glue Data Catalog sebelum menjalankan Spark.' }
     ],
     answer: 0,
     why: {
-      en: 'The small-files problem overwhelms Spark driver memory and S3 API calls. AWS Glue grouping (groupFiles: inPartition + groupSize) combines many small files into larger Spark tasks during read, and writing compacted Parquet files prevents downstream bottlenecks.',
-      id: 'Masalah file kecil (small files problem) membebani memori driver Spark dan jumlah task. Fitur Glue grouping (groupFiles: inPartition + groupSize) menggabungkan banyak file kecil menjadi task besar saat baca, lalu menuliskan output Parquet yang lebih besar dan terkompaksi.'
+      en: 'The small-files problem floods the Spark driver with task metadata and S3 requests. Enabling AWS Glue file grouping (groupFiles set to inPartition with a suitable groupSize) combines many tiny input files into larger Spark tasks during read, and compacting output into larger Parquet files prevents the problem downstream.',
+      id: 'Masalah file kecil (small-files problem) membanjiri memori driver Spark dengan metadata task dan request S3. Mengaktifkan AWS Glue file grouping (groupFiles: inPartition dengan groupSize yang sesuai) menggabungkan banyak file kecil menjadi task besar saat baca, lalu mengompaksi output ke file Parquet besar.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Keeping 500,000 separate files preserves the exact same small-files problem, and Gzip CSV is non-splittable and row-based.', id: 'Tetap menyimpan 500.000 file terpisah tidak menyelesaikan masalah file kecil, dan CSV Gzip tidak optimal.' },
-      { en: 'Disabling Job Bookmarks makes the job read even more files, worsening OOM errors.', id: 'Mematikan Job Bookmarks membuat job membaca lebih banyak file lagi sehingga makin parah OOM-nya.' },
-      { en: 'Partition Projection reduces Glue Catalog overhead in Athena, not Spark driver OOM from 500,000 tiny files.', id: 'Partition Projection hanya mengurangi beban metadata partisi, bukan masalah 500.000 file kecil di Spark.' }
+      { en: 'Compressing each tiny file separately still leaves 500,000 objects, preserving the exact same driver metadata and task scheduling bottleneck.', id: 'Mengompres tiap file secara terpisah tetap menyisakan 500.000 objek sehingga bottleneck metadata driver dan task tidak berubah.' },
+      { en: 'Disabling Job Bookmarks causes Glue to re-read historical partitions as well, increasing file counts and worsening driver OOM.', id: 'Mematikan Job Bookmarks membuat Glue membaca ulang partisi lama juga sehingga jumlah file makin banyak dan OOM memburuk.' },
+      { en: 'Athena Partition Projection reduces Glue Catalog metadata lookups for Athena queries, not Spark driver OOM caused by 500,000 tiny objects.', id: 'Athena Partition Projection hanya memangkas lookup metadata partisi di Athena, bukan mengatasi OOM driver Spark dari 500.000 file kecil.' }
     ],
     keywords: [
-      ['500,000 tiny 20 KB JSON files', 'masalah small files di S3', 'Glue groupFiles + kompaksi ke Parquet'],
-      ['driver OutOfMemory (OOM)', 'memori driver penuh metadata file', 'groupFiles: inPartition + groupSize']
+      ['500,000 tiny 20 KB JSON files', '500.000 file JSON kecil berukuran 20 KB', 'Masalah small files -> aktifkan Glue groupFiles + kompaksi Parquet'],
+      ['Spark driver OutOfMemory', 'Spark driver OutOfMemory', 'groupFiles: inPartition + groupSize memangkas jumlah task Spark']
     ],
     tip: {
-      en: 'Millions of tiny S3 files causing Glue driver OOM → enable groupFiles (inPartition + groupSize) and compact to Parquet.',
-      id: 'Ratusan ribu file kecil bikin Glue OOM → aktifkan groupFiles (inPartition + groupSize) & kompaksi ke Parquet.'
+      en: 'Hundreds of thousands of tiny S3 files causing Glue driver OOM -> enable groupFiles (inPartition + groupSize) and compact to Parquet.',
+      id: 'Ratusan ribu file kecil bikin driver Glue OOM -> aktifkan groupFiles (inPartition + groupSize) dan kompaksi ke Parquet.'
     }
   },
   {
     id: 'dea-d1-18',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html',
     q: {
-      en: 'A streaming analytics platform writes millions of IoT telemetry events per minute to Amazon MSK. Producers frequently add optional fields to event payloads, and consumers need compact row-based binary serialization with strict schema evolution support. Which file/serialization format fits BEST?',
-      id: 'Sebuah platform analitik streaming menulis jutaan event telemetri IoT per menit ke Amazon MSK. Produser sering menambah field opsional pada payload event, dan konsumer butuh serialisasi biner berbasis baris (row-based) yang ringkas dengan dukungan schema evolution yang kuat. Format mana yang PALING cocok?'
+      en: 'A streaming platform publishes millions of IoT telemetry records per minute to Amazon MSK. Producers frequently add optional attributes to payloads, and consumers require compact row-based binary serialization with strict schema evolution checks using AWS Glue Schema Registry. Which format fits BEST?',
+      id: 'Sebuah platform streaming mengirim jutaan record telemetri IoT per menit ke Amazon MSK. Produser sering menambah atribut opsional pada payload, dan konsumer butuh serialisasi biner berbasis baris yang ringkas dengan pengecekan schema evolution ketat memakai AWS Glue Schema Registry. Format mana yang PALING cocok?'
     },
     options: [
-      { en: 'CSV', id: 'CSV' },
+      { en: 'Delimited CSV files', id: 'File CSV berpemisah' },
       { en: 'Apache Avro', id: 'Apache Avro' },
       { en: 'Apache Parquet', id: 'Apache Parquet' },
-      { en: 'Plain XML', id: 'XML biasa' }
+      { en: 'Apache ORC', id: 'Apache ORC' }
     ],
     answer: 1,
     why: {
-      en: 'Apache Avro is a compact, splittable, row-based binary format that embeds or references a JSON schema (e.g., via AWS Glue Schema Registry), making it ideal for write-heavy Kafka/MSK streaming and backward/forward schema evolution.',
-      id: 'Apache Avro adalah format biner berbasis baris (row-based) yang ringkas, splittable, dan menyimpan/mereferensikan skema JSON (mis. di AWS Glue Schema Registry), sehingga paling cocok untuk streaming Kafka/MSK dan schema evolution.'
+      en: 'Apache Avro is a compact, splittable, row-based binary format with first-class support in AWS Glue Schema Registry for backward, forward, and full schema evolution checks on high-throughput Kafka/MSK streams.',
+      id: 'Apache Avro adalah format biner berbasis baris (row-based) yang ringkas, splittable, dan didukung penuh oleh AWS Glue Schema Registry untuk pemeriksaan schema evolution (backward, forward, full) pada stream Kafka/MSK berkecepatan tinggi.'
     },
     wrong: [
-      { en: 'CSV has no embedded schema and handles evolving or nested fields poorly.', id: 'CSV tidak memiliki skema tertanam dan sulit menangani penambahan/perubahan field.' },
+      { en: 'CSV is text-based, verbose, lacks an embedded schema, and is not supported by AWS Glue Schema Registry for binary streaming evolution.', id: 'CSV berbasis teks tanpa skema tertanam dan tidak didukung AWS Glue Schema Registry untuk evolusi skema biner.' },
       { en: '', id: '' },
-      { en: 'Parquet is columnar and optimized for analytical reads/aggregations rather than row-by-row streaming serialization.', id: 'Parquet bersifat kolumnar dan dioptimalkan untuk query analitik, bukan serialisasi streaming per baris.' },
-      { en: 'Plain XML is verbose, slow to parse, and wastes significant network bandwidth on high-velocity streams.', id: 'XML sangat boros ukuran teks dan lambat diparsing untuk streaming berkecepatan tinggi.' }
+      { en: 'Apache Parquet is a columnar file format optimized for analytical batch reads rather than row-by-row streaming serialization.', id: 'Apache Parquet adalah format kolumnar untuk baca analitik batch, bukan serialisasi streaming baris per baris.' },
+      { en: 'Apache ORC is also a columnar analytical file format rather than a row-based Kafka message serialization format.', id: 'Apache ORC juga format file kolumnar untuk analitik, bukan format serialisasi pesan streaming berbasis baris.' }
     ],
     keywords: [
-      ['row-based binary serialization', 'format biner berbasis baris untuk streaming', 'Apache Avro'],
-      ['strict schema evolution support', 'evolusi skema di Kafka/MSK', 'Apache Avro (+ Glue Schema Registry)']
+      ['row-based binary serialization', 'serialisasi biner berbasis baris', 'Format streaming row-based -> Apache Avro'],
+      ['strict schema evolution checks', 'pengecekan schema evolution ketat', 'Avro + AWS Glue Schema Registry']
     ],
     tip: {
-      en: 'Analytical columnar queries → Parquet/ORC. Streaming row-based + schema evolution → Apache Avro.',
-      id: 'Query analitik kolumnar → Parquet/ORC. Streaming row-based + schema evolution → Apache Avro.'
+      en: 'Analytical columnar reads -> Parquet or ORC. Row-based streaming + schema evolution -> Apache Avro.',
+      id: 'Baca analitik kolumnar -> Parquet atau ORC. Streaming berbasis baris + schema evolution -> Apache Avro.'
     }
   },
   {
     id: 'dea-d1-19',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html',
     q: {
-      en: 'Analysts run Amazon Athena queries against a 10 TB S3 dataset stored as uncompressed CSV files. Most queries only aggregate 4 out of 60 columns for a single month. Query bills and execution times are very high. Which transformation delivers the BIGGEST cost and latency reduction?',
-      id: 'Para analis menjalankan query Amazon Athena pada dataset S3 berukuran 10 TB berformat CSV tanpa kompresi. Sebagian besar query hanya mengagregasi 4 dari 60 kolom untuk satu bulan tertentu. Tagihan dan waktu query sangat tinggi. Transformasi mana yang memberi penurunan biaya dan latensi TERBESAR?'
+      en: 'Analysts run SQL queries against a 10 TB Amazon S3 archive stored as uncompressed CSV files. Most queries aggregate only 4 out of 60 columns for a single month, resulting in high scan bills and slow response times. Which transformation yields the LARGEST reduction in scanned data and query latency?',
+      id: 'Para analis menjalankan query SQL pada arsip Amazon S3 berukuran 10 TB berformat CSV tanpa kompresi. Sebagian besar query hanya mengagregasi 4 dari 60 kolom untuk satu bulan tertentu, sehingga tagihan scan tinggi dan respons lambat. Transformasi mana yang menghasilkan penurunan volume scan dan latensi TERBESAR?'
     },
     options: [
-      { en: 'Convert the CSV files to uncompressed JSON Lines so each column has an explicit key name.', id: 'Konversi file CSV menjadi JSON Lines tanpa kompresi agar tiap kolom punya nama key eksplisit.' },
-      { en: 'Concatenate all 10 TB of CSV data into a single giant Gzip file in S3.', id: 'Gabungkan seluruh 10 TB data CSV menjadi satu file Gzip raksasa di S3.' },
-      { en: 'Convert the dataset to Snappy-compressed Apache Parquet partitioned by year and month using AWS Glue or Athena CTAS.', id: 'Konversi dataset menjadi Apache Parquet terkompresi Snappy yang dipartisi menurut tahun dan bulan memakai AWS Glue atau Athena CTAS.' },
-      { en: 'Move the uncompressed CSV files from S3 Standard to S3 Standard-IA.', id: 'Pindahkan file CSV tanpa kompresi dari S3 Standard ke S3 Standard-IA.' }
+      { en: 'Convert the CSV files into uncompressed JSON Lines partitioned by customer region.', id: 'Konversi file CSV menjadi JSON Lines tanpa kompresi yang dipartisi berdasarkan wilayah pelanggan.' },
+      { en: 'Merge the 10 TB of CSV records into a single Gzip-compressed archive file per year.', id: 'Gabungkan 10 TB data CSV menjadi satu file arsip terkompresi Gzip per tahun.' },
+      { en: 'Convert the data into Snappy-compressed Apache Parquet partitioned by year and month.', id: 'Konversi data menjadi Apache Parquet terkompresi Snappy yang dipartisi menurut tahun dan bulan.' },
+      { en: 'Transition the uncompressed CSV files from S3 Standard to S3 Standard-IA using Lifecycle rules.', id: 'Pindahkan file CSV tanpa kompresi dari S3 Standard ke S3 Standard-IA memakai aturan Lifecycle.' }
     ],
     answer: 2,
     why: {
-      en: 'Athena charges per TB scanned. Converting to columnar Apache Parquet with Snappy compression lets Athena read only the 4 requested columns, and partitioning by year/month prunes irrelevant months—often cutting scanned data and cost by 90%+.',
-      id: 'Athena menagih per TB yang dipindai. Mengubah ke format kolumnar Apache Parquet terkompresi Snappy membuat Athena hanya membaca 4 kolom yang dibutuhkan, sementara partisi tahun/bulan memangkas bulan lain sehingga menghemat biaya scan secara drastis.'
+      en: 'Amazon Athena bills per terabyte scanned. Converting CSV to Snappy-compressed columnar Apache Parquet (via AWS Glue or Athena CTAS) allows Athena to read only the 4 requested columns, and partitioning by year and month prunes irrelevant months, typically cutting scanned data and runtime by over 90%.',
+      id: 'Amazon Athena menagih berdasarkan terabyte yang dipindai. Mengubah CSV ke format kolumnar Apache Parquet terkompresi Snappy (via AWS Glue atau Athena CTAS) membuat Athena hanya membaca 4 kolom yang diminta, dan partisi tahun/bulan memangkas bulan lain sehingga menghemat volume scan dan waktu eksekusi secara drastis.'
     },
     wrong: [
-      { en: 'JSON is row-based and even larger than CSV, increasing Athena scan costs.', id: 'JSON berbasis baris dan ukurannya justru lebih besar dari CSV sehingga biaya scan makin mahal.' },
-      { en: 'A single giant Gzip file is non-splittable, preventing parallel reads and forcing full-dataset scans.', id: 'Satu file Gzip raksasa tidak bisa dipecah (non-splittable) sehingga tidak bisa dibaca paralel.' },
+      { en: 'JSON Lines is row-based and larger than CSV due to repeated field names, and partitioning by region does not prune by month.', id: 'JSON Lines berbasis baris dan lebih besar dari CSV karena nama kolom berulang, serta partisi wilayah tidak memangkas filter bulan.' },
+      { en: 'A single large Gzip CSV file is non-splittable and row-based, forcing Athena to decompress and scan all 60 columns for an entire year.', id: 'Satu file CSV Gzip besar tidak bisa dipecah (non-splittable) dan berbasis baris, memaksa Athena membaca seluruh 60 kolom untuk satu tahun.' },
       { en: '', id: '' },
-      { en: 'Changing S3 storage class does not reduce the amount of data Athena scans and adds retrieval fees for IA.', id: 'Mengganti kelas S3 tidak mengurangi volume data yang dipindai Athena dan malah menambah biaya retrieval IA.' }
+      { en: 'Moving CSV files to S3 Standard-IA does not reduce the bytes Athena scans and adds per-GB retrieval charges.', id: 'Memindahkan CSV ke S3 Standard-IA tidak mengurangi jumlah byte yang dipindai Athena dan malah menambah biaya retrieval per GB.' }
     ],
     keywords: [
-      ['only aggregate 4 out of 60 columns', 'butuh baca selektif per kolom', 'Format kolumnar Apache Parquet'],
-      ['for a single month', 'filter waktu spesifik', 'Partisi year/month + kompresi Snappy']
+      ['4 out of 60 columns', '4 dari 60 kolom', 'Baca selektif per kolom -> format kolumnar Apache Parquet'],
+      ['for a single month', 'untuk satu bulan tertentu', 'Prune data lama -> partisi year/month + kompresi Snappy']
     ],
     tip: {
-      en: 'Slash Athena scan cost: Columnar (Parquet/ORC) + Compression (Snappy/Zstd) + Partitioning.',
-      id: 'Pangkas biaya scan Athena: Kolumnar (Parquet/ORC) + Kompresi (Snappy/Zstd) + Partisi.'
+      en: 'Cut Athena scan cost and latency -> columnar (Parquet/ORC) + compression (Snappy/Zstd) + time partitioning.',
+      id: 'Pangkas biaya scan dan latensi Athena -> format kolumnar (Parquet/ORC) + kompresi (Snappy/Zstd) + partisi waktu.'
     }
   },
   {
     id: 'dea-d1-20',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html',
     q: {
-      en: 'A customer support analytics pipeline ingests 50,000 unstructured call transcripts daily into Amazon S3. The team wants to automatically summarize each transcript and extract structured JSON fields (sentiment, product_name, issue_category) during ETL without training or hosting custom ML models. Which integration should they choose?',
-      id: 'Sebuah pipeline analitik layanan pelanggan menerima 50.000 transkrip panggilan tidak terstruktur setiap hari di Amazon S3. Tim ingin otomatis meringkas tiap transkrip dan mengekstrak field JSON terstruktur (sentiment, product_name, issue_category) saat ETL tanpa melatih atau mengelola server model ML sendiri. Integrasi mana yang harus dipilih?'
+      en: 'A customer support analytics team receives 50,000 unstructured call transcripts daily in Amazon S3. They want to summarize each transcript and extract sentiment, product name, and issue category into JSON records during nightly ETL without training or hosting custom ML models. Which AWS approach fits BEST?',
+      id: 'Tim analitik layanan pelanggan menerima 50.000 transkrip panggilan tak terstruktur setiap hari di Amazon S3. Mereka ingin meringkas tiap transkrip serta mengekstrak sentimen, nama produk, dan kategori masalah menjadi record JSON saat ETL malam tanpa melatih atau mengelola server model ML sendiri. Pendekatan AWS mana yang PALING pas?'
     },
     options: [
-      { en: 'Train a custom transformer model from scratch on Amazon EMR Spark clusters.', id: 'Latih model transformer kustom dari nol di cluster Amazon EMR Spark.' },
-      { en: 'Use AWS Glue DataBrew regex recipes to infer semantic summaries of every conversation.', id: 'Gunakan resep regex AWS Glue DataBrew untuk menyimpulkan ringkasan semantik tiap percakapan.' },
-      { en: 'Run Amazon Redshift COPY directly on raw text files to auto-summarize transcripts.', id: 'Jalankan Amazon Redshift COPY langsung pada file teks mentah untuk meringkas transkrip otomatis.' },
-      { en: 'Invoke foundation LLMs via Amazon Bedrock API (or Bedrock Batch Inference) from the serverless ETL pipeline (Step Functions / Lambda / Glue) and write structured Parquet outputs to S3.', id: 'Panggil foundation LLM lewat Amazon Bedrock API (atau Bedrock Batch Inference) dari pipeline ETL serverless (Step Functions / Lambda / Glue) lalu tulis output Parquet terstruktur ke S3.' }
+      { en: 'Train a custom sequence-to-sequence transformer model on an Amazon EMR Spark cluster.', id: 'Latih model transformer sequence-to-sequence kustom di cluster Amazon EMR Spark.' },
+      { en: 'Build an AWS Glue DataBrew recipe using regular expressions to summarize each conversation.', id: 'Buat resep AWS Glue DataBrew memakai regular expressions untuk meringkas setiap percakapan.' },
+      { en: 'Host an open-source LLM on dedicated GPU EC2 instances managed by an Auto Scaling group.', id: 'Jalankan LLM open-source di instance EC2 GPU khusus yang dikelola Auto Scaling group.' },
+      { en: 'Invoke foundation models via Amazon Bedrock Batch Inference from the ETL job and store Parquet in S3.', id: 'Panggil foundation model lewat Amazon Bedrock Batch Inference dari job ETL lalu simpan Parquet di S3.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon Bedrock provides serverless API and batch inference access to foundation LLMs that excel at summarizing unstructured text and extracting structured JSON without training or managing GPU infrastructure.',
-      id: 'Amazon Bedrock menyediakan akses serverless API dan batch inference ke foundation LLM yang unggul meringkas teks tidak terstruktur serta mengekstrak JSON terstruktur tanpa perlu melatih atau mengelola server GPU.'
+      en: 'Amazon Bedrock provides serverless API and Batch Inference access to foundation LLMs that summarize unstructured transcripts and output structured fields without training models or managing GPU servers, making it ideal for nightly 50,000-record S3 processing.',
+      id: 'Amazon Bedrock menyediakan akses serverless API dan Batch Inference ke foundation LLM yang meringkas transkrip tak terstruktur dan mengekstrak kolom terstruktur tanpa melatih model atau mengelola server GPU, sangat cocok untuk olahan batch 50.000 file di S3.'
     },
     wrong: [
-      { en: 'Training a custom LLM on EMR requires huge ML effort and infrastructure management.', id: 'Melatih LLM sendiri di EMR memerlukan usaha ML dan manajemen infrastruktur yang besar.' },
-      { en: 'Regex recipes cannot perform semantic text summarization across varied conversations.', id: 'Aturan regex tidak mampu membuat ringkasan semantik atas percakapan bebas.' },
-      { en: 'Redshift COPY loads structured/delimited files and does not summarize unstructured text.', id: 'Redshift COPY hanya memuat file terstruktur/berpemisah dan tidak bisa meringkas teks.' },
+      { en: 'Training a custom transformer from scratch violates the no-training requirement and adds substantial ML engineering effort.', id: 'Melatih model transformer kustom melanggar syarat tanpa melatih model sendiri dan membutuhkan usaha ML besar.' },
+      { en: 'Regular expressions in Glue DataBrew match fixed text patterns and cannot produce semantic summaries of free-form call transcripts.', id: 'Regular expressions di Glue DataBrew hanya mencocokkan pola teks kaku, tidak bisa membuat ringkasan semantik percakapan bebas.' },
+      { en: 'Hosting an LLM on EC2 GPU instances requires managing servers and violates the requirement not to host custom ML infrastructure.', id: 'Menjalankan LLM di EC2 GPU menuntut pengelolaan server dan melanggar syarat tidak mengelola server model ML sendiri.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['unstructured call transcripts', 'data teks tak terstruktur (Variety)', 'Integrasi LLM untuk ekstraksi/ringkasan'],
-      ['without training or hosting custom ML models', 'LLM serverless via API', 'Amazon Bedrock (API / Batch Inference)']
+      ['unstructured call transcripts', 'transkrip panggilan tak terstruktur', 'Ekstraksi & ringkasan teks dengan LLM -> Amazon Bedrock'],
+      ['without training or hosting custom ML models', 'tanpa melatih atau mengelola server model ML sendiri', 'Amazon Bedrock Batch Inference bersifat serverless']
     ],
     tip: {
-      en: 'Summarize or extract structured JSON from unstructured text in ETL with zero ML hosting → Amazon Bedrock.',
-      id: 'Ringkas / ekstrak JSON dari teks tak terstruktur di ETL tanpa urus server ML → Amazon Bedrock.'
+      en: 'Summarize or extract structured fields from unstructured text in ETL with zero ML hosting -> Amazon Bedrock (API or Batch Inference).',
+      id: 'Ringkas atau ekstrak kolom dari teks tak terstruktur di ETL tanpa urus server ML -> Amazon Bedrock.'
     }
   },
   {
     id: 'dea-d1-21',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks.html',
     q: {
-      en: 'A logistics company already operates standardized Amazon EKS clusters for its microservices and wants to run Apache Spark data transformations on the same Kubernetes infrastructure to share compute pools and simplify container governance. Which AWS option should the data engineer select?',
-      id: 'Sebuah perusahaan logistik sudah mengoperasikan cluster Amazon EKS standar untuk microservices dan ingin menjalankan transformasi data Apache Spark di infrastruktur Kubernetes yang sama agar bisa berbagi pool komputasi dan menyederhanakan tata kelola container. Opsi AWS mana yang harus dipilih data engineer?'
+      en: 'A logistics company already operates standardized Amazon EKS clusters for its microservices and wants to run Apache Spark data transformations on the same Kubernetes infrastructure to share compute pools and unify container governance. Which AWS option should the data engineer select?',
+      id: 'Sebuah perusahaan logistik sudah mengoperasikan cluster Amazon EKS standar untuk microservices dan ingin menjalankan transformasi data Apache Spark di infrastruktur Kubernetes yang sama agar bisa berbagi pool komputasi dan menyatukan tata kelola container. Opsi AWS mana yang harus dipilih data engineer?'
     },
     options: [
       { en: 'Amazon EMR on EKS', id: 'Amazon EMR on EKS' },
-      { en: 'AWS Glue Python Shell', id: 'AWS Glue Python Shell' },
-      { en: 'Amazon Redshift Provisioned RA3', id: 'Amazon Redshift Provisioned RA3' },
-      { en: 'Amazon RDS Proxy', id: 'Amazon RDS Proxy' }
+      { en: 'Amazon EMR Serverless', id: 'Amazon EMR Serverless' },
+      { en: 'AWS Glue Spark jobs', id: 'AWS Glue Spark jobs' },
+      { en: 'Amazon EMR on EC2', id: 'Amazon EMR on EC2' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon EMR on EKS lets teams deploy, manage, and scale optimized EMR Apache Spark jobs directly on existing Amazon EKS clusters, consolidating container governance and compute utilization.',
-      id: 'Amazon EMR on EKS memungkinkan tim menjalankan dan menskalakan job Apache Spark EMR yang teroptimasi langsung di atas cluster Amazon EKS yang sudah ada sehingga pool komputasi dan tata kelola container menyatu.'
+      en: 'Amazon EMR on EKS deploys and runs optimized EMR Apache Spark jobs directly on existing Amazon EKS clusters, allowing teams to share Kubernetes compute pools, IAM roles for service accounts, and container governance with microservices.',
+      id: 'Amazon EMR on EKS menjalankan job Apache Spark EMR yang teroptimasi langsung di atas cluster Amazon EKS yang sudah ada, sehingga tim bisa berbagi pool komputasi Kubernetes, IAM, dan tata kelola container dengan microservices.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Glue Python Shell runs single-node Python scripts outside Kubernetes and does not use EKS clusters.', id: 'AWS Glue Python Shell menjalankan skrip Python single-node di luar Kubernetes.' },
-      { en: 'Redshift RA3 is a managed data warehouse, not a Spark-on-Kubernetes runtime.', id: 'Redshift RA3 adalah data warehouse, bukan runtime Spark di Kubernetes.' },
-      { en: 'RDS Proxy is a database connection pooler unrelated to Spark or EKS.', id: 'RDS Proxy adalah pengelola pool koneksi database, bukan mesin Spark di EKS.' }
+      { en: 'EMR Serverless runs Spark on AWS-managed serverless capacity separate from the company’s existing EKS clusters and Kubernetes governance.', id: 'EMR Serverless berjalan di kapasitas serverless terpisah dari cluster EKS dan tata kelola Kubernetes milik perusahaan.' },
+      { en: 'AWS Glue Spark jobs run in managed Glue worker pools outside Amazon EKS rather than sharing Kubernetes compute.', id: 'AWS Glue Spark berjalan di pool worker Glue sendiri di luar Amazon EKS sehingga tidak berbagi komputasi Kubernetes.' },
+      { en: 'EMR on EC2 provisions separate EC2 clusters outside EKS, duplicating compute pools and cluster operations.', id: 'EMR on EC2 membangun cluster EC2 terpisah di luar EKS sehingga menduplikasi pool komputasi dan operasional.' }
     ],
     keywords: [
-      ['standardized Amazon EKS clusters', 'infrastruktur Kubernetes eksisting', 'Amazon EMR on EKS'],
-      ['run Apache Spark data transformations on the same Kubernetes', 'gabung Spark & container di EKS', 'Amazon EMR on EKS']
+      ['standardized Amazon EKS clusters', 'cluster Amazon EKS standar', 'Jalankan Spark di Kubernetes yang ada -> Amazon EMR on EKS'],
+      ['share compute pools and unify container governance', 'berbagi pool komputasi dan menyatukan tata kelola container', 'EMR on EKS menyatukan workload Spark dan microservices']
     ],
     tip: {
-      en: 'Run managed Spark on existing Kubernetes clusters → Amazon EMR on EKS.',
-      id: 'Jalankan Spark terkelola di cluster Kubernetes yang sudah ada → Amazon EMR on EKS.'
+      en: 'Run managed Spark on existing Kubernetes clusters to share compute -> Amazon EMR on EKS.',
+      id: 'Jalankan Spark terkelola di cluster Kubernetes eksisting untuk berbagi komputasi -> Amazon EMR on EKS.'
     }
   },
   {
     id: 'dea-d1-22',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/setup-vpc-for-glue-access.html',
     q: {
-      en: 'An AWS Glue ETL job needs to join sales files in Amazon S3 with a customer dimension table stored in an Amazon RDS for MySQL database inside a private VPC subnet. The job fails with a connection timeout. What must the data engineer configure so AWS Glue can reach the RDS database securely?',
-      id: 'Sebuah job AWS Glue ETL perlu menggabungkan (join) file penjualan di Amazon S3 dengan tabel dimensi pelanggan di Amazon RDS for MySQL yang berada di private subnet VPC. Job gagal karena connection timeout. Apa yang harus dikonfigurasi data engineer agar AWS Glue dapat mengakses RDS dengan aman?'
+      en: 'An AWS Glue Spark job must join sales files stored in Amazon S3 with a customer dimension table in an Amazon RDS for MySQL database hosted inside an isolated VPC subnet. Every run currently fails with a network timeout when contacting the database. What must the data engineer set up so AWS Glue reaches both RDS and S3 securely?',
+      id: 'Sebuah job AWS Glue Spark harus menggabungkan file penjualan di Amazon S3 dengan tabel dimensi pelanggan di database Amazon RDS for MySQL yang berada di subnet VPC terisolasi. Setiap eksekusi saat ini gagal karena network timeout saat menghubungi database. Apa yang harus disiapkan data engineer agar AWS Glue bisa menjangkau RDS dan S3 dengan aman?'
     },
     options: [
-      { en: 'Make the RDS instance publicly accessible and open port 3306 to 0.0.0.0/0.', id: 'Buat instance RDS dapat diakses publik dan buka port 3306 ke 0.0.0.0/0.' },
-      { en: 'Create an AWS Glue JDBC Connection with the VPC/private subnet/security group (including a self-referencing rule), allow port 3306 from the Glue security group on the RDS security group, and add an S3 Gateway VPC Endpoint.', id: 'Buat AWS Glue JDBC Connection dengan VPC/private subnet/security group (termasuk self-referencing rule), izinkan port 3306 dari security group Glue pada security group RDS, serta pasang S3 Gateway VPC Endpoint.' },
-      { en: 'Enable Amazon CloudFront in front of the RDS MySQL endpoint.', id: 'Aktifkan Amazon CloudFront di depan endpoint RDS MySQL.' },
-      { en: 'Replace JDBC with an S3 Bucket Policy granting RDS write access.', id: 'Ganti JDBC dengan S3 Bucket Policy yang memberi izin tulis ke RDS.' }
+      { en: 'Make the RDS instance publicly accessible and allow port 3306 from the AWS Glue service IP range.', id: 'Buat instance RDS dapat diakses publik lalu izinkan port 3306 dari rentang IP layanan AWS Glue.' },
+      { en: 'Create a Glue VPC JDBC connection with a self-referencing SG, RDS port 3306 rule, and S3 Gateway Endpoint.', id: 'Buat Glue VPC JDBC connection dengan SG self-referencing, aturan port 3306 RDS, dan S3 Gateway Endpoint.' },
+      { en: 'Create an Interface VPC Endpoint for Amazon RDS and attach an IAM database policy to the Glue role.', id: 'Buat Interface VPC Endpoint untuk Amazon RDS lalu tempelkan IAM database policy pada role Glue.' },
+      { en: 'Move the RDS MySQL instance into a public subnet and route Glue workers through an Internet Gateway.', id: 'Pindahkan instance RDS MySQL ke public subnet lalu arahkan worker Glue melewati Internet Gateway.' }
     ],
     answer: 1,
     why: {
-      en: 'Glue jobs reaching private RDS databases require a Glue JDBC Connection attached to the VPC subnet, a self-referencing security group rule for Glue worker communication, an inbound rule on the RDS SG for MySQL (3306), and an S3 Gateway VPC Endpoint so VPC-attached Glue workers can still access S3.',
-      id: 'Job Glue yang mengakses RDS privat membutuhkan Glue JDBC Connection di subnet VPC, self-referencing rule di SG Glue untuk komunikasi antar-worker, izin inbound port 3306 di SG RDS, serta S3 Gateway VPC Endpoint agar worker Glue di VPC tetap bisa menjangkau S3.'
+      en: 'Glue jobs accessing a private RDS database require a Glue JDBC connection specifying the VPC, private subnet, and a security group with a self-referencing inbound rule for worker-to-worker communication, an inbound port 3306 rule on the RDS security group allowing the Glue SG, and an S3 Gateway VPC Endpoint so VPC-attached Glue workers can still reach S3.',
+      id: 'Job Glue yang mengakses RDS privat wajib memakai Glue JDBC connection (VPC, private subnet, dan security group dengan aturan inbound self-referencing untuk komunikasi antar-worker), aturan inbound port 3306 pada SG RDS dari SG Glue, serta S3 Gateway VPC Endpoint agar worker Glue di VPC tetap bisa mengakses S3.'
     },
     wrong: [
-      { en: 'Exposing RDS publicly to 0.0.0.0/0 is a severe security violation.', id: 'Membuka RDS ke publik 0.0.0.0/0 merupakan pelanggaran keamanan serius.' },
+      { en: 'Making RDS publicly accessible exposes the database to the internet and fails the secure private access requirement.', id: 'Membuat RDS dapat diakses publik membuka database ke internet dan melanggar syarat akses aman privat.' },
       { en: '', id: '' },
-      { en: 'CloudFront is an HTTP/HTTPS CDN and does not proxy MySQL JDBC traffic.', id: 'CloudFront adalah CDN HTTP/HTTPS dan tidak mem-proxy koneksi JDBC MySQL.' },
-      { en: 'An S3 Bucket Policy does not establish VPC network connectivity to RDS.', id: 'S3 Bucket Policy tidak mengatur konektivitas jaringan VPC ke RDS.' }
+      { en: 'An RDS Interface VPC Endpoint only exposes the RDS management API, not MySQL database port 3306 traffic.', id: 'Interface VPC Endpoint untuk RDS hanya melayani API manajemen RDS, bukan koneksi data MySQL port 3306.' },
+      { en: 'Moving RDS to a public subnet violates VPC isolation, and Glue ENIs in a VPC do not receive public IPs to use an Internet Gateway.', id: 'Memindahkan RDS ke public subnet melanggar isolasi VPC, dan ENI Glue di VPC tidak mendapat IP publik untuk keluar lewat Internet Gateway.' }
     ],
     keywords: [
-      ['Amazon RDS for MySQL database inside a private VPC subnet', 'sumber JDBC privat di VPC', 'AWS Glue JDBC Connection + VPC/SG'],
-      ['join sales files in Amazon S3', 'Glue di VPC tetap butuh akses S3', 'S3 Gateway VPC Endpoint + self-referencing SG']
+      ['Amazon RDS for MySQL database hosted inside an isolated VPC subnet', 'database Amazon RDS for MySQL yang berada di subnet VPC terisolasi', 'Wajib Glue JDBC connection + SG self-referencing + port 3306'],
+      ['reaches both RDS and S3 securely', 'menjangkau RDS dan S3 dengan aman', 'Tambahkan S3 Gateway VPC Endpoint untuk akses S3 dari VPC']
     ],
     tip: {
-      en: 'Glue in private VPC reading RDS + S3 → Glue JDBC Connection + self-referencing SG + RDS SG rule + S3 Gateway Endpoint.',
-      id: 'Glue di VPC privat baca RDS + S3 → Glue JDBC Connection + self-referencing SG + SG RDS + S3 Gateway Endpoint.'
+      en: 'Glue in private VPC reading RDS + S3 -> Glue JDBC connection + self-referencing SG + RDS SG rule + S3 Gateway Endpoint.',
+      id: 'Glue di VPC privat baca RDS + S3 -> Glue JDBC connection + SG self-referencing + SG RDS + S3 Gateway Endpoint.'
     }
   },
   {
     id: 'dea-d1-23',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/analytics-lens.html',
     q: {
-      en: 'A healthcare analytics platform processes structured EHR SQL tables, semi-structured HL7/JSON clinical events, and unstructured PDF diagnostic notes totaling 40 TB per month. Which data characteristic of the 3Vs BEST describes handling these diverse formats together?',
-      id: 'Sebuah platform analitik kesehatan memproses tabel SQL rekam medis terstruktur, event klinis HL7/JSON semi-terstruktur, serta catatan PDF diagnostik tidak terstruktur dengan total 40 TB per bulan. Karakteristik 3Vs data mana yang PALING tepat menggambarkan penanganan berbagai format yang berbeda ini?'
+      en: 'A healthcare analytics platform ingests structured relational EHR tables, semi-structured HL7 JSON clinical events, and unstructured PDF diagnostic notes into a single Amazon S3 data lake. Which data characteristic of the big data Vs specifically describes handling these diverse formats together?',
+      id: 'Sebuah platform analitik kesehatan menarik tabel rekam medis relasional terstruktur, event klinis HL7 JSON semi-terstruktur, dan catatan diagnostik PDF tak terstruktur ke satu data lake Amazon S3. Karakteristik big data Vs mana yang secara khusus menggambarkan penanganan berbagai format yang berbeda ini?'
     },
     options: [
       { en: 'Volume', id: 'Volume' },
       { en: 'Velocity', id: 'Velocity' },
       { en: 'Variety', id: 'Variety' },
-      { en: 'Volatility', id: 'Volatility' }
+      { en: 'Veracity', id: 'Veracity' }
     ],
     answer: 2,
     why: {
-      en: 'In the 3Vs of big data, Volume refers to data size (40 TB/month), Velocity refers to speed of ingestion/generation, and Variety refers to the diversity of structured, semi-structured, and unstructured data formats.',
-      id: 'Dalam 3Vs big data, Volume adalah ukuran data (40 TB/bulan), Velocity adalah kecepatan masuk/pemrosesan data, dan Variety adalah keragaman format data (terstruktur, semi-terstruktur, dan tidak terstruktur).'
+      en: 'Among the big data characteristics, Variety refers to the diversity of data structures and formats (structured tables, semi-structured JSON/HL7, and unstructured PDFs/audio/images). Volume measures data size, Velocity measures ingestion and processing speed, and Veracity measures data quality and trustworthiness.',
+      id: 'Dalam karakteristik big data, Variety merujuk pada keragaman struktur dan format data (tabel terstruktur, JSON/HL7 semi-terstruktur, serta PDF/audio/gambar tak terstruktur). Volume adalah ukuran data, Velocity adalah kecepatan data masuk, dan Veracity adalah kualitas serta keandalan data.'
     },
     wrong: [
-      { en: 'Volume refers to the scale/size of data (40 TB), not the diversity of formats.', id: 'Volume merujuk pada besarnya ukuran data (40 TB), bukan keragaman formatnya.' },
-      { en: 'Velocity refers to the speed at which data arrives and must be processed.', id: 'Velocity merujuk pada kecepatan data datang dan harus diproses.' },
+      { en: 'Volume describes the overall scale or size of datasets (terabytes or petabytes), not format diversity.', id: 'Volume menggambarkan besarnya ukuran dataset (terabyte atau petabyte), bukan keragaman format.' },
+      { en: 'Velocity describes how rapidly data is generated, ingested, and processed.', id: 'Velocity menggambarkan seberapa cepat data dihasilkan, ditarik, dan diproses.' },
       { en: '', id: '' },
-      { en: 'Volatility is not one of the core 3Vs describing format diversity.', id: 'Volatility bukan bagian dari 3Vs utama untuk keragaman format data.' }
+      { en: 'Veracity refers to the accuracy, consistency, and trustworthiness of data rather than the range of formats.', id: 'Veracity merujuk pada akurasi, konsistensi, dan keandalan data, bukan variasi formatnya.' }
     ],
     keywords: [
-      ['structured EHR SQL tables, semi-structured HL7/JSON', 'beragam struktur data', 'Variety (keragaman format)'],
-      ['unstructured PDF diagnostic notes', 'data tidak terstruktur', 'Variety dalam 3Vs']
+      ['structured relational EHR tables, semi-structured HL7 JSON', 'tabel rekam medis relasional terstruktur, event klinis HL7 JSON semi-terstruktur', 'Keragaman struktur data -> Variety'],
+      ['unstructured PDF diagnostic notes', 'catatan diagnostik PDF tak terstruktur', 'Format berbeda-beda dalam satu data lake -> Variety']
     ],
     tip: {
-      en: '3Vs: Volume = size, Velocity = speed, Variety = structured / semi-structured / unstructured formats.',
-      id: '3Vs: Volume = ukuran, Velocity = kecepatan, Variety = ragam format (structured/semi/unstructured).'
+      en: 'Volume = size, Velocity = speed, Variety = structured/semi-structured/unstructured formats, Veracity = accuracy/trust.',
+      id: 'Volume = ukuran, Velocity = kecepatan, Variety = ragam format (terstruktur/semi/tak terstruktur), Veracity = akurasi.'
     }
   },
   {
     id: 'dea-d1-24',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html',
     q: {
-      en: 'A company wants external business partners to query curated daily sales summaries over HTTPS with API key throttling, IAM/JWT authentication, and zero server management. The curated dataset sits in Amazon DynamoDB. What is the MOST suitable way to expose this Data API?',
-      id: 'Sebuah perusahaan ingin mitra bisnis eksternal dapat men-query ringkasan penjualan harian lewat HTTPS dengan throttling berbasis API key, autentikasi IAM/JWT, dan tanpa kelola server. Dataset olahan tersimpan di Amazon DynamoDB. Apa cara PALING sesuai untuk mengekspos Data API ini?'
+      en: 'A retail company wants external partners to query curated daily sales summaries stored in Amazon DynamoDB over HTTPS with per-partner request throttling, IAM or JWT verification, and zero server management. Which AWS architecture is MOST suitable for exposing this Data API?',
+      id: 'Sebuah perusahaan ritel ingin mitra eksternal men-query ringkasan penjualan harian di Amazon DynamoDB lewat HTTPS dengan throttling per mitra, verifikasi IAM atau JWT, dan tanpa kelola server. Arsitektur AWS mana yang PALING sesuai untuk mengekspos Data API ini?'
     },
     options: [
-      { en: 'Grant partners direct IAM user access keys to scan the DynamoDB table over the public internet.', id: 'Berikan access key IAM user langsung ke mitra untuk melakukan scan tabel DynamoDB lewat internet.' },
-      { en: 'Launch a fleet of EC2 instances running Apache HTTP Server without a load balancer.', id: 'Jalankan armada instance EC2 memakai Apache HTTP Server tanpa load balancer.' },
-      { en: 'Use AWS Transfer Family to expose DynamoDB items as SFTP folders.', id: 'Gunakan AWS Transfer Family untuk mengekspos item DynamoDB sebagai folder SFTP.' },
-      { en: 'Create a serverless REST API with Amazon API Gateway (using Usage Plans/API keys and authentication) integrated with AWS Lambda or direct DynamoDB service integration.', id: 'Buat REST API serverless memakai Amazon API Gateway (dengan Usage Plans/API keys dan autentikasi) yang terintegrasi ke AWS Lambda atau integrasi langsung ke DynamoDB.' }
+      { en: 'Issue cross-account IAM access keys so each partner calls DynamoDB Query operations directly.', id: 'Terbitkan access key IAM lintas akun agar tiap mitra memanggil operasi DynamoDB Query secara langsung.' },
+      { en: 'Host a REST proxy on Amazon ECS on EC2 instances behind an Application Load Balancer.', id: 'Jalankan REST proxy di Amazon ECS pada instance EC2 di belakang Application Load Balancer.' },
+      { en: 'Expose DynamoDB summaries through AWS Transfer Family endpoints with per-partner SSH keys.', id: 'Ekspos ringkasan DynamoDB lewat endpoint AWS Transfer Family dengan kunci SSH per mitra.' },
+      { en: 'Deploy an Amazon API Gateway REST API with Usage Plans integrated with Lambda or DynamoDB directly.', id: 'Deploy REST API Amazon API Gateway dengan Usage Plans yang terintegrasi ke Lambda atau langsung ke DynamoDB.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon API Gateway provides fully managed serverless HTTPS APIs with built-in authentication, request throttling via Usage Plans, and direct or Lambda-backed integration to DynamoDB.',
-      id: 'Amazon API Gateway menyediakan HTTPS API serverless terkelola lengkap dengan autentikasi bawaan, throttling lewat Usage Plans, serta integrasi langsung atau via Lambda ke DynamoDB.'
+      en: 'Amazon API Gateway REST APIs provide fully serverless HTTPS endpoints with built-in authentication (IAM, Lambda authorizers, Cognito JWT), per-partner throttling and quotas via Usage Plans and API keys, and direct VTL or AWS Lambda integration with DynamoDB.',
+      id: 'Amazon API Gateway REST API menyediakan endpoint HTTPS serverless penuh dengan autentikasi bawaan (IAM, Lambda authorizer, JWT), throttling dan kuota per mitra lewat Usage Plans dan API key, serta integrasi langsung atau via AWS Lambda ke DynamoDB.'
     },
     wrong: [
-      { en: 'Sharing IAM access keys directly for DynamoDB scans violates security best practices and lacks HTTP API throttling/governance.', id: 'Membagikan IAM access key langsung untuk scan DynamoDB tidak aman dan tanpa kontrol throttling API.' },
-      { en: 'Self-managed EC2 servers add high operational overhead and lack built-in Usage Plans.', id: 'Server EC2 kelola sendiri menambah beban operasional dan tidak punya Usage Plans bawaan.' },
-      { en: 'AWS Transfer Family only integrates with S3 and EFS over file protocols (SFTP/FTPS/FTP/AS2), not DynamoDB HTTPS APIs.', id: 'AWS Transfer Family hanya melayani protokol file (SFTP/FTPS) ke S3/EFS, bukan Data API DynamoDB.' },
+      { en: 'Giving partners direct IAM access keys to query DynamoDB lacks per-partner HTTP API throttling, Usage Plans, and JWT authentication.', id: 'Memberikan access key IAM langsung ke DynamoDB tidak memiliki throttling HTTP per mitra, Usage Plans, maupun autentikasi JWT.' },
+      { en: 'ECS on EC2 requires managing underlying EC2 instances and custom throttling logic instead of zero server management.', id: 'ECS di EC2 menuntut pengelolaan instance EC2 dan kode throttling sendiri sehingga melanggar syarat tanpa kelola server.' },
+      { en: 'AWS Transfer Family serves file protocols (SFTP, FTPS, FTP, AS2) backed by S3 or EFS, not HTTPS Data APIs over DynamoDB.', id: 'AWS Transfer Family melayani protokol file (SFTP/FTPS/FTP/AS2) untuk S3/EFS, bukan HTTPS Data API untuk DynamoDB.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['HTTPS with API key throttling', 'ekspos Data API terkelola + Usage Plans', 'Amazon API Gateway'],
-      ['zero server management', 'arsitektur API serverless', 'API Gateway + Lambda / direct DynamoDB integration']
+      ['per-partner request throttling', 'throttling per mitra', 'Kontrol kuota & rate limit per mitra -> API Gateway Usage Plans'],
+      ['zero server management', 'tanpa kelola server', 'Ekspos Data API serverless -> Amazon API Gateway + Lambda / DynamoDB']
     ],
     tip: {
-      en: 'Expose curated AWS data as a throttled, authenticated HTTPS Data API → Amazon API Gateway.',
-      id: 'Ekspos data sebagai HTTPS Data API ber-throttling & autentikasi → Amazon API Gateway.'
+      en: 'Serverless HTTPS Data API with per-partner quotas/throttling -> Amazon API Gateway REST API + Usage Plans.',
+      id: 'HTTPS Data API serverless dengan kuota/throttling per mitra -> Amazon API Gateway REST API + Usage Plans.'
     }
   },
   {
     id: 'dea-d1-25',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html',
     q: {
-      en: 'Every night, an AWS Glue job transforms 30 GB of newly arrived CSV files in Amazon S3 and appends them to a Parquet table. However, the job keeps reprocessing all historical files from previous months, causing duplicate rows and ballooning runtimes. Which AWS Glue feature fixes this with the LEAST code change?',
-      id: 'Setiap malam, sebuah job AWS Glue mengolah 30 GB file CSV baru di Amazon S3 dan menambahkannya ke tabel Parquet. Namun job tersebut terus memproses ulang semua file historis dari bulan-bulan sebelumnya sehingga memicu baris duplikat dan durasi membengkak. Fitur AWS Glue mana yang memperbaiki ini dengan perubahan kode PALING sedikit?'
+      en: 'Every night, an AWS Glue Spark job converts 30 GB of newly arrived CSV files in Amazon S3 into an Apache Parquet table. However, each run reprocesses every historical CSV file from prior months, creating duplicate rows and growing runtimes. Which AWS Glue feature resolves this with the LEAST code change?',
+      id: 'Setiap malam, sebuah job AWS Glue Spark mengonversi 30 GB file CSV baru di Amazon S3 ke tabel Apache Parquet. Namun setiap eksekusi memproses ulang seluruh file CSV historis dari bulan-bulan sebelumnya, memicu baris duplikat dan durasi yang makin lama. Fitur AWS Glue mana yang mengatasi ini dengan perubahan kode PALING sedikit?'
     },
     options: [
-      { en: 'Enable AWS Glue Job Bookmarks and set transformation_ctx on DynamicFrame read/write calls.', id: 'Aktifkan AWS Glue Job Bookmarks dan pasang transformation_ctx pada pemanggilan baca/tulis DynamicFrame.' },
-      { en: 'Switch the job to Amazon EMR Serverless without tracking processed files.', id: 'Pindahkan job ke Amazon EMR Serverless tanpa melacak file yang sudah diproses.' },
-      { en: 'Increase the number of Glue G.2X workers to 100 so historical files reprocess faster.', id: 'Naikkan jumlah worker Glue G.2X menjadi 100 agar file historis diproses ulang lebih cepat.' },
-      { en: 'Enable S3 Versioning on the source bucket so Glue ignores older files automatically.', id: 'Aktifkan S3 Versioning pada bucket sumber agar Glue otomatis mengabaikan file lama.' }
+      { en: 'Enable AWS Glue Job Bookmarks and specify transformation_ctx on DynamicFrame read and write calls.', id: 'Aktifkan AWS Glue Job Bookmarks lalu pasang transformation_ctx pada panggilan baca dan tulis DynamicFrame.' },
+      { en: 'Migrate the Spark script to Amazon EMR Serverless and run the same S3 prefix read nightly.', id: 'Pindahkan skrip Spark ke Amazon EMR Serverless lalu jalankan pembacaan prefix S3 yang sama tiap malam.' },
+      { en: 'Enable AWS Glue Auto Scaling with G.2X workers so historical CSV files finish processing faster.', id: 'Aktifkan AWS Glue Auto Scaling dengan worker G.2X agar seluruh file CSV historis selesai lebih cepat.' },
+      { en: 'Enable Amazon S3 Versioning on the input bucket so AWS Glue skips previously read objects.', id: 'Aktifkan Amazon S3 Versioning di bucket input agar AWS Glue melewati objek yang sudah dibaca.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Glue Job Bookmarks track previously processed S3 objects and JDBC keys across runs so subsequent runs only process newly arrived data, eliminating duplicates and wasted compute.',
-      id: 'AWS Glue Job Bookmarks melacak objek S3 dan kunci JDBC yang sudah diproses sebelumnya sehingga eksekusi berikutnya hanya memproses data baru saja, menghilangkan duplikasi dan pemborosan biaya.'
+      en: 'AWS Glue Job Bookmarks persist state metadata about previously processed S3 objects (and relational JDBC keys) using transformation_ctx identifiers, ensuring subsequent nightly runs process only newly arrived files without duplicate rows.',
+      id: 'AWS Glue Job Bookmarks menyimpan metadata status objek S3 (dan kunci JDBC) yang sudah diproses memakai identifier transformation_ctx, sehingga eksekusi malam berikutnya hanya memproses file yang baru masuk tanpa baris duplikat.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Moving to EMR Serverless without state tracking still reprocesses all files.', id: 'Pindah ke EMR Serverless tanpa pelacakan state tetap akan memproses ulang seluruh file.' },
-      { en: 'Adding more workers does not stop duplicate rows and increases cost further.', id: 'Menambah worker tidak mencegah baris duplikat dan malah membuat biaya semakin mahal.' },
-      { en: 'S3 Versioning keeps older versions of overwritten objects; it does not tell Glue which files were already processed.', id: 'S3 Versioning menyimpan versi lama objek, bukan melacak file yang sudah diproses Glue.' }
+      { en: 'Moving to EMR Serverless without adding custom state tracking still reads all historical files and produces duplicates.', id: 'Pindah ke EMR Serverless tanpa menulis pelacakan state sendiri tetap akan membaca ulang seluruh file lama dan memicu duplikat.' },
+      { en: 'Auto Scaling with larger workers speeds up reprocessing, but it does not prevent duplicate rows or wasted compute.', id: 'Auto Scaling dengan worker lebih besar hanya mempercepat pengolahan ulang, tidak mencegah duplikat dan pemborosan biaya.' },
+      { en: 'S3 Versioning keeps older versions of modified or deleted objects; it does not track which files an ETL job has processed.', id: 'S3 Versioning menyimpan versi lama objek saat ditimpa/dihapus, bukan melacak file mana yang sudah diproses job ETL.' }
     ],
     keywords: [
-      ['keeps reprocessing all historical files', 'butuh pemrosesan inkremental tanpa ulang file lama', 'AWS Glue Job Bookmarks'],
-      ['duplicate rows and ballooning runtimes', 'cegah duplikasi & hemat waktu Glue', 'Aktifkan Job Bookmarks + transformation_ctx']
+      ['reprocesses every historical CSV file', 'memproses ulang seluruh file CSV historis', 'Pemrosesan inkremental di Glue -> AWS Glue Job Bookmarks'],
+      ['LEAST code change', 'perubahan kode PALING sedikit', 'Aktifkan Job Bookmarks + transformation_ctx di DynamicFrame']
     ],
     tip: {
-      en: 'Incremental AWS Glue ETL without reprocessing old S3 files → Glue Job Bookmarks + transformation_ctx.',
-      id: 'ETL inkremental AWS Glue tanpa olah ulang file S3 lama → Glue Job Bookmarks + transformation_ctx.'
+      en: 'Incremental AWS Glue ETL without reprocessing old S3 files -> Job Bookmarks + transformation_ctx.',
+      id: 'ETL inkremental AWS Glue tanpa olah ulang file S3 lama -> Job Bookmarks + transformation_ctx.'
     }
   },
   {
     id: 'dea-d1-26',
     domain: 1,
     task: '1.2',
+    source: 'https://docs.aws.amazon.com/redshift/latest/dg/t_Loading_data.html',
     q: {
-      en: 'A data warehouse team loads 2 TB of staged Parquet files from S3 into Amazon Redshift nightly and performs complex multi-table SQL joins and aggregations to build executive reporting marts. Which approach provides the HIGHEST performance and simplest ELT workflow?',
-      id: 'Tim data warehouse memuat 2 TB file Parquet staging dari S3 ke Amazon Redshift tiap malam lalu menjalankan join dan agregasi SQL multi-tabel yang kompleks untuk membentuk mart laporan eksekutif. Pendekatan mana yang memberi performa TERTINGGI dan alur ELT paling sederhana?'
+      en: 'A data warehouse team loads 2 TB of Parquet files from Amazon S3 into Amazon Redshift nightly and runs complex multi-table SQL joins and aggregations to build executive reporting marts. Which approach delivers the HIGHEST performance with the simplest ELT workflow?',
+      id: 'Tim data warehouse memuat 2 TB file Parquet dari Amazon S3 ke Amazon Redshift setiap malam lalu menjalankan join dan agregasi SQL multi-tabel yang kompleks untuk membentuk mart laporan eksekutif. Pendekatan mana yang memberi performa TERTINGGI dengan alur ELT paling sederhana?'
     },
     options: [
-      { en: 'Download the Parquet files to an AWS Lambda function, join them in pandas, and insert row-by-row into Redshift.', id: 'Unduh file Parquet ke fungsi AWS Lambda, gabungkan di pandas, lalu insert baris per baris ke Redshift.' },
-      { en: 'Bulk-load staged Parquet files using Redshift COPY and execute SQL transformations (ELT) natively inside Amazon Redshift using stored procedures or materialized views.', id: 'Muat massal file Parquet staging memakai Redshift COPY lalu jalankan transformasi SQL (ELT) secara native di dalam Amazon Redshift memakai stored procedures atau materialized views.' },
-      { en: 'Stream each row of the 2 TB Parquet files through Amazon SQS FIFO into Redshift.', id: 'Alirkan tiap baris dari 2 TB file Parquet melalui Amazon SQS FIFO ke Redshift.' },
-      { en: 'Use Amazon Quick (QuickSight) SPICE to perform all multi-terabyte ETL joins.', id: 'Gunakan Amazon Quick (QuickSight) SPICE untuk melakukan semua join ETL multi-terabyte.' }
+      { en: 'Load the Parquet files into AWS Lambda using pandas, join in memory, and run INSERT into Redshift.', id: 'Muat file Parquet ke AWS Lambda memakai pandas, join di memori, lalu jalankan INSERT ke Redshift.' },
+      { en: 'Bulk-load Parquet with Redshift COPY and run SQL ELT inside Redshift via stored procedures or views.', id: 'Muat massal Parquet dengan Redshift COPY lalu jalankan SQL ELT di Redshift lewat stored procedure atau view.' },
+      { en: 'Run Redshift UNLOAD from Amazon S3 into Amazon Aurora PostgreSQL and join tables over JDBC.', id: 'Jalankan Redshift UNLOAD dari Amazon S3 ke Amazon Aurora PostgreSQL lalu join tabel lewat JDBC.' },
+      { en: 'Import the raw 2 TB Parquet files directly into Amazon QuickSight SPICE to execute nightly SQL joins.', id: 'Impor 2 TB file Parquet mentah langsung ke Amazon QuickSight SPICE untuk menjalankan join SQL malam.' }
     ],
     answer: 1,
     why: {
-      en: 'Redshift is an MPP columnar SQL engine designed for ELT: parallel COPY from S3 followed by in-database SQL transformations/materialized views delivers top performance with minimal moving parts.',
-      id: 'Redshift adalah mesin SQL kolumnar MPP yang dirancang untuk ELT: COPY paralel dari S3 diikuti transformasi SQL langsung di dalam Redshift menghasilkan performa puncak dengan arsitektur paling ringkas.'
+      en: 'Amazon Redshift is a massively parallel processing (MPP) columnar warehouse built for ELT. Loading Parquet in parallel from S3 with COPY and performing complex SQL joins and aggregations natively inside Redshift (using stored procedures or materialized views) maximizes throughput and keeps the pipeline simple.',
+      id: 'Amazon Redshift adalah data warehouse kolumnar MPP yang dirancang untuk ELT. Memuat Parquet secara paralel dari S3 memakai COPY lalu menjalankan join dan agregasi SQL langsung di dalam Redshift (via stored procedure atau materialized view) memaksimalkan performa dengan alur paling ringkas.'
     },
     wrong: [
-      { en: 'Lambda has 10 GB /tmp and 15-minute limits and cannot process 2 TB in pandas.', id: 'Lambda terbatas pada /tmp 10 GB dan 15 menit sehingga tidak sanggup memproses 2 TB di pandas.' },
+      { en: 'Lambda has a 10 GB memory/ephemeral storage ceiling and 30-minute timeout, so it cannot join 2 TB in pandas or load efficiently via INSERT.', id: 'Lambda terbatas memori/penyimpanan 10 GB dan timeout 30 menit, sehingga tidak sanggup men-join 2 TB di pandas atau memuat lewat INSERT.' },
       { en: '', id: '' },
-      { en: 'SQS FIFO is a message queue, not a bulk multi-terabyte data warehouse loader.', id: 'SQS FIFO adalah antrean pesan, bukan pemuat data warehouse skala terabyte.' },
-      { en: 'QuickSight SPICE is an in-memory BI visualization cache, not a 2 TB ETL transformation engine.', id: 'SPICE pada Quick (QuickSight) adalah cache visualisasi BI, bukan mesin ETL multi-terabyte.' }
+      { en: 'Redshift UNLOAD exports data out of Redshift to S3 rather than loading S3 data into Aurora, and Aurora is OLTP rather than a 2 TB MPP warehouse.', id: 'Redshift UNLOAD mengekspor data keluar dari Redshift ke S3 bukan memuat ke Aurora, dan Aurora adalah DB OLTP bukan warehouse MPP 2 TB.' },
+      { en: 'QuickSight SPICE is an in-memory BI visualization engine, not a 2 TB multi-table ETL transformation engine.', id: 'QuickSight SPICE adalah mesin cache visualisasi BI, bukan mesin transformasi ETL multi-tabel sebesar 2 TB.' }
     ],
     keywords: [
-      ['2 TB of staged Parquet files', 'muat massal paralel ke Redshift', 'Redshift COPY'],
-      ['complex multi-table SQL joins and aggregations', 'transformasi SQL MPP (ELT)', 'ELT native di dalam Amazon Redshift']
+      ['loads 2 TB of Parquet files from Amazon S3 into Amazon Redshift', 'memuat 2 TB file Parquet dari Amazon S3 ke Amazon Redshift', 'Muat massal paralel -> Redshift COPY'],
+      ['complex multi-table SQL joins and aggregations', 'join dan agregasi SQL multi-tabel yang kompleks', 'Manfaatkan mesin MPP Redshift untuk ELT SQL native']
     ],
     tip: {
-      en: 'Heavy SQL joins & marts already heading to Redshift → COPY from S3 + in-warehouse SQL ELT.',
-      id: 'Join SQL berat untuk mart di Redshift → COPY dari S3 + transformasi SQL ELT di dalam Redshift.'
+      en: 'Multi-TB S3 Parquet into Redshift reporting marts -> parallel Redshift COPY + in-warehouse SQL ELT.',
+      id: 'Multi-TB Parquet S3 ke mart Redshift -> Redshift COPY paralel + transformasi SQL ELT di dalam Redshift.'
     }
   },
   {
     id: 'dea-d1-27',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html',
     q: {
-      en: 'A company needs to orchestrate a nightly 2-hour ETL workflow: run an AWS Glue crawler, execute two AWS Glue Spark jobs in parallel, load outputs into Amazon Redshift via the Redshift Data API, run an Amazon Athena validation query, and send an Amazon SNS alert if any step fails. Which service provides the LEAST operational overhead?',
-      id: 'Sebuah perusahaan perlu mengorkestrasi workflow ETL malam selama 2 jam: jalankan AWS Glue crawler, eksekusi dua job AWS Glue Spark secara paralel, muat hasil ke Amazon Redshift via Redshift Data API, jalankan query validasi Amazon Athena, dan kirim alert Amazon SNS jika ada tahap gagal. Layanan mana yang punya beban operasional PALING kecil?'
+      en: 'A company must orchestrate a nightly 2-hour ETL workflow that runs an AWS Glue crawler, executes two AWS Glue Spark jobs in parallel, loads results via the Amazon Redshift Data API, runs an Amazon Athena check, and publishes an Amazon SNS alert on failure. Which service provides the LEAST operational overhead?',
+      id: 'Sebuah perusahaan harus mengorkestrasi workflow ETL malam selama 2 jam yang menjalankan AWS Glue crawler, mengeksekusi dua job AWS Glue Spark secara paralel, memuat hasil lewat Amazon Redshift Data API, menjalankan cek Amazon Athena, dan mengirim alert Amazon SNS saat gagal. Layanan mana yang punya beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Amazon MWAA with custom Python operators', id: 'Amazon MWAA dengan operator Python kustom' },
-      { en: 'AWS Step Functions Express Workflows', id: 'AWS Step Functions Express Workflows' },
-      { en: 'AWS Step Functions Standard Workflows', id: 'AWS Step Functions Standard Workflows' },
-      { en: 'An EC2 instance running crontab and Bash scripts', id: 'Instance EC2 menjalankan crontab dan skrip Bash' }
+      { en: 'Amazon MWAA running a dedicated managed Apache Airflow environment with Python DAGs', id: 'Amazon MWAA yang menjalankan lingkungan Apache Airflow terkelola dengan DAG Python' },
+      { en: 'AWS Step Functions Express Workflows with synchronous state machine execution', id: 'AWS Step Functions Express Workflows dengan eksekusi state machine sinkron' },
+      { en: 'AWS Step Functions Standard Workflows with native AWS SDK service integrations', id: 'AWS Step Functions Standard Workflows dengan integrasi layanan AWS SDK bawaan' },
+      { en: 'AWS Glue Workflows configured with conditional triggers across all five services', id: 'AWS Glue Workflows yang dikonfigurasi dengan trigger kondisional lintas kelima layanan' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Step Functions Standard Workflows are fully serverless, natively integrate with Glue, Redshift Data API, Athena, and SNS with built-in Parallel/Retry/Catch states, and support executions lasting up to 1 year (well over the 2-hour runtime).',
-      id: 'AWS Step Functions Standard Workflows sepenuhnya serverless, terintegrasi native dengan Glue, Redshift Data API, Athena, dan SNS lengkap dengan state Parallel/Retry/Catch, serta mendukung durasi hingga 1 tahun (jauh di atas 2 jam).'
+      en: 'AWS Step Functions Standard Workflows are fully serverless with zero idle environment charges, natively integrate with Glue, Redshift Data API, Athena, and SNS with Parallel, Retry, and Catch states, and support executions lasting up to 1 year (easily covering a 2-hour ETL run).',
+      id: 'AWS Step Functions Standard Workflows sepenuhnya serverless tanpa biaya lingkungan menganggur, terintegrasi native dengan Glue, Redshift Data API, Athena, dan SNS lengkap dengan state Parallel, Retry, dan Catch, serta mendukung durasi hingga 1 tahun (aman untuk ETL 2 jam).'
     },
     wrong: [
-      { en: 'MWAA runs managed Airflow environments billed continuously per hour and requires maintaining Python DAGs—more overhead when Airflow is not required.', id: 'MWAA memiliki biaya lingkungan Airflow per jam terus-menerus dan butuh pengelolaan DAG Python, lebih berat bila tidak wajib pakai Airflow.' },
-      { en: 'Express Workflows have a strict 5-minute maximum execution duration and cannot run a 2-hour ETL pipeline.', id: 'Express Workflows punya batas durasi maksimum 5 menit sehingga tidak bisa menjalankan pipeline 2 jam.' },
+      { en: 'Amazon MWAA bills hourly for a persistent Airflow environment and requires authoring and maintaining Python DAGs when Airflow is not required.', id: 'Amazon MWAA menagih biaya per jam untuk lingkungan Airflow yang terus aktif dan menuntut perawatan DAG Python.' },
+      { en: 'Step Functions Express Workflows have a strict 5-minute maximum execution duration and cannot orchestrate a 2-hour ETL pipeline.', id: 'Step Functions Express Workflows dibatasi maksimal 5 menit sehingga tidak bisa mengorkestrasi pipeline 2 jam.' },
       { en: '', id: '' },
-      { en: 'EC2 crontab adds server patching, single-point-of-failure risks, and manual retry/parallel logic.', id: 'Crontab di EC2 menambah beban patching server, rawan single point of failure, dan harus buat logika retry sendiri.' }
+      { en: 'AWS Glue Workflows only orchestrate Glue jobs and crawlers; they cannot natively coordinate Redshift Data API, Athena, and SNS steps.', id: 'AWS Glue Workflows hanya mengorkestrasi job dan crawler Glue, tidak bisa mengoordinasikan Redshift Data API, Athena, dan SNS secara native.' }
     ],
     keywords: [
-      ['nightly 2-hour ETL workflow', 'durasi > 5 menit', 'Step Functions Standard Workflows (bukan Express)'],
-      ['Glue crawler', 'Redshift Data API', 'Orkestrasi multi-layanan AWS paling minim ops → Step Functions Standard']
+      ['nightly 2-hour ETL workflow', 'workflow ETL malam selama 2 jam', 'Durasi > 5 menit -> Step Functions Standard Workflows (bukan Express)'],
+      ['Glue crawler', 'AWS Glue crawler', 'Multi-layanan AWS (Glue, Redshift, Athena, SNS) -> Step Functions Standard']
     ],
     tip: {
-      en: 'Multi-service serverless ETL > 5 min → Step Functions Standard (up to 1 year, exactly-once).',
-      id: 'Orkestrasi ETL serverless multi-layanan > 5 menit → Step Functions Standard (hingga 1 tahun).'
+      en: 'Multi-service serverless ETL > 5 min -> Step Functions Standard Workflows (up to 1 year, exactly-once).',
+      id: 'Orkestrasi ETL serverless multi-layanan > 5 menit -> Step Functions Standard Workflows (hingga 1 tahun).'
     }
   },
   {
     id: 'dea-d1-28',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html',
     q: {
-      en: 'An enterprise data engineering team is migrating 120 complex Apache Airflow Python DAGs with custom sensors and third-party operators from on-premises servers to AWS. They want minimal code rewrites and fully managed Airflow infrastructure. Which service should they choose?',
-      id: 'Tim data engineering enterprise sedang memigrasi 120 DAG Python Apache Airflow kompleks lengkap dengan sensor kustom dan operator pihak ketiga dari server on-premises ke AWS. Mereka ingin penulisan ulang kode seminimal mungkin dan infrastruktur Airflow terkelola penuh. Layanan mana yang harus dipilih?'
+      en: 'An enterprise data engineering team is migrating 120 complex Python DAGs with custom sensors and third-party operators from an on-premises workflow scheduler to AWS. They want minimal code rewrites and hands-off scheduler infrastructure operated by AWS. Which service should they choose?',
+      id: 'Tim data engineering enterprise sedang memigrasi 120 DAG Python kompleks lengkap dengan sensor kustom dan operator pihak ketiga dari penjadwal workflow on-premises ke AWS. Mereka menginginkan penulisan ulang kode seminimal mungkin dan infrastruktur penjadwal lepas tangan yang dioperasikan AWS. Layanan mana yang harus dipilih?'
     },
     options: [
-      { en: 'AWS Glue Workflows', id: 'AWS Glue Workflows' },
-      { en: 'Amazon EventBridge Scheduler', id: 'Amazon EventBridge Scheduler' },
-      { en: 'AWS Step Functions Express Workflows', id: 'AWS Step Functions Express Workflows' },
+      { en: 'AWS Glue Workflows with custom Python Shell jobs', id: 'AWS Glue Workflows dengan job Python Shell kustom' },
+      { en: 'Amazon EventBridge Scheduler with AWS Lambda', id: 'Amazon EventBridge Scheduler dengan AWS Lambda' },
+      { en: 'AWS Step Functions Standard Workflows using ASL', id: 'AWS Step Functions Standard Workflows memakai ASL' },
       { en: 'Amazon Managed Workflows for Apache Airflow (Amazon MWAA)', id: 'Amazon Managed Workflows for Apache Airflow (Amazon MWAA)' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon MWAA runs managed Apache Airflow where teams upload their existing Python DAGs, plugins, and requirements.txt directly to an Amazon S3 bucket without rewriting workflows into another DSL.',
-      id: 'Amazon MWAA menjalankan Apache Airflow terkelola di mana tim cukup mengunggah file Python DAG, plugin, dan requirements.txt ke bucket Amazon S3 tanpa menulis ulang workflow ke format lain.'
+      en: 'Amazon MWAA provides fully managed Apache Airflow where teams upload existing Python DAGs, custom plugins, and requirements.txt to Amazon S3, avoiding a costly rewrite of 120 DAGs and sensors.',
+      id: 'Amazon MWAA menyediakan Apache Airflow terkelola penuh di mana tim cukup mengunggah file DAG Python, plugin kustom, dan requirements.txt ke Amazon S3 tanpa menulis ulang 120 DAG dan sensor.'
     },
     wrong: [
-      { en: 'Glue Workflows only orchestrate Glue crawlers and Glue jobs and cannot execute Airflow Python DAGs.', id: 'Glue Workflows hanya merangkai Glue crawlers dan jobs serta tidak mendukung Python DAG Airflow.' },
-      { en: 'EventBridge Scheduler only triggers targets on schedules and does not manage complex Airflow DAG dependencies or sensors.', id: 'EventBridge Scheduler hanya memicu jadwal tanpa dependensi DAG Airflow.' },
-      { en: 'Step Functions uses Amazon States Language (JSON/YAML) rather than Python Airflow DAGs and Express is capped at 5 minutes.', id: 'Step Functions memakai ASL JSON/YAML (harus tulis ulang 120 DAG) dan Express dibatasi 5 menit.' },
+      { en: 'Glue Workflows only chain Glue jobs and crawlers and cannot run existing Python Airflow DAGs and third-party operators directly.', id: 'Glue Workflows hanya merangkai job dan crawler Glue serta tidak bisa langsung menjalankan DAG Python Airflow dan operator pihak ketiga.' },
+      { en: 'EventBridge Scheduler triggers scheduled targets but does not manage complex DAG task dependencies or Airflow sensors.', id: 'EventBridge Scheduler hanya memicu jadwal tanpa manajemen dependensi tugas DAG atau sensor Airflow.' },
+      { en: 'Step Functions uses JSON/YAML Amazon States Language, which would require rewriting all 120 Python DAGs and custom operators.', id: 'Step Functions memakai Amazon States Language (JSON/YAML) sehingga seluruh 120 DAG Python dan operator harus ditulis ulang.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['120 complex Apache Airflow Python DAGs', 'migrasi DAG Airflow eksisting', 'Amazon MWAA'],
-      ['minimal code rewrites', 'simpan DAG di S3 tanpa tulis ulang', 'Amazon MWAA']
+      ['120 complex Python DAGs with custom sensors', '120 DAG Python kompleks lengkap dengan sensor kustom', 'Migrasi DAG Airflow ke AWS -> Amazon MWAA'],
+      ['minimal code rewrites', 'penulisan ulang kode seminimal mungkin', 'Unggah DAG dan plugin langsung ke S3 di Amazon MWAA']
     ],
     tip: {
-      en: 'Existing Apache Airflow Python DAGs → Amazon MWAA (DAGs stored in S3).',
-      id: 'DAG Python Apache Airflow yang sudah ada → Amazon MWAA (file DAG ditaruh di S3).'
+      en: 'Migrate existing Apache Airflow Python DAGs and plugins with minimal rewrite -> Amazon MWAA.',
+      id: 'Migrasi DAG Python Apache Airflow dan plugin eksisting tanpa tulis ulang -> Amazon MWAA.'
     }
   },
   {
     id: 'dea-d1-29',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html',
     q: {
-      en: 'A small analytics team has a pipeline consisting strictly of two AWS Glue Crawlers and three sequential AWS Glue Spark jobs. They want the MOST cost-effective native orchestration without paying extra orchestration fees per state transition or hourly cluster fees. Which service should they use?',
-      id: 'Sebuah tim analitik kecil memiliki pipeline yang hanya terdiri dari dua AWS Glue Crawlers dan tiga job AWS Glue Spark berurutan. Mereka menginginkan orkestrasi native yang PALING hemat biaya tanpa membayar biaya tambahan per transisi state maupun biaya cluster per jam. Layanan mana yang harus mereka pakai?'
+      en: 'A small analytics team runs a daily pipeline consisting exclusively of two AWS Glue crawlers and three sequential AWS Glue Spark jobs. They want the MOST cost-effective native orchestration without paying per-transition workflow fees or hourly scheduler environment fees. Which service fits BEST?',
+      id: 'Sebuah tim analitik kecil menjalankan pipeline harian yang hanya terdiri dari dua AWS Glue crawler dan tiga job AWS Glue Spark berurutan. Mereka menginginkan orkestrasi native yang PALING hemat biaya tanpa biaya per transisi workflow maupun biaya lingkungan penjadwal per jam. Layanan mana yang PALING cocok?'
     },
     options: [
-      { en: 'AWS Glue Workflows with Glue Triggers', id: 'AWS Glue Workflows dengan Glue Triggers' },
-      { en: 'Amazon MWAA', id: 'Amazon MWAA' },
-      { en: 'Amazon EKS running self-hosted Airflow', id: 'Amazon EKS menjalankan Airflow kelola sendiri' },
-      { en: 'Amazon EMR cluster running Oozie 24/7', id: 'Cluster Amazon EMR menjalankan Oozie 24/7' }
+      { en: 'AWS Glue Workflows with Glue triggers', id: 'AWS Glue Workflows dengan Glue triggers' },
+      { en: 'Amazon MWAA with a small environment class', id: 'Amazon MWAA dengan kelas lingkungan kecil' },
+      { en: 'AWS Step Functions Standard Workflows', id: 'AWS Step Functions Standard Workflows' },
+      { en: 'Self-managed Apache Airflow on Amazon EKS', id: 'Apache Airflow kelola sendiri di Amazon EKS' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Glue Workflows are built directly into AWS Glue at no additional charge beyond the Glue jobs and crawlers themselves, making them ideal and most cost-effective for Glue-only pipelines.',
-      id: 'AWS Glue Workflows sudah tersedia langsung di AWS Glue tanpa biaya orkestrasi tambahan di luar biaya job dan crawler Glue itu sendiri, sehingga paling hemat untuk pipeline khusus Glue.'
+      en: 'AWS Glue Workflows are built directly into AWS Glue at no extra orchestration charge beyond the underlying crawlers and jobs, making them the most cost-effective native choice for Glue-only pipelines.',
+      id: 'AWS Glue Workflows sudah termasuk langsung di AWS Glue tanpa biaya orkestrasi tambahan di luar biaya crawler dan job Glue itu sendiri, menjadikannya opsi native paling hemat untuk pipeline khusus Glue.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'MWAA charges an hourly fee for the managed Airflow environment even when idle.', id: 'MWAA mengenakan biaya per jam untuk lingkungan Airflow meskipun sedang tidak menjalankan job.' },
-      { en: 'Running EKS and self-hosted Airflow incurs control plane/worker costs and heavy operational effort.', id: 'EKS plus Airflow kelola sendiri menambah biaya node dan beban operasional besar.' },
-      { en: 'A 24/7 EMR cluster is expensive and unnecessary for orchestrating Glue jobs.', id: 'Cluster EMR 24/7 jauh lebih mahal dan tidak relevan untuk mengorkestrasi Glue.' }
+      { en: 'Amazon MWAA charges continuous hourly environment fees even when the daily Glue pipeline is idle.', id: 'Amazon MWAA mengenakan biaya lingkungan per jam terus-menerus walau pipeline harian sedang tidak berjalan.' },
+      { en: 'Step Functions Standard Workflows bill per state transition, adding extra orchestration fees that Glue Workflows avoid.', id: 'Step Functions Standard Workflows menagih per transisi state, menambah biaya orkestrasi yang tidak ada di Glue Workflows.' },
+      { en: 'Running self-managed Airflow on EKS incurs EKS control plane and worker node charges plus heavy operational overhead.', id: 'Menjalankan Airflow kelola sendiri di EKS menimbulkan biaya control plane dan node pekerja serta beban operasional tinggi.' }
     ],
     keywords: [
-      ['strictly of two AWS Glue Crawlers and three sequential AWS Glue Spark jobs', 'pipeline khusus komponen Glue saja', 'AWS Glue Workflows'],
-      ['MOST cost-effective native orchestration', 'tanpa biaya orkestrasi ekstra', 'AWS Glue Workflows & Triggers']
+      ['exclusively of two AWS Glue crawlers and three sequential AWS Glue Spark jobs', 'hanya terdiri dari dua AWS Glue crawler dan tiga job AWS Glue Spark berurutan', 'Pipeline khusus Glue -> AWS Glue Workflows'],
+      ['without paying per-transition workflow fees or hourly scheduler environment fees', 'tanpa biaya per transisi workflow maupun biaya lingkungan penjadwal per jam', 'Glue Workflows gratis di luar biaya job/crawler']
     ],
     tip: {
-      en: 'Glue-only crawlers & jobs at zero extra orchestration fee → AWS Glue Workflows.',
-      id: 'Pipeline khusus Glue crawler & job tanpa biaya orkestrasi ekstra → AWS Glue Workflows.'
+      en: 'Glue-only crawlers and jobs at zero extra orchestration cost -> AWS Glue Workflows.',
+      id: 'Pipeline khusus Glue crawler dan job tanpa biaya orkestrasi ekstra -> AWS Glue Workflows.'
     }
   },
   {
     id: 'dea-d1-30',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html',
     q: {
-      en: 'A serverless ingestion workflow processes 25,000 incoming IoT validation events per second, with each execution finishing in under 3 seconds. The team wants a high-throughput, cost-effective AWS Step Functions workflow type. Which type should they choose?',
-      id: 'Sebuah workflow ingest serverless memproses 25.000 event validasi IoT per detik, dengan tiap eksekusi selesai di bawah 3 detik. Tim menginginkan tipe workflow AWS Step Functions ber-throughput tinggi dan hemat biaya. Tipe mana yang harus dipilih?'
+      en: 'A serverless ingestion pipeline must orchestrate 25,000 incoming IoT validation events per second, with each workflow finishing in under 3 seconds. The team wants to use AWS Step Functions at the LOWEST cost for this high-rate, short-duration workload. Which option should they select?',
+      id: 'Sebuah pipeline ingest serverless harus mengorkestrasi 25.000 event validasi IoT masuk per detik, dengan tiap workflow selesai di bawah 3 detik. Tim ingin memakai AWS Step Functions dengan biaya PALING rendah untuk beban kerja laju tinggi dan durasi singkat ini. Opsi mana yang harus dipilih?'
     },
     options: [
-      { en: 'Step Functions Standard Workflows', id: 'Step Functions Standard Workflows' },
-      { en: 'Step Functions Express Workflows', id: 'Step Functions Express Workflows' },
-      { en: 'AWS Glue Workflows', id: 'AWS Glue Workflows' },
-      { en: 'Amazon MWAA with Celery workers', id: 'Amazon MWAA dengan worker Celery' }
+      { en: 'AWS Step Functions Standard Workflows', id: 'AWS Step Functions Standard Workflows' },
+      { en: 'AWS Step Functions Express Workflows', id: 'AWS Step Functions Express Workflows' },
+      { en: 'AWS Glue Workflows with EventBridge triggers', id: 'AWS Glue Workflows dengan trigger EventBridge' },
+      { en: 'Amazon MWAA with dynamic task mapping', id: 'Amazon MWAA dengan dynamic task mapping' }
     ],
     answer: 1,
     why: {
-      en: 'Step Functions Express Workflows are built for high-rate, short-duration (< 5 minutes) event-processing workloads (over 100,000 starts/sec) and are priced by execution count and duration rather than per state transition, making them far cheaper at 25,000 events/sec.',
-      id: 'Step Functions Express Workflows dirancang untuk volume event sangat tinggi dan durasi singkat (< 5 menit) serta dihitung berdasarkan jumlah & durasi eksekusi (bukan per transisi state), sehingga jauh lebih hemat pada 25.000 event/dtk.'
+      en: 'Step Functions Express Workflows are designed for high-rate, short-duration (up to 5 minutes) event workloads (over 100,000 starts/second) and bill by execution count, duration, and memory rather than per state transition—making them dramatically cheaper than Standard Workflows at 25,000 events/second. Asynchronous Express uses at-least-once semantics and synchronous Express uses at-most-once.',
+      id: 'Step Functions Express Workflows dirancang untuk beban event berkecepatan tinggi dan durasi singkat (maks 5 menit, melampaui 100.000 start/dtk) serta ditagih berdasarkan jumlah, durasi, dan memori eksekusi (bukan per transisi state), sehingga jauh lebih murah dibanding Standard Workflows di 25.000 event/dtk.'
     },
     wrong: [
-      { en: 'Standard Workflows have lower start-rate limits and charge per state transition, making 25,000/sec very expensive.', id: 'Standard Workflows punya batas laju start lebih rendah dan tarif per transisi state sehingga sangat mahal di 25.000/dtk.' },
+      { en: 'Standard Workflows have lower start-rate quotas and charge per state transition, making 25,000 workflows per second prohibitively expensive.', id: 'Standard Workflows punya kuota laju start lebih rendah dan tarif per transisi state sehingga sangat mahal pada 25.000 workflow per detik.' },
       { en: '', id: '' },
-      { en: 'Glue Workflows are designed for batch Glue jobs, not 25,000/sec IoT event orchestrations.', id: 'Glue Workflows hanya untuk batch Glue, bukan 25.000 event IoT per detik.' },
-      { en: 'Airflow/MWAA is a batch DAG scheduler and cannot sustain 25,000 workflow starts per second.', id: 'Airflow/MWAA adalah penjadwal batch DAG, bukan orkestrator 25.000 event per detik.' }
+      { en: 'Glue Workflows orchestrate batch Glue jobs and crawlers rather than 25,000/second IoT event streams.', id: 'Glue Workflows hanya untuk orkestrasi batch Glue, bukan 25.000 event IoT per detik.' },
+      { en: 'Amazon MWAA is a batch Airflow DAG scheduler and cannot sustain 25,000 workflow invocations per second.', id: 'Amazon MWAA adalah penjadwal batch DAG Airflow dan tidak sanggup menangani 25.000 invokasi per detik.' }
     ],
     keywords: [
-      ['25,000 incoming IoT validation events per second', 'volume event sangat tinggi', 'Step Functions Express Workflows'],
-      ['finishing in under 3 seconds', 'durasi singkat (< 5 menit)', 'Express Workflows (hemat biaya & throughput tinggi)']
+      ['25,000 incoming IoT validation events per second', '25.000 event validasi IoT masuk per detik', 'Laju event sangat tinggi -> Step Functions Express Workflows'],
+      ['finishing in under 3 seconds', 'selesai di bawah 3 detik', 'Durasi < 5 menit dan biaya paling hemat -> Express Workflows']
     ],
     tip: {
-      en: 'High-volume short (<5 min) event workflows → Step Functions Express; long auditable ETL → Standard.',
-      id: 'Workflow event volume tinggi & singkat (<5 mnt) → Step Functions Express; ETL lama & audit → Standard.'
+      en: 'High-rate short (< 5 min) Step Functions -> Express Workflows; long (< 1 year) exactly-once ETL -> Standard Workflows.',
+      id: 'Step Functions volume tinggi & singkat (< 5 mnt) -> Express Workflows; ETL panjang & exactly-once -> Standard Workflows.'
     }
   },
   {
     id: 'dea-d1-31',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html',
     q: {
-      en: 'A global finance pipeline must trigger an ETL Step Functions state machine at 06:00 AM Europe/London time every weekday (automatically adjusting for Daylight Saving Time) as well as one-time ad-hoc runs for month-end audits. Which AWS capability handles this with the LEAST operational overhead?',
-      id: 'Sebuah pipeline keuangan global harus memicu state machine ETL Step Functions setiap hari kerja pukul 06.00 waktu Europe/London (otomatis menyesuaikan Daylight Saving Time) serta jadwal satu kali (one-time) untuk audit akhir bulan. Fitur AWS mana yang menangani ini dengan beban operasional PALING minimal?'
+      en: 'A global finance pipeline must trigger an AWS Step Functions state machine at 06:00 AM Europe/London time every weekday, automatically adjusting for Daylight Saving Time, and also support one-time ad-hoc triggers for month-end audits. Which AWS capability meets both needs with the LEAST operational overhead?',
+      id: 'Sebuah pipeline keuangan global harus memicu state machine AWS Step Functions pukul 06.00 waktu Europe/London setiap hari kerja dengan penyesuaian otomatis Daylight Saving Time, sekaligus mendukung jadwal satu kali untuk audit akhir bulan. Fitur AWS mana yang memenuhi kedua kebutuhan dengan beban operasional PALING kecil?'
     },
     options: [
-      { en: 'Amazon S3 Lifecycle expiration rules', id: 'Aturan S3 Lifecycle expiration' },
-      { en: 'An EC2 cron daemon updated manually twice a year for DST', id: 'Daemon cron di EC2 yang diubah manual dua kali setahun untuk DST' },
+      { en: 'Amazon EventBridge rules with fixed UTC cron expressions', id: 'Aturan Amazon EventBridge dengan ekspresi cron UTC tetap' },
+      { en: 'AWS Glue time-based triggers configured in UTC', id: 'AWS Glue time-based triggers yang diatur dalam UTC' },
       { en: 'Amazon EventBridge Scheduler', id: 'Amazon EventBridge Scheduler' },
-      { en: 'AWS Glue Data Quality rulesets', id: 'AWS Glue Data Quality rulesets' }
+      { en: 'Amazon MWAA running a dedicated Airflow environment', id: 'Amazon MWAA menjalankan lingkungan Airflow khusus' }
     ],
     answer: 2,
     why: {
-      en: 'Amazon EventBridge Scheduler natively supports timezone-aware cron expressions with automatic Daylight Saving Time (DST) handling, one-time schedules, and direct invocation of Step Functions, Lambda, Glue, and other AWS targets.',
-      id: 'Amazon EventBridge Scheduler secara bawaan mendukung jadwal cron berbasis zona waktu lengkap dengan penyesuaian Daylight Saving Time otomatis, jadwal satu kali (one-time), dan pemicu langsung ke Step Functions/Lambda/Glue.'
+      en: 'Amazon EventBridge Scheduler natively supports timezone-aware cron schedules with automatic Daylight Saving Time (DST) transitions, one-time schedules, and direct serverless invocation of Step Functions without maintaining a scheduler cluster.',
+      id: 'Amazon EventBridge Scheduler secara bawaan mendukung jadwal cron berbasis zona waktu lengkap dengan penyesuaian Daylight Saving Time otomatis, jadwal satu kali (one-time), dan pemanggilan langsung ke Step Functions secara serverless.'
     },
     wrong: [
-      { en: 'S3 Lifecycle manages storage class transitions and object expiration, not workflow scheduling.', id: 'S3 Lifecycle hanya mengatur perpindahan kelas penyimpanan dan penghapusan objek S3.' },
-      { en: 'Manual cron updates on EC2 add server maintenance and risk human error during DST switches.', id: 'Cron manual di EC2 menambah beban operasional dan rawan kesalahan saat pergantian DST.' },
+      { en: 'Standard EventBridge scheduled rules evaluate cron expressions strictly in UTC and do not adjust automatically for Daylight Saving Time.', id: 'Aturan terjadwal EventBridge standar hanya memakai UTC sehingga tidak otomatis menyesuaikan perubahan Daylight Saving Time.' },
+      { en: 'Glue time-based triggers only invoke Glue jobs/crawlers in UTC and cannot directly trigger Step Functions with DST handling.', id: 'Glue time-based triggers hanya memicu job/crawler Glue dalam UTC dan tidak mendukung DST maupun target Step Functions.' },
       { en: '', id: '' },
-      { en: 'Glue Data Quality checks data rules rather than scheduling Step Functions runs.', id: 'Glue Data Quality hanya memeriksa kualitas data, bukan menjadwalkan Step Functions.' }
+      { en: 'Running a dedicated MWAA environment just to trigger Step Functions adds unnecessary hourly cost and operational overhead.', id: 'Menjalankan lingkungan MWAA khusus hanya untuk memicu Step Functions menambah biaya per jam dan beban operasional.' }
     ],
     keywords: [
-      ['Europe/London time', 'jadwal peka zona waktu & DST', 'Amazon EventBridge Scheduler'],
-      ['one-time ad-hoc runs', 'jadwal satu kali maupun berulang', 'Amazon EventBridge Scheduler']
+      ['automatically adjusting for Daylight Saving Time', 'penyesuaian otomatis Daylight Saving Time', 'Jadwal peka zona waktu & DST -> EventBridge Scheduler'],
+      ['one-time ad-hoc triggers', 'jadwal satu kali', 'EventBridge Scheduler mendukung jadwal one-time maupun cron']
     ],
     tip: {
-      en: 'Timezone-aware, DST-safe, or one-time serverless schedules → Amazon EventBridge Scheduler.',
-      id: 'Jadwal serverless peka zona waktu, DST, atau satu kali → Amazon EventBridge Scheduler.'
+      en: 'Timezone-aware, DST-safe, or one-time serverless schedules -> Amazon EventBridge Scheduler.',
+      id: 'Jadwal serverless peka zona waktu, DST, atau satu kali -> Amazon EventBridge Scheduler.'
     }
   },
   {
     id: 'dea-d1-32',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html',
     q: {
-      en: 'A Step Functions ETL pipeline occasionally fails when an external vendor API returns HTTP 503 throttling errors. If retries still fail, the pipeline must log details and notify the on-call team via Amazon SNS instead of failing silently. What is the BEST way to implement this in Step Functions?',
-      id: 'Sebuah pipeline ETL Step Functions kadang gagal saat API vendor eksternal mengembalikan error throttling HTTP 503. Jika retry tetap gagal, pipeline harus mencatat detail dan memberi tahu tim on-call lewat Amazon SNS agar tidak gagal diam-diam. Apa cara TERBAIK menerapkannya di Step Functions?'
+      en: 'An AWS Step Functions ETL state machine calls an external vendor API that occasionally returns transient HTTP 503 throttling errors. If retries are exhausted, the pipeline must capture the error payload and alert on-call engineers via Amazon SNS instead of failing silently. What is the BEST way to implement this?',
+      id: 'Sebuah state machine ETL AWS Step Functions memanggil API vendor eksternal yang kadang mengembalikan error throttling HTTP 503 sementara. Jika retry habis, pipeline harus menangkap payload error dan memberi alert tim on-call lewat Amazon SNS agar tidak gagal diam-diam. Apa cara TERBAIK menerapkannya?'
     },
     options: [
-      { en: 'Hardcode a while(true) sleep loop inside an AWS Lambda function until the API succeeds.', id: 'Tulis loop while(true) sleep di dalam fungsi AWS Lambda sampai API berhasil.' },
-      { en: 'Ignore HTTP 503 errors and rerun the entire daily pipeline manually the next morning.', id: 'Abaikan error HTTP 503 dan jalankan ulang seluruh pipeline harian secara manual keesokan paginya.' },
-      { en: 'Replace Step Functions with Amazon S3 Event Notifications.', id: 'Ganti Step Functions dengan Amazon S3 Event Notifications.' },
-      { en: 'Configure a Retry block with exponential backoff and jitter on the task state, paired with a Catch block that transitions to an Amazon SNS publish state.', id: 'Konfigurasikan blok Retry dengan exponential backoff dan jitter pada task state, dipadukan dengan blok Catch yang mengarah ke state publikasi Amazon SNS.' }
+      { en: 'Put a retry loop with fixed delays inside an AWS Lambda function until the API responds.', id: 'Tulis loop retry dengan jeda tetap di dalam fungsi AWS Lambda sampai API merespons.' },
+      { en: 'Insert a Wait state after the task state and route every invocation unconditionally to SNS.', id: 'Sisipkan Wait state setelah task state lalu arahkan setiap eksekusi langsung ke SNS.' },
+      { en: 'Enable Step Functions execution logging to CloudWatch Logs without modifying task states.', id: 'Aktifkan logging eksekusi Step Functions ke CloudWatch Logs tanpa mengubah task state.' },
+      { en: 'Add a Retry block with exponential backoff and jitter plus a Catch block routing to SNS.', id: 'Tambahkan blok Retry dengan exponential backoff dan jitter serta blok Catch menuju SNS.' }
     ],
     answer: 3,
     why: {
-      en: 'Step Functions natively handles transient failures with declarative Retry blocks (IntervalSeconds, MaxAttempts, BackoffRate, JitterStrategy) and routes unrecoverable errors via Catch blocks to an SNS alert state.',
-      id: 'Step Functions menangani error sementara secara native lewat blok Retry (dengan backoff & jitter) serta meneruskan error yang tetap gagal lewat blok Catch ke state notifikasi Amazon SNS.'
+      en: 'Step Functions handles transient task failures declaratively with Retry blocks (IntervalSeconds, MaxAttempts, BackoffRate, and JitterStrategy) without paying for idle Lambda wait time, and Catch blocks route exhausted errors with error details straight to an Amazon SNS publish state.',
+      id: 'Step Functions menangani kegagalan sementara secara deklaratif lewat blok Retry (dengan backoff dan jitter) tanpa membayar waktu tunggu di Lambda, lalu blok Catch meneruskan detail error yang tetap gagal langsung ke state publikasi Amazon SNS.'
     },
     wrong: [
-      { en: 'Sleeping inside Lambda wastes billable compute time and risks hitting the 15-minute Lambda timeout.', id: 'Menunggu dengan sleep di dalam Lambda memboroskan biaya eksekusi dan rawan terkena timeout 15 menit.' },
-      { en: 'Manual reruns violate fault-tolerance and alerting requirements.', id: 'Menjalankan ulang manual melanggar syarat fault tolerance dan notifikasi otomatis.' },
-      { en: 'S3 Event Notifications do not manage API retries or fallback orchestration branches.', id: 'S3 Event Notifications tidak mengatur retry API maupun percabangan error.' },
+      { en: 'Waiting inside Lambda bills compute time while idle and risks hitting the 30-minute Lambda timeout without declarative state-machine visibility.', id: 'Menunggu di dalam Lambda tetap menagih biaya eksekusi saat idle dan rawan terkena timeout 30 menit tanpa visibilitas state machine.' },
+      { en: 'A Wait state after the task only runs on success and sending every invocation to SNS creates false alerts instead of retrying HTTP 503 errors.', id: 'Wait state setelah task hanya berjalan jika sukses, dan mengirim semua eksekusi ke SNS memicu alert palsu tanpa retry error 503.' },
+      { en: 'Execution logging records failures in CloudWatch Logs, but it neither retries transient 503 errors nor publishes an SNS alert.', id: 'Logging eksekusi hanya mencatat kegagalan di CloudWatch Logs, tidak melakukan retry error 503 maupun mengirim alert SNS.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['HTTP 503 throttling errors', 'error sementara yang bisa dicoba ulang', 'Step Functions Retry (exponential backoff + jitter)'],
-      ['notify the on-call team via Amazon SNS', 'penanganan fallback saat retry habis', 'Step Functions Catch → Amazon SNS']
+      ['transient HTTP 503 throttling errors', 'error throttling HTTP 503 sementara', 'Step Functions Retry dengan backoff & jitter'],
+      ['capture the error payload and alert on-call engineers via Amazon SNS', 'menangkap payload error dan memberi alert tim on-call lewat Amazon SNS', 'Step Functions Catch -> state publikasi Amazon SNS']
     ],
     tip: {
-      en: 'Resilient Step Functions error handling → declarative Retry (backoff/jitter) + Catch → SNS alert.',
-      id: 'Penanganan error tangguh di Step Functions → Retry (backoff/jitter) + Catch → SNS.'
+      en: 'Resilient Step Functions error handling -> declarative Retry (backoff + jitter) + Catch -> SNS alert.',
+      id: 'Penanganan error tangguh di Step Functions -> blok Retry (backoff + jitter) + Catch -> SNS.'
     }
   },
   {
     id: 'dea-d1-33',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html',
     q: {
-      en: 'When a nightly AWS Glue ETL job fails, two separate teams must react independently: the operations team needs an immediate email alert, and an automated remediation Lambda function needs to queue failed job metadata for reprocessing. Which notification pattern fits BEST?',
-      id: 'Saat job nightly AWS Glue ETL gagal, dua tim berbeda harus bereaksi secara independen: tim operasional perlu email alert instan, dan fungsi Lambda remediasi otomatis perlu mengantrekan metadata job gagal untuk diproses ulang. Pola notifikasi mana yang PALING pas?'
+      en: 'When a nightly AWS Glue ETL job stops with a FAILED state, two separate workflows must react independently: the operations team needs an immediate email alert, and an automated recovery function needs the job metadata queued durably for reprocessing. Which event-driven pattern fits BEST?',
+      id: 'Ketika job malam AWS Glue ETL berhenti dalam status FAILED, dua alur terpisah harus bereaksi secara independen: tim operasional butuh email alert instan, dan fungsi pemulihan otomatis perlu metadata job masuk antrean secara persisten untuk diproses ulang. Pola event-driven mana yang PALING pas?'
     },
     options: [
-      { en: 'Create an Amazon EventBridge rule matching Glue Job State Change (FAILED) that targets an Amazon SNS topic fanning out to both an email subscription and an Amazon SQS queue consumed by the remediation Lambda.', id: 'Buat aturan Amazon EventBridge untuk Glue Job State Change (FAILED) yang mengirim ke topik Amazon SNS lalu fan-out ke langganan email dan antrean Amazon SQS yang dibaca Lambda remediasi.' },
-      { en: 'Send the failure event only to an Amazon SQS queue and have engineers manually poll SQS messages for alerts.', id: 'Kirim event kegagalan hanya ke antrean Amazon SQS dan minta engineer mem-polling SQS secara manual.' },
-      { en: 'Store failure logs in Amazon S3 Glacier Flexible Retrieval and email them once a week.', id: 'Simpan log kegagalan di Amazon S3 Glacier Flexible Retrieval lalu kirim lewat email seminggu sekali.' },
-      { en: 'Configure Amazon Macie to monitor Glue job failures and send alerts.', id: 'Konfigurasikan Amazon Macie untuk memantau kegagalan job Glue dan mengirim alert.' }
+      { en: 'Match Glue Job State Change in EventBridge targeting an SNS topic fanning out to email and SQS.', id: 'Cocokkan Glue Job State Change di EventBridge menuju topik SNS yang fan-out ke email dan SQS.' },
+      { en: 'Route Glue Job State Change directly to an SQS queue so operators poll messages for email alerts.', id: 'Arahkan Glue Job State Change langsung ke antrean SQS agar operator melakukan polling untuk email alert.' },
+      { en: 'Export AWS Glue CloudWatch Logs hourly to Amazon S3 and scan for FAILED entries with Athena.', id: 'Ekspor CloudWatch Logs AWS Glue tiap jam ke Amazon S3 lalu pindai entri FAILED memakai Athena.' },
+      { en: 'Configure a Glue Crawler trigger that sends an email alert whenever a Spark job exits with errors.', id: 'Konfigurasikan trigger Glue Crawler yang mengirim email alert setiap kali job Spark keluar dengan error.' }
     ],
     answer: 0,
     why: {
-      en: 'EventBridge natively captures Glue job failure events, and SNS fan-out to email + SQS cleanly decouples human alerting from durable automated remediation.',
-      id: 'EventBridge menangkap event kegagalan job Glue secara native, lalu SNS fan-out ke email dan SQS memisahkan alert manusia dari antrean remediasi otomatis secara rapi.'
+      en: 'AWS Glue emits Job State Change events natively to Amazon EventBridge. Matching the FAILED state and publishing to an Amazon SNS topic with both an email subscription and an Amazon SQS queue subscription (consumed by the recovery Lambda) cleanly decouples human alerting from durable reprocessing.',
+      id: 'AWS Glue mengirim event Job State Change secara native ke Amazon EventBridge. Mencocokkan status FAILED lalu mengirim ke topik Amazon SNS yang berlangganan email dan antrean Amazon SQS (dibaca fungsi pemulihan) memisahkan alert manusia dan antrean ulang secara rapi.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'SQS is a pull-based queue for decoupled workers, not a push email alerting service for humans.', id: 'SQS adalah antrean pull untuk worker, bukan layanan push email alert ke manusia.' },
-      { en: 'Glacier archival delays alerting by days and misses immediate operational response.', id: 'Arsip Glacier menunda notifikasi dan tidak memenuhi syarat alert instan.' },
-      { en: 'Amazon Macie discovers PII in S3 objects; it does not monitor Glue job execution states.', id: 'Amazon Macie mendeteksi PII di S3, bukan memantau status kegagalan job Glue.' }
+      { en: 'SQS is a pull-based queue for decoupled workers; it cannot push immediate email alerts to operations staff.', id: 'SQS adalah antrean pull untuk worker dan tidak bisa mendorong email alert instan ke tim operasional.' },
+      { en: 'Exporting logs hourly to S3 and querying with Athena introduces up to an hour of delay instead of immediate alerting.', id: 'Mengekspor log per jam ke S3 lalu query dengan Athena menimbulkan jeda hingga satu jam, bukan alert instan.' },
+      { en: 'Glue triggers only start other Glue jobs or crawlers; they do not push email alerts or queue payloads to SQS.', id: 'Glue trigger hanya memulai job atau crawler Glue lain, tidak bisa mengirim email alert atau memasukkan pesan ke SQS.' }
     ],
     keywords: [
-      ['Glue ETL job fails', 'event perubahan status job', 'EventBridge rule (Glue Job State Change)'],
-      ['two separate teams must react independently', 'distribusi 1 event ke banyak tujuan', 'SNS fan-out (email + SQS queue)']
+      ['stops with a FAILED state', 'berhenti dalam status FAILED', 'Tangkap Glue Job State Change di Amazon EventBridge'],
+      ['two separate workflows must react independently', 'dua alur terpisah harus bereaksi secara independen', 'SNS fan-out ke langganan email dan antrean SQS']
     ],
     tip: {
-      en: 'Pipeline failure alert + automated decoupled retry → EventBridge → SNS fan-out (Email + SQS).',
-      id: 'Alert gagal pipeline + remediasi otomatis terpisah → EventBridge → SNS fan-out (Email + SQS).'
+      en: 'Glue job failure alert + decoupled durable recovery -> EventBridge (Glue Job State Change) -> SNS fan-out (Email + SQS).',
+      id: 'Alert gagal job Glue + pemulihan otomatis terpisah -> EventBridge -> SNS fan-out (Email + SQS).'
     }
   },
   {
     id: 'dea-d1-34',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html',
     q: {
-      en: 'A daily ETL pipeline writes aggregated order metrics to an Amazon S3 Parquet partition dt=2026-05-01/. If the pipeline fails halfway and is retried automatically, duplicate records appear in the partition. What design principle should the data engineer apply to make retries safe?',
-      id: 'Sebuah pipeline ETL harian menulis metrik pesanan teragregasi ke partisi Parquet Amazon S3 dt=2026-05-01/. Jika pipeline gagal di tengah jalan lalu dicoba ulang otomatis, baris duplikat muncul di partisi tersebut. Prinsip desain mana yang harus diterapkan data engineer agar retry selalu aman?'
+      en: 'A daily ETL job saves aggregated order metrics into a date-partitioned Amazon S3 Parquet table. Whenever a job fails midway and automatically retries, duplicate rows appear in that day’s output folder. Which engineering practice guarantees that automatic retries never create duplicates?',
+      id: 'Sebuah job ETL harian menyimpan metrik pesanan teragregasi ke tabel Parquet Amazon S3 yang dipartisi per tanggal. Setiap kali job gagal di tengah jalan lalu dicoba ulang otomatis, baris duplikat muncul di folder output hari tersebut. Praktik engineering mana yang menjamin retry otomatis tidak pernah membuat duplikat?'
     },
     options: [
-      { en: 'Disable all retries in the orchestrator so a failed job never runs twice.', id: 'Matikan semua retry di orkestrator agar job yang gagal tidak pernah jalan dua kali.' },
-      { en: 'Make the pipeline idempotent by staging output and atomically overwriting the target partition (or using Apache Iceberg MERGE/INSERT OVERWRITE) so reruns always yield the exact same result.', id: 'Buat pipeline bersifat idempotent dengan menulis ke staging lalu menimpa partisi target secara atomik (atau memakai Apache Iceberg MERGE/INSERT OVERWRITE) sehingga rerun selalu menghasilkan data yang sama persis.' },
-      { en: 'Append a random UUID prefix to every retry folder so Athena reads both partial and retried outputs.', id: 'Tambahkan prefix UUID acak ke tiap folder retry agar Athena membaca hasil parsial dan hasil retry bersamaan.' },
-      { en: 'Increase S3 Replication concurrency across Regions.', id: 'Naikkan konkurensi S3 Replication lintas Region.' }
+      { en: 'Disable automatic retries in the workflow orchestrator so every job runs at most once.', id: 'Matikan retry otomatis di orkestrator workflow agar setiap job hanya berjalan maksimal satu kali.' },
+      { en: 'Design idempotent writes via atomic partition overwrite or Apache Iceberg MERGE transactions.', id: 'Terapkan penulisan idempotent lewat overwrite partisi atomik atau transaksi Apache Iceberg MERGE.' },
+      { en: 'Write each retry attempt to a new random UUID subfolder under the same S3 date partition.', id: 'Tulis setiap percobaan retry ke subfolder UUID acak baru di bawah partisi tanggal S3 yang sama.' },
+      { en: 'Enable Amazon S3 Versioning on the target bucket so duplicate rows are automatically merged.', id: 'Aktifkan Amazon S3 Versioning pada bucket target agar baris duplikat otomatis digabung.' }
     ],
     answer: 1,
     why: {
-      en: 'Idempotency guarantees that running the same ETL step once or multiple times produces identical output without duplicates—achieved via partition overwrite, staging-and-swap, or transactional Apache Iceberg MERGE/overwrite.',
-      id: 'Idempotency memastikan menjalankan langkah ETL sekali atau berkali-kali selalu menghasilkan output identik tanpa duplikat—dilakukan lewat overwrite partisi, staging-and-swap, atau transaksi MERGE/overwrite Apache Iceberg.'
+      en: 'Idempotent pipelines guarantee identical results whether a task runs once or multiple times. Writing to staging and atomically overwriting the target partition, or using transactional Apache Iceberg MERGE / INSERT OVERWRITE statements, eliminates duplicate rows on retry.',
+      id: 'Pipeline idempotent menjamin hasil identik walau dijalankan sekali atau berulang kali. Menulis ke staging lalu menimpa partisi target secara atomik, atau memakai transaksi Apache Iceberg MERGE / INSERT OVERWRITE, mencegah baris duplikat saat retry.'
     },
     wrong: [
-      { en: 'Disabling retries harms pipeline resiliency and forces constant manual recovery.', id: 'Mematikan retry menurunkan ketahanan pipeline dan memaksa pemulihan manual terus-menerus.' },
+      { en: 'Disabling retries harms fault tolerance and forces manual intervention whenever transient failures occur.', id: 'Mematikan retry menurunkan ketahanan pipeline dan memaksa pemulihan manual setiap ada error sesaat.' },
       { en: '', id: '' },
-      { en: 'Reading both partial and retried folders in Athena guarantees duplicated metrics.', id: 'Membaca folder parsial sekaligus hasil retry di Athena justru melanggengkan duplikasi.' },
-      { en: 'S3 Replication copies objects across buckets/Regions and does not prevent ETL duplicate rows.', id: 'S3 Replication hanya menyalin objek antar bucket/Region, bukan mencegah duplikasi baris ETL.' }
+      { en: 'Writing each retry into a new subfolder under the same partition causes query engines to read both partial and retried files, doubling counts.', id: 'Menulis tiap retry ke subfolder baru di partisi yang sama membuat mesin query membaca file parsial dan hasil retry bersamaan sehingga data tetap ganda.' },
+      { en: 'S3 Versioning preserves multiple versions of overwritten objects by key; it never deduplicates rows across distinct Parquet files.', id: 'S3 Versioning menyimpan versi lama objek ber-key sama, bukan menghapus duplikasi baris lintas file Parquet.' }
     ],
     keywords: [
-      ['retried automatically, duplicate records appear', 'retry memicu data ganda', 'Desain Idempotent'],
-      ['make retries safe', 'hasil sama persis walau diulang', 'Dynamic partition overwrite / Iceberg MERGE']
+      ['fails midway and automatically retries, duplicate rows appear', 'gagal di tengah jalan lalu dicoba ulang otomatis, baris duplikat muncul', 'Butuh desain idempotent agar rerun aman'],
+      ['never create duplicates', 'tidak pernah membuat duplikat', 'Atomic partition overwrite atau Apache Iceberg MERGE']
     ],
     tip: {
-      en: 'Safe ETL retries without duplicates → Idempotent writes (partition overwrite or Iceberg MERGE).',
-      id: 'Retry ETL aman tanpa duplikat → penulisan Idempotent (overwrite partisi atau Iceberg MERGE).'
+      en: 'Safe ETL retries without duplicate rows -> idempotent writes (partition overwrite or Apache Iceberg MERGE).',
+      id: 'Retry ETL aman tanpa baris duplikat -> penulisan idempotent (partition overwrite atau Apache Iceberg MERGE).'
     }
   },
   {
     id: 'dea-d1-35',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html',
     q: {
-      en: 'An order enrichment pipeline experiences sudden 10x traffic spikes during flash sales, overwhelming a downstream legacy REST API that can only accept 50 requests per second. How should the data engineer decouple the pipeline so no records are dropped while smoothing out spikes?',
-      id: 'Sebuah pipeline pengayaan data pesanan mengalami lonjakan trafik mendadak 10x saat flash sale, membuat REST API legacy di hilir kewalahan karena hanya sanggup menerima 50 request per detik. Bagaimana data engineer melakukan decoupling pipeline agar tidak ada record hilang sambil meredam lonjakan?'
+      en: 'An order enrichment pipeline experiences sudden 10x traffic spikes during flash sales, overwhelming a partner REST API that accepts at most 50 requests per second. How should the data engineer decouple the pipeline so zero records are lost while protecting the partner API?',
+      id: 'Sebuah pipeline pengayaan pesanan mengalami lonjakan trafik mendadak 10x saat flash sale, membuat REST API mitra kewalahan karena maksimal menerima 50 request per detik. Bagaimana data engineer memisahkan (decouple) pipeline agar nol record hilang sambil melindungi API mitra?'
     },
     options: [
-      { en: 'Send all requests synchronously from API Gateway straight to the legacy REST API.', id: 'Kirim semua request secara sinkron dari API Gateway langsung ke REST API legacy.' },
-      { en: 'Drop excess records with an AWS WAF rule during flash sales.', id: 'Buang kelebihan record memakai aturan AWS WAF saat flash sale.' },
-      { en: 'Buffer incoming events in an Amazon SQS queue (with a Dead-Letter Queue) and consume them with a Lambda function configured with Reserved Concurrency to cap downstream API rate.', id: 'Tampung event masuk di antrean Amazon SQS (dengan Dead-Letter Queue) lalu konsumsi memakai fungsi Lambda yang diberi Reserved Concurrency untuk membatasi laju panggilan ke API hilir.' },
-      { en: 'Enable Lambda Provisioned Concurrency to 1,000 so Lambda calls the legacy API faster.', id: 'Aktifkan Lambda Provisioned Concurrency ke 1.000 agar Lambda memanggil API legacy lebih cepat.' }
+      { en: 'Invoke the partner REST API synchronously from Amazon API Gateway with a higher integration timeout.', id: 'Panggil REST API mitra secara sinkron dari Amazon API Gateway dengan timeout integrasi lebih tinggi.' },
+      { en: 'Place an AWS WAF rate-based rule in front of the ingestion endpoint to reject excess flash-sale traffic.', id: 'Pasang aturan rate-based AWS WAF di depan endpoint ingest untuk menolak kelebihan trafik flash sale.' },
+      { en: 'Buffer events in Amazon SQS with a DLQ and cap Lambda consumers using Reserved Concurrency.', id: 'Tampung event di Amazon SQS dengan DLQ lalu batasi konsumer Lambda memakai Reserved Concurrency.' },
+      { en: 'Configure Lambda Provisioned Concurrency to 1,000 so Lambda clears flash-sale bursts immediately.', id: 'Atur Lambda Provisioned Concurrency ke 1.000 agar Lambda segera menyelesaikan lonjakan flash sale.' }
     ],
     answer: 2,
     why: {
-      en: 'SQS buffers traffic spikes durably without losing records, a DLQ captures persistent failures, and Lambda Reserved Concurrency caps maximum concurrent executions so the downstream legacy API is protected from overload.',
-      id: 'SQS menampung lonjakan trafik secara persisten tanpa kehilangan record, DLQ menangkap kegagalan berulang, dan Lambda Reserved Concurrency membatasi eksekusi paralel maksimum agar API legacy hilir tidak tumbang.'
+      en: 'Amazon SQS durably buffers 10x traffic bursts without dropping orders, a Dead-Letter Queue isolates persistent failures, and AWS Lambda Reserved Concurrency caps maximum concurrent executions (or max concurrency on the SQS event source mapping) so the partner API stays within its 50 req/s ceiling.',
+      id: 'Amazon SQS menampung lonjakan trafik 10x secara persisten tanpa kehilangan pesanan, Dead-Letter Queue mengisolasi kegagalan berulang, dan AWS Lambda Reserved Concurrency (atau maximum concurrency di ESM SQS) membatasi eksekusi paralel agar API mitra tidak melewati batas 50 req/dtk.'
     },
     wrong: [
-      { en: 'Synchronous direct calls will overwhelm the legacy API and drop or fail flash-sale orders.', id: 'Panggilan sinkron langsung akan menumbangkan API legacy dan menggagalkan pesanan.' },
-      { en: 'Dropping legitimate order events violates the requirement that no records be dropped.', id: 'Membuang event pesanan yang sah melanggar syarat tidak boleh ada record yang hilang.' },
+      { en: 'Synchronous direct calls still hammer the partner API during 10x spikes and fail orders when rate limits are exceeded.', id: 'Panggilan sinkron langsung tetap membanjiri API mitra saat lonjakan 10x dan menggagalkan pesanan.' },
+      { en: 'Rejecting excess order events with AWS WAF drops valid flash-sale records, violating the zero-record-loss requirement.', id: 'Menolak event pesanan lewat AWS WAF menghilangkan record flash sale yang sah, melanggar syarat nol record hilang.' },
       { en: '', id: '' },
-      { en: 'High Provisioned Concurrency eliminates cold starts and accelerates calls, which worsens downstream overload.', id: 'Provisioned Concurrency tinggi justru mempercepat serangan request ke API legacy yang sudah kewalahan.' }
+      { en: 'High Provisioned Concurrency keeps 1,000 environments warm and sends requests faster, overwhelming the 50 req/s partner API even worse.', id: 'Provisioned Concurrency tinggi menyiagakan 1.000 lingkungan hangat dan mempercepat panggilan sehingga API mitra makin tumbang.' }
     ],
     keywords: [
-      ['10x traffic spikes', 'butuh buffer decoupling', 'Amazon SQS (+ DLQ)'],
-      ['can only accept 50 requests per second', 'batasi konkurensi downstream', 'Lambda Reserved Concurrency']
+      ['10x traffic spikes', 'lonjakan trafik mendadak 10x', 'Redam lonjakan tanpa kehilangan data -> buffer Amazon SQS + DLQ'],
+      ['accepts at most 50 requests per second', 'maksimal menerima 50 request per detik', 'Batasi laju paralel Lambda -> Reserved Concurrency / ESM max concurrency']
     ],
     tip: {
-      en: 'Absorb spikes + protect slow downstream API/DB → SQS buffer (+ DLQ) + Lambda Reserved Concurrency.',
-      id: 'Redam lonjakan + lindungi API/DB hilir lambat → SQS (+ DLQ) + Lambda Reserved Concurrency.'
+      en: 'Smooth traffic spikes + protect rate-limited downstream API -> Amazon SQS (+ DLQ) + Lambda Reserved Concurrency.',
+      id: 'Redam lonjakan + lindungi API hilir terbatas -> Amazon SQS (+ DLQ) + Lambda Reserved Concurrency.'
     }
   },
   {
     id: 'dea-d1-36',
     domain: 1,
     task: '1.3',
+    source: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html',
     q: {
-      en: 'A data platform uses Amazon EventBridge to connect multiple microservices to a data lake. An engineering team wants to ingest third-party Zendesk and Datadog SaaS events directly into their serverless pipeline and route them based on JSON payload attributes without building webhook servers. What should they configure?',
-      id: 'Sebuah platform data memakai Amazon EventBridge untuk menghubungkan berbagai microservice ke data lake. Tim engineering ingin menarik event SaaS pihak ketiga dari Zendesk dan Datadog langsung ke pipeline serverless dan merutekannya berdasarkan atribut payload JSON tanpa membangun server webhook. Apa yang harus dikonfigurasi?'
+      en: 'A data platform team wants to receive real-time SaaS operational events from Zendesk and other third-party providers and route them to AWS Lambda or Amazon Data Firehose based on JSON payload fields without deploying or managing webhook servers. What should they configure?',
+      id: 'Tim platform data ingin menerima event operasional SaaS real-time dari Zendesk dan penyedia pihak ketiga lain lalu merutekannya ke AWS Lambda atau Amazon Data Firehose berdasarkan field payload JSON tanpa membangun atau mengelola server webhook. Apa yang harus mereka konfigurasi?'
     },
     options: [
-      { en: 'An Amazon SQS Standard queue with custom EC2 webhook listeners', id: 'Antrean Amazon SQS Standard dengan listener webhook EC2 kustom' },
-      { en: 'AWS Glue Crawlers polling Zendesk APIs every minute', id: 'AWS Glue Crawlers mem-polling API Zendesk tiap menit' },
-      { en: 'Amazon Kinesis Data Streams with a custom Java connector on ECS', id: 'Amazon Kinesis Data Streams dengan konektor Java kustom di ECS' },
-      { en: 'An Amazon EventBridge partner event bus integrated with Zendesk/Datadog plus EventBridge content-based filtering rules targeting Firehose, Lambda, or Step Functions.', id: 'Partner event bus Amazon EventBridge yang terhubung ke Zendesk/Datadog ditambah aturan filter berbasis konten EventBridge yang menargetkan Firehose, Lambda, atau Step Functions.' }
+      { en: 'Amazon SQS queues paired with EC2 webhook receivers translating HTTP posts into messages.', id: 'Antrean Amazon SQS dipadukan penerima webhook EC2 yang mengubah HTTP post menjadi pesan.' },
+      { en: 'Scheduled AWS Glue crawlers polling the third-party SaaS REST endpoints every 5 minutes.', id: 'AWS Glue crawler terjadwal yang melakukan polling ke endpoint REST SaaS pihak ketiga tiap 5 menit.' },
+      { en: 'Amazon AppFlow scheduled flows pulling hourly batches from SaaS objects into Amazon S3.', id: 'Alur terjadwal Amazon AppFlow yang menarik batch tiap jam dari objek SaaS ke Amazon S3.' },
+      { en: 'Amazon EventBridge partner event buses with content-based filtering rules targeting AWS services.', id: 'Partner event bus Amazon EventBridge dengan aturan filter berbasis konten menuju layanan AWS.' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon EventBridge natively supports SaaS partner event buses (including Zendesk and Datadog) and content-based JSON pattern filtering to route events directly to AWS data targets with zero webhook servers.',
-      id: 'Amazon EventBridge mendukung partner event bus SaaS secara bawaan (seperti Zendesk dan Datadog) serta filter pola JSON berbasis isi untuk merutekan event langsung ke target AWS tanpa server webhook.'
+      en: 'Amazon EventBridge integrates directly with SaaS partners such as Zendesk and Datadog through partner event buses, letting you filter JSON payload attributes with event rules and route events serverlessly to Lambda, Firehose, or Step Functions with zero webhook servers.',
+      id: 'Amazon EventBridge terhubung langsung dengan mitra SaaS seperti Zendesk dan Datadog lewat partner event bus, sehingga tim bisa memfilter atribut payload JSON memakai event rules dan merutekannya secara serverless ke Lambda, Firehose, atau Step Functions tanpa server webhook.'
     },
     wrong: [
-      { en: 'Building webhook listeners on EC2 adds server management that EventBridge partner buses eliminate.', id: 'Membangun server webhook di EC2 menambah beban operasional yang sudah dihilangkan EventBridge.' },
-      { en: 'Glue Crawlers discover schemas in data stores; they do not ingest real-time SaaS webhooks.', id: 'Glue Crawlers hanya mendeteksi skema data store, bukan menarik event webhook SaaS.' },
-      { en: 'Running custom Java connectors on ECS adds container maintenance instead of serverless SaaS integration.', id: 'Menjalankan konektor Java kustom di ECS menambah pemeliharaan container.' },
+      { en: 'Running webhook receivers on EC2 violates the requirement to avoid deploying and managing webhook servers.', id: 'Menjalankan server penerima webhook di EC2 melanggar syarat tanpa membangun atau mengelola server webhook.' },
+      { en: 'AWS Glue crawlers discover schemas in data stores; they do not ingest real-time SaaS event streams.', id: 'AWS Glue crawler hanya mendeteksi skema data store, bukan menerima aliran event SaaS real-time.' },
+      { en: 'Hourly AppFlow batch pulls do not provide real-time event routing directly to Lambda or Firehose based on payload fields.', id: 'Tarik batch AppFlow per jam tidak menyediakan perutean event real-time langsung ke Lambda atau Firehose berdasarkan isi payload.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['third-party Zendesk and Datadog SaaS events', 'event native dari mitra SaaS', 'Amazon EventBridge partner event bus'],
-      ['route them based on JSON payload attributes', 'filter konten JSON serverless', 'EventBridge rules']
+      ['real-time SaaS operational events from Zendesk', 'event operasional SaaS real-time dari Zendesk', 'Integrasi event mitra SaaS -> EventBridge partner event bus'],
+      ['route them to AWS Lambda or Amazon Data Firehose based on JSON payload fields', 'merutekannya ke AWS Lambda atau Amazon Data Firehose berdasarkan field payload JSON', 'Filter isi JSON serverless -> EventBridge rules']
     ],
     tip: {
-      en: 'Ingest & route SaaS partner events by JSON content without webhook servers → Amazon EventBridge.',
-      id: 'Tarik & rutekan event SaaS berdasarkan isi JSON tanpa server webhook → Amazon EventBridge.'
+      en: 'Real-time third-party SaaS events routed by JSON content without webhook servers -> Amazon EventBridge partner event bus.',
+      id: 'Event SaaS pihak ketiga real-time dirutekan berdasarkan isi JSON tanpa server webhook -> EventBridge partner event bus.'
     }
   },
   {
     id: 'dea-d1-37',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html',
     q: {
-      en: 'An AWS Glue PySpark job reads a 5 TB S3 Parquet table partitioned by year, month, and day, but only needs yesterday’s partition. Currently the job reads all 5 TB into a DataFrame and applies .filter() afterwards, causing slow runtimes and high costs. How should the data engineer optimize the code?',
-      id: 'Sebuah job AWS Glue PySpark membaca tabel Parquet S3 sebesar 5 TB yang dipartisi berdasarkan year, month, dan day, padahal hanya butuh partisi kemarin. Saat ini job membaca seluruh 5 TB ke DataFrame lalu baru memakai .filter(), sehingga berjalan lambat dan mahal. Bagaimana data engineer harus mengoptimalkan kodenya?'
+      en: 'An AWS Glue PySpark job reads a 5 TB Amazon S3 Parquet table cataloged in the AWS Glue Data Catalog and partitioned by year, month, and day, but only needs yesterday’s data. Currently the job loads the full DynamicFrame and filters rows afterward, causing long runtimes and high costs. How should the data engineer optimize the read?',
+      id: 'Sebuah job AWS Glue PySpark membaca tabel Parquet Amazon S3 5 TB di AWS Glue Data Catalog yang dipartisi menurut year, month, dan day, padahal hanya butuh data kemarin. Saat ini job memuat seluruh DynamicFrame lalu memfilter baris setelahnya, sehingga lambat dan mahal. Bagaimana data engineer mengoptimalkan pembacaan ini?'
     },
     options: [
-      { en: 'Apply a pushdown predicate (push_down_predicate) when creating the DynamicFrame from the Glue Data Catalog so Glue prunes unneeded S3 partitions before reading files.', id: 'Terapkan pushdown predicate (push_down_predicate) saat membuat DynamicFrame dari Glue Data Catalog agar Glue memangkas partisi S3 tak perlu sebelum membaca file.' },
-      { en: 'Call .collect() on the 5 TB DataFrame in the Spark driver before filtering in Python.', id: 'Panggil .collect() pada DataFrame 5 TB di driver Spark sebelum memfilter di Python.' },
-      { en: 'Write a custom Python UDF to evaluate the date filter row by row.', id: 'Tulis Python UDF kustom untuk mengevaluasi filter tanggal baris demi baris.' },
-      { en: 'Convert the Parquet files back into uncompressed CSV before running Glue.', id: 'Ubah kembali file Parquet menjadi CSV tanpa kompresi sebelum menjalankan Glue.' }
+      { en: 'Pass a push_down_predicate when creating the Glue DynamicFrame to prune unneeded S3 partitions.', id: 'Sertakan push_down_predicate saat membuat Glue DynamicFrame untuk memangkas partisi S3 yang tidak perlu.' },
+      { en: 'Enable AWS Glue Job Bookmarks so the job reads only partitions from the previous calendar day.', id: 'Aktifkan AWS Glue Job Bookmarks agar job hanya membaca partisi dari satu hari kalender sebelumnya.' },
+      { en: 'Convert the DynamicFrame to a Spark DataFrame first and call cache() before filtering by date.', id: 'Ubah DynamicFrame ke Spark DataFrame dulu lalu panggil cache() sebelum memfilter berdasarkan tanggal.' },
+      { en: 'Run an AWS Glue crawler immediately before the job so Spark skips historical Parquet files.', id: 'Jalankan AWS Glue crawler tepat sebelum job agar Spark melewati file Parquet historis.' }
     ],
     answer: 0,
     why: {
-      en: 'Glue push_down_predicate filters on partition keys at catalog/listing time, avoiding reading irrelevant S3 partitions altogether and dramatically cutting I/O, runtime, and DPU cost.',
-      id: 'push_down_predicate di Glue menyaring kunci partisi sejak tahap katalog/daftar file sehingga partisi S3 yang tidak relevan tidak pernah dibaca, memangkas I/O, waktu eksekusi, dan biaya DPU secara besar.'
+      en: 'Specifying push_down_predicate on create_dynamic_frame.from_catalog filters directly against partition keys in the Glue Data Catalog before S3 listing or reading, so Glue scans only yesterday’s partition instead of all 5 TB.',
+      id: 'Memasang push_down_predicate pada create_dynamic_frame.from_catalog menyaring langsung kunci partisi di Glue Data Catalog sebelum mendaftar atau membaca S3, sehingga Glue hanya memindai partisi kemarin alih-alih 5 TB penuh.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Calling .collect() pulls all 5 TB onto the single driver node, immediately crashing with OutOfMemory.', id: 'Memanggil .collect() menarik seluruh 5 TB ke satu node driver yang pasti langsung crash OOM.' },
-      { en: 'Python UDFs serialize data between JVM and Python row by row, making jobs much slower and still reading all 5 TB.', id: 'Python UDF jauh lebih lambat karena serialisasi JVM↔Python dan tetap membaca seluruh 5 TB.' },
-      { en: 'Uncompressed CSV is far larger and slower to scan than Parquet.', id: 'CSV tanpa kompresi jauh lebih besar dan lambat dipindai dibanding Parquet.' }
+      { en: 'Job Bookmarks track newly added files since the last run rather than letting a job target a specific date partition like yesterday.', id: 'Job Bookmarks melacak file baru sejak eksekusi terakhir, bukan memilih partisi tanggal tertentu secara selektif.' },
+      { en: 'Caching the full 5 TB DataFrame before filtering still reads every partition from S3 and consumes massive executor memory.', id: 'Melakukan cache() pada DataFrame 5 TB penuh tetap membaca seluruh partisi dari S3 dan menghabiskan memori executor.' },
+      { en: 'A Glue crawler only updates table and partition metadata in the catalog; it does not prune partitions read by the PySpark script.', id: 'Glue crawler hanya memperbarui metadata tabel dan partisi di katalog, bukan menyaring partisi yang dibaca skrip PySpark.' }
     ],
     keywords: [
-      ['only needs yesterday’s partition', 'saring partisi sejak awal baca', 'AWS Glue push_down_predicate'],
-      ['reads all 5 TB', 'hindari baca partisi tak perlu', 'Partition pruning via push_down_predicate']
+      ['partitioned by year, month, and day, but only needs yesterday’s data', 'dipartisi menurut year, month, dan day, padahal hanya butuh data kemarin', 'Prune partisi sebelum baca S3 -> push_down_predicate'],
+      ['loads the full DynamicFrame and filters rows afterward', 'memuat seluruh DynamicFrame lalu memfilter baris setelahnya', 'Gunakan push_down_predicate pada create_dynamic_frame.from_catalog']
     ],
     tip: {
-      en: 'Filter S3 partitions before reading in AWS Glue → push_down_predicate.',
-      id: 'Filter partisi S3 sebelum dibaca di AWS Glue → push_down_predicate.'
+      en: 'Prune S3 partitions before Glue DynamicFrame reads them -> push_down_predicate.',
+      id: 'Pangkas partisi S3 sebelum dibaca Glue DynamicFrame -> push_down_predicate.'
     }
   },
   {
     id: 'dea-d1-38',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-performance.html',
     q: {
-      en: 'An Apache Spark job on Amazon EMR joins a 1.5 TB sales fact table with a 25 MB country lookup table. The Spark UI shows massive network shuffle and slow sort-merge join stages. What code optimization will speed up this join MOST effectively?',
-      id: 'Sebuah job Apache Spark di Amazon EMR menggabungkan (join) tabel fakta penjualan sebesar 1,5 TB dengan tabel referensi negara berukuran 25 MB. Spark UI menunjukkan network shuffle besar dan tahap sort-merge join yang lambat. Optimasi kode mana yang mempercepat join ini PALING efektif?'
+      en: 'An Apache Spark job on Amazon EMR joins a 1.5 TB sales fact table with a 25 MB country lookup table. The Spark UI shows heavy network shuffle and slow sort-merge join stages across executors. Which code optimization reduces shuffle and speeds up this join MOST effectively?',
+      id: 'Sebuah job Apache Spark di Amazon EMR menggabungkan tabel fakta penjualan 1,5 TB dengan tabel referensi negara 25 MB. Spark UI menunjukkan network shuffle besar dan tahap sort-merge join yang lambat di seluruh executor. Optimasi kode mana yang mengurangi shuffle dan mempercepat join ini PALING efektif?'
     },
     options: [
-      { en: 'Repartition both tables into 1 single partition using coalesce(1) before joining.', id: 'Repartisi kedua tabel menjadi 1 partisi tunggal memakai coalesce(1) sebelum join.' },
-      { en: 'Use a broadcast join (broadcast(lookup_df)) so the small 25 MB table is sent to every executor, eliminating the shuffle of the 1.5 TB fact table.', id: 'Gunakan broadcast join (broadcast(lookup_df)) agar tabel kecil 25 MB dikirim ke tiap executor sehingga meniadakan shuffle pada tabel fakta 1,5 TB.' },
-      { en: 'Convert the Spark join into nested Python for-loops on the driver node.', id: 'Ubah join Spark menjadi loop for Python bersarang di node driver.' },
-      { en: 'Disable Spark Catalyst optimizer and write the intermediate tables as CSV.', id: 'Matikan optimizer Spark Catalyst dan tulis tabel antara sebagai CSV.' }
+      { en: 'Call coalesce on both tables into a single partition before running the join operation.', id: 'Panggil coalesce pada kedua tabel menjadi satu partisi sebelum menjalankan operasi join.' },
+      { en: 'Apply a broadcast join hint on the 25 MB lookup table so each executor joins locally.', id: 'Terapkan hint broadcast join pada tabel referensi 25 MB agar tiap executor melakukan join lokal.' },
+      { en: 'Write both tables to HDFS as uncompressed CSV files and disable Adaptive Query Execution.', id: 'Tulis kedua tabel ke HDFS sebagai file CSV tanpa kompresi lalu matikan Adaptive Query Execution.' },
+      { en: 'Call collect on the 1.5 TB sales table to perform the lookup join in driver memory.', id: 'Panggil collect pada tabel penjualan 1,5 TB untuk melakukan join referensi di memori driver.' }
     ],
     answer: 1,
     why: {
-      en: 'A broadcast hash join replicates the tiny 25 MB dimension table to every executor in memory so the huge 1.5 TB fact table can be joined locally with zero expensive network shuffle.',
-      id: 'Broadcast hash join menyalin tabel dimensi kecil 25 MB ke memori tiap executor sehingga tabel fakta raksasa 1,5 TB bisa di-join secara lokal tanpa network shuffle yang mahal.'
+      en: 'Wrapping the small 25 MB lookup DataFrame with a broadcast join hint replicates that tiny table to every Spark executor in memory, replacing the expensive sort-merge shuffle of the 1.5 TB fact table with fast local hash joins.',
+      id: 'Memakai hint broadcast join pada tabel referensi 25 MB menyalin tabel kecil tersebut ke memori tiap executor Spark, menggantikan sort-merge shuffle mahal atas tabel fakta 1,5 TB dengan hash join lokal yang sangat cepat.'
     },
     wrong: [
-      { en: 'coalesce(1) forces 1.5 TB onto a single executor, destroying parallelism and causing OOM.', id: 'coalesce(1) memaksa 1,5 TB ke satu executor saja sehingga paralelisme hilang dan memicu OOM.' },
+      { en: 'Coalescing 1.5 TB into a single partition eliminates parallelism and crashes a single executor with OutOfMemory errors.', id: 'Menggabungkan 1,5 TB ke satu partisi menghancurkan paralelisme dan membuat satu executor langsung crash OutOfMemory.' },
       { en: '', id: '' },
-      { en: 'Python driver loops cannot hold 1.5 TB and defeat distributed Spark processing.', id: 'Loop Python di driver tidak sanggup menampung 1,5 TB dan membatalkan komputasi terdistribusi.' },
-      { en: 'Disabling Catalyst optimization and staging CSV slows execution dramatically.', id: 'Mematikan Catalyst dan memakai CSV justru memperlambat eksekusi secara drastis.' }
+      { en: 'Converting to uncompressed CSV increases I/O and disabling Adaptive Query Execution removes Spark’s runtime join and skew optimizations.', id: 'Mengubah ke CSV tanpa kompresi memperbesar I/O dan mematikan Adaptive Query Execution menghilangkan optimasi join Spark.' },
+      { en: 'Calling collect on 1.5 TB pulls the entire fact table onto the single driver node, causing immediate driver OutOfMemory failure.', id: 'Memanggil collect pada 1,5 TB menarik seluruh tabel fakta ke node driver tunggal sehingga langsung gagal OutOfMemory.' }
     ],
     keywords: [
-      ['1.5 TB sales fact table with a 25 MB country lookup table', 'join tabel besar + tabel referensi kecil', 'Spark Broadcast Join'],
-      ['massive network shuffle', 'hilangkan shuffle jaringan saat join', 'broadcast(small_df)']
+      ['1.5 TB sales fact table with a 25 MB country lookup table', 'tabel fakta penjualan 1,5 TB dengan tabel referensi negara 25 MB', 'Join tabel raksasa + tabel kecil -> Spark Broadcast Join'],
+      ['heavy network shuffle', 'network shuffle besar', 'Broadcast tabel kecil ke semua executor menghilangkan shuffle tabel besar']
     ],
     tip: {
-      en: 'Large table joined with tiny lookup table in Spark → Broadcast Join (eliminates shuffle).',
-      id: 'Join tabel besar dengan tabel lookup kecil di Spark → Broadcast Join (hapus shuffle).'
+      en: 'Spark join of huge fact table + small lookup table -> broadcast join hint to eliminate network shuffle.',
+      id: 'Join Spark tabel fakta besar + tabel lookup kecil -> hint broadcast join untuk menghilangkan network shuffle.'
     }
   },
   {
     id: 'dea-d1-39',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html',
     q: {
-      en: 'A serverless data validation pipeline uses AWS Lambda to inspect incoming genomic data archives that extract to 25 GB on disk and must also share reference files across concurrent Lambda invocations. Because Lambda /tmp storage is capped at 10 GB, how should the data engineer meet this requirement?',
-      id: 'Sebuah pipeline validasi data serverless memakai AWS Lambda untuk memeriksa arsip data genomik yang saat diekstrak berukuran 25 GB di disk dan juga harus berbagi file referensi lintas invokasi Lambda bersamaan. Karena /tmp Lambda dibatasi maksimal 10 GB, bagaimana data engineer memenuhi syarat ini?'
+      en: 'A serverless validation pipeline uses AWS Lambda to inspect incoming genomic archives that extract to 25 GB on disk and must share persistent POSIX reference files across concurrent Lambda invocations inside a VPC. Because Lambda ephemeral storage maxes out at 10 GB, how should the data engineer meet this requirement?',
+      id: 'Sebuah pipeline validasi serverless memakai AWS Lambda untuk memeriksa arsip genomik yang diekstrak menjadi 25 GB di disk dan harus berbagi file referensi POSIX persisten lintas invokasi Lambda serentak di dalam VPC. Karena penyimpanan sementara Lambda maksimal 10 GB, bagaimana data engineer memenuhi syarat ini?'
     },
     options: [
-      { en: 'Increase Lambda memory to 10,240 MB, which automatically expands /tmp to 50 GB.', id: 'Naikkan memori Lambda ke 10.240 MB agar ruang /tmp otomatis meluas ke 50 GB.' },
-      { en: 'Attach an Amazon EBS gp3 volume directly to the Lambda function.', id: 'Pasang volume Amazon EBS gp3 langsung ke fungsi Lambda.' },
-      { en: 'Mount an Amazon EFS file system to the VPC-connected Lambda function via an EFS Access Point.', id: 'Mount sistem file Amazon EFS ke fungsi Lambda yang terhubung VPC melalui EFS Access Point.' },
-      { en: 'Store the 25 GB extracted archive inside a Lambda environment variable.', id: 'Simpan arsip hasil ekstrak 25 GB di dalam environment variable Lambda.' }
+      { en: 'Raise Lambda memory to 10,240 MB so ephemeral storage automatically expands beyond 25 GB.', id: 'Naikkan memori Lambda ke 10.240 MB agar penyimpanan sementara otomatis meluas melebihi 25 GB.' },
+      { en: 'Attach an Amazon EBS gp3 volume directly to the Lambda function execution environment.', id: 'Pasang volume Amazon EBS gp3 langsung ke lingkungan eksekusi fungsi Lambda.' },
+      { en: 'Mount an Amazon EFS file system to the VPC-connected Lambda function via an Access Point.', id: 'Mount sistem file Amazon EFS ke fungsi Lambda di VPC melalui Access Point.' },
+      { en: 'Package the 25 GB reference files inside a Lambda layer shared across concurrent invocations.', id: 'Kemas file referensi 25 GB di dalam Lambda layer yang dibagikan lintas invokasi serentak.' }
     ],
     answer: 2,
     why: {
-      en: 'Lambda ephemeral /tmp storage maxes out at 10 GB and is not shared across invocations. Mounting Amazon EFS provides elastic, persistent, shared POSIX storage well beyond 10 GB across concurrent Lambda invocations.',
-      id: 'Penyimpanan sementara /tmp Lambda maksimal 10 GB dan tidak dibagi antar invokasi. Me-mount Amazon EFS menyediakan storage POSIX elastis, persisten, dan bersama jauh melampaui 10 GB lintas invokasi Lambda.'
+      en: 'Lambda /tmp ephemeral storage is capped at 10,240 MB (10 GB) and is not shared across execution environments. Mounting an Amazon EFS file system via an EFS Access Point gives VPC-connected Lambda functions elastic, persistent, shared POSIX storage well beyond 25 GB.',
+      id: 'Penyimpanan sementara /tmp Lambda dibatasi maksimal 10.240 MB (10 GB) dan tidak dibagikan antar lingkungan eksekusi. Me-mount Amazon EFS lewat EFS Access Point memberi fungsi Lambda di VPC penyimpanan POSIX elastis, persisten, dan bersama jauh melampaui 25 GB.'
     },
     wrong: [
-      { en: 'Lambda /tmp has a hard limit of 10 GB regardless of memory allocation.', id: 'Batas keras /tmp Lambda tetap 10 GB berapa pun alokasi memorinya.' },
-      { en: 'Amazon EBS volumes cannot be attached directly to AWS Lambda functions.', id: 'Volume Amazon EBS tidak dapat dipasang langsung ke fungsi AWS Lambda.' },
+      { en: 'Lambda ephemeral /tmp storage has a hard 10 GB maximum regardless of memory configuration and is not shared across concurrent invocations.', id: 'Batas keras /tmp Lambda tetap 10 GB berapa pun alokasi memorinya, dan tidak dibagikan lintas invokasi serentak.' },
+      { en: 'Amazon EBS volumes attach to EC2 instances and cannot be mounted directly onto AWS Lambda functions.', id: 'Volume Amazon EBS hanya bisa dipasang ke instance EC2 dan tidak bisa di-mount langsung ke AWS Lambda.' },
       { en: '', id: '' },
-      { en: 'Lambda environment variables are limited to 4 KB total, not gigabytes of files.', id: 'Environment variable Lambda dibatasi total 4 KB, bukan gigabyte.' }
+      { en: 'Lambda deployment packages plus layers have a 250 MB unzipped limit and are read-only, so they cannot hold 25 GB of extracted scratch data.', id: 'Paket deployment plus Lambda layer dibatasi 250 MB saat diekstrak dan bersifat read-only sehingga tidak bisa menampung 25 GB.' }
     ],
     keywords: [
-      ['extract to 25 GB on disk', 'melebihi batas /tmp 10 GB Lambda', 'Mount Amazon EFS ke Lambda'],
-      ['share reference files across concurrent Lambda invocations', 'penyimpanan persisten & bersama lintas invokasi', 'Amazon EFS (+ Access Point)']
+      ['extract to 25 GB on disk', 'diekstrak menjadi 25 GB di disk', 'Melampaui batas /tmp 10 GB Lambda -> mount Amazon EFS'],
+      ['share persistent POSIX reference files across concurrent Lambda invocations', 'berbagi file referensi POSIX persisten lintas invokasi Lambda serentak', 'Amazon EFS via Access Point untuk Lambda di VPC']
     ],
     tip: {
-      en: 'Lambda storage > 10 GB /tmp OR shared persistent files across invocations → mount Amazon EFS.',
-      id: 'Storage Lambda > 10 GB /tmp ATAU file bersama persisten lintas invokasi → mount Amazon EFS.'
+      en: 'Lambda needs > 10 GB disk or shared persistent POSIX files across invocations -> mount Amazon EFS via Access Point.',
+      id: 'Lambda butuh disk > 10 GB atau file POSIX persisten bersama lintas invokasi -> mount Amazon EFS lewat Access Point.'
     }
   },
   {
     id: 'dea-d1-40',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html',
     q: {
-      en: 'A real-time fraud scoring API backed by AWS Lambda exhibits 2-second latency spikes on the first requests after quiet periods due to Python library initialization. The business requires consistent sub-100 ms response times at all times. What should the data engineer configure?',
-      id: 'Sebuah API penilaian fraud real-time yang didukung AWS Lambda mengalami lonjakan latensi 2 detik pada request pertama setelah periode sepi akibat inisialisasi library Python. Bisnis mensyaratkan waktu respons konsisten di bawah 100 ms setiap saat. Apa yang harus dikonfigurasi data engineer?'
+      en: 'A real-time fraud scoring API backed by AWS Lambda exhibits 2-second latency spikes on the first requests after idle periods due to Python package initialization. The business requires consistent sub-100 ms responses at all times. What should the data engineer configure?',
+      id: 'Sebuah API penilaian fraud real-time berbasis AWS Lambda mengalami lonjakan latensi 2 detik pada request pertama setelah periode sepi akibat inisialisasi paket Python. Bisnis mewajibkan respons konsisten di bawah 100 ms setiap saat. Apa yang harus dikonfigurasi data engineer?'
     },
     options: [
-      { en: 'Configure Lambda Reserved Concurrency to 10.', id: 'Konfigurasikan Lambda Reserved Concurrency ke 10.' },
-      { en: 'Decrease Lambda memory to 128 MB to make containers start faster.', id: 'Turunkan memori Lambda ke 128 MB agar container menyala lebih cepat.' },
-      { en: 'Move the Python library imports inside the Lambda handler function so they reload per request.', id: 'Pindahkan impor library Python ke dalam fungsi handler Lambda agar dimuat ulang tiap request.' },
-      { en: 'Enable Lambda Provisioned Concurrency (and keep SDK/library initialization outside the handler) to maintain pre-warmed execution environments.', id: 'Aktifkan Lambda Provisioned Concurrency (serta taruh inisialisasi SDK/library di luar handler) agar lingkungan eksekusi tetap hangat (pre-warmed).' }
+      { en: 'Set Lambda Reserved Concurrency to 50 so execution slots stay dedicated to the fraud API.', id: 'Atur Lambda Reserved Concurrency ke 50 agar slot eksekusi tetap khusus untuk API fraud.' },
+      { en: 'Move Python library imports inside the Lambda handler so each request runs in a fresh context.', id: 'Pindahkan impor paket Python ke dalam handler Lambda agar tiap request berjalan di konteks baru.' },
+      { en: 'Increase Lambda ephemeral storage to 10 GB and set function timeout to 30 minutes.', id: 'Naikkan penyimpanan sementara Lambda ke 10 GB lalu atur timeout fungsi ke 30 menit.' },
+      { en: 'Enable Lambda Provisioned Concurrency and initialize SDK clients outside the handler function.', id: 'Aktifkan Lambda Provisioned Concurrency lalu inisialisasi klien SDK di luar fungsi handler.' }
     ],
     answer: 3,
     why: {
-      en: 'Provisioned Concurrency keeps a set number of Lambda execution environments pre-initialized and warm, eliminating cold-start latency spikes. Initializing libraries and DB/SDK clients outside the handler ensures warm invocations reuse them.',
-      id: 'Provisioned Concurrency menjaga sejumlah lingkungan eksekusi Lambda tetap siap dan hangat sehingga menghilangkan lonjakan latensi cold start. Inisialisasi library/klien SDK di luar handler membuat invokasi hangat langsung memakainya ulang.'
+      en: 'Lambda Provisioned Concurrency keeps a configured number of execution environments pre-initialized and warm, eliminating cold-start spikes after idle periods. Keeping imports and SDK/database client initialization outside the handler ensures warm environments reuse them across requests.',
+      id: 'Lambda Provisioned Concurrency menjaga sejumlah lingkungan eksekusi tetap terinisialisasi dan hangat, menghilangkan lonjakan cold start setelah periode sepi. Menaruh impor dan inisialisasi klien SDK/DB di luar handler memastikan invokasi hangat langsung memakainya ulang.'
     },
     wrong: [
-      { en: 'Reserved Concurrency caps and reserves maximum concurrency, but it does not pre-warm environments or eliminate cold starts.', id: 'Reserved Concurrency hanya membatasi/menjamin kapasitas maksimum, tidak menghilangkan cold start.' },
-      { en: 'Lowering memory reduces CPU allocation proportionally, making initialization and execution slower.', id: 'Menurunkan memori ikut menurunkan CPU secara proporsional sehingga inisialisasi makin lambat.' },
-      { en: 'Moving imports inside the handler forces re-initialization on every single request, increasing latency.', id: 'Menaruh impor di dalam handler memaksa pemuatan ulang di setiap request dan menaikkan latensi.' },
+      { en: 'Reserved Concurrency guarantees and caps maximum concurrency, but it does not pre-warm execution environments or prevent cold starts.', id: 'Reserved Concurrency hanya menjamin dan membatasi konkurensi maksimum, tidak menghangatkan lingkungan atau mencegah cold start.' },
+      { en: 'Putting imports inside the handler forces re-initialization on every invocation, making latency worse instead of better.', id: 'Menaruh impor di dalam handler memaksa inisialisasi ulang di tiap request sehingga latensi justru makin lambat.' },
+      { en: 'Larger /tmp storage and longer timeouts do not prevent cold starts during package initialization.', id: 'Menambah /tmp dan timeout tidak menghilangkan cold start saat inisialisasi paket.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['first requests after quiet periods', 'latensi cold start Lambda', 'Lambda Provisioned Concurrency'],
-      ['consistent sub-100 ms response times', 'lingkungan eksekusi pre-warmed', 'Provisioned Concurrency + init di luar handler']
+      ['first requests after idle periods', 'request pertama setelah periode sepi', 'Lonjakan cold start Lambda -> Provisioned Concurrency'],
+      ['consistent sub-100 ms responses', 'respons konsisten di bawah 100 ms', 'Pre-warmed environment + init SDK di luar handler']
     ],
     tip: {
-      en: 'Eliminate Lambda cold starts → Provisioned Concurrency. Cap max concurrency → Reserved Concurrency.',
-      id: 'Hilangkan cold start Lambda → Provisioned Concurrency. Batasi maks paralel → Reserved Concurrency.'
+      en: 'Eliminate Lambda cold starts -> Provisioned Concurrency + init outside handler. Cap max concurrency -> Reserved Concurrency.',
+      id: 'Hilangkan cold start Lambda -> Provisioned Concurrency + init di luar handler. Batasi paralel maks -> Reserved Concurrency.'
     }
   },
   {
     id: 'dea-d1-41',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html',
     q: {
-      en: 'A CPU-intensive AWS Lambda data-parsing function runs with 512 MB of memory and takes 12 seconds per invocation. Profiling shows memory usage stays below 300 MB, while CPU is pegged at 100%. How can the data engineer reduce execution duration with the LEAST code change?',
-      id: 'Sebuah fungsi AWS Lambda pemroses data yang intensif CPU berjalan dengan memori 512 MB dan butuh 12 detik per invokasi. Profiling menunjukkan pemakaian memori di bawah 300 MB, tetapi CPU mentok 100%. Bagaimana data engineer mengurangi durasi eksekusi dengan perubahan kode PALING sedikit?'
+      en: 'A CPU-intensive AWS Lambda data-parsing function configured with 512 MB of memory takes 12 seconds per invocation. Profiling shows peak memory stays below 300 MB while CPU stays saturated at 100%. How can the data engineer cut execution duration with the LEAST code change?',
+      id: 'Sebuah fungsi AWS Lambda pemroses data yang intensif CPU dengan memori 512 MB memakan waktu 12 detik per invokasi. Profiling menunjukkan puncak memori di bawah 300 MB sementara CPU penuh di 100%. Bagaimana data engineer memangkas durasi eksekusi dengan perubahan kode PALING sedikit?'
     },
     options: [
-      { en: 'Increase the Lambda memory setting (up to 10,240 MB) because AWS Lambda allocates vCPU power proportionally with memory.', id: 'Naikkan pengaturan memori Lambda (hingga 10.240 MB) karena AWS Lambda mengalokasikan tenaga vCPU secara proporsional dengan memori.' },
-      { en: 'Reduce the memory setting to 384 MB to match actual memory consumption.', id: 'Turunkan pengaturan memori ke 384 MB agar pas dengan pemakaian memori nyata.' },
-      { en: 'Increase /tmp ephemeral storage to 10 GB to boost CPU clock speed.', id: 'Naikkan penyimpanan sementara /tmp ke 10 GB untuk mendongkrak kecepatan CPU.' },
-      { en: 'Set Reserved Concurrency to 100 so one invocation uses 100 CPUs.', id: 'Atur Reserved Concurrency ke 100 agar satu invokasi memakai 100 CPU.' }
+      { en: 'Increase the configured Lambda memory allocation to scale proportional vCPU power.', id: 'Naikkan alokasi memori Lambda yang dikonfigurasi untuk meningkatkan tenaga vCPU secara proporsional.' },
+      { en: 'Lower the configured Lambda memory to 384 MB to match actual peak memory consumption.', id: 'Turunkan alokasi memori Lambda ke 384 MB agar sesuai dengan pemakaian memori puncak sebenarnya.' },
+      { en: 'Increase Lambda ephemeral /tmp storage to 10 GB to accelerate local CPU processing.', id: 'Naikkan penyimpanan sementara /tmp Lambda ke 10 GB untuk mempercepat pemrosesan CPU lokal.' },
+      { en: 'Configure Lambda Reserved Concurrency to 100 so each invocation uses multiple CPU cores.', id: 'Atur Lambda Reserved Concurrency ke 100 agar setiap invokasi memakai banyak core CPU.' }
     ],
     answer: 0,
     why: {
-      en: 'In AWS Lambda, CPU power and network bandwidth scale linearly with configured memory (at 1,769 MB a function gets 1 full vCPU, scaling up to 6 vCPUs at 10,240 MB). Raising memory speeds up CPU-bound jobs and can even be cost-neutral.',
-      id: 'Di AWS Lambda, tenaga CPU dan bandwidth jaringan naik proporsional seiring pengaturan memori (hingga 10.240 MB). Menaikkan memori langsung mempercepat fungsi yang berat di CPU.'
+      en: 'AWS Lambda allocates vCPU power and network bandwidth proportionally to configured memory (1 full vCPU at 1,769 MB, scaling up to 6 vCPUs at 10,240 MB). Raising memory speeds up CPU-bound functions with zero code changes and often keeps total cost similar or lower.',
+      id: 'AWS Lambda mengalokasikan tenaga vCPU dan bandwidth jaringan secara proporsional dengan memori yang diatur (1 vCPU penuh di 1.769 MB, hingga 6 vCPU di 10.240 MB). Menaikkan memori langsung mempercepat fungsi berat CPU tanpa ubah kode.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Lowering memory gives even less CPU, making a CPU-bound function run much slower.', id: 'Menurunkan memori ikut mengurangi jatah CPU sehingga fungsi berjalan makin lambat.' },
-      { en: '/tmp storage size does not affect CPU allocation.', id: 'Ukuran /tmp tidak berpengaruh pada kapasitas CPU.' },
-      { en: 'Reserved Concurrency controls how many invocations run in parallel, not how many vCPUs a single invocation receives.', id: 'Reserved Concurrency mengatur jumlah invokasi bersamaan, bukan jumlah vCPU per invokasi.' }
+      { en: 'Lowering memory reduces proportional vCPU allocation, making a CPU-bound function take even longer.', id: 'Menurunkan memori ikut menurunkan jatah vCPU secara proporsional sehingga fungsi berat CPU berjalan makin lama.' },
+      { en: 'Increasing ephemeral /tmp disk size provides more scratch space, not additional vCPU compute capacity.', id: 'Menaikkan ukuran disk sementara /tmp hanya menambah ruang file, bukan tenaga komputasi vCPU.' },
+      { en: 'Reserved Concurrency sets how many invocations can run simultaneously, not how many vCPUs a single invocation receives.', id: 'Reserved Concurrency mengatur jumlah invokasi bersamaan, bukan jumlah vCPU per satu invokasi.' }
     ],
     keywords: [
-      ['CPU is pegged at 100%', 'fungsi Lambda bottleneck di CPU', 'Naikkan Lambda memory (CPU ikut naik proporsional)'],
-      ['LEAST code change', 'cukup ubah konfigurasi memori', 'Lambda memory (maks 10.240 MB)']
+      ['CPU stays saturated at 100%', 'CPU penuh di 100%', 'Fungsi Lambda CPU-bound -> naikkan alokasi memory'],
+      ['LEAST code change', 'perubahan kode PALING sedikit', 'vCPU Lambda naik proporsional bersama memory (maks 10.240 MB)']
     ],
     tip: {
-      en: 'CPU-bound AWS Lambda → increase memory (vCPU scales proportionally up to 10,240 MB).',
-      id: 'AWS Lambda berat di CPU → naikkan memory (vCPU ikut naik proporsional hingga 10.240 MB).'
+      en: 'CPU-bound AWS Lambda -> raise memory allocation (vCPU scales proportionally up to 10,240 MB).',
+      id: 'AWS Lambda berat di CPU -> naikkan memori (vCPU ikut naik proporsional sampai 10.240 MB).'
     }
   },
   {
     id: 'dea-d1-42',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html',
     q: {
-      en: 'A data engineering team wants to package, test locally, and deploy a serverless data pipeline composed of AWS Lambda functions, AWS Step Functions state machines, Amazon EventBridge rules, and Amazon DynamoDB tables across dev, staging, and prod accounts using concise serverless templates. Which tool is purpose-built for this?',
-      id: 'Tim data engineering ingin mengemas, menguji secara lokal, dan men-deploy pipeline data serverless berisi fungsi AWS Lambda, state machine AWS Step Functions, aturan Amazon EventBridge, dan tabel Amazon DynamoDB lintas akun dev, staging, dan prod memakai template serverless yang ringkas. Alat mana yang dirancang khusus untuk ini?'
+      en: 'A data engineering team wants to package, locally test, and deploy a serverless data pipeline made of AWS Lambda functions, AWS Step Functions state machines, Amazon EventBridge rules, and Amazon DynamoDB tables across dev, staging, and prod accounts using concise serverless templates. Which AWS tool is purpose-built for this?',
+      id: 'Tim data engineering ingin mengemas, menguji secara lokal, dan men-deploy pipeline data serverless berisi fungsi AWS Lambda, state machine AWS Step Functions, aturan Amazon EventBridge, dan tabel Amazon DynamoDB lintas akun dev, staging, dan prod memakai template serverless ringkas. Alat AWS mana yang dirancang khusus untuk ini?'
     },
     options: [
-      { en: 'AWS Application Migration Service (MGN)', id: 'AWS Application Migration Service (MGN)' },
+      { en: 'AWS Systems Manager Automation runbooks for serverless pipelines', id: 'AWS Systems Manager Automation runbooks untuk pipeline serverless' },
       { en: 'AWS Serverless Application Model (AWS SAM)', id: 'AWS Serverless Application Model (AWS SAM)' },
-      { en: 'AWS Schema Conversion Tool (AWS SCT)', id: 'AWS Schema Conversion Tool (AWS SCT)' },
-      { en: 'AWS Glue DataBrew', id: 'AWS Glue DataBrew' }
+      { en: 'AWS CloudFormation StackSets for multi-account templates', id: 'AWS CloudFormation StackSets untuk template lintas akun' },
+      { en: 'AWS CodeDeploy deployment groups for Lambda aliases', id: 'AWS CodeDeploy deployment groups untuk alias Lambda' }
     ],
     answer: 1,
     why: {
-      en: 'AWS SAM is an open-source framework extending CloudFormation specifically for packaging, locally testing (sam local), and deploying serverless applications including Lambda, Step Functions, EventBridge, and DynamoDB.',
-      id: 'AWS SAM adalah framework perluasan CloudFormation yang dirancang khusus untuk mengemas, menguji lokal (sam local), dan men-deploy aplikasi serverless seperti Lambda, Step Functions, EventBridge, dan DynamoDB.'
+      en: 'AWS SAM extends AWS CloudFormation with concise serverless resource syntax (functions, APIs, state machines, simple tables) and provides the SAM CLI (sam local, sam build, sam deploy) for local testing and repeatable packaging/deployment across environments.',
+      id: 'AWS SAM memperluas AWS CloudFormation dengan sintaks resource serverless yang ringkas (fungsi, API, state machine, tabel) serta menyediakan SAM CLI (sam local, sam build, sam deploy) untuk pengujian lokal dan deployment berulang lintas environment.'
     },
     wrong: [
-      { en: 'MGN performs lift-and-shift migration of physical/virtual servers to EC2.', id: 'MGN dipakai untuk migrasi lift-and-shift server ke EC2.' },
+      { en: 'Systems Manager Automation runs operational maintenance runbooks rather than packaging and locally testing serverless templates.', id: 'Systems Manager Automation menjalankan runbook operasional, bukan mengemas dan menguji template serverless secara lokal.' },
       { en: '', id: '' },
-      { en: 'AWS SCT converts database schemas across engines rather than deploying serverless pipelines.', id: 'AWS SCT mengonversi skema database antar engine, bukan men-deploy pipeline serverless.' },
-      { en: 'Glue DataBrew is a visual data preparation tool, not an IaC deployment framework.', id: 'Glue DataBrew adalah alat persiapan data visual, bukan framework deployment IaC.' }
+      { en: 'CloudFormation StackSets deploy raw CloudFormation templates across accounts, but lack SAM’s concise serverless shorthand and local testing CLI.', id: 'CloudFormation StackSets men-deploy template CloudFormation mentah lintas akun tanpa sintaks ringkas serverless dan CLI uji lokal milik SAM.' },
+      { en: 'AWS CodeDeploy automates application rollouts and traffic shifting, not serverless template authoring or local function testing.', id: 'AWS CodeDeploy mengotomatisasi rollout aplikasi, bukan penulisan template serverless atau pengujian fungsi secara lokal.' }
     ],
     keywords: [
-      ['package, test locally, and deploy a serverless data pipeline', 'kemas & deploy Lambda/Step Functions/DynamoDB', 'AWS SAM'],
-      ['concise serverless templates', 'ekstensi CloudFormation khusus serverless', 'AWS SAM']
+      ['package, locally test, and deploy a serverless data pipeline', 'mengemas, menguji secara lokal, dan men-deploy pipeline data serverless', 'SAM CLI (sam local / build / deploy) -> AWS SAM'],
+      ['concise serverless templates', 'template serverless ringkas', 'Ekstensi CloudFormation khusus serverless -> AWS SAM']
     ],
     tip: {
-      en: 'Package, test locally & deploy serverless Lambda/Step Functions/DynamoDB pipelines → AWS SAM.',
-      id: 'Kemas, uji lokal & deploy pipeline serverless (Lambda/Step Functions/DynamoDB) → AWS SAM.'
+      en: 'Package, test locally, and deploy serverless Lambda/Step Functions/DynamoDB pipelines -> AWS SAM.',
+      id: 'Kemas, uji lokal, dan deploy pipeline serverless (Lambda/Step Functions/DynamoDB) -> AWS SAM.'
     }
   },
   {
     id: 'dea-d1-43',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/cdk/v2/guide/home.html',
     q: {
-      en: 'An organization wants to provision identical Amazon S3 buckets, AWS Glue jobs, IAM roles, and Amazon Redshift Serverless namespaces across dev, test, and prod environments using Python code with reusable constructs and type checking instead of writing raw JSON/YAML. Which AWS IaC tool fits BEST?',
-      id: 'Sebuah organisasi ingin membangun bucket Amazon S3, job AWS Glue, IAM role, dan namespace Amazon Redshift Serverless yang identik di environment dev, test, dan prod memakai kode Python dengan konstruksi reusable dan pengecekan tipe tanpa menulis JSON/YAML mentah. Alat IaC AWS mana yang PALING cocok?'
+      en: 'An organization wants to provision identical Amazon S3 buckets, AWS Glue jobs, IAM roles, and Amazon Redshift Serverless namespaces across dev, test, and prod environments using Python classes with reusable constructs and IDE type checking instead of raw JSON or YAML templates. Which AWS IaC tool fits BEST?',
+      id: 'Sebuah organisasi ingin membangun bucket Amazon S3, job AWS Glue, IAM role, dan namespace Amazon Redshift Serverless yang identik di environment dev, test, dan prod memakai kelas Python dengan konstruksi reusable dan pengecekan tipe IDE tanpa template JSON atau YAML mentah. Alat IaC AWS mana yang PALING cocok?'
     },
     options: [
-      { en: 'AWS Config', id: 'AWS Config' },
-      { en: 'AWS Systems Manager Parameter Store', id: 'AWS Systems Manager Parameter Store' },
+      { en: 'AWS CloudFormation YAML templates', id: 'Template YAML AWS CloudFormation' },
+      { en: 'AWS Serverless Application Model (AWS SAM)', id: 'AWS Serverless Application Model (AWS SAM)' },
       { en: 'AWS Cloud Development Kit (AWS CDK)', id: 'AWS Cloud Development Kit (AWS CDK)' },
-      { en: 'Amazon CloudWatch Synthetics', id: 'Amazon CloudWatch Synthetics' }
+      { en: 'AWS CLI Bash provisioning scripts', id: 'Skrip provisioning Bash AWS CLI' }
     ],
     answer: 2,
     why: {
-      en: 'AWS CDK lets engineers define repeatable cloud infrastructure in familiar programming languages like Python, TypeScript, or Java using reusable constructs that synthesize into AWS CloudFormation templates.',
-      id: 'AWS CDK memungkinkan engineer mendefinisikan infrastruktur cloud repeatable memakai bahasa pemrograman seperti Python, TypeScript, atau Java dengan konstruksi reusable yang dikompilasi ke template AWS CloudFormation.'
+      en: 'AWS CDK lets teams model reusable infrastructure constructs in familiar programming languages such as Python, TypeScript, Java, or Go with full IDE type checking, then synthesizes them into CloudFormation templates for repeatable deployments.',
+      id: 'AWS CDK memungkinkan tim menyusun konstruksi infrastruktur reusable dalam bahasa pemrograman seperti Python, TypeScript, Java, atau Go lengkap dengan pengecekan tipe IDE, lalu mensintesisnya menjadi template CloudFormation untuk deployment berulang.'
     },
     wrong: [
-      { en: 'AWS Config tracks resource configuration history and compliance; it does not provision IaC stacks.', id: 'AWS Config melacak riwayat konfigurasi & kepatuhan, bukan alat provisioning IaC.' },
-      { en: 'Parameter Store stores configuration strings and secrets, not infrastructure stacks.', id: 'Parameter Store menyimpan parameter konfigurasi/secret, bukan men-deploy stack infrastruktur.' },
+      { en: 'CloudFormation templates require authoring raw YAML or JSON directly, violating the requirement to define infrastructure in Python.', id: 'Template CloudFormation mengharuskan penulisan YAML atau JSON mentah, melanggar syarat memakai kelas Python.' },
+      { en: 'AWS SAM uses YAML/JSON shorthand templates rather than Python construct classes with IDE type checking.', id: 'AWS SAM memakai template ringkas YAML/JSON, bukan kelas konstruksi Python dengan pengecekan tipe IDE.' },
       { en: '', id: '' },
-      { en: 'CloudWatch Synthetics runs endpoint canaries for monitoring rather than IaC provisioning.', id: 'CloudWatch Synthetics menjalankan uji endpoint untuk monitoring, bukan provisioning IaC.' }
+      { en: 'Imperative Bash CLI scripts lack declarative state tracking, rollback guarantees, and reusable IaC constructs.', id: 'Skrip Bash CLI bersifat imperatif tanpa pelacakan state deklaratif, rollback otomatis, maupun konstruksi IaC reusable.' }
     ],
     keywords: [
-      ['using Python code with reusable constructs', 'IaC memakai bahasa pemrograman (Python/TS)', 'AWS CDK'],
-      ['instead of writing raw JSON/YAML', 'sintesis ke CloudFormation dari kode', 'AWS CDK']
+      ['using Python classes with reusable constructs', 'memakai kelas Python dengan konstruksi reusable', 'IaC dengan bahasa pemrograman -> AWS CDK'],
+      ['instead of raw JSON or YAML templates', 'tanpa template JSON atau YAML mentah', 'AWS CDK sintesis kode ke CloudFormation']
     ],
     tip: {
-      en: 'IaC in YAML/JSON → CloudFormation; IaC in Python/TypeScript/Java → AWS CDK; serverless shorthand → AWS SAM.',
-      id: 'IaC YAML/JSON → CloudFormation; IaC Python/TypeScript → AWS CDK; khusus serverless → AWS SAM.'
+      en: 'IaC in YAML/JSON -> CloudFormation; IaC in Python/TypeScript/Java -> AWS CDK; serverless shorthand -> AWS SAM.',
+      id: 'IaC YAML/JSON -> CloudFormation; IaC Python/TypeScript -> AWS CDK; khusus serverless -> AWS SAM.'
     }
   },
   {
     id: 'dea-d1-44',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html',
     q: {
-      en: 'A data team frequently breaks production ETL pipelines because engineers upload PySpark scripts directly to the production S3 scripts bucket without automated unit tests or peer review. Which CI/CD workflow on AWS follows software engineering best practices?',
-      id: 'Sebuah tim data sering merusak pipeline ETL produksi karena engineer mengunggah skrip PySpark langsung ke bucket S3 produksi tanpa unit test otomatis atau peer review. Alur CI/CD di AWS mana yang mengikuti software engineering best practices?'
+      en: 'A data team repeatedly breaks production ETL jobs because engineers upload PySpark scripts directly to the production Amazon S3 scripts bucket without automated unit tests or peer reviews. Which release workflow on AWS enforces software engineering best practices?',
+      id: 'Sebuah tim data berulang kali merusak job ETL produksi karena engineer mengunggah skrip PySpark langsung ke bucket skrip Amazon S3 produksi tanpa unit test otomatis atau peer review. Alur rilis di AWS mana yang menerapkan software engineering best practices?'
     },
     options: [
-      { en: 'Give every engineer AdministratorAccess to edit Glue jobs directly in the AWS Management Console.', id: 'Berikan AdministratorAccess ke semua engineer agar bisa mengedit job Glue langsung di konsol AWS.' },
-      { en: 'Email zipped PySpark scripts to a lead engineer who manually uploads them to S3 every Friday.', id: 'Kirim file zip skrip PySpark lewat email ke lead engineer agar diunggah manual ke S3 tiap Jumat.' },
-      { en: 'Disable Glue job logging so errors do not interrupt production runs.', id: 'Matikan logging job Glue agar error tidak mengganggu jalannya produksi.' },
-      { en: 'Store ETL code and IaC templates in Git with pull-request reviews, and use AWS CodePipeline with AWS CodeBuild to run automated unit/data tests before deploying to staging and production.', id: 'Simpan kode ETL dan template IaC di Git dengan review pull request, lalu gunakan AWS CodePipeline bersama AWS CodeBuild untuk menjalankan unit/data test otomatis sebelum deploy ke staging dan produksi.' }
+      { en: 'Enable Amazon S3 Versioning on the production scripts bucket so engineers can roll back manual uploads.', id: 'Aktifkan Amazon S3 Versioning di bucket skrip produksi agar engineer bisa mengembalikan unggahan manual.' },
+      { en: 'Run AWS CloudFormation drift detection nightly against the production AWS Glue job definitions.', id: 'Jalankan AWS CloudFormation drift detection tiap malam pada definisi job AWS Glue produksi.' },
+      { en: 'Schedule an AWS Lambda function to copy scripts from a shared developer S3 bucket to production daily.', id: 'Jadwalkan fungsi AWS Lambda untuk menyalin skrip dari bucket S3 developer ke produksi setiap hari.' },
+      { en: 'Use Git pull requests with AWS CodePipeline and AWS CodeBuild to test before staging and prod deploy.', id: 'Gunakan pull request Git dengan AWS CodePipeline dan AWS CodeBuild untuk uji otomatis sebelum deploy.' }
     ],
     answer: 3,
     why: {
-      en: 'Version control in Git with peer review plus an automated CI/CD pipeline (AWS CodePipeline + CodeBuild running unit/integration tests and deploying via IaC) catches bugs before they reach production.',
-      id: 'Version control Git dengan review tim ditambah pipeline CI/CD otomatis (AWS CodePipeline + CodeBuild menjalankan unit/integration test lalu deploy via IaC) mencegah bug masuk ke produksi.'
+      en: 'Keeping PySpark scripts and IaC in Git with pull-request reviews and automating builds, unit/data tests, and staged deployments via AWS CodePipeline and AWS CodeBuild prevents untested code from reaching production.',
+      id: 'Menyimpan skrip PySpark dan IaC di Git dengan review pull request lalu mengotomatisasi build, unit/data test, serta deployment bertahap lewat AWS CodePipeline dan AWS CodeBuild mencegah kode belum teruji masuk ke produksi.'
     },
     wrong: [
-      { en: 'Direct console edits with AdministratorAccess bypass testing, auditing, and least privilege.', id: 'Edit langsung di konsol dengan AdministratorAccess melewatkan pengujian, audit, dan least privilege.' },
-      { en: 'Emailing zip files lacks version control, automated testing, and repeatability.', id: 'Mengirim zip via email tidak memiliki version control, tes otomatis, dan rawan human error.' },
-      { en: 'Disabling logs hides bugs instead of preventing them.', id: 'Mematikan log hanya menyembunyikan bug, bukan mencegah kerusakan pipeline.' },
+      { en: 'S3 Versioning helps recover previous file versions after an outage, but it does not enforce peer review or automated testing before deployment.', id: 'S3 Versioning hanya membantu mengembalikan versi file setelah gangguan, tidak menegakkan peer review atau tes otomatis sebelum deploy.' },
+      { en: 'Drift detection spots out-of-band infrastructure edits after they happen; it does not run PySpark unit tests or enforce pull-request reviews.', id: 'Drift detection hanya mendeteksi perubahan infrastruktur setelah terjadi, bukan menjalankan unit test PySpark atau peer review.' },
+      { en: 'Scheduled S3-to-S3 copying still promotes unreviewed and untested scripts directly into production.', id: 'Menyalin otomatis antar bucket S3 tetap mendorong skrip tanpa review dan tanpa tes ke produksi.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['without automated unit tests or peer review', 'butuh Git + testing otomatis', 'Git + AWS CodePipeline + CodeBuild'],
-      ['CI/CD workflow', 'deployment pipeline otomatis bertahap', 'CodePipeline + CodeBuild + IaC']
+      ['without automated unit tests or peer reviews', 'tanpa unit test otomatis atau peer review', 'CI/CD penuh -> Git PR + AWS CodePipeline + AWS CodeBuild'],
+      ['software engineering best practices', 'software engineering best practices', 'Otomatisasi test dan deploy bertahap staging -> prod']
     ],
     tip: {
-      en: 'Safe data pipeline releases → Git PRs + CI/CD (CodePipeline + CodeBuild automated tests + IaC deploy).',
-      id: 'Rilis pipeline data aman → Git PR + CI/CD (CodePipeline + CodeBuild test otomatis + deploy IaC).'
+      en: 'Safe data pipeline releases -> Git PR reviews + AWS CodePipeline + AWS CodeBuild automated tests + IaC deploy.',
+      id: 'Rilis pipeline data aman -> review PR Git + AWS CodePipeline + tes otomatis AWS CodeBuild + deploy IaC.'
     }
   },
   {
     id: 'dea-d1-45',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-performance.html',
     q: {
-      en: 'A PySpark transformation on AWS Glue applies a custom Python User-Defined Function (UDF) to clean strings across 500 million rows, and the job takes 45 minutes. Profiling shows most CPU time is spent serializing data between the JVM and Python workers. How can the data engineer optimize the code MOST effectively?',
-      id: 'Sebuah transformasi PySpark di AWS Glue memakai Python User-Defined Function (UDF) kustom untuk membersihkan string pada 500 juta baris, dan job berjalan 45 menit. Profiling menunjukkan sebagian besar waktu CPU habis untuk serialisasi data antara JVM dan worker Python. Bagaimana data engineer mengoptimalkan kode ini PALING efektif?'
+      en: 'A PySpark transformation on AWS Glue applies a custom Python User-Defined Function to clean strings across 500 million rows, and the job takes 45 minutes. Profiling shows most CPU time goes to row-by-row serialization between the JVM and Python workers. How can the data engineer optimize the code MOST effectively?',
+      id: 'Sebuah transformasi PySpark di AWS Glue memakai Python User-Defined Function kustom untuk membersihkan string pada 500 juta baris, sehingga job memakan waktu 45 menit. Profiling menunjukkan sebagian besar waktu CPU habis untuk serialisasi baris per baris antara JVM dan worker Python. Bagaimana data engineer mengoptimalkan kode ini PALING efektif?'
     },
     options: [
-      { en: 'Replace the row-by-row Python UDF with built-in PySpark SQL functions (pyspark.sql.functions) or vectorized Pandas UDFs so Spark Catalyst can execute natively in the JVM/Arrow.', id: 'Ganti Python UDF baris-per-baris dengan fungsi bawaan PySpark SQL (pyspark.sql.functions) atau vectorized Pandas UDF agar Spark Catalyst mengeksekusinya secara native di JVM/Arrow.' },
-      { en: 'Convert the Spark DataFrame to a Python list using .collect() and clean strings with a Python loop.', id: 'Ubah Spark DataFrame menjadi list Python memakai .collect() lalu bersihkan string dengan loop Python.' },
-      { en: 'Write the 500 million rows to CSV after every single transformation step.', id: 'Tulis ulang 500 juta baris ke CSV setelah setiap langkah transformasi.' },
-      { en: 'Reduce the number of partitions to 1 so only one Python process runs.', id: 'Turunkan jumlah partisi menjadi 1 agar hanya satu proses Python yang berjalan.' }
+      { en: 'Replace the scalar Python UDF with native Spark SQL functions or Arrow-backed Pandas UDFs.', id: 'Ganti Python UDF skalar dengan fungsi bawaan Spark SQL atau Pandas UDF berbasis Apache Arrow.' },
+      { en: 'Cache the 500-million-row DataFrame in executor memory before invoking the custom Python UDF.', id: 'Simpan DataFrame 500 juta baris ke cache memori executor sebelum memanggil Python UDF kustom.' },
+      { en: 'Repartition the DataFrame into a single partition so fewer Python worker processes are spawned.', id: 'Repartisi DataFrame menjadi satu partisi agar lebih sedikit proses worker Python yang dibuat.' },
+      { en: 'Call collect on the DataFrame to run native Python string methods directly on the Spark driver.', id: 'Panggil collect pada DataFrame untuk menjalankan metode string Python langsung di driver Spark.' }
     ],
     answer: 0,
     why: {
-      en: 'Standard Python UDFs bypass Spark Catalyst optimization and incur heavy JVM-to-Python serialization per row. Native pyspark.sql.functions run directly inside the optimized JVM engine (and Pandas UDFs use Apache Arrow vectorization), drastically cutting runtime.',
-      id: 'Python UDF standar melewati optimasi Spark Catalyst dan memicu serialisasi JVM↔Python yang berat tiap baris. Fungsi bawaan pyspark.sql.functions berjalan langsung di JVM (atau Pandas UDF memakai Apache Arrow) sehingga jauh lebih cepat.'
+      en: 'Scalar Python UDFs are black boxes to the Spark Catalyst optimizer and incur heavy row-by-row JVM-to-Python serialization. Rewriting them with built-in pyspark.sql.functions executes natively inside the JVM, and vectorized Pandas UDFs use Apache Arrow to cut serialization overhead dramatically.',
+      id: 'Python UDF skalar tidak bisa dioptimalkan oleh Spark Catalyst dan memicu serialisasi JVM-ke-Python yang berat tiap baris. Menggantinya dengan fungsi bawaan pyspark.sql.functions mengeksekusinya langsung di JVM, dan Pandas UDF memakai Apache Arrow untuk memangkas overhead serialisasi secara besar.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: '.collect() pulls 500 million rows into driver memory and crashes the job with OOM.', id: '.collect() menarik 500 juta baris ke memori driver hingga langsung crash OOM.' },
-      { en: 'Writing intermediate CSV files adds massive disk/S3 I/O overhead.', id: 'Menulis file CSV antara justru menambah beban I/O S3 yang sangat besar.' },
-      { en: 'Using 1 partition destroys distributed parallelism and makes the job far slower.', id: 'Memakai 1 partisi menghancurkan paralelisme terdistribusi sehingga makin lambat.' }
+      { en: 'Caching the DataFrame still sends all 500 million rows through the same row-by-row JVM-to-Python serialization bottleneck.', id: 'Melakukan cache DataFrame tetap melewatkan seluruh 500 juta baris melalui bottleneck serialisasi JVM-ke-Python yang sama.' },
+      { en: 'Collapsing to a single partition destroys distributed parallelism across workers and causes severe slowdown or OOM errors.', id: 'Memperkecil menjadi satu partisi menghancurkan paralelisme terdistribusi sehingga job jauh lebih lambat atau OOM.' },
+      { en: 'Calling collect pulls 500 million rows onto the single driver node, crashing the job with OutOfMemory errors.', id: 'Memanggil collect menarik 500 juta baris ke satu node driver hingga job langsung crash OutOfMemory.' }
     ],
     keywords: [
-      ['custom Python User-Defined Function (UDF)', 'bottleneck serialisasi JVM↔Python', 'Ganti ke built-in pyspark.sql.functions / Pandas UDF'],
-      ['500 million rows', 'skala besar di Spark', 'Manfaatkan Spark Catalyst native JVM']
+      ['row-by-row serialization between the JVM and Python workers', 'serialisasi baris per baris antara JVM dan worker Python', 'Hindari Python UDF skalar -> pakai pyspark.sql.functions atau Pandas UDF'],
+      ['clean strings across 500 million rows', 'membersihkan string pada 500 juta baris', 'Eksekusi native Spark Catalyst JVM / Apache Arrow']
     ],
     tip: {
-      en: 'Slow PySpark Python UDF → replace with native pyspark.sql.functions (or Arrow Pandas UDFs).',
-      id: 'PySpark Python UDF lambat → ganti dengan fungsi bawaan pyspark.sql.functions (atau Pandas UDF).'
+      en: 'Slow PySpark scalar Python UDF -> replace with native pyspark.sql.functions or Arrow-backed Pandas UDFs.',
+      id: 'PySpark Python UDF skalar lambat -> ganti dengan fungsi bawaan pyspark.sql.functions atau Pandas UDF (Arrow).'
     }
   },
   {
     id: 'dea-d1-46',
     domain: 1,
     task: '1.4',
+    source: 'https://docs.aws.amazon.com/neptune/latest/userguide/intro.html',
     q: {
-      en: 'A data architect needs to model task execution dependencies across 80 ETL jobs (ensuring no circular loops) and track multi-hop upstream-to-downstream data lineage across datasets. Which data structure naturally models both workflow DAGs and lineage relationships?',
-      id: 'Seorang arsitek data perlu memodelkan ketergantungan eksekusi di antara 80 job ETL (tanpa siklus melingkar) sekaligus melacak data lineage multi-hop dari hulu ke hilir lintas dataset. Struktur data mana yang secara alami memodelkan DAG workflow maupun relasi lineage tersebut?'
+      en: 'A data architect needs to model execution dependencies across 80 ETL jobs without circular loops while tracking multi-hop upstream-to-downstream data lineage across shared datasets. Which fundamental data structure naturally models both loop-free workflow dependencies and multi-hop lineage relationships?',
+      id: 'Seorang arsitek data perlu memodelkan ketergantungan eksekusi di antara 80 job ETL tanpa siklus melingkar sekaligus melacak data lineage multi-hop dari hulu ke hilir lintas dataset bersama. Struktur data dasar mana yang secara alami memodelkan dependensi workflow tanpa siklus dan relasi lineage multi-hop ini?'
     },
     options: [
-      { en: 'A flat single-dimensional array', id: 'Array satu dimensi datar' },
-      { en: 'A graph data structure (specifically a Directed Acyclic Graph / DAG of nodes and directed edges)', id: 'Struktur data graph (khususnya Directed Acyclic Graph / DAG yang terdiri dari node dan directed edges)' },
-      { en: 'A fixed-size LIFO stack', id: 'Stack LIFO berukuran tetap' },
-      { en: 'A simple FIFO queue without pointers', id: 'Antrean FIFO sederhana tanpa pointer' }
+      { en: 'A hash table mapping single keys to values', id: 'Hash table yang memetakan satu kunci ke nilai' },
+      { en: 'A directed acyclic graph of nodes and edges', id: 'Directed acyclic graph berisi node dan edge' },
+      { en: 'A balanced binary search tree of sorted keys', id: 'Balanced binary search tree berisi kunci terurut' },
+      { en: 'A double-ended queue storing sequential tasks', id: 'Double-ended queue yang menyimpan tugas berurutan' }
     ],
     answer: 1,
     why: {
-      en: 'Graph data structures (nodes representing jobs/datasets and directed edges representing dependencies or data flow) naturally model Airflow/Spark DAGs and multi-hop data lineage—and also power graph databases like Amazon Neptune.',
-      id: 'Struktur data graph (node mewakili job/dataset dan directed edge mewakili dependensi atau aliran data) secara alami memodelkan DAG Airflow/Spark serta data lineage multi-hop—dan mendasari graph database seperti Amazon Neptune.'
+      en: 'Graph data structures (specifically a Directed Acyclic Graph, or DAG, of nodes and directed edges) naturally represent many-to-many ETL task dependencies without cycles as well as multi-hop upstream/downstream lineage—the same foundation used by Airflow, Spark DAGs, and Amazon Neptune.',
+      id: 'Struktur data graph (khususnya Directed Acyclic Graph / DAG yang terdiri dari node dan directed edge) secara alami memodelkan dependensi banyak-ke-banyak job ETL tanpa siklus sekaligus data lineage multi-hop, yang juga mendasari Airflow, Spark DAG, dan Amazon Neptune.'
     },
     wrong: [
-      { en: 'A flat array cannot represent branching fan-out/fan-in dependencies cleanly.', id: 'Array datar tidak bisa merepresentasikan cabang dependensi banyak-ke-banyak.' },
+      { en: 'A hash table provides fast key-value lookups, but it does not natively model or traverse multi-hop cyclic/acyclic dependency relationships.', id: 'Hash table cepat untuk pencarian key-value, tetapi tidak secara alami memodelkan penelusuran dependensi multi-hop.' },
       { en: '', id: '' },
-      { en: 'A LIFO stack only tracks sequential last-in-first-out order, not multi-branch dependency networks.', id: 'Stack LIFO hanya mencatat urutan masuk-keluar linear, bukan jaringan dependensi bercabang.' },
-      { en: 'A simple FIFO queue cannot express arbitrary upstream/downstream many-to-many lineage graphs.', id: 'Antrean FIFO tidak dapat memodelkan graf lineage banyak-ke-banyak.' }
+      { en: 'A tree restricts every child node to a single parent, so it cannot model fan-in where one job or dataset depends on multiple upstream sources.', id: 'Tree membatasi setiap child hanya punya satu parent, sehingga tidak bisa memodelkan fan-in dari banyak sumber hulu sekaligus.' },
+      { en: 'A queue orders items linearly and cannot represent branching parallel dependencies or many-to-many lineage.', id: 'Queue hanya mengurutkan item secara linear dan tidak bisa merepresentasikan cabang dependensi paralel atau lineage banyak-ke-banyak.' }
     ],
     keywords: [
-      ['task execution dependencies', 'dependensi job tanpa loop (DAG)', 'Graph data structure (DAG)'],
-      ['multi-hop upstream-to-downstream data lineage', 'relasi node & edge lintas dataset', 'Graph data structure']
+      ['execution dependencies across 80 ETL jobs without circular loops', 'ketergantungan eksekusi di antara 80 job ETL tanpa siklus melingkar', 'Workflow DAG -> directed acyclic graph'],
+      ['multi-hop upstream-to-downstream data lineage', 'data lineage multi-hop dari hulu ke hilir', 'Relasi node & edge banyak-ke-banyak -> graph']
     ],
     tip: {
-      en: 'Workflow dependencies (DAGs), lineage, connected relationships → Graph data structure. DB indexes / nested hierarchies → Tree.',
-      id: 'Dependensi workflow (DAG) & lineage → Graph. Indeks DB & hierarki partisi → Tree.'
+      en: 'Many-to-many workflow dependencies (DAGs) & multi-hop lineage -> Graph. Single-parent hierarchy & DB indexes -> Tree.',
+      id: 'Dependensi workflow banyak-ke-banyak (DAG) & lineage multi-hop -> Graph. Hierarki satu parent & indeks DB -> Tree.'
     }
   },
-  // ===================== DOMAIN 2: Data Store Management (35 questions) =====================
+  // ===================== DOMAIN 2: Data Store Management =====================
   {
     id: 'dea-d2-01',
     domain: 2,
@@ -2758,7 +2803,7 @@ window.DEA_QUESTIONS = [
       id: 'Desain key DynamoDB: selalu pilih partition key berkardinalitas tinggi untuk mencegah hot partition.'
     }
   },
-  // ===================== DOMAIN 3: Data Operations and Support (30 questions) =====================
+  // ===================== DOMAIN 3: Data Operations and Support =====================
   {
     id: 'dea-d3-01',
     domain: 3,
@@ -3779,7 +3824,7 @@ window.DEA_QUESTIONS = [
       id: 'Verifikasi konsistensi lintas sistem → rekonsiliasi otomatis row count + total kontrol (SUM/checksum) → alert SNS.'
     }
   },
-  // ===================== DOMAIN 4: Data Security and Governance (25 questions) =====================
+  // ===================== DOMAIN 4: Data Security and Governance =====================
   {
     id: 'dea-d4-01',
     domain: 4,
