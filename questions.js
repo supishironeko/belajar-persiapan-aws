@@ -1883,8 +1883,8 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.1",
     q: {
-      en: "A company already stores its operational catalog in Amazon Aurora and wants to add vector similarity search for RAG embeddings without introducing a separate database engine. Which approach BEST meets this requirement?",
-      id: "Sebuah perusahaan sudah menyimpan katalog operasionalnya di Amazon Aurora dan ingin menambahkan pencarian kemiripan vektor untuk embeddings RAG tanpa menambah mesin database baru. Pendekatan mana yang PALING memenuhi kebutuhan ini?"
+      en: "A company already stores its operational catalog in Amazon Aurora PostgreSQL and wants to add vector similarity search for RAG embeddings without introducing a separate database engine. Which approach BEST meets this requirement?",
+      id: "Sebuah perusahaan sudah menyimpan katalog operasionalnya di Amazon Aurora PostgreSQL dan ingin menambahkan pencarian kemiripan vektor untuk embeddings RAG tanpa menambah mesin database baru. Pendekatan mana yang PALING memenuhi kebutuhan ini?"
     },
     options: [
       { en: "Enable the pgvector extension on the database", id: "Aktifkan ekstensi pgvector pada database tersebut" },
@@ -2407,7 +2407,7 @@ window.QUESTIONS = [
     task: "3.4",
     q: {
       en: "A media company is evaluating three foundation models on an automated news article summarization task against human-written reference summaries. Which automatic text metric is specifically designed to measure summarization quality using n-gram recall overlap?",
-      id: "Sebuah perusahaan media mengevaluasi tiga foundation model pada tugas ringkasan artikel berita otomatis dibandingkan dengan ringkasan referensi buatan manusia. Metrik teks otomatis mana yang memang dirancang khusus untuk mengukur kualitas ringkasan (summarization)?"
+      id: "Sebuah perusahaan media mengevaluasi tiga foundation model pada tugas ringkasan artikel berita otomatis dibandingkan dengan ringkasan referensi buatan manusia. Metrik teks otomatis mana yang dirancang khusus untuk mengukur kualitas ringkasan lewat kecocokan n-gram berbasis recall?"
     },
     options: [
       { en: "BLEU", id: "BLEU" },
@@ -2441,7 +2441,7 @@ window.QUESTIONS = [
     task: "3.4",
     q: {
       en: "A localization team wants to automatically benchmark two models translating technical documentation from English into Indonesian and Spanish against professional reference translations using n-gram precision. Which metric is the classic standard for machine translation evaluation?",
-      id: "Tim lokalisasi ingin membandingkan secara otomatis dua model yang menerjemahkan dokumentasi teknis dari bahasa Inggris ke bahasa Indonesia dan Spanyol terhadap terjemahan referensi profesional. Metrik mana yang menjadi standar klasik untuk evaluasi terjemahan mesin?"
+      id: "Tim lokalisasi ingin membandingkan secara otomatis dua model yang menerjemahkan dokumentasi teknis dari bahasa Inggris ke bahasa Indonesia dan Spanyol terhadap terjemahan referensi profesional memakai n-gram precision. Metrik mana yang menjadi standar klasik untuk evaluasi terjemahan mesin?"
     },
     options: [
       { en: "BLEU", id: "BLEU" },
@@ -2502,7 +2502,7 @@ window.QUESTIONS = [
       en: "Score subjective quality (tone, helpfulness) at scale -> LLM-as-a-judge in Bedrock Model Evaluation",
       id: "Nilai kualitas subjektif dalam skala besar -> LLM-as-a-judge di Bedrock Model Evaluation"
     },
-    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html"
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
   },
   {
     id: "d3-21",
@@ -2537,41 +2537,42 @@ window.QUESTIONS = [
       en: "High-stakes domain + subtle accuracy/safety checks -> Human-in-the-loop evaluation by domain experts",
       id: "Bidang berisiko tinggi + cek keselamatan halus -> Evaluasi human-in-the-loop oleh pakar domain"
     },
-    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html"
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
   },
   {
     id: "d3-22",
     domain: 3,
     task: "3.4",
     q: {
-      en: "An enterprise launches an internal RAG-based IT helpdesk assistant. Leadership wants to confirm that the system truly meets business goals—not just retrieving accurate documents, but actually helping employees solve issues efficiently and affordably. Which combination of metrics BEST measures this alignment?",
-      id: "Sebuah perusahaan merilis asisten helpdesk IT berbasis RAG. Pimpinan ingin memastikan sistem benar-benar memenuhi target bisnis—bukan cuma bagus mengambil dokumen, tapi betul-betul membantu karyawan menyelesaikan masalah secara efisien dan hemat. Kombinasi metrik mana yang PALING tepat mengukur keselarasan bisnis ini?"
+      en: "A company launches an IT helpdesk assistant that answers from internal documents. Leadership wants to know whether it helps employees solve problems at a reasonable expense. Which metrics BEST show this?",
+      id: "Sebuah perusahaan merilis asisten helpdesk IT yang menjawab dari dokumen internal. Pimpinan ingin tahu apakah asisten ini membantu karyawan menyelesaikan masalah dengan pengeluaran yang wajar. Metrik mana yang PALING tepat menunjukkannya?"
     },
     options: [
-      { en: "RAG faithfulness/relevance plus task completion rate, user satisfaction (CSAT), and cost per interaction", id: "Faithfulness/relevansi RAG ditambah task completion rate, user satisfaction (CSAT), dan cost per interaction" },
-      { en: "Vector retrieval recall, embedding cosine similarity, and chunking latency alone", id: "Vector retrieval recall, cosine similarity embedding, dan latensi chunking saja" },
-      { en: "Perplexity, ROUGE-L, and token generation throughput alone", id: "Perplexity, ROUGE-L, dan throughput generasi token saja" },
-      { en: "Model training loss, GPU utilization, and endpoint CPU percentage alone", id: "Training loss model, utilisasi GPU, dan persentase CPU endpoint saja" }
+      { en: "Task completion rate, user satisfaction, and cost per interaction", id: "Task completion rate, kepuasan pengguna, dan cost per interaction" },
+      { en: "Retrieval recall, embedding similarity, and document chunk size", id: "Retrieval recall, kemiripan embedding, dan ukuran chunk dokumen" },
+      { en: "Perplexity, ROUGE score, and generated tokens per second", id: "Perplexity, skor ROUGE, dan token per detik yang dihasilkan" },
+      { en: "Training loss, GPU utilization, and endpoint CPU usage", id: "Training loss, utilisasi GPU, dan pemakaian CPU endpoint" }
     ],
     answer: 0,
     why: {
-      en: "Evaluating an FM application end to end combines application-level quality metrics (RAG retrieval relevance and answer faithfulness to sources) with business alignment metrics such as task completion rate, user satisfaction (CSAT), productivity, and cost per interaction.",
-      id: "Evaluasi aplikasi FM menyeluruh menggabungkan metrik teknis aplikasi RAG (relevansi dokumen & kesetiaan jawaban ke sumber) dengan metrik bisnis nyata seperti task completion rate, kepuasan pengguna (CSAT), dan cost per interaction."
+      en: "Business metrics show whether an AI application reaches its goal: task completion rate shows whether problems get solved, user satisfaction shows whether employees find it helpful, and cost per interaction shows whether it stays affordable. Technical metrics such as retrieval quality are still useful for finding the cause when these results are poor.",
+      id: "Metrik bisnis menunjukkan apakah aplikasi AI mencapai tujuannya: task completion rate menunjukkan masalah benar-benar selesai, kepuasan pengguna menunjukkan karyawan merasa terbantu, dan cost per interaction menunjukkan biayanya tetap wajar. Metrik teknis seperti kualitas retrieval tetap berguna untuk mencari penyebab saat hasilnya buruk."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Retrieval recall, cosine similarity, and chunking latency only check document retrieval mechanics—they do not show whether employees actually solve IT tickets, are satisfied, or stay within budget.", id: "Retrieval recall, cosine similarity, dan latensi chunking hanya mengecek proses pengambilan dokumen, bukan apakah masalah IT selesai, karyawan puas, dan biayanya hemat." },
-      { en: "Perplexity, ROUGE-L, and token throughput measure text fluency, word overlap, and speed, without measuring RAG faithfulness, issue resolution, CSAT, or cost per interaction.", id: "Perplexity, ROUGE-L, dan throughput token hanya menilai kelancaran teks dan kecepatan, bukan kesetiaan RAG, penyelesaian masalah, CSAT, atau biaya per interaksi." },
-      { en: "Training loss and GPU/CPU utilization track compute telemetry rather than RAG answer quality or business helpdesk outcomes.", id: "Training loss serta utilisasi GPU/CPU hanya memantau beban mesin, bukan kualitas jawaban RAG maupun target bisnis helpdesk." }
+      { en: "These describe how documents are retrieved, not whether employees' problems are solved.", id: "Ini menggambarkan cara dokumen diambil, bukan apakah masalah karyawan selesai." },
+      { en: "These describe text fluency, word overlap, and speed, not business results.", id: "Ini menggambarkan kelancaran teks, kecocokan kata, dan kecepatan, bukan hasil bisnis." },
+      { en: "These describe training and infrastructure, not the value for employees.", id: "Ini menggambarkan training dan infrastruktur, bukan manfaat bagi karyawan." }
     ],
     keywords: [
-      ["meets business goals", "memenuhi target bisnis", "Fokus ke metrik bisnis aplikasi AI"],
-      ["solve issues efficiently and affordably", "selesai efisien dan hemat biaya", "Task completion rate, CSAT, dan cost per interaction"]
+      ["helps employees solve problems", "membantu karyawan menyelesaikan masalah", "Task completion rate dan kepuasan pengguna"],
+      ["at a reasonable expense", "dengan pengeluaran yang wajar", "Cost per interaction"]
     ],
     tip: {
-      en: "FM app business alignment → task completion rate, CSAT, productivity, cost per interaction (+ RAG faithfulness)",
-      id: "Keselarasan bisnis aplikasi FM → task completion rate, CSAT, cost per interaction"
-    }
+      en: "Does the AI app reach its business goal? → Task completion rate, user satisfaction, cost per interaction",
+      id: "Apakah aplikasi AI mencapai tujuan bisnis? → Task completion rate, kepuasan pengguna, cost per interaction"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
   },
   {
     id: "d3-25",
@@ -2648,34 +2649,35 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.1",
     q: {
-      en: "A real-time fraud and RAG recommendation platform needs a durable, Redis-compatible in-memory AWS database capable of sub-millisecond reads AND built-in vector similarity search for millions of embeddings. Which AWS database service BEST fits this requirement?",
-      id: "Platform rekomendasi RAG dan deteksi fraud real-time butuh database in-memory AWS yang tahan lama (durable), kompatibel Redis, mampu membaca di bawah satu milidetik, SEKALIGUS mendukung pencarian kemiripan vektor bawaan untuk jutaan embeddings. Layanan database AWS mana yang PALING cocok?"
+      en: "A law firm wants a foundation model to summarize an entire contract of several hundred pages in one request. Which model selection criterion is MOST important?",
+      id: "Sebuah firma hukum ingin foundation model merangkum satu kontrak utuh setebal ratusan halaman dalam satu permintaan. Kriteria pemilihan model mana yang PALING penting?"
     },
     options: [
-      { en: "Amazon RDS for PostgreSQL", id: "Amazon RDS for PostgreSQL" },
-      { en: "Amazon Neptune Analytics", id: "Amazon Neptune Analytics" },
-      { en: "Amazon DocumentDB", id: "Amazon DocumentDB" },
-      { en: "Amazon MemoryDB", id: "Amazon MemoryDB" }
+      { en: "Number of supported languages", id: "Jumlah bahasa yang didukung" },
+      { en: "Image generation capability", id: "Kemampuan membuat gambar" },
+      { en: "Fine-tuning availability", id: "Ketersediaan fine-tuning" },
+      { en: "Context window size", id: "Ukuran context window" }
     ],
     answer: 3,
     why: {
-      en: "Amazon MemoryDB is a durable, in-memory database (compatible with Valkey/Redis) that delivers microsecond-to-millisecond latency while natively supporting high-performance vector search for real-time RAG and AI workloads.",
-      id: "Amazon MemoryDB adalah database in-memory yang durable dengan latensi super rendah (mikro/milidetik) dan mendukung fitur vector search bawaan untuk beban kerja RAG dan AI real-time."
+      en: "The context window sets how many tokens (input plus output) a model can handle in one request. To read a contract of several hundred pages at once, the model needs a context window large enough for the whole document and the summary.",
+      id: "Context window menentukan berapa banyak token (input ditambah output) yang bisa ditangani model dalam satu permintaan. Untuk membaca kontrak ratusan halaman sekaligus, context window model harus cukup besar untuk seluruh dokumen dan ringkasannya."
     },
     wrong: [
-      { en: "Amazon RDS for PostgreSQL supports pgvector for relational vector search, but it is disk-based relational storage rather than a durable in-memory database delivering sub-millisecond reads.", id: "Amazon RDS for PostgreSQL mendukung pgvector di database relasional berbasis disk, bukan database in-memory durable berlatensi sub-milidetik." },
-      { en: "Amazon Neptune Analytics is a graph analytics engine for connected knowledge graphs and GraphRAG, not a Redis-compatible in-memory database.", id: "Amazon Neptune Analytics adalah mesin graph untuk knowledge graph dan GraphRAG, bukan database in-memory kompatibel Redis." },
-      { en: "Amazon DocumentDB is a MongoDB-compatible JSON document database with vector search, not a durable Redis-compatible in-memory store.", id: "Amazon DocumentDB adalah database dokumen JSON kompatibel MongoDB dengan vector search, bukan database in-memory kompatibel Redis." },
+      { en: "Language support matters for multilingual use, but nothing here mentions several languages.", id: "Dukungan bahasa penting untuk kebutuhan multibahasa, tetapi soal ini tidak menyebut banyak bahasa." },
+      { en: "Image generation is not needed to summarize text.", id: "Kemampuan membuat gambar tidak dibutuhkan untuk merangkum teks." },
+      { en: "Fine-tuning adapts a model's behavior, but it does not let the model read more text in one request.", id: "Fine-tuning menyesuaikan perilaku model, tetapi tidak membuat model bisa membaca lebih banyak teks dalam satu permintaan." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["durable, Redis-compatible in-memory AWS database", "database in-memory durable", "In-memory durable + vector search = Amazon MemoryDB"],
-      ["built-in vector similarity search", "pencarian vektor bawaan", "MemoryDB mendukung vector search super cepat"]
+      ["entire contract of several hundred pages", "satu kontrak utuh setebal ratusan halaman", "Input sangat panjang → context window besar"],
+      ["in one request", "dalam satu permintaan", "Semua teks harus muat sekaligus"]
     ],
     tip: {
-      en: "Durable in-memory ultra-fast vector search → MemoryDB; JSON docs + vector → DocumentDB; GraphRAG → Neptune Analytics; Relational + pgvector → Aurora/RDS PostgreSQL",
-      id: "In-memory durable + vector → MemoryDB; Dokumen JSON + vector → DocumentDB; GraphRAG → Neptune Analytics; Relasional → Aurora/RDS pgvector"
-    }
+      en: "Very long input in one request → Context window size",
+      id: "Input sangat panjang dalam satu permintaan → Ukuran context window"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
   },
   {
     id: "d3-28",
@@ -4426,35 +4428,35 @@ window.QUESTIONS = [
     domain: 3,
     task: "3.4",
     q: {
-      en: "An evaluation team tests a paraphrasing assistant whose rewritten summaries preserve the exact meaning of human reference summaries but share very few identical words, causing n-gram metrics like BLEU to score poorly. Which automatic metric compares contextual embeddings to evaluate semantic match?",
-      id: "Tim evaluasi menguji asisten parafrase yang ringkasannya mempertahankan makna persis referensi manusia tetapi hanya berbagi sedikit kata yang sama persis, sehingga metrik n-gram seperti BLEU memberi skor rendah. Metrik otomatis mana yang membandingkan contextual embeddings untuk menilai kemiripan makna?"
+      en: "A team wants to compare three foundation models on general knowledge and reasoning by using standard question sets that already have reference answers. Which evaluation approach should the team use?",
+      id: "Sebuah tim ingin membandingkan tiga foundation model dalam pengetahuan umum dan penalaran memakai kumpulan pertanyaan standar yang sudah punya jawaban acuan. Pendekatan evaluasi mana yang harus dipakai tim?"
     },
     options: [
-      { en: "BLEU alone", id: "BLEU saja" },
-      { en: "BERTScore", id: "BERTScore" },
-      { en: "Output token count", id: "Jumlah output token" },
-      { en: "Inference latency", id: "Latensi inference" }
+      { en: "User satisfaction surveys", id: "Survei kepuasan pengguna" },
+      { en: "Benchmark datasets", id: "Dataset benchmark" },
+      { en: "Human preference ranking", id: "Peringkat preferensi manusia" },
+      { en: "Live A/B testing", id: "A/B testing langsung" }
     ],
     answer: 1,
     why: {
-      en: "BERTScore compares contextual embeddings between generated and reference tokens, making it effective for paraphrases with low literal word overlap. (To verify factual support against a source document, pair semantic checks with grounding evaluation.)",
-      id: "BERTScore membandingkan representasi kontekstual (embeddings) antar token output dan referensi, sehingga akurat menilai parafrase yang sedikit berbagi kata persis. (Untuk memeriksa bukti fakta terhadap sumber, lengkapi dengan pengecekan grounding.)"
+      en: "Benchmark datasets are standard sets of prompts with reference answers, so every model is tested on the same tasks and scored in the same way. Amazon Bedrock evaluations can use built-in or custom prompt datasets for this.",
+      id: "Benchmark dataset adalah kumpulan prompt standar dengan jawaban acuan, jadi semua model diuji pada tugas yang sama dan dinilai dengan cara yang sama. Evaluasi di Amazon Bedrock bisa memakai prompt dataset bawaan atau buatan sendiri."
     },
     wrong: [
-      { en: "BLEU relies on literal n-gram precision overlap and unfairly penalizes valid paraphrases that use different wording.", id: "BLEU mengandalkan kecocokan persis n-gram sehingga memberi skor buruk pada parafrase yang berbeda pilihan kata." },
+      { en: "Surveys show how users feel about a released product, not how models score on standard questions.", id: "Survei menunjukkan perasaan pengguna terhadap produk yang sudah rilis, bukan skor model pada pertanyaan standar." },
       { en: "", id: "" },
-      { en: "Token count measures text length rather than semantic similarity to a reference summary.", id: "Jumlah token hanya mengukur panjang teks, bukan kemiripan makna terhadap referensi." },
-      { en: "Inference latency measures response speed rather than semantic quality.", id: "Latensi inference mengukur kecepatan respons, bukan kualitas makna teks." }
+      { en: "Preference ranking relies on people comparing answers and is best for subjective qualities such as tone.", id: "Peringkat preferensi mengandalkan orang yang membandingkan jawaban dan cocok untuk kualitas subjektif seperti gaya bahasa." },
+      { en: "A/B testing compares versions with real users after release and does not use reference answers.", id: "A/B testing membandingkan versi pada pengguna nyata setelah rilis dan tidak memakai jawaban acuan." }
     ],
     keywords: [
-      ["preserve the exact meaning", "mempertahankan makna yang sama", "Kemiripan makna semantik → BERTScore"],
-      ["share very few identical words", "sedikit kata yang sama (parafrase)", "BLEU/n-gram lemah di parafrase; BERTScore pakai contextual embeddings"]
+      ["standard question sets", "kumpulan pertanyaan standar", "Tes yang sama untuk semua model → benchmark dataset"],
+      ["already have reference answers", "sudah punya jawaban acuan", "Skor bisa dihitung otomatis"]
     ],
     tip: {
-      en: "Paraphrase with low word overlap → BERTScore (contextual embeddings); Literal n-gram precision → BLEU; Reference coverage → ROUGE",
-      id: "Parafrase sedikit kata sama → BERTScore (kemiripan makna); Presisi n-gram → BLEU; Cakupan referensi → ROUGE"
+      en: "Same standard test with known answers for every model → Benchmark datasets",
+      id: "Tes standar yang sama dengan jawaban acuan untuk semua model → Benchmark dataset"
     },
-    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
   },
   {
     id: "aq-15",
