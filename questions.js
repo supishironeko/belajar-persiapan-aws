@@ -6,35 +6,36 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.1",
     q: {
-      en: "A travel company wants an AI system that can independently plan a multi-city business trip, call external airline and hotel APIs to compare options, and complete bookings based on company travel policy. Which type of AI BEST describes this capability?",
-      id: "Sebuah perusahaan travel ingin sistem AI yang bisa merencanakan perjalanan bisnis lintas kota secara mandiri, memanggil API maskapai dan hotel untuk membandingkan pilihan, lalu menyelesaikan pemesanan sesuai kebijakan kantor. Jenis AI mana yang PALING tepat menggambarkan kemampuan ini?"
+      en: "A travel company wants an AI system that can independently plan a multi-city business trip, compare flight and hotel options across booking systems, and complete reservations under company policy. Which type of AI BEST describes this system?",
+      id: "Sebuah perusahaan travel ingin sistem AI yang bisa merencanakan perjalanan bisnis lintas kota secara mandiri, membandingkan pilihan penerbangan dan hotel di sistem pemesanan, lalu menyelesaikan reservasi sesuai kebijakan kantor. Jenis AI mana yang PALING tepat menggambarkan sistem ini?"
     },
     options: [
-      { en: "Standard generative AI chatbot (prompt-response only)", id: "Chatbot generative AI standar (hanya tanya-jawab teks)" },
+      { en: "Prompt-response chatbot", id: "Chatbot tanya-jawab standar" },
       { en: "Agentic AI", id: "Agentic AI" },
-      { en: "Static rule-based automation", id: "Otomatisasi berbasis aturan statis (rule-based)" },
-      { en: "Retrieval Augmented Generation (RAG)", id: "Retrieval Augmented Generation (RAG)" }
+      { en: "Rule-based automation", id: "Otomatisasi berbasis aturan" },
+      { en: "Retrieval-Augmented Generation (RAG)", id: "Retrieval-Augmented Generation (RAG)" }
     ],
     answer: 1,
     why: {
-      en: "Agentic AI extends generative AI so a system can reason through multi-step goals, use external tools or APIs, and take autonomous actions within defined guardrails. Here, planning a trip, calling booking APIs, and completing reservations autonomously is the defining behavior of agentic AI.",
-      id: "Agentic AI adalah pengembangan GenAI di mana sistem bisa merencanakan tugas multi-langkah, memakai tools atau API eksternal, dan mengambil tindakan sendiri sesuai aturan. Merencanakan perjalanan, memanggil API maskapai/hotel, lalu langsung memesan adalah ciri khas Agentic AI."
+      en: "Agentic AI extends generative AI so a system can break down multi-step goals, use external tools, and complete actions autonomously within defined guardrails. Planning a trip, comparing options across booking systems, and completing reservations autonomously is the defining behavior of agentic AI.",
+      id: "Agentic AI memperluas generative AI agar sistem mampu memecah tujuan multi-langkah, memakai alat eksternal, dan menyelesaikan tindakan secara mandiri sesuai batasan. Merencanakan perjalanan, membandingkan opsi di sistem pemesanan, lalu menyelesaikan reservasi secara mandiri adalah ciri khas agentic AI."
     },
     wrong: [
-      { en: "A standard prompt-response GenAI chatbot can draft itinerary suggestions in text, but it cannot autonomously invoke external airline and hotel APIs to complete bookings.", id: "Chatbot GenAI biasa hanya bisa memberi saran teks rencana perjalanan, tidak bisa memanggil API maskapai/hotel secara mandiri untuk menyelesaikan pemesanan." },
+      { en: "A prompt-response chatbot can draft itinerary suggestions in text, but it does not autonomously plan multi-step actions or complete reservations across booking systems.", id: "Chatbot tanya-jawab standar hanya bisa menyusun saran teks rencana perjalanan, bukan merencanakan langkah dan menyelesaikan reservasi secara mandiri." },
       { en: "", id: "" },
-      { en: "Static rule-based automation follows rigid hard-coded scripts and cannot adapt dynamically to open-ended multi-city travel planning.", id: "Otomatisasi berbasis aturan statis hanya mengikuti skrip kaku dan tidak bisa beradaptasi untuk merencanakan perjalanan lintas kota yang dinamis." },
-      { en: "RAG retrieves internal policy documents to ground text answers, but retrieval alone does not plan multi-step actions or execute API bookings.", id: "RAG hanya mengambil dokumen kebijakan untuk memperkaya jawaban teks, bukan merencanakan langkah dan mengeksekusi pemesanan lewat API." }
+      { en: "Rule-based automation follows rigid predefined scripts and cannot adapt dynamically to open-ended multi-city travel planning.", id: "Otomatisasi berbasis aturan hanya mengikuti skrip kaku dan tidak dapat beradaptasi untuk perencanaan perjalanan lintas kota yang dinamis." },
+      { en: "RAG retrieves internal policy documents to ground text answers, but retrieval alone does not plan multi-step actions or execute bookings.", id: "RAG hanya mengambil dokumen kebijakan untuk memperkaya jawaban teks, bukan merencanakan langkah dan mengeksekusi reservasi." }
     ],
     keywords: [
       ["independently plan", "merencanakan secara mandiri", "Menunjukkan otonomi khas Agentic AI"],
-      ["call external airline and hotel APIs", "memanggil API eksternal", "Agent memakai tools/API untuk bertindak"],
-      ["complete bookings", "menyelesaikan pemesanan", "Bukan sekadar menjawab teks, tapi eksekusi aksi"]
+      ["compare flight and hotel options", "membandingkan pilihan di sistem pemesanan", "Agen memakai tools eksternal untuk mencari opsi"],
+      ["complete reservations", "menyelesaikan reservasi", "Bukan sekadar menjawab teks, tetapi mengeksekusi aksi"]
     ],
     tip: {
-      en: "Plan multi-step goals + call APIs/tools autonomously → Agentic AI",
-      id: "Merencanakan multi-langkah + panggil API/tools sendiri → Agentic AI"
-    }
+      en: "Plan multi-step goals + use external systems to complete actions autonomously -> Agentic AI",
+      id: "Rencanakan multi-langkah + pakai sistem eksternal untuk selesaikan aksi secara mandiri -> Agentic AI"
+    },
+    source: "https://aws.amazon.com/what-is/agentic-ai/"
   },
   {
     id: "d1-02",
@@ -180,34 +181,35 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.2",
     q: {
-      en: "A payroll department needs software that calculates employee income tax withholdings with 100% deterministic accuracy according to fixed government tax brackets published each year. Should the company build an ML model for this task?",
-      id: "Departemen payroll butuh software untuk menghitung potongan pajak penghasilan karyawan dengan akurasi deterministik 100% sesuai tarif pajak resmi pemerintah tiap tahun. Haruskah perusahaan membangun model ML untuk tugas ini?"
+      en: "A payroll team needs software to compute employee income tax withholdings with exact accuracy from fixed annual tax brackets. What is the BEST approach for this workload?",
+      id: "Tim payroll membutuhkan software untuk menghitung potongan pajak penghasilan karyawan dengan ketepatan mutlak berdasarkan tarif pajak tahunan yang tetap. Pendekatan mana yang PALING tepat untuk beban kerja ini?"
     },
     options: [
-      { en: "Yes, train a supervised regression model on historical payroll records", id: "Ya, latih model supervised regression pada catatan payroll lama" },
-      { en: "Yes, fine-tune a foundation model on previous years' tax filings", id: "Ya, fine-tune foundation model pada laporan pajak tahun-tahun sebelumnya" },
-      { en: "No, use deterministic rule-based code because exact rules and a specific guaranteed outcome are required", id: "Tidak, pakai kode berbasis aturan deterministik karena aturannya pasti dan butuh hasil eksak" },
-      { en: "No, use a foundation model with Retrieval Augmented Generation (RAG) over the published tax tables instead of training a custom ML model", id: "Tidak, pakai foundation model dengan RAG atas tabel pajak resmi daripada melatih model ML custom" }
+      { en: "Train a supervised regression model on past payroll data", id: "Melatih model supervised regression pada data payroll lama" },
+      { en: "Fine-tune a foundation model on previous tax filings", id: "Melakukan fine-tune foundation model pada laporan pajak lama" },
+      { en: "Use rule-based code implementing the tax formulas", id: "Memakai kode berbasis aturan sesuai rumus pajak" },
+      { en: "Use a foundation model with RAG over tax tables", id: "Memakai foundation model dengan RAG atas tabel pajak" }
     ],
     answer: 2,
     why: {
-      en: "AI/ML is probabilistic and produces predictions rather than guaranteed exact outcomes. When well-defined deterministic formulas already exist and 100% exact results are required, traditional rule-based software is simpler, cheaper, and safer.",
-      id: "AI/ML bersifat probabilistik dan menghasilkan prediksi, bukan kepastian mutlak. Kalau rumusnya sudah jelas dan butuh hasil pasti 100%, program biasa berbasis aturan jauh lebih murah, akurat, dan aman."
+      en: "AI and ML models are probabilistic and produce predictions rather than guaranteed exact results. When fixed, well-defined rules exist and exact outcomes are required, traditional rule-based software is simpler, cheaper, and reliable.",
+      id: "Model AI dan ML bersifat probabilistik sehingga menghasilkan prediksi, bukan kepastian mutlak. Jika aturannya sudah tetap dan hasilnya harus persis akurat, software berbasis aturan tradisional jauh lebih sederhana, murah, dan andal."
     },
     wrong: [
-      { en: "A supervised regression model approximates continuous outputs from past examples and can introduce estimation errors in statutory tax calculations.", id: "Model supervised regression hanya mengaproksimasi angka dari data historis sehingga tetap berisiko salah hitung pajak." },
-      { en: "Fine-tuning a foundation model still produces probabilistic outputs and would need retraining whenever annual tax brackets change.", id: "Fine-tuning foundation model tetap menghasilkan output probabilistik dan tidak menjamin ketepatan hitung pajak 100%." },
+      { en: "A supervised regression model estimates values from historical records and can introduce rounding or prediction errors in tax calculations.", id: "Model supervised regression hanya mengestimasi angka dari catatan historis sehingga berisiko menimbulkan galat perhitungan pajak." },
+      { en: "Fine-tuning a foundation model still yields probabilistic outputs and cannot guarantee exact arithmetic compliance.", id: "Fine-tuning foundation model tetap menghasilkan keluaran probabilistik dan tidak menjamin ketepatan hitung mutlak." },
       { en: "", id: "" },
-      { en: "Even when grounded with RAG over official tax tables, an LLM is probabilistic and cannot guarantee 100% deterministic arithmetic for legal payroll withholdings.", id: "Meski sudah dibantu RAG atas tabel pajak resmi, LLM tetap bersifat probabilistik sehingga tidak bisa menjamin perhitungan pajak deterministik 100%." }
+      { en: "Even with RAG over published tax tables, a foundation model remains probabilistic and cannot guarantee exact payroll arithmetic.", id: "Meskipun dibantu RAG atas tabel pajak resmi, foundation model tetap probabilistik dan tidak menjamin ketepatan hitung payroll." }
     ],
     keywords: [
-      ["100% deterministic accuracy", "akurasi pasti 100%", "AI menghasilkan prediksi, bukan kepastian mutlak"],
-      ["fixed government tax brackets", "aturan tarif tetap", "Aturan sudah jelas cukup pakai kode biasa"]
+      ["exact accuracy", "ketepatan mutlak", "AI bersifat probabilistik, bukan hasil pasti 100%"],
+      ["fixed annual tax brackets", "tarif pajak tahunan yang tetap", "Aturan tetap cukup diselesaikan dengan software berbasis aturan"]
     ],
     tip: {
-      en: "Fixed rules + exact deterministic outcome needed → Do NOT use AI/ML",
-      id: "Aturan jelas + butuh hasil pasti 100% → Jangan pakai AI/ML"
-    }
+      en: "Fixed rules + exact guaranteed result needed -> Rule-based software, not AI/ML",
+      id: "Aturan tetap + butuh hasil pasti mutlak -> Software berbasis aturan, bukan AI/ML"
+    },
+    source: "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/wellarchitected-machine-learning-lens.html"
   },
   {
     id: "d1-07",
@@ -316,34 +318,35 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.2",
     q: {
-      en: "An online marketplace operating an existing Amazon Fraud Detector deployment wants to score incoming account signups and checkout events for suspicious behavior in real time. Which AWS service in that existing workflow is purpose-built for detecting potentially fraudulent online activities?",
-      id: "Sebuah marketplace online yang sudah mengoperasikan deployment Amazon Fraud Detector ingin menilai pendaftaran akun dan transaksi checkout yang mencurigakan secara real-time. Layanan AWS mana di alur lama tersebut yang memang dibuat khusus untuk mendeteksi penipuan online?"
+      en: "A social media platform allows users to upload photos and short videos. The company wants to flag unsafe visual content automatically without training a custom computer vision model. Which AWS service meets this requirement?",
+      id: "Sebuah platform media sosial memungkinkan pengguna mengunggah foto dan video pendek. Perusahaan ingin menandai konten visual yang tidak aman secara otomatis tanpa melatih model computer vision sendiri. Layanan AWS mana yang memenuhi kebutuhan ini?"
     },
     options: [
-      { en: "Amazon GuardDuty", id: "Amazon GuardDuty" },
-      { en: "Amazon Macie", id: "Amazon Macie" },
-      { en: "Amazon Fraud Detector", id: "Amazon Fraud Detector" },
-      { en: "Amazon Inspector", id: "Amazon Inspector" }
+      { en: "Amazon Comprehend", id: "Amazon Comprehend" },
+      { en: "Amazon Textract", id: "Amazon Textract" },
+      { en: "Amazon Rekognition", id: "Amazon Rekognition" },
+      { en: "Amazon Transcribe", id: "Amazon Transcribe" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Fraud Detector is a managed ML service built to identify potentially fraudulent online activities such as fake signups and payment fraud in real time. Note: Fraud Detector is in maintenance (closed to new customers; existing deployments continue). For new projects, teams build custom fraud classification models.",
-      id: "Amazon Fraud Detector dirancang khusus untuk mendeteksi aktivitas penipuan online seperti akun palsu dan kecurangan pembayaran secara real-time. Catatan: Fraud Detector berstatus maintenance (khusus pelanggan lama); untuk proyek baru, tim biasanya membangun model klasifikasi penipuan sendiri."
+      en: "Amazon Rekognition is a managed computer vision service that analyzes images and videos to detect objects, scenes, faces, and inappropriate or unsafe content through pre-trained APIs without building custom ML models.",
+      id: "Amazon Rekognition adalah layanan computer vision terkelola yang menganalisis gambar dan video untuk mendeteksi objek, adegan, wajah, serta konten tidak pantas secara otomatis tanpa membangun model ML sendiri."
     },
     wrong: [
-      { en: "Amazon GuardDuty detects infrastructure-level AWS account and cloud threats (like compromised IAM credentials), not e-commerce payment or signup fraud.", id: "Amazon GuardDuty mendeteksi ancaman infrastruktur akun AWS, bukan penipuan checkout atau akun palsu marketplace." },
-      { en: "Amazon Macie discovers sensitive data and PII stored in Amazon S3 buckets.", id: "Amazon Macie dipakai untuk menemukan data sensitif/PII di Amazon S3." },
+      { en: "Amazon Comprehend analyzes natural language text for sentiment, entities, and PII rather than moderating photos and videos.", id: "Amazon Comprehend menganalisis teks bahasa alami untuk sentimen, entitas, dan PII, bukan memoderasi foto dan video." },
+      { en: "Amazon Textract extracts printed text, forms, and tables from scanned documents rather than moderating visual media.", id: "Amazon Textract mengekstrak teks, formulir, dan tabel dari dokumen pindaian, bukan memoderasi konten visual." },
       { en: "", id: "" },
-      { en: "Amazon Inspector scans compute workloads such as EC2 instances and container images for software vulnerabilities.", id: "Amazon Inspector memindai kerentanan software di EC2 dan container, bukan penipuan transaksi." }
+      { en: "Amazon Transcribe converts spoken audio into text transcripts and does not analyze visual content in images or video frames.", id: "Amazon Transcribe mengubah audio suara menjadi transkrip teks, tidak menganalisis konten visual pada gambar atau video." }
     ],
     keywords: [
-      ["existing Amazon Fraud Detector deployment", "deployment Fraud Detector yang sudah ada", "Layanan berstatus khusus pelanggan lama"],
-      ["detecting potentially fraudulent online activities", "deteksi penipuan online", "Akun palsu / transaksi curang → Fraud Detector (pelanggan lama)"]
+      ["photos and short videos", "foto dan video pendek", "Input gambar/video mengarah ke layanan computer vision"],
+      ["flag unsafe visual content", "menandai konten visual tidak aman", "Moderasi konten gambar dan video -> Amazon Rekognition"]
     ],
     tip: {
-      en: "Existing online fraud detection workflow → Amazon Fraud Detector (in maintenance; existing customers only)",
-      id: "Alur deteksi penipuan online yang sudah ada → Amazon Fraud Detector (khusus pelanggan lama)"
-    }
+      en: "Image and video analysis or content moderation -> Amazon Rekognition",
+      id: "Analisis atau moderasi gambar dan video -> Amazon Rekognition"
+    },
+    source: "https://aws.amazon.com/rekognition/"
   },
   {
     id: "d1-11",
@@ -419,34 +422,35 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "In an existing Amazon SageMaker AI production environment, a demand-forecasting endpoint becomes noticeably less accurate six months after launch because customer purchasing patterns have shifted. Which installed SageMaker feature detects this data and model drift so the team knows to investigate?",
-      id: "Di lingkungan produksi Amazon SageMaker AI yang sudah ada, sebuah endpoint peramalan permintaan makin tidak akurat enam bulan setelah rilis karena pola belanja pelanggan berubah. Fitur SageMaker terpasang mana yang mendeteksi drift data dan model ini agar tim tahu harus menyelidiki?"
+      en: "A retail company deployed a demand-forecasting model that performed accurately at launch. Six months later, customer buying habits shifted and forecast accuracy dropped noticeably. Which post-deployment issue is MOST likely occurring?",
+      id: "Sebuah perusahaan ritel men-deploy model peramalan permintaan yang awalnya sangat akurat saat diluncurkan. Enam bulan kemudian, kebiasaan belanja pelanggan berubah dan akurasi ramalan turun drastis. Masalah pasca-deployment apa yang PALING mungkin terjadi?"
     },
     options: [
-      { en: "Amazon SageMaker JumpStart", id: "Amazon SageMaker JumpStart" },
-      { en: "Amazon SageMaker Model Cards", id: "Amazon SageMaker Model Cards" },
-      { en: "Amazon SageMaker Model Monitor", id: "Amazon SageMaker Model Monitor" },
-      { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" }
+      { en: "Overfitting on training data", id: "Overfitting pada data latih" },
+      { en: "Severe class imbalance", id: "Ketidakseimbangan kelas yang parah" },
+      { en: "Data drift in live inputs", id: "Data drift pada input langsung" },
+      { en: "Model underfitting", id: "Underfitting pada model" }
     ],
     answer: 2,
     why: {
-      en: "In existing SageMaker environments, Amazon SageMaker Model Monitor watches production endpoints for data quality drift and model quality degradation so teams can investigate and plan retraining. Note: Model Monitor (like Clarify) is in maintenance—closed to new customers, while existing workflows continue.",
-      id: "Di lingkungan SageMaker yang sudah ada, Amazon SageMaker Model Monitor memantau endpoint produksi untuk mendeteksi data quality drift dan penurunan kualitas model sebagai pemicu investigasi atau re-training. Catatan: Model Monitor berstatus maintenance (khusus pelanggan lama)."
+      en: "Data drift occurs after deployment when the statistical distribution of real-world input data changes compared to the data used to train the model. Continuous monitoring of live inputs and prediction quality helps teams detect drift and trigger retraining (for example, using monitoring features in Amazon SageMaker AI).",
+      id: "Data drift terjadi setelah deployment ketika distribusi data input di dunia nyata berubah dibanding data saat model dilatih. Pemantauan berkelanjutan terhadap input dan kualitas prediksi membantu tim mendeteksi drift dan menjadwalkan pelatihan ulang."
     },
     wrong: [
-      { en: "SageMaker JumpStart is a hub for discovering and deploying pre-trained models, not monitoring live endpoint drift.", id: "SageMaker JumpStart adalah hub model pre-trained siap deploy, bukan alat monitoring drift." },
-      { en: "SageMaker Model Cards document a model's intended use, training details, and risks for governance.", id: "SageMaker Model Cards dipakai untuk dokumentasi tata kelola model, bukan mendeteksi drift real-time." },
+      { en: "Overfitting happens during training and would have caused poor accuracy immediately on unseen data at launch, not only six months later.", id: "Overfitting terjadi saat pelatihan sehingga akurasinya sudah buruk sejak awal pada data baru, bukan baru turun enam bulan kemudian." },
+      { en: "Class imbalance is a training dataset property for classification tasks, not a post-launch shift in customer buying behavior.", id: "Ketidakseimbangan kelas adalah sifat dataset latih pada klasifikasi, bukan pergeseran pola belanja setelah model berjalan." },
       { en: "", id: "" },
-      { en: "SageMaker Ground Truth helps create labeled training datasets, not monitor deployed production endpoints.", id: "SageMaker Ground Truth dipakai untuk pelabelan data latih, bukan memantau endpoint produksi." }
+      { en: "Underfitting means a model is too simple to capture patterns even during training, so it would not have performed accurately at launch.", id: "Underfitting berarti model terlalu sederhana sejak awal pelatihan, sehingga tidak mungkin akurat saat pertama kali diluncurkan." }
     ],
     keywords: [
-      ["existing Amazon SageMaker AI production environment", "lingkungan produksi SageMaker yang sudah ada", "Model Monitor berstatus khusus pelanggan lama"],
-      ["purchasing patterns have shifted", "pola data berubah", "Data/model drift memicu investigasi → Model Monitor"]
+      ["performed accurately at launch", "akurat saat diluncurkan", "Masalah muncul pasca-deployment, bukan sejak training"],
+      ["customer buying habits shifted", "kebiasaan belanja berubah", "Perubahan distribusi input di produksi = data drift"]
     ],
     tip: {
-      en: "Detect data/model drift in an existing SageMaker workflow → Model Monitor (in maintenance; existing customers only)",
-      id: "Deteksi drift di alur SageMaker yang sudah ada → Model Monitor (khusus pelanggan lama)"
-    }
+      en: "Accurate at launch + real-world inputs shift over time -> Data drift (requires monitoring and retraining)",
+      id: "Akurat saat rilis + pola input nyata berubah seiring waktu -> Data drift (butuh pemantauan dan re-training)"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
   },
   {
     id: "d1-14",
@@ -487,68 +491,70 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "A payment processor trains a fraud classifier on an imbalanced dataset where 99.6% of transactions are legitimate and only 0.4% are fraudulent. A naive model that predicts 'legitimate' every time achieves 99.6% accuracy. The team wants a single metric that balances catching fraudulent transactions with avoiding false alarms on legitimate buyers. Which metric is MOST appropriate?",
-      id: "Penyedia pembayaran melatih classifier penipuan pada dataset tidak seimbang: 99,6% transaksi normal dan hanya 0,4% penipuan. Model malas yang selalu menebak 'normal' tetap mendapat akurasi 99,6%. Tim menginginkan satu metrik yang menyeimbangkan kemampuan menangkap transaksi penipuan sekaligus menghindari false alarm pada pembeli asli. Metrik mana yang PALING tepat?"
+      en: "A payment company trains a fraud classifier where 99.6% of transactions are legitimate. Always predicting legitimate yields 99.6% accuracy. Which metric BEST balances catching fraud while limiting false alarms on genuine buyers?",
+      id: "Perusahaan pembayaran melatih classifier penipuan dengan 99,6% transaksi normal. Selalu menebak normal sudah memberi akurasi 99,6%. Metrik mana yang PALING seimbang antara menangkap penipuan dan membatasi alarm palsu bagi pembeli asli?"
     },
     options: [
-      { en: "Overall accuracy", id: "Akurasi keseluruhan (overall accuracy)" },
+      { en: "Overall accuracy", id: "Akurasi keseluruhan" },
       { en: "Precision", id: "Precision" },
       { en: "F1 score", id: "F1 score" },
       { en: "Recall", id: "Recall" }
     ],
     answer: 2,
     why: {
-      en: "On heavily imbalanced datasets, accuracy is misleading because predicting only the majority class yields a high score while catching zero fraud. The F1 score combines precision and recall into a single harmonic mean, balancing fraud detection with avoiding false alarms on legitimate buyers.",
-      id: "Pada dataset tidak seimbang, akurasi bisa menipu karena menebak kelas mayoritas terus tetap terlihat tinggi walau penipuan tak terdeteksi sama sekali. F1 score menggabungkan precision dan recall secara seimbang sehingga cocok untuk menangkap penipuan sekaligus menghindari false alarm."
+      en: "On heavily imbalanced datasets, accuracy is misleading because predicting only the majority class yields a high score while catching zero fraud. The F1 score combines precision and recall into one harmonic mean, balancing fraud detection with limiting false alarms.",
+      id: "Pada dataset tidak seimbang, akurasi menipu karena selalu menebak kelas mayoritas tetap memberi skor tinggi meski gagal menangkap penipuan. F1 score menggabungkan precision dan recall dalam satu nilai seimbang untuk menangkap penipuan sambil membatasi alarm palsu."
     },
     wrong: [
-      { en: "Overall accuracy is the exact misleading metric described in the scenario.", id: "Overall accuracy justru metrik yang menipu pada skenario dataset tidak seimbang ini." },
-      { en: "Precision alone only measures how many flagged transactions are truly fraud; a model flagging a single obvious case could score 100% precision while missing nearly all fraud.", id: "Precision saja hanya mengukur ketepatan transaksi yang ditandai; model yang cuma menandai 1 kasus jelas bisa dapat precision 100% tapi melewatkan hampir semua penipuan." },
+      { en: "Overall accuracy is misleading on imbalanced classes because predicting legitimate every time scores 99.6% without catching any fraud.", id: "Akurasi keseluruhan menipu pada kelas tidak seimbang karena selalu menebak normal tetap mendapat 99,6% tanpa menangkap satu pun penipuan." },
+      { en: "Precision alone only checks how many flagged transactions are truly fraud, so a model could score high precision while missing almost all fraud.", id: "Precision saja hanya mengukur ketepatan transaksi yang ditandai, sehingga model bisa tinggi nilainya walau melewatkan hampir semua penipuan." },
       { en: "", id: "" },
-      { en: "Recall alone only measures how much actual fraud is caught; flagging every transaction as fraud would achieve 100% recall while causing constant false alarms for legitimate buyers.", id: "Recall saja hanya mengukur seberapa banyak penipuan tertangkap; menandai semua transaksi sebagai penipuan bisa dapat recall 100% tapi membanjiri pembeli asli dengan false alarm." }
+      { en: "Recall alone only checks how much fraud is caught; flagging every transaction as fraud gives 100% recall but triggers constant false alarms.", id: "Recall saja hanya mengukur seberapa banyak penipuan tertangkap; menandai semua transaksi memberi recall 100% tetapi memicu banyak alarm palsu." }
     ],
     keywords: [
-      ["imbalanced dataset", "dataset tidak seimbang", "Data timpang → jangan pakai accuracy, pakai F1 / AUC"],
-      ["99.6% accuracy", "akurasi tinggi tapi menipu", "Butuh keseimbangan precision & recall (F1)"]
+      ["99.6% of transactions are legitimate", "kelas sangat tidak seimbang", "Dataset timpang membuat accuracy menipu"],
+      ["balances catching fraud while limiting false alarms", "seimbangkan deteksi penipuan dan alarm palsu", "Keseimbangan precision dan recall -> F1 score"]
     ],
     tip: {
-      en: "Imbalanced classes where accuracy misleads → F1 score or AUC",
-      id: "Dataset tidak seimbang → pakai F1 score atau AUC, bukan accuracy"
-    }
+      en: "Imbalanced classes + balance catching positives and limiting false alarms -> F1 score",
+      id: "Kelas tidak seimbang + seimbangkan tangkapan dan alarm palsu -> F1 score"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
   },
   {
     id: "d1-16",
     domain: 1,
     task: "1.3",
     q: {
-      en: "A small startup wants to add generative document summarization to its web app with minimal infrastructure management and fast time to market, while tracking return on investment (ROI) and cost per user. Which deployment method BEST fits?",
-      id: "Startup kecil ingin menambah fitur ringkasan dokumen generatif ke aplikasi web-nya dengan pengelolaan infrastruktur seminimal mungkin dan rilis cepat, sambil memantau ROI dan biaya per pengguna. Metode deployment mana yang PALING cocok?"
+      en: "A startup wants to add document summarization to its web app quickly with minimal operational overhead and pay-as-you-go usage. Which deployment approach meets these requirements?",
+      id: "Sebuah startup ingin menambahkan fitur ringkasan dokumen ke aplikasi web dengan cepat, beban operasional minimal, dan biaya sesuai pemakaian. Pendekatan deployment mana yang memenuhi kebutuhan ini?"
     },
     options: [
-      { en: "Self-host an open-source LLM on manually managed Amazon EC2 GPU instances", id: "Self-host LLM open-source di instance GPU Amazon EC2 yang dikelola manual" },
-      { en: "Train and host a custom foundation model from scratch on Amazon SageMaker AI", id: "Melatih dan menghosting foundation model custom dari nol di Amazon SageMaker AI" },
-      { en: "Build a custom Kubernetes cluster on Amazon EKS from scratch", id: "Membangun cluster Kubernetes custom di Amazon EKS dari nol" },
-      { en: "Consume a managed API service such as Amazon Bedrock", id: "Memakai layanan managed API seperti Amazon Bedrock" }
+      { en: "Self-host an open-source model on Amazon EC2", id: "Self-host model open-source di Amazon EC2" },
+      { en: "Train a custom foundation model from scratch", id: "Melatih foundation model custom dari nol" },
+      { en: "Manage a model cluster on Amazon EKS", id: "Mengelola cluster model di Amazon EKS" },
+      { en: "Use a managed API with Amazon Bedrock", id: "Memakai managed API dengan Amazon Bedrock" }
     ],
     answer: 3,
     why: {
-      en: "Using a managed API service like Amazon Bedrock removes GPU provisioning, scaling, and patching overhead, enabling rapid speed to market. Because usage is pay-per-token, startups can easily measure cost per user and ROI.",
-      id: "Memakai layanan managed API seperti Amazon Bedrock menghilangkan repotnya urus server GPU dan scaling, sehingga bisa rilis cepat. Karena bayar sesuai pemakaian, startup mudah menghitung cost per user dan ROI."
+      en: "Amazon Bedrock provides serverless, pay-as-you-go API access to foundation models without provisioning or patching compute infrastructure, giving startups fast time to market and minimal operational overhead.",
+      id: "Amazon Bedrock menyediakan akses API serverless sesuai pemakaian ke foundation model tanpa perlu menyediakan atau merawat infrastruktur server, sehingga startup dapat merilis fitur cepat dengan beban operasional minimal."
     },
     wrong: [
-      { en: "Managing EC2 GPU instances manually adds heavy operational burden and fixed hourly costs.", id: "Mengelola GPU di EC2 manual menambah beban operasional dan biaya per jam yang tetap jalan." },
-      { en: "Pre-training and hosting a custom FM from scratch on SageMaker AI is extremely expensive, slow to launch, and requires managing endpoint infrastructure—unnecessary for standard summarization.", id: "Melatih dan menghosting FM custom dari nol di SageMaker AI sangat mahal, lambat rilis, dan tetap butuh kelola infrastruktur endpoint—terlalu berlebihan untuk ringkasan dokumen standar." },
-      { en: "Operating EKS clusters for LLM serving requires significant Kubernetes and MLOps expertise, slowing time to market.", id: "Mengelola cluster EKS butuh keahlian MLOps tinggi dan memperlambat waktu rilis." },
+      { en: "Self-hosting on Amazon EC2 requires managing instances, scaling, and ongoing infrastructure maintenance.", id: "Self-host di Amazon EC2 mengharuskan tim mengelola instance, scaling, dan perawatan infrastruktur." },
+      { en: "Training a custom foundation model from scratch is costly, slow, and unnecessary for standard document summarization.", id: "Melatih foundation model custom dari nol sangat mahal, lambat, dan berlebihan untuk ringkasan dokumen standar." },
+      { en: "Managing a cluster on Amazon EKS adds container orchestration overhead and slows down delivery.", id: "Mengelola cluster di Amazon EKS menambah beban orkestrasi container dan memperlambat peluncuran." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["minimal infrastructure management", "pengelolaan infrastruktur minimal", "Tanpa urus server → managed API (Bedrock)"],
-      ["fast time to market", "rilis cepat", "Managed API mempercepat peluncuran"]
+      ["minimal operational overhead", "beban operasional minimal", "Tanpa kelola infrastruktur -> managed API"],
+      ["pay-as-you-go usage", "biaya sesuai pemakaian", "Akses serverless per pemakaian -> Amazon Bedrock"]
     ],
     tip: {
-      en: "No server management + fast launch → Managed API (Amazon Bedrock)",
-      id: "Tanpa urus server + cepat rilis → Managed API (Amazon Bedrock)"
-    }
+      en: "Fast launch + minimal infrastructure management + pay-as-you-go -> Managed API with Amazon Bedrock",
+      id: "Rilis cepat + minim kelola infrastruktur + bayar sesuai pakai -> Managed API dengan Amazon Bedrock"
+    },
+    source: "https://aws.amazon.com/bedrock/"
   },
   {
     id: "d1-17",
@@ -590,103 +596,105 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.2",
     q: {
-      en: "A video streaming platform wants to display tailored movie recommendations to each subscriber based on their real-time clickstream and viewing history, without building a custom recommender model from scratch. Which AWS service should they choose?",
-      id: "Platform streaming video ingin menampilkan rekomendasi film yang dipersonalisasi untuk tiap pelanggan berdasarkan riwayat tontonan dan klik secara real-time, tanpa membangun model rekomendasi dari nol. Layanan AWS mana yang cocok?"
+      en: "A video streaming company wants to display tailored movie recommendations to each subscriber based on viewing history without building a custom ML model. Which AWS service meets this requirement?",
+      id: "Sebuah perusahaan streaming video ingin menampilkan rekomendasi film yang disesuaikan untuk setiap pelanggan berdasarkan riwayat tontonan tanpa membangun model ML sendiri. Layanan AWS mana yang memenuhi kebutuhan ini?"
     },
     options: [
-      { en: "Amazon Kendra", id: "Amazon Kendra" },
+      { en: "Amazon Comprehend", id: "Amazon Comprehend" },
       { en: "Amazon Rekognition", id: "Amazon Rekognition" },
       { en: "Amazon Personalize", id: "Amazon Personalize" },
-      { en: "AWS Quick Sight (formerly Amazon QuickSight)", id: "AWS Quick Sight (dulu Amazon QuickSight)" }
+      { en: "Amazon Quick", id: "Amazon Quick" }
     ],
     answer: 2,
     why: {
-      en: "Amazon Personalize is a fully managed ML service that makes it easy to generate real-time individualized product, content, and media recommendations based on user interaction data.",
-      id: "Amazon Personalize adalah layanan ML terkelola yang memudahkan pembuatan sistem rekomendasi produk atau film yang dipersonalisasi secara real-time berdasarkan interaksi pengguna."
+      en: "Amazon Personalize is a fully managed ML service that delivers real-time individualized product and media recommendations from user interaction history without requiring custom model development.",
+      id: "Amazon Personalize adalah layanan ML terkelola penuh yang menghasilkan rekomendasi produk dan media secara real-time berdasarkan riwayat interaksi pengguna tanpa perlu membangun model sendiri."
     },
     wrong: [
-      { en: "Amazon Kendra is an enterprise search service (in maintenance for existing customers) for finding answers across internal documents, not a recommendation engine.", id: "Amazon Kendra adalah mesin pencari dokumen internal perusahaan (khusus pelanggan lama), bukan sistem rekomendasi film." },
-      { en: "Amazon Rekognition analyzes visual content inside images and videos rather than recommending titles to users.", id: "Amazon Rekognition menganalisis isi gambar/video (wajah, objek), bukan merekomendasikan film." },
+      { en: "Amazon Comprehend performs natural language processing such as sentiment and entity analysis on text rather than media recommendations.", id: "Amazon Comprehend menjalankan pemrosesan teks seperti sentimen dan entitas, bukan rekomendasi film." },
+      { en: "Amazon Rekognition analyzes visual content inside images and videos rather than recommending titles to subscribers.", id: "Amazon Rekognition menganalisis isi gambar dan video, bukan merekomendasikan tontonan ke pelanggan." },
       { en: "", id: "" },
-      { en: "AWS Quick Sight (formerly Amazon QuickSight) is a business intelligence (BI) dashboarding tool, not a real-time recommendation API.", id: "AWS Quick Sight (dulu Amazon QuickSight) adalah alat dashboard BI dan visualisasi data, bukan mesin rekomendasi." }
+      { en: "Amazon Quick (also branded AWS Quick / AWS Quick Sight, formerly Amazon QuickSight) provides business intelligence dashboards and enterprise insights rather than subscriber recommendation engines.", id: "Amazon Quick (kini juga disebut AWS Quick / AWS Quick Sight, sebelumnya Amazon QuickSight) digunakan untuk dashboard BI dan insight bisnis, bukan mesin rekomendasi pelanggan." }
     ],
     keywords: [
-      ["tailored movie recommendations", "rekomendasi film yang dipersonalisasi", "Sistem rekomendasi = Amazon Personalize"],
-      ["real-time clickstream and viewing history", "interaksi pengguna real-time", "Input khas Amazon Personalize"]
+      ["tailored movie recommendations", "rekomendasi film yang disesuaikan", "Sistem rekomendasi konten -> Amazon Personalize"],
+      ["viewing history", "riwayat tontonan", "Data interaksi pengguna untuk personalisasi real-time"]
     ],
     tip: {
-      en: "Personalized product or content recommendations → Amazon Personalize",
-      id: "Sistem rekomendasi produk/konten → Amazon Personalize"
-    }
+      en: "Tailored product or media recommendations from user history -> Amazon Personalize",
+      id: "Rekomendasi produk atau media dari riwayat pengguna -> Amazon Personalize"
+    },
+    source: "https://aws.amazon.com/personalize/"
   },
   {
     id: "d1-19",
     domain: 1,
     task: "1.3",
     q: {
-      en: "An autonomous driving team using an existing Amazon SageMaker AI labeling workflow collected 200,000 unlabeled street images in Amazon S3 and needs human annotators to draw bounding boxes around pedestrians and traffic signs before training a supervised object-detection model. Which existing SageMaker capability supports this labeling workflow?",
-      id: "Tim mobil otonom yang memakai alur pelabelan Amazon SageMaker AI yang sudah ada mengumpulkan 200.000 gambar jalanan tanpa label di Amazon S3 dan butuh tenaga manusia menggambar kotak pembatas (bounding box) di sekitar pejalan kaki dan rambu lalu lintas sebelum melatih model supervised. Fitur SageMaker lama mana yang mendukung alur pelabelan ini?"
+      en: "A company collected 200,000 street photos in Amazon S3 and wants to train a supervised model to identify pedestrians and traffic signs. Which preparation step is required BEFORE model training can begin?",
+      id: "Sebuah perusahaan mengumpulkan 200.000 foto jalanan di Amazon S3 dan ingin melatih model supervised untuk mengenali pejalan kaki serta rambu lalu lintas. Langkah persiapan mana yang wajib dilakukan SEBELUM pelatihan model dimulai?"
     },
     options: [
-      { en: "Amazon SageMaker Clarify", id: "Amazon SageMaker Clarify" },
-      { en: "Amazon SageMaker Ground Truth", id: "Amazon SageMaker Ground Truth" },
-      { en: "Amazon Augmented AI (Amazon A2I)", id: "Amazon Augmented AI (Amazon A2I)" },
-      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" }
+      { en: "Deploy an endpoint for real-time inference", id: "Men-deploy endpoint untuk real-time inference" },
+      { en: "Add target labels through data annotation", id: "Menambahkan label target lewat anotasi data" },
+      { en: "Run production data drift monitoring jobs", id: "Menjalankan job pemantauan data drift produksi" },
+      { en: "Apply model quantization to shrink weights", id: "Menerapkan model quantization untuk memperkecil bobot" }
     ],
     answer: 1,
     why: {
-      en: "In an existing SageMaker workflow, Amazon SageMaker Ground Truth builds labeled training datasets (such as bounding boxes on images) using human annotators before supervised training. Note: Ground Truth is in maintenance (existing customers continue), and Ground Truth Plus was shut down on 30 June 2026.",
-      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Ground Truth membantu membuat dataset latih berlabel (seperti bounding box gambar) dengan tenaga pelabelan manusia sebelum supervised training. Catatan: Ground Truth berstatus maintenance (khusus pelanggan lama), sedangkan Ground Truth Plus sudah dihentikan 30 Jun 2026."
+      en: "Supervised learning requires labeled ground-truth examples so the model knows what to learn. Before training an object-detection model on raw street photos, annotators (or managed labeling workflows such as Amazon SageMaker Ground Truth) must label pedestrians and traffic signs.",
+      id: "Supervised learning membutuhkan contoh data berlabel (ground truth) agar model tahu target yang harus dipelajari. Sebelum melatih model deteksi objek dari foto mentah, proses anotasi data harus memberi label pada pejalan kaki dan rambu lalu lintas."
     },
     wrong: [
-      { en: "SageMaker Clarify detects bias in datasets and computes SHAP feature attributions rather than managing human bounding-box labeling workflows.", id: "SageMaker Clarify dipakai untuk mendeteksi bias dan menjelaskan prediksi (SHAP), bukan untuk melabeli gambar dengan kotak pembatas oleh manusia." },
+      { en: "Deploying an inference endpoint happens after a model has been trained and evaluated, not before training.", id: "Deployment endpoint inference dilakukan setelah model selesai dilatih dan dievaluasi, bukan sebelum training." },
       { en: "", id: "" },
-      { en: "Amazon A2I routes low-confidence live inference predictions to human reviewers after a model is already trained, rather than creating initial labeled training datasets.", id: "Amazon A2I digunakan untuk review manusia pada prediksi inference ber-confidence rendah setelah model jadi, bukan melabeli 200.000 data latih awal." },
-      { en: "SageMaker Feature Store stores and serves engineered ML features for reuse across models, rather than labeling raw street images.", id: "SageMaker Feature Store menyimpan dan membagikan fitur ML yang sudah diolah, bukan alat pelabelan gambar mentah." }
+      { en: "Monitoring production data drift occurs only after a trained model is deployed and serving live traffic.", id: "Pemantauan data drift produksi baru berjalan setelah model di-deploy dan melayani traffic nyata." },
+      { en: "Model quantization is a post-training optimization technique to reduce model size and latency after weights are trained.", id: "Model quantization adalah teknik optimasi setelah training untuk memperkecil ukuran model, bukan persiapan data awal." }
     ],
     keywords: [
-      ["200,000 unlabeled street images", "gambar mentah tanpa label", "Supervised object detection butuh dataset berlabel bounding box"],
-      ["existing Amazon SageMaker AI labeling workflow", "alur pelabelan SageMaker yang sudah ada", "Pelabelan data latih → SageMaker Ground Truth (khusus pelanggan lama)"]
+      ["train a supervised model", "melatih model supervised", "Supervised learning mewajibkan data latih berlabel"],
+      ["BEFORE model training", "sebelum pelatihan dimulai", "Tahap persiapan awal = anotasi/pelabelan data"]
     ],
     tip: {
-      en: "Create labeled training datasets in an existing SageMaker workflow → Ground Truth (maintenance; Ground Truth Plus shut down 30 Jun 2026)",
-      id: "Buat dataset latih berlabel di alur lama → SageMaker Ground Truth (khusus pelanggan lama; Plus sudah dihentikan 30 Jun 2026)"
-    }
+      en: "Raw images + supervised training -> Create labeled ground-truth data first",
+      id: "Foto mentah + supervised learning -> Lakukan pelabelan/anotasi data lebih dulu"
+    },
+    source: "https://aws.amazon.com/what-is/supervised-learning/"
   },
   {
     id: "d1-20",
     domain: 1,
     task: "1.3",
     q: {
-      en: "A retail operations analyst with no programming background wants to visually clean and prepare sales spreadsheets, build a churn prediction model without writing code, and generate forecasts through a point-and-click workspace in Amazon SageMaker AI. Which capability is BEST suited?",
-      id: "Seorang analis operasional ritel tanpa latar belakang pemrograman ingin membersihkan dan menyiapkan data penjualan secara visual, membangun model prediksi churn tanpa menulis kode, dan membuat prediksi lewat tampilan klik-dan-pilih di Amazon SageMaker AI. Fitur mana yang PALING cocok?"
+      en: "A retail analyst with no programming experience wants to prepare sales spreadsheets and generate customer churn forecasts through a point-and-click interface. Which approach BEST fits this user's skill set?",
+      id: "Seorang analis ritel tanpa pengalaman pemrograman ingin menyiapkan spreadsheet penjualan dan membuat ramalan churn pelanggan melalui antarmuka klik-dan-pilih. Pendekatan mana yang PALING sesuai dengan keahlian pengguna ini?"
     },
     options: [
-      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" },
-      { en: "Amazon SageMaker Pipelines", id: "Amazon SageMaker Pipelines" },
-      { en: "Amazon SageMaker Canvas (including Data Wrangler and Autopilot capabilities)", id: "Amazon SageMaker Canvas (mencakup fitur Data Wrangler dan Autopilot)" },
-      { en: "Amazon SageMaker Model Registry", id: "Amazon SageMaker Model Registry" }
+      { en: "Write custom deep learning code in notebooks", id: "Menulis kode deep learning custom di notebook" },
+      { en: "Build a distributed Spark pipeline on Amazon EMR", id: "Membangun pipeline Spark terdistribusi di Amazon EMR" },
+      { en: "Use a no-code visual ML tool with AutoML", id: "Memakai alat ML visual no-code dengan AutoML" },
+      { en: "Configure CI/CD orchestration with MLOps pipelines", id: "Mengatur orkestrasi CI/CD dengan MLOps pipelines" }
     ],
     answer: 2,
     why: {
-      en: "Amazon SageMaker Canvas gives business analysts a visual, no-code interface to prepare data (incorporating SageMaker Data Wrangler capabilities), automatically train and tune models (powered by AutoML / Autopilot), and generate predictions without writing code.",
-      id: "Amazon SageMaker Canvas memberi antarmuka visual tanpa kode (no-code) bagi analis bisnis untuk menyiapkan data (kini mencakup fitur Data Wrangler), melatih model otomatis (didukung AutoML / Autopilot), dan menghasilkan prediksi."
+      en: "A no-code visual ML workspace with AutoML (such as Amazon SageMaker Canvas inside Amazon SageMaker AI) allows business analysts without coding skills to visually prepare tabular data, automatically train models, and generate forecasts.",
+      id: "Alat ML visual no-code dengan AutoML (seperti Amazon SageMaker Canvas di dalam Amazon SageMaker AI) memungkinkan analis bisnis tanpa keahlian coding menyiapkan data tabel secara visual, melatih model otomatis, dan menghasilkan prediksi."
     },
     wrong: [
-      { en: "SageMaker Debugger monitors training jobs in code to detect issues like vanishing gradients or resource bottlenecks, rather than providing a no-code analyst workspace.", id: "SageMaker Debugger memantau job training ML untuk mendeteksi masalah seperti overfitting atau vanishing gradient, bukan workspace no-code bagi analis bisnis." },
-      { en: "SageMaker Pipelines orchestrates automated CI/CD ML workflows for MLOps engineers rather than offering a no-code visual modeling tool for business analysts.", id: "SageMaker Pipelines untuk orkestrasi CI/CD alur kerja MLOps, bukan alat buat model tanpa kode untuk analis bisnis." },
+      { en: "Writing custom deep learning code in notebooks requires programming and ML engineering skills the analyst does not have.", id: "Menulis kode deep learning di notebook membutuhkan keahlian pemrograman dan ML engineering yang tidak dimiliki analis." },
+      { en: "Building distributed Spark pipelines on Amazon EMR is a code-heavy big data engineering task.", id: "Membangun pipeline Spark di Amazon EMR adalah tugas data engineering berbasis kode." },
       { en: "", id: "" },
-      { en: "SageMaker Model Registry catalogs, versions, and manages approval status for trained models rather than cleaning spreadsheets or training no-code models.", id: "SageMaker Model Registry hanya untuk katalog, versi, dan persetujuan model, bukan alat olah data dan training tanpa kode." }
+      { en: "Configuring CI/CD MLOps pipelines is intended for engineering teams automating production workflows rather than a non-coding analyst building forecasts.", id: "Orkestrasi CI/CD MLOps ditujukan untuk tim engineering yang mengotomatiskan alur produksi, bukan analis non-coding." }
     ],
     keywords: [
-      ["no programming background", "tanpa latar belakang coding", "Analis bisnis tanpa kode → SageMaker Canvas"],
-      ["visually clean and prepare sales spreadsheets", "persiapan data secara visual", "Fitur Data Wrangler yang kini terintegrasi di Canvas"],
-      ["build a churn prediction model without writing code", "buat model ML tanpa kode", "No-code ML & AutoML → SageMaker Canvas / Autopilot"]
+      ["no programming experience", "tanpa pengalaman pemrograman", "Pengguna non-coding membutuhkan alat no-code"],
+      ["point-and-click interface", "antarmuka klik-dan-pilih", "Persiapan data visual dan AutoML -> no-code ML (SageMaker Canvas)"]
     ],
     tip: {
-      en: "No-code ML + visual data prep for business analysts → Amazon SageMaker Canvas (with Data Wrangler & Autopilot)",
-      id: "ML tanpa kode & prep data visual untuk analis bisnis → SageMaker Canvas (mencakup Data Wrangler & Autopilot)"
-    }
+      en: "Business analyst + no programming + visual forecasting -> No-code visual ML / AutoML (SageMaker Canvas)",
+      id: "Analis bisnis + tanpa coding + prediksi visual -> Alat ML visual no-code / AutoML (SageMaker Canvas)"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
   },
   {
     id: "d1-21",
@@ -727,42 +735,43 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.3",
     q: {
-      en: "In an existing Amazon SageMaker AI training workflow, a deep learning engineer wants real-time diagnostics that automatically detect training anomalies—such as vanishing gradients, overfitting, or GPU bottlenecks—so failing jobs can stop early. Which installed SageMaker feature performs this role?",
-      id: "Di alur kerja training Amazon SageMaker AI yang sudah ada, seorang deep learning engineer butuh diagnostik real-time untuk otomatis mendeteksi masalah saat training—seperti vanishing gradient, overfitting, atau bottleneck GPU—agar job bermasalah bisa berhenti lebih awal. Fitur SageMaker terpasang mana yang menjalankan peran ini?"
+      en: "An ML team splits a labeled dataset into training, validation, and test sets before building a classification model. What is the primary purpose of keeping the test set untouched until the end?",
+      id: "Tim ML membagi dataset berlabel menjadi training, validation, dan test set sebelum membangun model klasifikasi. Apa tujuan utama menjaga test set tetap tidak tersentuh hingga tahap akhir?"
     },
     options: [
-      { en: "Amazon SageMaker Experiments", id: "Amazon SageMaker Experiments" },
-      { en: "Amazon SageMaker Model Dashboard", id: "Amazon SageMaker Model Dashboard" },
-      { en: "Amazon SageMaker Feature Store", id: "Amazon SageMaker Feature Store" },
-      { en: "Amazon SageMaker Debugger", id: "Amazon SageMaker Debugger" }
+      { en: "To expand the volume of labeled training examples", id: "Untuk memperbanyak jumlah contoh data latih berlabel" },
+      { en: "To tune model hyperparameters during development", id: "Untuk menyetel hyperparameter model selama pengembangan" },
+      { en: "To clean missing values and normalize raw features", id: "Untuk membersihkan data kosong dan menormalkan fitur mentah" },
+      { en: "To measure unbiased performance on unseen data", id: "Untuk mengukur performa tanpa bias pada data baru" }
     ],
     answer: 3,
     why: {
-      en: "In existing SageMaker workflows, Amazon SageMaker Debugger monitors training jobs in real time to spot vanishing gradients, overfitting, and hardware bottlenecks early. Note: SageMaker Debugger is in maintenance (closed to new customers; existing users continue).",
-      id: "Di alur SageMaker yang sudah ada, Amazon SageMaker Debugger memantau job training secara real-time untuk mendeteksi vanishing gradient, overfitting, dan bottleneck GPU lebih awal. Catatan: Debugger berstatus maintenance (khusus pelanggan lama)."
+      en: "Keeping the test set strictly held out until model selection and tuning are complete provides an unbiased final estimate of how well the model generalizes to new, unseen production data.",
+      id: "Menjaga test set tetap terpisah hingga pemilihan dan penyetelan model selesai memberikan estimasi akhir yang tidak bias mengenai seberapa baik model bekerja pada data baru di produksi."
     },
     wrong: [
-      { en: "SageMaker Experiments organizes, logs, and compares training trials, hyperparameters, and metrics, rather than issuing live vanishing-gradient diagnostic alerts.", id: "SageMaker Experiments mencatat dan membandingkan percobaan training serta hyperparameter, bukan alat deteksi vanishing gradient real-time." },
-      { en: "SageMaker Model Dashboard tracks deployed production models and risk alerts, not live gradient anomalies during training.", id: "SageMaker Model Dashboard memantau model yang sudah di-deploy di produksi, bukan anomali gradient saat training." },
-      { en: "SageMaker Feature Store stores and serves engineered ML features for reuse rather than profiling active training jobs.", id: "SageMaker Feature Store menyimpan fitur ML untuk dipakai ulang, bukan mendiagnosis job training." },
+      { en: "Adding more training examples is handled by data collection or augmentation, whereas holding out a test set reserves data for final evaluation.", id: "Memperbanyak data latih dilakukan dengan pengumpulan atau augmentasi data, bukan dengan menyisihkan test set." },
+      { en: "Hyperparameter tuning and intermediate model comparisons use the validation set, not the final held-out test set.", id: "Penyetelan hyperparameter dan perbandingan selama pengembangan memakai validation set, bukan test set akhir." },
+      { en: "Cleaning missing values and normalizing features are preprocessing steps rather than the reason for holding out a test set.", id: "Membersihkan data kosong dan normalisasi adalah tahap pra-pemrosesan, bukan fungsi test set." },
       { en: "", id: "" }
     ],
     keywords: [
-      ["existing Amazon SageMaker AI training workflow", "alur training SageMaker yang sudah ada", "Debugger berstatus khusus pelanggan lama"],
-      ["vanishing gradients, overfitting, or GPU bottlenecks", "deteksi masalah training real-time", "Diagnostik training = SageMaker Debugger"]
+      ["training, validation, and test sets", "pembagian data training, validasi, dan uji", "Setiap bagian punya peran berbeda dalam siklus ML"],
+      ["keeping the test set untouched", "menjaga test set tidak tersentuh", "Evaluasi akhir yang objektif pada data baru"]
     ],
     tip: {
-      en: "Real-time training diagnostics in existing SageMaker workflows → Debugger (maintenance); Compare runs → Experiments",
-      id: "Diagnostik training real-time di alur SageMaker lama → Debugger (khusus pelanggan lama); Bandingkan trial → Experiments"
-    }
+      en: "Train on training set -> tune on validation set -> unbiased final check on untouched test set",
+      id: "Latih di training set -> setel di validation set -> evaluasi akhir objektif di test set"
+    },
+    source: "https://docs.aws.amazon.com/machine-learning/latest/dg/splitting-the-data-into-training-and-evaluation-data.html"
   },
   {
     id: "d1-23",
     domain: 1,
     task: "1.3",
     q: {
-      en: "An energy utility evaluates a regression model that forecasts peak daily megawatt demand. Large forecasting errors are far more costly to the power grid than small ones, so engineers want a regression metric that squares each error before averaging to penalize big outliers more heavily than Mean Absolute Error (MAE). Which metric should they choose?",
-      id: "Perusahaan listrik mengevaluasi model regresi yang meramalkan beban puncak megawatt harian. Kesalahan prediksi yang besar jauh lebih merugikan jaringan listrik dibanding kesalahan kecil, sehingga engineer menginginkan metrik regresi yang mengkuadratkan tiap error agar kesalahan besar dihukum lebih berat dibanding Mean Absolute Error (MAE). Metrik mana yang harus dipilih?"
+      en: "An energy utility evaluates a regression model that forecasts daily power demand. Large forecast misses are far more costly than small ones. Which metric penalizes large errors more heavily than MAE?",
+      id: "Perusahaan listrik mengevaluasi model regresi yang meramalkan kebutuhan daya harian. Melesetnya ramalan dalam skala besar jauh lebih merugikan dibanding meleset kecil. Metrik mana yang memberi penalti lebih berat pada error besar dibanding MAE?"
     },
     options: [
       { en: "Area Under the ROC Curve (AUC-ROC)", id: "Area Under the ROC Curve (AUC-ROC)" },
@@ -772,23 +781,24 @@ window.QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: "Root Mean Squared Error (RMSE) is a standard regression metric that squares prediction errors before averaging and taking the square root, giving disproportionately higher weight to large outlier errors compared to MAE (which weights all error sizes linearly).",
-      id: "Root Mean Squared Error (RMSE) adalah metrik regresi yang mengkuadratkan selisih error sebelum dirata-rata lalu diakarkan, sehingga kesalahan besar (outlier) mendapat penalti jauh lebih berat dibanding MAE."
+      en: "Root Mean Squared Error (RMSE) is a regression metric that squares errors before averaging and taking the square root, giving greater weight to large outlier misses than Mean Absolute Error (MAE).",
+      id: "Root Mean Squared Error (RMSE) adalah metrik regresi yang mengkuadratkan error sebelum dirata-rata dan diakarkan, sehingga memberi bobot penalti lebih besar pada kesalahan besar dibanding Mean Absolute Error (MAE)."
     },
     wrong: [
-      { en: "AUC-ROC evaluates how well a classification model separates positive and negative classes across thresholds, not continuous numerical regression errors.", id: "AUC-ROC dipakai untuk mengevaluasi model klasifikasi dalam memisahkan kelas, bukan mengukur error angka kontinu pada regresi." },
+      { en: "AUC-ROC evaluates how well a classification model separates classes across thresholds, not continuous regression errors.", id: "AUC-ROC mengevaluasi pemisahan kelas pada model klasifikasi, bukan error angka kontinu pada regresi." },
       { en: "", id: "" },
-      { en: "F1 score is the harmonic mean of precision and recall for classification tasks, not a regression error metric.", id: "F1 score menggabungkan precision dan recall untuk tugas klasifikasi, bukan metrik error regresi." },
-      { en: "A confusion matrix tabulates true/false positives and negatives (TP, TN, FP, FN) for classification models, rather than measuring continuous megawatt forecast errors.", id: "Confusion matrix adalah tabel TP, TN, FP, FN untuk model klasifikasi, bukan ukuran error angka kontinu pada regresi." }
+      { en: "F1 score combines precision and recall for classification tasks rather than measuring continuous forecast errors.", id: "F1 score menggabungkan precision dan recall untuk klasifikasi, bukan mengukur error ramalan kontinu." },
+      { en: "A confusion matrix summarizes classification outcomes (TP, TN, FP, FN) rather than numerical regression errors.", id: "Confusion matrix merangkum hasil klasifikasi (TP, TN, FP, FN), bukan error regresi angka kontinu." }
     ],
     keywords: [
-      ["regression model that forecasts peak daily megawatt demand", "evaluasi model regresi angka kontinu", "Metrik regresi = RMSE / MAE"],
-      ["squares each error before averaging to penalize big outliers more heavily", "kuadratkan error agar outlier besar dihukum lebih berat", "Definisi langsung RMSE vs MAE"]
+      ["regression model that forecasts daily power demand", "model regresi ramalan daya", "Prediksi angka kontinu memakai metrik regresi"],
+      ["penalizes large errors more heavily than MAE", "penalti lebih berat pada error besar dibanding MAE", "Ciri utama Root Mean Squared Error (RMSE)"]
     ],
     tip: {
-      en: "Regression metrics → RMSE (penalizes large errors heavily) & MAE (equal linear weight); Classification → Confusion matrix, F1, AUC-ROC",
-      id: "Metrik regresi → RMSE (hukum error besar lebih berat) & MAE; Klasifikasi → Confusion matrix, F1, AUC-ROC"
-    }
+      en: "Regression + penalize large outlier errors heavily -> RMSE (vs equal linear weight in MAE)",
+      id: "Regresi + hukum error besar lebih berat -> RMSE (dibanding bobot merata pada MAE)"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
   },
   // ===================== DOMAIN 2: Fundamentals of GenAI =====================
   {
@@ -3904,33 +3914,33 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.1",
     q: {
-      en: "A factory collects a structured table of machine sensor readings with timestamps and temperature measurements, but there is no target failure column anywhere in the dataset. Which description BEST characterizes this dataset?",
-      id: "Sebuah pabrik mengumpulkan tabel terstruktur berisi pembacaan sensor mesin dengan timestamp dan pengukuran suhu, tetapi sama sekali tidak ada kolom target kegagalan di dataset tersebut. Deskripsi mana yang PALING tepat menggambarkan dataset ini?"
+      en: "A factory records machine sensor readings in a database table with timestamps and temperature columns, but no target failure column exists. Which description BEST characterizes this dataset?",
+      id: "Sebuah pabrik mencatat pembacaan sensor mesin dalam tabel database berisi kolom timestamp dan suhu, tetapi tidak ada kolom target kegagalan. Deskripsi mana yang PALING tepat menggambarkan dataset ini?"
     },
     options: [
-      { en: "Structured time-series data that is unlabeled", id: "Data time-series terstruktur yang tidak berlabel (unlabeled)" },
-      { en: "Supervised labeled tabular data because it has rows and columns", id: "Data tabel berlabel (labeled) karena sudah berbentuk baris dan kolom" },
-      { en: "Unstructured image data for computer vision", id: "Data gambar tidak terstruktur untuk computer vision" },
-      { en: "Reinforcement learning reward signals", id: "Sinyal reward untuk reinforcement learning" }
+      { en: "Structured unlabeled time-series data", id: "Data time-series terstruktur tanpa label" },
+      { en: "Labeled tabular data for supervised learning", id: "Data tabel berlabel untuk supervised learning" },
+      { en: "Unstructured image data for vision models", id: "Data gambar tidak terstruktur untuk model visi" },
+      { en: "Interactive reward signals for RL agents", id: "Sinyal reward interaktif untuk agen RL" }
     ],
     answer: 0,
     why: {
-      en: "Rows and columns make a table structured, and ordered timestamps make it time-series data—but without a target outcome column it is still unlabeled data, suitable for unsupervised techniques rather than supervised learning.",
-      id: "Baris dan kolom membuat data terstruktur, dan urutan waktu menjadikannya time-series—tetapi tanpa kolom target hasil, data tersebut tetap tidak berlabel (unlabeled) sehingga tidak bisa langsung dipakai untuk supervised learning."
+      en: "Rows and columns make a table structured, and ordered timestamps make it time-series data, but without a target outcome column it remains unlabeled data suitable for unsupervised techniques rather than supervised learning.",
+      id: "Baris dan kolom menjadikan tabel bersifat terstruktur, dan urutan waktu menjadikannya time-series, tetapi tanpa kolom target hasil data ini tetap tidak berlabel (unlabeled) sehingga cocok untuk teknik unsupervised, bukan supervised learning."
     },
     wrong: [
       { en: "", id: "" },
-      { en: "Having structured rows and columns does not automatically supply target labels; a target column is required for supervised learning.", id: "Memiliki baris dan kolom tidak otomatis berarti data berlabel; supervised learning membutuhkan kolom target." },
-      { en: "Sensor timestamps and numeric temperature readings are tabular time-series values, not unstructured image files.", id: "Timestamp dan angka suhu sensor adalah data tabel time-series, bukan file gambar tidak terstruktur." },
-      { en: "Reinforcement learning relies on interactive environment actions and reward/penalty signals rather than static unlabeled sensor tables.", id: "Reinforcement learning memakai interaksi agen dengan sinyal reward/penalty, bukan tabel sensor statis tanpa label." }
+      { en: "Having tabular rows and columns does not automatically provide target labels; supervised learning requires an explicit target column.", id: "Memiliki baris dan kolom tidak otomatis berarti data berlabel; supervised learning membutuhkan kolom target." },
+      { en: "Timestamps and numeric temperature readings are tabular time-series values, not unstructured image files.", id: "Timestamp dan angka suhu adalah nilai tabel time-series, bukan file gambar tidak terstruktur." },
+      { en: "Reinforcement learning uses interactive environment actions and reward signals rather than static unlabeled sensor tables.", id: "Reinforcement learning memakai interaksi agen dengan sinyal reward, bukan tabel sensor statis tanpa label." }
     ],
     keywords: [
-      ["timestamps and temperature measurements", "urutan waktu dan angka sensor", "Data terurut waktu = time-series"],
-      ["no target failure column", "tidak ada kolom target", "Tabel terstruktur tanpa kolom target tetap unlabeled"]
+      ["timestamps and temperature columns", "kolom waktu dan suhu", "Data terurut waktu dalam tabel = structured time-series"],
+      ["no target failure column", "tidak ada kolom target", "Tabel tanpa kolom target tetap unlabeled"]
     ],
     tip: {
-      en: "Structured rows and columns ≠ labeled data; supervised learning requires a target column",
-      id: "Tabel terstruktur belum tentu berlabel; tanpa kolom target tetap unlabeled"
+      en: "Rows and columns do not equal labeled data; no target column -> unlabeled structured time-series",
+      id: "Baris dan kolom belum berarti berlabel; tanpa kolom target -> time-series terstruktur tanpa label"
     },
     source: "https://aws.amazon.com/what-is/unsupervised-learning/"
   },
@@ -4605,12 +4615,12 @@ window.QUESTIONS = [
     task: "1.1",
     select: 2,
     q: {
-      en: "A team deploys two Amazon SageMaker AI workloads: immediate checkout scoring and an offline nightly job over a stored dataset in Amazon S3 without a persistent endpoint. Which inference options match these workloads? (Select TWO.)",
-      id: "Sebuah tim men-deploy dua beban kerja Amazon SageMaker AI: penilaian checkout langsung dan pekerjaan malam offline atas dataset di Amazon S3 tanpa endpoint menetap. Opsi inference mana yang sesuai? (Pilih DUA.)"
+      en: "A team deploys two Amazon SageMaker AI workloads: immediate checkout scoring and an offline nightly job over stored records in Amazon S3 without a persistent endpoint. Which inference options match these workloads? (Select TWO.)",
+      id: "Sebuah tim men-deploy dua beban kerja Amazon SageMaker AI: penilaian checkout langsung dan pekerjaan malam offline atas catatan tersimpan di Amazon S3 tanpa endpoint menetap. Opsi inference mana yang sesuai? (Pilih DUA.)"
     },
     options: [
       { en: "Real-time inference for immediate checkout scoring", id: "Real-time inference untuk penilaian checkout langsung" },
-      { en: "Batch transform for the offline nightly dataset", id: "Batch transform untuk dataset malam offline" },
+      { en: "Batch transform for offline nightly scoring", id: "Batch transform untuk penilaian malam offline" },
       { en: "Asynchronous inference for immediate checkout scoring", id: "Asynchronous inference untuk penilaian checkout langsung" },
       { en: "Serverless inference for constant persistent endpoints", id: "Serverless inference untuk endpoint aktif terus-menerus" },
       { en: "SageMaker JumpStart for nightly offline scoring", id: "SageMaker JumpStart untuk penilaian malam offline" }
@@ -4628,12 +4638,12 @@ window.QUESTIONS = [
       { en: "SageMaker JumpStart is a model hub for finding pretrained models, not an offline batch scoring mode.", id: "SageMaker JumpStart adalah hub model siap pakai, bukan mode penilaian batch offline." }
     ],
     keywords: [
-      ["immediate checkout scoring", "penilaian checkout langsung", "Respons langsung → Real-time inference"],
-      ["offline nightly job", "pekerjaan malam offline tanpa endpoint menetap", "Dataset terbatas → Batch transform"]
+      ["immediate checkout scoring", "penilaian checkout langsung", "Respons langsung -> Real-time inference"],
+      ["offline nightly job", "pekerjaan malam offline tanpa endpoint menetap", "Dataset terbatas -> Batch transform"]
     ],
     tip: {
-      en: "Immediate response → Real-time inference | Offline finite dataset with no persistent endpoint → Batch transform",
-      id: "Respons langsung → Real-time inference | Dataset offline tanpa endpoint menetap → Batch transform"
+      en: "Immediate response -> Real-time inference | Offline finite job with no persistent endpoint -> Batch transform",
+      id: "Respons langsung -> Real-time inference | Pekerjaan offline tanpa endpoint menetap -> Batch transform"
     },
     source: "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
   },

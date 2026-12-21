@@ -8,6 +8,8 @@ const { checkStyle } = require('./lib/style-rules');
 
 // IDs rewritten during Phase 2c must include a verified official AWS `source` URL.
 const REWRITTEN_SOURCE_IDS = [
+  // Domain 1
+  'd1-01', 'd1-06', 'd1-10', 'd1-13', 'd1-15', 'd1-16', 'd1-18', 'd1-19', 'd1-20', 'd1-22', 'd1-23', 'aq-01', 'aq-m01'
 ];
 
 // Commented allowlist for documented style-checker false positives only.
