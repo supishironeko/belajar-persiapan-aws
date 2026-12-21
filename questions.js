@@ -6529,5 +6529,157 @@ window.QUESTIONS = [
       id: "Jejak aktivitas pemanggil -> AWS CloudTrail | Log prompt dan balasan (batasi akses) -> Bedrock model invocation logging"
     },
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+  },
+  {
+    id: "aq-m13",
+    domain: 2,
+    task: "2.1",
+    select: 2,
+    q: {
+      en: "An enterprise designs an agentic AI workflow to automate new customer onboarding across identity checks, contract validation, and account activation. Which two capabilities distinguish an AI agent from a basic single-turn chatbot? (Select TWO.)",
+      id: "Sebuah perusahaan merancang alur kerja agentic AI untuk mengotomatiskan onboarding pelanggan baru lintas pemeriksaan identitas, validasi kontrak, dan aktivasi akun. Dua kapabilitas mana yang membedakan AI agent dari chatbot satu giliran biasa? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Planning multi-step subtasks to achieve a goal", id: "Merencanakan sub-tugas multi-langkah untuk mencapai tujuan" },
+      { en: "Guaranteeing identical deterministic wording every run", id: "Menjamin susunan kata deterministik yang identik di setiap proses" },
+      { en: "Operating without any foundation model during reasoning", id: "Beroperasi tanpa foundation model apa pun saat penalaran" },
+      { en: "Invoking external tools and APIs to complete actions", id: "Memanggil tool dan API eksternal untuk menyelesaikan tindakan" },
+      { en: "Eliminating the need for human oversight or guardrails", id: "Menghilangkan kebutuhan akan pengawasan manusia atau guardrail" }
+    ],
+    answer: [0, 3],
+    why: {
+      en: "Unlike a basic single-turn chatbot that only returns text, an AI agent decomposes complex objectives into planned multi-step subtasks and invokes external tools and APIs to execute actions across systems.",
+      id: "Berbeda dari chatbot satu giliran biasa yang hanya membalas teks, AI agent memecah tujuan kompleks menjadi sub-tugas multi-langkah yang terencana dan memanggil tool serta API eksternal untuk mengeksekusi tindakan lintas sistem."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "AI agents rely on generative foundation models, which remain probabilistic rather than guaranteeing identical wording on every run.", id: "AI agent mengandalkan foundation model generatif yang tetap probabilistik, bukan menjamin susunan kata identik di setiap proses." },
+      { en: "A foundation model is the core reasoning engine inside an AI agent rather than something omitted.", id: "Foundation model adalah mesin penalaran inti di dalam AI agent, bukan komponen yang dihilangkan." },
+      { en: "", id: "" },
+      { en: "Because agents take real actions across business systems, guardrails, action policies, and human oversight remain essential.", id: "Karena agent menjalankan tindakan nyata pada sistem bisnis, guardrail, kebijakan aksi, dan pengawasan manusia tetap sangat penting." }
+    ],
+    keywords: [
+      ["automate new customer onboarding across identity checks, contract validation, and account activation", "otomatiskan onboarding lintas verifikasi, kontrak, dan aktivasi", "Memecah tujuan menjadi sub-tugas multi-langkah"],
+      ["distinguish an AI agent from a basic single-turn chatbot", "bedakan AI agent dari chatbot biasa", "Perencanaan multi-langkah + memanggil tool/API eksternal"]
+    ],
+    tip: {
+      en: "AI agent vs basic chatbot -> Plans multi-step subtasks + invokes external tools and APIs to take actions",
+      id: "AI agent vs chatbot biasa -> Merencanakan sub-tugas multi-langkah + memanggil tool dan API eksternal"
+    },
+    source: "https://aws.amazon.com/what-is/ai-agents/"
+  },
+  {
+    id: "aq-m14",
+    domain: 3,
+    task: "3.4",
+    select: 2,
+    q: {
+      en: "A company tests an internal RAG assistant backed by Amazon Bedrock Knowledge Bases before launch. Which two metrics evaluate how well the pipeline retrieves useful chunks and stays faithful to retrieved evidence? (Select TWO.)",
+      id: "Sebuah perusahaan menguji asisten RAG internal yang didukung Amazon Bedrock Knowledge Bases sebelum peluncuran. Dua metrik mana yang mengevaluasi seberapa baik pipeline mengambil chunk yang berguna dan tetap setia pada bukti yang diambil? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Perplexity across unlabeled public web corpora", id: "Perplexity pada korpus web publik tanpa label" },
+      { en: "Context relevance of the fetched document passages", id: "Relevansi konteks dari bagian dokumen yang diambil" },
+      { en: "Total parameter count of the base language model", id: "Jumlah total parameter dari model bahasa dasar" },
+      { en: "Network bandwidth used during model pre-training", id: "Bandwidth jaringan yang dipakai saat pre-training model" },
+      { en: "Faithfulness of generated answers to source text", id: "Kesetiaan jawaban yang dihasilkan terhadap teks sumber" }
+    ],
+    answer: [1, 4],
+    why: {
+      en: "Amazon Bedrock RAG evaluations assess both sides of the pipeline: context relevance measures whether the retriever fetched useful passages for the question, and faithfulness checks whether the generated answer stays grounded in those passages without inventing facts.",
+      id: "Evaluasi RAG di Amazon Bedrock menilai kedua sisi pipeline: context relevance mengukur apakah retriever mengambil bagian teks yang tepat untuk pertanyaan, dan faithfulness memeriksa apakah jawaban tetap berdasar pada teks sumber tanpa mengarang fakta."
+    },
+    wrong: [
+      { en: "Perplexity evaluates general next-token fluency on raw text rather than RAG retrieval usefulness or grounding to internal passages.", id: "Perplexity mengevaluasi kelancaran prediksi token pada teks umum, bukan ketepatan retrieval RAG atau kepatuhan pada dokumen sumber." },
+      { en: "", id: "" },
+      { en: "Parameter count describes model size rather than how well a RAG pipeline retrieves passages or avoids hallucinations.", id: "Jumlah parameter hanya menggambarkan ukuran model, bukan kualitas retrieval RAG atau ketepatan fakta jawaban." },
+      { en: "Pre-training network bandwidth is a training infrastructure metric and does not measure RAG retrieval or answer quality.", id: "Bandwidth jaringan saat pre-training adalah metrik infrastruktur pelatihan, bukan pengukur kualitas retrieval atau jawaban RAG." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["retrieves useful chunks", "mengambil chunk yang berguna", "Kualitas retrieval -> Context relevance"],
+      ["stays faithful to retrieved evidence", "tetap setia pada bukti yang diambil", "Kualitas generasi grounded -> Faithfulness"]
+    ],
+    tip: {
+      en: "RAG evaluation metrics -> Context relevance (good retrieval) + Faithfulness (answer grounded in retrieved sources)",
+      id: "Metrik evaluasi RAG -> Context relevance (retrieval tepat) + Faithfulness (jawaban setia pada sumber)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+  },
+  {
+    id: "aq-m15",
+    domain: 4,
+    task: "4.1",
+    select: 2,
+    q: {
+      en: "An analytics team confirms that its candidate-screening model consistently scores one smaller applicant group lower because historical hiring data was skewed. Which two actions help mitigate this bias? (Select TWO.)",
+      id: "Sebuah tim analitik memastikan bahwa model penyaring kandidatnya secara konsisten memberi skor lebih rendah pada satu kelompok pelamar yang lebih kecil karena data perekrutan historis yang timpang. Dua tindakan mana yang membantu memitigasi bias ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Rebalance and expand examples for underrepresented groups", id: "Seimbangkan dan perbanyak contoh untuk kelompok yang kurang terwakili" },
+      { en: "Increase the model parameter count without changing inputs", id: "Naikkan jumlah parameter model tanpa mengubah data input" },
+      { en: "Review and adjust features acting as unfair proxy variables", id: "Tinjau dan sesuaikan fitur yang berperan sebagai variabel proksi tidak adil" },
+      { en: "Report only aggregate accuracy across all candidates combined", id: "Laporkan hanya akurasi agregat gabungan seluruh kandidat" },
+      { en: "Raise inference temperature so outputs vary more randomly", id: "Naikkan temperature inference agar output bervariasi lebih acak" }
+    ],
+    answer: [0, 2],
+    why: {
+      en: "Mitigating historical bias requires improving both the dataset and its features: rebalancing and expanding representative examples for underrepresented groups and removing or adjusting proxy variables that indirectly encode protected traits.",
+      id: "Memitigasi bias historis membutuhkan perbaikan dataset sekaligus fiturnya: menyeimbangkan dan memperbanyak contoh representatif bagi kelompok yang kurang terwakili serta meninjau atau menyesuaikan variabel proksi yang secara tidak langsung mencerminkan atribut terlindungi."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Making the model larger without fixing skewed training data can allow the model to memorize historical bias even more strongly.", id: "Memperbesar model tanpa memperbaiki data latih yang timpang justru membuat model makin kuat menghafal bias historis." },
+      { en: "", id: "" },
+      { en: "Reporting only overall accuracy conceals subgroup disparities rather than fixing unfair scoring.", id: "Melaporkan akurasi keseluruhan saja menyembunyikan kesenjangan antarkelompok tanpa memperbaiki bias." },
+      { en: "Raising generative temperature adds random variation rather than addressing skewed training data or proxy features in a screening model.", id: "Menaikkan temperature hanya menambah keacakan teks generatif, bukan mengatasi data timpang atau fitur proksi pada model penyaring." }
+    ],
+    keywords: [
+      ["scores one smaller applicant group lower", "skor lebih rendah pada kelompok pelamar lebih kecil", "Perbaiki representasi -> Rebalance and expand examples"],
+      ["historical hiring data was skewed", "data perekrutan historis timpang", "Hapus bias tersembunyi -> Review and adjust unfair proxy variables"]
+    ],
+    tip: {
+      en: "Mitigate historical dataset bias -> Rebalance underrepresented examples + review and adjust proxy features",
+      id: "Mitigasi bias data historis -> Seimbangkan data kelompok kurang terwakili + tinjau fitur proksi tidak adil"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+  },
+  {
+    id: "aq-m16",
+    domain: 5,
+    task: "5.1",
+    select: 2,
+    q: {
+      en: "A bank launches a public generative AI assistant on Amazon Bedrock and wants to reduce both malicious instruction overrides and accidental exposure of private account numbers in replies. Which two controls help mitigate these risks? (Select TWO.)",
+      id: "Sebuah bank meluncurkan asisten generative AI publik di Amazon Bedrock dan ingin mengurangi upaya pembajakan instruksi berbahaya sekaligus paparan tidak sengaja nomor rekening pribadi pada balasan. Dua kontrol mana yang membantu memitigasi risiko ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Store database credentials inside the hidden system prompt", id: "Simpan kredensial database di dalam system prompt tersembunyi" },
+      { en: "Enable prompt attack and PII filtering in Guardrails", id: "Aktifkan penyaringan prompt attack dan PII di Guardrails" },
+      { en: "Disable invocation logging so private inputs are not saved", id: "Nonaktifkan invocation logging agar input pribadi tidak tersimpan" },
+      { en: "Enforce least-privilege IAM permissions on backend tools", id: "Terapkan izin IAM least-privilege pada tool backend" },
+      { en: "Raise maximum output token limits to catch bad commands", id: "Naikkan batas maksimum output token untuk menangkap perintah buruk" }
+    ],
+    answer: [1, 3],
+    why: {
+      en: "Amazon Bedrock Guardrails detects prompt injection attacks and redacts sensitive PII in inputs and outputs, while enforcing least-privilege IAM permissions on backend tools limits what data an attacker could access even if an injection attempt occurs.",
+      id: "Amazon Bedrock Guardrails mendeteksi serangan prompt injection dan menyensor PII sensitif pada input maupun output, sedangkan penerapan izin IAM least-privilege pada tool backend membatasi data yang bisa diakses meski terjadi upaya injeksi."
+    },
+    wrong: [
+      { en: "Storing database credentials inside a system prompt creates severe secret leakage risk if the prompt is ever exposed.", id: "Menyimpan kredensial database di dalam system prompt menimbulkan risiko kebocoran rahasia yang sangat berbahaya." },
+      { en: "", id: "" },
+      { en: "Disabling invocation logging removes audit visibility needed to detect abuse rather than blocking prompt injection or PII leaks.", id: "Menonaktifkan invocation logging menghilangkan visibilitas audit untuk mendeteksi penyalahgunaan, bukan mencegah injeksi atau kebocoran PII." },
+      { en: "", id: "" },
+      { en: "Raising maximum output tokens simply permits longer replies and provides no protection against instruction overrides or data leaks.", id: "Menaikkan batas maksimum output token hanya mengizinkan balasan lebih panjang tanpa memberi perlindungan terhadap serangan prompt atau kebocoran data." }
+    ],
+    keywords: [
+      ["malicious instruction overrides", "pembajakan instruksi berbahaya", "Cegah prompt injection -> Prompt attack filter + least-privilege IAM"],
+      ["accidental exposure of private account numbers in replies", "paparan nomor rekening pribadi di balasan", "Sensor data sensitif -> PII filtering in Guardrails"]
+    ],
+    tip: {
+      en: "Defend against prompt injection and data leaks -> Guardrails prompt attack & PII filters + least-privilege IAM on tools",
+      id: "Cegah prompt injection & kebocoran data -> Filter prompt attack & PII di Guardrails + izin IAM least-privilege pada tool"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
   }
 ];
