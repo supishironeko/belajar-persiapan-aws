@@ -920,30 +920,31 @@ window.CLF_QUESTIONS = [
     id: 'clf-d2-01',
     domain: 2,
     task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
       en: 'Under the AWS Shared Responsibility Model, which security task is strictly the responsibility of AWS ("Security OF the Cloud")?',
       id: 'Dalam AWS Shared Responsibility Model, tugas keamanan mana yang sepenuhnya menjadi tanggung jawab AWS ("Security OF the Cloud")?'
     },
     options: [
-      { en: 'Configuring Amazon S3 bucket policies and access permissions', id: 'Mengatur kebijakan bucket Amazon S3 dan izin aksesnya' },
-      { en: 'Applying operating system security patches on Amazon EC2 instances', id: 'Memasang patch keamanan sistem operasi pada instance Amazon EC2' },
-      { en: 'Securing physical data center facilities, hardware, and virtualization hypervisors', id: 'Mengamankan fasilitas data center fisik, hardware, dan hypervisor virtualisasi' },
-      { en: 'Enabling multi-factor authentication (MFA) for IAM users', id: 'Mengaktifkan multi-factor authentication (MFA) untuk pengguna IAM' }
+      { en: 'Configuring Amazon S3 bucket access policies', id: 'Mengatur kebijakan akses bucket Amazon S3' },
+      { en: 'Patching the guest operating system on Amazon EC2', id: 'Memasang patch sistem operasi tamu pada Amazon EC2' },
+      { en: 'Securing physical data centers and host hardware', id: 'Mengamankan data center fisik dan hardware host' },
+      { en: 'Enabling multi-factor authentication for IAM users', id: 'Mengaktifkan multi-factor authentication untuk user IAM' }
     ],
     answer: 2,
     why: {
-      en: 'AWS is responsible for "Security OF the Cloud," which includes physical security of data centers, server hardware, global networking infrastructure, and the virtualization layer (hypervisors).',
-      id: 'AWS bertanggung jawab atas "Security OF the Cloud", termasuk keamanan fisik data center, hardware server, infrastruktur jaringan global, dan lapisan virtualisasi (hypervisor).'
+      en: 'AWS is responsible for "Security OF the Cloud," which includes physical security of data centers, server hardware, global networking infrastructure, and the virtualization layer.',
+      id: 'AWS bertanggung jawab atas "Security OF the Cloud", termasuk keamanan fisik data center, hardware server, infrastruktur jaringan global, dan lapisan virtualisasi.'
     },
     wrong: [
       { en: 'S3 bucket policies and data access permissions are customer responsibilities ("Security IN the Cloud").', id: 'Kebijakan bucket S3 dan izin data adalah tanggung jawab pelanggan ("Security IN the Cloud").' },
-      { en: 'Patching the guest OS on Amazon EC2 instances is always the customer responsibility.', id: 'Patching guest OS pada instance Amazon EC2 selalu menjadi tanggung jawab pelanggan.' },
+      { en: 'Patching the guest operating system on Amazon EC2 instances is always the customer responsibility.', id: 'Patching sistem operasi tamu pada instance Amazon EC2 selalu menjadi tanggung jawab pelanggan.' },
       { en: '', id: '' },
       { en: 'Managing IAM users and enabling MFA are customer identity responsibilities.', id: 'Mengelola user IAM dan mengaktifkan MFA adalah tanggung jawab identitas milik pelanggan.' }
     ],
     keywords: [
       ['Shared Responsibility Model', 'model tanggung jawab bersama', 'Memisahkan Security OF vs IN the Cloud'],
-      ['Security OF the Cloud', 'keamanan DARI cloud', 'Selalu mencakup fisik, hardware, jaringan global, dan hypervisor']
+      ['Security OF the Cloud', 'keamanan DARI cloud', 'Mencakup fisik data center, hardware, jaringan global, dan hypervisor']
     ],
     tip: {
       en: 'AWS = Security OF the Cloud (physical, hardware, global network, hypervisor)',
@@ -954,128 +955,132 @@ window.CLF_QUESTIONS = [
     id: 'clf-d2-02',
     domain: 2,
     task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'A company hosts a custom ERP application on Amazon EC2 Linux instances. Who is responsible for patching the Linux guest operating system and configuring the instance-level firewall rules?',
-      id: 'Sebuah perusahaan menjalankan aplikasi ERP custom di instance Linux Amazon EC2. Siapa yang bertanggung jawab mem-patch sistem operasi tamu Linux dan mengatur aturan firewall tingkat instance?'
+      en: 'When running workloads on Amazon EC2, which task is the customer duty under the AWS Shared Responsibility Model?',
+      id: 'Saat menjalankan beban kerja di Amazon EC2, tugas mana yang menjadi kewajiban pelanggan dalam AWS Shared Responsibility Model?'
     },
     options: [
-      { en: 'AWS handles both tasks automatically for all EC2 instances', id: 'AWS menangani kedua tugas secara otomatis untuk semua instance EC2' },
-      { en: 'AWS patches the Linux guest OS, and the customer configures firewall rules', id: 'AWS mem-patch guest OS Linux, dan pelanggan mengatur aturan firewall' },
-      { en: 'The customer patches the Linux guest OS, and AWS configures security group rules', id: 'Pelanggan mem-patch guest OS Linux, dan AWS mengatur aturan security group' },
-      { en: 'The customer is responsible for both patching the guest OS and configuring firewall rules', id: 'Pelanggan bertanggung jawab atas keduanya: patching guest OS dan mengatur aturan firewall' }
+      { en: 'Maintaining physical data center security', id: 'Menjaga keamanan fisik data center' },
+      { en: 'Replacing failed host server hardware', id: 'Mengganti hardware server host yang rusak' },
+      { en: 'Updating the virtualization hypervisor', id: 'Memperbarui hypervisor virtualisasi' },
+      { en: 'Patching the guest operating system', id: 'Memasang patch sistem operasi tamu' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon EC2 is an Infrastructure as a Service (IaaS) offering, so the customer manages everything inside the instance—including guest OS updates/patches, installed software, and firewall rules (security groups and host firewalls).',
-      id: 'Amazon EC2 adalah layanan IaaS, sehingga pelanggan mengelola seluruh isi di dalam instance, termasuk patch guest OS, aplikasi, dan konfigurasi firewall (security group & firewall OS).'
+      en: 'Amazon EC2 is an infrastructure service where the customer manages everything inside the instance, including guest OS updates, installed applications, and security group firewall rules.',
+      id: 'Amazon EC2 adalah layanan infrastruktur di mana pelanggan mengelola seluruh isi di dalam instance, termasuk pembaruan guest OS, aplikasi, dan aturan firewall security group.'
     },
     wrong: [
-      { en: 'AWS patches the underlying host hardware and hypervisor, never the customer guest OS inside EC2.', id: 'AWS mem-patch host fisik dan hypervisor di bawahnya, bukan guest OS di dalam EC2.' },
-      { en: 'AWS does not log into customer EC2 instances to patch the guest operating system.', id: 'AWS tidak masuk ke dalam EC2 pelanggan untuk mem-patch sistem operasi tamu.' },
-      { en: 'Customers define and maintain their own security group and NACL rules in their VPC.', id: 'Pelanggan sendiri yang menentukan dan merawat aturan security group dan NACL di VPC-nya.' },
+      { en: 'Physical data center security is strictly an AWS responsibility under Security OF the Cloud.', id: 'Keamanan fisik data center sepenuhnya tanggung jawab AWS di bawah Security OF the Cloud.' },
+      { en: 'Replacing failed physical host hardware is managed entirely by AWS.', id: 'Penggantian hardware server host fisik yang rusak sepenuhnya dikelola AWS.' },
+      { en: 'AWS maintains and updates the virtualization hypervisor layer beneath EC2.', id: 'AWS merawat dan memperbarui lapisan hypervisor virtualisasi di bawah EC2.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['Amazon EC2 Linux instances', 'instance Linux EC2', 'Layanan IaaS: pelanggan kelola guest OS & firewall'],
-      ['patching the Linux guest operating system', 'patch guest OS Linux', 'Tanggung jawab pelanggan di EC2']
+      ['workloads on Amazon EC2', 'beban kerja di Amazon EC2', 'Pelanggan kelola guest OS, aplikasi, dan firewall'],
+      ['customer duty', 'kewajiban pelanggan', 'Patching guest OS pada EC2 adalah tugas pelanggan']
     ],
     tip: {
-      en: 'Amazon EC2 (IaaS) → Customer patches guest OS & configures security groups',
-      id: 'Amazon EC2 (IaaS) → Pelanggan patch guest OS & atur firewall/security group'
+      en: 'Amazon EC2 -> Customer patches guest OS & configures security groups',
+      id: 'Amazon EC2 -> Pelanggan patch guest OS & atur security group'
     }
   },
   {
     id: 'clf-d2-03',
     domain: 2,
     task: '2.1',
+    source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html',
     q: {
-      en: 'A development team migrates its self-managed PostgreSQL database from Amazon EC2 to a standard managed Amazon RDS DB instance. How does responsibility shift under the AWS Shared Responsibility Model?',
-      id: 'Sebuah tim pengembang memindahkan database PostgreSQL yang tadinya dikelola sendiri di EC2 ke instance Amazon RDS terkelola standar. Bagaimana pergeseran tanggung jawab menurut AWS Shared Responsibility Model?'
+      en: 'When using a managed Amazon RDS instance instead of self-hosting on Amazon EC2, which task shifts to AWS?',
+      id: 'Saat memakai instance Amazon RDS terkelola alih-alih mengelola sendiri di Amazon EC2, tugas mana yang berpindah ke AWS?'
     },
     options: [
-      { en: 'AWS takes over patching the underlying OS and minor database engine patches, while the customer still plans major upgrades, chooses availability options, and manages schema, access, and encryption', id: 'AWS mengambil alih patching OS dasar dan minor patch engine DB, sementara pelanggan tetap merencanakan major upgrade, memilih opsi ketersediaan, serta mengelola skema, akses, dan enkripsi' },
-      { en: 'AWS takes over all customer data classification and IAM user permissions', id: 'AWS mengambil alih seluruh klasifikasi data pelanggan dan izin user IAM' },
-      { en: 'The customer must still manually patch the RDS underlying Linux operating system', id: 'Pelanggan tetap harus mem-patch sistem operasi Linux di bawah RDS secara manual' },
-      { en: 'There is no shift in responsibility between EC2 and Amazon RDS', id: 'Tidak ada pergeseran tanggung jawab antara EC2 dan Amazon RDS' }
+      { en: 'Patching the underlying operating system', id: 'Memasang patch sistem operasi di bawahnya' },
+      { en: 'Designing application tables and schemas', id: 'Merancang tabel dan skema aplikasi' },
+      { en: 'Managing user permissions and passwords', id: 'Mengelola izin pengguna dan kata sandi' },
+      { en: 'Choosing encryption and backup policies', id: 'Memilih kebijakan enkripsi dan backup' }
     ],
     answer: 0,
     why: {
-      en: 'On a standard managed Amazon RDS DB instance, AWS handles underlying OS patching, minor database engine patches, and hardware maintenance, while the customer still plans major version upgrades, selects availability deployments (such as Multi-AZ for failover), and owns database schema, firewall/SG rules, and encryption choices.',
-      id: 'Pada instance Amazon RDS terkelola standar, AWS mengurus patching OS dasar, minor patch engine DB, dan hardware, sedangkan pelanggan tetap merencanakan major version upgrade, memilih opsi ketersediaan (seperti Multi-AZ), serta mengatur skema, akses/firewall, dan enkripsi.'
+      en: 'On a managed Amazon RDS instance, AWS takes over patching the underlying operating system and hardware maintenance, while the customer still manages database schemas, user access, encryption choices, and backup policies.',
+      id: 'Pada instance Amazon RDS terkelola, AWS mengambil alih patching sistem operasi dasar dan perawatan hardware, sedangkan pelanggan tetap mengelola skema, akses pengguna, enkripsi, dan kebijakan backup.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Customers always retain responsibility for their own data classification and IAM access policies.', id: 'Pelanggan selalu bertanggung jawab atas klasifikasi data dan kebijakan akses IAM miliknya.' },
-      { en: 'RDS does not expose SSH access to the underlying OS; AWS patches it for you.', id: 'RDS tidak memberikan akses SSH ke OS dasarnya; AWS yang mem-patch OS tersebut.' },
-      { en: 'Moving from IaaS (EC2) to a managed service (RDS) shifts OS and DB engine maintenance from the customer to AWS.', id: 'Pindah dari IaaS (EC2) ke layanan terkelola (RDS) jelas menggeser tugas patch OS & DB engine ke AWS.' }
+      { en: 'Customers always design and maintain their own application schemas and data models in Amazon RDS.', id: 'Pelanggan selalu merancang dan merawat skema serta model data aplikasinya sendiri di Amazon RDS.' },
+      { en: 'Database accounts, IAM authentication, and user permissions remain the customer responsibility.', id: 'Akun database, autentikasi IAM, dan izin pengguna tetap menjadi tanggung jawab pelanggan.' },
+      { en: 'Customers decide whether to enable encryption and configure backup retention windows in RDS.', id: 'Pelanggan sendiri yang menentukan aktivasi enkripsi serta masa retensi backup di RDS.' }
     ],
     keywords: [
-      ['Amazon EC2 to a standard managed Amazon RDS', 'pindah dari EC2 ke RDS standar', 'Pergeseran tanggung jawab IaaS → Managed Service'],
-      ['responsibility shift', 'pergeseran tanggung jawab', 'Di RDS standar, AWS patch OS & minor engine; pelanggan rencana major upgrade & akses']
+      ['managed Amazon RDS instance', 'instance Amazon RDS terkelola', 'Layanan terkelola menggeser tugas OS ke AWS'],
+      ['task shifts to AWS', 'tugas berpindah ke AWS', 'Di RDS, AWS mengelola patching OS dasar & hardware']
     ],
     tip: {
-      en: 'Amazon RDS → AWS patches OS & DB engine; customer owns schema, access, encryption',
-      id: 'Amazon RDS → AWS patch OS & DB engine; pelanggan urus skema, akses, enkripsi'
+      en: 'Amazon RDS -> AWS patches underlying OS & hardware; customer owns schema, access & encryption',
+      id: 'Amazon RDS -> AWS patch OS dasar & hardware; pelanggan urus skema, akses & enkripsi'
     }
   },
   {
     id: 'clf-d2-04',
     domain: 2,
     task: '2.1',
+    source: 'https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html',
     q: {
-      en: 'An engineering team builds a serverless API using AWS Lambda with a managed Python runtime. Which items remain the customer responsibility for AWS Lambda?',
-      id: 'Sebuah tim engineering membangun API serverless memakai AWS Lambda dengan managed Python runtime. Hal mana saja yang tetap menjadi tanggung jawab pelanggan pada AWS Lambda?'
+      en: 'Under the AWS Shared Responsibility Model, which task remains the customer responsibility when using AWS Lambda?',
+      id: 'Dalam AWS Shared Responsibility Model, tugas mana yang tetap menjadi tanggung jawab pelanggan saat menggunakan AWS Lambda?'
     },
     options: [
-      { en: 'Patching the Lambda execution environment OS and underlying server hardware', id: 'Mem-patch OS lingkungan eksekusi Lambda dan hardware server di bawahnya' },
-      { en: 'Writing secure function code, configuring IAM execution roles, and protecting application data', id: 'Menulis kode fungsi yang aman, mengatur IAM execution role, dan melindungi data aplikasi' },
-      { en: 'Managing physical rack access and environmental controls in the AWS data center', id: 'Mengelola akses rak fisik dan kontrol lingkungan di data center AWS' },
-      { en: 'Updating the managed Python runtime binaries provided by AWS', id: 'Memperbarui biner runtime Python terkelola yang disediakan oleh AWS' }
+      { en: 'Patching the underlying host servers', id: 'Memasang patch server host di bawahnya' },
+      { en: 'Securing function code and IAM roles', id: 'Mengamankan kode fungsi dan IAM role' },
+      { en: 'Securing physical data center access', id: 'Mengamankan akses fisik data center' },
+      { en: 'Updating the underlying host operating system', id: 'Memperbarui sistem operasi host di bawahnya' }
     ],
     answer: 1,
     why: {
-      en: 'With AWS Lambda managed runtimes, AWS manages the underlying host, OS, and managed language runtime patches. The customer remains responsible for function code, dependencies, IAM roles, and data—and if a team packages Lambda as a container image instead, the customer must rebuild and redeploy updated images to consume runtime fixes.',
-      id: 'Pada AWS Lambda dengan managed runtime, AWS mengelola host, OS, dan patch runtime terkelola. Pelanggan tetap bertanggung jawab atas kode fungsi, library, IAM role, dan data—serta wajib membangun ulang dan men-deploy ulang image bila memakai Lambda container image.'
+      en: 'With AWS Lambda, AWS manages the underlying physical servers, host operating system, and managed runtimes, while the customer remains responsible for securing function code, dependencies, IAM roles, and application data.',
+      id: 'Pada AWS Lambda, AWS mengelola server fisik, sistem operasi host, dan managed runtime di bawahnya, sedangkan pelanggan tetap bertanggung jawab atas keamanan kode fungsi, library, IAM role, dan data aplikasi.'
     },
     wrong: [
-      { en: 'AWS manages and patches the underlying OS and hardware for Lambda execution environments.', id: 'AWS yang mengelola dan mem-patch OS dasar serta hardware lingkungan eksekusi Lambda.' },
+      { en: 'AWS manages and patches the underlying physical host servers for AWS Lambda.', id: 'AWS yang mengelola dan mem-patch server host fisik di bawah AWS Lambda.' },
       { en: '', id: '' },
-      { en: 'Physical data center security and HVAC are inherited controls managed solely by AWS.', id: 'Keamanan fisik dan pendingin data center adalah kontrol bawaan yang sepenuhnya dikelola AWS.' },
-      { en: 'AWS maintains and patches AWS-managed Lambda runtimes (whereas container image owners must rebuild and redeploy their own images).', id: 'AWS merawat dan mem-patch managed runtime Lambda (sedangkan pemilik Lambda container image harus rebuild & redeploy image sendiri).' }
+      { en: 'Physical data center access controls are inherited controls managed solely by AWS.', id: 'Kontrol akses fisik data center adalah kontrol bawaan yang sepenuhnya dikelola AWS.' },
+      { en: 'AWS maintains and updates the underlying host operating system for Lambda execution environments.', id: 'AWS merawat dan memperbarui sistem operasi host di lingkungan eksekusi Lambda.' }
     ],
     keywords: [
-      ['AWS Lambda', 'layanan serverless Lambda', 'AWS urus infra/OS/runtime; pelanggan urus kode, IAM, data'],
-      ['customer responsibility', 'tanggung jawab pelanggan', 'Kode fungsi, IAM role, dan data selalu milik pelanggan']
+      ['using AWS Lambda', 'menggunakan AWS Lambda', 'AWS urus infra & OS host; pelanggan urus kode, IAM, data'],
+      ['customer responsibility', 'tanggung jawab pelanggan', 'Kode fungsi dan IAM role selalu milik pelanggan']
     ],
     tip: {
-      en: 'AWS Lambda → AWS manages OS/runtime/infra; customer owns code, IAM permissions, and data',
-      id: 'AWS Lambda → AWS urus OS/runtime/infra; pelanggan urus kode, IAM, dan data'
+      en: 'AWS Lambda -> AWS manages host OS & infra; customer owns code, IAM roles & data',
+      id: 'AWS Lambda -> AWS urus OS host & infra; pelanggan urus kode, IAM role & data'
     }
   },
   {
     id: 'clf-d2-05',
     domain: 2,
     task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'Which of the following is classified as a "shared control" between AWS and the customer under the AWS Shared Responsibility Model?',
-      id: 'Manakah di bawah ini yang termasuk "shared control" (kontrol bersama) antara AWS dan pelanggan dalam AWS Shared Responsibility Model?'
+      en: 'Which activity is classified as a shared control between AWS and the customer under the Shared Responsibility Model?',
+      id: 'Aktivitas mana yang diklasifikasikan sebagai shared control (kontrol bersama) antara AWS dan pelanggan dalam Shared Responsibility Model?'
     },
     options: [
-      { en: 'Physical security of AWS data centers', id: 'Keamanan fisik data center AWS' },
-      { en: 'Customer data classification in Amazon S3', id: 'Klasifikasi data pelanggan di Amazon S3' },
-      { en: 'Patch management and security awareness training', id: 'Patch management dan pelatihan kesadaran keamanan (awareness & training)' },
-      { en: 'Maintenance of AWS global fiber backbone cables', id: 'Perawatan kabel fiber tulang punggung global AWS' }
+      { en: 'Physical security of data center rooms', id: 'Keamanan fisik ruang data center' },
+      { en: 'Classifying sensitive data in Amazon S3', id: 'Mengklasifikasikan data sensitif di Amazon S3' },
+      { en: 'Patch management and awareness training', id: 'Manajemen patch dan pelatihan kesadaran keamanan' },
+      { en: 'Maintaining global fiber backbone links', id: 'Merawat jalur fiber tulang punggung global' }
     ],
     answer: 2,
     why: {
-      en: 'Shared controls apply to both the infrastructure layer and the customer layer in separate contexts: Patch Management (AWS patches infra, customer patches guest OS/apps), Configuration Management, and Awareness & Training (each trains its own staff).',
-      id: 'Shared controls berlaku di lapisan masing-masing: Patch Management (AWS patch infra, pelanggan patch guest OS/app), Configuration Management, serta Awareness & Training (masing-masing melatih stafnya).'
+      en: 'Shared controls apply to both AWS and the customer in separate contexts: Patch Management (AWS patches infrastructure; customer patches guest OS and apps), Configuration Management, and Awareness & Training (each trains its own staff).',
+      id: 'Shared controls berlaku bagi AWS dan pelanggan di lapisan masing-masing: Patch Management (AWS patch infrastruktur; pelanggan patch guest OS dan aplikasi), Configuration Management, serta Awareness & Training (masing-masing melatih stafnya).'
     },
     wrong: [
-      { en: 'Physical data center security is an inherited control owned 100% by AWS.', id: 'Keamanan fisik data center adalah inherited control yang 100% ditangani AWS.' },
-      { en: 'Customer data classification is a customer-specific control owned solely by the customer.', id: 'Klasifikasi data pelanggan adalah kontrol khusus milik pelanggan sendiri.' },
+      { en: 'Physical data center security is an inherited control owned solely by AWS.', id: 'Keamanan fisik data center adalah inherited control yang sepenuhnya ditangani AWS.' },
+      { en: 'Classifying customer data in Amazon S3 is a customer-specific control owned solely by the customer.', id: 'Klasifikasi data pelanggan di Amazon S3 adalah kontrol khusus milik pelanggan sendiri.' },
       { en: '', id: '' },
-      { en: 'Global fiber backbone maintenance is purely an AWS responsibility ("Security OF the Cloud").', id: 'Perawatan kabel fiber global sepenuhnya tanggung jawab AWS ("Security OF the Cloud").' }
+      { en: 'Global fiber backbone maintenance is strictly an AWS responsibility under Security OF the Cloud.', id: 'Perawatan jalur fiber global sepenuhnya tanggung jawab AWS di bawah Security OF the Cloud.' }
     ],
     keywords: [
       ['shared control', 'kontrol bersama', 'Patch management, configuration management, awareness & training'],
@@ -1090,145 +1095,150 @@ window.CLF_QUESTIONS = [
     id: 'clf-d2-06',
     domain: 2,
     task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'An auditor asks how a startup verifies fire suppression, biometric door locks, and HVAC environmental controls for the servers hosting its AWS workloads. What type of control does this represent?',
-      id: 'Seorang auditor menanyakan bagaimana startup memverifikasi sistem pemadam kebakaran, kunci pintu biometrik, dan kontrol lingkungan HVAC untuk server yang menjalankan aplikasi AWS-nya. Jenis kontrol apa ini?'
+      en: 'In the AWS Shared Responsibility Model, what type of control are physical data center locks and fire suppression?',
+      id: 'Dalam AWS Shared Responsibility Model, termasuk jenis kontrol apakah kunci pintu fisik data center dan sistem pemadam kebakaran?'
     },
     options: [
-      { en: 'Customer-specific control', id: 'Kontrol khusus pelanggan (customer-specific control)' },
-      { en: 'Application-layer control', id: 'Kontrol lapisan aplikasi' },
-      { en: 'Shared control', id: 'Kontrol bersama (shared control)' },
-      { en: 'Inherited control', id: 'Kontrol bawaan yang diwarisi dari AWS (inherited control)' }
+      { en: 'Customer-specific control', id: 'Customer-specific control' },
+      { en: 'Application-layer control', id: 'Application-layer control' },
+      { en: 'Shared control', id: 'Shared control' },
+      { en: 'Inherited control', id: 'Inherited control' }
     ],
     answer: 3,
     why: {
-      en: 'Physical and environmental controls—such as biometric access, guards, fire suppression, and HVAC—are Inherited Controls that customers fully inherit from AWS.',
-      id: 'Kontrol fisik dan lingkungan—seperti akses biometrik, penjagaan, pemadam api, dan HVAC—adalah Inherited Controls yang sepenuhnya diwarisi pelanggan dari AWS.'
+      en: 'Physical and environmental controls, such as door locks, security guards, fire suppression, and climate control, are Inherited Controls that customers fully inherit from AWS.',
+      id: 'Kontrol fisik dan lingkungan, seperti kunci pintu, penjagaan, pemadam kebakaran, dan pendingin ruangan, adalah Inherited Controls yang sepenuhnya diwarisi pelanggan dari AWS.'
     },
     wrong: [
-      { en: 'Customer-specific controls are controls solely implemented by the customer, such as encrypting sensitive data inside their app.', id: 'Customer-specific controls adalah kontrol yang murni dibuat pelanggan, seperti enkripsi sisi aplikasi.' },
-      { en: 'Fire suppression and door locks are physical facility controls, not application-layer software controls.', id: 'Pemadam api dan kunci pintu adalah kontrol fasilitas fisik, bukan lapisan aplikasi.' },
-      { en: 'Customers cannot enter AWS data centers or share physical door lock duties; these are 100% inherited from AWS.', id: 'Pelanggan tidak bisa masuk ke data center AWS; keamanan fisik 100% diwarisi dari AWS.' },
+      { en: 'Customer-specific controls are implemented solely by the customer, such as encrypting data inside an application.', id: 'Customer-specific controls diterapkan sepenuhnya oleh pelanggan, seperti enkripsi di dalam aplikasi.' },
+      { en: 'Fire suppression and door locks are physical facility controls, not application-layer software controls.', id: 'Pemadam kebakaran dan kunci pintu adalah kontrol fasilitas fisik, bukan lapisan aplikasi.' },
+      { en: 'Customers do not share physical access duties in AWS data centers; these controls are fully inherited from AWS.', id: 'Pelanggan tidak berbagi tugas akses fisik di data center AWS; kontrol ini 100% diwarisi dari AWS.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['fire suppression, biometric door locks, and HVAC', 'pemadam api, kunci biometrik, HVAC', 'Contoh klasik kontrol fisik & lingkungan'],
-      ['type of control', 'jenis kontrol', 'Fisik & lingkungan → Inherited control']
+      ['physical data center locks and fire suppression', 'kunci fisik data center & pemadam api', 'Contoh klasik kontrol fisik & lingkungan'],
+      ['type of control', 'jenis kontrol', 'Kontrol fisik & lingkungan -> Inherited control']
     ],
     tip: {
-      en: 'Physical & environmental controls (doors, guards, HVAC) → Inherited controls (100% AWS)',
-      id: 'Kontrol fisik & lingkungan (pintu, penjaga, HVAC) → Inherited controls (100% AWS)'
+      en: 'Physical & environmental controls (locks, guards, fire suppression) -> Inherited controls',
+      id: 'Kontrol fisik & lingkungan (kunci, penjaga, pemadam api) -> Inherited controls'
     }
   },
   {
     id: 'clf-d2-07',
     domain: 2,
     task: '2.1',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html',
     q: {
-      en: 'A company stores confidential invoices in Amazon S3. Which statement accurately describes responsibility for protecting those files?',
-      id: 'Sebuah perusahaan menyimpan faktur rahasia di Amazon S3. Pernyataan mana yang akurat menjelaskan tanggung jawab perlindungan file tersebut?'
+      en: 'When storing files in Amazon S3, which security task is the customer responsibility under the Shared Responsibility Model?',
+      id: 'Saat menyimpan file di Amazon S3, tugas keamanan mana yang menjadi tanggung jawab pelanggan dalam Shared Responsibility Model?'
     },
     options: [
-      { en: 'AWS secures the underlying S3 storage infrastructure, while the customer controls bucket policies, access permissions, and encryption choices', id: 'AWS mengamankan infrastruktur storage S3 di bawahnya, sementara pelanggan mengatur bucket policy, izin akses, dan pilihan enkripsi' },
-      { en: 'AWS writes and audits custom bucket policies for every customer bucket', id: 'AWS menulis dan mengaudit bucket policy custom untuk setiap bucket pelanggan' },
-      { en: 'The customer is responsible for replacing failed physical hard drives inside S3 data centers', id: 'Pelanggan bertanggung jawab mengganti hard drive fisik yang rusak di data center S3' },
-      { en: 'AWS automatically makes all buckets public unless the customer buys AWS Enterprise Support', id: 'AWS otomatis membuat semua bucket publik kecuali pelanggan membeli AWS Enterprise Support' }
+      { en: 'Configuring bucket policies and access permissions', id: 'Mengatur bucket policy dan izin akses' },
+      { en: 'Securing physical storage drives in data centers', id: 'Mengamankan drive penyimpanan fisik di data center' },
+      { en: 'Replacing failed disks inside S3 storage racks', id: 'Mengganti disk rusak di dalam rak storage S3' },
+      { en: 'Maintaining the underlying S3 storage hardware', id: 'Merawat hardware penyimpanan S3 di bawahnya' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon S3 is an abstract managed service: AWS operates and secures the storage hardware and software platform, while the customer is responsible for data classification, IAM/bucket access policies, Block Public Access settings, and encryption key management.',
-      id: 'Amazon S3 adalah layanan terkelola: AWS mengamankan hardware dan platform S3, sementara pelanggan bertanggung jawab atas klasifikasi data, bucket policy/IAM, pengaturan Block Public Access, dan kunci enkripsi.'
+      en: 'Amazon S3 is a managed storage service: AWS secures the underlying storage hardware and software platform, while the customer is responsible for data classification, bucket policies, IAM access permissions, and encryption settings.',
+      id: 'Amazon S3 adalah layanan penyimpanan terkelola: AWS mengamankan hardware dan platform S3 di bawahnya, sedangkan pelanggan bertanggung jawab atas klasifikasi data, bucket policy, izin akses IAM, dan pengaturan enkripsi.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Customers author and maintain their own S3 bucket policies and IAM permissions.', id: 'Pelanggan sendiri yang menyusun dan merawat bucket policy serta izin IAM-nya.' },
-      { en: 'Physical disk replacement and hardware decommissioning are strictly AWS responsibilities.', id: 'Penggantian disk fisik dan pemusnahan hardware sepenuhnya tanggung jawab AWS.' },
-      { en: 'S3 buckets block public access by default for all accounts regardless of support plan.', id: 'Bucket S3 memblokir akses publik secara default untuk semua akun tanpa perlu paket Support tertentu.' }
+      { en: 'Securing physical storage drives inside AWS data centers is strictly an AWS responsibility.', id: 'Mengamankan drive penyimpanan fisik di data center AWS sepenuhnya tanggung jawab AWS.' },
+      { en: 'Replacing failed storage disks and hardware decommissioning are managed solely by AWS.', id: 'Penggantian disk rusak dan pemusnahan hardware sepenuhnya dikelola AWS.' },
+      { en: 'Maintaining the underlying S3 storage hardware is part of AWS Security OF the Cloud.', id: 'Merawat hardware penyimpanan S3 di bawahnya termasuk tanggung jawab AWS (Security OF the Cloud).' }
     ],
     keywords: [
-      ['confidential invoices in Amazon S3', 'faktur rahasia di S3', 'Layanan abstrak/terkelola: AWS urus infra, pelanggan urus akses & enkripsi'],
-      ['responsibility for protecting', 'tanggung jawab perlindungan', 'Bucket policy, IAM, dan enkripsi adalah milik pelanggan']
+      ['storing files in Amazon S3', 'menyimpan file di Amazon S3', 'AWS urus hardware S3; pelanggan urus akses & enkripsi'],
+      ['customer responsibility', 'tanggung jawab pelanggan', 'Bucket policy dan izin akses adalah milik pelanggan']
     ],
     tip: {
-      en: 'Amazon S3 → AWS secures storage platform; customer controls policies, permissions & encryption',
-      id: 'Amazon S3 → AWS amankan platform storage; pelanggan atur policy, izin & enkripsi'
+      en: 'Amazon S3 -> AWS secures storage hardware; customer controls bucket policies, permissions & encryption',
+      id: 'Amazon S3 -> AWS amankan hardware storage; pelanggan atur bucket policy, izin & enkripsi'
     }
   },
   {
     id: 'clf-d2-08',
     domain: 2,
     task: '2.1',
+    source: 'https://aws.amazon.com/compliance/shared-responsibility-model/',
     q: {
-      en: 'A security engineer decommissions an EBS volume that held regulated financial records. Who is responsible for securely wiping and destroying the physical storage media at end-of-life?',
-      id: 'Seorang security engineer menghapus volume EBS yang pernah menyimpan catatan keuangan teregulasi. Siapa yang bertanggung jawab menghapus dan menghancurkan media penyimpanan fisik di akhir masa pakainya?'
+      en: 'A company stores data on Amazon EBS volumes. Under the AWS Shared Responsibility Model, which task is handled by AWS?',
+      id: 'Sebuah perusahaan menyimpan data di volume Amazon EBS. Dalam AWS Shared Responsibility Model, tugas mana yang ditangani oleh AWS?'
     },
     options: [
-      { en: 'The customer, by visiting the AWS Region data center', id: 'Pelanggan, dengan mendatangi data center AWS Region' },
-      { en: 'AWS, as part of physical hardware decommissioning under Security OF the Cloud', id: 'AWS, sebagai bagian dari pemusnahan hardware fisik di bawah Security OF the Cloud' },
-      { en: 'A third-party auditor selected from AWS Marketplace', id: 'Auditor pihak ketiga yang dipilih dari AWS Marketplace' },
-      { en: 'Both AWS and the customer equally', id: 'AWS dan pelanggan bersama-sama secara setara' }
+      { en: 'Encrypting data stored on the volumes', id: 'Mengenkripsi data yang disimpan di volume' },
+      { en: 'Destroying storage drives at end of life', id: 'Menghancurkan drive penyimpanan di akhir masa pakai' },
+      { en: 'Managing user access to the volumes', id: 'Mengelola akses pengguna ke volume tersebut' },
+      { en: 'Creating and retaining volume snapshots', id: 'Membuat dan menyimpan snapshot volume' }
     ],
     answer: 1,
     why: {
-      en: 'Physical media disposal and hardware decommissioning (following standards like NIST 800-88) are completely handled by AWS as part of Security OF the Cloud.',
+      en: 'Physical media disposal and hardware decommissioning at end of life are completely handled by AWS as part of Security OF the Cloud.',
       id: 'Pemusnahan media penyimpanan fisik dan hardware di akhir masa pakainya sepenuhnya ditangani oleh AWS sebagai bagian dari Security OF the Cloud.'
     },
     wrong: [
-      { en: 'Customers are never permitted physical access to AWS data centers or storage drives.', id: 'Pelanggan tidak pernah diizinkan mengakses secara fisik data center atau hard drive AWS.' },
+      { en: 'Customers choose whether to enable EBS encryption and manage their encryption keys.', id: 'Pelanggan sendiri yang memilih aktivasi enkripsi EBS dan mengelola kunci enkripsinya.' },
       { en: '', id: '' },
-      { en: 'Hardware destruction is performed directly by AWS staff under strict security procedures, not via AWS Marketplace.', id: 'Pemusnahan hardware dilakukan langsung oleh tim AWS sesuai prosedur ketat, bukan lewat AWS Marketplace.' },
-      { en: 'Physical media destruction is purely an AWS inherited control, not a shared task.', id: 'Pemusnahan media fisik adalah kontrol penuh AWS, bukan tugas bersama.' }
+      { en: 'Managing IAM policies and user access to EBS volumes is a customer responsibility.', id: 'Mengelola kebijakan IAM dan akses pengguna ke volume EBS adalah tanggung jawab pelanggan.' },
+      { en: 'Scheduling and retaining EBS snapshots for backup is controlled by the customer.', id: 'Menjadwalkan dan menyimpan snapshot EBS untuk backup adalah kendali pelanggan.' }
     ],
     keywords: [
-      ['destroying the physical storage media', 'menghancurkan media penyimpanan fisik', 'Termasuk physical hardware decommissioning (tanggung jawab AWS)'],
-      ['end-of-life', 'akhir masa pakai', 'Ditangani penuh oleh AWS di bawah Security OF the Cloud']
+      ['Amazon EBS volumes', 'volume Amazon EBS', 'Bedakan kontrol data pelanggan vs hardware fisik AWS'],
+      ['handled by AWS', 'ditangani oleh AWS', 'Pemusnahan drive fisik -> tanggung jawab AWS']
     ],
     tip: {
-      en: 'Physical hardware & storage media destruction → 100% AWS (Security OF the Cloud)',
-      id: 'Pemusnahan hardware & disk fisik → 100% tanggung jawab AWS'
+      en: 'Physical hardware & storage drive destruction at end of life -> 100% AWS',
+      id: 'Pemusnahan hardware & drive fisik di akhir masa pakai -> 100% tanggung jawab AWS'
     }
   },
   {
     id: 'clf-d2-09',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html',
     q: {
-      en: 'A healthcare startup needs to download AWS SOC 2 and ISO 27001 audit reports and sign an online Business Associate Addendum (BAA) for HIPAA compliance. Which AWS service provides both on demand?',
-      id: 'Sebuah startup kesehatan perlu mengunduh laporan audit SOC 2 serta ISO 27001 milik AWS dan menandatangani Business Associate Addendum (BAA) online untuk kepatuhan HIPAA. Layanan AWS mana yang menyediakan keduanya secara on-demand?'
+      en: 'Which AWS service provides on-demand access to AWS compliance reports and online agreements such as a HIPAA BAA?',
+      id: 'Layanan AWS mana yang menyediakan akses on-demand ke laporan kepatuhan AWS serta perjanjian online seperti HIPAA BAA?'
     },
     options: [
-      { en: 'AWS Audit Manager', id: 'AWS Audit Manager' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' },
       { en: 'AWS Config', id: 'AWS Config' },
       { en: 'AWS Artifact', id: 'AWS Artifact' },
       { en: 'AWS Security Hub', id: 'AWS Security Hub' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Artifact is the self-service portal for downloading AWS security and compliance Reports (SOC, ISO, PCI) and reviewing/accepting AWS Agreements such as the HIPAA BAA.',
-      id: 'AWS Artifact adalah portal mandiri untuk mengunduh Reports kepatuhan AWS (SOC, ISO, PCI) serta meninjau/menandatangani Agreements seperti BAA untuk HIPAA.'
+      en: 'AWS Artifact is the self-service portal for downloading AWS security and compliance reports (such as SOC, ISO, and PCI) and accepting AWS agreements such as the HIPAA Business Associate Addendum (BAA).',
+      id: 'AWS Artifact adalah portal mandiri untuk mengunduh laporan keamanan dan kepatuhan AWS (seperti SOC, ISO, PCI) serta meninjau dan menerima perjanjian AWS seperti HIPAA BAA.'
     },
     wrong: [
-      { en: 'AWS Audit Manager helps customers continuously collect audit evidence from their own AWS accounts rather than downloading AWS SOC/ISO reports or signing BAAs.', id: 'AWS Audit Manager mengumpulkan bukti audit dari akun pelanggan sendiri, bukan tempat unduh laporan SOC/ISO AWS atau tanda tangan BAA.' },
+      { en: 'AWS Trusted Advisor checks your account against best practices rather than providing downloadable AWS compliance reports or BAA agreements.', id: 'AWS Trusted Advisor memeriksa akun terhadap best practice, bukan menyediakan unduhan laporan kepatuhan AWS atau perjanjian BAA.' },
       { en: 'AWS Config records and evaluates resource configuration changes rather than hosting compliance agreements.', id: 'AWS Config merekam dan mengevaluasi perubahan konfigurasi resource, bukan portal dokumen perjanjian kepatuhan.' },
       { en: '', id: '' },
       { en: 'AWS Security Hub aggregates security findings and runs posture checks rather than providing downloadable audit reports or BAA agreements.', id: 'AWS Security Hub mengumpulkan temuan keamanan akun, bukan menyediakan laporan audit SOC/ISO atau BAA.' }
     ],
     keywords: [
-      ['SOC 2 and ISO 27001 audit reports', 'laporan audit SOC 2 & ISO 27001', 'AWS Artifact Reports'],
-      ['Business Associate Addendum (BAA)', 'perjanjian BAA HIPAA', 'AWS Artifact Agreements']
+      ['AWS compliance reports', 'laporan kepatuhan AWS', 'AWS Artifact Reports'],
+      ['online agreements such as a HIPAA BAA', 'perjanjian online seperti HIPAA BAA', 'AWS Artifact Agreements']
     ],
     tip: {
-      en: 'Download AWS compliance reports (SOC/ISO/PCI) + sign Agreements (BAA) → AWS Artifact',
-      id: 'Unduh laporan kepatuhan AWS (SOC/ISO/PCI) + tanda tangan BAA → AWS Artifact'
+      en: 'Download AWS compliance reports (SOC/ISO/PCI) + accept Agreements (BAA) -> AWS Artifact',
+      id: 'Unduh laporan kepatuhan AWS (SOC/ISO/PCI) + setujui Agreements (BAA) -> AWS Artifact'
     }
   },
   {
     id: 'clf-d2-10',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html',
     q: {
-      en: 'A security team wants to know exactly which IAM user deleted an Amazon S3 bucket yesterday afternoon, including the source IP address and timestamp of the API request. Which AWS service provides this audit history?',
-      id: 'Sebuah tim keamanan ingin tahu persis user IAM mana yang menghapus bucket Amazon S3 kemarin sore, lengkap dengan alamat IP asal dan waktu permintaan API-nya. Layanan AWS mana yang menyediakan riwayat audit ini?'
+      en: 'Which AWS service records user activity and account actions so teams can audit who made changes?',
+      id: 'Layanan AWS mana yang mencatat aktivitas pengguna dan tindakan di akun sehingga tim dapat mengaudit siapa yang membuat perubahan?'
     },
     options: [
       { en: 'Amazon CloudWatch', id: 'Amazon CloudWatch' },
@@ -1238,31 +1248,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS CloudTrail logs every API call and console/CLI/SDK action across your AWS account—recording who made the call, what resource was affected, when it happened, and from which IP address.',
-      id: 'AWS CloudTrail mencatat seluruh panggilan API dan aksi di Console/CLI/SDK akun AWS—merekam siapa pelakunya, resource apa yang diubah, kapan, dan dari IP mana.'
+      en: 'AWS CloudTrail logs user activity and account actions across the AWS Management Console, CLI, and SDKs, recording who made a change, when it occurred, and which resource was affected.',
+      id: 'AWS CloudTrail mencatat aktivitas pengguna dan tindakan akun di AWS Management Console, CLI, dan SDK, termasuk siapa yang membuat perubahan, kapan terjadi, dan resource mana yang terdampak.'
     },
     wrong: [
-      { en: 'Amazon CloudWatch monitors performance metrics, application logs, and operational alarms rather than user API audit trails.', id: 'Amazon CloudWatch memantau metrik performa, log aplikasi, dan alarm operasional, bukan jejak audit panggilan API.' },
+      { en: 'Amazon CloudWatch monitors performance metrics, application logs, and operational alarms rather than user activity audit trails.', id: 'Amazon CloudWatch memantau metrik performa, log aplikasi, dan alarm operasional, bukan jejak audit aktivitas pengguna.' },
       { en: 'Amazon Inspector scans EC2 instances, container images, and Lambda functions for software vulnerabilities.', id: 'Amazon Inspector memindai kerentanan software di EC2, ECR, dan Lambda.' },
-      { en: 'Amazon GuardDuty analyzes logs (including CloudTrail) to alert on malicious threats rather than serving as the raw API audit ledger.', id: 'Amazon GuardDuty menganalisis log untuk mendeteksi ancaman, bukan pencatat utama riwayat seluruh panggilan API.' },
+      { en: 'Amazon GuardDuty analyzes telemetry to alert on threats rather than serving as the primary account activity audit log.', id: 'Amazon GuardDuty menganalisis telemetri untuk mendeteksi ancaman, bukan pencatat utama riwayat aktivitas audit akun.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['which IAM user deleted', 'user IAM mana yang menghapus', 'Pertanyaan "who did what" → AWS CloudTrail'],
-      ['source IP address and timestamp of the API request', 'IP asal & waktu panggilan API', 'Catatan khas API audit trail di CloudTrail']
+      ['records user activity', 'mencatat aktivitas pengguna', 'Audit "siapa melakukan apa" -> AWS CloudTrail'],
+      ['audit who made changes', 'mengaudit siapa yang membuat perubahan', 'Fungsi inti AWS CloudTrail']
     ],
     tip: {
-      en: 'Who called which API, when, and from where? → AWS CloudTrail',
-      id: 'Siapa memanggil API apa, kapan, dari IP mana? → AWS CloudTrail'
+      en: 'Audit who performed actions in your AWS account -> AWS CloudTrail',
+      id: 'Audit siapa melakukan tindakan apa di akun AWS -> AWS CloudTrail'
     }
   },
   {
     id: 'clf-d2-11',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html',
     q: {
-      en: 'A compliance officer needs a continuous record of how Amazon EC2 security groups and Amazon S3 bucket settings change over time, plus automatic alerts whenever a resource violates internal configuration rules. Which AWS service should be used?',
-      id: 'Seorang compliance officer butuh catatan berkelanjutan tentang bagaimana pengaturan security group EC2 dan bucket S3 berubah dari waktu ke waktu, plus peringatan otomatis bila ada resource yang melanggar aturan konfigurasi internal. Layanan AWS mana yang harus dipakai?'
+      en: 'Which AWS service continuously tracks resource setting changes over time and evaluates them against internal compliance rules?',
+      id: 'Layanan AWS mana yang terus melacak perubahan pengaturan resource dari waktu ke waktu dan mengevaluasinya terhadap aturan kepatuhan internal?'
     },
     options: [
       { en: 'AWS Config', id: 'AWS Config' },
@@ -1272,65 +1283,67 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'AWS Config continuously records resource configuration histories and evaluates them against desired compliance rules (AWS Config Rules), alerting when configurations drift out of compliance.',
-      id: 'AWS Config terus-menerus merekam riwayat konfigurasi resource dan mengevaluasinya terhadap aturan kepatuhan (Config Rules), lalu memberi tahu jika ada penyimpangan.'
+      en: 'AWS Config continuously records resource configuration histories and evaluates them against desired compliance rules, alerting teams when resource settings drift out of compliance.',
+      id: 'AWS Config terus merekam riwayat konfigurasi resource dan mengevaluasinya terhadap aturan kepatuhan, lalu memberi peringatan jika pengaturan resource menyimpang.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS CloudTrail logs API calls ("who did what"), whereas AWS Config tracks configuration states over time and checks rule compliance.', id: 'AWS CloudTrail mencatat panggilan API ("siapa berbuat apa"), sedangkan AWS Config melacak status konfigurasi dan mengecek kepatuhannya.' },
-      { en: 'Amazon Macie discovers sensitive data (PII) stored inside Amazon S3 objects, not resource configuration drift.', id: 'Amazon Macie menemukan data sensitif (PII) di dalam objek S3, bukan melacak perubahan konfigurasi resource.' },
-      { en: 'AWS Artifact provides AWS-level compliance reports rather than monitoring your account resource configurations.', id: 'AWS Artifact menyediakan laporan kepatuhan milik AWS, bukan memantau konfigurasi resource akunmu.' }
+      { en: 'AWS CloudTrail logs who performed account actions, whereas AWS Config tracks resource setting history and evaluates rule compliance.', id: 'AWS CloudTrail mencatat siapa yang melakukan tindakan, sedangkan AWS Config melacak riwayat pengaturan resource dan mengecek kepatuhan aturan.' },
+      { en: 'Amazon Macie discovers sensitive personal data stored inside Amazon S3 objects rather than tracking resource setting history.', id: 'Amazon Macie menemukan data pribadi sensitif di dalam objek S3, bukan melacak riwayat perubahan pengaturan resource.' },
+      { en: 'AWS Artifact provides AWS-level compliance reports rather than evaluating your account resource settings.', id: 'AWS Artifact menyediakan laporan kepatuhan milik AWS, bukan mengevaluasi pengaturan resource akunmu.' }
     ],
     keywords: [
-      ['settings change over time', 'pengaturan berubah dari waktu ke waktu', 'Riwayat konfigurasi resource → AWS Config'],
-      ['violates internal configuration rules', 'melanggar aturan konfigurasi', 'Evaluasi kepatuhan konfigurasi → AWS Config']
+      ['tracks resource setting changes over time', 'melacak perubahan pengaturan resource dari waktu ke waktu', 'Riwayat pengaturan resource -> AWS Config'],
+      ['evaluates them against internal compliance rules', 'mengevaluasi terhadap aturan kepatuhan', 'Cek kepatuhan aturan -> AWS Config']
     ],
     tip: {
-      en: 'Track resource configuration history & evaluate config compliance rules → AWS Config',
-      id: 'Rekam riwayat konfigurasi resource & cek kepatuhan aturan → AWS Config'
+      en: 'Track resource setting history & evaluate compliance rules -> AWS Config',
+      id: 'Rekam riwayat pengaturan resource & cek kepatuhan aturan -> AWS Config'
     }
   },
   {
     id: 'clf-d2-12',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html',
     q: {
-      en: 'A company wants continuous intelligent threat detection that uses machine learning to alert the security team if an EC2 instance starts communicating with known cryptocurrency mining pools or exhibits anomalous API behavior. Which AWS service fits BEST?',
-      id: 'Sebuah perusahaan ingin deteksi ancaman cerdas berkelanjutan berbasis machine learning yang memperingatkan tim keamanan jika instance EC2 mulai terhubung ke server crypto-mining atau menunjukkan perilaku API tak wajar. Layanan AWS mana yang PALING cocok?'
+      en: 'Which AWS service provides continuous threat detection to identify malicious activity and unauthorized behavior across AWS accounts?',
+      id: 'Layanan AWS mana yang menyediakan deteksi ancaman berkelanjutan untuk mengidentifikasi aktivitas berbahaya dan perilaku tidak sah di akun AWS?'
     },
     options: [
       { en: 'AWS WAF', id: 'AWS WAF' },
       { en: 'Amazon GuardDuty', id: 'Amazon GuardDuty' },
       { en: 'AWS Certificate Manager (ACM)', id: 'AWS Certificate Manager (ACM)' },
-      { en: 'AWS KMS', id: 'AWS KMS' }
+      { en: 'AWS Key Management Service (AWS KMS)', id: 'AWS Key Management Service (AWS KMS)' }
     ],
     answer: 1,
     why: {
-      en: 'Amazon GuardDuty is a managed threat detection service that continuously analyzes CloudTrail, VPC Flow Logs, DNS logs, and more using ML and threat intelligence to spot unauthorized behavior such as crypto-mining or compromised credentials.',
-      id: 'Amazon GuardDuty adalah layanan deteksi ancaman terkelola yang terus menganalisis log (CloudTrail, VPC Flow Logs, DNS) dengan ML untuk mendeteksi crypto-mining, malware, atau akun yang dibajak.'
+      en: 'Amazon GuardDuty is a managed threat detection service that continuously monitors AWS accounts, workloads, and data using machine learning and threat intelligence to spot malicious activity and unauthorized behavior.',
+      id: 'Amazon GuardDuty adalah layanan deteksi ancaman terkelola yang terus memantau akun, beban kerja, dan data AWS memakai machine learning dan intelijen ancaman untuk mendeteksi aktivitas berbahaya dan perilaku tidak sah.'
     },
     wrong: [
-      { en: 'AWS WAF filters incoming HTTP/HTTPS web requests (like SQLi/XSS) rather than continuously analyzing account telemetry for crypto-mining.', id: 'AWS WAF menyaring permintaan web HTTP/HTTPS (seperti SQLi/XSS), bukan menganalisis telemetri akun untuk crypto-mining.' },
+      { en: 'AWS WAF filters incoming HTTP/HTTPS web requests rather than continuously monitoring accounts for broader malicious behavior.', id: 'AWS WAF menyaring permintaan web HTTP/HTTPS, bukan memantau akun secara menyeluruh untuk perilaku berbahaya.' },
       { en: '', id: '' },
       { en: 'ACM provisions and renews SSL/TLS certificates for encryption in transit, not threat detection.', id: 'ACM menyediakan dan memperpanjang sertifikat SSL/TLS untuk enkripsi in transit, bukan deteksi ancaman.' },
-      { en: 'AWS KMS manages cryptographic encryption keys rather than monitoring for malicious network activity.', id: 'AWS KMS mengelola kunci enkripsi, bukan memantau aktivitas jaringan berbahaya.' }
+      { en: 'AWS KMS manages cryptographic encryption keys rather than monitoring for malicious account activity.', id: 'AWS KMS mengelola kunci enkripsi, bukan memantau aktivitas akun berbahaya.' }
     ],
     keywords: [
-      ['intelligent threat detection', 'deteksi ancaman cerdas', 'Kata kunci utama Amazon GuardDuty'],
-      ['cryptocurrency mining', 'penambangan kripto', 'Contoh klasik temuan Amazon GuardDuty']
+      ['continuous threat detection', 'deteksi ancaman berkelanjutan', 'Kata kunci utama Amazon GuardDuty'],
+      ['malicious activity and unauthorized behavior', 'aktivitas berbahaya dan perilaku tidak sah', 'Deteksi cerdas -> Amazon GuardDuty']
     ],
     tip: {
-      en: 'Continuous ML threat detection (crypto-mining, compromised creds, anomalies) → Amazon GuardDuty',
-      id: 'Deteksi ancaman cerdas berbasis ML (crypto-mining, anomali) → Amazon GuardDuty'
+      en: 'Continuous ML-powered threat detection across accounts -> Amazon GuardDuty',
+      id: 'Deteksi ancaman cerdas berkelanjutan di akun AWS -> Amazon GuardDuty'
     }
   },
   {
     id: 'clf-d2-13',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html',
     q: {
-      en: 'A DevSecOps team wants automated, continuous scanning of Amazon EC2 instances, Amazon ECR container images, and AWS Lambda functions for known software vulnerabilities (CVEs) and unintended network exposure. Which service should they enable?',
-      id: 'Sebuah tim DevSecOps ingin pemindaian otomatis berkelanjutan pada instance Amazon EC2, image container Amazon ECR, dan fungsi AWS Lambda untuk menemukan kerentanan software (CVE) dan celah jaringan. Layanan mana yang harus diaktifkan?'
+      en: 'Which AWS service automatically scans Amazon EC2 instances, container images, and AWS Lambda functions for software vulnerabilities?',
+      id: 'Layanan AWS mana yang otomatis memindai instance Amazon EC2, image container, dan fungsi AWS Lambda untuk menemukan kerentanan software?'
     },
     options: [
       { en: 'Amazon Macie', id: 'Amazon Macie' },
@@ -1340,143 +1353,147 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon Inspector automatically discovers and continuously scans EC2 instances, ECR container images, and Lambda functions for software vulnerabilities (CVEs) and unintended network reachability.',
-      id: 'Amazon Inspector secara otomatis memindai EC2, image container ECR, dan fungsi Lambda terus-menerus untuk mendeteksi kerentanan software (CVE) serta eksposur jaringan tak disengaja.'
+      en: 'Amazon Inspector automatically discovers and continuously scans Amazon EC2 instances, Amazon ECR container images, and AWS Lambda functions for software vulnerabilities and unintended network exposure.',
+      id: 'Amazon Inspector secara otomatis memindai instance EC2, image container ECR, dan fungsi Lambda terus-menerus untuk mendeteksi kerentanan software dan eksposur jaringan tak disengaja.'
     },
     wrong: [
-      { en: 'Amazon Macie scans Amazon S3 buckets for sensitive personal data (PII), not software CVEs in EC2 or containers.', id: 'Amazon Macie memindai bucket S3 mencari PII, bukan kerentanan software CVE di EC2 atau container.' },
-      { en: 'Amazon Detective helps analysts investigate the root cause of existing security incidents after they are detected.', id: 'Amazon Detective membantu menginvestigasi akar masalah insiden keamanan setelah terdeteksi.' },
+      { en: 'Amazon Macie scans Amazon S3 buckets for sensitive personal data, not software vulnerabilities in EC2 or containers.', id: 'Amazon Macie memindai bucket S3 mencari data sensitif, bukan kerentanan software di EC2 atau container.' },
+      { en: 'Amazon Detective helps analysts investigate the root cause of security findings after they are detected.', id: 'Amazon Detective membantu menginvestigasi akar masalah temuan keamanan setelah terdeteksi.' },
       { en: '', id: '' },
-      { en: 'AWS Shield protects workloads against DDoS attacks rather than scanning for software CVEs.', id: 'AWS Shield melindungi dari serangan DDoS, bukan memindai kerentanan software CVE.' }
+      { en: 'AWS Shield protects workloads against DDoS attacks rather than scanning for software vulnerabilities.', id: 'AWS Shield melindungi dari serangan DDoS, bukan memindai kerentanan software.' }
     ],
     keywords: [
-      ['continuous scanning', 'pemindaian berkelanjutan', 'Ciri khas Amazon Inspector'],
-      ['known software vulnerabilities (CVEs)', 'kerentanan software (CVE)', 'Fungsi inti Amazon Inspector di EC2, ECR, Lambda']
+      ['automatically scans', 'otomatis memindai', 'Ciri khas Amazon Inspector'],
+      ['software vulnerabilities', 'kerentanan software', 'Pemindaian EC2, container, Lambda -> Amazon Inspector']
     ],
     tip: {
-      en: 'Automated CVE vulnerability & network exposure scanning (EC2, ECR, Lambda) → Amazon Inspector',
-      id: 'Scan kerentanan CVE & celah jaringan otomatis (EC2, ECR, Lambda) → Amazon Inspector'
+      en: 'Automated software vulnerability scanning (EC2, ECR, Lambda) -> Amazon Inspector',
+      id: 'Pemindaian kerentanan software otomatis (EC2, ECR, Lambda) -> Amazon Inspector'
     }
   },
   {
     id: 'clf-d2-14',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html',
     q: {
-      en: 'A bank needs to discover whether any customer credit card numbers or national ID numbers were accidentally uploaded into hundreds of Amazon S3 buckets. Which AWS service automatically identifies this sensitive data?',
-      id: 'Sebuah bank perlu memeriksa apakah ada nomor kartu kredit atau NIK nasabah yang tidak sengaja terunggah ke ratusan bucket Amazon S3. Layanan AWS mana yang otomatis mengenali data sensitif tersebut?'
+      en: 'Which AWS service uses machine learning to automatically discover and classify sensitive personal data in Amazon S3?',
+      id: 'Layanan AWS mana yang memakai machine learning untuk otomatis menemukan dan mengklasifikasikan data pribadi sensitif di Amazon S3?'
     },
     options: [
       { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' },
-      { en: 'AWS Audit Manager', id: 'AWS Audit Manager' },
+      { en: 'AWS Config', id: 'AWS Config' },
       { en: 'Amazon GuardDuty', id: 'Amazon GuardDuty' },
       { en: 'Amazon Macie', id: 'Amazon Macie' }
     ],
     answer: 3,
     why: {
-      en: 'Amazon Macie uses machine learning and pattern matching to automatically discover, classify, and alert on sensitive data such as PII and financial information stored in Amazon S3.',
+      en: 'Amazon Macie uses machine learning and pattern matching to automatically discover, classify, and alert on sensitive data such as PII and financial records stored in Amazon S3.',
       id: 'Amazon Macie memakai machine learning dan pencocokan pola untuk menemukan, mengklasifikasikan, dan memberi peringatan atas data sensitif seperti PII dan data finansial di Amazon S3.'
     },
     wrong: [
-      { en: 'AWS Secrets Manager stores and rotates application credentials like DB passwords, not scanning S3 buckets for PII.', id: 'AWS Secrets Manager menyimpan dan merotasi password/API key, bukan memindai S3 mencari PII.' },
-      { en: 'AWS Audit Manager compiles compliance audit evidence rather than inspecting S3 file contents for credit card numbers.', id: 'AWS Audit Manager menyusun bukti audit kepatuhan, bukan memeriksa isi file S3 mencari nomor kartu kredit.' },
-      { en: 'Amazon GuardDuty detects malicious account and network threats rather than classifying PII inside S3 objects.', id: 'Amazon GuardDuty mendeteksi ancaman berbahaya di akun/jaringan, bukan mengklasifikasikan PII di dalam file S3.' },
+      { en: 'AWS Secrets Manager stores and rotates application credentials like database passwords rather than scanning S3 buckets for PII.', id: 'AWS Secrets Manager menyimpan dan merotasi password aplikasi, bukan memindai S3 mencari PII.' },
+      { en: 'AWS Config records resource setting changes rather than inspecting S3 file contents for sensitive personal data.', id: 'AWS Config merekam perubahan pengaturan resource, bukan memeriksa isi file S3 mencari data pribadi sensitif.' },
+      { en: 'Amazon GuardDuty detects malicious account and network threats rather than classifying PII inside S3 objects.', id: 'Amazon GuardDuty mendeteksi ancaman berbahaya di akun/jaringan, bukan mengklasifikasikan PII di dalam objek S3.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['credit card numbers or national ID', 'nomor kartu kredit / NIK (PII)', 'Data sensitif / PII'],
-      ['hundreds of Amazon S3 buckets', 'ratusan bucket Amazon S3', 'Temukan PII di S3 → Amazon Macie']
+      ['sensitive personal data', 'data pribadi sensitif', 'PII / data sensitif -> Amazon Macie'],
+      ['in Amazon S3', 'di Amazon S3', 'Temukan PII di S3 -> Amazon Macie']
     ],
     tip: {
-      en: 'Discover & protect PII / sensitive data in Amazon S3 → Amazon Macie',
-      id: 'Temukan PII / data sensitif di Amazon S3 → Amazon Macie'
+      en: 'Discover & classify PII / sensitive data in Amazon S3 -> Amazon Macie',
+      id: 'Temukan & klasifikasikan PII / data sensitif di Amazon S3 -> Amazon Macie'
     }
   },
   {
     id: 'clf-d2-15',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html',
     q: {
-      en: 'A security operations center wants a single dashboard that aggregates findings from Amazon GuardDuty, Amazon Inspector, and Amazon Macie while running automated compliance checks against CIS Benchmarks. Which AWS service provides this?',
-      id: 'Sebuah pusat operasi keamanan ingin satu dasbor terpusat yang menggabungkan temuan dari Amazon GuardDuty, Amazon Inspector, dan Amazon Macie sekaligus menjalankan cek kepatuhan otomatis terhadap standar CIS. Layanan AWS mana yang menyediakannya?'
+      en: 'Which AWS service aggregates findings from Amazon GuardDuty, Amazon Inspector, and Amazon Macie into a single dashboard?',
+      id: 'Layanan AWS mana yang menggabungkan temuan dari Amazon GuardDuty, Amazon Inspector, dan Amazon Macie ke dalam satu dasbor?'
     },
     options: [
-      { en: 'AWS Security Hub CSPM (AWS Security Hub)', id: 'AWS Security Hub CSPM (AWS Security Hub)' },
+      { en: 'AWS Security Hub', id: 'AWS Security Hub' },
       { en: 'Amazon CloudWatch', id: 'Amazon CloudWatch' },
       { en: 'AWS Artifact', id: 'AWS Artifact' },
       { en: 'AWS Directory Service', id: 'AWS Directory Service' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Security Hub CSPM (within the AWS Security Hub family) aggregates findings from services like GuardDuty, Inspector, and Macie and runs automated security standards checks such as CIS Benchmarks, PCI DSS, and AWS Foundational Security Best Practices.',
-      id: 'AWS Security Hub CSPM (dalam keluarga AWS Security Hub) menggabungkan temuan dari GuardDuty, Inspector, dan Macie serta menjalankan pemeriksaan standar keamanan otomatis seperti CIS Benchmarks dan PCI DSS.'
+      en: 'AWS Security Hub (including AWS Security Hub CSPM) aggregates findings from services like GuardDuty, Inspector, and Macie into one view and runs automated checks against security standards such as CIS Benchmarks and PCI DSS.',
+      id: 'AWS Security Hub (termasuk AWS Security Hub CSPM) menggabungkan temuan dari GuardDuty, Inspector, dan Macie ke satu dasbor serta menjalankan cek standar keamanan otomatis seperti CIS Benchmarks dan PCI DSS.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Amazon CloudWatch monitors operational metrics and logs rather than aggregating security posture standards like CIS Benchmarks.', id: 'Amazon CloudWatch memantau metrik & log operasional, bukan mengagregasi temuan standar keamanan CIS.' },
-      { en: 'AWS Artifact lets you download AWS compliance documents rather than aggregating live security findings.', id: 'AWS Artifact untuk mengunduh laporan kepatuhan AWS, bukan dasbor agregasi temuan keamanan.' },
-      { en: 'AWS Directory Service provides managed Microsoft Active Directory rather than security finding aggregation.', id: 'AWS Directory Service adalah layanan Active Directory terkelola, bukan dasbor agregasi temuan keamanan.' }
+      { en: 'Amazon CloudWatch monitors operational metrics and logs rather than aggregating findings across security services and compliance benchmarks.', id: 'Amazon CloudWatch memantau metrik dan log operasional, bukan mengagregasi temuan lintas layanan keamanan dan benchmark.' },
+      { en: 'AWS Artifact lets you download AWS compliance documents rather than aggregating live findings across your accounts.', id: 'AWS Artifact untuk mengunduh laporan kepatuhan AWS, bukan dasbor agregasi temuan langsung di akunmu.' },
+      { en: 'AWS Directory Service provides managed Microsoft Active Directory rather than finding aggregation.', id: 'AWS Directory Service adalah layanan Active Directory terkelola, bukan dasbor agregasi temuan.' }
     ],
     keywords: [
-      ['single dashboard that aggregates findings', 'satu dasbor penggabung temuan', 'Ciri utama AWS Security Hub CSPM'],
-      ['CIS Benchmarks', 'standar kepatuhan CIS', 'Cek standar keamanan otomatis di Security Hub CSPM']
+      ['aggregates findings', 'menggabungkan temuan', 'Ciri utama AWS Security Hub'],
+      ['single dashboard', 'satu dasbor', 'Gabungkan GuardDuty, Inspector, Macie -> AWS Security Hub']
     ],
     tip: {
-      en: 'Aggregate GuardDuty/Inspector/Macie findings + CIS/PCI standards checks → AWS Security Hub CSPM',
-      id: 'Gabungkan temuan GuardDuty/Inspector/Macie + cek standar CIS → AWS Security Hub CSPM'
+      en: 'Aggregate GuardDuty/Inspector/Macie findings + standards checks -> AWS Security Hub',
+      id: 'Gabungkan temuan GuardDuty/Inspector/Macie + cek standar -> AWS Security Hub'
     }
   },
   {
     id: 'clf-d2-16',
     domain: 2,
     task: '2.2',
+    source: 'https://docs.aws.amazon.com/kms/latest/developerguide/overview.html',
     q: {
-      en: 'An e-commerce company wants to encrypt data in transit to its Application Load Balancer using HTTPS and also encrypt data at rest in Amazon EBS and Amazon S3 using managed cryptographic keys. Which pair of AWS services BEST meets these two needs?',
-      id: 'Sebuah perusahaan e-commerce ingin mengenkripsi data in transit ke Application Load Balancer memakai HTTPS serta mengenkripsi data at rest di Amazon EBS dan Amazon S3 memakai kunci kriptografi terkelola. Pasangan layanan AWS mana yang PALING tepat?'
+      en: 'Which pair of AWS services provides SSL/TLS certificates for data in transit and cryptographic keys for data at rest?',
+      id: 'Pasangan layanan AWS mana yang menyediakan sertifikat SSL/TLS untuk data in transit dan kunci kriptografi untuk data at rest?'
     },
     options: [
-      { en: 'AWS WAF and Amazon Macie', id: 'AWS WAF dan Amazon Macie' },
-      { en: 'AWS Certificate Manager (ACM) and AWS Key Management Service (AWS KMS)', id: 'AWS Certificate Manager (ACM) dan AWS Key Management Service (AWS KMS)' },
+      { en: 'AWS WAF and AWS Firewall Manager', id: 'AWS WAF dan AWS Firewall Manager' },
+      { en: 'AWS Certificate Manager and AWS KMS', id: 'AWS Certificate Manager dan AWS KMS' },
       { en: 'AWS CloudTrail and AWS Config', id: 'AWS CloudTrail dan AWS Config' },
       { en: 'Amazon Cognito and AWS Shield', id: 'Amazon Cognito dan AWS Shield' }
     ],
     answer: 1,
     why: {
-      en: 'AWS Certificate Manager (ACM) provisions and automatically renews SSL/TLS certificates for encryption in transit (HTTPS on ALB/CloudFront), while AWS KMS creates and manages cryptographic keys for encryption at rest across EBS, S3, RDS, and more.',
-      id: 'AWS Certificate Manager (ACM) menyediakan dan memperpanjang sertifikat SSL/TLS untuk enkripsi in transit (HTTPS), sedangkan AWS KMS mengelola kunci kriptografi untuk enkripsi at rest di EBS, S3, dan layanan lainnya.'
+      en: 'AWS Certificate Manager (ACM) provisions and renews SSL/TLS certificates for encryption in transit (HTTPS), while AWS Key Management Service (AWS KMS) creates and manages cryptographic keys for encryption at rest across EBS, S3, RDS, and more.',
+      id: 'AWS Certificate Manager (ACM) menyediakan dan memperpanjang sertifikat SSL/TLS untuk enkripsi in transit (HTTPS), sedangkan AWS KMS membuat dan mengelola kunci kriptografi untuk enkripsi at rest di EBS, S3, RDS, dan layanan lain.'
     },
     wrong: [
-      { en: 'AWS WAF filters HTTP attacks and Macie finds PII in S3; neither issues TLS certificates or manages EBS encryption keys.', id: 'WAF menyaring serangan HTTP dan Macie mencari PII di S3; keduanya bukan pengelola sertifikat TLS atau kunci enkripsi EBS.' },
+      { en: 'AWS WAF filters web requests and Firewall Manager manages firewall policies across accounts; neither issues TLS certificates or encryption keys.', id: 'AWS WAF menyaring permintaan web dan Firewall Manager mengelola aturan firewall lintas akun; keduanya bukan penerbit sertifikat TLS atau kunci enkripsi.' },
       { en: '', id: '' },
-      { en: 'CloudTrail and Config provide API auditing and configuration tracking, not TLS certificates or encryption keys.', id: 'CloudTrail dan Config untuk audit API dan pelacakan konfigurasi, bukan sertifikat TLS atau kunci enkripsi.' },
-      { en: 'Cognito manages web/mobile user sign-in and Shield mitigates DDoS attacks rather than handling encryption keys.', id: 'Cognito untuk autentikasi user dan Shield untuk proteksi DDoS, bukan manajemen kunci enkripsi.' }
+      { en: 'CloudTrail and Config provide activity auditing and configuration tracking rather than TLS certificates or encryption keys.', id: 'CloudTrail dan Config untuk audit aktivitas dan pelacakan konfigurasi, bukan sertifikat TLS atau kunci enkripsi.' },
+      { en: 'Cognito manages web and mobile user sign-in and Shield mitigates DDoS attacks rather than managing certificates or encryption keys.', id: 'Cognito untuk autentikasi pengguna dan Shield untuk proteksi DDoS, bukan manajemen sertifikat atau kunci enkripsi.' }
     ],
     keywords: [
-      ['encrypt data in transit', 'enkripsi saat dikirim (HTTPS)', 'Sertifikat SSL/TLS → ACM'],
-      ['encrypt data at rest', 'enkripsi saat tersimpan', 'Kunci enkripsi terkelola → AWS KMS']
+      ['SSL/TLS certificates for data in transit', 'sertifikat SSL/TLS untuk data in transit', 'Enkripsi in transit -> AWS Certificate Manager (ACM)'],
+      ['cryptographic keys for data at rest', 'kunci kriptografi untuk data at rest', 'Kunci enkripsi terkelola -> AWS KMS']
     ],
     tip: {
-      en: 'In transit (SSL/TLS certs) → ACM | At rest (managed encryption keys) → AWS KMS',
-      id: 'In transit (sertifikat TLS) → ACM | At rest (kunci enkripsi) → AWS KMS'
+      en: 'In transit (SSL/TLS certs) -> ACM | At rest (cryptographic keys) -> AWS KMS',
+      id: 'In transit (sertifikat TLS) -> ACM | At rest (kunci enkripsi) -> AWS KMS'
     }
   },
   {
     id: 'clf-d2-17',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html',
     q: {
-      en: 'An application running on an Amazon EC2 instance needs to read files from an Amazon S3 bucket. What is the AWS security best practice for granting this access?',
-      id: 'Sebuah aplikasi yang berjalan di instance Amazon EC2 perlu membaca file dari bucket Amazon S3. Apa praktik keamanan terbaik (best practice) AWS untuk memberikan akses ini?'
+      en: 'An application on Amazon EC2 needs read access to an Amazon S3 bucket. What is the AWS best practice for granting permissions?',
+      id: 'Sebuah aplikasi di Amazon EC2 memerlukan akses baca ke bucket Amazon S3. Apa praktik terbaik AWS untuk memberikan izin ini?'
     },
     options: [
-      { en: 'Store the AWS account root user access keys in an environment file on the EC2 instance', id: 'Simpan access key root user akun AWS di file environment pada instance EC2' },
-      { en: 'Make the Amazon S3 bucket publicly readable so no credentials are needed', id: 'Buat bucket Amazon S3 bisa dibaca publik agar tidak perlu kredensial' },
-      { en: 'Attach an IAM role with least-privilege S3 read permissions to the EC2 instance', id: 'Pasang IAM role dengan izin baca S3 seminimal mungkin (least privilege) ke instance EC2' },
-      { en: 'Hardcode an IAM user access key and secret key inside the application source code', id: 'Tulis langsung access key dan secret key IAM user di dalam kode sumber aplikasi' }
+      { en: 'Store root user keys on the EC2 instance', id: 'Simpan access key root user di instance EC2' },
+      { en: 'Make the Amazon S3 bucket publicly readable', id: 'Buat bucket Amazon S3 dapat dibaca publik' },
+      { en: 'Attach an IAM role to the EC2 instance', id: 'Pasang IAM role ke instance EC2 tersebut' },
+      { en: 'Hardcode IAM user keys in the source code', id: 'Tulis langsung access key IAM user di kode sumber' }
     ],
     answer: 2,
     why: {
-      en: 'Attaching an IAM role to the EC2 instance supplies automatically rotated, temporary security credentials via STS without storing long-term access keys on disk or in source code, adhering to least privilege.',
+      en: 'Attaching an IAM role to the EC2 instance supplies automatically rotated, temporary credentials without storing long-term access keys on disk or in source code, adhering to least privilege.',
       id: 'Memasang IAM role ke instance EC2 memberikan kredensial sementara yang dirotasi otomatis tanpa menyimpan access key permanen di disk atau kode sumber, sekaligus menerapkan least privilege.'
     },
     wrong: [
@@ -1486,89 +1503,92 @@ window.CLF_QUESTIONS = [
       { en: 'Hardcoding long-term IAM user keys in source code creates a major credential leak risk.', id: 'Menulis access key IAM secara hardcode di kode sumber berisiko tinggi bocor.' }
     ],
     keywords: [
-      ['application running on an Amazon EC2 instance', 'aplikasi di EC2', 'Gunakan IAM Role (kredensial sementara), jangan access key statis'],
-      ['security best practice', 'praktik keamanan terbaik', 'IAM role + least privilege']
+      ['application on Amazon EC2', 'aplikasi di Amazon EC2', 'Gunakan IAM Role (kredensial sementara), jangan access key statis'],
+      ['best practice for granting permissions', 'praktik terbaik memberikan izin', 'Pasang IAM role dengan least privilege']
     ],
     tip: {
-      en: 'EC2 / Lambda accessing other AWS services → Attach an IAM Role (never hardcode keys)',
-      id: 'EC2 / Lambda akses layanan AWS lain → Pasang IAM Role (jangan hardcode key)'
+      en: 'EC2 / Lambda accessing other AWS services -> Attach an IAM Role (never hardcode keys)',
+      id: 'EC2 / Lambda akses layanan AWS lain -> Pasang IAM Role (jangan hardcode key)'
     }
   },
   {
     id: 'clf-d2-18',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html',
     q: {
-      en: 'Which task can ONLY be performed by the AWS account root user and CANNOT be delegated to an IAM administrator?',
-      id: 'Tugas manakah yang HANYA bisa dilakukan oleh AWS account root user dan TIDAK BISA didelegasikan ke administrator IAM?'
+      en: 'Which task requires signing in as the AWS account root user instead of using an IAM administrator?',
+      id: 'Tugas mana yang mengharuskan masuk sebagai AWS account root user alih-alih menggunakan administrator IAM?'
     },
     options: [
-      { en: 'Creating new Amazon EC2 instances and VPC subnets', id: 'Membuat instance Amazon EC2 dan subnet VPC baru' },
+      { en: 'Launching new Amazon EC2 instances in a VPC', id: 'Menjalankan instance Amazon EC2 baru di VPC' },
       { en: 'Viewing monthly spending in AWS Cost Explorer', id: 'Melihat pengeluaran bulanan di AWS Cost Explorer' },
-      { en: 'Creating IAM roles and custom managed policies', id: 'Membuat IAM role dan custom managed policy' },
-      { en: 'Closing a standalone AWS account or changing the root user password', id: 'Menutup akun AWS mandiri atau mengubah password root user' }
+      { en: 'Creating new IAM roles and managed policies', id: 'Membuat IAM role dan managed policy baru' },
+      { en: 'Changing the root email or enabling MFA Delete', id: 'Mengubah email root atau mengaktifkan MFA Delete' }
     ],
     answer: 3,
     why: {
-      en: 'Certain sensitive account-level actions require the root user: closing a standalone AWS account (note: member accounts inside AWS Organizations can be closed centrally from the management account), changing root user settings (email, password), restoring IAM permissions when locked out, registering as a seller in the RI Marketplace, and enabling S3 MFA Delete. Changing the AWS Support plan can be delegated to IAM.',
-      id: 'Beberapa tindakan sensitif tingkat akun wajib root user: menutup akun AWS mandiri/standalone (akun anggota AWS Organizations bisa ditutup terpusat dari management account), mengubah email/password root, memulihkan izin IAM yang terkunci, daftar penjual RI Marketplace, dan mengaktifkan S3 MFA Delete. Mengubah paket AWS Support bisa didelegasikan lewat IAM.'
+      en: 'Sensitive account-level tasks require the root user, including changing root user settings (email or password), enabling Amazon S3 MFA Delete, closing a standalone AWS account, and restoring IAM permissions when locked out.',
+      id: 'Tindakan sensitif tingkat akun wajib memakai root user, termasuk mengubah pengaturan root (email atau password), mengaktifkan Amazon S3 MFA Delete, menutup akun AWS mandiri, dan memulihkan izin IAM yang terkunci.'
     },
     wrong: [
-      { en: 'Creating EC2 instances and VPCs is standard daily work that should be done with IAM users or roles.', id: 'Membuat EC2 dan VPC adalah pekerjaan harian standar yang seharusnya dilakukan lewat IAM.' },
-      { en: 'IAM users can be granted access to Billing and Cost Explorer once billing access is enabled.', id: 'User IAM bisa diberi akses melihat Billing dan Cost Explorer.' },
+      { en: 'Launching EC2 instances and VPC resources is standard daily work done with IAM users or roles.', id: 'Menjalankan EC2 dan resource VPC adalah pekerjaan harian standar lewat IAM.' },
+      { en: 'IAM identities can view Billing and Cost Explorer once billing access is granted.', id: 'Identitas IAM bisa diberi akses melihat Billing dan Cost Explorer.' },
       { en: 'IAM administrators routinely create IAM roles and policies without needing the root user.', id: 'Administrator IAM bisa membuat role dan policy tanpa memerlukan root user.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['ONLY be performed by the AWS account root user', 'HANYA bisa oleh root user', 'Tugas khusus root: tutup akun, ubah password root, S3 MFA Delete'],
-      ['CANNOT be delegated to an IAM administrator', 'tidak bisa didelegasikan ke admin IAM', 'Membedakan tugas harian IAM vs tindakan khusus root']
+      ['AWS account root user', 'AWS account root user', 'Tugas khusus root: ubah email/password root, S3 MFA Delete, tutup akun mandiri'],
+      ['instead of using an IAM administrator', 'alih-alih administrator IAM', 'Membedakan tugas harian IAM vs tindakan khusus root']
     ],
     tip: {
-      en: 'Root-only tasks: close account, change root settings (email/password), restore locked IAM admin, S3 MFA Delete',
-      id: 'Tugas khusus Root: tutup akun, ubah pengaturan root (email/password), pulihkan admin IAM terkunci, aktifkan S3 MFA Delete'
+      en: 'Root-only tasks: change root email/password, close standalone account, restore locked IAM admin, S3 MFA Delete',
+      id: 'Tugas khusus Root: ubah email/password root, tutup akun mandiri, pulihkan admin IAM terkunci, S3 MFA Delete'
     }
   },
   {
     id: 'clf-d2-19',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html',
     q: {
-      en: 'A company just opened a new AWS account. Which combination of steps BEST protects the AWS account root user?',
-      id: 'Sebuah perusahaan baru saja membuka akun AWS baru. Kombinasi langkah mana yang PALING tepat untuk melindungi AWS account root user?'
+      en: 'What is an AWS best practice for protecting the root user of a new AWS account?',
+      id: 'Apa praktik terbaik AWS untuk melindungi root user pada akun AWS yang baru dibuat?'
     },
     options: [
-      { en: 'Enable MFA on the root user, avoid creating root access keys, and use IAM or IAM Identity Center for daily tasks', id: 'Aktifkan MFA di root user, jangan buat root access keys, dan pakai IAM atau IAM Identity Center untuk tugas harian' },
-      { en: 'Create root access keys for every developer so everyone can troubleshoot emergencies', id: 'Buat root access keys untuk setiap developer agar semua orang bisa menangani darurat' },
-      { en: 'Share the root password in the team chat and disable MFA for faster sign-in', id: 'Bagikan password root di chat tim dan matikan MFA supaya login lebih cepat' },
-      { en: 'Delete the root user immediately after creating the first IAM user', id: 'Hapus root user segera setelah membuat IAM user pertama' }
+      { en: 'Enable MFA and avoid creating root access keys', id: 'Aktifkan MFA dan hindari membuat access key root' },
+      { en: 'Create root access keys for emergency access', id: 'Buat access key root untuk akses darurat' },
+      { en: 'Delete the root user after creating IAM users', id: 'Hapus root user setelah membuat IAM user' },
+      { en: 'Use the root user for daily admin operations', id: 'Gunakan root user untuk operasi admin harian' }
     ],
     answer: 0,
     why: {
-      en: 'AWS best practices for protecting the root user are: enable MFA, never create root access keys, delete any existing root access keys and move processes to temporary IAM roles, lock away the strong root password, and use IAM Identity Center or IAM roles for daily tasks.',
-      id: 'Praktik terbaik melindungi root user: aktifkan MFA, jangan buat access key root, hapus kunci root yang sudah ada dan alihkan proses ke role sementara, simpan password kuat di tempat aman, serta pakai IAM Identity Center atau role IAM untuk tugas harian.'
+      en: 'AWS recommends enabling MFA on the root user, avoiding root access keys, locking away the strong password, and using IAM Identity Center or IAM roles for daily administration.',
+      id: 'AWS menyarankan mengaktifkan MFA di root user, menghindari pembuatan access key root, menyimpan password kuat di tempat aman, dan memakai IAM Identity Center atau IAM role untuk administrasi harian.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Distributing root access keys gives unrestricted power over the entire account and violates basic AWS security hygiene.', id: 'Membagikan root access key memberi kuasa penuh tanpa batas dan melanggar aturan keamanan dasar AWS.' },
-      { en: 'Sharing root credentials and disabling MFA drastically increases account takeover risk.', id: 'Membagikan password root dan mematikan MFA sangat meningkatkan risiko pembajakan akun.' },
-      { en: 'The root user cannot be deleted without closing the entire AWS account; instead it must be locked down and rarely used.', id: 'Root user tidak bisa dihapus tanpa menutup seluruh akun AWS; solusinya adalah dikunci rapat dan jarang dipakai.' }
+      { en: 'Creating root access keys increases account takeover risk; AWS recommends avoiding them completely.', id: 'Membuat access key root meningkatkan risiko pembajakan akun; AWS menyarankan untuk tidak membuatnya sama sekali.' },
+      { en: 'The root user cannot be deleted without closing the entire AWS account; instead it should be secured and rarely used.', id: 'Root user tidak bisa dihapus tanpa menutup seluruh akun AWS; solusinya adalah dikunci rapat dan jarang dipakai.' },
+      { en: 'Using the root user for daily administration violates least privilege; use IAM roles or IAM Identity Center instead.', id: 'Memakai root user untuk administrasi harian melanggar least privilege; gunakan IAM role atau IAM Identity Center.' }
     ],
     keywords: [
-      ['opened a new AWS account', 'membuka akun AWS baru', 'Langkah pengamanan awal akun wajib kunci root user'],
-      ['protects the AWS account root user', 'melindungi akun root AWS', 'Aktifkan MFA + tanpa access keys + pakai IAM/Identity Center harian']
+      ['best practice for protecting the root user', 'praktik terbaik melindungi root user', 'Aktifkan MFA + tanpa root access keys'],
+      ['new AWS account', 'akun AWS baru', 'Kunci rapat root user sejak awal']
     ],
     tip: {
-      en: 'Protect Root: enable MFA + zero root access keys + use IAM / Identity Center for daily work',
-      id: 'Amankan Root: aktifkan MFA + nol access keys + pakai IAM / Identity Center untuk harian'
+      en: 'Protect Root: enable MFA + avoid root access keys + use IAM / Identity Center for daily work',
+      id: 'Amankan Root: aktifkan MFA + hindari root access keys + pakai IAM / Identity Center harian'
     }
   },
   {
     id: 'clf-d2-20',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html',
     q: {
-      en: 'An enterprise manages 45 AWS accounts under AWS Organizations and wants employees to sign in once with their existing corporate identity provider to access all assigned AWS accounts and cloud apps. Which service should they use?',
-      id: 'Sebuah perusahaan mengelola 45 akun AWS di bawah AWS Organizations dan ingin karyawannya login sekali memakai penyedia identitas kantor untuk mengakses semua akun AWS dan aplikasi cloud yang ditugaskan. Layanan mana yang harus digunakan?'
+      en: 'A company with dozens of AWS accounts wants employees to sign in once with existing corporate credentials to access all assigned accounts. Which AWS service should it use?',
+      id: 'Sebuah perusahaan dengan puluhan akun AWS ingin karyawannya masuk sekali memakai kredensial kantor yang sudah ada untuk mengakses semua akun yang ditugaskan. Layanan AWS mana yang harus dipakai?'
     },
     options: [
       { en: 'Amazon Cognito', id: 'Amazon Cognito' },
@@ -1578,31 +1598,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'AWS IAM Identity Center (successor to AWS SSO) is the recommended service for centrally managing workforce single sign-on (SSO) access across multiple AWS Organizations accounts and business applications, including federation with external identity providers.',
-      id: 'AWS IAM Identity Center adalah layanan resmi untuk mengelola akses Single Sign-On (SSO) karyawan secara terpusat ke banyak akun AWS Organizations dan aplikasi bisnis, termasuk federasi dengan IdP kantor.'
+      en: 'AWS IAM Identity Center is the recommended service for centrally managing workforce single sign-on (SSO) across multiple AWS Organizations accounts and cloud applications using existing corporate credentials.',
+      id: 'AWS IAM Identity Center adalah layanan resmi untuk mengelola akses Single Sign-On (SSO) karyawan secara terpusat ke banyak akun AWS Organizations dan aplikasi cloud memakai kredensial kantor.'
     },
     wrong: [
-      { en: 'Amazon Cognito manages customer sign-up/sign-in for consumer web and mobile apps, not enterprise workforce access to AWS accounts.', id: 'Amazon Cognito untuk login pengguna aplikasi web/mobile (pelanggan akhir), bukan SSO karyawan ke banyak akun AWS.' },
+      { en: 'Amazon Cognito manages customer sign-up and sign-in for consumer web and mobile apps, not enterprise workforce access to AWS accounts.', id: 'Amazon Cognito untuk login pengguna aplikasi web/mobile (pelanggan akhir), bukan SSO karyawan ke banyak akun AWS.' },
       { en: '', id: '' },
-      { en: 'AWS Secrets Manager stores and rotates database credentials and API keys, not workforce SSO.', id: 'AWS Secrets Manager menyimpan dan merotasi password/API key, bukan layanan SSO karyawan.' },
+      { en: 'AWS Secrets Manager stores and rotates database credentials and API keys, not workforce single sign-on.', id: 'AWS Secrets Manager menyimpan dan merotasi password/API key, bukan layanan SSO karyawan.' },
       { en: 'AWS RAM shares VPC subnets and AWS resources across accounts rather than handling employee sign-in.', id: 'AWS RAM membagikan resource seperti subnet antar akun, bukan mengatur login karyawan.' }
     ],
     keywords: [
-      ['45 AWS accounts under AWS Organizations', 'banyak akun di AWS Organizations', 'Multi-account workforce access → IAM Identity Center'],
-      ['sign in once with their existing corporate identity provider', 'login sekali (SSO) dengan IdP kantor', 'Federasi SSO → AWS IAM Identity Center']
+      ['dozens of AWS accounts', 'puluhan akun AWS', 'Akses multi-akun karyawan -> AWS IAM Identity Center'],
+      ['sign in once with existing corporate credentials', 'masuk sekali dengan kredensial kantor', 'Federasi SSO -> AWS IAM Identity Center']
     ],
     tip: {
-      en: 'Workforce SSO across multiple AWS Organizations accounts → AWS IAM Identity Center',
-      id: 'SSO karyawan ke banyak akun AWS Organizations → AWS IAM Identity Center'
+      en: 'Workforce SSO across multiple AWS Organizations accounts -> AWS IAM Identity Center',
+      id: 'SSO karyawan ke banyak akun AWS Organizations -> AWS IAM Identity Center'
     }
   },
   {
     id: 'clf-d2-21',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html',
     q: {
-      en: 'A mobile gaming company wants to add user registration, email sign-in, MFA, and social login (Sign in with Google/Apple) for millions of external players. Which AWS service is purpose-built for this?',
-      id: 'Sebuah perusahaan game mobile ingin menambahkan pendaftaran akun, login email, MFA, dan login media sosial (Google/Apple) untuk jutaan pemain eksternal. Layanan AWS mana yang dibuat khusus untuk ini?'
+      en: 'Which AWS service adds user sign-up, sign-in, and social login for millions of web and mobile app users?',
+      id: 'Layanan AWS mana yang menambahkan pendaftaran, login, dan social login bagi jutaan pengguna aplikasi web dan mobile?'
     },
     options: [
       { en: 'AWS IAM Identity Center', id: 'AWS IAM Identity Center' },
@@ -1612,169 +1633,172 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'Amazon Cognito provides scalable customer identity and access management (CIAM)—sign-up, sign-in, MFA, and social/OIDC/SAML federation—for millions of web and mobile app users.',
+      en: 'Amazon Cognito provides scalable customer identity and access management (sign-up, sign-in, MFA, and social identity providers) for millions of web and mobile application users.',
       id: 'Amazon Cognito dirancang khusus untuk autentikasi jutaan pengguna aplikasi web dan mobile, lengkap dengan registrasi, login, MFA, dan login media sosial.'
     },
     wrong: [
-      { en: 'AWS IAM Identity Center is designed for internal workforce SSO to AWS accounts, not millions of consumer mobile gamers.', id: 'AWS IAM Identity Center ditujukan untuk SSO karyawan internal ke akun AWS, bukan jutaan pemain game.' },
+      { en: 'AWS IAM Identity Center is designed for internal workforce SSO to AWS accounts, not millions of consumer app users.', id: 'AWS IAM Identity Center ditujukan untuk SSO karyawan internal ke akun AWS, bukan jutaan pengguna aplikasi konsumen.' },
       { en: 'AWS Directory Service runs managed Microsoft Active Directory for corporate domains, not consumer social logins.', id: 'AWS Directory Service untuk Microsoft Active Directory perusahaan, bukan login sosial jutaan konsumen.' },
       { en: '', id: '' },
       { en: 'AWS Organizations manages multiple AWS accounts and consolidated billing, not end-user app authentication.', id: 'AWS Organizations mengelola banyak akun AWS dan tagihan gabungan, bukan autentikasi pengguna aplikasi.' }
     ],
     keywords: [
-      ['user registration, email sign-in', 'pendaftaran & login user aplikasi', 'Fungsi utama Amazon Cognito'],
-      ['social login', 'login media sosial', 'Federasi pengguna web/mobile → Amazon Cognito'],
-      ['millions of external players', 'jutaan pengguna eksternal', 'Consumer scale → Amazon Cognito (bukan IAM User)']
+      ['user sign-up, sign-in, and social login', 'pendaftaran, login, dan social login', 'Fungsi utama Amazon Cognito'],
+      ['millions of web and mobile app users', 'jutaan pengguna aplikasi web dan mobile', 'Skala konsumen -> Amazon Cognito']
     ],
     tip: {
-      en: 'Web/mobile customer sign-up, sign-in & social login at scale → Amazon Cognito',
-      id: 'Registrasi, login & social login pengguna web/mobile → Amazon Cognito'
+      en: 'Web/mobile customer sign-up, sign-in & social login at scale -> Amazon Cognito',
+      id: 'Registrasi, login & social login pengguna web/mobile -> Amazon Cognito'
     }
   },
   {
     id: 'clf-d2-22',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html',
     q: {
-      en: 'An application connects to an Amazon RDS database. Security policy mandates that database passwords must never be stored in plaintext configuration files and must be rotated automatically every 30 days. Which AWS service meets this requirement with the LEAST effort?',
-      id: 'Sebuah aplikasi terhubung ke database Amazon RDS. Kebijakan keamanan mewajibkan password database tidak pernah disimpan dalam file konfigurasi plaintext dan harus dirotasi otomatis setiap 30 hari. Layanan AWS mana yang memenuhi syarat ini dengan usaha PALING sedikit?'
+      en: 'Which AWS service securely stores database passwords and automatically rotates them on a schedule?',
+      id: 'Layanan AWS mana yang menyimpan password database secara aman dan otomatis merotasinya sesuai jadwal?'
     },
     options: [
-      { en: 'AWS KMS', id: 'AWS KMS' },
-      { en: 'Amazon S3', id: 'Amazon S3' },
+      { en: 'AWS Key Management Service', id: 'AWS Key Management Service' },
+      { en: 'AWS Certificate Manager', id: 'AWS Certificate Manager' },
       { en: 'AWS CloudTrail', id: 'AWS CloudTrail' },
       { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' }
     ],
     answer: 3,
     why: {
-      en: 'AWS Secrets Manager securely stores database credentials and API keys encrypted at rest and provides built-in automatic password rotation for services like Amazon RDS and Aurora.',
-      id: 'AWS Secrets Manager menyimpan kredensial database dan API key secara terenkripsi serta memiliki fitur bawaan rotasi password otomatis (mis. untuk Amazon RDS dan Aurora).'
+      en: 'AWS Secrets Manager securely stores database credentials and API keys encrypted at rest and provides built-in automatic password rotation for services like Amazon RDS and Amazon Aurora.',
+      id: 'AWS Secrets Manager menyimpan kredensial database dan API key secara terenkripsi serta memiliki fitur bawaan rotasi password otomatis untuk layanan seperti Amazon RDS dan Amazon Aurora.'
     },
     wrong: [
-      { en: 'AWS KMS manages encryption keys, not database password storage or automatic RDS credential rotation.', id: 'AWS KMS mengelola kunci enkripsi, bukan menyimpan atau merotasi password database RDS otomatis.' },
-      { en: 'Amazon S3 stores objects and does not natively rotate Amazon RDS database passwords.', id: 'Amazon S3 menyimpan file objek dan tidak punya fitur bawaan rotasi password database RDS.' },
-      { en: 'AWS CloudTrail records API audit logs rather than storing or rotating application credentials.', id: 'AWS CloudTrail mencatat log audit API, bukan menyimpan atau merotasi kredensial.' },
+      { en: 'AWS Key Management Service manages cryptographic encryption keys rather than storing or rotating database passwords.', id: 'AWS Key Management Service mengelola kunci enkripsi, bukan menyimpan atau merotasi password database.' },
+      { en: 'AWS Certificate Manager issues and renews SSL/TLS certificates rather than managing database credentials.', id: 'AWS Certificate Manager menerbitkan dan memperpanjang sertifikat SSL/TLS, bukan mengelola kredensial database.' },
+      { en: 'AWS CloudTrail records account activity audit logs rather than storing or rotating application credentials.', id: 'AWS CloudTrail mencatat log audit aktivitas akun, bukan menyimpan atau merotasi kredensial.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['database passwords', 'password database', 'Kredensial rahasia aplikasi'],
-      ['rotated automatically every 30 days', 'dirotasi otomatis tiap 30 hari', 'Fitur unggulan AWS Secrets Manager']
+      ['database passwords', 'password database', 'Kredensial rahasia aplikasi -> AWS Secrets Manager'],
+      ['automatically rotates them', 'otomatis merotasinya', 'Fitur unggulan AWS Secrets Manager']
     ],
     tip: {
-      en: 'Store DB passwords/API keys + automatic rotation → AWS Secrets Manager',
-      id: 'Simpan password DB/API key + rotasi otomatis → AWS Secrets Manager'
+      en: 'Store DB passwords/API keys + automatic rotation -> AWS Secrets Manager',
+      id: 'Simpan password DB/API key + rotasi otomatis -> AWS Secrets Manager'
     }
   },
   {
     id: 'clf-d2-23',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html',
     q: {
-      en: 'A junior analyst only needs permission to read objects from one specific Amazon S3 bucket. Instead of granting full AdministratorAccess, the security lead assigns a policy allowing only s3:GetObject on that single bucket. Which security principle is being enforced?',
-      id: 'Seorang analis junior hanya butuh izin membaca objek dari satu bucket Amazon S3 tertentu. Alih-alih memberi AdministratorAccess penuh, security lead hanya memberi izin s3:GetObject pada bucket tersebut. Prinsip keamanan mana yang diterapkan?'
+      en: 'A junior analyst needs read-only access to one Amazon S3 bucket, so an administrator grants only that permission and nothing more. Which security practice is this?',
+      id: 'Seorang analis junior hanya memerlukan akses baca ke satu bucket Amazon S3, sehingga administrator hanya memberikan izin tersebut dan tidak lebih. Praktik keamanan mana ini?'
     },
     options: [
-      { en: 'Principle of least privilege', id: 'Principle of least privilege (hak akses seminimal mungkin)' },
-      { en: 'Security by obscurity', id: 'Security by obscurity' },
-      { en: 'Multi-AZ redundancy', id: 'Redundansi Multi-AZ' },
-      { en: 'Defense in depth at the edge', id: 'Defense in depth di edge' }
+      { en: 'Principle of least privilege', id: 'Principle of least privilege' },
+      { en: 'Shared responsibility model', id: 'Shared responsibility model' },
+      { en: 'Multi-factor authentication', id: 'Multi-factor authentication' },
+      { en: 'Defense in depth at the edge', id: 'Defense in depth at the edge' }
     ],
     answer: 0,
     why: {
-      en: 'The principle of least privilege means granting users, groups, or roles only the exact permissions required to perform their specific tasks and nothing more.',
+      en: 'The principle of least privilege means granting users, groups, or roles only the exact minimum permissions required to perform their specific tasks and nothing more.',
       id: 'Principle of least privilege berarti memberikan izin seminimal mungkin yang benar-benar dibutuhkan untuk menyelesaikan pekerjaan dan tidak lebih.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Security by obscurity relies on hiding system details rather than enforcing strict access permissions.', id: 'Security by obscurity mengandalkan penyembunyian detail sistem, bukan pembatasan izin eksplisit.' },
-      { en: 'Multi-AZ redundancy is an availability architecture pattern, not an IAM permission principle.', id: 'Redundansi Multi-AZ adalah pola ketersediaan infrastruktur, bukan prinsip izin IAM.' },
-      { en: 'Edge defense involves CloudFront, WAF, and Shield rather than scoping an IAM policy to a single S3 action.', id: 'Pertahanan di edge memakai CloudFront, WAF, dan Shield, bukan pembatasan izin IAM.' }
+      { en: 'The shared responsibility model divides security duties between AWS and the customer rather than scoping individual IAM permissions.', id: 'Shared responsibility model membagi tugas keamanan antara AWS dan pelanggan, bukan membatasi izin IAM per individu.' },
+      { en: 'Multi-factor authentication adds an extra sign-in verification step rather than limiting what actions a user can perform.', id: 'Multi-factor authentication menambah lapisan verifikasi login, bukan membatasi izin akses yang diberikan.' },
+      { en: 'Edge defense protects traffic with services like CloudFront, WAF, and Shield rather than scoping an IAM policy.', id: 'Pertahanan di edge memakai CloudFront, WAF, dan Shield, bukan pembatasan izin IAM.' }
     ],
     keywords: [
-      ['only needs permission to read', 'hanya butuh izin baca', 'Batasi akses seperlunya'],
-      ['allowing only s3:GetObject on that single bucket', 'hanya izinkan s3:GetObject di satu bucket', 'Penerapan langsung principle of least privilege']
+      ['read-only access to one Amazon S3 bucket', 'akses baca ke satu bucket S3', 'Batasi akses seperlunya'],
+      ['only that permission and nothing more', 'hanya izin itu dan tidak lebih', 'Definisi Principle of least privilege']
     ],
     tip: {
-      en: 'Grant only the exact minimum permissions needed → Principle of least privilege',
-      id: 'Beri izin seminimal mungkin sesuai kebutuhan → Principle of least privilege'
+      en: 'Grant only the exact minimum permissions needed -> Principle of least privilege',
+      id: 'Beri izin seminimal mungkin sesuai kebutuhan -> Principle of least privilege'
     }
   },
   {
     id: 'clf-d2-24',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html',
     q: {
-      en: 'An operations team has 20 developers who all require identical permissions to deploy Lambda functions and view CloudWatch logs. What is the cleanest way to manage their permissions in AWS IAM?',
-      id: 'Sebuah tim operasi memiliki 20 developer yang semuanya butuh izin identik untuk men-deploy fungsi Lambda dan melihat log CloudWatch. Apa cara paling rapi untuk mengelola izin mereka di AWS IAM?'
+      en: 'Twenty developers need identical permissions to deploy AWS Lambda functions and view logs. What is the BEST way to manage their IAM permissions?',
+      id: 'Dua puluh developer membutuhkan izin identik untuk men-deploy fungsi AWS Lambda dan melihat log. Apa cara TERBAIK untuk mengelola izin IAM mereka?'
     },
     options: [
-      { en: 'Attach an inline policy individually to each of the 20 IAM users', id: 'Pasang inline policy satu per satu ke masing-masing dari 20 IAM user' },
-      { en: 'Create an IAM group, attach a managed policy to the group, and add all 20 IAM users to that group', id: 'Buat IAM group, pasang managed policy ke group tersebut, lalu masukkan ke-20 IAM user ke dalamnya' },
-      { en: 'Share one single IAM user login among all 20 developers', id: 'Bagikan satu akun login IAM user untuk dipakai bersama oleh ke-20 developer' },
-      { en: 'Grant all 20 users the root user credentials with a shared MFA device', id: 'Berikan kredensial root user dengan perangkat MFA bersama kepada ke-20 user' }
+      { en: 'Attach an inline policy to each IAM user', id: 'Pasang inline policy ke tiap IAM user' },
+      { en: 'Attach a managed policy to a shared IAM group', id: 'Pasang managed policy ke IAM group bersama' },
+      { en: 'Share one IAM user login among all developers', id: 'Bagikan satu login IAM user ke semua developer' },
+      { en: 'Assign root credentials to the developer team', id: 'Berikan kredensial root kepada tim developer' }
     ],
     answer: 1,
     why: {
-      en: 'IAM best practice is to assign permissions to IAM Groups using managed policies and place individual IAM Users into those groups—simplifying updates and auditing without sharing logins.',
-      id: 'Best practice IAM adalah memasang managed policy ke IAM Group lalu memasukkan user individual ke dalam group tersebut, sehingga perubahan izin rapi tanpa berbagi akun login.'
+      en: 'IAM best practice is to assign permissions to an IAM group using managed policies and place individual IAM users into that group, making updates simple without sharing logins.',
+      id: 'Best practice IAM adalah memasang managed policy ke IAM group lalu memasukkan tiap IAM user ke dalamnya, sehingga pembaruan izin mudah tanpa berbagi akun login.'
     },
     wrong: [
-      { en: 'Duplicating inline policies across 20 individual users is error-prone and hard to maintain when permissions change.', id: 'Menyalin inline policy ke 20 user satu per satu rawan kesalahan dan sulit dirawat saat izin berubah.' },
+      { en: 'Duplicating inline policies across twenty individual users is error-prone and hard to maintain when permissions change.', id: 'Menyalin inline policy ke dua puluh user satu per satu rawan kesalahan dan sulit dirawat saat izin berubah.' },
       { en: '', id: '' },
-      { en: 'Sharing a single IAM user breaks individual accountability in CloudTrail audit logs.', id: 'Berbagi satu akun IAM user menghilangkan akuntabilitas individu di log audit CloudTrail.' },
+      { en: 'Sharing a single IAM user breaks individual accountability in AWS CloudTrail audit logs.', id: 'Berbagi satu akun IAM user menghilangkan akuntabilitas individu di log audit AWS CloudTrail.' },
       { en: 'Root credentials must never be shared for daily developer tasks.', id: 'Kredensial root tidak boleh pernah dibagikan untuk tugas developer harian.' }
     ],
     keywords: [
-      ['20 developers who all require identical permissions', '20 developer dengan izin identik', 'Kelompokkan ke dalam IAM Group'],
-      ['cleanest way to manage their permissions', 'cara paling rapi kelola izin', 'Pasang managed policy ke IAM group']
+      ['identical permissions', 'izin identik', 'Kelompokkan user dengan izin sama ke dalam IAM group'],
+      ['BEST way to manage their IAM permissions', 'cara TERBAIK kelola izin IAM', 'Pasang managed policy ke IAM group']
     ],
     tip: {
-      en: 'Multiple users needing the same permissions → Put users in an IAM Group + attach policy to Group',
-      id: 'Banyak user dengan izin sama → Masukkan ke IAM Group + pasang policy di Group'
+      en: 'Multiple users needing the same permissions -> Put users in an IAM Group + attach managed policy',
+      id: 'Banyak user dengan izin sama -> Masukkan ke IAM Group + pasang managed policy'
     }
   },
   {
     id: 'clf-d2-25',
     domain: 2,
     task: '2.3',
+    source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html',
     q: {
-      en: 'A company wants to store non-sensitive application configuration flags alongside encrypted API keys in a hierarchical structure (such as /prod/app/api-key) at low cost, without needing automatic password rotation. Which AWS capability fits BEST?',
-      id: 'Sebuah perusahaan ingin menyimpan flag konfigurasi aplikasi bersama API key terenkripsi dalam struktur hierarkis (seperti /prod/app/api-key) dengan biaya rendah, tanpa membutuhkan rotasi password otomatis. Kemampuan AWS mana yang PALING cocok?'
+      en: 'Which AWS capability stores application configuration data and encrypted secrets in a hierarchy without built-in automatic password rotation?',
+      id: 'Kemampuan AWS mana yang menyimpan data konfigurasi aplikasi dan rahasia terenkripsi dalam struktur hierarki tanpa fitur rotasi password otomatis bawaan?'
     },
     options: [
-      { en: 'AWS CloudHSM', id: 'AWS CloudHSM' },
-      { en: 'AWS Artifact', id: 'AWS Artifact' },
+      { en: 'AWS Certificate Manager (ACM)', id: 'AWS Certificate Manager (ACM)' },
+      { en: 'AWS Key Management Service (KMS)', id: 'AWS Key Management Service (KMS)' },
       { en: 'AWS Systems Manager Parameter Store', id: 'AWS Systems Manager Parameter Store' },
-      { en: 'Amazon GuardDuty', id: 'Amazon GuardDuty' }
+      { en: 'AWS Resource Access Manager (RAM)', id: 'AWS Resource Access Manager (RAM)' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Systems Manager Parameter Store provides secure, hierarchical storage for configuration data and encrypted secrets (SecureString via KMS), with standard parameters available at no additional charge.',
-      id: 'AWS Systems Manager Parameter Store menyediakan penyimpanan hierarkis yang aman untuk konfigurasi dan rahasia terenkripsi (SecureString via KMS), dengan tier standar gratis.'
+      en: 'AWS Systems Manager Parameter Store provides secure, hierarchical storage for configuration data and encrypted secrets, with standard parameters available at no additional charge (unlike Secrets Manager, it does not include built-in password rotation).',
+      id: 'AWS Systems Manager Parameter Store menyediakan penyimpanan hierarkis yang aman untuk konfigurasi dan rahasia terenkripsi dengan tier standar gratis (berbeda dari Secrets Manager, tidak ada rotasi password otomatis bawaan).'
     },
     wrong: [
-      { en: 'AWS CloudHSM provides dedicated hardware security modules for key generation, not hierarchical app configuration storage.', id: 'AWS CloudHSM adalah perangkat hardware khusus pembuat kunci enkripsi, bukan penyimpanan konfigurasi hierarkis.' },
-      { en: 'AWS Artifact provides AWS compliance reports and agreements, not application configuration storage.', id: 'AWS Artifact untuk dokumen kepatuhan AWS, bukan penyimpanan konfigurasi aplikasi.' },
+      { en: 'AWS Certificate Manager provisions and renews SSL/TLS certificates rather than storing hierarchical app configuration.', id: 'AWS Certificate Manager menerbitkan dan memperpanjang sertifikat SSL/TLS, bukan menyimpan konfigurasi aplikasi hierarkis.' },
+      { en: 'AWS KMS manages cryptographic keys used for encryption rather than acting as a hierarchical configuration store.', id: 'AWS KMS mengelola kunci enkripsi, bukan tempat penyimpanan konfigurasi hierarkis.' },
       { en: '', id: '' },
-      { en: 'Amazon GuardDuty is a threat detection service, not a configuration/secrets store.', id: 'Amazon GuardDuty adalah layanan deteksi ancaman, bukan penyimpan konfigurasi/rahasia.' }
+      { en: 'AWS RAM shares AWS resources across accounts rather than storing application configuration data.', id: 'AWS RAM membagikan resource AWS lintas akun, bukan menyimpan data konfigurasi aplikasi.' }
     ],
     keywords: [
-      ['application configuration flags', 'konfigurasi aplikasi', 'Fungsi Systems Manager Parameter Store'],
-      ['hierarchical structure', 'struktur hierarkis', 'Path seperti /prod/app/... khas Parameter Store'],
-      ['without needing automatic password rotation', 'tanpa butuh rotasi otomatis', 'Pembeda Parameter Store vs Secrets Manager']
+      ['application configuration data', 'data konfigurasi aplikasi', 'Fungsi utama Systems Manager Parameter Store'],
+      ['hierarchy without built-in automatic password rotation', 'hierarki tanpa rotasi password otomatis bawaan', 'Pembeda Parameter Store vs Secrets Manager']
     ],
     tip: {
-      en: 'Hierarchical config & secrets (no built-in auto-rotation) → Systems Manager Parameter Store',
-      id: 'Konfigurasi & rahasia hierarkis (tanpa auto-rotasi) → Systems Manager Parameter Store'
+      en: 'Hierarchical config & secrets (no built-in auto-rotation) -> Systems Manager Parameter Store',
+      id: 'Konfigurasi & rahasia hierarkis (tanpa auto-rotasi bawaan) -> Systems Manager Parameter Store'
     }
   },
   {
     id: 'clf-d2-26',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html',
     q: {
-      en: 'A web application behind Amazon CloudFront and an Application Load Balancer is experiencing SQL injection and cross-site scripting (XSS) attacks targeting HTTP query parameters. Which AWS service should be deployed to block these attacks?',
-      id: 'Sebuah aplikasi web di belakang Amazon CloudFront dan Application Load Balancer mengalami serangan SQL injection serta cross-site scripting (XSS) pada parameter HTTP. Layanan AWS mana yang harus dipasang untuk memblokir serangan ini?'
+      en: 'Which AWS service filters web traffic to block common exploits such as SQL injection and cross-site scripting?',
+      id: 'Layanan AWS mana yang menyaring traffic web untuk memblokir serangan umum seperti SQL injection dan cross-site scripting?'
     },
     options: [
       { en: 'AWS Shield Standard', id: 'AWS Shield Standard' },
@@ -1784,31 +1808,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS WAF (Web Application Firewall) inspects HTTP/HTTPS Layer 7 web requests on CloudFront, ALB, and API Gateway to block common web exploits such as SQL injection, XSS, and malicious bots.',
-      id: 'AWS WAF (Web Application Firewall) memeriksa permintaan web HTTP/HTTPS Layer 7 di CloudFront, ALB, dan API Gateway untuk memblokir serangan seperti SQL injection dan XSS.'
+      en: 'AWS WAF (Web Application Firewall) inspects HTTP/HTTPS web requests on CloudFront, Application Load Balancer, and API Gateway to block common web exploits such as SQL injection and cross-site scripting (XSS).',
+      id: 'AWS WAF (Web Application Firewall) memeriksa permintaan web HTTP/HTTPS di CloudFront, Application Load Balancer, dan API Gateway untuk memblokir serangan seperti SQL injection dan XSS.'
     },
     wrong: [
-      { en: 'AWS Shield Standard mitigates Layer 3/4 network and transport DDoS attacks, not Layer 7 SQL injection or XSS payloads.', id: 'AWS Shield Standard menahan serangan DDoS Layer 3/4, bukan serangan aplikasi seperti SQL injection atau XSS.' },
-      { en: 'Amazon Inspector scans compute workloads for software CVEs rather than filtering live HTTP traffic.', id: 'Amazon Inspector memindai kerentanan software CVE, bukan menyaring traffic HTTP langsung.' },
-      { en: 'Network ACLs filter IP addresses and ports at the subnet level (Layer 3/4) and cannot inspect HTTP query strings for SQLi or XSS.', id: 'Network ACL hanya menyaring IP dan port di level subnet, tidak bisa memeriksa isi query HTTP untuk SQLi atau XSS.' },
+      { en: 'AWS Shield Standard mitigates network and transport DDoS attacks rather than filtering SQL injection or cross-site scripting payloads.', id: 'AWS Shield Standard menahan serangan DDoS jaringan, bukan menyaring serangan aplikasi seperti SQL injection atau XSS.' },
+      { en: 'Amazon Inspector scans compute workloads for software vulnerabilities rather than filtering live web traffic.', id: 'Amazon Inspector memindai kerentanan software, bukan menyaring traffic web secara langsung.' },
+      { en: 'Network ACLs filter IP addresses and ports at the subnet level and cannot inspect web requests for SQL injection or XSS.', id: 'Network ACL hanya menyaring IP dan port di level subnet, tidak bisa memeriksa isi permintaan web untuk SQLi atau XSS.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['SQL injection and cross-site scripting (XSS)', 'serangan SQLi & XSS', 'Serangan web Layer 7 → AWS WAF'],
-      ['HTTP query parameters', 'parameter query HTTP', 'Inspeksi Layer 7 HTTP/HTTPS → AWS WAF']
+      ['filters web traffic', 'menyaring traffic web', 'Web Application Firewall -> AWS WAF'],
+      ['SQL injection and cross-site scripting', 'SQL injection dan cross-site scripting', 'Serangan web umum -> AWS WAF']
     ],
     tip: {
-      en: 'Block SQL injection, XSS, and HTTP Layer 7 attacks → AWS WAF',
-      id: 'Blokir SQL injection, XSS, dan serangan HTTP Layer 7 → AWS WAF'
+      en: 'Block SQL injection, XSS, and web application attacks -> AWS WAF',
+      id: 'Blokir SQL injection, XSS, dan serangan aplikasi web -> AWS WAF'
     }
   },
   {
     id: 'clf-d2-27',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html',
     q: {
-      en: 'A streaming service wants protection against large-scale Distributed Denial of Service (DDoS) attacks, plus 24/7 access to the AWS Shield Response Team (SRT) and cost protection against sudden scaling charges during a DDoS event. Which service meets ALL these requirements?',
-      id: 'Sebuah layanan streaming menginginkan perlindungan terhadap serangan Distributed Denial of Service (DDoS) berskala besar, ditambah akses 24/7 ke AWS Shield Response Team (SRT) dan proteksi biaya atas lonjakan scaling saat serangan DDoS. Layanan mana yang memenuhi SEMUA syarat ini?'
+      en: 'Which AWS service provides enhanced DDoS mitigation, 24/7 response team support, and cost protection against scaling charges?',
+      id: 'Layanan AWS mana yang menyediakan mitigasi DDoS lanjutan, dukungan tim respons 24/7, dan proteksi biaya terhadap lonjakan scaling?'
     },
     options: [
       { en: 'AWS Shield Advanced', id: 'AWS Shield Advanced' },
@@ -1823,27 +1848,28 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Shield Standard is free and automatic for basic Layer 3/4 DDoS protection, but it does not include 24/7 SRT access or DDoS cost protection.', id: 'AWS Shield Standard gratis untuk proteksi DDoS dasar, tetapi tidak menyertakan akses 24/7 SRT maupun proteksi biaya scaling.' },
-      { en: 'Amazon GuardDuty detects threats in logs but does not mitigate DDoS traffic or offer DDoS cost protection.', id: 'Amazon GuardDuty mendeteksi ancaman di log, bukan memitigasi DDoS atau memberi proteksi biaya.' },
+      { en: 'AWS Shield Standard is automatic at no extra cost for basic DDoS protection, but it does not include 24/7 response team access or DDoS cost protection.', id: 'AWS Shield Standard gratis untuk proteksi DDoS dasar, tetapi tidak menyertakan akses tim respons 24/7 maupun proteksi biaya scaling.' },
+      { en: 'Amazon GuardDuty detects threats in account telemetry but does not mitigate DDoS traffic or offer DDoS cost protection.', id: 'Amazon GuardDuty mendeteksi ancaman di telemetri akun, bukan memitigasi DDoS atau memberi proteksi biaya.' },
       { en: 'AWS Trusted Advisor provides best-practice account checks rather than active DDoS mitigation.', id: 'AWS Trusted Advisor memberi rekomendasi best practice akun, bukan mitigasi DDoS aktif.' }
     ],
     keywords: [
-      ['Distributed Denial of Service (DDoS)', 'serangan DDoS', 'Layanan proteksi DDoS → AWS Shield'],
-      ['AWS Shield Response Team (SRT)', 'tim respons SRT 24/7', 'Eksklusif di AWS Shield Advanced'],
-      ['cost protection against sudden scaling charges', 'proteksi biaya lonjakan scaling', 'Fitur khas AWS Shield Advanced']
+      ['enhanced DDoS mitigation', 'mitigasi DDoS lanjutan', 'Layanan proteksi DDoS -> AWS Shield Advanced'],
+      ['24/7 response team support', 'dukungan tim respons 24/7', 'Eksklusif di AWS Shield Advanced'],
+      ['cost protection against scaling charges', 'proteksi biaya lonjakan scaling', 'Fitur khas AWS Shield Advanced']
     ],
     tip: {
-      en: 'DDoS + 24/7 SRT + DDoS scaling cost protection → AWS Shield Advanced (basic free = Shield Standard)',
-      id: 'DDoS + 24/7 SRT + proteksi biaya scaling → AWS Shield Advanced (dasar gratis = Shield Standard)'
+      en: 'DDoS + 24/7 SRT + DDoS scaling cost protection -> AWS Shield Advanced (basic free = Shield Standard)',
+      id: 'DDoS + 24/7 SRT + proteksi biaya scaling -> AWS Shield Advanced (dasar gratis = Shield Standard)'
     }
   },
   {
     id: 'clf-d2-28',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html',
     q: {
-      en: 'A security architect needs to centrally configure and enforce AWS WAF rules, AWS Shield Advanced protections, and VPC security group baselines across 30 accounts in AWS Organizations—even for newly created accounts. Which service should be used?',
-      id: 'Seorang arsitek keamanan perlu mengatur dan menerapkan aturan AWS WAF, proteksi AWS Shield Advanced, serta standar VPC security group secara terpusat di 30 akun dalam AWS Organizations—termasuk untuk akun yang baru dibuat. Layanan mana yang harus dipakai?'
+      en: 'Which AWS service centrally configures and manages AWS WAF rules and security groups across multiple accounts in AWS Organizations?',
+      id: 'Layanan AWS mana yang secara terpusat mengatur dan mengelola aturan AWS WAF serta security group di banyak akun dalam AWS Organizations?'
     },
     options: [
       { en: 'AWS Systems Manager', id: 'AWS Systems Manager' },
@@ -1853,31 +1879,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'AWS Firewall Manager integrates with AWS Organizations to centrally configure, roll out, and audit firewall rules (WAF, Shield Advanced, VPC security groups, AWS Network Firewall) across all existing and new accounts.',
-      id: 'AWS Firewall Manager terintegrasi dengan AWS Organizations untuk mengatur dan menerapkan aturan firewall (WAF, Shield Advanced, VPC security groups, Network Firewall) secara terpusat ke seluruh akun lama maupun baru.'
+      en: 'AWS Firewall Manager integrates with AWS Organizations to centrally configure, roll out, and audit firewall rules (WAF, Shield Advanced, and VPC security groups) across all existing and new accounts.',
+      id: 'AWS Firewall Manager terintegrasi dengan AWS Organizations untuk mengatur dan menerapkan aturan firewall (WAF, Shield Advanced, dan VPC security group) secara terpusat ke seluruh akun lama maupun baru.'
     },
     wrong: [
-      { en: 'AWS Systems Manager manages server patching and operational parameters rather than multi-account WAF and Shield policies.', id: 'AWS Systems Manager untuk patch server dan parameter operasi, bukan pengelolaan terpusat WAF dan Shield lintas akun.' },
+      { en: 'AWS Systems Manager manages server patching and operational parameters rather than multi-account WAF and security group baselines.', id: 'AWS Systems Manager untuk patch server dan parameter operasi, bukan pengelolaan terpusat WAF dan security group lintas akun.' },
       { en: '', id: '' },
       { en: 'AWS Security Hub aggregates security findings and compliance checks rather than centrally deploying firewall rules.', id: 'AWS Security Hub mengumpulkan temuan keamanan, bukan mendeploy aturan firewall lintas akun.' },
       { en: 'Amazon Detective investigates security incident root causes rather than enforcing firewall policies.', id: 'Amazon Detective menginvestigasi akar masalah insiden keamanan, bukan menerapkan aturan firewall.' }
     ],
     keywords: [
-      ['centrally configure and enforce AWS WAF rules', 'atur & terapkan aturan WAF terpusat', 'Fungsi inti AWS Firewall Manager'],
-      ['across 30 accounts in AWS Organizations', 'lintas banyak akun Organizations', 'Multi-account firewall governance → AWS Firewall Manager']
+      ['centrally configures and manages AWS WAF rules', 'mengatur & mengelola aturan WAF secara terpusat', 'Fungsi inti AWS Firewall Manager'],
+      ['across multiple accounts in AWS Organizations', 'di banyak akun dalam AWS Organizations', 'Tata kelola firewall multi-akun -> AWS Firewall Manager']
     ],
     tip: {
-      en: 'Centrally manage WAF, Shield Advanced & Security Groups across Organizations → AWS Firewall Manager',
-      id: 'Kelola aturan WAF, Shield & Security Group lintas akun Organizations → AWS Firewall Manager'
+      en: 'Centrally manage WAF, Shield Advanced & Security Groups across Organizations -> AWS Firewall Manager',
+      id: 'Kelola aturan WAF, Shield & Security Group lintas akun Organizations -> AWS Firewall Manager'
     }
   },
   {
     id: 'clf-d2-29',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html',
     q: {
-      en: 'A company wants to deploy a specific third-party next-generation firewall appliance from a well-known security vendor into its AWS VPC with consolidated AWS billing. Where can the company find and subscribe to this product?',
-      id: 'Sebuah perusahaan ingin memasang appliance next-generation firewall pihak ketiga dari vendor keamanan ternama ke dalam AWS VPC-nya dengan tagihan tergabung di AWS. Di mana perusahaan bisa menemukan dan berlangganan produk ini?'
+      en: 'Where can a company discover, subscribe to, and deploy third-party firewall software with consolidated AWS billing?',
+      id: 'Di mana perusahaan dapat menemukan, berlangganan, dan men-deploy software firewall pihak ketiga dengan tagihan tergabung di AWS?'
     },
     options: [
       { en: 'AWS Artifact', id: 'AWS Artifact' },
@@ -1887,31 +1914,32 @@ window.CLF_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'AWS Marketplace is a curated digital catalog where customers can discover, subscribe to, and deploy thousands of third-party software and security products (firewalls, SIEMs, endpoint protection) directly onto their AWS bill.',
-      id: 'AWS Marketplace adalah katalog digital resmi tempat pelanggan menemukan, berlangganan, dan men-deploy ribuan produk software & keamanan pihak ketiga (firewall, SIEM, dll.) yang tagihannya langsung digabung ke tagihan AWS.'
+      en: 'AWS Marketplace is a curated digital catalog where customers can discover, subscribe to, and deploy thousands of third-party software and security products directly onto their AWS bill.',
+      id: 'AWS Marketplace adalah katalog digital resmi tempat pelanggan menemukan, berlangganan, dan men-deploy ribuan produk software dan keamanan pihak ketiga yang tagihannya langsung digabung ke tagihan AWS.'
     },
     wrong: [
-      { en: 'AWS Artifact provides AWS compliance reports and legal agreements, not third-party firewall appliances.', id: 'AWS Artifact berisi laporan kepatuhan dan perjanjian AWS, bukan produk firewall pihak ketiga.' },
-      { en: 'AWS Service Catalog distributes an organization own pre-approved internal templates rather than serving as a public vendor store.', id: 'AWS Service Catalog membagikan katalog template internal perusahaan sendiri, bukan toko produk vendor eksternal.' },
+      { en: 'AWS Artifact provides AWS compliance reports and legal agreements, not third-party firewall software.', id: 'AWS Artifact berisi laporan kepatuhan dan perjanjian AWS, bukan produk firewall pihak ketiga.' },
+      { en: 'AWS Service Catalog distributes an organization own pre-approved internal templates rather than serving as a public vendor catalog.', id: 'AWS Service Catalog membagikan katalog template internal perusahaan sendiri, bukan katalog produk vendor pihak ketiga.' },
       { en: '', id: '' },
-      { en: 'AWS Knowledge Center hosts troubleshooting articles and FAQs rather than deployable software.', id: 'AWS Knowledge Center berisi artikel FAQ & troubleshooting, bukan software yang bisa di-deploy.' }
+      { en: 'AWS Knowledge Center hosts troubleshooting articles and FAQs rather than deployable software subscriptions.', id: 'AWS Knowledge Center berisi artikel FAQ dan troubleshooting, bukan langganan software yang bisa di-deploy.' }
     ],
     keywords: [
-      ['third-party next-generation firewall', 'firewall pihak ketiga dari vendor', 'Produk keamanan pihak ketiga → AWS Marketplace'],
+      ['third-party firewall software', 'software firewall pihak ketiga', 'Produk vendor pihak ketiga -> AWS Marketplace'],
       ['consolidated AWS billing', 'tagihan tergabung di AWS', 'Pembelian & tagihan terintegrasi di AWS Marketplace']
     ],
     tip: {
-      en: 'Third-party security software (firewalls, SIEM, antivirus) on your AWS bill → AWS Marketplace',
-      id: 'Produk keamanan pihak ketiga (firewall, SIEM) dengan tagihan AWS → AWS Marketplace'
+      en: 'Third-party security software (firewalls, SIEM, antivirus) on your AWS bill -> AWS Marketplace',
+      id: 'Produk keamanan pihak ketiga (firewall, SIEM) dengan tagihan AWS -> AWS Marketplace'
     }
   },
   {
     id: 'clf-d2-30',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html',
     q: {
-      en: 'An account administrator wants an automated check to flag security issues such as Amazon S3 buckets with open public permissions, EC2 security groups allowing unrestricted SSH (0.0.0.0/0), and a root account missing MFA. Which AWS service performs these checks?',
-      id: 'Seorang administrator akun ingin pemeriksaan otomatis yang menandai masalah keamanan seperti bucket Amazon S3 yang terbuka ke publik, security group EC2 yang membuka SSH ke 0.0.0.0/0, dan akun root tanpa MFA. Layanan AWS mana yang melakukan pemeriksaan ini?'
+      en: 'An administrator wants automated checks to flag public Amazon S3 buckets, unrestricted security group ports, and a root account missing MFA. Which AWS service performs these checks?',
+      id: 'Seorang administrator menginginkan pemeriksaan otomatis untuk menandai bucket Amazon S3 publik, port security group yang terbuka bebas, dan akun root tanpa MFA. Layanan AWS mana yang melakukan pemeriksaan ini?'
     },
     options: [
       { en: 'AWS CloudFormation', id: 'AWS CloudFormation' },
@@ -1921,66 +1949,67 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'AWS Trusted Advisor inspects your AWS environment and flags security best-practice gaps—including public S3 buckets, unrestricted security group ports (0.0.0.0/0), missing MFA on the root account, and exposed IAM access keys.',
-      id: 'AWS Trusted Advisor memeriksa akun AWS dan menandai celah best practice keamanan—seperti bucket S3 publik, port security group terbuka ke 0.0.0.0/0, root tanpa MFA, dan access key yang terekspos.'
+      en: 'AWS Trusted Advisor inspects your AWS environment and flags security best-practice gaps, including public S3 buckets, unrestricted security group ports, missing MFA on the root account, and exposed access keys.',
+      id: 'AWS Trusted Advisor memeriksa akun AWS dan menandai celah best practice keamanan, seperti bucket S3 publik, port security group terbuka bebas, root tanpa MFA, dan access key yang terekspos.'
     },
     wrong: [
-      { en: 'AWS CloudFormation provisions infrastructure from IaC templates rather than auditing live accounts for open ports and root MFA.', id: 'AWS CloudFormation membuat infrastruktur dari template IaC, bukan memeriksa port terbuka atau MFA root.' },
+      { en: 'AWS CloudFormation provisions infrastructure from templates rather than auditing live accounts for open ports and root MFA.', id: 'AWS CloudFormation membuat infrastruktur dari template, bukan memeriksa port terbuka atau MFA root.' },
       { en: 'Amazon Route 53 provides DNS routing and domain registration, not security posture checks.', id: 'Amazon Route 53 adalah layanan DNS dan domain, bukan pemeriksa celah keamanan akun.' },
-      { en: 'AWS Systems Manager manages server patching and operational commands rather than account-wide root MFA and public bucket advisory checks.', id: 'AWS Systems Manager untuk patch server dan operasi, bukan pemeriksaan saran best practice seperti MFA root.' },
+      { en: 'AWS Systems Manager manages server patching and operational tasks rather than account-wide root MFA and public bucket advisory checks.', id: 'AWS Systems Manager untuk patch server dan operasi, bukan pemeriksaan saran best practice seperti MFA root.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['open public permissions', 'izin terbuka ke publik', 'Cek keamanan klasik AWS Trusted Advisor'],
-      ['unrestricted SSH (0.0.0.0/0)', 'SSH terbuka ke semua IP', 'Pemeriksaan Security Group di Trusted Advisor'],
+      ['public Amazon S3 buckets', 'bucket Amazon S3 publik', 'Cek keamanan klasik AWS Trusted Advisor'],
       ['root account missing MFA', 'akun root tanpa MFA', 'Cek keamanan dasar Trusted Advisor']
     ],
     tip: {
-      en: 'Check public S3, open ports (0.0.0.0/0), root MFA, exposed keys → AWS Trusted Advisor',
-      id: 'Cek S3 publik, port terbuka (0.0.0.0/0), MFA root, key terekspos → AWS Trusted Advisor'
+      en: 'Check public S3, open ports, root MFA, exposed keys -> AWS Trusted Advisor',
+      id: 'Cek S3 publik, port terbuka, MFA root, key terekspos -> AWS Trusted Advisor'
     }
   },
   {
     id: 'clf-d2-31',
     domain: 2,
     task: '2.4',
+    source: 'https://repost.aws/knowledge-center',
     q: {
-      en: 'A security lead wants to stay up to date on official AWS security announcements, deep-dive security architectures, and answers to frequent security troubleshooting questions. Which official AWS resources provide this information?',
-      id: 'Seorang security lead ingin selalu mengikuti pengumuman keamanan resmi AWS, artikel mendalam arsitektur keamanan, dan jawaban atas pertanyaan troubleshooting keamanan yang sering muncul. Sumber resmi AWS mana yang menyediakannya?'
+      en: 'Which official AWS resource provides curated answers and troubleshooting guidance for frequently asked customer questions?',
+      id: 'Sumber resmi AWS mana yang menyediakan jawaban terkurasi dan panduan troubleshooting untuk pertanyaan pelanggan yang sering diajukan?'
     },
     options: [
-      { en: 'AWS Security Center, AWS Security Blog, and AWS Knowledge Center', id: 'AWS Security Center, AWS Security Blog, dan AWS Knowledge Center' },
-      { en: 'AWS Pricing Calculator and AWS Cost Explorer', id: 'AWS Pricing Calculator dan AWS Cost Explorer' },
-      { en: 'AWS Quick Sight (formerly Amazon QuickSight) and Amazon Athena', id: 'AWS Quick Sight (dulu Amazon QuickSight) dan Amazon Athena' },
-      { en: 'AWS DataSync and AWS Storage Gateway', id: 'AWS DataSync dan AWS Storage Gateway' }
+      { en: 'AWS Knowledge Center', id: 'AWS Knowledge Center' },
+      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' },
+      { en: 'AWS Well-Architected Tool', id: 'AWS Well-Architected Tool' },
+      { en: 'AWS Management Console', id: 'AWS Management Console' }
     ],
     answer: 0,
     why: {
-      en: 'AWS provides official security guidance and updates through the AWS Security Center (overview of cloud security capabilities), AWS Security Blog (in-depth articles and announcements), and AWS Knowledge Center (frequently asked questions and troubleshooting).',
-      id: 'AWS menyediakan panduan dan info keamanan resmi melalui AWS Security Center, AWS Security Blog (artikel mendalam & update keamanan), serta AWS Knowledge Center (FAQ & troubleshooting resmi).'
+      en: 'The AWS Knowledge Center (available on AWS re:Post) publishes official, curated articles and troubleshooting guidance answering the most frequently asked customer questions across AWS services.',
+      id: 'AWS Knowledge Center (tersedia di AWS re:Post) menerbitkan artikel resmi terkurasi dan panduan troubleshooting yang menjawab pertanyaan pelanggan yang paling sering diajukan di layanan AWS.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Pricing Calculator and Cost Explorer are cost estimation and billing analysis tools, not security information portals.', id: 'Pricing Calculator dan Cost Explorer adalah alat estimasi & analisis biaya, bukan portal informasi keamanan.' },
-      { en: 'AWS Quick Sight (formerly QuickSight) and Athena are BI and SQL analytics services, not security documentation resources.', id: 'AWS Quick Sight (dulu QuickSight) dan Athena adalah layanan BI dan analitik SQL, bukan dokumentasi keamanan.' },
-      { en: 'DataSync and Storage Gateway are data transfer and hybrid storage services, not security blogs or FAQs.', id: 'DataSync dan Storage Gateway adalah layanan transfer data dan storage hybrid, bukan sumber dokumentasi keamanan.' }
+      { en: 'AWS Pricing Calculator estimates projected cloud costs rather than publishing troubleshooting articles.', id: 'AWS Pricing Calculator memperkirakan biaya cloud, bukan menerbitkan artikel troubleshooting.' },
+      { en: 'AWS Well-Architected Tool reviews workloads against architectural pillars rather than acting as a troubleshooting FAQ library.', id: 'AWS Well-Architected Tool meninjau beban kerja terhadap pilar arsitektur, bukan perpustakaan FAQ troubleshooting.' },
+      { en: 'The AWS Management Console is the web interface for managing AWS resources rather than a curated FAQ and troubleshooting knowledge base.', id: 'AWS Management Console adalah antarmuka web untuk mengelola resource AWS, bukan basis pengetahuan FAQ dan troubleshooting.' }
     ],
     keywords: [
-      ['official AWS security announcements', 'pengumuman keamanan resmi AWS', 'AWS Security Center & AWS Security Blog'],
-      ['frequent security troubleshooting questions', 'pertanyaan troubleshooting yang sering muncul', 'AWS Knowledge Center']
+      ['curated answers and troubleshooting guidance', 'jawaban terkurasi dan panduan troubleshooting', 'Fungsi utama AWS Knowledge Center'],
+      ['frequently asked customer questions', 'pertanyaan pelanggan yang sering diajukan', 'Portal FAQ resmi -> AWS Knowledge Center']
     ],
     tip: {
-      en: 'Official AWS security info → AWS Security Center, AWS Security Blog, AWS Knowledge Center',
-      id: 'Info keamanan resmi AWS → AWS Security Center, AWS Security Blog, AWS Knowledge Center'
+      en: 'Official AWS FAQs and troubleshooting articles -> AWS Knowledge Center',
+      id: 'Artikel FAQ dan troubleshooting resmi AWS -> AWS Knowledge Center'
     }
   },
   {
     id: 'clf-d2-32',
     domain: 2,
     task: '2.4',
+    source: 'https://docs.aws.amazon.com/ram/latest/userguide/what-is.html',
     q: {
-      en: 'An enterprise with multiple AWS accounts wants to share a centralized VPC subnet and AWS Transit Gateway securely across accounts without duplicating resources in every account. Which AWS service enables this?',
-      id: 'Sebuah perusahaan dengan banyak akun AWS ingin membagikan subnet VPC dan AWS Transit Gateway secara aman lintas akun tanpa menduplikasi resource di setiap akun. Layanan AWS mana yang memungkinkannya?'
+      en: 'Which AWS service securely shares VPC subnets and AWS Transit Gateways across multiple accounts without duplicating them?',
+      id: 'Layanan AWS mana yang membagikan subnet VPC dan AWS Transit Gateway secara aman lintas banyak akun tanpa menduplikasinya?'
     },
     options: [
       { en: 'AWS Certificate Manager (ACM)', id: 'AWS Certificate Manager (ACM)' },
@@ -1990,8 +2019,8 @@ window.CLF_QUESTIONS = [
     ],
     answer: 1,
     why: {
-      en: 'AWS Resource Access Manager (AWS RAM) lets you securely share supported AWS resources—such as VPC subnets, Transit Gateways, and License Manager configurations—with other AWS accounts or within AWS Organizations, eliminating resource duplication.',
-      id: 'AWS Resource Access Manager (AWS RAM) memungkinkan kamu membagikan resource AWS tertentu (seperti subnet VPC, Transit Gateway, konfigurasi License Manager) secara aman lintas akun atau di dalam AWS Organizations tanpa duplikasi.'
+      en: 'AWS Resource Access Manager (AWS RAM) lets you securely share supported AWS resources, such as VPC subnets and Transit Gateways, across AWS accounts or within AWS Organizations without duplicating them.',
+      id: 'AWS Resource Access Manager (AWS RAM) memungkinkan kamu membagikan resource AWS yang didukung, seperti subnet VPC dan Transit Gateway, secara aman lintas akun atau di dalam AWS Organizations tanpa duplikasi.'
     },
     wrong: [
       { en: 'ACM manages SSL/TLS certificates rather than sharing VPC subnets or Transit Gateways across accounts.', id: 'ACM mengelola sertifikat SSL/TLS, bukan membagikan subnet VPC atau Transit Gateway lintas akun.' },
@@ -2000,12 +2029,12 @@ window.CLF_QUESTIONS = [
       { en: 'AWS CloudHSM provides dedicated hardware cryptographic modules rather than multi-account resource sharing.', id: 'AWS CloudHSM adalah hardware enkripsi khusus, bukan layanan berbagi resource antar akun.' }
     ],
     keywords: [
-      ['share a centralized VPC subnet and AWS Transit Gateway', 'bagikan subnet VPC & Transit Gateway', 'Contoh paling umum penggunaan AWS RAM'],
-      ['across accounts without duplicating resources', 'lintas akun tanpa duplikasi', 'Fungsi utama AWS Resource Access Manager (RAM)']
+      ['shares VPC subnets and AWS Transit Gateways', 'membagikan subnet VPC dan Transit Gateway', 'Contoh paling umum penggunaan AWS RAM'],
+      ['across multiple accounts without duplicating', 'lintas banyak akun tanpa duplikasi', 'Fungsi utama AWS Resource Access Manager (AWS RAM)']
     ],
     tip: {
-      en: 'Share subnets, Transit Gateways & resources securely across AWS accounts → AWS RAM',
-      id: 'Bagikan subnet, Transit Gateway & resource aman lintas akun → AWS RAM'
+      en: 'Share subnets, Transit Gateways & resources securely across AWS accounts -> AWS RAM',
+      id: 'Bagikan subnet, Transit Gateway & resource aman lintas akun -> AWS RAM'
     }
   },
 
@@ -3903,35 +3932,35 @@ window.CLF_QUESTIONS = [
     id: 'cq-06',
     domain: 2,
     task: '2.1',
-    source: 'https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html',
+    source: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html',
     q: {
-      en: 'A company deploys an AWS Lambda function packaged as a container image. A security fix is released for the language runtime inside the container base image. Under the AWS Shared Responsibility Model, what must the customer do?',
-      id: 'Sebuah perusahaan men-deploy fungsi AWS Lambda yang dikemas sebagai container image. Perbaikan keamanan baru dirilis untuk runtime bahasa di dalam base image container tersebut. Sesuai AWS Shared Responsibility Model, apa yang harus dilakukan pelanggan?'
+      en: 'When a company uses Amazon DynamoDB, which security task remains the responsibility of the customer?',
+      id: 'Ketika perusahaan menggunakan Amazon DynamoDB, tugas keamanan mana yang tetap menjadi tanggung jawab pelanggan?'
     },
     options: [
-      { en: 'Wait for AWS to automatically rebuild and redeploy the customer container image', id: 'Menunggu AWS otomatis membangun ulang dan men-deploy ulang container image pelanggan' },
-      { en: 'Rebuild the container image with the updated base image and redeploy the Lambda function', id: 'Membangun ulang container image dengan base image terbaru lalu men-deploy ulang fungsi Lambda' },
-      { en: 'Patch the underlying AWS Lambda host operating system directly', id: 'Menambal sistem operasi host fisik AWS Lambda secara langsung' },
-      { en: 'Replace physical servers inside the AWS Availability Zone', id: 'Mengganti server fisik di dalam Availability Zone AWS' }
+      { en: 'Patching the underlying database servers', id: 'Memasang patch server database di bawahnya' },
+      { en: 'Managing table access and IAM policies', id: 'Mengelola akses tabel dan kebijakan IAM' },
+      { en: 'Replacing failed storage drives in racks', id: 'Mengganti drive penyimpanan rusak di rak' },
+      { en: 'Securing physical data center facilities', id: 'Mengamankan fasilitas data center fisik' }
     ],
     answer: 1,
     why: {
-      en: 'While AWS patches managed Lambda runtimes for .zip deployments, customers who package Lambda functions as container images are responsible for rebuilding with the updated base image and redeploying the function image.',
-      id: 'Untuk fungsi Lambda berbasis container image, pelanggan bertanggung jawab memperbarui base image (rebuild) dan men-deploy ulang image fungsi tersebut, tidak otomatis ditambal AWS seperti managed .zip runtime.'
+      en: 'Amazon DynamoDB is a fully managed service where AWS handles server hardware, operating systems, and database software patching, while the customer remains responsible for table access controls, IAM policies, and data classification.',
+      id: 'Amazon DynamoDB adalah layanan terkelola penuh di mana AWS mengurus hardware server, sistem operasi, dan patch software database, sedangkan pelanggan tetap bertanggung jawab atas kontrol akses tabel, kebijakan IAM, dan klasifikasi data.'
     },
     wrong: [
-      { en: 'AWS automatically patches managed runtimes for .zip archives, not customer-built container images.', id: 'AWS menambal otomatis managed runtime untuk arsip .zip, bukan container image buatan pelanggan.' },
+      { en: 'AWS patches and maintains the underlying database servers and software for Amazon DynamoDB.', id: 'AWS mem-patch dan merawat server serta software database di bawah Amazon DynamoDB.' },
       { en: '', id: '' },
-      { en: 'AWS manages and patches the underlying Lambda execution host infrastructure; customers do not have host OS access.', id: 'AWS mengelola dan menambal OS host di bawah Lambda; pelanggan tidak mengakses host tersebut.' },
-      { en: 'Physical server hardware is strictly AWS responsibility (security of the cloud).', id: 'Hardware server fisik sepenuhnya tanggung jawab AWS (security of the cloud).' }
+      { en: 'Replacing failed storage drives in AWS facilities is strictly an AWS responsibility.', id: 'Mengganti drive penyimpanan yang rusak di fasilitas AWS sepenuhnya tanggung jawab AWS.' },
+      { en: 'Physical data center security is always managed by AWS under Security OF the Cloud.', id: 'Keamanan fisik data center selalu dikelola oleh AWS di bawah Security OF the Cloud.' }
     ],
     keywords: [
-      ['Lambda function packaged as a container image', 'Lambda dikemas sebagai container image', 'Tanggung jawab pelanggan atas runtime dalam image'],
-      ['security fix is released for the language runtime', 'perbaikan keamanan untuk runtime bahasa', 'Pelanggan harus rebuild + redeploy image']
+      ['uses Amazon DynamoDB', 'menggunakan Amazon DynamoDB', 'Layanan terkelola penuh: AWS urus server/OS, pelanggan urus akses & data'],
+      ['responsibility of the customer', 'tanggung jawab pelanggan', 'Akses tabel dan kebijakan IAM milik pelanggan']
     ],
     tip: {
-      en: 'Lambda container image runtime patch -> Customer rebuilds with updated base image and redeploys',
-      id: 'Patch runtime pada container image Lambda -> Pelanggan rebuild dari base image baru lalu redeploy'
+      en: 'Amazon DynamoDB -> AWS manages servers & OS patching; customer manages table access & IAM',
+      id: 'Amazon DynamoDB -> AWS urus server & patch OS; pelanggan kelola akses tabel & IAM'
     }
   },
   {
@@ -3940,33 +3969,33 @@ window.CLF_QUESTIONS = [
     task: '2.2',
     source: 'https://aws.amazon.com/compliance/services-in-scope/',
     q: {
-      en: 'An external compliance auditor asks for AWS third-party assurance reports (such as SOC or ISO) and verification that a specific AWS service is covered under that compliance program. Which two AWS resources provide this evidence?',
-      id: 'Seorang auditor kepatuhan eksternal meminta laporan jaminan pihak ketiga AWS (seperti SOC atau ISO) beserta bukti apakah layanan AWS tertentu tercakup dalam program kepatuhan tersebut. Dua sumber AWS mana yang menyediakan bukti ini?'
+      en: 'Which AWS resource confirms whether a specific AWS service is covered under a regulatory standard such as HIPAA or PCI DSS?',
+      id: 'Sumber AWS mana yang memastikan apakah layanan AWS tertentu tercakup dalam standar regulasi seperti HIPAA atau PCI DSS?'
     },
     options: [
-      { en: 'AWS Cost Explorer and AWS Pricing Calculator', id: 'AWS Cost Explorer dan AWS Pricing Calculator' },
-      { en: 'VPC Flow Logs and Amazon CloudWatch', id: 'VPC Flow Logs dan Amazon CloudWatch' },
-      { en: 'AWS Artifact reports and AWS Services in Scope by Compliance Program', id: 'Laporan AWS Artifact dan AWS Services in Scope by Compliance Program' },
-      { en: 'AWS Budgets and AWS Compute Optimizer', id: 'AWS Budgets dan AWS Compute Optimizer' }
+      { en: 'AWS Security Hub', id: 'AWS Security Hub' },
+      { en: 'AWS Trusted Advisor', id: 'AWS Trusted Advisor' },
+      { en: 'AWS Services in Scope', id: 'AWS Services in Scope' },
+      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Artifact provides on-demand access to AWS security and compliance assurance reports, and the AWS Services in Scope by Compliance Program page verifies which specific services fall under each compliance program.',
-      id: 'AWS Artifact menyediakan dokumen laporan kepatuhan AWS secara on-demand, sedangkan AWS Services in Scope by Compliance Program memastikan layanan mana saja yang tercakup dalam program kepatuhan itu.'
+      en: 'The AWS Services in Scope by Compliance Program resource lists which specific AWS services are eligible or covered under regulatory standards such as HIPAA, PCI DSS, SOC, and ISO.',
+      id: 'Sumber AWS Services in Scope by Compliance Program mencantumkan layanan AWS mana saja yang tercakup atau memenuhi syarat untuk standar regulasi seperti HIPAA, PCI DSS, SOC, dan ISO.'
     },
     wrong: [
-      { en: 'Cost Explorer and Pricing Calculator are billing and cost estimation tools, not compliance audit evidence.', id: 'Cost Explorer dan Pricing Calculator adalah alat biaya dan estimasi, bukan bukti kepatuhan.' },
-      { en: 'VPC Flow Logs and CloudWatch monitor network flows and metrics rather than supplying AWS compliance certificates.', id: 'VPC Flow Logs dan CloudWatch memantau jaringan dan metrik, bukan dokumen sertifikasi kepatuhan AWS.' },
+      { en: 'AWS Security Hub aggregates account security findings rather than listing which AWS services are eligible under HIPAA or PCI DSS.', id: 'AWS Security Hub mengumpulkan temuan keamanan akun, bukan daftar layanan AWS yang tercakup dalam HIPAA atau PCI DSS.' },
+      { en: 'AWS Trusted Advisor checks account best practices rather than publishing compliance program service coverage.', id: 'AWS Trusted Advisor memeriksa best practice akun, bukan daftar cakupan layanan per program kepatuhan.' },
       { en: '', id: '' },
-      { en: 'AWS Budgets and Compute Optimizer manage spending alerts and rightsizing rather than compliance scope.', id: 'AWS Budgets dan Compute Optimizer untuk anggaran dan ukuran resource, bukan cakupan kepatuhan.' }
+      { en: 'AWS Cost Explorer analyzes historical and forecasted cloud spending rather than compliance eligibility.', id: 'AWS Cost Explorer menganalisis riwayat dan proyeksi biaya cloud, bukan cakupan kepatuhan layanan.' }
     ],
     keywords: [
-      ['third-party assurance reports', 'laporan jaminan pihak ketiga', 'Dokumen audit = AWS Artifact'],
-      ['specific AWS service is covered under that compliance program', 'layanan tercakup dalam program kepatuhan', 'Cek daftar Services in Scope by Compliance Program']
+      ['specific AWS service is covered', 'layanan AWS tertentu tercakup', 'Cek daftar AWS Services in Scope'],
+      ['regulatory standard such as HIPAA or PCI DSS', 'standar regulasi seperti HIPAA atau PCI DSS', 'Cakupan layanan per program -> AWS Services in Scope']
     ],
     tip: {
-      en: 'Compliance reports -> AWS Artifact | Check service coverage -> Services in Scope by Compliance Program',
-      id: 'Laporan kepatuhan -> AWS Artifact | Cek cakupan layanan -> Services in Scope by Compliance Program'
+      en: 'Check whether an AWS service is covered by HIPAA/PCI/ISO -> AWS Services in Scope',
+      id: 'Cek apakah layanan AWS tercakup HIPAA/PCI/ISO -> AWS Services in Scope'
     }
   },
   {
@@ -3975,33 +4004,33 @@ window.CLF_QUESTIONS = [
     task: '2.2',
     source: 'https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html',
     q: {
-      en: 'During a security investigation, an auditor needs IP network traffic accept/reject metadata for VPC network interfaces as well as records of who called AWS API actions in the account. Which two AWS features satisfy both requirements?',
-      id: 'Saat investigasi keamanan, auditor membutuhkan metadata lalu lintas IP (diterima/ditolak) untuk network interface VPC sekaligus catatan siapa yang memanggil API AWS di akun tersebut. Dua fitur AWS mana yang memenuhi keduanya?'
+      en: 'Which AWS feature captures information about IP traffic going to and from network interfaces in an Amazon VPC?',
+      id: 'Fitur AWS mana yang mencatat informasi tentang lalu lintas IP yang masuk dan keluar dari antarmuka jaringan di dalam Amazon VPC?'
     },
     options: [
-      { en: 'AWS Budgets and AWS Artifact', id: 'AWS Budgets dan AWS Artifact' },
-      { en: 'AWS Config snapshots and AWS Pricing Calculator', id: 'Snapshot AWS Config dan AWS Pricing Calculator' },
-      { en: 'AWS Artifact and AWS Trusted Advisor', id: 'AWS Artifact dan AWS Trusted Advisor' },
-      { en: 'VPC Flow Logs and AWS CloudTrail', id: 'VPC Flow Logs dan AWS CloudTrail' }
+      { en: 'AWS CloudTrail', id: 'AWS CloudTrail' },
+      { en: 'AWS Config', id: 'AWS Config' },
+      { en: 'AWS Artifact', id: 'AWS Artifact' },
+      { en: 'VPC Flow Logs', id: 'VPC Flow Logs' }
     ],
     answer: 3,
     why: {
-      en: 'VPC Flow Logs capture metadata about IP traffic accepted or rejected at VPC, subnet, or network interface level, while AWS CloudTrail logs API call history including caller identity and timestamp.',
-      id: 'VPC Flow Logs mencatat metadata arus lalu lintas IP (accept/reject) di interface jaringan VPC, sedangkan AWS CloudTrail mencatat riwayat panggilan API beserta identitas pemanggilnya.'
+      en: 'VPC Flow Logs capture information about IP traffic going to and from network interfaces in a VPC, including whether traffic was accepted or rejected by security rules.',
+      id: 'VPC Flow Logs mencatat informasi lalu lintas IP yang masuk dan keluar dari antarmuka jaringan di VPC, termasuk apakah lalu lintas diterima atau ditolak aturan keamanan.'
     },
     wrong: [
-      { en: 'AWS Budgets tracks spend thresholds and AWS Artifact stores compliance reports; neither logs network flows or API calls.', id: 'AWS Budgets memantau anggaran dan AWS Artifact menyimpan laporan kepatuhan; keduanya tidak mencatat arus IP atau API.' },
-      { en: 'AWS Config records resource configuration changes rather than IP flow metadata, and Pricing Calculator only estimates cost.', id: 'AWS Config mencatat perubahan konfigurasi resource bukan arus IP, dan Pricing Calculator hanya estimasi biaya.' },
-      { en: 'Artifact and Trusted Advisor do not record per-interface IP accept/reject flows or API caller audit trails.', id: 'Artifact dan Trusted Advisor tidak mencatat lalu lintas IP maupun jejak panggilan API.' },
+      { en: 'AWS CloudTrail logs account and API activity rather than VPC network interface IP traffic.', id: 'AWS CloudTrail mencatat aktivitas akun dan API, bukan lalu lintas IP antarmuka jaringan VPC.' },
+      { en: 'AWS Config records resource setting changes over time rather than capturing VPC IP traffic logs.', id: 'AWS Config merekam perubahan pengaturan resource dari waktu ke waktu, bukan mencatat arus lalu lintas IP VPC.' },
+      { en: 'AWS Artifact provides downloadable AWS compliance reports rather than VPC network logging.', id: 'AWS Artifact menyediakan laporan kepatuhan AWS, bukan pencatatan lalu lintas jaringan VPC.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['IP network traffic accept/reject metadata', 'metadata lalu lintas IP diterima/ditolak', 'Jejak jaringan = VPC Flow Logs'],
-      ['who called AWS API actions', 'siapa yang memanggil API AWS', 'Identitas pemanggil API = AWS CloudTrail']
+      ['IP traffic going to and from', 'lalu lintas IP masuk dan keluar', 'Jejak arus jaringan -> VPC Flow Logs'],
+      ['network interfaces in an Amazon VPC', 'antarmuka jaringan di Amazon VPC', 'Fitur pencatat trafik VPC -> VPC Flow Logs']
     ],
     tip: {
-      en: 'VPC IP accept/reject traffic metadata -> VPC Flow Logs | API caller identity -> AWS CloudTrail',
-      id: 'Metadata arus IP accept/reject -> VPC Flow Logs | Identitas pemanggil API -> AWS CloudTrail'
+      en: 'Capture IP traffic metadata for VPC network interfaces -> VPC Flow Logs',
+      id: 'Catat metadata lalu lintas IP antarmuka jaringan VPC -> VPC Flow Logs'
     }
   },
   {
@@ -4010,29 +4039,29 @@ window.CLF_QUESTIONS = [
     task: '2.3',
     source: 'https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html',
     q: {
-      en: 'An administrator broadens a Service Control Policy (SCP) in AWS Organizations to allow Amazon S3 actions for a member account, yet a newly created IAM user in that account still receives Access Denied on S3. Why?',
-      id: 'Seorang admin melonggarkan Service Control Policy (SCP) di AWS Organizations agar akun anggota boleh memakai aksi Amazon S3, tetapi IAM user baru di akun tersebut tetap mendapat Access Denied saat mengakses S3. Mengapa?'
+      en: 'An administrator allows Amazon S3 in an AWS Organizations Service Control Policy (SCP), but an IAM user in a member account still gets Access Denied. Why?',
+      id: 'Seorang admin mengizinkan Amazon S3 dalam Service Control Policy (SCP) AWS Organizations, tetapi IAM user di akun anggota tetap mendapat Access Denied. Mengapa?'
     },
     options: [
-      { en: 'An SCP only sets the maximum permissions boundary and does not grant permissions by itself', id: 'SCP hanya menentukan batas izin maksimum (guardrail) dan tidak pernah memberikan izin secara langsung' },
-      { en: 'SCPs automatically grant permissions only after 24 hours', id: 'SCP otomatis memberikan izin baru setelah 24 jam' },
-      { en: 'Enabling MFA on the IAM user is what grants Amazon S3 permissions', id: 'Mengaktifkan MFA pada IAM user adalah cara memberikan izin Amazon S3' },
-      { en: 'SCPs only filter billing reports and have no effect on IAM access', id: 'SCP hanya menyaring laporan tagihan dan tidak berpengaruh pada akses IAM' }
+      { en: 'SCPs only set maximum limits and never grant access', id: 'SCP hanya menetapkan batas maksimum dan tidak memberi akses' },
+      { en: 'SCP changes take 24 hours to propagate to accounts', id: 'Perubahan SCP butuh 24 jam untuk aktif di akun' },
+      { en: 'Users must enable MFA before an SCP grants access', id: 'Pengguna wajib mengaktifkan MFA agar SCP memberi akses' },
+      { en: 'SCPs apply only to billing reports and not access', id: 'SCP hanya berlaku untuk laporan tagihan, bukan akses' }
     ],
     answer: 0,
     why: {
-      en: 'In AWS Organizations, an SCP defines the maximum available permissions (a ceiling/guardrail) for member accounts. It never grants permissions—you must still attach an IAM identity-based or resource-based policy that explicitly allows the action.',
-      id: 'Di AWS Organizations, SCP hanya memasang batas atas izin (pagar/guardrail) untuk akun anggota dan tidak memberi izin apa pun. Pengguna tetap butuh IAM policy atau resource policy yang secara eksplisit mengizinkan aksi tersebut.'
+      en: 'In AWS Organizations, an SCP defines the maximum available permissions (a guardrail) for member accounts. It never grants permissions; you must still attach an IAM identity-based or resource-based policy that explicitly allows the action.',
+      id: 'Di AWS Organizations, SCP hanya memasang batas atas izin (guardrail) untuk akun anggota dan tidak pernah memberi izin. Pengguna tetap memerlukan kebijakan IAM atau resource policy yang mengizinkan aksi tersebut.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'SCPs never grant permissions regardless of how long you wait; an explicit IAM allow policy is still required.', id: 'SCP tidak pernah memberi izin sampai kapan pun; tetap perlu policy IAM yang mengizinkan.' },
-      { en: 'MFA adds an authentication factor rather than granting IAM authorization to S3.', id: 'MFA menambah faktor autentikasi, bukan memberikan izin akses ke S3.' },
+      { en: 'SCPs never grant permissions regardless of how long you wait; an explicit IAM allow policy is still required.', id: 'SCP tidak pernah memberi izin sampai kapan pun; tetap perlu kebijakan IAM yang mengizinkan.' },
+      { en: 'MFA adds an authentication factor rather than making an SCP grant Amazon S3 permissions.', id: 'MFA menambah faktor autentikasi, bukan membuat SCP memberikan izin Amazon S3.' },
       { en: 'SCPs govern maximum IAM permissions across accounts, not billing report filtering.', id: 'SCP mengatur batas maksimum izin akses lintas akun, bukan menyaring laporan tagihan.' }
     ],
     keywords: [
-      ['broadens a Service Control Policy (SCP)', 'melonggarkan SCP', 'SCP hanya pagar batas atas, tidak memberi izin'],
-      ['newly created IAM user in that account still receives Access Denied', 'IAM user baru tetap Access Denied', 'Tetap perlu IAM/resource policy untuk memberi izin']
+      ['Service Control Policy (SCP)', 'Service Control Policy (SCP)', 'SCP hanya pagar batas atas, tidak memberi izin'],
+      ['still gets Access Denied', 'tetap mendapat Access Denied', 'Tetap perlu IAM atau resource policy untuk memberi izin']
     ],
     tip: {
       en: 'SCP = permission ceiling (guardrail) only; it NEVER grants permissions without an IAM/resource policy',
@@ -4045,19 +4074,19 @@ window.CLF_QUESTIONS = [
     task: '2.3',
     source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html',
     q: {
-      en: 'A security analyst wants a single downloadable CSV file listing all local IAM users in an AWS account along with their password age, access key rotation dates, and MFA enrollment status. Which AWS IAM feature provides this?',
-      id: 'Seorang analis keamanan menginginkan satu file CSV yang bisa diunduh berisi daftar seluruh IAM user lokal di satu akun AWS lengkap dengan umur password, tanggal rotasi access key, dan status aktivasi MFA. Fitur AWS IAM mana yang menyediakannya?'
+      en: 'Which AWS IAM feature generates a downloadable CSV listing all users password ages, access key dates, and MFA status?',
+      id: 'Fitur AWS IAM mana yang menghasilkan file CSV yang dapat diunduh berisi umur password, tanggal access key, dan status MFA semua pengguna?'
     },
     options: [
-      { en: 'AWS Artifact compliance bundle', id: 'Bundel kepatuhan AWS Artifact' },
+      { en: 'AWS Artifact report', id: 'Laporan AWS Artifact' },
       { en: 'IAM credential report', id: 'IAM credential report' },
       { en: 'AWS Cost and Usage Report', id: 'AWS Cost and Usage Report' },
       { en: 'Amazon CloudWatch metrics', id: 'Metrik Amazon CloudWatch' }
     ],
     answer: 1,
     why: {
-      en: 'An IAM credential report is an account-level downloadable CSV listing every IAM user and the status of their passwords, access keys, and MFA devices for quick credential hygiene audits.',
-      id: 'IAM credential report menghasilkan satu file CSV tingkat akun yang memuat semua IAM user beserta status password, umur access key, dan MFA untuk audit keamanan kredensial.'
+      en: 'An IAM credential report is an account-level downloadable CSV listing every IAM user and the status of their passwords, access keys, and MFA devices for credential hygiene audits.',
+      id: 'IAM credential report menghasilkan satu file CSV tingkat akun yang memuat semua IAM user beserta status password, access key, dan perangkat MFA untuk audit kredensial.'
     },
     wrong: [
       { en: 'AWS Artifact downloads AWS third-party compliance reports rather than your account IAM user credentials.', id: 'AWS Artifact menyediakan dokumen kepatuhan pihak ketiga milik AWS, bukan daftar kredensial IAM user akun Anda.' },
@@ -4066,47 +4095,47 @@ window.CLF_QUESTIONS = [
       { en: 'CloudWatch collects operational metrics and logs rather than generating an IAM credential CSV audit.', id: 'CloudWatch mengumpulkan metrik dan log operasional, bukan laporan CSV kredensial IAM.' }
     ],
     keywords: [
-      ['single downloadable CSV file', 'satu file CSV yang bisa diunduh', 'Format khas IAM credential report'],
-      ['password age, access key rotation dates, and MFA enrollment status', 'umur password, rotasi kunci, dan status MFA', 'Audit kredensial pengguna = IAM credential report']
+      ['downloadable CSV', 'file CSV yang dapat diunduh', 'Format khas IAM credential report'],
+      ['password ages, access key dates, and MFA status', 'umur password, tanggal access key, status MFA', 'Audit kredensial pengguna -> IAM credential report']
     ],
     tip: {
-      en: 'Single downloadable CSV auditing IAM user passwords, access keys & MFA -> IAM credential report',
-      id: 'Satu CSV untuk audit password, umur access key & MFA semua IAM user -> IAM credential report'
+      en: 'Downloadable CSV auditing IAM user passwords, access keys & MFA -> IAM credential report',
+      id: 'CSV untuk audit password, access key & MFA semua IAM user -> IAM credential report'
     }
   },
   {
     id: 'cq-11',
     domain: 2,
     task: '2.4',
-    source: 'https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html',
+    source: 'https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html',
     q: {
-      en: 'A cloud governance team needs automated security standards checks (such as CIS AWS Foundations Benchmark) alongside a separate service that recommends best practices and alerts on AWS service quota utilization. Which two AWS services fit BEST?',
-      id: 'Sebuah tim tata kelola cloud memerlukan pengecekan otomatis standar keamanan (seperti CIS AWS Foundations Benchmark) sekaligus layanan terpisah yang memberi rekomendasi best practice dan peringatan batas kuota layanan (service limits). Dua layanan AWS mana yang PALING cocok?'
+      en: 'Which AWS service helps teams analyze and visualize data to investigate the root cause of potential threats?',
+      id: 'Layanan AWS mana yang membantu tim menganalisis dan memvisualisasikan data untuk menyelidiki akar penyebab potensi ancaman?'
     },
     options: [
-      { en: 'AWS Shield Standard and AWS WAF', id: 'AWS Shield Standard dan AWS WAF' },
-      { en: 'Amazon Route 53 and AWS WAF', id: 'Amazon Route 53 dan AWS WAF' },
-      { en: 'AWS Security Hub CSPM and AWS Trusted Advisor', id: 'AWS Security Hub CSPM dan AWS Trusted Advisor' },
-      { en: 'AWS Shield Standard and Amazon Route 53', id: 'AWS Shield Standard dan Amazon Route 53' }
+      { en: 'AWS Shield Standard', id: 'AWS Shield Standard' },
+      { en: 'AWS Firewall Manager', id: 'AWS Firewall Manager' },
+      { en: 'Amazon Detective', id: 'Amazon Detective' },
+      { en: 'AWS Secrets Manager', id: 'AWS Secrets Manager' }
     ],
     answer: 2,
     why: {
-      en: 'AWS Security Hub CSPM runs automated security posture checks against standards like CIS benchmarks and aggregates findings, while AWS Trusted Advisor provides best-practice checks including service quota utilization.',
-      id: 'AWS Security Hub CSPM menjalankan cek standar keamanan otomatis (seperti CIS) dan menggabungkan temuan, sedangkan AWS Trusted Advisor memberi rekomendasi best practice termasuk pemantauan batas kuota layanan.'
+      en: 'Amazon Detective automatically collects log data from AWS resources and uses analytics and visualizations to help teams investigate and identify the root cause of potential security findings.',
+      id: 'Amazon Detective otomatis mengumpulkan data log dari resource AWS serta memakai analitik dan visualisasi untuk membantu tim menyelidiki dan menemukan akar penyebab potensi temuan keamanan.'
     },
     wrong: [
-      { en: 'AWS Shield Standard mitigates DDoS attacks and AWS WAF filters HTTP/HTTPS web requests; neither runs CIS posture checks or quota advice.', id: 'Shield Standard menahan DDoS dan AWS WAF menyaring trafik HTTP/HTTPS; keduanya bukan cek standar CIS atau kuota layanan.' },
-      { en: 'Route 53 is a DNS service and WAF filters web traffic; neither audits CIS controls or service quotas.', id: 'Route 53 adalah layanan DNS dan WAF menyaring trafik web; bukan audit CIS atau batas layanan.' },
+      { en: 'AWS Shield Standard provides automatic DDoS mitigation rather than root-cause investigation visualizations.', id: 'AWS Shield Standard menyediakan mitigasi DDoS otomatis, bukan visualisasi investigasi akar penyebab.' },
+      { en: 'AWS Firewall Manager centrally deploys firewall policies across accounts rather than investigating incident root causes.', id: 'AWS Firewall Manager menerapkan kebijakan firewall secara terpusat lintas akun, bukan menyelidiki akar penyebab insiden.' },
       { en: '', id: '' },
-      { en: 'Shield Standard and Route 53 handle DDoS protection and DNS routing rather than security benchmarks and quota checks.', id: 'Shield Standard dan Route 53 untuk DDoS dan DNS, bukan benchmark keamanan atau rekomendasi batas layanan.' }
+      { en: 'AWS Secrets Manager stores and rotates credentials rather than analyzing logs to investigate threats.', id: 'AWS Secrets Manager menyimpan dan merotasi kredensial, bukan menganalisis log untuk menyelidiki ancaman.' }
     ],
     keywords: [
-      ['CIS AWS Foundations Benchmark', 'standar CIS', 'Cek standar keamanan = AWS Security Hub CSPM'],
-      ['AWS service quota utilization', 'batas kuota layanan', 'Rekomendasi best practice & kuota = AWS Trusted Advisor']
+      ['analyze and visualize data', 'menganalisis dan memvisualisasikan data', 'Grafik investigasi -> Amazon Detective'],
+      ['investigate the root cause', 'menyelidiki akar penyebab', 'Fungsi inti Amazon Detective']
     ],
     tip: {
-      en: 'CIS security standards checks -> AWS Security Hub CSPM | Best practices & service quotas -> AWS Trusted Advisor',
-      id: 'Cek standar keamanan CIS -> AWS Security Hub CSPM | Best practice & batas kuota -> AWS Trusted Advisor'
+      en: 'Investigate and visualize root cause of security findings -> Amazon Detective',
+      id: 'Selidiki dan visualisasikan akar penyebab temuan keamanan -> Amazon Detective'
     }
   },
   {
@@ -4550,10 +4579,10 @@ window.CLF_QUESTIONS = [
     },
     options: [
       { en: 'Patch the underlying AWS physical host servers', id: 'Menambal server host fisik AWS di bawahnya' },
-      { en: 'Rebuild the container image with the updated base', id: 'Membangun ulang container image dengan base terbaru' },
+      { en: 'Rebuild the image using the updated base', id: 'Membangun ulang image memakai base terbaru' },
       { en: 'Maintain physical security at the AWS data center', id: 'Menjaga keamanan fisik di data center AWS' },
       { en: 'Manage the underlying Lambda execution host OS', id: 'Mengelola sistem operasi host eksekusi Lambda' },
-      { en: 'Redeploy the updated image to the Lambda function', id: 'Men-deploy ulang image terbaru ke fungsi Lambda' }
+      { en: 'Redeploy the updated image to AWS Lambda', id: 'Men-deploy ulang image terbaru ke AWS Lambda' }
     ],
     answer: [1, 4],
     why: {
@@ -4581,37 +4610,37 @@ window.CLF_QUESTIONS = [
     domain: 2,
     task: '2.2',
     select: 2,
-    source: 'https://aws.amazon.com/artifact/faq/',
+    source: 'https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html',
     q: {
-      en: 'A compliance team needs downloadable AWS assurance reports and verification that a specific AWS service is covered by a compliance program. Which resources provide this information? (Select TWO.)',
-      id: 'Tim kepatuhan membutuhkan laporan jaminan resmi AWS yang bisa diunduh dan konfirmasi bahwa layanan AWS tertentu tercakup dalam program kepatuhan. Sumber mana yang menyediakan informasi ini? (Pilih DUA.)'
+      en: 'A team needs official third-party audit documents for AWS and confirmation that a specific AWS service meets a regulatory standard. Which two resources provide this? (Select TWO.)',
+      id: 'Sebuah tim membutuhkan dokumen audit pihak ketiga resmi untuk AWS dan konfirmasi bahwa layanan AWS tertentu memenuhi standar regulasi. Dua sumber mana yang menyediakannya? (Pilih DUA.)'
     },
     options: [
-      { en: 'AWS Artifact downloadable compliance reports', id: 'Laporan kepatuhan yang dapat diunduh di AWS Artifact' },
-      { en: 'AWS Cost Explorer monthly spend reports', id: 'Laporan pengeluaran bulanan AWS Cost Explorer' },
-      { en: 'AWS services in scope by compliance program', id: 'Daftar layanan AWS dalam cakupan program kepatuhan' },
-      { en: 'Amazon VPC Flow Logs traffic metadata', id: 'Metadata lalu lintas jaringan Amazon VPC Flow Logs' },
-      { en: 'AWS Pricing Calculator workload cost estimates', id: 'Estimasi biaya beban kerja AWS Pricing Calculator' }
+      { en: 'AWS Artifact', id: 'AWS Artifact' },
+      { en: 'AWS Cost Explorer', id: 'AWS Cost Explorer' },
+      { en: 'AWS Services in Scope', id: 'AWS Services in Scope' },
+      { en: 'Amazon VPC Flow Logs', id: 'Amazon VPC Flow Logs' },
+      { en: 'AWS Pricing Calculator', id: 'AWS Pricing Calculator' }
     ],
     answer: [0, 2],
     why: {
-      en: 'AWS Artifact provides on-demand downloads of AWS compliance reports (such as SOC and ISO), and the AWS Services in Scope by Compliance Program list confirms whether a specific service is covered.',
-      id: 'AWS Artifact menyediakan unduhan laporan kepatuhan resmi AWS (seperti SOC dan ISO), dan daftar AWS Services in Scope memastikan apakah layanan tertentu termasuk dalam program kepatuhan tersebut.'
+      en: 'AWS Artifact provides on-demand downloads of AWS audit and compliance reports (such as SOC and ISO), and the AWS Services in Scope by Compliance Program list confirms whether a specific service is covered.',
+      id: 'AWS Artifact menyediakan unduhan laporan audit dan kepatuhan resmi AWS (seperti SOC dan ISO), sedangkan daftar AWS Services in Scope memastikan apakah layanan tertentu tercakup dalam standar tersebut.'
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Cost Explorer analyzes historical and forecasted spending rather than compliance assurance.', id: 'AWS Cost Explorer menganalisis riwayat dan proyeksi biaya, bukan jaminan kepatuhan.' },
+      { en: 'AWS Cost Explorer analyzes historical and forecasted spending rather than audit assurance.', id: 'AWS Cost Explorer menganalisis riwayat dan proyeksi biaya, bukan jaminan audit.' },
       { en: '', id: '' },
-      { en: 'VPC Flow Logs record IP traffic accept/reject metadata rather than AWS compliance program scope.', id: 'VPC Flow Logs mencatat metadata arus IP, bukan laporan atau cakupan program kepatuhan AWS.' },
+      { en: 'VPC Flow Logs record IP traffic accept/reject metadata rather than AWS compliance coverage.', id: 'VPC Flow Logs mencatat metadata arus IP, bukan laporan atau cakupan kepatuhan AWS.' },
       { en: 'AWS Pricing Calculator estimates projected cloud costs rather than compliance coverage.', id: 'AWS Pricing Calculator memperkirakan biaya cloud, bukan cakupan kepatuhan layanan.' }
     ],
     keywords: [
-      ['downloadable AWS assurance reports', 'laporan jaminan AWS untuk diunduh', 'Unduh laporan SOC/ISO -> AWS Artifact'],
-      ['specific AWS service is covered by a compliance program', 'layanan tercakup program kepatuhan', 'Cek daftar layanan -> Services in scope']
+      ['official third-party audit documents', 'dokumen audit pihak ketiga resmi', 'Unduh laporan SOC/ISO -> AWS Artifact'],
+      ['specific AWS service meets a regulatory standard', 'layanan AWS memenuhi standar regulasi', 'Cek daftar layanan -> AWS Services in Scope']
     ],
     tip: {
-      en: 'AWS compliance reports -> AWS Artifact | Check service coverage -> Services in Scope by Compliance Program',
-      id: 'Laporan kepatuhan AWS -> AWS Artifact | Cek cakupan layanan -> AWS Services in Scope'
+      en: 'AWS audit reports -> AWS Artifact | Check service coverage -> AWS Services in Scope',
+      id: 'Laporan audit AWS -> AWS Artifact | Cek cakupan layanan -> AWS Services in Scope'
     }
   },
   {
