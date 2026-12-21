@@ -5186,5 +5186,461 @@ window.SAA_QUESTIONS = [
       en: 'Identify who hosts the hardware and who maintains it.',
       id: 'Cek lokasi perangkat dan siapa yang merawatnya.'
     }
+  },
+  {
+    id: 'saa-m01',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/network-firewall/latest/developerguide/vpc-config-subnets.html',
+    select: 2,
+    q: {
+      en: 'An application spans two AZs. Security wants AWS Network Firewall inspection in each zone without routing traffic through the other zone. The team is planning subnets and routes for the firewall endpoints. Which actions are required? (Select TWO.)',
+      id: 'Aplikasi tersebar di dua AZ. Tim keamanan ingin inspeksi AWS Network Firewall di tiap zona tanpa melewatkan trafik ke zona lain. Tim sedang merancang subnet dan rute endpoint firewall. Tindakan mana yang diperlukan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Place each endpoint in its application subnet.', id: 'Taruh tiap endpoint di subnet aplikasinya.' },
+      { en: 'Reserve a dedicated firewall subnet in each AZ.', id: 'Siapkan subnet khusus firewall di tiap AZ.' },
+      { en: 'Send traffic from both zones to one shared endpoint.', id: 'Arahkan trafik kedua zona ke satu endpoint bersama.' },
+      { en: 'Route protected traffic through the local endpoint.', id: 'Arahkan trafik yang dilindungi lewat endpoint setempat.' },
+      { en: 'Place the application servers in the firewall subnets.', id: 'Taruh server aplikasi di subnet firewall.' }
+    ],
+    answer: [1, 3],
+    why: {
+      en: 'Each zone needs a separate endpoint subnet. Routes must actually steer the traffic through that zone\'s endpoint for inspection.',
+      id: 'Tiap zona butuh subnet endpoint terpisah. Rute harus mengarahkan trafik melalui endpoint zona itu agar diperiksa.'
+    },
+    wrong: [
+      { en: 'An endpoint cannot filter its own subnet\'s traffic.', id: 'Endpoint tidak bisa menyaring trafik subnetnya sendiri.' },
+      { en: '', id: '' },
+      { en: 'One zone would depend on the other.', id: 'Satu zona akan bergantung pada zona lain.' },
+      { en: '', id: '' },
+      { en: 'Reserve those subnets exclusively for the firewall.', id: 'Subnet itu khusus untuk firewall.' }
+    ],
+    keywords: [
+      ['each zone', 'tiap zona', 'Endpoint lokal'],
+      ['inspection', 'inspeksi', 'Atur rute']
+    ],
+    tip: {
+      en: 'Trace the traffic path in each AZ.',
+      id: 'Telusuri jalur trafik di tiap AZ.'
+    }
+  },
+  {
+    id: 'saa-m02',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html',
+    select: 2,
+    q: {
+      en: 'A law firm uses S3 Object Lock. Every document version needs a fixed minimum retention period. During litigation, selected versions must remain protected even after that period ends, until legal staff explicitly release them. Which controls should the firm combine? (Select TWO.)',
+      id: 'Firma hukum memakai S3 Object Lock. Setiap versi dokumen butuh masa retensi minimum tetap. Selama sengketa, versi tertentu harus tetap terlindungi setelah masa itu habis sampai tim hukum mencabut perlindungan secara eksplisit. Kontrol mana yang perlu digabungkan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Default retention for new versions', id: 'Retensi default untuk versi baru' },
+      { en: 'Expiration of noncurrent versions', id: 'Kedaluwarsa versi lama' },
+      { en: 'MFA Delete for permanent deletions', id: 'MFA Delete untuk penghapusan permanen' },
+      { en: 'Cross-Region Replication of all versions', id: 'Replikasi semua versi lintas Region' },
+      { en: 'Legal holds on disputed versions', id: 'Legal hold pada versi yang disengketakan' }
+    ],
+    answer: [0, 4],
+    why: {
+      en: 'Retention sets the normal deadline. An independent legal hold has no expiry and remains until an authorized user removes it.',
+      id: 'Retensi menetapkan batas waktu biasa. Legal hold berdiri sendiri tanpa tanggal akhir sampai pengguna berizin mencabutnya.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Expiration schedules removal.', id: 'Kedaluwarsa menjadwalkan penghapusan.' },
+      { en: 'MFA adds authentication without a litigation hold.', id: 'MFA menambah autentikasi tanpa menahan dokumen sengketa.' },
+      { en: 'Replication creates copies without defining the required holds.', id: 'Replikasi membuat salinan tanpa menetapkan penahanan.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['fixed minimum', 'minimum tetap', 'Retensi'],
+      ['explicitly release', 'mencabut perlindungan secara eksplisit', 'Legal hold']
+    ],
+    tip: {
+      en: 'Separate the calendar deadline from the legal release.',
+      id: 'Bedakan batas tanggal dari pencabutan oleh tim hukum.'
+    }
+  },
+  {
+    id: 'saa-m03',
+    domain: 1,
+    task: '1.3',
+    source: 'https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html',
+    select: 2,
+    q: {
+      en: 'Analysts use Athena through Lake Formation. They should see sales for their country only and must never see the customer email field. The team will grant SELECT through one data filter on a shared table. Which settings should it include? (Select TWO.)',
+      id: 'Analis memakai Athena lewat Lake Formation. Mereka hanya boleh melihat penjualan negaranya dan tidak boleh melihat kolom email pelanggan. Tim akan memberi SELECT lewat satu filter data di tabel bersama. Pengaturan mana yang perlu disertakan? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Include every column in the table.', id: 'Sertakan semua kolom tabel.' },
+      { en: 'Exclude the country column from results.', id: 'Keluarkan kolom negara dari hasil.' },
+      { en: 'Filter rows by assigned country.', id: 'Gunakan ekspresi baris sesuai negara yang ditugaskan.' },
+      { en: 'Exclude the customer email column.', id: 'Keluarkan kolom email pelanggan.' },
+      { en: 'Allow all rows in the shared table.', id: 'Izinkan semua baris di tabel bersama.' }
+    ],
+    answer: [2, 3],
+    why: {
+      en: 'A row expression restricts records. Column exclusion hides the email field on the records that remain.',
+      id: 'Ekspresi baris membatasi record. Pengecualian kolom menyembunyikan email pada record yang tersisa.'
+    },
+    wrong: [
+      { en: 'This exposes email.', id: 'Ini menampilkan email.' },
+      { en: 'Hiding the country leaves other countries\' records visible.', id: 'Menyembunyikan negara masih menampilkan record negara lain.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'This removes geographic restrictions.', id: 'Ini menghilangkan batasan wilayah.' }
+    ],
+    keywords: [
+      ['their country only', 'hanya boleh melihat penjualan negaranya', 'Filter baris'],
+      ['email field', 'kolom email', 'Filter kolom']
+    ],
+    tip: {
+      en: 'Decide which rows survive and which columns appear.',
+      id: 'Tentukan baris yang lolos dan kolom yang tampil.'
+    }
+  },
+  {
+    id: 'saa-m04',
+    domain: 1,
+    task: '1.1',
+    source: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html',
+    select: 2,
+    q: {
+      en: 'Developers can launch EC2 instances. A preconfigured instance profile contains an approved role that already trusts EC2. Developers must be able to pass only that role, and only to EC2. Which elements should the administrator combine in the developers\' policy? (Select TWO.)',
+      id: 'Developer bisa meluncurkan instance EC2. Instance profile yang tersedia memuat role resmi yang sudah memercayai EC2. Developer hanya boleh meneruskan role itu dan hanya ke EC2. Elemen mana yang harus digabungkan di policy developer? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Allow sts:AssumeRole on the approved role.', id: 'Izinkan sts:AssumeRole pada role resmi.' },
+      { en: 'Allow iam:PassRole on the approved role ARN.', id: 'Izinkan iam:PassRole pada ARN role resmi.' },
+      { en: 'Restrict iam:PassedToService to ec2.amazonaws.com.', id: 'Batasi iam:PassedToService ke ec2.amazonaws.com.' },
+      { en: 'Allow iam:UpdateAssumeRolePolicy on the instance role.', id: 'Izinkan iam:UpdateAssumeRolePolicy pada role instance.' },
+      { en: 'Allow iam:PassRole on every role in the account.', id: 'Izinkan iam:PassRole pada semua role di akun.' }
+    ],
+    answer: [1, 2],
+    why: {
+      en: 'Scope PassRole to the allowed ARN and use PassedToService to limit the receiving service.',
+      id: 'Batasi PassRole ke ARN yang diizinkan dan pakai PassedToService untuk membatasi layanan penerima.'
+    },
+    wrong: [
+      { en: 'Assuming the role gives developers a session themselves.', id: 'Mengambil role memberi developer sesi sendiri.' },
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'Editing trust would expand developer privileges.', id: 'Mengedit trust memperluas hak developer.' },
+      { en: 'A wildcard permits unrelated roles.', id: 'Wildcard mengizinkan role lain.' }
+    ],
+    keywords: [
+      ['only that role', 'hanya boleh meneruskan role itu', 'Batasi ARN'],
+      ['only to EC2', 'hanya ke EC2', 'Batasi layanan']
+    ],
+    tip: {
+      en: 'Check both the role and its recipient.',
+      id: 'Cek role dan penerimanya.'
+    }
+  },
+  {
+    id: 'saa-m05',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html',
+    select: 2,
+    q: {
+      en: 'A contact center archives English voice messages as searchable text. After a human writes a reply, the system must read that reply aloud to the caller. The team wants managed APIs for both conversions without training models. Which services should it use? (Select TWO.)',
+      id: 'Pusat kontak mengarsipkan pesan suara bahasa Inggris sebagai teks yang bisa dicari. Setelah petugas menulis balasan, sistem harus membacakan balasan itu kepada penelepon. Tim ingin API terkelola untuk kedua konversi tanpa melatih model. Layanan mana yang sesuai? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Amazon Transcribe', id: 'Amazon Transcribe' },
+      { en: 'Amazon Comprehend', id: 'Amazon Comprehend' },
+      { en: 'Amazon Textract', id: 'Amazon Textract' },
+      { en: 'Amazon Polly', id: 'Amazon Polly' },
+      { en: 'Amazon Translate', id: 'Amazon Translate' }
+    ],
+    answer: [0, 3],
+    why: {
+      en: 'Transcribe turns recorded speech into text. Polly synthesizes speech from the written response.',
+      id: 'Transcribe mengubah rekaman ucapan ke teks. Polly menyuarakan balasan tertulis.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Comprehend analyzes existing text.', id: 'Comprehend menganalisis teks yang sudah ada.' },
+      { en: 'Textract reads documents.', id: 'Textract membaca dokumen.' },
+      { en: '', id: '' },
+      { en: 'Translate changes languages.', id: 'Translate mengubah bahasa.' }
+    ],
+    keywords: [
+      ['voice messages', 'pesan suara', 'Suara ke teks'],
+      ['read that reply aloud', 'membacakan balasan', 'Teks ke suara']
+    ],
+    tip: {
+      en: 'Follow the direction of each conversion.',
+      id: 'Ikuti arah tiap konversi.'
+    }
+  },
+  {
+    id: 'saa-m06',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html',
+    select: 2,
+    q: {
+      en: 'An application uses Amazon MQ for ActiveMQ. It must reconnect after losing the broker\'s AZ without an operator changing the client configuration. Which deployment and connection choices should the team make to support automatic failover? (Select TWO.)',
+      id: 'Aplikasi memakai Amazon MQ for ActiveMQ. Aplikasi harus terhubung kembali saat AZ broker gagal tanpa operator mengubah konfigurasi klien. Pilihan deployment dan koneksi mana yang mendukung failover otomatis? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Run one broker with EBS storage.', id: 'Jalankan satu broker dengan storage EBS.' },
+      { en: 'Connect to the first wire endpoint only.', id: 'Hubungkan hanya ke endpoint protokol pertama.' },
+      { en: 'Deploy an active/standby broker pair.', id: 'Pasang pasangan broker active/standby.' },
+      { en: 'Run one broker backed by Regional EFS.', id: 'Jalankan satu broker dengan EFS Regional.' },
+      { en: 'Configure failover transport with both endpoints.', id: 'Atur failover transport dengan kedua endpoint.' }
+    ],
+    answer: [2, 4],
+    why: {
+      en: 'The brokers occupy different AZs. The client can reconnect to whichever endpoint becomes active after failover.',
+      id: 'Broker berada di AZ berbeda. Klien dapat tersambung ke endpoint yang menjadi aktif setelah failover.'
+    },
+    wrong: [
+      { en: 'One broker leaves a single point of failure.', id: 'Satu broker menjadi titik kegagalan tunggal.' },
+      { en: 'The alternate endpoint would be missing.', id: 'Endpoint alternatif tidak tersedia di klien.' },
+      { en: '', id: '' },
+      { en: 'Durable storage does not create a standby broker.', id: 'Storage tahan gangguan tidak membuat broker standby.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['broker\'s AZ', 'AZ broker', 'Pasangan lintas AZ'],
+      ['reconnect', 'terhubung kembali', 'Kedua endpoint']
+    ],
+    tip: {
+      en: 'Check client recovery as well as broker redundancy.',
+      id: 'Cek pemulihan klien selain redundansi broker.'
+    }
+  },
+  {
+    id: 'saa-m07',
+    domain: 2,
+    task: '2.2',
+    source: 'https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html',
+    select: 2,
+    q: {
+      en: 'An X-Ray trace ends at a service boundary. The next instrumented service starts an unrelated trace, and the time spent calling a third-party HTTP API is hidden inside its total duration. Which changes expose the entire request path and the downstream timing? (Select TWO.)',
+      id: 'Trace X-Ray berakhir di batas layanan. Layanan berikutnya yang sudah diinstrumentasi memulai trace terpisah dan waktu panggilan API HTTP pihak ketiga tersembunyi di durasi total. Perubahan mana yang menampilkan jalur permintaan utuh dan waktu panggilan hilir? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Propagate the tracing header between services.', id: 'Teruskan header tracing antarlayanan.' },
+      { en: 'Record a subsegment for the external HTTP call.', id: 'Catat subsegment untuk panggilan HTTP eksternal.' },
+      { en: 'Increase sampling for the incoming API requests.', id: 'Tingkatkan sampling untuk permintaan API masuk.' },
+      { en: 'Assign a fresh trace ID at each service boundary.', id: 'Berikan ID trace baru di tiap batas layanan.' },
+      { en: 'Add a deployment version annotation to each segment.', id: 'Tambahkan anotasi versi deployment di tiap segment.' }
+    ],
+    answer: [0, 1],
+    why: {
+      en: 'A shared trace ID links service segments. A subsegment measures the individual outbound call.',
+      id: 'ID trace bersama menghubungkan segment layanan. Subsegment mengukur tiap panggilan keluar.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: '', id: '' },
+      { en: 'Sampling captures more requests without joining them.', id: 'Sampling merekam lebih banyak permintaan tanpa menyambungkannya.' },
+      { en: 'Fresh IDs split the path.', id: 'ID baru memisahkan jalur.' },
+      { en: 'Version metadata helps filtering but adds no timings.', id: 'Metadata versi membantu filter tanpa menambah pengukuran waktu.' }
+    ],
+    keywords: [
+      ['unrelated trace', 'trace terpisah', 'Teruskan konteks'],
+      ['downstream timing', 'waktu panggilan hilir', 'Subsegment']
+    ],
+    tip: {
+      en: 'Connect traces first, then measure the call inside the service.',
+      id: 'Hubungkan trace lalu ukur panggilan di dalam layanan.'
+    }
+  },
+  {
+    id: 'saa-m08',
+    domain: 1,
+    task: '1.2',
+    source: 'https://docs.aws.amazon.com/appsync/latest/devguide/security-authz.html',
+    select: 2,
+    q: {
+      en: 'An AppSync GraphQL API serves two clients. Mobile users present tokens from an existing Amazon Cognito user pool. Backend jobs sign requests using their execution roles. Which native authorization modes directly validate these two credential types without a custom authorizer? (Select TWO.)',
+      id: 'API GraphQL AppSync melayani dua klien. Pengguna mobile membawa token user pool Amazon Cognito yang ada. Job backend menandatangani permintaan memakai execution role. Mode otorisasi bawaan mana yang langsung memvalidasi kedua jenis kredensial tanpa authorizer kustom? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'API_KEY', id: 'API_KEY' },
+      { en: 'AWS_IAM', id: 'AWS_IAM' },
+      { en: 'AWS_LAMBDA', id: 'AWS_LAMBDA' },
+      { en: 'Cognito identity pool federation', id: 'Federasi identity pool Cognito' },
+      { en: 'AMAZON_COGNITO_USER_POOLS', id: 'AMAZON_COGNITO_USER_POOLS' }
+    ],
+    answer: [1, 4],
+    why: {
+      en: 'Use the native user pool mode for mobile tokens and IAM authorization for requests signed by backend roles.',
+      id: 'Pakai mode user pool bawaan untuk token mobile dan otorisasi IAM untuk permintaan bertanda tangan role backend.'
+    },
+    wrong: [
+      { en: 'An API key does not validate either identity.', id: 'API key tidak memvalidasi kedua identitas.' },
+      { en: '', id: '' },
+      { en: 'Lambda requires custom authorization code.', id: 'Lambda memerlukan kode otorisasi kustom.' },
+      { en: 'Identity pools exchange tokens for credentials, outside AppSync authorization.', id: 'Identity pool menukar token dengan kredensial di luar otorisasi AppSync.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['user pool', 'user pool', 'Mode Cognito'],
+      ['execution roles', 'execution role', 'IAM']
+    ],
+    tip: {
+      en: 'Match the authorization mode to each credential.',
+      id: 'Cocokkan mode otorisasi dengan tiap kredensial.'
+    }
+  },
+  {
+    id: 'saa-m09',
+    domain: 3,
+    task: '3.2',
+    source: 'https://docs.aws.amazon.com/batch/latest/userguide/job_dependencies.html',
+    select: 2,
+    q: {
+      en: 'Two AWS Batch preprocessing jobs produce independent files. A merge job must wait until both succeed and must fail automatically if either prerequisite fails. The team will use native job dependencies. Which actions implement this design? (Select TWO.)',
+      id: 'Dua job praproses AWS Batch menghasilkan file terpisah. Job penggabungan harus menunggu keduanya sukses dan otomatis gagal bila salah satu prasyarat gagal. Tim memakai dependensi job bawaan. Tindakan mana yang menerapkan desain ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Capture both preprocessing job IDs after submission.', id: 'Catat kedua ID job praproses setelah dikirim.' },
+      { en: 'Assign the merge job a lower queue priority.', id: 'Beri job penggabungan prioritas antrean lebih rendah.' },
+      { en: 'List both IDs as dependencies of the merge job.', id: 'Masukkan kedua ID sebagai dependensi job penggabungan.' },
+      { en: 'Set a timeout equal to the expected preprocessing time.', id: 'Atur timeout sesuai perkiraan waktu praproses.' },
+      { en: 'Give all jobs the same job definition revision.', id: 'Beri semua job revisi definisi job yang sama.' }
+    ],
+    answer: [0, 2],
+    why: {
+      en: 'Batch evaluates the supplied job IDs before the merge can run. Failure of either dependency fails the dependent job.',
+      id: 'Batch memeriksa ID job yang diberikan sebelum penggabungan berjalan. Jika satu dependensi gagal, job penggabungan ikut gagal.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Priority affects scheduling order without checking success.', id: 'Prioritas mengatur urutan tanpa memeriksa keberhasilan.' },
+      { en: '', id: '' },
+      { en: 'A timeout limits runtime, not prerequisites.', id: 'Timeout membatasi durasi, bukan prasyarat.' },
+      { en: 'A shared definition describes execution settings.', id: 'Definisi bersama menjelaskan pengaturan eksekusi.' }
+    ],
+    keywords: [
+      ['both succeed', 'keduanya sukses', 'Dua dependensi'],
+      ['merge job', 'Job penggabungan', 'Job yang menunggu']
+    ],
+    tip: {
+      en: 'Dependencies refer to submitted jobs rather than definitions.',
+      id: 'Dependensi merujuk ke job yang dikirim, bukan definisi.'
+    }
+  },
+  {
+    id: 'saa-m10',
+    domain: 3,
+    task: '3.5',
+    source: 'https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html',
+    select: 2,
+    q: {
+      en: 'A company is moving Kafka producers and consumers to AWS. It needs a managed cluster that scales without broker sizing and a managed way to run Kafka connectors between the cluster and external data stores. Which components meet these requirements? (Select TWO.)',
+      id: 'Perusahaan memindahkan produsen dan konsumen Kafka ke AWS. Tim perlu cluster terkelola yang menyesuaikan kapasitas tanpa menentukan ukuran broker serta cara terkelola menjalankan konektor Kafka antara cluster dan penyimpanan eksternal. Komponen mana yang sesuai? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Amazon MSK Provisioned', id: 'Amazon MSK Provisioned' },
+      { en: 'Amazon MSK Replicator', id: 'Amazon MSK Replicator' },
+      { en: 'Amazon Kinesis Data Streams', id: 'Amazon Kinesis Data Streams' },
+      { en: 'Amazon MSK Serverless', id: 'Amazon MSK Serverless' },
+      { en: 'Amazon MSK Connect', id: 'Amazon MSK Connect' }
+    ],
+    answer: [3, 4],
+    why: {
+      en: 'MSK Serverless manages cluster capacity. MSK Connect runs Kafka Connect workloads for sources and sinks.',
+      id: 'MSK Serverless mengelola kapasitas cluster. MSK Connect menjalankan Kafka Connect untuk sumber dan tujuan data.'
+    },
+    wrong: [
+      { en: 'Provisioned clusters require broker capacity decisions.', id: 'Cluster provisioned perlu keputusan kapasitas broker.' },
+      { en: 'Replicator copies between Kafka clusters.', id: 'Replicator menyalin antarcluster Kafka.' },
+      { en: 'Kinesis Data Streams has a different streaming API.', id: 'Kinesis Data Streams memakai API streaming berbeda.' },
+      { en: '', id: '' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['without broker sizing', 'tanpa menentukan ukuran broker', 'Serverless'],
+      ['external data stores', 'penyimpanan eksternal', 'Konektor']
+    ],
+    tip: {
+      en: 'Choose cluster capacity management and integration separately.',
+      id: 'Pilih pengelolaan kapasitas cluster dan integrasi secara terpisah.'
+    }
+  },
+  {
+    id: 'saa-m11',
+    domain: 4,
+    task: '4.1',
+    source: 'https://docs.aws.amazon.com/cur/latest/userguide/cur-query-athena.html',
+    select: 2,
+    q: {
+      en: 'A finance team has selected the legacy AWS Cost and Usage Report integration for Athena. It wants to query reports in place without a warehouse. Which storage destination and file format should it choose for this integration? (Select TWO.)',
+      id: 'Tim keuangan memilih integrasi AWS Cost and Usage Report klasik dengan Athena. Tim ingin melakukan query langsung tanpa warehouse. Tujuan penyimpanan dan format file mana yang harus dipilih untuk integrasi ini? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'An Amazon EFS file system', id: 'File system Amazon EFS' },
+      { en: 'An Amazon S3 bucket', id: 'Bucket Amazon S3' },
+      { en: 'Gzip-compressed CSV files', id: 'File CSV terkompresi gzip' },
+      { en: 'Apache Parquet files', id: 'File Apache Parquet' },
+      { en: 'ZIP-compressed CSV files', id: 'File CSV terkompresi ZIP' }
+    ],
+    answer: [1, 3],
+    why: {
+      en: 'The built-in CUR integration for Athena writes Parquet data to S3. Athena can query those files directly.',
+      id: 'Integrasi CUR bawaan untuk Athena menulis data Parquet ke S3. Athena bisa langsung melakukan query pada file itu.'
+    },
+    wrong: [
+      { en: 'EFS is outside the report delivery path.', id: 'EFS di luar jalur pengiriman laporan.' },
+      { en: '', id: '' },
+      { en: 'Athena can read CSV generally, but this integration uses Parquet.', id: 'Athena secara umum bisa membaca CSV, tapi integrasi ini memakai Parquet.' },
+      { en: '', id: '' },
+      { en: 'ZIP delivery is a separate export choice.', id: 'Pengiriman ZIP adalah pilihan ekspor lain.' }
+    ],
+    keywords: [
+      ['in place', 'langsung', 'Baca di S3'],
+      ['integration for Athena', 'integrasi AWS Cost and Usage Report klasik dengan Athena', 'Parquet']
+    ],
+    tip: {
+      en: 'Check the specific export integration before choosing a format.',
+      id: 'Cek integrasi ekspor sebelum memilih format.'
+    }
+  },
+  {
+    id: 'saa-m12',
+    domain: 4,
+    task: '4.2',
+    source: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html',
+    select: 2,
+    q: {
+      en: 'A lab is launching supported EC2 instances with hibernation enabled to reduce idle compute costs. The team has selected a compatible AMI and instance type. Which root volume settings are required to preserve the running state securely? (Select TWO.)',
+      id: 'Lab meluncurkan instance EC2 yang mendukung hibernasi dengan fitur itu aktif untuk mengurangi biaya compute menganggur. Tim sudah memilih AMI dan tipe instance yang sesuai. Pengaturan volume root mana yang wajib untuk menyimpan kondisi berjalan dengan aman? (Pilih DUA.)'
+    },
+    options: [
+      { en: 'Enable encryption on the EBS root volume.', id: 'Aktifkan enkripsi volume root EBS.' },
+      { en: 'Use only Provisioned IOPS SSD root volumes.', id: 'Gunakan hanya volume root SSD Provisioned IOPS.' },
+      { en: 'Allocate a second volume for the memory image.', id: 'Sediakan volume kedua untuk salinan memori.' },
+      { en: 'Use an instance store device as the root disk.', id: 'Pakai instance store sebagai disk root.' },
+      { en: 'Size the root for RAM contents plus normal disk usage.', id: 'Siapkan kapasitas root untuk isi RAM dan pemakaian disk biasa.' }
+    ],
+    answer: [0, 4],
+    why: {
+      en: 'Hibernation persists memory on the encrypted EBS root volume, which needs room for RAM in addition to the operating system and data.',
+      id: 'Hibernasi menyimpan memori di volume root EBS terenkripsi. Kapasitasnya harus cukup untuk RAM, sistem operasi dan data.'
+    },
+    wrong: [
+      { en: '', id: '' },
+      { en: 'Supported general purpose SSDs also work.', id: 'SSD serbaguna yang didukung juga bisa dipakai.' },
+      { en: 'An extra disk does not provide space on the root volume.', id: 'Disk tambahan tidak memberi ruang di volume root.' },
+      { en: 'Instance store is ephemeral.', id: 'Instance store bersifat sementara.' },
+      { en: '', id: '' }
+    ],
+    keywords: [
+      ['hibernation', 'hibernasi', 'Simpan RAM'],
+      ['securely', 'aman', 'Enkripsi']
+    ],
+    tip: {
+      en: 'Budget root space for memory and disk contents together.',
+      id: 'Hitung ruang root untuk isi memori dan disk sekaligus.'
+    }
   }
 ];
