@@ -2668,6 +2668,329 @@ body[data-layout="study"] .sim-rev-opts li {
 }
 
 /* =========================================================
+   Kemajuan / Peta kelemahan & checklist (#kemajuan)
+   ========================================================= */
+body[data-layout="study"] .kem-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+body[data-layout="study"] .kem-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+body[data-layout="study"] .kem-stat-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body[data-layout="study"] .kem-stat-lbl {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-stat-box strong {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .kem-stat-sub {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-section {
+  margin-top: 26px;
+}
+
+body[data-layout="study"] .kem-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+body[data-layout="study"] .kem-section-head .study-section-label {
+  margin: 0;
+}
+
+body[data-layout="study"] .kem-weak-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body[data-layout="study"] .kem-weak-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body[data-layout="study"] .kem-weak-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+  flex: 1 1 240px;
+}
+
+body[data-layout="study"] .kem-weak-title {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kem-weak-stat {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-weak-empty,
+body[data-layout="study"] .kem-empty-note {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-weak-empty a,
+body[data-layout="study"] .kem-empty-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body[data-layout="study"] .kem-bab-group {
+  margin-top: 18px;
+}
+
+body[data-layout="study"] .kem-bab-title {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kem-bab-w {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  margin-left: 4px;
+}
+
+body[data-layout="study"] .kem-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+body[data-layout="study"] .kem-table th,
+body[data-layout="study"] .kem-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+body[data-layout="study"] .kem-table th {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+body[data-layout="study"] .kem-table tr.is-weak-row {
+  background: var(--err-bg);
+}
+
+body[data-layout="study"] .kem-task-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+body[data-layout="study"] .kem-task-link:hover,
+body[data-layout="study"] .kem-task-link:focus-visible {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+body[data-layout="study"] .kem-weak-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+body[data-layout="study"] .kem-mark {
+  font-size: 13.5px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .kem-mark.is-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+body[data-layout="study"] .kem-mark.is-warn {
+  color: var(--err);
+  font-weight: 600;
+}
+
+body[data-layout="study"] .kem-mini-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 13px/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body[data-layout="study"] .kem-mini-btn:hover {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+
+body[data-layout="study"] .kem-mini-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] .kem-hist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body[data-layout="study"] .kem-hist-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+body[data-layout="study"] .kem-hist-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 15px;
+}
+
+body[data-layout="study"] .kem-hist-date {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-hist-doms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+body[data-layout="study"] .kem-dom-chip {
+  font-size: 12.5px;
+  color: var(--mute);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .kem-data-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+body[data-layout="study"] .kem-data-note {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kem-data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+body[data-layout="study"] .kem-import-label {
+  cursor: pointer;
+}
+
+body[data-layout="study"] .kem-reset-btn {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+body[data-layout="study"] .kem-reset-btn:hover {
+  background: var(--err-bg);
+}
+
+body[data-layout="study"] .kem-status {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ok);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kem-status.is-error {
+  border-left-color: var(--err);
+  background: var(--err-bg);
+}
+
+body[data-layout="study"] .kem-status[hidden] {
+  display: none;
+}
+
+/* =========================================================
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */
 @media (max-width: 900px) {

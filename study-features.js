@@ -932,8 +932,301 @@
     };
   }
 
+  /* =========================================================
+     KEMAJUAN / PETA KELEMAHAN & CHECKLIST (#kemajuan)
+     ========================================================= */
+  function initKemajuanView(opts) {
+    var container = opts.container;
+    var track = opts.track;
+    var data = opts.data;
+    var domains = Array.isArray(data && data.domains) ? data.domains : [];
+    var studyKey = track.studyKey || (track.key + '_study_v1');
+    var getProgressMap = typeof opts.getProgressMap === 'function' ? opts.getProgressMap : function () { return {}; };
+    var onPracticeTask = typeof opts.onPracticeTask === 'function' ? opts.onPracticeTask : function () {};
+    var onDataImportedOrReset = typeof opts.onDataImportedOrReset === 'function' ? opts.onDataImportedOrReset : function () {};
+    var onOpenPrint = typeof opts.onOpenPrint === 'function' ? opts.onOpenPrint : null;
+
+    if (!container) return null;
+
+    var statusMessage = '';
+    var statusIsError = false;
+
+    function loadState() {
+      return window.StudyStorage
+        ? window.StudyStorage.load(studyKey, data.code)
+        : { version: 1, examCode: data.code, attempts: {}, simulasi: { active: null, history: [] }, cards: {}, bedaTipis: {}, taskRetries: {} };
+    }
+
+    function setStatus(msg, isErr) {
+      statusMessage = String(msg || '');
+      statusIsError = Boolean(isErr);
+      var el = container.querySelector('[data-kem-status]');
+      if (el) {
+        el.textContent = statusMessage;
+        el.classList.toggle('is-error', statusIsError);
+        el.hidden = !statusMessage;
+      }
+    }
+
+    function render() {
+      var st = loadState();
+      var progMap = getProgressMap() || {};
+      var allTaskRows = [];
+      var totalRead = 0;
+      var totalPracticed = 0;
+      var totalReviewed = 0;
+
+      domains.forEach(function (d) {
+        (Array.isArray(d.tasks) ? d.tasks : []).forEach(function (t) {
+          var stats = window.StudyStorage
+            ? window.StudyStorage.getTaskStats(st, t.c)
+            : { uniqueCount: 0, firstCorrect: 0, pct: null, hasEnoughData: false, reviewed: false };
+          var read = Boolean(progMap[t.c]);
+          if (read) totalRead++;
+          if (stats.uniqueCount > 0) totalPracticed++;
+          if (stats.reviewed) totalReviewed++;
+          allTaskRows.push({
+            bab: d.n,
+            babTitle: d.idn,
+            code: t.c,
+            title: t.t,
+            read: read,
+            stats: stats
+          });
+        });
+      });
+
+      var totalTasks = allTaskRows.length;
+
+      // 3 weakest tasks (tasks with >= 3 unique first attempts, sorted by lowest accuracy)
+      var eligibleWeak = allTaskRows.filter(function (r) { return r.stats.hasEnoughData; })
+        .sort(function (a, b) {
+          if (a.stats.pct !== b.stats.pct) return a.stats.pct - b.stats.pct;
+          if (a.stats.firstCorrect !== b.stats.firstCorrect) return a.stats.firstCorrect - b.stats.firstCorrect;
+          return a.code.localeCompare(b.code);
+        });
+      var weakest3 = eligibleWeak.slice(0, 3);
+      var weakSet = Object.create(null);
+      weakest3.forEach(function (w) { weakSet[w.code] = true; });
+
+      var weakHtml = '';
+      if (weakest3.length > 0) {
+        weakHtml =
+          '<ol class="kem-weak-list">' +
+          weakest3.map(function (w) {
+            return '<li class="kem-weak-item" data-weak-task="' + esc(w.code) + '">' +
+              '<div class="kem-weak-info">' +
+                '<span class="q-badge">Bab ' + w.bab + ' · Topik ' + esc(w.code) + '</span>' +
+                '<strong class="kem-weak-title">' + esc(w.title) + '</strong>' +
+                '<span class="kem-weak-stat">Percobaan pertama: <b>' + w.stats.pct + '%</b> (' + w.stats.firstCorrect + '/' + w.stats.uniqueCount + ' soal unik)</span>' +
+              '</div>' +
+              '<button type="button" class="study-btn primary kem-practice-btn" data-practice-task="' + esc(w.code) + '">Latihan topik ini</button>' +
+            '</li>';
+          }).join('') +
+          '</ol>';
+      } else {
+        weakHtml =
+          '<p class="kem-weak-empty">Belum cukup data untuk menentukan 3 topik terlemah. Kerjakan minimal 3 soal unik pada sebuah topik lewat <a href="#latihan">Latihan soal</a> atau <a href="#simulasi">Simulasi ujian</a>.</p>';
+      }
+
+      var babTablesHtml = domains.map(function (d) {
+        var rows = allTaskRows.filter(function (r) { return r.bab === d.n; });
+        var trs = rows.map(function (r) {
+          var isWeak = Boolean(weakSet[r.code]);
+          var readTxt = r.read ? 'Sudah paham' : 'Belum';
+          var pracTxt = r.stats.hasEnoughData
+            ? (r.stats.pct + '% (' + r.stats.firstCorrect + '/' + r.stats.uniqueCount + ')')
+            : ('Belum cukup data' + (r.stats.uniqueCount > 0 ? ' (' + r.stats.uniqueCount + '/3)' : ''));
+          var revTxt = r.stats.reviewed ? 'Sudah' : 'Belum';
+          return '<tr class="' + (isWeak ? 'is-weak-row' : '') + '" data-kem-task="' + esc(r.code) + '">' +
+            '<td>' +
+              '<a class="kem-task-link" href="#bab-' + r.bab + '/' + esc(r.code) + '"><b>' + esc(r.code) + '</b> ' + esc(r.title) + '</a>' +
+              (isWeak ? ' <span class="kem-weak-pill">Perlu dilatih</span>' : '') +
+            '</td>' +
+            '<td data-l="Dibaca"><span class="kem-mark ' + (r.read ? 'is-ok' : '') + '">' + esc(readTxt) + '</span></td>' +
+            '<td data-l="Dilatih"><span class="kem-mark ' + (r.stats.hasEnoughData ? (r.stats.pct >= 70 ? 'is-ok' : 'is-warn') : 'is-mute') + '">' + esc(pracTxt) + '</span></td>' +
+            '<td data-l="Diulang"><span class="kem-mark ' + (r.stats.reviewed ? 'is-ok' : '') + '">' + esc(revTxt) + '</span></td>' +
+            '<td data-l="Aksi"><button type="button" class="kem-mini-btn" data-practice-task="' + esc(r.code) + '">Latihan topik ini</button></td>' +
+          '</tr>';
+        }).join('');
+
+        return '<section class="kem-bab-group">' +
+          '<h3 class="kem-bab-title">Bab ' + d.n + ' · ' + esc(d.idn) + ' <span class="kem-bab-w">' + esc(d.weight || '') + '</span></h3>' +
+          '<div class="study-table-wrap">' +
+            '<table class="stack kem-table">' +
+              '<thead><tr><th>Topik</th><th>Dibaca</th><th>Dilatih (percobaan 1)</th><th>Diulang</th><th></th></tr></thead>' +
+              '<tbody>' + trs + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</section>';
+      }).join('');
+
+      var history = (st && st.simulasi && Array.isArray(st.simulasi.history)) ? st.simulasi.history : [];
+      var histHtml = '';
+      if (history.length > 0) {
+        histHtml =
+          '<ul class="kem-hist-list">' +
+          history.map(function (h) {
+            var domChips = domains.map(function (d) {
+              var ds = h.domains && h.domains[d.n];
+              if (!ds || !ds.total) return '';
+              return '<span class="kem-dom-chip">Bab ' + d.n + ': ' + ds.ok + '/' + ds.total + '</span>';
+            }).filter(Boolean).join(' ');
+            return '<li class="kem-hist-item">' +
+              '<div class="kem-hist-top">' +
+                '<strong>' + h.rawPct + '% (' + h.scoredCorrect + '/' + h.scoredTotal + ' soal dinilai)</strong>' +
+                '<span class="kem-hist-date">' + esc(formatDateTime(h.date)) + (h.timedOut ? ' · Waktu habis' : '') + '</span>' +
+              '</div>' +
+              (domChips ? '<div class="kem-hist-doms">' + domChips + '</div>' : '') +
+            '</li>';
+          }).join('') +
+          '</ul>';
+      } else {
+        histHtml = '<p class="kem-empty-note">Belum ada riwayat simulasi. Coba <a href="#simulasi">Simulasi ujian 90 menit</a> saat sudah siap.</p>';
+      }
+
+      var printBtnHtml = onOpenPrint
+        ? '<button type="button" class="study-btn" data-kem-print>Cetak ringkasan</button>'
+        : '';
+
+      container.innerHTML =
+        '<div class="study-content study-content-wide">' +
+          '<header class="kem-head">' +
+            '<p class="study-kicker">Kemajuan &amp; Checklist · ' + esc(data.code) + '</p>' +
+            '<h1>Peta kemajuan belajar</h1>' +
+            '<p class="study-lead">Lacak topik yang sudah dibaca, akurasi percobaan pertama (terpisah dari ulangan), dan status pengulangan kartu atau retry.</p>' +
+          '</header>' +
+          '<div class="kem-summary-grid">' +
+            '<div class="kem-stat-box"><span class="kem-stat-lbl">Dibaca</span><strong>' + totalRead + '/' + totalTasks + '</strong><span class="kem-stat-sub">topik ditandai paham</span></div>' +
+            '<div class="kem-stat-box"><span class="kem-stat-lbl">Dilatih</span><strong>' + totalPracticed + '/' + totalTasks + '</strong><span class="kem-stat-sub">topik pernah dicoba</span></div>' +
+            '<div class="kem-stat-box"><span class="kem-stat-lbl">Diulang</span><strong>' + totalReviewed + '/' + totalTasks + '</strong><span class="kem-stat-sub">lewat kartu atau retry</span></div>' +
+          '</div>' +
+          '<section class="kem-section">' +
+            '<h2 class="study-section-label">3 topik terlemah (prioritas latihan)</h2>' +
+            weakHtml +
+          '</section>' +
+          '<section class="kem-section">' +
+            '<div class="kem-section-head">' +
+              '<h2 class="study-section-label">Checklist per topik</h2>' +
+              printBtnHtml +
+            '</div>' +
+            babTablesHtml +
+          '</section>' +
+          '<section class="kem-section">' +
+            '<h2 class="study-section-label">Riwayat simulasi ujian</h2>' +
+            histHtml +
+          '</section>' +
+          '<section class="kem-section kem-data-box">' +
+            '<h2 class="study-section-label">Cadangkan atau reset progres ' + esc(data.code) + '</h2>' +
+            '<p class="kem-data-note">Progres tersimpan di browser perangkat ini saja (gratis, tanpa server). Ekspor ke file JSON kalau mau pindah perangkat.</p>' +
+            '<div class="kem-data-actions">' +
+              '<button type="button" class="study-btn" data-kem-export>Ekspor progres</button>' +
+              '<label class="study-btn kem-import-label">Impor<input type="file" accept="application/json,.json" data-kem-import class="sr-only"></label>' +
+              '<button type="button" class="study-btn kem-reset-btn" data-kem-reset>Reset</button>' +
+            '</div>' +
+            '<p class="kem-status" data-kem-status role="status" aria-live="polite" hidden></p>' +
+          '</section>' +
+        '</div>';
+
+      if (statusMessage) {
+        setStatus(statusMessage, statusIsError);
+      }
+    }
+
+    container.addEventListener('click', function (e) {
+      var pracBtn = e.target.closest('[data-practice-task]');
+      if (pracBtn) {
+        var code = pracBtn.getAttribute('data-practice-task');
+        if (code) onPracticeTask(code);
+        return;
+      }
+
+      var printBtn = e.target.closest('[data-kem-print]');
+      if (printBtn && onOpenPrint) {
+        onOpenPrint();
+        return;
+      }
+
+      var expBtn = e.target.closest('[data-kem-export]');
+      if (expBtn && window.StudyStorage) {
+        try {
+          var bundle = window.StudyStorage.exportBundle(track, data.code);
+          var jsonStr = JSON.stringify(bundle, null, 2);
+          var blob = new Blob([jsonStr], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'belajar-aws-' + track.key + '-progres-' + window.StudyStorage.todayKey() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setStatus('File progres ' + data.code + ' berhasil diunduh.', false);
+        } catch (err) {
+          setStatus('Gagal mengekspor progres di browser ini.', true);
+        }
+        return;
+      }
+
+      var resetBtn = e.target.closest('[data-kem-reset]');
+      if (resetBtn && window.StudyStorage) {
+        var ok = window.confirm('Reset semua progres belajar, riwayat simulasi, kartu ulang, dan skor ' + data.code + ' di perangkat ini? Tindakan ini tidak bisa dibatalkan.');
+        if (!ok) return;
+        window.StudyStorage.resetExam(track, data.code);
+        onDataImportedOrReset();
+        statusMessage = 'Semua progres ' + data.code + ' sudah direset.';
+        statusIsError = false;
+        render();
+        return;
+      }
+    });
+
+    container.addEventListener('change', function (e) {
+      var input = e.target.closest('[data-kem-import]');
+      if (!input || !input.files || !input.files[0]) return;
+      var file = input.files[0];
+      input.value = '';
+      if (file.size > 2 * 1024 * 1024) {
+        setStatus('Ukuran file terlalu besar (maksimal 2 MB).', true);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = typeof reader.result === 'string' ? reader.result : '';
+        var parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (err) {
+          setStatus('File bukan JSON yang valid.', true);
+          return;
+        }
+        if (!window.StudyStorage) return;
+        var res = window.StudyStorage.importBundle(track, data.code, parsed);
+        if (!res || !res.ok) {
+          setStatus((res && res.error) ? res.error : 'Gagal mengimpor file progres.', true);
+          return;
+        }
+        onDataImportedOrReset();
+        statusMessage = 'Progres ' + data.code + ' berhasil diimpor.';
+        statusIsError = false;
+        render();
+      };
+      reader.onerror = function () {
+        setStatus('Gagal membaca file yang dipilih.', true);
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+
+    return {
+      refresh: render
+    };
+  }
+
   window.StudyFeatures = {
     SIM_SCORED_NOTE: SIM_SCORED_NOTE,
-    initSimulasiView: initSimulasiView
+    initSimulasiView: initSimulasiView,
+    initKemajuanView: initKemajuanView
   };
 })();

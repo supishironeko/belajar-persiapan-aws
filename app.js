@@ -1412,6 +1412,7 @@
       html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
       html += '<a href="#simulasi" data-study-nav="simulasi">Simulasi ujian</a>';
     }
+    html += '<a href="#kemajuan" data-study-nav="kemajuan">Kemajuan</a>';
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
     if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
     el.innerHTML = html;
@@ -1481,6 +1482,9 @@
     }
     if (/^(?:[a-z]+-)?simulasi$/i.test(base)) {
       return { view: 'simulasi', babNum: null, taskCode: null, query: '' };
+    }
+    if (/^(?:[a-z]+-)?kemajuan$/i.test(base)) {
+      return { view: 'kemajuan', babNum: null, taskCode: null, query: '' };
     }
     if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
       return { view: 'layanan', babNum: null, taskCode: null, query: query };
@@ -1918,6 +1922,7 @@
     const simulasiViewHtml = questions.length > 0
       ? '<section class="study-view study-sim-view" data-view="simulasi" id="' + prefix + 'simulasi-view" hidden></section>'
       : '';
+    const kemajuanViewHtml = '<section class="study-view study-kem-view" data-view="kemajuan" id="' + prefix + 'kemajuan-view" hidden></section>';
 
     let dictViewHtml = '';
     if (services.length > 0) {
@@ -1968,6 +1973,7 @@
             '<hr class="study-toc-sep">' +
             (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
             (questions.length > 0 ? '<a class="study-toc-link" href="#simulasi" data-route="simulasi">Simulasi ujian</a>' : '') +
+            '<a class="study-toc-link" href="#kemajuan" data-route="kemajuan">Kemajuan</a>' +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
             (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
             (hasMindMap ? '<button type="button" class="study-toc-action" data-open-mindmap>Mind map</button>' : '') +
@@ -1980,6 +1986,7 @@
           babViewsHtml +
           quizViewHtml +
           simulasiViewHtml +
+          kemajuanViewHtml +
           dictViewHtml +
           resourcesViewHtml +
           '<div class="study-track-footer">' +
@@ -1989,6 +1996,8 @@
       '</div>';
 
     const studyKey = track.studyKey || (track.key + '_study_v1');
+
+    let kemCtrl = null;
 
     // Wire Quiz
     let quizCtrl = null;
@@ -2019,6 +2028,7 @@
           if (window.StudyStorage && item && item.id) {
             window.StudyStorage.recordAttempt(studyKey, data.code, item.id, item.task, isCorrect, isRetry, 'quiz');
           }
+          if (kemCtrl) kemCtrl.refresh();
         }
       });
     }
@@ -2030,7 +2040,10 @@
         container: document.getElementById(prefix + 'simulasi-view'),
         track: track,
         data: data,
-        questions: questions
+        questions: questions,
+        onUpdate: function () {
+          if (kemCtrl) kemCtrl.refresh();
+        }
       });
     }
 
@@ -2136,6 +2149,7 @@
       if (parsed.view === 'ringkasan') return 'Ringkasan ujian';
       if (parsed.view === 'latihan') return 'Latihan soal';
       if (parsed.view === 'simulasi') return 'Simulasi ujian';
+      if (parsed.view === 'kemajuan') return 'Kemajuan';
       if (parsed.view === 'layanan') return 'Kamus layanan';
       if (parsed.view === 'sumber') return 'Sumber belajar gratis';
       if (parsed.babNum) {
@@ -2207,6 +2221,9 @@
       if (simCtrl) {
         if (targetView === 'simulasi') simCtrl.onShow();
         else simCtrl.onHide();
+      }
+      if (kemCtrl && targetView === 'kemajuan') {
+        kemCtrl.refresh();
       }
 
       if (scroll) {
@@ -2319,9 +2336,33 @@
       else progressMap[code] = true;
       saveProgress(progressMap);
       syncProgressUI();
+      if (kemCtrl) kemCtrl.refresh();
     });
 
     syncProgressUI();
+
+    if (window.StudyFeatures && typeof window.StudyFeatures.initKemajuanView === 'function') {
+      kemCtrl = window.StudyFeatures.initKemajuanView({
+        container: document.getElementById(prefix + 'kemajuan-view'),
+        track: track,
+        data: data,
+        getProgressMap: function () { return progressMap; },
+        onPracticeTask: function (taskCode) {
+          const nextHash = '#latihan?task=' + encodeURIComponent(taskCode);
+          if (window.location.hash === nextHash) {
+            applyRouteFromHash({ scroll: true });
+          } else {
+            window.location.hash = nextHash;
+          }
+        },
+        onDataImportedOrReset: function () {
+          progressMap = loadProgress();
+          syncProgressUI();
+          if (quizCtrl) quizCtrl.refreshScores();
+          if (simCtrl) simCtrl.refresh();
+        }
+      });
+    }
 
     // Service links inside lessons open #layanan with pre-filled search
     container.addEventListener('click', function (e) {

@@ -88,29 +88,227 @@
     };
   }
 
+  function isPlainObject(v) {
+    return Boolean(v && typeof v === 'object' && !Array.isArray(v));
+  }
+
+  function isSafeKey(k) {
+    return typeof k === 'string' &&
+      k.length > 0 &&
+      k.length <= 80 &&
+      k !== '__proto__' &&
+      k !== 'constructor' &&
+      k !== 'prototype';
+  }
+
+  function sanitizeDateStr(v, fallback) {
+    return (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) ? v : fallback;
+  }
+
+  function sanitizeTaskCode(v) {
+    return (typeof v === 'string' && /^[0-9]+\.[0-9]+$/.test(v.trim())) ? v.trim() : '';
+  }
+
+  function sanitizeDomainStatsMap(raw) {
+    var out = {};
+    if (!isPlainObject(raw)) return out;
+    var keys = Object.keys(raw);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!/^\d{1,2}$/.test(k)) continue;
+      var entry = raw[k];
+      if (!isPlainObject(entry)) continue;
+      var total = Math.max(0, Math.min(200, Math.floor(Number(entry.total) || 0)));
+      var ok = Math.max(0, Math.min(total, Math.floor(Number(entry.ok) || 0)));
+      out[k] = { ok: ok, total: total };
+    }
+    return out;
+  }
+
+  function sanitizeSimResult(raw) {
+    if (!isPlainObject(raw)) return null;
+    var scoredTotal = Math.max(0, Math.min(200, Math.floor(Number(raw.scoredTotal) || 0)));
+    var scoredCorrect = Math.max(0, Math.min(scoredTotal, Math.floor(Number(raw.scoredCorrect) || 0)));
+    var allTotal = Math.max(0, Math.min(200, Math.floor(Number(raw.allTotal) || 0)));
+    var allCorrect = Math.max(0, Math.min(allTotal, Math.floor(Number(raw.allCorrect) || 0)));
+    return {
+      scoredCorrect: scoredCorrect,
+      scoredTotal: scoredTotal,
+      rawPct: scoredTotal > 0 ? Math.round((scoredCorrect / scoredTotal) * 100) : 0,
+      allCorrect: allCorrect,
+      allTotal: allTotal,
+      allPct: allTotal > 0 ? Math.round((allCorrect / allTotal) * 100) : 0,
+      domainsScored: sanitizeDomainStatsMap(raw.domainsScored),
+      domainsAll: sanitizeDomainStatsMap(raw.domainsAll),
+      durationSec: Math.max(0, Math.min(86400, Math.floor(Number(raw.durationSec) || 0))),
+      timedOut: Boolean(raw.timedOut)
+    };
+  }
+
+  function sanitizeSimActive(raw) {
+    if (!isPlainObject(raw) || !Array.isArray(raw.itemIds) || raw.itemIds.length === 0 || raw.itemIds.length > 200) {
+      return null;
+    }
+    var len = raw.itemIds.length;
+    var itemIds = [];
+    for (var i = 0; i < len; i++) {
+      if (typeof raw.itemIds[i] !== 'string' || !raw.itemIds[i] || raw.itemIds[i].length > 64) return null;
+      itemIds.push(raw.itemIds[i]);
+    }
+    var scoredFlags = [];
+    for (var s = 0; s < len; s++) {
+      scoredFlags.push(Boolean(Array.isArray(raw.scoredFlags) && raw.scoredFlags[s]));
+    }
+    var optionOrders = [];
+    for (var o = 0; o < len; o++) {
+      var ord = Array.isArray(raw.optionOrders) && Array.isArray(raw.optionOrders[o])
+        ? raw.optionOrders[o].filter(function (x) { return Number.isInteger(x) && x >= 0 && x < 8; }).slice(0, 8)
+        : null;
+      optionOrders.push(ord);
+    }
+    var answers = [];
+    for (var a = 0; a < len; a++) {
+      var ans = Array.isArray(raw.answers) ? raw.answers[a] : null;
+      if (Number.isInteger(ans) && ans >= 0 && ans < 8) {
+        answers.push(ans);
+      } else if (Array.isArray(ans)) {
+        var cleanArr = ans.filter(function (x) { return Number.isInteger(x) && x >= 0 && x < 8; }).slice(0, 8);
+        answers.push(cleanArr.length ? cleanArr : null);
+      } else {
+        answers.push(null);
+      }
+    }
+    var flags = [];
+    for (var f = 0; f < len; f++) {
+      flags.push(Boolean(Array.isArray(raw.flags) && raw.flags[f]));
+    }
+    var startedAt = Number.isFinite(Number(raw.startedAt)) ? Number(raw.startedAt) : Date.now();
+    var deadline = Number.isFinite(Number(raw.deadline)) ? Number(raw.deadline) : (startedAt + 90 * 60 * 1000);
+    var curIdx = Math.max(0, Math.min(len - 1, Math.floor(Number(raw.currentIndex) || 0)));
+    return {
+      id: (typeof raw.id === 'string' && raw.id.length <= 64) ? raw.id : ('sim-' + startedAt),
+      startedAt: startedAt,
+      deadline: deadline,
+      itemIds: itemIds,
+      scoredFlags: scoredFlags,
+      optionOrders: optionOrders,
+      answers: answers,
+      flags: flags,
+      currentIndex: curIdx,
+      lang: raw.lang === 'id' ? 'id' : 'en',
+      submitted: Boolean(raw.submitted),
+      submittedAt: Number.isFinite(Number(raw.submittedAt)) ? Number(raw.submittedAt) : null,
+      timedOut: Boolean(raw.timedOut),
+      result: sanitizeSimResult(raw.result)
+    };
+  }
+
+  function sanitizeSimHistory(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    for (var i = 0; i < raw.length && out.length < 30; i++) {
+      var h = raw[i];
+      if (!isPlainObject(h)) continue;
+      var scoredTotal = Math.max(0, Math.min(200, Math.floor(Number(h.scoredTotal) || 0)));
+      var scoredCorrect = Math.max(0, Math.min(scoredTotal, Math.floor(Number(h.scoredCorrect) || 0)));
+      var allTotal = Math.max(0, Math.min(200, Math.floor(Number(h.allTotal) || 0)));
+      var allCorrect = Math.max(0, Math.min(allTotal, Math.floor(Number(h.allCorrect) || 0)));
+      var dt = Number.isFinite(Number(h.date)) ? Number(h.date) : Date.now();
+      out.push({
+        id: (typeof h.id === 'string' && h.id.length <= 64) ? h.id : ('sim-' + dt),
+        date: dt,
+        scoredCorrect: scoredCorrect,
+        scoredTotal: scoredTotal,
+        rawPct: scoredTotal > 0 ? Math.round((scoredCorrect / scoredTotal) * 100) : 0,
+        allCorrect: allCorrect,
+        allTotal: allTotal,
+        domains: sanitizeDomainStatsMap(h.domains),
+        durationSec: Math.max(0, Math.min(86400, Math.floor(Number(h.durationSec) || 0))),
+        timedOut: Boolean(h.timedOut)
+      });
+    }
+    return out;
+  }
+
   function normalizeState(parsed, examCode) {
     var base = createEmptyState(examCode);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return base;
-    if (parsed.examCode && typeof parsed.examCode === 'string') base.examCode = parsed.examCode;
-    if (parsed.attempts && typeof parsed.attempts === 'object' && !Array.isArray(parsed.attempts)) {
-      base.attempts = parsed.attempts;
+    if (!isPlainObject(parsed)) return base;
+    if (typeof parsed.examCode === 'string' && parsed.examCode.length <= 32) {
+      base.examCode = parsed.examCode;
     }
-    if (parsed.simulasi && typeof parsed.simulasi === 'object' && !Array.isArray(parsed.simulasi)) {
-      base.simulasi.active = (parsed.simulasi.active && typeof parsed.simulasi.active === 'object')
-        ? parsed.simulasi.active
-        : null;
-      base.simulasi.history = Array.isArray(parsed.simulasi.history)
-        ? parsed.simulasi.history
-        : [];
+    if (isPlainObject(parsed.attempts)) {
+      var aKeys = Object.keys(parsed.attempts);
+      for (var i = 0; i < aKeys.length && i < 2000; i++) {
+        var qId = aKeys[i];
+        if (!isSafeKey(qId)) continue;
+        var a = parsed.attempts[qId];
+        if (!isPlainObject(a)) continue;
+        base.attempts[qId] = {
+          task: sanitizeTaskCode(a.task),
+          firstCorrect: Boolean(a.firstCorrect),
+          firstAt: Number.isFinite(Number(a.firstAt)) ? Number(a.firstAt) : 0,
+          lastCorrect: Boolean(a.lastCorrect),
+          lastAt: Number.isFinite(Number(a.lastAt)) ? Number(a.lastAt) : 0,
+          count: Math.max(1, Math.min(10000, Math.floor(Number(a.count) || 1))),
+          retryCount: Math.max(0, Math.min(10000, Math.floor(Number(a.retryCount) || 0))),
+          source: a.source === 'simulasi' ? 'simulasi' : 'quiz'
+        };
+      }
     }
-    if (parsed.cards && typeof parsed.cards === 'object' && !Array.isArray(parsed.cards)) {
-      base.cards = parsed.cards;
+    if (isPlainObject(parsed.simulasi)) {
+      base.simulasi.active = sanitizeSimActive(parsed.simulasi.active);
+      base.simulasi.history = sanitizeSimHistory(parsed.simulasi.history);
     }
-    if (parsed.bedaTipis && typeof parsed.bedaTipis === 'object' && !Array.isArray(parsed.bedaTipis)) {
-      base.bedaTipis = parsed.bedaTipis;
+    if (isPlainObject(parsed.cards)) {
+      var cKeys = Object.keys(parsed.cards);
+      var today = todayKey();
+      for (var j = 0; j < cKeys.length && j < 2000; j++) {
+        var cid = cKeys[j];
+        if (!isSafeKey(cid)) continue;
+        var c = parsed.cards[cid];
+        if (!isPlainObject(c)) continue;
+        var tasks = [];
+        if (Array.isArray(c.tasks)) {
+          for (var t = 0; t < c.tasks.length && t < 16; t++) {
+            var tc = sanitizeTaskCode(c.tasks[t]);
+            if (tc && tasks.indexOf(tc) === -1) tasks.push(tc);
+          }
+        } else if (typeof c.task === 'string') {
+          var singleTc = sanitizeTaskCode(c.task);
+          if (singleTc) tasks.push(singleTc);
+        }
+        base.cards[cid] = {
+          box: Math.max(0, Math.min(INTERVALS.length, Math.floor(Number(c.box) || 0))),
+          due: sanitizeDateStr(c.due, today),
+          contentVersion: (typeof c.contentVersion === 'string' && c.contentVersion.length <= 32) ? c.contentVersion : '',
+          lastReviewed: sanitizeDateStr(c.lastReviewed, null),
+          tasks: tasks
+        };
+      }
     }
-    if (parsed.taskRetries && typeof parsed.taskRetries === 'object' && !Array.isArray(parsed.taskRetries)) {
-      base.taskRetries = parsed.taskRetries;
+    if (isPlainObject(parsed.bedaTipis)) {
+      var bKeys = Object.keys(parsed.bedaTipis);
+      for (var b = 0; b < bKeys.length && b < 200; b++) {
+        var bid = bKeys[b];
+        if (!isSafeKey(bid)) continue;
+        var bv = parsed.bedaTipis[bid];
+        if (!isPlainObject(bv)) continue;
+        base.bedaTipis[bid] = {
+          a: Number.isInteger(bv.a) && bv.a >= 0 && bv.a < 8 ? bv.a : null,
+          b: Number.isInteger(bv.b) && bv.b >= 0 && bv.b < 8 ? bv.b : null,
+          revealed: Boolean(bv.revealed),
+          at: Number.isFinite(Number(bv.at)) ? Number(bv.at) : 0
+        };
+      }
+    }
+    if (isPlainObject(parsed.taskRetries)) {
+      var rKeys = Object.keys(parsed.taskRetries);
+      for (var r = 0; r < rKeys.length && r < 200; r++) {
+        var rTask = sanitizeTaskCode(rKeys[r]);
+        if (!rTask) continue;
+        var rVal = Math.max(0, Math.min(10000, Math.floor(Number(parsed.taskRetries[rKeys[r]]) || 0)));
+        if (rVal > 0) base.taskRetries[rTask] = rVal;
+      }
     }
     return base;
   }
@@ -300,6 +498,9 @@
         error: 'File ini untuk ujian ' + String(data.examCode || data.trackKey) + ', bukan ' + String(examCode || track.code) + '.'
       };
     }
+    if (!isPlainObject(data.study)) {
+      return { ok: false, error: 'Data progres belajar tidak ditemukan atau rusak.' };
+    }
     var studyKey = track.studyKey || (track.key + '_study_v1');
     var progressKey = track.progressKey || (track.key + '_progress');
     var scoresKey = track.scoresKey || (track.key + '_scores');
@@ -308,11 +509,34 @@
     var nextStudy = normalizeState(data.study, examCode || track.code);
     save(studyKey, nextStudy);
 
-    if (data.progress && typeof data.progress === 'object' && !Array.isArray(data.progress)) {
-      rawSet(progressKey, JSON.stringify(data.progress));
+    if (isPlainObject(data.progress)) {
+      var cleanProgress = {};
+      var pKeys = Object.keys(data.progress);
+      for (var p = 0; p < pKeys.length && p < 200; p++) {
+        var pk = sanitizeTaskCode(pKeys[p]);
+        if (pk && data.progress[pKeys[p]]) cleanProgress[pk] = true;
+      }
+      rawSet(progressKey, JSON.stringify(cleanProgress));
     }
-    if (data.scores && typeof data.scores === 'object' && !Array.isArray(data.scores)) {
-      rawSet(scoresKey, JSON.stringify(data.scores));
+    if (isPlainObject(data.scores)) {
+      var cleanScores = {};
+      var sKeys = Object.keys(data.scores);
+      for (var s = 0; s < sKeys.length && s < 40; s++) {
+        var sk = sKeys[s];
+        if (sk !== 'all' && !/^\d{1,2}$/.test(sk)) continue;
+        var sc = data.scores[sk];
+        if (!isPlainObject(sc)) continue;
+        var total = Math.max(0, Math.min(1000, Math.floor(Number(sc.total) || 0)));
+        var correct = Math.max(0, Math.min(total, Math.floor(Number(sc.correct) || 0)));
+        if (total > 0) {
+          cleanScores[sk] = {
+            correct: correct,
+            total: total,
+            pct: Math.round((correct / total) * 100)
+          };
+        }
+      }
+      rawSet(scoresKey, JSON.stringify(cleanScores));
     }
     if (data.lang === 'en' || data.lang === 'id') {
       rawSet(langKey, data.lang);
