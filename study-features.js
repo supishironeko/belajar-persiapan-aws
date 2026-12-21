@@ -1224,9 +1224,384 @@
     };
   }
 
+  /* =========================================================
+     KARTU ULANG / FLASHCARDS (#kartu)
+     ========================================================= */
+  function slugifyCardKey(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || 'item';
+  }
+
+  function buildFlashcards(trackKey, data) {
+    var domains = Array.isArray(data && data.domains) ? data.domains : [];
+    var services = Array.isArray(data && data.services) ? data.services : [];
+    var hashFn = (window.StudyStorage && window.StudyStorage.hashText)
+      ? window.StudyStorage.hashText
+      : function (s) { return String(s.length); };
+
+    // Map normalized service name -> task codes where it appears
+    var svcToTasks = Object.create(null);
+    domains.forEach(function (d) {
+      (Array.isArray(d.tasks) ? d.tasks : []).forEach(function (t) {
+        (Array.isArray(t.s) ? t.s : []).forEach(function (svcName) {
+          var norm = String(svcName || '').trim().toLowerCase();
+          if (!norm) return;
+          if (!svcToTasks[norm]) svcToTasks[norm] = [];
+          if (svcToTasks[norm].indexOf(t.c) === -1) svcToTasks[norm].push(t.c);
+        });
+      });
+    });
+
+    var cards = [];
+    var seenCardIds = Object.create(null);
+
+    // 1. Cards from per-task traps
+    domains.forEach(function (d) {
+      (Array.isArray(d.tasks) ? d.tasks : []).forEach(function (t) {
+        (Array.isArray(t.traps) ? t.traps : []).forEach(function (tr, idx) {
+          if (!tr || !tr.en || !tr.id_text) return;
+          var baseId = 'trap-' + trackKey + '-' + (tr.id || (t.c + '-' + idx));
+          var cid = baseId;
+          var suffix = 2;
+          while (seenCardIds[cid]) {
+            cid = baseId + '-' + (suffix++);
+          }
+          seenCardIds[cid] = true;
+          cards.push({
+            id: cid,
+            kind: 'trap',
+            kindLabel: 'Jebakan ujian',
+            babs: [d.n],
+            tasks: [t.c],
+            front: String(tr.en),
+            backMain: String(tr.id_text),
+            backSub: '',
+            url: tr.url ? String(tr.url) : '',
+            contentVersion: hashFn('trap|' + tr.en + '|' + tr.id_text + '|' + (tr.url || ''))
+          });
+        });
+      });
+    });
+
+    // 2. Cards from dictionary rows
+    var curCat = '';
+    services.forEach(function (row, idx) {
+      if (!Array.isArray(row)) return;
+      if (row.length === 1) {
+        curCat = String(row[0] || '');
+        return;
+      }
+      var name = String(row[0] || '').trim();
+      var desc = String(row[1] || '').trim();
+      var triggers = String(row[2] || '').trim();
+      if (!name || !desc) return;
+      var babMatches = String(row[3] || '').match(/\d+/g);
+      var babs = babMatches
+        ? babMatches.map(Number).filter(function (n, i, arr) { return n > 0 && arr.indexOf(n) === i; })
+        : [];
+      var normFull = name.toLowerCase();
+      var normBase = name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+      var matchedTasks = [];
+      [normFull, normBase].forEach(function (k) {
+        if (k && svcToTasks[k]) {
+          svcToTasks[k].forEach(function (tc) {
+            if (matchedTasks.indexOf(tc) === -1) matchedTasks.push(tc);
+          });
+        }
+      });
+      var meta = row.length > 4 && row[4] ? row[4] : null;
+      var url = (meta && meta.status && meta.status.url) || (meta && meta.url) || '';
+      var baseId = 'dict-' + trackKey + '-' + slugifyCardKey(name);
+      var cid = baseId;
+      var suffix = 2;
+      while (seenCardIds[cid]) {
+        cid = baseId + '-' + (suffix++);
+      }
+      seenCardIds[cid] = true;
+      cards.push({
+        id: cid,
+        kind: 'dict',
+        kindLabel: curCat ? ('Kamus · ' + curCat) : 'Kamus layanan',
+        babs: babs,
+        tasks: matchedTasks,
+        front: name,
+        backMain: desc,
+        backSub: triggers ? ('Kata kunci soal: ' + triggers) : '',
+        url: url ? String(url) : '',
+        contentVersion: hashFn('dict|' + name + '|' + desc + '|' + triggers + '|' + url)
+      });
+    });
+
+    return cards;
+  }
+
+  function initKartuView(opts) {
+    var container = opts.container;
+    var track = opts.track;
+    var data = opts.data;
+    var domains = Array.isArray(data && data.domains) ? data.domains : [];
+    var studyKey = track.studyKey || (track.key + '_study_v1');
+    var onDueCountChange = typeof opts.onDueCountChange === 'function' ? opts.onDueCountChange : function () {};
+    var onReview = typeof opts.onReview === 'function' ? opts.onReview : function () {};
+
+    if (!container) return null;
+
+    var allCards = buildFlashcards(track.key, data);
+    var filterBab = 'all';
+    var onlyDue = true;
+    var currentIdx = 0;
+    var flipped = false;
+    var lastNotice = '';
+    var isVisible = false;
+    var reviewedSessionCount = 0;
+
+    function loadState() {
+      return window.StudyStorage
+        ? window.StudyStorage.load(studyKey, data.code)
+        : { version: 1, examCode: data.code, attempts: {}, simulasi: { active: null, history: [] }, cards: {}, bedaTipis: {}, taskRetries: {} };
+    }
+
+    function countTotalDue(st) {
+      if (!window.StudyStorage) return allCards.length;
+      var due = 0;
+      for (var i = 0; i < allCards.length; i++) {
+        if (window.StudyStorage.isCardDue(st, allCards[i].id, allCards[i].contentVersion)) due++;
+      }
+      return due;
+    }
+
+    function getFilteredCards(st) {
+      return allCards.filter(function (c) {
+        if (filterBab !== 'all') {
+          var b = Number(filterBab);
+          if (c.babs.indexOf(b) === -1) return false;
+        }
+        if (onlyDue && window.StudyStorage) {
+          return window.StudyStorage.isCardDue(st, c.id, c.contentVersion);
+        }
+        return true;
+      });
+    }
+
+    function syncBadge(st) {
+      onDueCountChange(countTotalDue(st || loadState()));
+    }
+
+    function render() {
+      var st = loadState();
+      var totalDue = countTotalDue(st);
+      onDueCountChange(totalDue);
+
+      var list = getFilteredCards(st);
+      if (currentIdx >= list.length) currentIdx = 0;
+
+      var babOpts = '<option value="all">Semua bab (' + allCards.length + ' kartu)</option>' +
+        domains.map(function (d) {
+          var cnt = allCards.filter(function (c) { return c.babs.indexOf(d.n) !== -1; }).length;
+          return '<option value="' + d.n + '"' + (String(filterBab) === String(d.n) ? ' selected' : '') + '>Bab ' + d.n + ' · ' + esc(d.idn) + ' (' + cnt + ')</option>';
+        }).join('');
+
+      var stageHtml = '';
+      if (list.length === 0) {
+        stageHtml =
+          '<div class="kartu-empty">' +
+            '<p><b>' + (onlyDue ? 'Semua kartu untuk filter ini sudah selesai hari ini.' : 'Tidak ada kartu pada filter ini.') + '</b></p>' +
+            '<p class="kartu-empty-sub">' + (onlyDue
+              ? 'Kartu yang sudah diingat akan muncul lagi sesuai jadwal 1, 3, 7, dan 14 hari. Hapus centang "Hanya yang jatuh tempo" kalau mau mengulang semua kartu sekarang.'
+              : 'Coba pilih "Semua bab" untuk melihat seluruh kartu.') + '</p>' +
+            (onlyDue ? '<button type="button" class="study-btn" data-kartu-show-all>Tampilkan semua kartu</button>' : '') +
+          '</div>';
+      } else {
+        var card = list[currentIdx];
+        var cState = window.StudyStorage
+          ? window.StudyStorage.getCardState(st, card.id, card.contentVersion)
+          : { box: 0, due: '', isNew: true };
+        var intervals = (window.StudyStorage && window.StudyStorage.INTERVALS) || [1, 3, 7, 14];
+        var nextDays = intervals[Math.min(cState.box || 0, intervals.length - 1)];
+        var babLabel = card.babs.length ? ('Bab ' + card.babs.join(', ')) : 'Umum';
+        var taskLabel = card.tasks.length ? (' · Topik ' + card.tasks.join(', ')) : '';
+
+        stageHtml =
+          '<div class="kartu-meta-bar">' +
+            '<span class="kartu-pos">Kartu ' + (currentIdx + 1) + ' / ' + list.length + (onlyDue ? ' jatuh tempo' : '') + '</span>' +
+            '<span class="kartu-due-info">Jatuh tempo: <b>' + esc(cState.due || '-') + '</b> · Tahap ' + (cState.box || 0) + '/4</span>' +
+          '</div>' +
+          '<div class="kartu-card' + (flipped ? ' is-flipped' : '') + '" data-kartu-id="' + esc(card.id) + '" data-kartu-due="' + esc(cState.due || '') + '" data-kartu-box="' + (cState.box || 0) + '">' +
+            '<div class="kartu-card-top">' +
+              '<span class="q-badge">' + esc(card.kindLabel) + '</span>' +
+              '<span class="kartu-card-loc">' + esc(babLabel + taskLabel) + '</span>' +
+            '</div>' +
+            '<button type="button" class="kartu-face" data-kartu-flip aria-expanded="' + String(flipped) + '">' +
+              '<span class="kartu-face-lbl">' + (flipped ? 'Petunjuk (EN / layanan)' : 'Ketuk kartu atau tekan Spasi untuk balik') + '</span>' +
+              '<span class="kartu-front-text">' + esc(card.front) + '</span>' +
+            '</button>' +
+            (flipped
+              ? '<div class="kartu-back" aria-live="polite">' +
+                  '<p class="kartu-back-main">' + esc(card.backMain) + '</p>' +
+                  (card.backSub ? '<p class="kartu-back-sub">' + esc(card.backSub) + '</p>' : '') +
+                  (card.url ? '<p class="kartu-back-src"><a class="study-trap-src" href="' + esc(card.url) + '" target="_blank" rel="noopener">Sumber AWS</a></p>' : '') +
+                '</div>'
+              : '') +
+          '</div>' +
+          '<div class="kartu-actions">' +
+            (!flipped
+              ? '<button type="button" class="study-btn primary" data-kartu-flip>Balik kartu (Spasi)</button>'
+              : '<button type="button" class="study-btn kartu-lupa-btn" data-kartu-rate="lupa">Lupa (ulang hari ini)</button>' +
+                '<button type="button" class="study-btn primary kartu-ingat-btn" data-kartu-rate="ingat">Ingat (+' + nextDays + ' hari)</button>') +
+            (list.length > 1
+              ? '<button type="button" class="study-btn" data-kartu-skip>Lewati →</button>'
+              : '') +
+          '</div>';
+      }
+
+      container.innerHTML =
+        '<div class="study-content study-content-wide">' +
+          '<header class="kartu-head">' +
+            '<p class="study-kicker">Kartu ulang · ' + esc(data.code) + '</p>' +
+            '<h1>Kartu ulang harian</h1>' +
+            '<p class="study-lead">Dibangun otomatis dari jebakan ujian dan kamus layanan (' + allCards.length + ' kartu · ' + totalDue + ' jatuh tempo hari ini). Ketuk kartu atau tekan Spasi untuk membalik, lalu pilih Lupa atau Ingat.</p>' +
+          '</header>' +
+          '<div class="kartu-controls">' +
+            '<div class="q-field">' +
+              '<label for="' + esc(track.key) + '-kartu-bab">Filter bab</label>' +
+              '<select class="q-select" id="' + esc(track.key) + '-kartu-bab" data-kartu-bab>' + babOpts + '</select>' +
+            '</div>' +
+            '<label class="kartu-due-toggle">' +
+              '<input type="checkbox" data-kartu-only-due' + (onlyDue ? ' checked' : '') + '>' +
+              '<span>Hanya yang jatuh tempo (' + totalDue + ')</span>' +
+            '</label>' +
+          '</div>' +
+          '<p class="kartu-notice" data-kartu-notice role="status" aria-live="polite"' + (lastNotice ? '' : ' hidden') + '>' + esc(lastNotice) + '</p>' +
+          stageHtml +
+          (reviewedSessionCount > 0
+            ? '<p class="kartu-session-note">Sesi ini: ' + reviewedSessionCount + ' kartu sudah diulang.</p>'
+            : '') +
+        '</div>';
+    }
+
+    function flipCard() {
+      var list = getFilteredCards(loadState());
+      if (!list.length) return;
+      flipped = !flipped;
+      render();
+    }
+
+    function rateCard(remembered) {
+      var st = loadState();
+      var list = getFilteredCards(st);
+      if (!list.length) return;
+      var card = list[currentIdx];
+      if (!card || !window.StudyStorage) return;
+
+      var res = window.StudyStorage.reviewCard(
+        studyKey,
+        data.code,
+        card.id,
+        card.contentVersion,
+        card.tasks,
+        remembered
+      );
+      reviewedSessionCount++;
+      flipped = false;
+      if (remembered) {
+        lastNotice = 'Ingat: "' + card.front.slice(0, 48) + (card.front.length > 48 ? '…' : '') + '" dijadwalkan lagi ' + res.card.due + ' (+' + res.interval + ' hari).';
+        if (!onlyDue) currentIdx = (currentIdx + 1) % list.length;
+      } else {
+        lastNotice = 'Lupa: kartu ini tetap jatuh tempo hari ini (' + res.card.due + ') dan muncul lagi di akhir antrean.';
+        if (list.length > 1) currentIdx = (currentIdx + 1) % list.length;
+      }
+      onReview();
+      render();
+    }
+
+    container.addEventListener('click', function (e) {
+      var flipBtn = e.target.closest('[data-kartu-flip]');
+      if (flipBtn) {
+        flipCard();
+        return;
+      }
+      var rateBtn = e.target.closest('[data-kartu-rate]');
+      if (rateBtn) {
+        rateCard(rateBtn.getAttribute('data-kartu-rate') === 'ingat');
+        return;
+      }
+      var skipBtn = e.target.closest('[data-kartu-skip]');
+      if (skipBtn) {
+        var list = getFilteredCards(loadState());
+        if (list.length > 1) {
+          currentIdx = (currentIdx + 1) % list.length;
+          flipped = false;
+          render();
+        }
+        return;
+      }
+      var showAllBtn = e.target.closest('[data-kartu-show-all]');
+      if (showAllBtn) {
+        onlyDue = false;
+        currentIdx = 0;
+        flipped = false;
+        render();
+        return;
+      }
+    });
+
+    container.addEventListener('change', function (e) {
+      var babSel = e.target.closest('[data-kartu-bab]');
+      if (babSel) {
+        filterBab = babSel.value || 'all';
+        currentIdx = 0;
+        flipped = false;
+        render();
+        return;
+      }
+      var dueCb = e.target.closest('[data-kartu-only-due]');
+      if (dueCb) {
+        onlyDue = Boolean(dueCb.checked);
+        currentIdx = 0;
+        flipped = false;
+        render();
+        return;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isVisible) return;
+      if (e.code !== 'Space' && e.key !== ' ') return;
+      var activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'A' || (activeEl.tagName === 'BUTTON' && !activeEl.hasAttribute('data-kartu-flip')))) {
+        return;
+      }
+      var list = getFilteredCards(loadState());
+      if (!list.length) return;
+      e.preventDefault();
+      flipCard();
+    });
+
+    syncBadge();
+    render();
+
+    return {
+      totalCards: allCards.length,
+      onShow: function () {
+        isVisible = true;
+        render();
+      },
+      onHide: function () {
+        isVisible = false;
+      },
+      refresh: render,
+      syncBadge: syncBadge
+    };
+  }
+
   window.StudyFeatures = {
     SIM_SCORED_NOTE: SIM_SCORED_NOTE,
+    buildFlashcards: buildFlashcards,
     initSimulasiView: initSimulasiView,
-    initKemajuanView: initKemajuanView
+    initKemajuanView: initKemajuanView,
+    initKartuView: initKartuView
   };
 })();

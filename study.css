@@ -2991,6 +2991,205 @@ body[data-layout="study"] .kem-status[hidden] {
 }
 
 /* =========================================================
+   Kartu ulang / Flashcards (#kartu)
+   ========================================================= */
+body[data-layout="study"] .study-toc-kartu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body[data-layout="study"] .study-toc-due {
+  font-size: 13px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .kartu-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+body[data-layout="study"] .kartu-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+body[data-layout="study"] .kartu-due-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+body[data-layout="study"] .kartu-due-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+body[data-layout="study"] .kartu-notice {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ok);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kartu-notice[hidden] {
+  display: none;
+}
+
+body[data-layout="study"] .kartu-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-size: 13.5px;
+  color: var(--mute);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="study"] .kartu-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+
+body[data-layout="study"] .kartu-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+body[data-layout="study"] .kartu-card-loc {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kartu-face {
+  width: 100%;
+  min-height: 130px;
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+body[data-layout="study"] .kartu-face:hover {
+  border-color: var(--mute);
+}
+
+body[data-layout="study"] .kartu-face:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+body[data-layout="study"] .kartu-face-lbl {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kartu-front-text {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.3vw, 23px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kartu-back {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+body[data-layout="study"] .kartu-back-main {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+body[data-layout="study"] .kartu-back-sub {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kartu-back-src {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+body[data-layout="study"] .kartu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+body[data-layout="study"] .kartu-lupa-btn {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+body[data-layout="study"] .kartu-lupa-btn:hover {
+  background: var(--err-bg);
+}
+
+body[data-layout="study"] .kartu-empty {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+body[data-layout="study"] .kartu-empty p {
+  margin: 0 0 10px;
+}
+
+body[data-layout="study"] .kartu-empty-sub {
+  font-size: 14.5px;
+  color: var(--mute);
+}
+
+body[data-layout="study"] .kartu-session-note {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+/* =========================================================
    Mobile & responsive polish (<= 900px, <= 600px, 375px)
    ========================================================= */
 @media (max-width: 900px) {

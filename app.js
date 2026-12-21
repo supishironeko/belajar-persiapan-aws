@@ -1412,6 +1412,7 @@
       html += '<a href="#latihan" data-study-nav="latihan">Latihan soal</a>';
       html += '<a href="#simulasi" data-study-nav="simulasi">Simulasi ujian</a>';
     }
+    html += '<a href="#kartu" data-study-nav="kartu">Kartu ulang</a>';
     html += '<a href="#kemajuan" data-study-nav="kemajuan">Kemajuan</a>';
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
     if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
@@ -1482,6 +1483,9 @@
     }
     if (/^(?:[a-z]+-)?simulasi$/i.test(base)) {
       return { view: 'simulasi', babNum: null, taskCode: null, query: '' };
+    }
+    if (/^(?:[a-z]+-)?kartu$/i.test(base)) {
+      return { view: 'kartu', babNum: null, taskCode: null, query: '' };
     }
     if (/^(?:[a-z]+-)?kemajuan$/i.test(base)) {
       return { view: 'kemajuan', babNum: null, taskCode: null, query: '' };
@@ -1922,6 +1926,7 @@
     const simulasiViewHtml = questions.length > 0
       ? '<section class="study-view study-sim-view" data-view="simulasi" id="' + prefix + 'simulasi-view" hidden></section>'
       : '';
+    const kartuViewHtml = '<section class="study-view study-kartu-view" data-view="kartu" id="' + prefix + 'kartu-view" hidden></section>';
     const kemajuanViewHtml = '<section class="study-view study-kem-view" data-view="kemajuan" id="' + prefix + 'kemajuan-view" hidden></section>';
 
     let dictViewHtml = '';
@@ -1973,6 +1978,7 @@
             '<hr class="study-toc-sep">' +
             (questions.length > 0 ? '<a class="study-toc-link" href="#latihan" data-route="latihan">Latihan soal</a>' : '') +
             (questions.length > 0 ? '<a class="study-toc-link" href="#simulasi" data-route="simulasi">Simulasi ujian</a>' : '') +
+            '<a class="study-toc-link study-toc-kartu" href="#kartu" data-route="kartu"><span>Kartu ulang</span> <span class="study-toc-due" data-kartu-due-badge>(0)</span></a>' +
             '<a class="study-toc-link" href="#kemajuan" data-route="kemajuan">Kemajuan</a>' +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
             (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
@@ -1986,6 +1992,7 @@
           babViewsHtml +
           quizViewHtml +
           simulasiViewHtml +
+          kartuViewHtml +
           kemajuanViewHtml +
           dictViewHtml +
           resourcesViewHtml +
@@ -1998,6 +2005,7 @@
     const studyKey = track.studyKey || (track.key + '_study_v1');
 
     let kemCtrl = null;
+    let kartuCtrl = null;
 
     // Wire Quiz
     let quizCtrl = null;
@@ -2149,6 +2157,7 @@
       if (parsed.view === 'ringkasan') return 'Ringkasan ujian';
       if (parsed.view === 'latihan') return 'Latihan soal';
       if (parsed.view === 'simulasi') return 'Simulasi ujian';
+      if (parsed.view === 'kartu') return 'Kartu ulang';
       if (parsed.view === 'kemajuan') return 'Kemajuan';
       if (parsed.view === 'layanan') return 'Kamus layanan';
       if (parsed.view === 'sumber') return 'Sumber belajar gratis';
@@ -2221,6 +2230,10 @@
       if (simCtrl) {
         if (targetView === 'simulasi') simCtrl.onShow();
         else simCtrl.onHide();
+      }
+      if (kartuCtrl) {
+        if (targetView === 'kartu') kartuCtrl.onShow();
+        else kartuCtrl.onHide();
       }
       if (kemCtrl && targetView === 'kemajuan') {
         kemCtrl.refresh();
@@ -2341,6 +2354,21 @@
 
     syncProgressUI();
 
+    if (window.StudyFeatures && typeof window.StudyFeatures.initKartuView === 'function') {
+      kartuCtrl = window.StudyFeatures.initKartuView({
+        container: document.getElementById(prefix + 'kartu-view'),
+        track: track,
+        data: data,
+        onDueCountChange: function (count) {
+          const badge = container.querySelector('[data-kartu-due-badge]');
+          if (badge) badge.textContent = '(' + count + ')';
+        },
+        onReview: function () {
+          if (kemCtrl) kemCtrl.refresh();
+        }
+      });
+    }
+
     if (window.StudyFeatures && typeof window.StudyFeatures.initKemajuanView === 'function') {
       kemCtrl = window.StudyFeatures.initKemajuanView({
         container: document.getElementById(prefix + 'kemajuan-view'),
@@ -2360,6 +2388,7 @@
           syncProgressUI();
           if (quizCtrl) quizCtrl.refreshScores();
           if (simCtrl) simCtrl.refresh();
+          if (kartuCtrl) kartuCtrl.refresh();
         }
       });
     }
