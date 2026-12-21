@@ -2155,9 +2155,9 @@ window.CLF_QUESTIONS = [
     },
     options: [
       { en: 'AWS Control Tower', id: 'AWS Control Tower' },
-      { en: 'AWS Elastic Beanstalk', id: 'AWS Elastic Beanstalk' },
-      { en: 'Amazon AppStream 2.0', id: 'Amazon AppStream 2.0' },
-      { en: 'AWS CodeBuild', id: 'AWS CodeBuild' }
+      { en: 'AWS Systems Manager', id: 'AWS Systems Manager' },
+      { en: 'AWS Config', id: 'AWS Config' },
+      { en: 'AWS IAM Identity Center', id: 'AWS IAM Identity Center' }
     ],
     answer: 0,
     why: {
@@ -2166,9 +2166,9 @@ window.CLF_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'AWS Elastic Beanstalk deploys individual web applications rather than governing multi-account enterprise landing zones.', id: 'AWS Elastic Beanstalk untuk deploy aplikasi web, bukan tata kelola landing zone multi-akun.' },
-      { en: 'Amazon AppStream 2.0 (now also referred to as Amazon WorkSpaces Applications) streams desktop applications to browsers rather than governing AWS accounts.', id: 'Amazon AppStream 2.0 (kini juga disebut Amazon WorkSpaces Applications) untuk streaming aplikasi desktop ke browser, bukan tata kelola akun AWS.' },
-      { en: 'AWS CodeBuild compiles source code and runs tests rather than provisioning governed AWS accounts.', id: 'AWS CodeBuild untuk compile kode dan pengujian, bukan membuat lingkungan multi-akun yang tertata.' }
+      { en: 'AWS Systems Manager helps operate and patch servers rather than setting up a governed multi-account environment.', id: 'AWS Systems Manager membantu mengoperasikan dan menambal server, bukan menyiapkan lingkungan multi-akun yang teratur.' },
+      { en: 'AWS Config records resource settings and checks them against rules, but it does not set up a multi-account environment.', id: 'AWS Config mencatat pengaturan resource dan memeriksanya terhadap aturan, tetapi tidak menyiapkan lingkungan multi-akun.' },
+      { en: 'AWS IAM Identity Center manages employee sign-in to accounts rather than creating and governing the accounts.', id: 'AWS IAM Identity Center mengelola login karyawan ke akun, bukan membuat dan mengatur akunnya.' }
     ],
     keywords: [
       ['multi-account AWS environment', 'lingkungan multi-akun AWS', 'Landing zone multi-akun -> AWS Control Tower'],
@@ -2552,7 +2552,7 @@ window.CLF_QUESTIONS = [
     wrong: [
       { en: 'Amazon RDS for MySQL is a relational SQL database rather than a serverless key-value NoSQL service.', id: 'Amazon RDS for MySQL adalah database relasional SQL, bukan layanan NoSQL key-value serverless.' },
       { en: 'Amazon Redshift is an analytical SQL data warehouse for reporting rather than a key-value operational database.', id: 'Amazon Redshift adalah data warehouse analitik SQL, bukan database operasional key-value.' },
-      { en: 'Amazon DocumentDB is a MongoDB-compatible JSON document cluster rather than AWS serverless key-value DynamoDB.', id: 'Amazon DocumentDB adalah database dokumen kompatibel MongoDB berbasis cluster, bukan key-value serverless.' },
+      { en: 'Amazon DocumentDB is a document database that works with MongoDB applications rather than a serverless key-value database.', id: 'Amazon DocumentDB adalah database dokumen kompatibel MongoDB berbasis cluster, bukan key-value serverless.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -3142,7 +3142,7 @@ window.CLF_QUESTIONS = [
     ],
     answer: 0,
     why: {
-      en: 'Amazon SageMaker AI is AWS end-to-end machine learning platform for preparing data and building, training, and deploying custom machine learning models at scale.',
+      en: 'Amazon SageMaker AI is AWS\'s end-to-end machine learning platform for preparing data and building, training, and deploying custom machine learning models at scale.',
       id: 'Amazon SageMaker AI adalah platform machine learning lengkap dari AWS untuk menyiapkan data serta membangun, melatih, dan men-deploy model machine learning custom berskala besar.'
     },
     wrong: [
@@ -3208,7 +3208,7 @@ window.CLF_QUESTIONS = [
       { en: 'AWS CodeBuild', id: 'AWS CodeBuild' },
       { en: 'AWS CodePipeline', id: 'AWS CodePipeline' },
       { en: 'AWS X-Ray', id: 'AWS X-Ray' },
-      { en: 'Amazon AppStream 2.0', id: 'Amazon AppStream 2.0' }
+      { en: 'AWS CloudTrail', id: 'AWS CloudTrail' }
     ],
     answer: 2,
     why: {
@@ -3219,7 +3219,7 @@ window.CLF_QUESTIONS = [
       { en: 'AWS CodeBuild compiles source code and runs unit tests rather than tracing live microservice requests.', id: 'AWS CodeBuild untuk compile kode dan unit test, bukan melacak request microservices.' },
       { en: 'AWS CodePipeline automates CI/CD build, test, and deploy stages rather than visualizing distributed request traces.', id: 'AWS CodePipeline mengotomatisasi alur rilis CI/CD, bukan memvisualisasikan distributed tracing.' },
       { en: '', id: '' },
-      { en: 'Amazon AppStream 2.0 (now also called Amazon WorkSpaces Applications) streams desktop applications to browsers rather than tracing microservices.', id: 'Amazon AppStream 2.0 (kini juga disebut Amazon WorkSpaces Applications) untuk streaming aplikasi desktop ke browser, bukan tracing microservices.' }
+      { en: 'AWS CloudTrail records account activity for auditing rather than following one request across microservices.', id: 'AWS CloudTrail mencatat aktivitas akun untuk audit, bukan mengikuti satu permintaan lintas microservices.' }
     ],
     keywords: [
       ['distributed request traces', 'jejak permintaan terdistribusi', 'Tracing microservices -> AWS X-Ray'],
@@ -3236,7 +3236,7 @@ window.CLF_QUESTIONS = [
     task: '3.8',
     source: 'https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html',
     q: {
-      en: 'Which AWS service streams desktop applications directly to a user web browser without requiring local installation?',
+      en: 'Which AWS service streams desktop applications directly to a user\'s web browser without requiring local installation?',
       id: 'Layanan AWS mana yang men-streaming aplikasi desktop langsung ke browser web pengguna tanpa memerlukan instalasi lokal?'
     },
     options: [
@@ -3247,7 +3247,7 @@ window.CLF_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Amazon AppStream 2.0 (product documentation also refers to it as Amazon WorkSpaces Applications) streams individual desktop applications directly to a user web browser without local software installation.',
+      en: 'Amazon AppStream 2.0 (product documentation also refers to it as Amazon WorkSpaces Applications) streams individual desktop applications directly to a user\'s web browser without local software installation.',
       id: 'Amazon AppStream 2.0 (dokumentasi produk kini juga menyebutnya Amazon WorkSpaces Applications) men-streaming aplikasi desktop tertentu langsung ke browser web pengguna tanpa instalasi lokal.'
     },
     wrong: [
@@ -3257,7 +3257,7 @@ window.CLF_QUESTIONS = [
       { en: '', id: '' }
     ],
     keywords: [
-      ['streams desktop applications directly to a user web browser', 'streaming aplikasi desktop ke browser web', 'App streaming -> Amazon AppStream 2.0'],
+      ['streams desktop applications directly to a user\'s web browser', 'streaming aplikasi desktop ke browser web', 'App streaming -> Amazon AppStream 2.0'],
       ['without requiring local installation', 'tanpa instalasi lokal', 'Berbeda dari Amazon WorkSpaces (desktop penuh)']
     ],
     tip: {
@@ -4183,33 +4183,33 @@ window.CLF_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html',
     q: {
-      en: 'A web application must remain inside one AWS Region while surviving a localized outage at a single data center. Which approach meets this goal?',
-      id: 'Sebuah aplikasi web harus tetap berada di dalam satu AWS Region namun bertahan jika terjadi gangguan lokal di satu data center. Pendekatan mana yang memenuhi tujuan ini?'
+      en: 'A company needs a disaster recovery site in a different geographic area from its main AWS workload. Which approach meets this requirement?',
+      id: 'Sebuah perusahaan membutuhkan lokasi disaster recovery di area geografis yang berbeda dari beban kerja AWS utamanya. Pendekatan mana yang memenuhi kebutuhan ini?'
     },
     options: [
-      { en: 'Run all servers inside one Availability Zone', id: 'Jalankan semua server di satu Availability Zone' },
-      { en: 'Replicate all servers to a foreign AWS Region', id: 'Replikasi semua server ke AWS Region negara lain' },
-      { en: 'Replace all servers with CloudFront edge caches', id: 'Ganti semua server dengan cache edge CloudFront' },
-      { en: 'Deploy across multiple AZs behind a load balancer', id: 'Deploy di beberapa AZ di belakang load balancer' }
+      { en: 'Use a second Availability Zone', id: 'Pakai Availability Zone kedua' },
+      { en: 'Use a second AWS account', id: 'Pakai akun AWS kedua' },
+      { en: 'Use a second VPC subnet', id: 'Pakai subnet VPC kedua' },
+      { en: 'Use a second AWS Region', id: 'Pakai AWS Region kedua' }
     ],
     answer: 3,
     why: {
-      en: 'Availability Zones within a single Region have independent power, cooling, and physical security. Spreading instances across multiple AZs behind a load balancer keeps the workload in one Region while surviving a localized AZ outage.',
-      id: 'Availability Zone dalam satu Region punya listrik, pendingin, dan lokasi fisik terpisah. Menyebar instance ke beberapa AZ di belakang load balancer menjaga aplikasi tetap di satu Region sekaligus tahan gangguan lokal.'
+      en: 'Each AWS Region is a separate geographic area. Keeping a copy of the workload in another Region lets the company recover even when a large event affects the whole main Region.',
+      id: 'Setiap AWS Region adalah area geografis yang terpisah. Menyimpan salinan beban kerja di Region lain membuat perusahaan tetap bisa pulih meski kejadian besar mengganggu seluruh Region utama.'
     },
     wrong: [
-      { en: 'Using a single AZ leaves the application with a single point of failure if that facility experiences an outage.', id: 'Memakai satu AZ saja membuat aplikasi tumbang total jika fasilitas AZ itu terganggu.' },
-      { en: 'Copying servers to a foreign Region violates the requirement to keep the application inside one Region.', id: 'Menyalin ke Region negara lain melanggar aturan agar aplikasi tetap di dalam satu Region.' },
-      { en: 'Edge caches speed up static delivery but cannot replace backend application servers.', id: 'Cache edge hanya mempercepat konten statis, tidak bisa menggantikan server aplikasi backend.' },
+      { en: 'Availability Zones protect against a data center failure, but they are all in the same Region.', id: 'Availability Zone melindungi dari gangguan data center, tetapi semuanya berada di Region yang sama.' },
+      { en: 'A second account separates access and billing, but it does not change where the workload runs.', id: 'Akun kedua memisahkan akses dan tagihan, tetapi tidak mengubah lokasi beban kerja.' },
+      { en: 'A subnet belongs to one Availability Zone in the same Region.', id: 'Sebuah subnet berada di satu Availability Zone dalam Region yang sama.' },
       { en: '', id: '' }
     ],
     keywords: [
-      ['remain inside one AWS Region', 'tetap berada di dalam satu AWS Region', 'Gunakan beberapa AZ dalam Region yang sama'],
-      ['surviving a localized outage at a single data center', 'bertahan dari gangguan lokal satu data center', 'Multi-AZ + load balancer']
+      ['disaster recovery site', 'lokasi disaster recovery', 'Cadangan untuk gangguan besar'],
+      ['different geographic area', 'area geografis yang berbeda', 'Area geografis terpisah -> Region lain']
     ],
     tip: {
-      en: 'Stay in one Region + survive single data-center failure -> Deploy across multiple AZs behind a load balancer',
-      id: 'Tetap satu Region + tahan gangguan satu data center -> Sebar di beberapa AZ di belakang load balancer'
+      en: 'Different geographic area -> Second Region | Data center failure in one Region -> Multiple AZs',
+      id: 'Area geografis berbeda -> Region kedua | Gangguan data center di satu Region -> Beberapa AZ'
     }
   },
   {
