@@ -4598,5 +4598,461 @@ window.QUESTIONS = [
       id: "Ubah kebijakan tata kelola jadi rutinitas → Tetapkan penanggung jawab, jadwal rutin, latih reviewer, catat pengecualian"
     },
     source: "https://aws.amazon.com/what-is/data-governance/"
+  },
+  {
+    id: "aq-m01",
+    domain: 1,
+    task: "1.1",
+    select: 2,
+    q: {
+      en: "A team deploys two Amazon SageMaker AI workloads: immediate checkout scoring and an offline nightly job over a stored dataset in Amazon S3 without a persistent endpoint. Which inference options match these workloads? (Select TWO.)",
+      id: "Sebuah tim men-deploy dua beban kerja Amazon SageMaker AI: penilaian checkout langsung dan pekerjaan malam offline atas dataset di Amazon S3 tanpa endpoint menetap. Opsi inference mana yang sesuai? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Real-time inference for immediate checkout scoring", id: "Real-time inference untuk penilaian checkout langsung" },
+      { en: "Batch transform for the offline nightly dataset", id: "Batch transform untuk dataset malam offline" },
+      { en: "Asynchronous inference for immediate checkout scoring", id: "Asynchronous inference untuk penilaian checkout langsung" },
+      { en: "Serverless inference for constant persistent endpoints", id: "Serverless inference untuk endpoint aktif terus-menerus" },
+      { en: "SageMaker JumpStart for nightly offline scoring", id: "SageMaker JumpStart untuk penilaian malam offline" }
+    ],
+    answer: [0, 1],
+    why: {
+      en: "Real-time inference provides a persistent low-latency endpoint for immediate predictions, while Batch transform scores a finite offline dataset in Amazon S3 and shuts down compute when finished.",
+      id: "Real-time inference menyediakan endpoint aktif berlatensi rendah untuk keputusan langsung, sedangkan Batch transform mengolah dataset offline terbatas di S3 tanpa perlu endpoint menetap."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "", id: "" },
+      { en: "Asynchronous inference queues long-running requests rather than serving immediate checkout responses.", id: "Asynchronous inference mengantrekan proses berdurasi lama, bukan keputusan checkout langsung." },
+      { en: "Serverless inference scales automatically for intermittent demand rather than maintaining a constant persistent endpoint.", id: "Serverless inference cocok untuk beban sporadis, bukan menjaga endpoint aktif terus-menerus." },
+      { en: "SageMaker JumpStart is a model hub for finding pretrained models, not an offline batch scoring mode.", id: "SageMaker JumpStart adalah hub model siap pakai, bukan mode penilaian batch offline." }
+    ],
+    keywords: [
+      ["immediate checkout scoring", "penilaian checkout langsung", "Respons langsung → Real-time inference"],
+      ["offline nightly job", "pekerjaan malam offline tanpa endpoint menetap", "Dataset terbatas → Batch transform"]
+    ],
+    tip: {
+      en: "Immediate response → Real-time inference | Offline finite dataset with no persistent endpoint → Batch transform",
+      id: "Respons langsung → Real-time inference | Dataset offline tanpa endpoint menetap → Batch transform"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
+  },
+  {
+    id: "aq-m02",
+    domain: 1,
+    task: "1.2",
+    select: 2,
+    q: {
+      en: "A travel company wants a voice assistant that understands customer booking questions and replies with natural spoken audio. Which AWS services meet these requirements? (Select TWO.)",
+      id: "Sebuah perusahaan travel ingin membangun asisten suara yang memahami pertanyaan pemesanan pelanggan dan membalas dengan suara natural. Layanan AWS mana yang memenuhi kebutuhan ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Amazon Textract", id: "Amazon Textract" },
+      { en: "Amazon Lex", id: "Amazon Lex" },
+      { en: "Amazon Rekognition", id: "Amazon Rekognition" },
+      { en: "Amazon Polly", id: "Amazon Polly" },
+      { en: "Amazon Personalize", id: "Amazon Personalize" }
+    ],
+    answer: [1, 3],
+    why: {
+      en: "Amazon Lex understands user conversational intent in chat and voice interfaces, while Amazon Polly converts reply text into lifelike spoken audio.",
+      id: "Amazon Lex memahami maksud percakapan pengguna pada antarmuka chat atau suara, sedangkan Amazon Polly mengubah teks balasan menjadi suara natural."
+    },
+    wrong: [
+      { en: "Amazon Textract extracts text, forms, and tables from scanned documents rather than handling conversation or speech.", id: "Amazon Textract mengekstrak teks dan tabel dari dokumen pindaian, bukan percakapan atau suara." },
+      { en: "", id: "" },
+      { en: "Amazon Rekognition analyzes images and video rather than conversational intent or text-to-speech.", id: "Amazon Rekognition menganalisis gambar dan video, bukan percakapan atau text-to-speech." },
+      { en: "", id: "" },
+      { en: "Amazon Personalize builds recommendation systems rather than voice assistants.", id: "Amazon Personalize membuat mesin rekomendasi, bukan asisten suara percakapan." }
+    ],
+    keywords: [
+      ["understands customer booking questions", "memahami maksud pertanyaan pelanggan", "Maksud percakapan → Amazon Lex"],
+      ["natural spoken audio", "balasan suara natural", "Teks jadi suara → Amazon Polly"]
+    ],
+    tip: {
+      en: "Conversational intent → Amazon Lex | Text to speech → Amazon Polly | Translation → Amazon Translate",
+      id: "Pahami maksud → Amazon Lex | Teks jadi suara → Amazon Polly | Terjemahan → Amazon Translate"
+    },
+    source: "https://aws.amazon.com/lex/"
+  },
+  {
+    id: "aq-m03",
+    domain: 2,
+    task: "2.1",
+    select: 2,
+    q: {
+      en: "A travel assistant built with Amazon Bedrock AgentCore must track turns in the active chat and remember a customer's seat preference next month. Which capabilities address these needs? (Select TWO.)",
+      id: "Asisten perjalanan berbasis Amazon Bedrock AgentCore harus melacak percakapan pada sesi aktif dan mengingat preferensi kursi pelanggan bulan depan. Kapabilitas mana yang memenuhi kebutuhan ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Amazon Bedrock prompt caching", id: "Amazon Bedrock prompt caching" },
+      { en: "AgentCore short-term memory", id: "AgentCore short-term memory" },
+      { en: "Amazon Bedrock model distillation", id: "Amazon Bedrock model distillation" },
+      { en: "Amazon Bedrock Guardrails", id: "Amazon Bedrock Guardrails" },
+      { en: "AgentCore long-term memory", id: "AgentCore long-term memory" }
+    ],
+    answer: [1, 4],
+    why: {
+      en: "In Amazon Bedrock AgentCore Memory, short-term memory records turns within the active session, while long-term memory extracts selected information that persists across separate sessions.",
+      id: "Pada Amazon Bedrock AgentCore Memory, short-term memory mencatat riwayat sesi aktif, sedangkan long-term memory mengekstrak informasi pilihan seperti preferensi untuk dipakai lintas sesi."
+    },
+    wrong: [
+      { en: "Prompt caching speeds up repeated prompt prefixes temporarily; it does not persist user preferences across sessions.", id: "Prompt caching hanya meng-cache awalan prompt berulang sementara, bukan menyimpan preferensi lintas sesi." },
+      { en: "", id: "" },
+      { en: "Model distillation trains a smaller student model from a teacher rather than storing user session history.", id: "Model distillation melatih model lebih kecil dari model besar, bukan penyimpan riwayat sesi." },
+      { en: "Bedrock Guardrails filters unsafe content and checks grounding rather than storing conversation memory.", id: "Bedrock Guardrails menyaring konten dan memeriksa grounding, bukan menyimpan memori percakapan." },
+      { en: "", id: "" }
+    ],
+    keywords: [
+      ["turns in the active chat", "giliran dalam sesi chat aktif", "Riwayat satu sesi → Short-term memory"],
+      ["seat preference next month", "preferensi saat kembali bulan depan", "Tersimpan lintas sesi → Long-term memory"]
+    ],
+    tip: {
+      en: "Active session turns → AgentCore short-term memory | Cross-session preferences → AgentCore long-term memory",
+      id: "Riwayat sesi aktif → short-term memory | Preferensi lintas sesi → long-term memory"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+  },
+  {
+    id: "aq-m04",
+    domain: 2,
+    task: "2.1",
+    select: 2,
+    q: {
+      en: "An AI agent needs to call an existing AWS Lambda refund function as an MCP tool while enforcing action permissions outside the prompt. Which Amazon Bedrock AgentCore capabilities meet these requirements? (Select TWO.)",
+      id: "Sebuah AI agent perlu memanggil fungsi refund AWS Lambda sebagai tool MCP sambil menegakkan izin aksi di luar prompt. Kapabilitas Amazon Bedrock AgentCore mana yang memenuhi syarat ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "AgentCore Gateway", id: "AgentCore Gateway" },
+      { en: "Bedrock Prompt Management", id: "Bedrock Prompt Management" },
+      { en: "Policy in AgentCore", id: "Policy in AgentCore" },
+      { en: "Bedrock Model Evaluation", id: "Bedrock Model Evaluation" },
+      { en: "AgentCore Memory", id: "AgentCore Memory" }
+    ],
+    answer: [0, 2],
+    why: {
+      en: "AgentCore Gateway exposes existing APIs and AWS Lambda functions as MCP tools for agents, while Policy in AgentCore checks and authorizes agent actions at the gateway independently of conversational prompts.",
+      id: "AgentCore Gateway mengekspos API dan fungsi Lambda sebagai tool MCP, sedangkan Policy in AgentCore memeriksa izin tindakan di gateway secara terpisah dari instruksi percakapan."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Bedrock Prompt Management handles reusable prompt templates and versions rather than exposing tools or enforcing permissions.", id: "Bedrock Prompt Management mengelola templat dan versi prompt, bukan ekspos tool atau penegak izin." },
+      { en: "", id: "" },
+      { en: "Bedrock Model Evaluation assesses output quality rather than enforcing runtime authorization at a tool gateway.", id: "Bedrock Model Evaluation menilai kualitas output model, bukan pemeriksa izin aksi saat runtime." },
+      { en: "AgentCore Memory retains session and cross-session context rather than authorizing API actions.", id: "AgentCore Memory menyimpan konteks percakapan, bukan memberi izin eksekusi API." }
+    ],
+    keywords: [
+      ["AWS Lambda refund function as an MCP tool", "ekspos Lambda sebagai tool MCP", "Gerbang alat MCP → AgentCore Gateway"],
+      ["enforcing action permissions outside the prompt", "pemeriksaan izin aksi di luar prompt", "Pemeriksaan izin di gateway → Policy in AgentCore"]
+    ],
+    tip: {
+      en: "Expose Lambda as MCP tool → AgentCore Gateway | Authorize actions outside the prompt → Policy in AgentCore",
+      id: "Ekspos Lambda jadi tool MCP → AgentCore Gateway | Cek izin aksi di luar prompt → Policy in AgentCore"
+    },
+    source: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+  },
+  {
+    id: "aq-m05",
+    domain: 2,
+    task: "2.3",
+    select: 2,
+    q: {
+      en: "A media company is budgeting monthly Amazon Bedrock spend for an overnight job that summarizes deferrable articles stored in Amazon S3. Which cost and execution practices align with AWS guidance? (Select TWO.)",
+      id: "Sebuah perusahaan media menganggarkan biaya bulanan Amazon Bedrock untuk pekerjaan malam yang meringkas artikel di Amazon S3 yang boleh menunggu. Praktik biaya dan eksekusi mana yang sesuai panduan AWS? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Budget monthly spend using only the maximum output limit", id: "Hitung anggaran bulanan hanya dari batas output maksimum" },
+      { en: "Estimate input and output tokens separately from observed lengths", id: "Estimasi token masuk dan keluar terpisah dari panjang aktual" },
+      { en: "Buy Provisioned Throughput to guarantee fixed per-request latency", id: "Beli Provisioned Throughput demi jaminan latensi tetap per permintaan" },
+      { en: "Use Amazon Bedrock batch inference for deferrable S3 articles", id: "Gunakan Amazon Bedrock batch inference untuk artikel S3 yang bisa menunggu" },
+      { en: "Use a geographic inference profile for strict single-Region residency", id: "Gunakan profil inferensi geografis untuk syarat ketat satu Region" }
+    ],
+    answer: [1, 3],
+    why: {
+      en: "Text models in Bedrock bill input and output tokens at separate rates—so budgets should use observed lengths for both—and Batch inference handles deferrable bulk S3 workloads efficiently.",
+      id: "Model teks Bedrock memisahkan tarif token masuk dan keluar sehingga anggaran perlu dihitung dari panjang aktual keduanya, dan Batch inference cocok untuk beban massal S3 yang boleh menunggu."
+    },
+    wrong: [
+      { en: "Maximum output tokens is only a ceiling and ignores separate input-token rates and observed response lengths.", id: "Batas output maksimum hanyalah plafon, mengabaikan tarif input token dan panjang jawaban aktual." },
+      { en: "", id: "" },
+      { en: "Provisioned Throughput purchases model throughput capacity rather than a fixed per-request latency guarantee.", id: "Provisioned Throughput menyediakan kapasitas throughput, bukan jaminan latensi tetap per permintaan." },
+      { en: "", id: "" },
+      { en: "Geographic inference profiles can route processing across multiple Regions, which can violate single-Region rules.", id: "Profil geografis dapat merutekan proses ke beberapa Region sehingga berisiko melanggar syarat satu Region." }
+    ],
+    keywords: [
+      ["budgeting monthly Amazon Bedrock spend", "hitung anggaran token Bedrock", "Pisahkan estimasi input & output dari panjang aktual"],
+      ["deferrable articles stored in Amazon S3", "artikel S3 yang boleh menunggu", "Beban offline massal → Batch inference"]
+    ],
+    tip: {
+      en: "Token budgeting → separate input & output using observed lengths | Deferrable S3 bulk job → Bedrock batch inference",
+      id: "Anggaran token → pisahkan input & output pakai panjang aktual | Pekerjaan S3 bisa menunggu → Batch inference"
+    },
+    source: "https://aws.amazon.com/bedrock/pricing/"
+  },
+  {
+    id: "aq-m06",
+    domain: 3,
+    task: "3.1",
+    select: 2,
+    q: {
+      en: "After HR uploaded a revised leave policy to Amazon S3, an Amazon Bedrock Knowledge Bases assistant still quotes last year's rules. Which checks should the team perform FIRST? (Select TWO.)",
+      id: "Setelah tim HR mengunggah revisi kebijakan cuti ke Amazon S3, asisten Amazon Bedrock Knowledge Bases masih mengutip aturan tahun lalu. Pemeriksaan mana yang harus dilakukan tim PERTAMA KALI? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Increase the temperature parameter to encourage newer responses", id: "Naikkan parameter temperature agar model menghasilkan jawaban baru" },
+      { en: "Verify that the revised document finished syncing to the index", id: "Pastikan dokumen revisi sudah selesai disinkronkan ke indeks" },
+      { en: "Increase the maximum output tokens for the foundation model", id: "Perbesar batas maksimum output token pada foundation model" },
+      { en: "Inspect the retrieved document chunks for a test query", id: "Periksa potongan dokumen yang diambil pada kueri uji" },
+      { en: "Run continued pre-training on the entire HR archive", id: "Jalankan continued pre-training pada seluruh arsip HR" }
+    ],
+    answer: [1, 3],
+    why: {
+      en: "In a RAG pipeline, if the revised document has not been ingested or is not retrieved, changing the generator cannot fix stale answers. Verify ingestion sync and inspect retrieved chunks first.",
+      id: "Pada RAG, bila dokumen revisi belum di-ingest atau tidak terpanggil saat pencarian, mengganti model tidak akan menyelesaikan masalah. Cek sinkronisasi ingestion dan potongan yang terambil lebih dulu."
+    },
+    wrong: [
+      { en: "Raising temperature increases sampling randomness rather than fetching updated documents.", id: "Menaikkan temperature hanya menambah keacakan teks, bukan mengambil dokumen yang baru diunggah." },
+      { en: "", id: "" },
+      { en: "Raising maximum output tokens only allows longer text and cannot supply unretrieved policy clauses.", id: "Memperbesar batas output hanya memperpanjang teks, bukan memperbaiki dokumen yang belum terambil." },
+      { en: "", id: "" },
+      { en: "Continued pre-training adapts domain language and does not repair an out-of-date RAG index.", id: "Continued pre-training untuk bahasa bidang dan tidak memperbaiki indeks RAG yang belum diperbarui." }
+    ],
+    keywords: [
+      ["uploaded a revised leave policy to Amazon S3", "unggah revisi kebijakan ke S3", "Pastikan ingestion & sync ke indeks selesai"],
+      ["still quotes last year's rules", "masih mengutip aturan lama", "Periksa potongan yang diambil (retrieved chunks) dulu"]
+    ],
+    tip: {
+      en: "Stale RAG answer? Check ingestion sync and inspect retrieved chunks BEFORE changing or retraining the model",
+      id: "Jawaban RAG masih lama? Cek sinkronisasi ingestion dan periksa chunk yang terambil SEBELUM ganti model"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+  },
+  {
+    id: "aq-m07",
+    domain: 3,
+    task: "3.2",
+    select: 2,
+    q: {
+      en: "A team uses Amazon Bedrock Prompt Management to send status updates with changing order details and wants to roll back to last week's prompt if needed. Which practices fit these goals? (Select TWO.)",
+      id: "Sebuah tim memakai Amazon Bedrock Prompt Management untuk pembaruan status dengan detail pesanan yang berubah dan ingin bisa rollback ke prompt minggu lalu bila perlu. Praktik mana yang sesuai? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Define template variables for the changing order details", id: "Gunakan variabel templat untuk detail pesanan yang berubah" },
+      { en: "Store each prompt revision in AgentCore long-term memory", id: "Simpan setiap revisi prompt di AgentCore long-term memory" },
+      { en: "Save immutable prompt versions to support rollback", id: "Simpan versi prompt tetap untuk mendukung rollback" },
+      { en: "Increase top-p sampling to reproduce earlier prompt outputs", id: "Naikkan sampling top-p agar hasil prompt lama terulang" },
+      { en: "Evaluate each prompt variant on different customer records", id: "Uji setiap varian prompt pada data pelanggan yang berbeda" }
+    ],
+    answer: [0, 2],
+    why: {
+      en: "Bedrock Prompt Management uses template variables to reuse one prompt across changing inputs and saves immutable versions so teams can compare variants on identical test cases and roll back cleanly.",
+      id: "Bedrock Prompt Management memakai variabel templat untuk input yang berubah-ubah dan menyimpan versi prompt tetap agar bisa dibandingkan pada kasus sama serta di-rollback."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "AgentCore long-term memory stores user insights across chat sessions rather than versioned prompt templates.", id: "AgentCore long-term memory menyimpan wawasan pengguna lintas sesi, bukan manajemen versi prompt." },
+      { en: "", id: "" },
+      { en: "Raising top-p widens the token candidate pool and increases variation rather than restoring an earlier prompt.", id: "Menaikkan top-p justru memperluas variasi token, bukan mengembalikan revisi prompt lama." },
+      { en: "Variants should be tested on identical cases so quality changes reflect the prompt edit rather than different inputs.", id: "Varian prompt harus diuji pada kasus yang sama persis agar perbandingannya adil." }
+    ],
+    keywords: [
+      ["changing order details", "detail pesanan yang berubah", "Pakai ulang templat → template variables"],
+      ["roll back to last week's prompt", "kembali ke prompt minggu lalu", "Simpan revisi tetap → saved prompt versions"]
+    ],
+    tip: {
+      en: "Dynamic inputs → template variables | Reproducible rollback → saved prompt versions (test variants on identical cases)",
+      id: "Input berubah → variabel templat | Rollback → simpan versi prompt (uji varian pada kasus sama)"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+  },
+  {
+    id: "aq-m08",
+    domain: 3,
+    task: "3.3",
+    select: 2,
+    q: {
+      en: "An e-commerce assistant must quote hourly inventory prices and follow a compact response style trained by updating weights from labeled examples. Which customization methods meet these requirements? (Select TWO.)",
+      id: "Asisten e-commerce harus menyebut harga stok yang berubah setiap jam dan mengikuti gaya respons ringkas yang dilatih dengan memperbarui bobot dari contoh berlabel. Metode kustomisasi mana yang cocok? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Retrieval Augmented Generation (RAG)", id: "Retrieval Augmented Generation (RAG)" },
+      { en: "Continued pre-training", id: "Continued pre-training" },
+      { en: "Prompt caching", id: "Prompt caching" },
+      { en: "Supervised fine-tuning", id: "Supervised fine-tuning" },
+      { en: "Model distillation", id: "Model distillation" }
+    ],
+    answer: [0, 3],
+    why: {
+      en: "RAG supplies rapidly changing facts such as hourly prices at query time without retraining, while supervised fine-tuning updates model weights using labeled input-output examples for consistent style.",
+      id: "RAG mengambil fakta yang cepat berubah seperti harga per jam tanpa melatih ulang, sedangkan supervised fine-tuning memperbarui bobot model memakai contoh berlabel demi gaya respons konsisten."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Continued pre-training uses unlabeled domain text to teach domain language rather than live prices or labeled formatting.", id: "Continued pre-training memakai teks tak berlabel untuk bahasa bidang, bukan harga langsung atau contoh berlabel." },
+      { en: "Prompt caching reuses repeated prompt prefixes for speed and cost savings without changing model weights.", id: "Prompt caching hanya mempercepat awalan prompt berulang tanpa mengubah bobot model." },
+      { en: "", id: "" },
+      { en: "Model distillation transfers behavior from a larger teacher model to a smaller student rather than fetching hourly prices.", id: "Model distillation melatih model kecil dari model besar, bukan memasok harga stok yang berubah per jam." }
+    ],
+    keywords: [
+      ["hourly inventory prices", "harga stok berubah per jam", "Fakta cepat berubah → RAG"],
+      ["updating weights from labeled examples", "perbarui bobot dari contoh berlabel", "Gaya konsisten berlabel → Supervised fine-tuning"]
+    ],
+    tip: {
+      en: "Changing facts → RAG | Behavior from labeled examples → Supervised fine-tuning | Unlabeled prose → Continued pre-training",
+      id: "Fakta berubah → RAG | Perilaku dari contoh berlabel → Supervised fine-tuning | Teks tak berlabel → Continued pre-training"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+  },
+  {
+    id: "aq-m09",
+    domain: 3,
+    task: "3.4",
+    select: 2,
+    q: {
+      en: "A legal team evaluates an assistant that paraphrases contract summaries using different wording than the reference. The team wants to measure semantic match and factual support from the source contract. Which checks fit BEST? (Select TWO.)",
+      id: "Tim hukum mengevaluasi asisten yang memparafrasekan ringkasan kontrak dengan pilihan kata berbeda dari referensi, serta ingin mengukur kemiripan makna dan dukungan fakta dari kontrak sumber. Pemeriksaan mana yang PALING tepat? (Pilih DUA.)"
+    },
+    options: [
+      { en: "BLEU score based on n-gram overlap", id: "Skor BLEU berdasarkan kecocokan n-gram" },
+      { en: "BERTScore against a reference summary", id: "BERTScore terhadap ringkasan referensi" },
+      { en: "ROUGE score based on exact word recall", id: "Skor ROUGE berdasarkan cakupan kata persis" },
+      { en: "Contextual grounding check against the source", id: "Pemeriksaan contextual grounding terhadap sumber" },
+      { en: "Output token count and endpoint latency", id: "Jumlah token output dan latensi endpoint" }
+    ],
+    answer: [1, 3],
+    why: {
+      en: "BERTScore compares contextual embeddings so valid paraphrases with low word overlap are scored fairly, while a contextual grounding check verifies that claims are supported by the source contract.",
+      id: "BERTScore membandingkan representasi makna kontekstual agar parafrase dinilai adil, sedangkan contextual grounding memastikan klaim benar-benar didukung kontrak sumber."
+    },
+    wrong: [
+      { en: "BLEU relies on surface n-gram precision and penalizes valid paraphrases that use different wording.", id: "BLEU mengandalkan kecocokan n-gram kata persis sehingga sering merendahkan skor parafrase yang tepat." },
+      { en: "", id: "" },
+      { en: "ROUGE emphasizes surface reference word overlap rather than semantic similarity across paraphrases or factual grounding.", id: "ROUGE menilai cakupan kata referensi secara literal, bukan kemiripan makna parafrase atau dukungan bukti." },
+      { en: "", id: "" },
+      { en: "Token count and latency measure length and speed rather than meaning or factual support.", id: "Jumlah token dan latensi hanya mengukur panjang dan kecepatan, bukan makna atau kebenaran fakta." }
+    ],
+    keywords: [
+      ["paraphrases contract summaries using different wording", "parafrase dengan pilihan kata berbeda", "Kemiripan makna parafrase → BERTScore"],
+      ["factual support from the source contract", "dukungan fakta dari kontrak sumber", "Cek dukungan sumber → Contextual grounding"]
+    ],
+    tip: {
+      en: "Paraphrase semantic similarity → BERTScore | Factual support in source text → Contextual grounding check",
+      id: "Kemiripan makna parafrase → BERTScore | Bukti di dokumen sumber → Contextual grounding"
+    },
+    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+  },
+  {
+    id: "aq-m10",
+    domain: 4,
+    task: "4.1",
+    select: 2,
+    q: {
+      en: "A screening model has strong overall accuracy, but reviewers report inconsistent training labels and higher errors for one demographic group. Which actions should the team take FIRST? (Select TWO.)",
+      id: "Sebuah model penyaring memiliki akurasi keseluruhan tinggi, tetapi peninjau menemukan label latih tidak konsisten dan galat lebih tinggi pada satu kelompok demografis. Tindakan mana yang harus diambil tim PERTAMA KALI? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Audit training label quality and annotator consistency", id: "Audit kualitas label latih dan konsistensi pelabel" },
+      { en: "Increase the model parameter count immediately", id: "Naikkan jumlah parameter model segera" },
+      { en: "Compare error rates across demographic subgroups", id: "Bandingkan tingkat galat antar subkelompok demografis" },
+      { en: "Remove the affected subgroup from evaluation data", id: "Hapus subkelompok terdampak dari data evaluasi" },
+      { en: "Track only aggregate accuracy across all applicants", id: "Pantau hanya akurasi rata-rata seluruh pelamar" }
+    ],
+    answer: [0, 2],
+    why: {
+      en: "Aggregate accuracy can hide noisy labels and subgroup disparities. Auditing label quality and comparing subgroup error rates pinpoint data and fairness issues before changing model size.",
+      id: "Akurasi rata-rata sering menutupi label berantakan dan kesenjangan kelompok. Audit kualitas label dan perbandingan galat per subkelompok menemukan akar masalah sebelum mengubah ukuran model."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "Scaling model size does not fix inconsistent training labels and can worsen overfitting.", id: "Memperbesar model tidak memperbaiki label yang tidak konsisten dan bisa memicu overfitting." },
+      { en: "", id: "" },
+      { en: "Dropping the affected subgroup conceals unfairness and degrades performance for real users.", id: "Menghapus subkelompok terdampak menyembunyikan ketidakadilan bagi pengguna nyata." },
+      { en: "Relying only on aggregate accuracy masks elevated error rates in smaller subgroups.", id: "Mengandalkan akurasi agregat saja menutupi galat tinggi pada subkelompok tertentu." }
+    ],
+    keywords: [
+      ["inconsistent training labels", "label latih tidak konsisten", "Audit kualitas label oleh manusia"],
+      ["higher errors for one demographic group", "galat lebih tinggi di satu kelompok", "Bandingkan galat per subkelompok"]
+    ],
+    tip: {
+      en: "Before scaling model size, audit label quality and compare subgroup error rates",
+      id: "Sebelum menyalahkan ukuran model, audit kualitas label dan bandingkan galat per subkelompok"
+    },
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+  },
+  {
+    id: "aq-m11",
+    domain: 4,
+    task: "4.2",
+    select: 2,
+    q: {
+      en: "A startup is evaluating a downloadable open-weight model that lacks clear commercial terms, dataset origins, and documented limitations. Which governance actions should the team complete before adoption? (Select TWO.)",
+      id: "Sebuah startup mengevaluasi model open-weight yang bisa diunduh tetapi tidak memiliki ketentuan komersial, asal dataset, dan dokumentasi batasan yang jelas. Tindakan tata kelola mana yang harus dilakukan sebelum adopsi? (Pilih DUA.)"
+    },
+    options: [
+      { en: "Assume commercial use is allowed for public weights", id: "Anggap pemakaian komersial diizinkan bagi bobot publik" },
+      { en: "Review the model license and training data provenance", id: "Periksa lisensi model dan asal-usul data latih" },
+      { en: "Record intended use and limitations in a Model Card", id: "Catat tujuan pakai dan batasan pada Model Card" },
+      { en: "Treat open model weights as proof of fairness", id: "Anggap bobot terbuka sebagai bukti bebas bias" },
+      { en: "Publish only parameter count for transparency", id: "Publikasikan jumlah parameter saja untuk transparansi" }
+    ],
+    answer: [1, 2],
+    why: {
+      en: "Open weights alone do not establish commercial rights or fair data provenance. Teams must check license terms and data origins, and document intended uses, evaluation results, and limitations in a Model Card.",
+      id: "Bobot terbuka saja tidak menjamin izin komersial atau asal data yang bersih. Tim harus memeriksa lisensi serta asal data, lalu mendokumentasikan tujuan pemakaian dan batasannya di Model Card."
+    },
+    wrong: [
+      { en: "Downloadable weights can still carry non-commercial or restrictive license conditions.", id: "Bobot yang bisa diunduh tetap bisa memiliki lisensi non-komersial atau syarat ketat." },
+      { en: "", id: "" },
+      { en: "", id: "" },
+      { en: "Open-weight models can still exhibit bias, hallucinations, and safety limitations.", id: "Model open-weight tetap bisa mengandung bias, halusinasi, dan batas keamanan." },
+      { en: "Parameter count alone does not tell stakeholders the intended use, risks, or evaluation limits.", id: "Jumlah parameter saja tidak menjelaskan tujuan pakai, risiko, atau batas evaluasi." }
+    ],
+    keywords: [
+      ["commercial terms, dataset origins", "lisensi & asal data", "Periksa lisensi dan data provenance"],
+      ["documented limitations", "dokumentasi batasan", "Catat di SageMaker Model Cards"]
+    ],
+    tip: {
+      en: "Open weights ≠ clear license or fairness: check license & provenance + record limits in a Model Card",
+      id: "Bobot terbuka ≠ bebas pakai/adil: cek lisensi & asal data + catat batas di Model Card"
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+  },
+  {
+    id: "aq-m12",
+    domain: 5,
+    task: "5.1",
+    select: 2,
+    q: {
+      en: "An auditor reviewing an Amazon Bedrock application needs two records going forward: who invoked Bedrock APIs, and access-controlled logs of supported prompts and model responses. Which capabilities meet these requirements? (Select TWO.)",
+      id: "Seorang auditor aplikasi Amazon Bedrock membutuhkan dua catatan ke depannya: siapa yang memanggil API Bedrock, serta log terbatas berisi prompt dan jawaban model yang didukung. Kapabilitas mana yang memenuhi syarat ini? (Pilih DUA.)"
+    },
+    options: [
+      { en: "AWS CloudTrail API activity logs", id: "Log aktivitas API AWS CloudTrail" },
+      { en: "AWS Config resource configuration history", id: "Riwayat konfigurasi resource AWS Config" },
+      { en: "Amazon CloudWatch endpoint latency metrics", id: "Metrik latensi endpoint Amazon CloudWatch" },
+      { en: "Amazon Bedrock model invocation logging", id: "Amazon Bedrock model invocation logging" },
+      { en: "AWS Artifact compliance report portal", id: "Portal laporan kepatuhan AWS Artifact" }
+    ],
+    answer: [0, 3],
+    why: {
+      en: "AWS CloudTrail records supported API caller activity (who called which API and when), while Amazon Bedrock model invocation logging separately captures supported prompt inputs and generated outputs with restricted log access.",
+      id: "AWS CloudTrail mencatat aktivitas pemanggil API (siapa memanggil apa dan kapan), sedangkan Bedrock model invocation logging secara terpisah merekam isi prompt dan jawaban yang didukung dengan pembatasan akses."
+    },
+    wrong: [
+      { en: "", id: "" },
+      { en: "AWS Config records resource configuration changes over time rather than API caller trails or prompt payloads.", id: "AWS Config merekam perubahan konfigurasi resource, bukan jejak pemanggil API atau isi prompt." },
+      { en: "Amazon CloudWatch metrics monitor operational performance like latency rather than recording caller identities or prompt contents.", id: "Metrik CloudWatch memantau performa operasional seperti latensi, bukan identitas pemanggil atau isi percakapan." },
+      { en: "", id: "" },
+      { en: "AWS Artifact provides AWS compliance reports (SOC, ISO) rather than logging your application's Bedrock traffic.", id: "AWS Artifact menyediakan laporan kepatuhan AWS (SOC, ISO), bukan pencatat interaksi Bedrock aplikasimu." }
+    ],
+    keywords: [
+      ["who invoked Bedrock APIs", "siapa memanggil API Bedrock", "Jejak panggilan API → AWS CloudTrail"],
+      ["supported prompts and model responses", "isi prompt dan jawaban model", "Isi interaksi → Bedrock model invocation logging"]
+    ],
+    tip: {
+      en: "API caller trail → AWS CloudTrail | Prompt & response content (restricted access) → Bedrock model invocation logging",
+      id: "Jejak panggilan API → AWS CloudTrail | Isi prompt & jawaban (batasi akses) → Bedrock model invocation logging"
+    },
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
   }
 ];
