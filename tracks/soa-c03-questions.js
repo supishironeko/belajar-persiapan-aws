@@ -1,6 +1,6 @@
 /* AWS Certified CloudOps Engineer - Associate (SOA-C03) - Original Bilingual Practice Question Bank */
 window.SOA_QUESTIONS = [
-  // ===================== DOMAIN 1: Monitoring, Logging, Analysis, Remediation, and Performance Optimization (27 questions) =====================
+  // ===================== DOMAIN 1: Monitoring, Logging, Analysis, Remediation, and Performance Optimization =====================
   {
     id: 'soa-d1-01',
     domain: 1,
@@ -847,19 +847,19 @@ window.SOA_QUESTIONS = [
     task: '1.3',
     source: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html',
     q: {
-      en: 'An Amazon RDS for PostgreSQL instance hits 95% CPU every morning, slowing checkout requests. The CloudOps engineer needs to pinpoint which SQL statements and wait events drive the highest database load, and review proactive tuning advice without installing third-party agents. Which feature should the engineer use?',
+      en: 'An Amazon RDS for PostgreSQL instance hits 95% CPU every morning, slowing checkout requests. The CloudOps engineer needs to pinpoint which SQL statements and wait events drive the highest DB load, and review proactive tuning advice without installing third-party agents. Which feature should the engineer use?',
       id: 'Instance Amazon RDS for PostgreSQL menyentuh CPU 95% tiap pagi sehingga checkout melambat. CloudOps engineer perlu menemukan pernyataan SQL dan wait events mana yang memicu beban DB tertinggi, serta melihat saran tuning proaktif tanpa memasang agen pihak ketiga. Fitur mana yang harus dipakai?'
     },
     options: [
-      { en: 'Amazon RDS Performance Insights.', id: 'Amazon RDS Performance Insights.' },
-      { en: 'Amazon RDS Enhanced Monitoring.', id: 'Amazon RDS Enhanced Monitoring.' },
+      { en: 'Amazon CloudWatch Database Insights.', id: 'Amazon CloudWatch Database Insights.' },
+      { en: 'Amazon RDS Enhanced Monitoring with the OS process list.', id: 'Amazon RDS Enhanced Monitoring dengan daftar proses OS.' },
       { en: 'Amazon CloudWatch standard RDS metrics.', id: 'Metrik standar RDS di Amazon CloudWatch.' },
-      { en: 'Amazon RDS slow query log exports.', id: 'Ekspor slow query log Amazon RDS.' }
+      { en: 'Amazon RDS slow query log exports to CloudWatch Logs.', id: 'Ekspor slow query log Amazon RDS ke CloudWatch Logs.' }
     ],
     answer: 0,
     why: {
-      en: 'Amazon RDS Performance Insights visualizes database load broken down by wait events, top SQL statements, hosts, and users, and surfaces proactive recommendations without external agents. Note that AWS ended standalone Performance Insights support on July 31, 2026 and migrated users to Amazon CloudWatch Database Insights, which continues this DB load analysis.',
-      id: 'Amazon RDS Performance Insights memvisualisasikan beban database berdasarkan wait events, query SQL terberat, host, dan user beserta saran proaktif tanpa agen eksternal. Catatan: AWS mengakhiri Performance Insights mandiri pada 31 Juli 2026 dan memigrasikan pengguna ke Amazon CloudWatch Database Insights yang melanjutkan analisis beban DB ini.'
+      en: 'Amazon CloudWatch Database Insights shows database load by wait events, top SQL statements, hosts, and users, and gives proactive recommendations without external agents. It replaced RDS Performance Insights, which reached end of life on July 31, 2026. The exam guide still uses the older name.',
+      id: 'Amazon CloudWatch Database Insights menampilkan beban database per wait events, query SQL terberat, host, dan user, plus saran proaktif tanpa agen eksternal. Layanan ini menggantikan RDS Performance Insights yang berakhir 31 Juli 2026. Panduan ujian masih memakai nama lama.'
     },
     wrong: [
       { en: '', id: '' },
@@ -947,7 +947,7 @@ window.SOA_QUESTIONS = [
     }
   },
 
-  // ===================== DOMAIN 2: Reliability and Business Continuity (27 questions) =====================
+  // ===================== DOMAIN 2: Reliability and Business Continuity =====================
   {
     id: 'soa-d2-01',
     domain: 2,
@@ -1894,7 +1894,7 @@ window.SOA_QUESTIONS = [
     }
   },
 
-  // ===================== DOMAIN 3: Deployment, Provisioning, and Automation (27 questions) =====================
+  // ===================== DOMAIN 3: Deployment, Provisioning, and Automation =====================
   {
     id: 'soa-d3-01',
     domain: 3,
@@ -2841,7 +2841,7 @@ window.SOA_QUESTIONS = [
     }
   },
 
-  // ===================== DOMAIN 4: Security and Compliance (21 questions) =====================
+  // ===================== DOMAIN 4: Security and Compliance =====================
   {
     id: 'soa-d4-01',
     domain: 4,
@@ -3174,7 +3174,7 @@ window.SOA_QUESTIONS = [
     ],
     answer: 2,
     why: {
-      en: 'AWS CloudTrail logs every management API call—including failed AccessDenied attempts—with errorCode, errorMessage (showing whether an SCP or explicit deny caused it), userIdentity, and sourceIPAddress. Pairing CloudTrail Event history (or querying S3 trail logs in Athena) with the IAM Policy Simulator pinpoints the exact blocking policy.',
+      en: 'AWS CloudTrail logs every management API call, including failed AccessDenied attempts, with errorCode, errorMessage (showing whether an SCP or explicit deny caused it), userIdentity, and sourceIPAddress. Pairing CloudTrail Event history (or querying S3 trail logs in Athena) with the IAM Policy Simulator pinpoints the exact blocking policy.',
       id: 'AWS CloudTrail mencatat setiap panggilan API manajemen termasuk AccessDenied lengkap dengan errorCode, errorMessage (yang menandakan SCP atau explicit deny), userIdentity, dan sourceIPAddress. Memadukan CloudTrail Event history (atau kueri log trail S3 di Athena) dengan IAM Policy Simulator langsung menemukan kebijakan pemblokirnya.'
     },
     wrong: [
@@ -3482,9 +3482,9 @@ window.SOA_QUESTIONS = [
       id: 'Seorang CloudOps engineer butuh dua kontrol keamanan berkelanjutan: mendeteksi instance EC2 terkompromi yang menghubungi pool crypto-mining atau host command-and-control berbahaya tanpa memasang agen OS, serta memindai paket OS EC2, image kontainer Amazon ECR, dan fungsi AWS Lambda untuk CVE software. Pasangan layanan AWS mana yang memenuhi KEDUANYA?'
     },
     options: [
-      { en: 'Amazon Macie for threat detection and AWS Shield for CVE scanning.', id: 'Amazon Macie untuk deteksi ancaman dan AWS Shield untuk pemindaian CVE.' },
-      { en: 'AWS Config for threat detection and AWS Security Hub for CVE scanning.', id: 'AWS Config untuk deteksi ancaman dan AWS Security Hub untuk pemindaian CVE.' },
-      { en: 'AWS WAF for threat detection and AWS CloudTrail for CVE scanning.', id: 'AWS WAF untuk deteksi ancaman dan AWS CloudTrail untuk pemindaian CVE.' },
+      { en: 'Amazon GuardDuty for threat detection and AWS Security Hub for CVE scanning.', id: 'Amazon GuardDuty untuk deteksi ancaman dan AWS Security Hub untuk pemindaian CVE.' },
+      { en: 'Amazon Inspector for threat detection and Amazon GuardDuty for CVE scanning.', id: 'Amazon Inspector untuk deteksi ancaman dan Amazon GuardDuty untuk pemindaian CVE.' },
+      { en: 'Amazon Macie for threat detection and Amazon Inspector for CVE scanning.', id: 'Amazon Macie untuk deteksi ancaman dan Amazon Inspector untuk pemindaian CVE.' },
       { en: 'Amazon GuardDuty for threat detection and Amazon Inspector for CVE scanning.', id: 'Amazon GuardDuty untuk deteksi ancaman dan Amazon Inspector untuk pemindaian CVE.' }
     ],
     answer: 3,
@@ -3493,9 +3493,9 @@ window.SOA_QUESTIONS = [
       id: 'Amazon GuardDuty menganalisis VPC Flow Logs, DNS logs, dan CloudTrail secara pasif (tanpa agen OS) untuk mendeteksi ancaman seperti crypto-mining dan C2. Amazon Inspector memindai CVE paket software dan eksposur jaringan pada EC2, image ECR, dan Lambda secara otomatis.'
     },
     wrong: [
-      { en: 'Macie discovers sensitive PII in S3 buckets and Shield mitigates DDoS attacks rather than detecting crypto-mining or scanning CVEs.', id: 'Macie untuk menemukan PII di S3 dan Shield untuk mitigasi DDoS, bukan deteksi crypto-mining atau pemindaian CVE.' },
-      { en: 'AWS Config evaluates configuration compliance and Security Hub aggregates findings from other scanners rather than running CVE scans itself.', id: 'AWS Config menilai kepatuhan konfigurasi dan Security Hub hanya mengagregasi temuan, bukan memindai CVE sendiri.' },
-      { en: 'AWS WAF filters HTTP Layer 7 web requests and CloudTrail logs AWS API calls rather than scanning OS and Lambda software packages for CVEs.', id: 'AWS WAF memfilter request HTTP Layer 7 dan CloudTrail mencatat panggilan API, bukan memindai CVE paket OS/Lambda.' },
+      { en: 'GuardDuty covers the threat detection half, but Security Hub collects findings from services such as Inspector instead of scanning packages for CVEs itself.', id: 'GuardDuty sudah tepat untuk deteksi ancaman, tetapi Security Hub hanya mengumpulkan temuan dari layanan seperti Inspector, bukan memindai CVE sendiri.' },
+      { en: 'The roles are swapped. Inspector scans for CVEs and network exposure, while GuardDuty detects crypto-mining and command-and-control traffic.', id: 'Perannya terbalik. Inspector memindai CVE dan eksposur jaringan, sedangkan GuardDuty mendeteksi trafik crypto-mining dan command-and-control.' },
+      { en: 'Inspector covers the CVE half, but Macie discovers sensitive data in Amazon S3 and does not detect compromised EC2 instances.', id: 'Inspector sudah tepat untuk CVE, tetapi Macie menemukan data sensitif di Amazon S3, bukan mendeteksi EC2 yang terkompromi.' },
       { en: '', id: '' }
     ],
     keywords: [
@@ -3511,21 +3511,21 @@ window.SOA_QUESTIONS = [
     id: 'soa-d4-20',
     domain: 4,
     task: '4.2',
-    source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html',
+    source: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html',
     q: {
       en: 'A mission-critical application connects to an Amazon Aurora cluster using credentials stored in AWS Secrets Manager. Security policy mandates automatic password rotation every 30 days with zero dropped database connections during the switchover. How should the CloudOps engineer configure Secrets Manager rotation?',
       id: 'Sebuah aplikasi kritis terhubung ke cluster Amazon Aurora memakai kredensial di AWS Secrets Manager. Kebijakan keamanan mewajibkan rotasi password otomatis tiap 30 hari tanpa memutus koneksi database aktif saat pergantian. Bagaimana CloudOps engineer harus mengonfigurasi rotasi di Secrets Manager?'
     },
     options: [
-      { en: 'Enable managed alternating-users rotation in Secrets Manager backed by a rotation Lambda function.', id: 'Aktifkan rotasi alternating-users terkelola di Secrets Manager yang didukung fungsi Lambda rotasi.' },
+      { en: 'Enable alternating-users rotation in Secrets Manager through its rotation Lambda function.', id: 'Aktifkan rotasi alternating-users di Secrets Manager lewat fungsi Lambda rotasinya.' },
       { en: 'Enable single-user rotation in Secrets Manager so the primary user password updates immediately.', id: 'Aktifkan rotasi single-user di Secrets Manager agar password user utama langsung diperbarui.' },
       { en: 'Move the Aurora credentials to SSM Parameter Store SecureString with a 30-day KMS key rotation.', id: 'Pindahkan kredensial Aurora ke SSM Parameter Store SecureString dengan rotasi kunci KMS 30 hari.' },
       { en: 'Schedule an EventBridge rule to reboot the Aurora writer instance after changing the master password.', id: 'Jadwalkan rule EventBridge untuk me-reboot instance writer Aurora setelah mengganti master password.' }
     ],
     answer: 0,
     why: {
-      en: 'AWS Secrets Manager provides managed rotation via a rotation Lambda function. Using the alternating-users strategy maintains two database users so existing connections keep working on the prior user while new connections shift to the rotated user, preventing dropped connections during rotation.',
-      id: 'AWS Secrets Manager menyediakan rotasi terkelola lewat fungsi Lambda rotasi. Strategi alternating-users memakai dua user database bergantian sehingga koneksi lama tetap lancar saat koneksi baru beralih ke kredensial baru tanpa putus koneksi.'
+      en: 'AWS Secrets Manager rotates database secrets through a rotation Lambda function that supports two strategies. The alternating-users strategy maintains two database users so existing connections keep working on the prior user while new connections shift to the rotated user, preventing dropped connections during rotation.',
+      id: 'AWS Secrets Manager merotasi secret database lewat fungsi Lambda rotasi dengan dua pilihan strategi. Strategi alternating-users memakai dua user database bergantian sehingga koneksi lama tetap lancar saat koneksi baru beralih ke kredensial baru tanpa putus koneksi.'
     },
     wrong: [
       { en: '', id: '' },
@@ -3535,7 +3535,7 @@ window.SOA_QUESTIONS = [
     ],
     keywords: [
       ['automatic password rotation every 30 days with zero dropped database connections', 'rotasi password otomatis tiap 30 hari tanpa memutus koneksi database aktif', 'Secrets Manager alternating-users rotation'],
-      ['Amazon Aurora cluster', 'cluster Amazon Aurora', 'Rotasi terkelola via fungsi Lambda rotasi bawaan']
+      ['Amazon Aurora cluster', 'cluster Amazon Aurora', 'Rotasi database lewat fungsi Lambda rotasi']
     ],
     tip: {
       en: 'Zero-downtime automatic DB password rotation -> AWS Secrets Manager alternating-users rotation.',
@@ -3549,7 +3549,7 @@ window.SOA_QUESTIONS = [
     source: 'https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html',
     q: {
       en: 'A CloudOps engineering team wants an AI-powered AWS capability that enforces organizational compliance standards across design documents and code reviews, builds application threat models, and performs on-demand context-aware penetration testing before deployment. Which AWS capability fits this role?',
-      id: 'Sebuah tim security engineering menginginkan kapabilitas AWS berbasis AI yang menegakkan standar keamanan organisasi pada dokumen desain dan code review, menyusun threat model aplikasi, serta menjalankan penetration testing berbasis konteks secara on-demand sebelum deployment. Kapabilitas AWS mana yang sesuai peran ini?'
+      id: 'Sebuah tim CloudOps menginginkan kapabilitas AWS berbasis AI yang menegakkan standar keamanan organisasi pada dokumen desain dan code review, menyusun threat model aplikasi, serta menjalankan penetration testing berbasis konteks secara on-demand sebelum deployment. Kapabilitas AWS mana yang sesuai peran ini?'
     },
     options: [
       { en: 'Amazon GuardDuty Malware Protection.', id: 'Amazon GuardDuty Malware Protection.' },
@@ -3578,7 +3578,7 @@ window.SOA_QUESTIONS = [
     }
   },
 
-  // ===================== DOMAIN 5: Networking and Content Delivery (22 questions) =====================
+  // ===================== DOMAIN 5: Networking and Content Delivery =====================
   {
     id: 'soa-d5-01',
     domain: 5,
@@ -3912,7 +3912,7 @@ window.SOA_QUESTIONS = [
     ],
     answer: 3,
     why: {
-      en: 'Route 53 Resolver Query Logging records full outbound DNS query details made by resources inside associated VPCs—including queried domain name, record type, response code, and source instance ID—and delivers logs directly to Amazon S3, CloudWatch Logs, or Amazon Data Firehose.',
+      en: 'Route 53 Resolver Query Logging records full outbound DNS query details made by resources inside associated VPCs (queried domain name, record type, response code, and source instance ID) and delivers logs directly to Amazon S3, CloudWatch Logs, or Amazon Data Firehose.',
       id: 'Route 53 Resolver Query Logging mencatat detail lengkap kueri DNS dari resource di dalam VPC (domain yang diminta, tipe record, response code, dan instance ID sumber) lalu mengirimnya langsung ke Amazon S3, CloudWatch Logs, atau Amazon Data Firehose.'
     },
     wrong: [
@@ -4364,9 +4364,9 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Kiro.', id: 'Kiro.' },
-      { en: 'Amazon Inspector.', id: 'Amazon Inspector.' },
-      { en: 'AWS Compute Optimizer.', id: 'AWS Compute Optimizer.' },
-      { en: 'AWS Trusted Advisor.', id: 'AWS Trusted Advisor.' }
+      { en: 'AWS DevOps Agent.', id: 'AWS DevOps Agent.' },
+      { en: 'AWS CloudShell.', id: 'AWS CloudShell.' },
+      { en: 'AWS Infrastructure Composer.', id: 'AWS Infrastructure Composer.' }
     ],
     answer: 0,
     why: {
@@ -4375,9 +4375,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Amazon Inspector scans EC2, ECR, and Lambda for software CVEs and network exposure rather than providing an agentic IDE for authoring code.', id: 'Amazon Inspector memindai CVE software dan eksposur jaringan pada EC2/ECR/Lambda, bukan IDE agentic untuk menulis kode.' },
-      { en: 'Compute Optimizer generates compute and storage rightsizing recommendations rather than assisting with spec-driven script development.', id: 'Compute Optimizer memberi rekomendasi ukuran compute/storage, bukan membantu pengembangan skrip berbasis spesifikasi.' },
-      { en: 'Trusted Advisor evaluates AWS account best-practice checks rather than providing an AI IDE for writing and testing remediation code.', id: 'Trusted Advisor menjalankan pemeriksaan best practice akun AWS, bukan IDE AI untuk menulis dan menguji kode remediasi.' }
+      { en: 'AWS DevOps Agent investigates incidents and recommends mitigations. It is not an IDE for writing code from specifications.', id: 'AWS DevOps Agent menyelidiki insiden dan menyarankan mitigasi, bukan IDE untuk menulis kode dari spesifikasi.' },
+      { en: 'CloudShell is a browser-based shell with the AWS CLI preinstalled. It has no spec-driven AI workflow.', id: 'CloudShell adalah shell di browser dengan AWS CLI siap pakai, tanpa alur AI berbasis spesifikasi.' },
+      { en: 'Infrastructure Composer designs CloudFormation templates visually. It does not write Python scripts, tests, and code reviews from specifications.', id: 'Infrastructure Composer merancang template CloudFormation secara visual, bukan menyusun skrip Python, tes, dan code review dari spesifikasi.' }
     ],
     keywords: [
       ['agentic AI IDE from AWS', 'IDE AI agentic dari AWS', 'Kapabilitas tingkat tinggi Kiro'],
@@ -4538,10 +4538,10 @@ window.SOA_QUESTIONS = [
       id: 'Tim CloudOps merutekan alarm CloudWatch dan perubahan deployment lewat Amazon EventBridge. Saat insiden multi-layanan kompleks terjadi, engineer masih menghabiskan berjam-jam mencocokkan metrik, log, dan rilis terbaru secara manual sebelum memperbaiki. Kapabilitas AWS mana yang bisa dipicu otomatis oleh event operasional untuk menyelidiki akar masalah dan mengusulkan remediasi?'
     },
     options: [
-      { en: 'AWS CloudFormation Drift Detection running after every application release.', id: 'AWS CloudFormation Drift Detection yang dijalankan setelah setiap rilis aplikasi.' },
-      { en: 'AWS Systems Manager Inventory collecting OS software lists from EC2 nodes.', id: 'AWS Systems Manager Inventory yang mengumpulkan daftar software OS dari node EC2.' },
+      { en: 'Amazon CloudWatch anomaly detection alarming on unusual metric values.', id: 'Amazon CloudWatch anomaly detection yang memicu alarm saat nilai metrik tidak wajar.' },
+      { en: 'AWS Systems Manager Automation restarting the service that raised the alarm.', id: 'AWS Systems Manager Automation yang me-restart layanan pemicu alarm.' },
       { en: 'AWS DevOps Agent analyzing telemetry and CI/CD pipelines to recommend fixes.', id: 'AWS DevOps Agent yang menganalisis telemetri dan perubahan deployment untuk mengusulkan perbaikan.' },
-      { en: 'Amazon EC2 Image Builder validating weekly base AMIs across accounts.', id: 'Amazon EC2 Image Builder yang memvalidasi base AMI mingguan lintas akun.' }
+      { en: 'Amazon EventBridge archive replaying earlier events after each new release.', id: 'Arsip Amazon EventBridge yang memutar ulang event lama setelah setiap rilis baru.' }
     ],
     answer: 2,
     why: {
@@ -4549,10 +4549,10 @@ window.SOA_QUESTIONS = [
       id: 'AWS DevOps Agent (kini disebut AWS Ops Agent di dokumentasi AWS terbaru) terintegrasi ke alur insiden event-driven untuk mengorelasikan log, metrik, perubahan kode, dan deployment terbaru agar akar masalah cepat ditemukan beserta saran remediasinya.'
     },
     wrong: [
-      { en: 'Drift Detection compares live CloudFormation properties to templates; it does not correlate application logs, metrics, and deployments.', id: 'Drift Detection hanya mengecek beda properti CloudFormation, bukan mengorelasikan log, metrik, dan deployment.' },
-      { en: 'SSM Inventory catalogs installed packages and metadata on managed nodes rather than investigating multi-service operational incidents.', id: 'SSM Inventory hanya mencatat daftar paket terpasang, bukan menyelidiki insiden operasional multi-layanan.' },
+      { en: 'Anomaly detection flags unusual values for a metric. It does not correlate logs and releases or propose a fix.', id: 'Anomaly detection hanya menandai nilai metrik yang tidak wajar, bukan mencocokkan log dan rilis atau mengusulkan perbaikan.' },
+      { en: 'An Automation runbook performs predefined steps. It does not investigate which change caused a multi-service incident.', id: 'Runbook Automation menjalankan langkah yang sudah ditentukan, bukan menyelidiki perubahan mana yang memicu insiden multi-layanan.' },
       { en: '', id: '' },
-      { en: 'EC2 Image Builder builds and tests AMIs and container images rather than investigating live event-driven incidents.', id: 'EC2 Image Builder membangun dan menguji AMI/kontainer, bukan menyelidiki insiden operasional live.' }
+      { en: 'Archive and replay resends stored events to rules, for example after fixing a target. It does not analyze root causes.', id: 'Archive dan replay mengirim ulang event tersimpan ke rule, misalnya setelah target diperbaiki, bukan menganalisis akar masalah.' }
     ],
     keywords: [
       ['triggered automatically by operational events to investigate root causes', 'dipicu otomatis oleh event operasional untuk menyelidiki akar masalah', 'AWS DevOps Agent untuk otomasi investigasi insiden'],
@@ -4674,14 +4674,14 @@ window.SOA_QUESTIONS = [
     task: '3.2',
     source: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-maintenance.html',
     q: {
-      en: 'A CloudOps team must execute automated disk-cleanup automation and OS kernel updates on 180 production EC2 instances strictly during a Sunday 01:00 to 03:00 AM window. Execution must halt automatically if more than 5% of instances fail and target at most 10% of the fleet at once. Which Systems Manager capability enforces these controls?',
-      id: 'Tim CloudOps harus menjalankan otomasi pembersihan disk dan update kernel OS pada 180 instance EC2 produksi ketat di jendela Minggu pukul 01:00 hingga 03:00. Eksekusi wajib berhenti otomatis jika lebih dari 5% instance gagal dan memproses maksimal 10% armada sekaligus. Fitur Systems Manager mana yang menegakkan kontrol ini?'
+      en: 'A CloudOps team must run a disk-cleanup runbook and OS kernel updates on 180 production EC2 instances strictly during a Sunday 01:00 to 03:00 AM window. Execution must halt automatically if more than 5% of instances fail and target at most 10% of the fleet at once. Which Systems Manager capability enforces these controls?',
+      id: 'Tim CloudOps harus menjalankan runbook pembersihan disk dan update kernel OS pada 180 instance EC2 produksi ketat di jendela Minggu pukul 01:00 hingga 03:00. Eksekusi wajib berhenti otomatis jika lebih dari 5% instance gagal dan memproses maksimal 10% armada sekaligus. Fitur Systems Manager mana yang menegakkan kontrol ini?'
     },
     options: [
-      { en: 'AWS Systems Manager Maintenance Windows with rate concurrency and error thresholds.', id: 'AWS Systems Manager Maintenance Windows dengan batas concurrency dan ambang error.' },
-      { en: 'AWS Systems Manager Session Manager with S3 session logging and idle timeouts.', id: 'AWS Systems Manager Session Manager dengan logging sesi S3 dan idle timeout.' },
-      { en: 'AWS Systems Manager Parameter Store advanced parameters with TTL policies.', id: 'AWS Systems Manager Parameter Store advanced parameters dengan kebijakan TTL.' },
-      { en: 'AWS Systems Manager Inventory configured with resource data sync to Amazon S3.', id: 'AWS Systems Manager Inventory yang diatur dengan resource data sync ke Amazon S3.' }
+      { en: 'Systems Manager Maintenance Windows with concurrency limits and error thresholds.', id: 'Systems Manager Maintenance Windows dengan batas concurrency dan ambang error.' },
+      { en: 'Systems Manager Run Command with rate control, started manually by the on-call engineer.', id: 'Systems Manager Run Command dengan rate control yang dijalankan manual oleh engineer jaga.' },
+      { en: 'Systems Manager Patch Manager baselines with a seven-day auto-approval delay for kernel patches.', id: 'Patch baseline Systems Manager Patch Manager dengan jeda persetujuan otomatis tujuh hari.' },
+      { en: 'Systems Manager Change Calendar entries that mark Sunday from 01:00 to 03:00 AM as open.', id: 'Entri Systems Manager Change Calendar yang menandai Minggu 01:00 sampai 03:00 sebagai open.' }
     ],
     answer: 0,
     why: {
@@ -4690,9 +4690,9 @@ window.SOA_QUESTIONS = [
     },
     wrong: [
       { en: '', id: '' },
-      { en: 'Session Manager provides interactive one-to-one shell access rather than scheduled fleet execution with concurrency and error thresholds.', id: 'Session Manager untuk akses shell interaktif 1-ke-1, bukan penjadwalan armada dengan batas concurrency dan ambang error.' },
-      { en: 'Parameter Store manages configuration strings and expiration notifications, not scheduled EC2 maintenance execution.', id: 'Parameter Store menyimpan konfigurasi dan notifikasi kedaluwarsa, bukan menjadwalkan eksekusi pemeliharaan EC2.' },
-      { en: 'SSM Inventory collects OS and software metadata from instances rather than scheduling maintenance tasks with error thresholds.', id: 'SSM Inventory mengumpulkan metadata OS/software, bukan menjadwalkan tugas pemeliharaan dengan ambang error.' }
+      { en: 'Run Command supports concurrency and error limits, but a manual start does not enforce the Sunday window or its cutoff time.', id: 'Run Command punya batas concurrency dan error, tetapi start manual tidak menegakkan jendela Minggu maupun cutoff time.' },
+      { en: 'A patch baseline decides which patches are approved. It does not schedule the cleanup runbook or limit how many instances run at once.', id: 'Patch baseline hanya menentukan patch yang disetujui, bukan menjadwalkan runbook pembersihan atau membatasi jumlah instance sekaligus.' },
+      { en: 'Change Calendar only marks when changes are allowed. It does not run tasks or apply concurrency and error thresholds.', id: 'Change Calendar hanya menandai kapan perubahan boleh dilakukan, tidak menjalankan tugas atau menerapkan batas concurrency dan error.' }
     ],
     keywords: [
       ['Sunday 01:00 to 03:00 AM window', 'jendela Minggu pukul 01:00 hingga 03:00', 'Jadwalkan dengan SSM Maintenance Windows'],
@@ -4825,15 +4825,15 @@ window.SOA_QUESTIONS = [
     },
     options: [
       { en: 'Enable Amazon RDS Enhanced Monitoring to identify top SQL statements and database wait events.', id: 'Aktifkan Amazon RDS Enhanced Monitoring untuk mengidentifikasi query SQL teratas dan wait events DB.' },
-      { en: 'Enable Amazon RDS Performance Insights to analyze DB load by SQL statements and wait events.', id: 'Aktifkan Amazon RDS Performance Insights untuk menganalisis beban DB per query SQL dan wait events.' },
+      { en: 'Enable Amazon CloudWatch Database Insights to analyze DB load by SQL statements and wait events.', id: 'Aktifkan Amazon CloudWatch Database Insights untuk menganalisis beban DB per query SQL dan wait events.' },
       { en: 'Add Amazon RDS Read Replicas to pool concurrent Lambda write connections and speed primary failover.', id: 'Tambahkan Amazon RDS Read Replicas untuk pooling koneksi tulis Lambda dan mempercepat failover primary.' },
       { en: 'Deploy Amazon ElastiCache for Memcached to pool open TCP connections and speed write failover.', id: 'Deploy Amazon ElastiCache for Memcached untuk pooling koneksi TCP dan mempercepat failover tulis.' },
       { en: 'Deploy Amazon RDS Proxy between Lambda and RDS for connection pooling and faster failover.', id: 'Deploy Amazon RDS Proxy di antara Lambda dan RDS untuk pooling koneksi dan failover lebih cepat.' }
     ],
     answer: [1, 4],
     why: {
-      en: 'Amazon RDS Performance Insights (whose functionality AWS migrated into Amazon CloudWatch Database Insights following the July 31, 2026 Performance Insights end of life) pinpoints top SQL statements and wait events without external agents. Amazon RDS Proxy pools connections across concurrent Lambda bursts and preserves client connections to cut Multi-AZ failover disruption.',
-      id: 'Amazon RDS Performance Insights (yang fungsinya kini telah dimigrasikan AWS ke Amazon CloudWatch Database Insights) menemukan query SQL terberat dan wait events tanpa agen eksternal. Amazon RDS Proxy melakukan pooling koneksi Lambda dan mempercepat pemulihan saat failover Multi-AZ.'
+      en: 'Amazon CloudWatch Database Insights, which replaced RDS Performance Insights after its end of life on July 31, 2026, pinpoints top SQL statements and wait events without external agents. Amazon RDS Proxy pools connections across concurrent Lambda bursts and preserves client connections to cut Multi-AZ failover disruption.',
+      id: 'Amazon CloudWatch Database Insights, pengganti RDS Performance Insights yang berakhir 31 Juli 2026, menemukan query SQL terberat dan wait events tanpa agen eksternal. Amazon RDS Proxy melakukan pooling koneksi Lambda dan mempercepat pemulihan saat failover Multi-AZ.'
     },
     wrong: [
       { en: 'Enhanced Monitoring collects OS-level CPU, memory, and process telemetry, not SQL query breakdowns or database wait events.', id: 'Enhanced Monitoring hanya mengumpulkan metrik level OS, bukan rincian query SQL atau wait events database.' },
