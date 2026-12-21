@@ -42,8 +42,8 @@ window.QUESTIONS = [
     domain: 1,
     task: "1.1",
     q: {
-      en: "A medical imaging startup runs a deep learning model on Amazon SageMaker AI. Each request uploads a 400 MB scan that takes up to 10 minutes to process, and requests arrive unpredictably into a queue. Which inference type is MOST appropriate?",
-      id: "Sebuah startup pencitraan medis menjalankan model deep learning di Amazon SageMaker AI. Setiap permintaan mengunggah file scan 400 MB yang butuh hingga 10 menit untuk diproses, dan permintaan masuk ke antrean secara tidak menentu. Jenis inference mana yang PALING tepat?"
+      en: "A medical imaging startup runs a deep learning model on Amazon SageMaker AI. Each request uploads a very large scan that takes several minutes to process, and requests arrive at unpredictable times. Which inference type is MOST appropriate?",
+      id: "Sebuah startup pencitraan medis menjalankan model deep learning di Amazon SageMaker AI. Setiap permintaan mengunggah file scan yang sangat besar dan butuh beberapa menit untuk diproses, dan permintaan datang pada waktu yang tidak menentu. Jenis inference mana yang PALING tepat?"
     },
     options: [
       { en: "Real-time inference", id: "Real-time inference" },
@@ -57,20 +57,20 @@ window.QUESTIONS = [
       id: "SageMaker Asynchronous Inference dibuat khusus untuk payload besar (hingga 1 GB) dan waktu proses lama (hingga 1 jam) dengan sistem antrean. Saat antrean kosong, kapasitasnya bahkan bisa turun ke nol supaya hemat biaya."
     },
     wrong: [
-      { en: "Real-time inference is optimized for small payloads and low-latency millisecond responses, not 400 MB files taking 10 minutes.", id: "Real-time inference cocok untuk payload kecil dan respons cepat dalam milidetik, bukan file 400 MB yang butuh 10 menit." },
-      { en: "Serverless inference is for small payloads and short timeouts with intermittent traffic, not huge 400 MB medical scans.", id: "Serverless inference ditujukan untuk payload kecil dengan waktu proses singkat, bukan file scan 400 MB." },
+      { en: "Real-time inference is optimized for small payloads and very fast responses, not large scans that take several minutes.", id: "Real-time inference cocok untuk payload kecil dan respons sangat cepat, bukan file scan besar yang butuh beberapa menit." },
+      { en: "Serverless inference suits small payloads and short processing times with intermittent traffic, not very large medical scans.", id: "Serverless inference cocok untuk payload kecil dan proses singkat dengan traffic sesekali, bukan file scan medis yang sangat besar." },
       { en: "", id: "" },
       { en: "Batch transform processes an entire pre-collected dataset stored in S3 on a schedule rather than handling individual queued API requests.", id: "Batch transform memproses kumpulan data besar sekaligus dari S3 secara terjadwal, bukan permintaan per-request yang masuk antrean." }
     ],
     keywords: [
-      ["400 MB scan", "file besar 400 MB", "Payload besar mengarah ke Asynchronous inference"],
-      ["up to 10 minutes", "waktu proses lama", "Proses lama butuh antrean asinkron"],
-      ["into a queue", "masuk antrean", "Ciri utama Asynchronous inference"]
+      ["very large scan", "file scan yang sangat besar", "Payload besar → Asynchronous inference"],
+      ["takes several minutes to process", "butuh beberapa menit untuk diproses", "Proses lama yang diantrekan → Asynchronous inference"]
     ],
     tip: {
       en: "Large payloads + long processing time + queued requests → Asynchronous inference",
       id: "Payload besar + proses lama + antrean → Asynchronous inference"
-    }
+    },
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
   },
   {
     id: "d1-03",
@@ -209,7 +209,7 @@ window.QUESTIONS = [
       en: "Fixed rules + exact guaranteed result needed -> Rule-based software, not AI/ML",
       id: "Aturan tetap + butuh hasil pasti mutlak -> Software berbasis aturan, bukan AI/ML"
     },
-    source: "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/wellarchitected-machine-learning-lens.html"
+    source: "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
   },
   {
     id: "d1-07",
