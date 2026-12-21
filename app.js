@@ -1494,6 +1494,9 @@
     if (/^(?:[a-z]+-)?kemajuan$/i.test(base)) {
       return { view: 'kemajuan', babNum: null, taskCode: null, query: '' };
     }
+    if (/^(?:[a-z]+-)?cetak$/i.test(base)) {
+      return { view: 'cetak', babNum: null, taskCode: null, query: '' };
+    }
     if (/^(?:[a-z]+-)?layanan$/i.test(base)) {
       return { view: 'layanan', babNum: null, taskCode: null, query: query };
     }
@@ -1936,6 +1939,7 @@
       : [];
     const bedaTipisViewHtml = '<section class="study-view study-bt-view" data-view="beda-tipis" id="' + prefix + 'beda-tipis-view" hidden></section>';
     const kemajuanViewHtml = '<section class="study-view study-kem-view" data-view="kemajuan" id="' + prefix + 'kemajuan-view" hidden></section>';
+    const cetakViewHtml = '<section class="study-view study-print-view" data-view="cetak" id="' + prefix + 'cetak-view" hidden></section>';
 
     let dictViewHtml = '';
     if (services.length > 0) {
@@ -2004,6 +2008,7 @@
           kartuViewHtml +
           bedaTipisViewHtml +
           kemajuanViewHtml +
+          cetakViewHtml +
           dictViewHtml +
           resourcesViewHtml +
           '<div class="study-track-footer">' +
@@ -2017,6 +2022,7 @@
     let kemCtrl = null;
     let kartuCtrl = null;
     let btCtrl = null;
+    let cetakCtrl = null;
 
     // Wire Quiz
     let quizCtrl = null;
@@ -2171,6 +2177,7 @@
       if (parsed.view === 'kartu') return 'Kartu ulang';
       if (parsed.view === 'beda-tipis') return 'Beda tipis';
       if (parsed.view === 'kemajuan') return 'Kemajuan';
+      if (parsed.view === 'cetak') return 'Cetak ringkasan';
       if (parsed.view === 'layanan') return 'Kamus layanan';
       if (parsed.view === 'sumber') return 'Sumber belajar gratis';
       if (parsed.babNum) {
@@ -2252,6 +2259,9 @@
       }
       if (kemCtrl && targetView === 'kemajuan') {
         kemCtrl.refresh();
+      }
+      if (cetakCtrl && targetView === 'cetak') {
+        cetakCtrl.refresh();
       }
 
       if (scroll) {
@@ -2393,6 +2403,15 @@
       });
     }
 
+    if (window.StudyFeatures && typeof window.StudyFeatures.initCetakView === 'function') {
+      cetakCtrl = window.StudyFeatures.initCetakView({
+        container: document.getElementById(prefix + 'cetak-view'),
+        track: track,
+        data: data,
+        getProgressMap: function () { return progressMap; }
+      });
+    }
+
     if (window.StudyFeatures && typeof window.StudyFeatures.initKemajuanView === 'function') {
       kemCtrl = window.StudyFeatures.initKemajuanView({
         container: document.getElementById(prefix + 'kemajuan-view'),
@@ -2407,6 +2426,13 @@
             window.location.hash = nextHash;
           }
         },
+        onOpenPrint: function () {
+          if (window.location.hash === '#cetak') {
+            applyRouteFromHash({ scroll: true });
+          } else {
+            window.location.hash = '#cetak';
+          }
+        },
         onDataImportedOrReset: function () {
           progressMap = loadProgress();
           syncProgressUI();
@@ -2414,6 +2440,7 @@
           if (simCtrl) simCtrl.refresh();
           if (kartuCtrl) kartuCtrl.refresh();
           if (btCtrl) btCtrl.refresh();
+          if (cetakCtrl) cetakCtrl.refresh();
         }
       });
     }

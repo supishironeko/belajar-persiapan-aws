@@ -1768,12 +1768,212 @@
     };
   }
 
+  /* =========================================================
+     CETAK RINGKASAN / PRINT VIEW (#cetak)
+     ========================================================= */
+  var PRINT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  function formatIsoDateId(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(iso || '');
+    return parseInt(m[3], 10) + ' ' + (PRINT_MONTHS[parseInt(m[2], 10) - 1] || m[2]) + ' ' + m[1];
+  }
+
+  function extractLifecycleEntries(services) {
+    var list = [];
+    if (!Array.isArray(services)) return list;
+    services.forEach(function (r) {
+      if (!Array.isArray(r) || r.length < 5 || !r[4] || !r[4].status) return;
+      var st = r[4].status;
+      var typeLabel = '';
+      if (st.type === 'maintenance') typeLabel = 'Tidak menerima pelanggan baru';
+      else if (st.type === 'sunset') typeLabel = st.date ? ('Akan berakhir ' + formatIsoDateId(st.date)) : 'Akan berakhir';
+      else if (st.type === 'shutdown') typeLabel = st.date ? ('Sudah dihentikan ' + formatIsoDateId(st.date)) : 'Sudah dihentikan';
+      else if (st.type === 'renamed') typeLabel = st.date ? ('Nama baru sejak ' + formatIsoDateId(st.date)) : 'Nama baru';
+      else return;
+      list.push({
+        name: String(r[0] || ''),
+        babs: String(r[3] || ''),
+        type: st.type,
+        label: typeLabel,
+        date: st.date ? formatIsoDateId(st.date) : '',
+        note: (st.note && (st.note.id || st.note.en)) ? String(st.note.id || st.note.en) : '',
+        url: st.url ? String(st.url) : '',
+        aliases: Array.isArray(r[4].aliases) ? r[4].aliases : []
+      });
+    });
+    return list;
+  }
+
+  function initCetakView(opts) {
+    var container = opts.container;
+    var track = opts.track;
+    var data = opts.data;
+    var domains = Array.isArray(data && data.domains) ? data.domains : [];
+    var services = Array.isArray(data && data.services) ? data.services : [];
+    var studyKey = track.studyKey || (track.key + '_study_v1');
+    var getProgressMap = typeof opts.getProgressMap === 'function' ? opts.getProgressMap : function () { return {}; };
+
+    if (!container) return null;
+
+    var lifecycleAll = extractLifecycleEntries(services);
+    var lifecycleByName = Object.create(null);
+    lifecycleAll.forEach(function (entry) {
+      var keys = [entry.name, entry.name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim()].concat(entry.aliases);
+      keys.forEach(function (k) {
+        var norm = String(k || '').trim().toLowerCase();
+        if (norm && !lifecycleByName[norm]) lifecycleByName[norm] = entry;
+      });
+    });
+
+    function loadState() {
+      return window.StudyStorage
+        ? window.StudyStorage.load(studyKey, data.code)
+        : { version: 1, examCode: data.code, attempts: {}, simulasi: { active: null, history: [] }, cards: {}, bedaTipis: {}, taskRetries: {} };
+    }
+
+    function render() {
+      var st = loadState();
+      var progMap = getProgressMap() || {};
+      var totalTasks = 0;
+      var readCount = 0;
+      var practicedCount = 0;
+      var reviewedCount = 0;
+
+      var babsHtml = domains.map(function (d) {
+        var tasksHtml = (Array.isArray(d.tasks) ? d.tasks : []).map(function (t) {
+          totalTasks++;
+          var read = Boolean(progMap[t.c]);
+          var stats = window.StudyStorage
+            ? window.StudyStorage.getTaskStats(st, t.c)
+            : { uniqueCount: 0, firstCorrect: 0, pct: null, hasEnoughData: false, reviewed: false };
+          if (read) readCount++;
+          if (stats.uniqueCount > 0) practicedCount++;
+          if (stats.reviewed) reviewedCount++;
+
+          var pracLabel = stats.hasEnoughData
+            ? ('Dilatih: ' + stats.pct + '% (' + stats.firstCorrect + '/' + stats.uniqueCount + ')')
+            : ('Dilatih: Belum cukup data' + (stats.uniqueCount > 0 ? ' (' + stats.uniqueCount + '/3)' : ''));
+
+          var bulletsHtml = Array.isArray(t.p) && t.p.length
+            ? '<ul class="print-bullets">' + t.p.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>'
+            : '';
+
+          var kwHtml = Array.isArray(t.k) && t.k.length
+            ? '<div class="print-block"><h4>Kata kunci soal</h4><ul class="print-kw-list">' +
+                t.k.map(function (pair) {
+                  var phrase = Array.isArray(pair) ? pair[0] : String(pair);
+                  var meaning = Array.isArray(pair) ? String(pair[1] || '').replace(/^→\s*/, '') : '';
+                  return '<li><b>' + phrase + '</b> — ' + meaning + '</li>';
+                }).join('') +
+              '</ul></div>'
+            : '';
+
+          var trapsHtml = Array.isArray(t.traps) && t.traps.length
+            ? '<div class="print-block"><h4>Jebakan ujian</h4><ul class="print-traps">' +
+                t.traps.map(function (tr) {
+                  var link = tr.url ? ' <a href="' + esc(tr.url) + '" target="_blank" rel="noopener">Sumber</a>' : '';
+                  return '<li><b>' + esc(tr.id_text || '') + '</b> — ' + esc(tr.en || '') + link + '</li>';
+                }).join('') +
+              '</ul></div>'
+            : '';
+
+          var taskLifecycle = [];
+          var seenLc = Object.create(null);
+          (Array.isArray(t.s) ? t.s : []).forEach(function (svcName) {
+            var lc = lifecycleByName[String(svcName || '').trim().toLowerCase()];
+            if (lc && !seenLc[lc.name]) {
+              seenLc[lc.name] = true;
+              taskLifecycle.push(lc);
+            }
+          });
+          var lcHtml = taskLifecycle.length
+            ? '<div class="print-block"><h4>Catatan siklus hidup layanan</h4><ul class="print-lc-list">' +
+                taskLifecycle.map(function (lc) {
+                  var link = lc.url ? ' <a href="' + esc(lc.url) + '" target="_blank" rel="noopener">Sumber</a>' : '';
+                  return '<li><b>' + esc(lc.name) + '</b> [' + esc(lc.label) + ']: ' + esc(lc.note) + link + '</li>';
+                }).join('') +
+              '</ul></div>'
+            : '';
+
+          return '<article class="print-task">' +
+            '<header class="print-task-head">' +
+              '<h3><span>' + esc(t.c) + '</span> ' + esc(t.t) + '</h3>' +
+              '<div class="print-marks">' +
+                '<span>' + (read ? '[x]' : '[ ]') + ' Dibaca</span>' +
+                '<span>' + esc(pracLabel) + '</span>' +
+                '<span>' + (stats.reviewed ? '[x]' : '[ ]') + ' Diulang</span>' +
+              '</div>' +
+            '</header>' +
+            bulletsHtml +
+            trapsHtml +
+            kwHtml +
+            lcHtml +
+          '</article>';
+        }).join('');
+
+        return '<section class="print-bab">' +
+          '<h2 class="print-bab-head">Bab ' + d.n + ' · ' + esc(d.idn) + ' <span>(' + esc(d.weight || '') + ')</span></h2>' +
+          tasksHtml +
+        '</section>';
+      }).join('');
+
+      var lcSummaryHtml = lifecycleAll.length
+        ? '<section class="print-bab print-lc-summary">' +
+            '<h2 class="print-bab-head">Ringkasan status siklus hidup layanan (' + esc(data.code) + ')</h2>' +
+            '<table class="print-lc-table">' +
+              '<thead><tr><th>Layanan</th><th>Status &amp; Tanggal</th><th>Catatan</th></tr></thead>' +
+              '<tbody>' +
+              lifecycleAll.map(function (lc) {
+                var link = lc.url ? ' <a href="' + esc(lc.url) + '" target="_blank" rel="noopener">Sumber</a>' : '';
+                return '<tr class="print-lifecycle-row">' +
+                  '<td><b>' + esc(lc.name) + '</b></td>' +
+                  '<td>' + esc(lc.label) + '</td>' +
+                  '<td>' + esc(lc.note) + link + '</td>' +
+                '</tr>';
+              }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</section>'
+        : '';
+
+      container.innerHTML =
+        '<div class="study-content study-content-wide print-sheet">' +
+          '<div class="print-toolbar">' +
+            '<a class="study-btn" href="#kemajuan">← Kembali ke Kemajuan</a>' +
+            '<button type="button" class="study-btn primary" data-print-now>Cetak / Simpan PDF</button>' +
+          '</div>' +
+          '<header class="print-header">' +
+            '<p class="print-kicker">Belajar Persiapan AWS · Ringkasan cetak ' + esc(data.code) + '</p>' +
+            '<h1>' + esc(data.name || track.name) + ' (' + esc(data.code) + ')</h1>' +
+            '<p class="print-meta">Dicetak: ' + esc(formatDateTime(Date.now())) + ' · Dibaca ' + readCount + '/' + totalTasks + ' · Dilatih ' + practicedCount + '/' + totalTasks + ' · Diulang ' + reviewedCount + '/' + totalTasks + '</p>' +
+          '</header>' +
+          babsHtml +
+          lcSummaryHtml +
+        '</div>';
+    }
+
+    container.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-print-now]');
+      if (btn && typeof window.print === 'function') {
+        window.print();
+      }
+    });
+
+    render();
+
+    return {
+      refresh: render
+    };
+  }
+
   window.StudyFeatures = {
     SIM_SCORED_NOTE: SIM_SCORED_NOTE,
     buildFlashcards: buildFlashcards,
     initSimulasiView: initSimulasiView,
     initKemajuanView: initKemajuanView,
     initKartuView: initKartuView,
-    initBedaTipisView: initBedaTipisView
+    initBedaTipisView: initBedaTipisView,
+    initCetakView: initCetakView
   };
 })();
