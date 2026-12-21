@@ -3988,7 +3988,7 @@ window.DVA_QUESTIONS = [
     task: "1.2",
     source: "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
     select: 2,
-    q: {"en": "An AWS Lambda function runs inside isolated private VPC subnets with no NAT gateway or internet gateway. The function must read items from Amazon DynamoDB and retrieve an API key from AWS Secrets Manager in the same Region without sending traffic over the public internet. Which two VPC endpoints should the team create? (Select TWO.)", "id": "Fungsi AWS Lambda berjalan di subnet VPC privat terisolasi tanpa NAT gateway maupun internet gateway. Fungsi harus membaca item dari Amazon DynamoDB dan mengambil API key dari AWS Secrets Manager di Region yang sama tanpa melewatkan trafik lewat internet publik. Dua VPC endpoint mana yang harus dibuat tim? (Pilih DUA.)"},
+    q: {"en": "An AWS Lambda function runs inside isolated private VPC subnets with no NAT gateway or internet gateway. The function must read items from Amazon DynamoDB and retrieve an API key from AWS Secrets Manager in the same Region without sending traffic over the public internet, at the lowest endpoint cost. Which two VPC endpoints should the team create? (Select TWO.)", "id": "Fungsi AWS Lambda berjalan di subnet VPC privat terisolasi tanpa NAT gateway maupun internet gateway. Fungsi harus membaca item dari Amazon DynamoDB dan mengambil API key dari AWS Secrets Manager di Region yang sama tanpa melewatkan trafik lewat internet publik, dengan biaya endpoint terendah. Dua VPC endpoint mana yang harus dibuat tim? (Pilih DUA.)"},
     options: [
       {"en": "A gateway endpoint for Secrets Manager", "id": "Gateway endpoint untuk Secrets Manager"},
       {"en": "A gateway endpoint for DynamoDB", "id": "Gateway endpoint untuk DynamoDB"},
@@ -4164,7 +4164,7 @@ window.DVA_QUESTIONS = [
     select: 2,
     q: {"en": "A financial firm must enable Amazon Bedrock model invocation logging to Amazon CloudWatch Logs and Amazon S3 for regulatory audits, even though prompts occasionally contain customer account numbers. The security team wants stored logs encrypted under customer-controlled keys and wants sensitive fields masked for support engineers viewing CloudWatch Logs. Which two measures meet these requirements? (Select TWO.)", "id": "Perusahaan keuangan wajib mengaktifkan Amazon Bedrock model invocation logging ke Amazon CloudWatch Logs dan Amazon S3 untuk audit regulasi, meski prompt sesekali memuat nomor rekening pelanggan. Tim keamanan ingin log tersimpan dienkripsi dengan kunci kelolaan pelanggan dan field sensitif tersamarkan bagi staf dukungan yang membaca CloudWatch Logs. Dua langkah mana yang memenuhi syarat ini? (Pilih DUA.)"},
     options: [
-      {"en": "Encrypt the S3 bucket and log group with KMS CMKs", "id": "Enkripsi bucket S3 dan log group memakai KMS CMK"},
+      {"en": "Encrypt both log stores with customer managed KMS keys", "id": "Enkripsi kedua penyimpanan log dengan customer managed KMS key"},
       {"en": "Rely on SSE-S3 default encryption without key policies", "id": "Andalkan enkripsi default SSE-S3 tanpa key policy"},
       {"en": "Use CloudWatch Logs Live Tail for support engineers", "id": "Gunakan CloudWatch Logs Live Tail untuk staf dukungan"},
       {"en": "Attach a CloudWatch Logs data protection policy", "id": "Pasang data protection policy di CloudWatch Logs"},
@@ -4180,7 +4180,7 @@ window.DVA_QUESTIONS = [
       {"en": "Short retention removes older records without encrypting under customer keys or masking fields.", "id": "Retensi singkat hanya menghapus log lama tanpa enkripsi kunci pelanggan atau masking field."}
     ],
     keywords: [
-      ["customer-controlled keys", "kunci kelolaan pelanggan", "KMS CMK"],
+      ["customer-controlled keys", "kunci kelolaan pelanggan", "customer managed KMS keys"],
       ["masked for support engineers", "tersamarkan bagi staf dukungan", "Data protection policy"]
     ],
     tip: {"en": "Protect mandatory AI invocation logs with KMS encryption, narrow IAM access, and log masking.", "id": "Lindungi log invokasi AI yang wajib aktif dengan enkripsi KMS, IAM ketat, dan masking log."}
@@ -4278,7 +4278,7 @@ window.DVA_QUESTIONS = [
     task: "4.2",
     source: "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html",
     select: 2,
-    q: {"en": "A platform team wants proactive alerts before an account approaches its AWS Lambda regional concurrency quota, and also wants immediate Slack or email notifications whenever an AWS CodeDeploy deployment fails in production. Which two AWS monitoring configurations deliver both alerts without custom polling scripts? (Select TWO.)", "id": "Tim platform menginginkan peringatan proaktif sebelum akun mendekati kuota concurrency regional AWS Lambda, serta notifikasi segera ke Slack atau email setiap kali deployment AWS CodeDeploy gagal di produksi. Dua konfigurasi pemantauan AWS mana yang memberikan kedua peringatan tanpa skrip polling kustom? (Pilih DUA.)"},
+    q: {"en": "A platform team wants proactive alerts before an account approaches its AWS Lambda regional concurrency quota, and also wants immediate email notifications whenever an AWS CodeDeploy deployment fails in production. Which two AWS monitoring configurations deliver both alerts without custom polling scripts? (Select TWO.)", "id": "Tim platform menginginkan peringatan proaktif sebelum akun mendekati kuota concurrency regional AWS Lambda, serta notifikasi email segera setiap kali deployment AWS CodeDeploy gagal di produksi. Dua konfigurasi pemantauan AWS mana yang memberikan kedua peringatan tanpa skrip polling kustom? (Pilih DUA.)"},
     options: [
       {"en": "Run a daily AWS CLI script via cron on EC2", "id": "Jalankan skrip AWS CLI harian lewat cron di EC2"},
       {"en": "Inspect CloudTrail events manually every morning", "id": "Periksa event CloudTrail secara manual tiap pagi"},
