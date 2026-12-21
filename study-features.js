@@ -1,17 +1,9 @@
-/* Study features for AIF-C01 and CLF-C02 (layout: 'study' only).
+/* Study features for all tracks (layout: 'study' only).
    Plain static JS, no external dependencies, works on file://. */
 (function () {
   'use strict';
 
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];
-  var SIM_QUOTAS = {
-    aif: { 1: 10, 2: 12, 3: 14, 4: 7, 5: 7 },
-    clf: { 1: 12, 2: 15, 3: 17, 4: 6 }
-  };
-  var SIM_DURATION_MS = 90 * 60 * 1000;
-  var SIM_UNSCORED_COUNT = 15;
-  var SIM_SCORED_NOTE = 'Skor AWS memakai skala 100\u20131000 (lulus 700) dan tidak sama dengan persentase benar. Soal tidak dinilai tidak diketahui saat ujian asli.';
-
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -112,22 +104,6 @@
     return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + hh + ':' + mm;
   }
 
-  function getQuotaForTrack(trackKey, domains) {
-    if (SIM_QUOTAS[trackKey]) return SIM_QUOTAS[trackKey];
-    var quota = {};
-    var sum = 0;
-    (domains || []).forEach(function (d, i) {
-      var w = parseInt(String(d.weight || '20'), 10) || 20;
-      var q = Math.round((w / 100) * 50);
-      quota[d.n] = q;
-      sum += q;
-      if (i === domains.length - 1 && sum !== 50) {
-        quota[d.n] += (50 - sum);
-      }
-    });
-    return quota;
-  }
-
   function drawDomainItemsRotatingTasks(domainItems, count, usedIds) {
     var byTask = Object.create(null);
     var multiPool = [];
@@ -177,8 +153,8 @@
     return picked;
   }
 
-  function buildSimulasiDeck(trackKey, domains, questions) {
-    var quota = getQuotaForTrack(trackKey, domains);
+  function buildSimulasiDeck(sim, questions) {
+    var quota = sim.quotas;
     var usedIds = Object.create(null);
     var scoredItems = [];
     var domNums = Object.keys(quota).map(Number).sort(function (a, b) { return a - b; });
@@ -190,9 +166,9 @@
       scoredItems = scoredItems.concat(chosen);
     });
 
-    // Draw 15 distinct unscored practice items from the remaining pool, rotating across domains/tasks
+    // Draw distinct unscored practice items from the remaining pool, rotating across domains/tasks
     var remaining = questions.filter(function (q) { return q && q.id && !usedIds[q.id]; });
-    var unscoredItems = drawDomainItemsRotatingTasks(remaining, SIM_UNSCORED_COUNT, usedIds);
+    var unscoredItems = drawDomainItemsRotatingTasks(remaining, sim.unscored, usedIds);
 
     var combined = scoredItems.map(function (item) {
       return { item: item, scored: true };
@@ -239,7 +215,12 @@
       if (q && q.id) qById[q.id] = q;
     });
 
-    var quota = getQuotaForTrack(track.key, domains);
+    var sim = track.sim;
+    var quota = sim.quotas;
+    var scoreNote = 'Skor AWS memakai skala 100–1000 (lulus ' + sim.pass + ') dan tidak sama dengan persentase benar. ' +
+      (track.key === 'aib'
+        ? 'Pembagian soal dinilai dan tidak dinilai ini khusus untuk simulasi kami.'
+        : 'Saat ujian asli, kamu tidak tahu soal mana yang tidak dinilai.');
     var timerInterval = null;
     var confirmOpen = false;
     var multiWarnText = '';
@@ -289,12 +270,12 @@
     }
 
     function startNewAttempt() {
-      var deck = buildSimulasiDeck(track.key, domains, questions);
+      var deck = buildSimulasiDeck(sim, questions);
       var now = Date.now();
       var act = {
         id: 'sim-' + now,
         startedAt: now,
-        deadline: now + SIM_DURATION_MS,
+        deadline: now + sim.minutes * 60 * 1000,
         itemIds: deck.itemIds,
         scoredFlags: deck.scoredFlags,
         optionOrders: deck.optionOrders,
@@ -310,7 +291,7 @@
       confirmOpen = false;
       multiWarnText = '';
       reviewFilter = 'all';
-      lastAnnouncedMin = 90;
+      lastAnnouncedMin = sim.minutes;
       persistActive(act);
       render();
       startTimerIfNeeded();
@@ -365,7 +346,7 @@
       var rawPct = scoredTotal > 0 ? Math.round((scoredCorrect / scoredTotal) * 100) : 0;
       var allPct = allTotal > 0 ? Math.round((allCorrect / allTotal) * 100) : 0;
       var now = Date.now();
-      var durationSec = Math.max(1, Math.min(90 * 60, Math.round((now - (Number(act.startedAt) || now)) / 1000)));
+      var durationSec = Math.max(1, Math.min(sim.minutes * 60, Math.round((now - (Number(act.startedAt) || now)) / 1000)));
 
       var result = {
         scoredCorrect: scoredCorrect,
@@ -489,20 +470,20 @@
           '<header class="sim-head">' +
             '<p class="study-kicker">Simulasi · ' + esc(data.code) + '</p>' +
             '<h1>Simulasi ujian ' + esc(data.code) + '</h1>' +
-            '<p class="study-lead">Format menyerupai ujian asli: 65 soal acak (50 dinilai sesuai bobot bab + 15 soal latihan tidak dinilai), batas waktu 90 menit, tanpa bocoran jawaban sampai kamu kumpulkan.</p>' +
+            '<p class="study-lead">Dalam simulasi kami, soal diacak sesuai bobot bab. Pembahasan baru muncul setelah kamu mengumpulkan jawaban.</p>' +
           '</header>' +
           '<div class="sim-intro-card">' +
             '<dl class="sim-facts">' +
-              '<div><dt>Jumlah soal</dt><dd>65 soal (50 dinilai + 15 tidak dinilai)</dd></div>' +
-              '<div><dt>Waktu</dt><dd>90 menit (otomatis terkumpul saat habis)</dd></div>' +
-              '<div><dt>Tipe soal</dt><dd>Pilihan ganda (1 dari 4) &amp; Pilih dua (2 dari 5)</dd></div>' +
+              '<div><dt>Jumlah soal</dt><dd>' + sim.total + ' soal (' + sim.scored + ' dinilai + ' + sim.unscored + ' tidak dinilai)</dd></div>' +
+              '<div><dt>Waktu</dt><dd>' + sim.minutes + ' menit (otomatis terkumpul saat habis)</dd></div>' +
+              '<div><dt>Tipe soal</dt><dd>Pilihan ganda (1 dari 4)' + (questions.some(isMultiQuestion) ? ' &amp; Pilih dua (2 dari 5)' : '') + '</dd></div>' +
               '<div><dt>Pembahasan</dt><dd>Muncul lengkap setelah dikumpulkan sekali</dd></div>' +
             '</dl>' +
-            '<h2 class="study-section-label">Kuota 50 soal dinilai per bab</h2>' +
+            '<h2 class="study-section-label">Kuota ' + sim.scored + ' soal dinilai per bab</h2>' +
             '<ul class="sim-quota-list">' + quotaList + '</ul>' +
-            '<p class="sim-note">' + esc(SIM_SCORED_NOTE) + '</p>' +
+            '<p class="sim-note">' + esc(scoreNote) + '</p>' +
             '<div class="sim-intro-actions">' +
-              '<button type="button" class="study-btn primary" data-sim-start>Mulai simulasi 90 menit</button>' +
+              '<button type="button" class="study-btn primary" data-sim-start>Mulai simulasi ' + sim.minutes + ' menit</button>' +
             '</div>' +
             histHtml +
           '</div>' +
@@ -751,20 +732,20 @@
           '<div class="sim-score-card">' +
             '<div class="sim-score-grid">' +
               '<div class="sim-score-box">' +
-                '<span class="sim-score-lbl">Skor mentah (50 soal dinilai)</span>' +
+                '<span class="sim-score-lbl">Skor mentah (' + res.scoredTotal + ' soal dinilai)</span>' +
                 '<strong class="sim-score-big" data-sim-raw-score>' + res.rawPct + '%</strong>' +
                 '<span class="sim-score-sub">' + res.scoredCorrect + ' benar dari ' + res.scoredTotal + ' soal dinilai</span>' +
               '</div>' +
               '<div class="sim-score-box">' +
-                '<span class="sim-score-lbl">Semua soal latihan (65 soal)</span>' +
+                '<span class="sim-score-lbl">Semua soal latihan (' + res.allTotal + ' soal)</span>' +
                 '<strong class="sim-score-big">' + res.allPct + '%</strong>' +
                 '<span class="sim-score-sub">' + res.allCorrect + ' benar dari ' + res.allTotal + ' soal</span>' +
               '</div>' +
             '</div>' +
-            '<p class="sim-note" data-sim-scale-note>' + esc(SIM_SCORED_NOTE) + '</p>' +
+            '<p class="sim-note" data-sim-scale-note>' + esc(scoreNote) + '</p>' +
             '<div class="study-table-wrap">' +
               '<table class="sim-dom-table">' +
-                '<thead><tr><th>Bab</th><th>Dinilai (50)</th><th>Total (65)</th></tr></thead>' +
+                '<thead><tr><th>Bab</th><th>Dinilai (' + res.scoredTotal + ')</th><th>Total (' + res.allTotal + ')</th></tr></thead>' +
                 '<tbody>' + domRows + '</tbody>' +
               '</table>' +
             '</div>' +
@@ -1113,7 +1094,7 @@
           }).join('') +
           '</ul>';
       } else {
-        histHtml = '<p class="kem-empty-note">Belum ada riwayat simulasi. Coba <a href="#simulasi">Simulasi ujian 90 menit</a> saat sudah siap.</p>';
+        histHtml = '<p class="kem-empty-note">Belum ada riwayat simulasi. Coba <a href="#simulasi">Simulasi ujian ' + track.sim.minutes + ' menit</a> saat sudah siap.</p>';
       }
 
       var printBtnHtml = onOpenPrint
@@ -2007,7 +1988,6 @@
   }
 
   window.StudyFeatures = {
-    SIM_SCORED_NOTE: SIM_SCORED_NOTE,
     buildFlashcards: buildFlashcards,
     initSimulasiView: initSimulasiView,
     initKemajuanView: initKemajuanView,

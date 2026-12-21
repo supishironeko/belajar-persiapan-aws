@@ -1,5 +1,5 @@
 /* Versioned per-exam study storage helper with try/catch and in-memory fallback.
-   Used by AIF-C01 and CLF-C02 study layout only. Plain static JS, works on file://. */
+   Plain static JS, works on file://. */
 (function () {
   'use strict';
 
@@ -145,7 +145,7 @@
     };
   }
 
-  function sanitizeSimActive(raw) {
+  function sanitizeSimActive(raw, examCode) {
     if (!isPlainObject(raw) || !Array.isArray(raw.itemIds) || raw.itemIds.length === 0 || raw.itemIds.length > 200) {
       return null;
     }
@@ -183,7 +183,12 @@
       flags.push(Boolean(Array.isArray(raw.flags) && raw.flags[f]));
     }
     var startedAt = Number.isFinite(Number(raw.startedAt)) ? Number(raw.startedAt) : Date.now();
-    var deadline = Number.isFinite(Number(raw.deadline)) ? Number(raw.deadline) : (startedAt + 90 * 60 * 1000);
+    var deadline = Number(raw.deadline);
+    if (!Number.isFinite(deadline) || deadline <= 0) {
+      var registry = window.TRACK_REGISTRY;
+      var track = registry.getAll().find(function (t) { return t.code === examCode; }) || registry.get(registry.defaultKey);
+      deadline = startedAt + track.sim.minutes * 60 * 1000;
+    }
     var curIdx = Math.max(0, Math.min(len - 1, Math.floor(Number(raw.currentIndex) || 0)));
     return {
       id: (typeof raw.id === 'string' && raw.id.length <= 64) ? raw.id : ('sim-' + startedAt),
@@ -256,7 +261,7 @@
       }
     }
     if (isPlainObject(parsed.simulasi)) {
-      base.simulasi.active = sanitizeSimActive(parsed.simulasi.active);
+      base.simulasi.active = sanitizeSimActive(parsed.simulasi.active, examCode || base.examCode);
       base.simulasi.history = sanitizeSimHistory(parsed.simulasi.history);
     }
     if (isPlainObject(parsed.cards)) {

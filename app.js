@@ -1518,8 +1518,9 @@
   function renderStudyRingkasan(track, data) {
     const domains = Array.isArray(data.domains) ? data.domains : [];
     const totalTasks = countAllTasks(domains);
+    const sim = track.sim;
     const facts = Array.isArray(data.examFacts) && data.examFacts.length
-      ? data.examFacts.join(' · ')
+      ? data.examFacts.join(' · ').replace(/\{(total|scored|unscored|minutes|pass)\}/g, (_, key) => sim[key])
       : '';
 
     const weightSegs = domains.map(function (d, idx) {
@@ -1575,7 +1576,7 @@
           '<li><b>Baca bab &amp; tandai paham</b> — baca materi per bab, lalu klik <i>Tandai sudah paham</i> di setiap topik.</li>' +
           '<li><b>Latihan soal per topik</b> — uji pemahaman lewat <a href="#latihan">Latihan soal</a> dan fokus ke topik yang masih keliru.</li>' +
           '<li><b>Kartu ulang harian &amp; beda tipis</b> — ulang <a href="#kartu">Kartu ulang</a> tiap hari dan latih pasangan <a href="#beda-tipis">Beda tipis</a> biar konsep mirip tidak tertukar.</li>' +
-          '<li><b>Simulasi ujian saat siap</b> — coba 65 soal dalam 90 menit di <a href="#simulasi">Simulasi ujian</a>, lalu cek peta kelemahan di <a href="#kemajuan">Kemajuan</a>.</li>' +
+          '<li><b>Simulasi ujian saat siap</b> — coba ' + sim.total + ' soal dalam ' + sim.minutes + ' menit di <a href="#simulasi">Simulasi ujian</a>, lalu cek peta kelemahan di <a href="#kemajuan">Kemajuan</a>.</li>' +
         '</ol>' +
       '</section>' +
     '</div>';

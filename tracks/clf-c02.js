@@ -5,9 +5,9 @@ window.TRACK_CLF = {
   name: 'AWS Certified Cloud Practitioner',
   audience: 'Untuk siapa saja — baik peran non-teknis maupun teknis — yang ingin memahami dasar AWS Cloud, model keamanan, layanan inti, dan pengelolaan biayanya.',
   examFacts: [
-    '65 soal (50 dinilai + 15 tidak dinilai)',
-    '90 menit',
-    'Skor lulus 700 (skala 100–1000)',
+    '{total} soal ({scored} dinilai + {unscored} tidak dinilai)',
+    '{minutes} menit',
+    'Skor lulus {pass} (skala 100–1000)',
     'USD 100'
   ],
   story: 'Keempat bab ini berjalan berurutan: mulai dari alasan bisnis dan prinsip desain di AWS Cloud, kunci akses serta keamanannya, pilih layanan compute, database, jaringan, dan storage yang sesuai, lalu atur tagihan serta paket dukungannya. Temuan dari pemantauan biaya dan kesehatan akun di Bab 4 kembali dipakai untuk menyempurnakan arsitektur di Bab 1.',
