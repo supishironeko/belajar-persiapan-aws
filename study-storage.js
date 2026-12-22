@@ -495,7 +495,7 @@
       return { ok: false, error: 'File JSON tidak valid.' };
     }
     if (data.format !== 'aws_prep_study_export_v1') {
-      return { ok: false, error: 'Format file bukan ekspor progres Belajar Persiapan AWS.' };
+      return { ok: false, error: 'Format file bukan ekspor progres Belajar Persiapan.' };
     }
     if (data.trackKey && data.trackKey !== track.key) {
       return {

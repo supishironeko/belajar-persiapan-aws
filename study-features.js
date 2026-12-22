@@ -1964,7 +1964,7 @@
             '<button type="button" class="study-btn primary" data-print-now>Cetak / Simpan PDF</button>' +
           '</div>' +
           '<header class="print-header">' +
-            '<p class="print-kicker">Belajar Persiapan AWS · Ringkasan cetak ' + esc(data.code) + '</p>' +
+            '<p class="print-kicker">Belajar Persiapan · Ringkasan cetak ' + esc(data.code) + '</p>' +
             '<h1>' + esc(data.name || track.name) + ' (' + esc(data.code) + ')</h1>' +
             '<p class="print-meta">Dicetak: ' + esc(formatDateTime(Date.now())) + ' · Dibaca ' + readCount + '/' + totalTasks + ' · Dilatih ' + practicedCount + '/' + totalTasks + ' · Diulang ' + reviewedCount + '/' + totalTasks + '</p>' +
           '</header>' +
