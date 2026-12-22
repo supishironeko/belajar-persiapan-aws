@@ -99,7 +99,32 @@ const xssMd = bot.renderMarkdown('Halo **AWS** [1] `<script>alert(1)</script>` <
 assert.ok(!xssMd.includes('<script>') && !xssMd.includes('<img'), 'Markdown renderer must escape raw HTML');
 assert.ok(xssMd.includes('<strong>AWS</strong>') && xssMd.includes('chat-cite-ref'));
 
-// 5. Verify no hardcoded API keys in study-chatbot.js
+// 5. Verify Custom endpoint normalization & response parser (JSON, SSE, NDJSON, Ollama, HTML diagnosis)
+assert.equal(bot.resolveCustomEndpoint('http://localhost:11434').url, 'http://localhost:11434/v1/chat/completions');
+assert.equal(bot.resolveCustomEndpoint('https://api.deepseek.com').url, 'https://api.deepseek.com/v1/chat/completions');
+assert.equal(bot.resolveCustomEndpoint('https://api.deepseek.com/v1').url, 'https://api.deepseek.com/v1/chat/completions');
+assert.equal(bot.resolveCustomEndpoint('https://api.deepseek.com/v1/').url, 'https://api.deepseek.com/v1/chat/completions');
+assert.equal(bot.resolveCustomEndpoint('https://generativelanguage.googleapis.com/v1beta/openai').url, 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions');
+assert.equal(bot.resolveCustomEndpoint('http://localhost:11434/api/chat').kind, 'ollama-chat');
+assert.equal(bot.resolveCustomEndpoint('http://localhost:11434/api/generate').kind, 'ollama-generate');
+assert.equal(bot.resolveCustomEndpoint('https://api.openai.com/v1/responses').kind, 'openai-responses');
+
+const sseSample = 'data: {"choices":[{"delta":{"content":"Halo "}}]}\n\ndata: {"choices":[{"delta":{"content":"AWS"}}]}\n\ndata: [DONE]\n';
+const sseParsed = bot.parseAiResponseText(sseSample, 'Custom', 'https://proxy/v1/chat/completions', 'text/event-stream');
+assert.equal(sseParsed.ok, true);
+assert.equal(sseParsed.text, 'Halo AWS');
+
+const ndSample = '{"message":{"content":"OK"}}\n{"message":{"content":"!"}}';
+const ndParsed = bot.parseAiResponseText(ndSample, 'Custom', 'http://localhost:11434/api/chat', 'application/x-ndjson');
+assert.equal(ndParsed.ok, true);
+assert.equal(ndParsed.text, 'OK!');
+
+const htmlSample = '<!DOCTYPE html><html><body>404 page</body></html>';
+const htmlParsed = bot.parseAiResponseText(htmlSample, 'Custom', 'https://example.com/v1/chat/completions', 'text/html');
+assert.equal(htmlParsed.ok, false);
+assert.ok(/HTML/i.test(htmlParsed.error) && htmlParsed.error.includes('https://example.com/v1/chat/completions'));
+
+// 6. Verify no hardcoded API keys in study-chatbot.js
 const src = fs.readFileSync(path.join(root, 'study-chatbot.js'), 'utf8');
 assert.ok(!/AIza[0-9A-Za-z_-]{20,}/.test(src), 'No hardcoded Gemini API keys');
 assert.ok(!/sk-[A-Za-z0-9_-]{20,}/.test(src), 'No hardcoded OpenAI/Anthropic/OpenRouter keys');

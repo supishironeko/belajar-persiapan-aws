@@ -828,6 +828,207 @@
     return 'Gagal memanggil API ' + providerId + ' (HTTP ' + status + ').' + (msg ? (' ' + msg) : '');
   }
 
+  function resolveCustomEndpoint(rawUrl) {
+    var trimmed = String(rawUrl || '').trim();
+    if (!/^https?:\/\//i.test(trimmed)) {
+      return { ok: false, error: 'URL endpoint custom harus diawali http:// atau https://.' };
+    }
+    var parsed;
+    try {
+      parsed = new URL(trimmed);
+    } catch (e) {
+      return { ok: false, error: 'Format URL endpoint custom tidak valid.' };
+    }
+    var pathname = (parsed.pathname || '/').replace(/\/+$/, '');
+    var kind = 'openai-chat';
+    var nextPath = pathname;
+
+    if (/\/api\/chat$/i.test(pathname)) {
+      kind = 'ollama-chat';
+    } else if (/\/api\/generate$/i.test(pathname)) {
+      kind = 'ollama-generate';
+    } else if (/\/responses$/i.test(pathname)) {
+      kind = 'openai-responses';
+    } else if (/\/messages$/i.test(pathname)) {
+      kind = 'anthropic';
+    } else if (/:generateContent$/i.test(pathname)) {
+      kind = 'gemini';
+    } else if (/\/(?:chat\/)?completions$/i.test(pathname)) {
+      kind = 'openai-chat';
+    } else if (!pathname || pathname === '') {
+      nextPath = '/v1/chat/completions';
+    } else if (/\/(?:v\d+(?:beta\d*)?(?:\/openai)?|openai|api\/v\d+)$/i.test(pathname)) {
+      nextPath = pathname + '/chat/completions';
+    } else {
+      nextPath = pathname + '/chat/completions';
+    }
+
+    parsed.pathname = nextPath || '/';
+    return {
+      ok: true,
+      url: parsed.toString(),
+      kind: kind,
+      isAzure: /\.openai\.azure\.com$/i.test(parsed.hostname || '')
+    };
+  }
+
+  function extractContentParts(val) {
+    if (typeof val === 'string') return val;
+    if (Array.isArray(val)) {
+      return val.map(function (item) {
+        if (typeof item === 'string') return item;
+        if (item && typeof item.text === 'string') return item.text;
+        if (item && typeof item.content === 'string') return item.content;
+        return '';
+      }).join('');
+    }
+    return '';
+  }
+
+  function extractReplyFromJson(json) {
+    if (!json || typeof json !== 'object') return { text: '', error: '' };
+    if (json.error) {
+      var errMsg = typeof json.error === 'string'
+        ? json.error
+        : (json.error.message || JSON.stringify(json.error).slice(0, 200));
+      return { text: '', error: errMsg };
+    }
+    if (json.ok === false && typeof json.error === 'undefined' && typeof json.message === 'string') {
+      return { text: '', error: json.message };
+    }
+    // OpenAI Chat Completions / compatible
+    if (Array.isArray(json.choices) && json.choices.length) {
+      var c0 = json.choices[0];
+      var fromMsg = c0 && c0.message ? extractContentParts(c0.message.content) : '';
+      if (fromMsg) return { text: fromMsg, error: '' };
+      var fromDelta = c0 && c0.delta ? extractContentParts(c0.delta.content) : '';
+      if (fromDelta) return { text: fromDelta, error: '' };
+      if (c0 && typeof c0.text === 'string' && c0.text) return { text: c0.text, error: '' };
+    }
+    // OpenAI Responses API
+    if (typeof json.output_text === 'string' && json.output_text) {
+      return { text: json.output_text, error: '' };
+    }
+    if (Array.isArray(json.output)) {
+      var outParts = [];
+      for (var oi = 0; oi < json.output.length; oi++) {
+        var oItem = json.output[oi];
+        if (oItem && Array.isArray(oItem.content)) {
+          outParts.push(extractContentParts(oItem.content));
+        }
+      }
+      var joinedOut = outParts.join('');
+      if (joinedOut) return { text: joinedOut, error: '' };
+    }
+    // Gemini
+    if (Array.isArray(json.candidates) && json.candidates.length) {
+      var cand = json.candidates[0];
+      var gParts = cand && cand.content && cand.content.parts;
+      var gText = extractContentParts(gParts);
+      if (gText) return { text: gText, error: '' };
+    }
+    // Anthropic
+    if (Array.isArray(json.content)) {
+      var aText = json.content.map(function (b) {
+        return b && (b.type === 'text' || typeof b.text === 'string') ? (b.text || '') : '';
+      }).join('');
+      if (aText) return { text: aText, error: '' };
+    }
+    // Ollama /api/chat & /api/generate
+    if (json.message && typeof json.message === 'object') {
+      var mText = extractContentParts(json.message.content);
+      if (mText) return { text: mText, error: '' };
+    }
+    if (typeof json.response === 'string' && json.response) {
+      return { text: json.response, error: '' };
+    }
+    // Generic single-field proxy fallbacks
+    var fallbacks = ['reply', 'answer', 'text', 'result'];
+    for (var fi = 0; fi < fallbacks.length; fi++) {
+      if (typeof json[fallbacks[fi]] === 'string' && json[fallbacks[fi]]) {
+        return { text: json[fallbacks[fi]], error: '' };
+      }
+    }
+    return { text: '', error: '' };
+  }
+
+  function parseAiResponseText(rawText, providerLabel, resolvedUrl, contentType) {
+    var clean = String(rawText == null ? '' : rawText).replace(/^\uFEFF/, '').trim();
+    if (!clean) {
+      return { ok: false, error: 'Server ' + providerLabel + ' mengembalikan respons kosong (' + resolvedUrl + ').' };
+    }
+
+    // 1. Standard single JSON payload
+    try {
+      var single = JSON.parse(clean);
+      var ex = extractReplyFromJson(single);
+      if (ex.error) return { ok: false, error: 'Error dari ' + providerLabel + ': ' + ex.error };
+      if (ex.text && ex.text.trim()) return { ok: true, text: ex.text.trim() };
+      return { ok: false, error: 'Model tidak mengembalikan teks jawaban. Coba ulangi atau cek nama model.' };
+    } catch (e1) {
+      // Fall through to SSE / NDJSON parsing
+    }
+
+    // 2. SSE ("data: {...}") stream fallback
+    if (/^data:\s*/m.test(clean)) {
+      var sseLines = clean.split(/\r?\n/);
+      var ssePieces = [];
+      var sseParsedAny = false;
+      for (var si = 0; si < sseLines.length; si++) {
+        var ln = sseLines[si].trim();
+        if (!ln || ln.indexOf('data:') !== 0) continue;
+        var payload = ln.slice(5).trim();
+        if (!payload || payload === '[DONE]') continue;
+        try {
+          var chunkObj = JSON.parse(payload);
+          sseParsedAny = true;
+          var exChunk = extractReplyFromJson(chunkObj);
+          if (exChunk.error) return { ok: false, error: 'Error dari ' + providerLabel + ': ' + exChunk.error };
+          if (exChunk.text) ssePieces.push(exChunk.text);
+        } catch (e2) { /* skip non-json SSE line */ }
+      }
+      if (sseParsedAny) {
+        var joinedSse = ssePieces.join('').trim();
+        if (joinedSse) return { ok: true, text: joinedSse };
+      }
+    }
+
+    // 3. NDJSON (newline-delimited JSON, e.g. Ollama streaming)
+    var ndLines = clean.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+    if (ndLines.length > 1 && ndLines[0].trim().charAt(0) === '{') {
+      var ndPieces = [];
+      var ndParsedAny = false;
+      for (var ni = 0; ni < ndLines.length; ni++) {
+        try {
+          var ndObj = JSON.parse(ndLines[ni].trim());
+          ndParsedAny = true;
+          var exNd = extractReplyFromJson(ndObj);
+          if (exNd.error) return { ok: false, error: 'Error dari ' + providerLabel + ': ' + exNd.error };
+          if (exNd.text) ndPieces.push(exNd.text);
+        } catch (e3) { /* ignore line */ }
+      }
+      if (ndParsedAny) {
+        var joinedNd = ndPieces.join('').trim();
+        if (joinedNd) return { ok: true, text: joinedNd };
+      }
+    }
+
+    // 4. Genuine non-JSON response (HTML / plain text) — give actionable diagnosis
+    var snippet = stripHtml(clean).slice(0, 120);
+    var isHtml = /<!doctype|<html|<head|<body/i.test(clean) || /text\/html/i.test(contentType || '');
+    if (isHtml) {
+      return {
+        ok: false,
+        error: 'Endpoint mengembalikan halaman HTML, bukan API JSON (URL: ' + resolvedUrl + '). Pastikan URL mengarah ke API OpenAI-compatible (mis. .../v1/chat/completions), bukan halaman web atau dashboard.'
+      };
+    }
+    return {
+      ok: false,
+      error: 'Respons dari ' + providerLabel + ' bukan JSON yang valid (URL: ' + resolvedUrl + (contentType ? (', tipe: ' + contentType.split(';')[0]) : '') + ').' +
+        (snippet ? (' Cuplikan: "' + snippet + '"') : '')
+    };
+  }
+
   function callProvider(cfg, systemPrompt, historyTurns, userMessage, maxTokens) {
     var provider = PROVIDERS[cfg.provider] || PROVIDERS.gemini;
     var model = (cfg.model || provider.defaultModel || '').trim();
@@ -845,7 +1046,7 @@
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
 
     var url = '';
-    var headers = { 'Content-Type': 'application/json' };
+    var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
     var bodyObj = null;
 
     var msgs = [];
@@ -856,9 +1057,39 @@
     }
     msgs.push({ role: 'user', content: userMessage });
 
+    var requestKind = provider.id;
+    var isAzure = false;
+
     if (provider.id === 'gemini') {
       url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
         encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+    } else if (provider.id === 'anthropic') {
+      url = 'https://api.anthropic.com/v1/messages';
+    } else if (provider.id === 'openai') {
+      url = 'https://api.openai.com/v1/chat/completions';
+      requestKind = 'openai-chat';
+    } else if (provider.id === 'groq') {
+      url = 'https://api.groq.com/openai/v1/chat/completions';
+      requestKind = 'openai-chat';
+    } else if (provider.id === 'openrouter') {
+      url = 'https://openrouter.ai/api/v1/chat/completions';
+      headers['X-Title'] = 'Belajar Persiapan AWS Practitioner';
+      requestKind = 'openai-chat';
+    } else {
+      var resolved = resolveCustomEndpoint(cfg.baseUrl || provider.defaultBaseUrl || '');
+      if (!resolved.ok) {
+        if (timer) window.clearTimeout(timer);
+        return Promise.reject(new Error(resolved.error));
+      }
+      url = resolved.url;
+      requestKind = resolved.kind;
+      isAzure = resolved.isAzure;
+    }
+
+    if (requestKind === 'gemini') {
+      if (apiKey && url.indexOf('key=') === -1) {
+        url += (url.indexOf('?') === -1 ? '?' : '&') + 'key=' + encodeURIComponent(apiKey);
+      }
       bodyObj = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: msgs.map(function (m) {
@@ -872,9 +1103,8 @@
           maxOutputTokens: outTokens
         }
       };
-    } else if (provider.id === 'anthropic') {
-      url = 'https://api.anthropic.com/v1/messages';
-      headers['x-api-key'] = apiKey;
+    } else if (requestKind === 'anthropic') {
+      if (apiKey) headers['x-api-key'] = apiKey;
       headers['anthropic-version'] = '2023-06-01';
       headers['anthropic-dangerous-direct-browser-access'] = 'true';
       bodyObj = {
@@ -884,24 +1114,43 @@
         system: systemPrompt,
         messages: msgs
       };
-    } else {
-      if (provider.id === 'openai') url = 'https://api.openai.com/v1/chat/completions';
-      else if (provider.id === 'groq') url = 'https://api.groq.com/openai/v1/chat/completions';
-      else if (provider.id === 'openrouter') {
-        url = 'https://openrouter.ai/api/v1/chat/completions';
-        headers['X-Title'] = 'Belajar Persiapan AWS Practitioner';
-      } else {
-        url = (cfg.baseUrl || provider.defaultBaseUrl || '').trim();
-        if (!/^https?:\/\//i.test(url)) {
-          if (timer) window.clearTimeout(timer);
-          return Promise.reject(new Error('URL endpoint custom harus diawali http:// atau https://.'));
-        }
-      }
+    } else if (requestKind === 'ollama-chat') {
       if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+      bodyObj = {
+        model: model,
+        stream: false,
+        messages: [{ role: 'system', content: systemPrompt }].concat(msgs)
+      };
+    } else if (requestKind === 'ollama-generate') {
+      if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+      var promptText = msgs.map(function (m) {
+        return (m.role === 'assistant' ? 'Tutor: ' : 'User: ') + m.content;
+      }).join('\n\n');
+      bodyObj = {
+        model: model,
+        system: systemPrompt,
+        prompt: promptText,
+        stream: false
+      };
+    } else if (requestKind === 'openai-responses') {
+      if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+      bodyObj = {
+        model: model,
+        instructions: systemPrompt,
+        input: msgs,
+        max_output_tokens: outTokens,
+        stream: false
+      };
+    } else {
+      if (apiKey) {
+        headers['Authorization'] = 'Bearer ' + apiKey;
+        if (isAzure) headers['api-key'] = apiKey;
+      }
       bodyObj = {
         model: model,
         temperature: 0.3,
         max_tokens: outTokens,
+        stream: false,
         messages: [{ role: 'system', content: systemPrompt }].concat(msgs)
       };
     }
@@ -916,37 +1165,18 @@
     return fetch(url, fetchOpts)
       .then(function (resp) {
         if (timer) window.clearTimeout(timer);
+        var contentType = (resp.headers && typeof resp.headers.get === 'function')
+          ? (resp.headers.get('content-type') || '')
+          : '';
         return resp.text().then(function (txt) {
           if (!resp.ok) {
-            throw new Error(normalizeHttpError(resp.status, txt, provider.label));
+            throw new Error(normalizeHttpError(resp.status, txt, provider.label) + ' (URL: ' + url + ')');
           }
-          var json;
-          try {
-            json = JSON.parse(txt);
-          } catch (e) {
-            throw new Error('Respons dari ' + provider.label + ' bukan JSON yang valid.');
+          var parsedRes = parseAiResponseText(txt, provider.label, url, contentType);
+          if (!parsedRes.ok) {
+            throw new Error(parsedRes.error);
           }
-          var reply = '';
-          if (provider.id === 'gemini') {
-            var cand = json && json.candidates && json.candidates[0];
-            var parts = cand && cand.content && cand.content.parts;
-            if (Array.isArray(parts)) {
-              reply = parts.map(function (pt) { return pt.text || ''; }).join('').trim();
-            }
-          } else if (provider.id === 'anthropic') {
-            if (json && Array.isArray(json.content)) {
-              reply = json.content.map(function (b) { return b.type === 'text' ? (b.text || '') : ''; }).join('').trim();
-            }
-          } else {
-            var choice = json && json.choices && json.choices[0];
-            reply = choice && choice.message && typeof choice.message.content === 'string'
-              ? choice.message.content.trim()
-              : '';
-          }
-          if (!reply) {
-            throw new Error('Model tidak mengembalikan teks jawaban. Coba ulangi atau ganti model.');
-          }
-          return reply;
+          return parsedRes.text;
         });
       })
       .catch(function (err) {
@@ -955,7 +1185,11 @@
           throw new Error('Permintaan ke API AI melebihi batas waktu (45 detik).');
         }
         if (err instanceof TypeError) {
-          throw new Error('Gagal terhubung ke endpoint API (cek koneksi internet atau CORS endpoint).');
+          var isMixed = (typeof window !== 'undefined' && window.location && window.location.protocol === 'https:' && /^http:\/\//i.test(url));
+          if (isMixed) {
+            throw new Error('Browser memblokir panggilan dari situs HTTPS ke endpoint HTTP (' + url + '). Pakai endpoint HTTPS, atau buka situs secara lokal lewat Buka Belajar AWS.bat.');
+          }
+          throw new Error('Gagal terhubung ke endpoint API (' + url + '). Cek koneksi internet, alamat URL, atau izin CORS server (untuk Ollama lokal, set OLLAMA_ORIGINS=*).');
         }
         throw err;
       });
@@ -1244,10 +1478,19 @@
             presetChips +
           '</div>' +
           (p.needsBaseUrl
-            ? '<div class="chat-field chat-field-full">' +
-                '<label for="chat-baseurl-' + esc(track.key) + '">Endpoint URL (OpenAI-compatible)</label>' +
-                '<input id="chat-baseurl-' + esc(track.key) + '" class="chat-input" type="url" data-chat-baseurl value="' + esc(apiCfg.baseUrl || p.defaultBaseUrl) + '" placeholder="' + esc(p.defaultBaseUrl) + '">' +
-              '</div>'
+            ? (function () {
+                var curUrl = apiCfg.baseUrl || p.defaultBaseUrl || '';
+                var preview = resolveCustomEndpoint(curUrl);
+                return '<div class="chat-field chat-field-full">' +
+                  '<label for="chat-baseurl-' + esc(track.key) + '">Base URL atau Endpoint Lengkap (OpenAI-compatible / Ollama)</label>' +
+                  '<input id="chat-baseurl-' + esc(track.key) + '" class="chat-input" type="url" data-chat-baseurl value="' + esc(curUrl) + '" placeholder="' + esc(p.defaultBaseUrl) + '">' +
+                  '<p class="chat-field-hint">' +
+                    (preview.ok
+                      ? ('Endpoint yang dipanggil: <code>' + esc(preview.url) + '</code> (otomatis melengkapi <code>/v1/chat/completions</code> jika hanya isi base URL).')
+                      : esc(preview.error)) +
+                  '</p>' +
+                '</div>';
+              })()
             : '') +
           '<div class="chat-field chat-field-full">' +
             '<label for="chat-apikey-' + esc(track.key) + '">API Key milikmu sendiri</label>' +
@@ -1627,7 +1870,7 @@
         apiCfg = saveApiConfig(authState, readSettingsFromDom());
         testStatus = { ok: true, text: 'Menguji koneksi ke ' + (PROVIDERS[apiCfg.provider] || PROVIDERS.gemini).label + '…' };
         render();
-        callProvider(apiCfg, 'Balas tepat satu kata: OK', [], 'Tes koneksi', 24)
+        callProvider(apiCfg, 'Balas tepat satu kata: OK', [], 'Tes koneksi', 128)
           .then(function (reply) {
             testStatus = { ok: true, text: 'Berhasil terhubung! Balasan model: "' + reply.slice(0, 40) + '"' };
             render();
@@ -1765,6 +2008,8 @@
     buildKnowledgeBase: buildKnowledgeBase,
     retrieve: retrieve,
     buildSystemPrompt: buildSystemPrompt,
+    resolveCustomEndpoint: resolveCustomEndpoint,
+    parseAiResponseText: parseAiResponseText,
     renderMarkdown: renderMarkdown,
     initChatbotView: initChatbotView
   };

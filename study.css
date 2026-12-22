@@ -4142,6 +4142,12 @@ body[data-layout="study"] .chat-key-row .chat-input {
   min-width: 0;
 }
 
+body[data-layout="study"] .chat-key-row .chat-mini-btn {
+  flex: none;
+  white-space: nowrap;
+  padding: 6px 14px;
+}
+
 body[data-layout="study"] .chat-model-presets {
   display: flex;
   flex-wrap: wrap;
