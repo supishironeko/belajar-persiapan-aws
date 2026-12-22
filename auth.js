@@ -257,6 +257,11 @@
     },
     call: function (action, payload) {
       return apiRequest(String(action || ''), payload || {});
+    },
+    openAuth: function (tab) {
+      loginInitiatedFromNav = true;
+      selectTab(tab === 'register' ? 'register' : 'login');
+      openSplash('auth');
     }
   };
 
@@ -455,6 +460,12 @@
 
         var badges = document.createElement('div');
         badges.className = 'track-card-badges';
+        if (tr.chatbotRag) {
+          var ragPill = document.createElement('span');
+          ragPill.className = 'track-card-pill rag';
+          ragPill.textContent = 'Tutor AI (RAG)';
+          badges.appendChild(ragPill);
+        }
         var lastPill = document.createElement('span');
         lastPill.className = 'track-card-pill last';
         lastPill.setAttribute('data-last-badge', tr.key);
@@ -1118,19 +1129,33 @@
   }
 
   function updateNavUI() {
+    var loggedIn = Boolean(currentSession && currentSession.token && currentSession.name);
+    document.body.dataset.authState = loggedIn ? 'user' : 'guest';
     if (!navBtn) return;
     closeNavMenu();
-    if (currentSession && currentSession.name) {
-      navBtn.textContent = currentSession.name + ' ▾';
+    navBtn.classList.toggle('is-auth-user', loggedIn);
+    navBtn.classList.toggle('is-auth-guest', !loggedIn);
+    if (loggedIn) {
+      navBtn.textContent = '';
+      var dot = document.createElement('span');
+      dot.className = 'nav-auth-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      navBtn.appendChild(dot);
+      navBtn.appendChild(document.createTextNode(currentSession.name + ' ▾'));
       navBtn.setAttribute('aria-haspopup', 'menu');
       navBtn.setAttribute('aria-expanded', 'false');
-      navBtn.setAttribute('aria-label', 'Menu akun ' + currentSession.name);
+      navBtn.setAttribute('aria-label', 'Menu akun ' + currentSession.name + ' (akses penuh)');
       if (navMenuEmail) navMenuEmail.textContent = currentSession.email;
     } else {
-      navBtn.textContent = 'Masuk';
+      navBtn.textContent = '';
+      var gDot = document.createElement('span');
+      gDot.className = 'nav-auth-dot';
+      gDot.setAttribute('aria-hidden', 'true');
+      navBtn.appendChild(gDot);
+      navBtn.appendChild(document.createTextNode('Tamu · Masuk'));
       navBtn.removeAttribute('aria-haspopup');
       navBtn.removeAttribute('aria-expanded');
-      navBtn.setAttribute('aria-label', 'Masuk atau daftar akun');
+      navBtn.setAttribute('aria-label', 'Mode tamu (akses terbatas). Klik untuk masuk atau daftar');
       if (navMenuEmail) navMenuEmail.textContent = '';
     }
   }

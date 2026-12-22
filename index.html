@@ -396,6 +396,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
 .track-card-pill.last{background:rgba(232,37,26,.2);border:1px solid #ff5c50;color:#ffd2ce}
 .track-card-pill.last[hidden]{display:none}
 .track-card-pill.soon{background:#2a2210;border:1px solid #8c6b21;color:#fde68a}
+.track-card-pill.rag{background:rgba(31,111,67,.25);border:1px solid #4ade80;color:#bbf7d0}
 .track-card-logo{width:min(220px,100%);height:auto;display:block}
 .track-card-title{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25}
 .track-card-desc{font-size:14px;line-height:1.45;color:#c7d0d7}
@@ -533,6 +534,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--ink);font-weight:60
       <div class="nav-acct" id="nav-acct">
         <button type="button" class="nav-btn nav-acct-btn" id="auth-nav-btn">Masuk</button>
         <div class="nav-acct-menu" id="auth-nav-menu" role="menu" hidden>
+          <div class="nav-acct-role">● Akun aktif · Akses penuh</div>
           <div class="nav-acct-email" id="auth-nav-email"></div>
           <button type="button" class="nav-acct-item" id="auth-logout-btn" role="menuitem">Keluar</button>
         </div>
@@ -1053,6 +1055,7 @@ window.TRACK_AIF={
 <script src="study-storage.js"></script>
 <script src="study-beda-tipis.js"></script>
 <script src="study-features.js"></script>
+<script src="study-chatbot.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

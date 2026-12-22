@@ -18,6 +18,7 @@
       name: 'AWS Certified AI Practitioner',
       shortName: 'AI Practitioner',
       level: 'Foundational',
+      chatbotRag: true,
       logo: 'assets/logo-aif.svg',
       desc: 'Peta 5 domain AI/ML & GenAI, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.',
       layout: 'study',
@@ -41,6 +42,7 @@
       name: 'AWS Certified Cloud Practitioner',
       shortName: 'Cloud Practitioner',
       level: 'Foundational',
+      chatbotRag: true,
       logo: 'assets/logo-clf.svg',
       desc: 'Peta 4 domain fondasi AWS Cloud, mind map interaktif, latihan soal EN/ID, dan kamus layanan AWS.',
       layout: 'study',
@@ -248,6 +250,13 @@
     },
     getAll: function () {
       return TRACKS.slice();
+    },
+    isChatbotEnabled: function (key) {
+      var tr = this.get(key);
+      return Boolean(tr && tr.chatbotRag === true);
+    },
+    getChatbotTracks: function () {
+      return TRACKS.filter(function (t) { return t.chatbotRag === true; });
     },
     getGroupedByLevel: function () {
       var groupsMap = Object.create(null);

@@ -1402,7 +1402,7 @@
   let aifInitialized = false;
   let lastActiveTrackKey = null;
 
-  function renderStudyTopNav(el, domains, hasQuestions, hasServices, hasResources, hasPairs) {
+  function renderStudyTopNav(el, domains, hasQuestions, hasServices, hasResources, hasPairs, hasChatbot) {
     if (!el || !Array.isArray(domains)) return;
     let html = '<a href="#ringkasan" data-study-nav="ringkasan">Ringkasan</a>';
     domains.forEach(function (d) {
@@ -1414,6 +1414,7 @@
     }
     html += '<a href="#kartu" data-study-nav="kartu">Kartu ulang</a>';
     if (hasPairs) html += '<a href="#beda-tipis" data-study-nav="beda-tipis">Beda tipis</a>';
+    if (hasChatbot) html += '<a href="#tutor" data-study-nav="tutor">Tutor AI</a>';
     html += '<a href="#kemajuan" data-study-nav="kemajuan">Kemajuan</a>';
     if (hasServices) html += '<a href="#layanan" data-study-nav="layanan">Kamus layanan</a>';
     if (hasResources) html += '<a href="#sumber" data-study-nav="sumber">Sumber belajar</a>';
@@ -1503,6 +1504,9 @@
     if (/^(?:[a-z]+-)?sumber$/i.test(base)) {
       return { view: 'sumber', babNum: null, taskCode: null, query: '' };
     }
+    if (/^(?:[a-z]+-)?(?:tutor|chatbot)$/i.test(base)) {
+      return { view: 'tutor', babNum: null, taskCode: null, query: '' };
+    }
     return { view: 'ringkasan', babNum: null, taskCode: null, query: '' };
   }
 
@@ -1568,6 +1572,7 @@
           '<a class="study-btn primary" data-study-continue href="' + firstTaskHref + '">Lanjutkan belajar</a>' +
           '<a class="study-btn" href="#latihan">Latihan soal</a>' +
           '<a class="study-btn" href="#simulasi">Simulasi ujian</a>' +
+          (track && track.chatbotRag ? '<a class="study-btn" href="#tutor">Tutor AI (RAG)</a>' : '') +
         '</div>' +
       '</section>' +
       '<section class="study-guide-section" aria-labelledby="study-guide-heading-' + esc(track.key) + '">' +
@@ -1579,6 +1584,9 @@
             ? '<li><b>Kartu ulang harian &amp; beda tipis</b> — ulang <a href="#kartu">Kartu ulang</a> tiap hari dan latih pasangan <a href="#beda-tipis">Beda tipis</a> biar konsep mirip tidak tertukar.</li>'
             : '<li><b>Kartu ulang harian</b> — buka <a href="#kartu">Kartu ulang</a> tiap hari untuk mengingat fungsi layanan.</li>') +
           '<li><b>Simulasi ujian saat siap</b> — coba ' + sim.total + ' soal dalam ' + sim.minutes + ' menit di <a href="#simulasi">Simulasi ujian</a>, lalu cek peta kelemahan di <a href="#kemajuan">Kemajuan</a>.</li>' +
+          (track && track.chatbotRag
+            ? '<li><b>Tanya Tutor AI (RAG)</b> — pakai API key AI milikmu sendiri di <a href="#tutor">Tutor AI</a> untuk menanyakan konsep ' + esc(data.code || track.code) + ' langsung berdasarkan materi bab, kamus, dan beda tipis.</li>'
+            : '') +
         '</ol>' +
       '</section>' +
     '</div>';
@@ -1956,6 +1964,8 @@
       : '';
     const kemajuanViewHtml = '<section class="study-view study-kem-view" data-view="kemajuan" id="' + prefix + 'kemajuan-view" hidden></section>';
     const cetakViewHtml = '<section class="study-view study-print-view" data-view="cetak" id="' + prefix + 'cetak-view" hidden></section>';
+    const hasChatbot = Boolean(track && track.chatbotRag === true);
+    const tutorViewHtml = '<section class="study-view study-chat-view" data-view="tutor" id="' + prefix + 'tutor-view" hidden></section>';
 
     let dictViewHtml = '';
     if (services.length > 0) {
@@ -2008,6 +2018,7 @@
             (questions.length > 0 ? '<a class="study-toc-link" href="#simulasi" data-route="simulasi">Simulasi ujian</a>' : '') +
             '<a class="study-toc-link study-toc-kartu" href="#kartu" data-route="kartu"><span>Kartu ulang</span> <span class="study-toc-due" data-kartu-due-badge>(0)</span></a>' +
             (bedaTipisPairs.length ? '<a class="study-toc-link" href="#beda-tipis" data-route="beda-tipis">Beda tipis</a>' : '') +
+            '<a class="study-toc-link study-toc-tutor' + (hasChatbot ? '' : ' is-locked-track') + '" href="#tutor" data-route="tutor"><span>Tutor AI</span> <span class="study-toc-pill' + (hasChatbot ? '' : ' is-muted') + '">' + (hasChatbot ? 'RAG' : 'Practitioner') + '</span></a>' +
             '<a class="study-toc-link" href="#kemajuan" data-route="kemajuan">Kemajuan</a>' +
             (services.length > 0 ? '<a class="study-toc-link" href="#layanan" data-route="layanan">Kamus layanan</a>' : '') +
             (resources.length > 0 ? '<a class="study-toc-link" href="#sumber" data-route="sumber">Sumber belajar gratis</a>' : '') +
@@ -2015,6 +2026,15 @@
           '</nav>' +
         '</aside>' +
         '<main class="study-main">' +
+          '<div class="study-guest-strip" role="note">' +
+            '<span class="study-guest-strip-badge">Mode Tamu</span>' +
+            '<span class="study-guest-strip-text">' +
+              (hasChatbot
+                ? 'Materi Practitioner bebas dibaca, tapi Tutor AI (RAG) dibatasi 5 tanya/hari tanpa riwayat &amp; API key sesi saja.'
+                : 'Kamu sedang memakai mode tamu. Masuk untuk membuka akses penuh Tutor AI (RAG) di jalur Practitioner.') +
+            '</span>' +
+            '<button type="button" class="study-guest-strip-btn" data-open-auth="login">Masuk / Daftar</button>' +
+          '</div>' +
           '<section class="study-view" data-view="ringkasan">' +
             renderStudyRingkasan(track, data, bedaTipisPairs.length > 0) +
           '</section>' +
@@ -2023,6 +2043,7 @@
           simulasiViewHtml +
           kartuViewHtml +
           bedaTipisViewHtml +
+          tutorViewHtml +
           kemajuanViewHtml +
           cetakViewHtml +
           dictViewHtml +
@@ -2031,6 +2052,7 @@
             '<p>Materi ' + esc(data.code) + ' disusun dari daftar topik resmi ujian ' + esc(data.name) + ' (exam guide). Cek dokumentasi AWS untuk detail terbaru.</p>' +
           '</div>' +
         '</main>' +
+        (hasChatbot ? '<a class="study-chat-fab" href="#tutor" data-study-chat-fab aria-label="Buka Tutor AI RAG ' + esc(data.code) + '"><span class="study-chat-fab-dot" aria-hidden="true"></span>Tutor AI · RAG</a>' : '') +
       '</div>';
 
     const studyKey = track.studyKey || (track.key + '_study_v1');
@@ -2039,6 +2061,7 @@
     let kartuCtrl = null;
     let btCtrl = null;
     let cetakCtrl = null;
+    let chatCtrl = null;
 
     // Wire Quiz
     let quizCtrl = null;
@@ -2192,6 +2215,7 @@
       if (parsed.view === 'simulasi') return 'Simulasi ujian';
       if (parsed.view === 'kartu') return 'Kartu ulang';
       if (parsed.view === 'beda-tipis') return 'Beda tipis';
+      if (parsed.view === 'tutor') return 'Tutor AI (RAG)';
       if (parsed.view === 'kemajuan') return 'Kemajuan';
       if (parsed.view === 'cetak') return 'Cetak ringkasan';
       if (parsed.view === 'layanan') return 'Kamus layanan';
@@ -2278,8 +2302,16 @@
       if (kemCtrl && targetView === 'kemajuan') {
         kemCtrl.refresh();
       }
+      const shellEl = container.querySelector('.study-shell');
+      if (shellEl) {
+        shellEl.classList.toggle('is-tutor-view', targetView === 'tutor');
+      }
+
       if (cetakCtrl && targetView === 'cetak') {
         cetakCtrl.refresh();
+      }
+      if (chatCtrl && targetView === 'tutor') {
+        chatCtrl.onShow();
       }
 
       if (scroll) {
@@ -2463,8 +2495,25 @@
       });
     }
 
+    if (window.StudyChatbot && typeof window.StudyChatbot.initChatbotView === 'function') {
+      chatCtrl = window.StudyChatbot.initChatbotView({
+        container: document.getElementById(prefix + 'tutor-view'),
+        track: track,
+        data: data,
+        bedaTipisPairs: bedaTipisPairs
+      });
+    }
+
     // Service links inside lessons open #layanan with pre-filled search
     container.addEventListener('click', function (e) {
+      const authBtn = e.target.closest('[data-open-auth]');
+      if (authBtn) {
+        const tab = authBtn.getAttribute('data-open-auth') || 'login';
+        if (window.AIFAuth && typeof window.AIFAuth.openAuth === 'function') {
+          window.AIFAuth.openAuth(tab);
+        }
+        return;
+      }
       const svcLink = e.target.closest('a[data-svc]');
       if (!svcLink) return;
       e.preventDefault();
@@ -2501,6 +2550,7 @@
       hasServices: services.length > 0,
       hasResources: resources.length > 0,
       hasPairs: bedaTipisPairs.length > 0,
+      hasChatbot: hasChatbot,
       prefix: prefix,
       isStudy: true
     };
@@ -2549,7 +2599,7 @@
     const meta = trackMeta[track.key];
     if (isStudyTrack(track) && meta && meta.isStudy && Array.isArray(meta.domains) && meta.domains.length > 0) {
       if (navLinksEl) {
-        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices, meta.hasResources, meta.hasPairs);
+        renderStudyTopNav(navLinksEl, meta.domains, meta.hasQuestions, meta.hasServices, meta.hasResources, meta.hasPairs, meta.hasChatbot);
         navLinksEl.hidden = false;
       }
       if (navFallbackEl) {
