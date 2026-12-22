@@ -1,10 +1,19 @@
-# Belajar Persiapan AWS
+# Belajar Persiapan
+
+Latihan untuk ujian sertifikasi AWS.
 
 🌐 **Web: https://supishironeko.github.io/belajar-persiapan-aws/**
 
 Tempat belajar gratis untuk persiapan ujian sertifikasi AWS, dalam bahasa Indonesia. Istilah teknis dan kata kunci soal tetap ditulis dalam bahasa Inggris, sama seperti di ujian aslinya.
 
-> Ini materi belajar independen, bukan situs resmi AWS.
+> Ini situs belajar pribadi yang gratis. Tidak berafiliasi dengan, disponsori, atau didukung oleh Amazon Web Services (AWS). AWS, Amazon Web Services, dan nama layanan AWS adalah merek dagang Amazon.com, Inc. atau afiliasinya, dan disebut di sini hanya untuk menjelaskan materi ujian.
+
+## Aturan isi soal
+
+- Semua soal, penjelasan, dan ringkasan dibuat sendiri dari panduan ujian (*exam guide*) dan dokumentasi AWS yang terbuka untuk umum.
+- **Dilarang** memasukkan soal ujian asli, termasuk soal yang diingat setelah ikut ujian. Ini melanggar AWS Certification Program Agreement dan bisa membuat sertifikat dicabut.
+- **Dilarang** menyalin soal latihan resmi AWS (misalnya Official Practice Question Set atau isi AWS Skill Builder). Materi itu dianggap rahasia oleh AWS.
+- Logo AWS, logo senyum Amazon, dan badge sertifikasi AWS tidak dipakai. Nama "AWS" hanya disebut dalam teks biasa untuk menjelaskan materi.
 
 ## Ujian yang tersedia
 
